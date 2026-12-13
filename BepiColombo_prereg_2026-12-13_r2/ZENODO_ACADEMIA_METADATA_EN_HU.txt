@@ -1,0 +1,66 @@
+ZENODO / ACADEMIA METADATA (EN + HU), copy-paste ready - revision r2
+Prepared 2026-12-13 (UTC). NOTHING HAS BEEN UPLOADED. Review first; the deposit date at the repository is the binding timestamp.
+Author: David Szabolcsi (ORCID: 0009-0005-6300-074X)
+© 2026 David Szabolcsi (ORCID: 0009-0005-6300-074X) · License: CC BY-NC 4.0 International — Commercial use only with the author's permission.
+Szerző: Szabolcsi Dávid (ORCID: 0009-0005-6300-074X)
+© 2026 Szabolcsi Dávid (ORCID: 0009-0005-6300-074X) · Licenc: CC BY-NC 4.0 International — Kereskedelmi hasznosítás kizárólag a szerző engedélyével.
+
+=====================================================================
+A. ZENODO, ENGLISH
+=====================================================================
+Resource type: Publication / Other (pre-registered prediction)    [alternative: Publication / Preprint]
+Title: Pre-registered prediction of the PPN parameter gamma for BepiColombo MORE: the long-range TAL H-noV branch (revision r2)
+Version: r2 (2026-12-13)
+Language: eng
+Authors: Szabolcsi, David (ORCID: 0009-0005-6300-074X); affiliation: independent researcher
+License: Creative Commons Attribution Non Commercial 4.0 International (cc-by-nc-4.0). Commercial use only with the author's permission.
+Keywords: Time Attraction Law; TAL; H-noV; PPN gamma; BepiColombo; MORE; Mercury Orbiter Radio-science Experiment; pre-registration; falsifiability; scalar-tensor gravity; pulsar timing; neutron-star sensitivity; Cassini
+Description:
+Revision r2 of the pre-registration of the PPN parameter gamma predicted by the long-range H-noV branch of the Time Attraction Law (TAL) for the BepiColombo Mercury Orbiter Radio-science Experiment (MORE). r2 replaces the conditional Brans-Dicke placeholder of r1 (1 - gamma <= 7.14e-06, from PSR J0337+1715) with the TAL-derived joint bounds from 6 published pulsar systems and 6 equations of state (Step A): standard 1 - gamma <= 7.48e-06 (all 6 EOS; 6.88e-06 without H4) and conservative 1 - gamma <= 1.28e-05 (robust upper ceiling). The standard cap is 1.047 times the placeholder.
+Prediction: gamma < 1 strictly; 0 < 1 - gamma <= 2.5e-5 unconditionally (Cassini 2 sigma).
+Outcomes for the first published MORE result gamma-hat +- sigma_gamma, d = 1 - gamma-hat: (1) 3 sigma_gamma <= d <= 2.5e-5: positive support, a necessary consistency pass only, labelled by its position relative to the standard and conservative 6-pulsar caps; (2) gamma-hat - 1 >= 3 sigma_gamma: wrong-sign falsification of the attractive long-range scalar H-noV branch; (3) |gamma-hat - 1| < 3 sigma_gamma: null result with a tighter alpha_Y limit; (4) right sign above the Cassini cap: no TAL claim.
+Limits: conditional on the r2 operational long-range PPN assumption; no present detection is claimed; the MORE sigma_gamma values are published simulations. Not peer reviewed.
+Related identifiers: references 10.1038/nature01997; 10.1051/0004-6361/202038104; 10.1103/PhysRevD.66.082001; 10.1088/1361-6382/ab6ae0; 10.1007/s11214-021-00800-3; 10.1088/1361-6382/aa606d; 10.1088/1361-6382/abd301; 10.5281/zenodo.23964973. Is new version of: the r1 pre-registration (same title without "revision r2"), if r1 is deposited.
+Files: prereg_BepiColombo_r2_EN.pdf, prereg_BepiColombo_r2_HU.pdf, bepicolombo_prereg_r2.py, bepicolombo_prereg_r2_numbers.json, fig_bepicolombo_prereg_r2.png, inputs/, README_EN.md, README_HU.md, SHA256SUMS (or the ZIP).
+
+=====================================================================
+B. ZENODO, MAGYAR
+=====================================================================
+Erőforrás típusa: Publikáció / Egyéb (előzetesen regisztrált jóslat)    [alternatíva: Publikáció / Preprint]
+Cím: Előzetesen regisztrált jóslat a gamma PPN-paraméterre a BepiColombo MORE-hoz: a hosszú hatótávú TAL H-noV ág (r2 változat)
+Verzió: r2 (2026-12-13)
+Nyelv: hun
+Szerzők: Szabolcsi, Dávid (ORCID: 0009-0005-6300-074X); intézmény: független kutató
+Licenc: Creative Commons Nevezd meg! - Ne add el! 4.0 Nemzetközi (cc-by-nc-4.0). Kereskedelmi hasznosítás kizárólag a szerző engedélyével.
+Kulcsszavak: Idővonzás Törvény; TAL; H-noV; PPN gamma; BepiColombo; MORE; előzetes regisztráció; hamisíthatóság; skalár-tenzor gravitáció; pulzáridőzítés; neutroncsillag-érzékenység; Cassini
+Leírás:
+Az Idővonzás Törvény (TAL) hosszú hatótávú H-noV ága által jósolt gamma PPN-paraméter előzetes regisztrációjának r2 változata a BepiColombo Mercury Orbiter Radio-science Experiment (MORE) számára. Az r2 az r1 feltételes Brans-Dicke helyettesítő értékét (1 - gamma <= 7,14e-06, a PSR J0337+1715 alapján) a TAL-ból levezetett közös korlátokkal váltja fel, amelyek 6 publikált pulzárrendszerből és 6 állapotegyenletből származnak (A lépés): standard 1 - gamma <= 7,48e-06 (mind a 6 EOS; H4 nélkül 6,88e-06) és konzervatív 1 - gamma <= 1,28e-05 (robusztus felső plafon). A standard korlát a helyettesítő érték 1,047-szerese.
+Jóslat: szigorúan gamma < 1; feltétel nélkül 0 < 1 - gamma <= 2,5e-5 (Cassini 2 sigma).
+Kimenetelek az első közölt MORE-eredményre (gamma-kalap +- sigma_gamma, d = 1 - gamma-kalap): (1) 3 sigma_gamma <= d <= 2,5e-5: pozitív támogatás, csak szükséges konzisztencia-próba, a standard és a konzervatív 6 pulzáros korláthoz viszonyított címkével; (2) gamma-kalap - 1 >= 3 sigma_gamma: rossz előjelű cáfolata a vonzó, hosszú hatótávú skalár H-noV ágnak; (3) |gamma-kalap - 1| < 3 sigma_gamma: nulleredmény szigorúbb alpha_Y korláttal; (4) jó előjel a Cassini-korlát fölött: TAL-állítást nem teszünk.
+Határok: az r2 működési hosszú hatótávú PPN feltevéshez kötött; jelenlegi kimutatást nem állítunk; a MORE sigma_gamma értékek megjelent szimulációk. Nem lektorált.
+Kapcsolódó azonosítók: mint az angol részben.
+Csatolandó fájlok: mint az angol részben.
+
+=====================================================================
+C. ACADEMIA.EDU, ENGLISH
+=====================================================================
+Title: Pre-registered prediction of the PPN parameter gamma for BepiColombo MORE: the long-range TAL H-noV branch (revision r2)
+Paper type: Working paper / pre-registration
+Abstract: Revision r2 fixes the sign and size of gamma - 1 predicted by the long-range H-noV branch of the Time Attraction Law for BepiColombo MORE: gamma < 1, 0 < 1 - gamma <= 2.5e-5 (Cassini), and TAL-derived 6-pulsar caps 1 - gamma <= 7.48e-06 (standard) and <= 1.28e-05 (conservative), replacing the r1 conditional Brans-Dicke placeholder 7.14e-06. It defines four exhaustive outcomes for a published MORE result. No present detection is claimed.
+Tags: Time Attraction Law; PPN parameter gamma; BepiColombo; MORE; pulsar timing; Cassini; scalar-tensor gravity; pre-registration
+Licence note: © 2026 David Szabolcsi (ORCID: 0009-0005-6300-074X) · License: CC BY-NC 4.0 International — Commercial use only with the author's permission.
+
+=====================================================================
+D. ACADEMIA.EDU, MAGYAR
+=====================================================================
+Cím: Előzetesen regisztrált jóslat a gamma PPN-paraméterre a BepiColombo MORE-hoz: a hosszú hatótávú TAL H-noV ág (r2 változat)
+Típus: Munkaanyag / előzetes regisztráció
+Kivonat: Az r2 változat rögzíti az Idővonzás Törvény hosszú hatótávú H-noV ága által a BepiColombo MORE számára jósolt gamma - 1 előjelét és nagyságát: gamma < 1, 0 < 1 - gamma <= 2,5e-5 (Cassini), valamint a TAL-ból levezetett 6 pulzáros korlátokat, 1 - gamma <= 7,48e-06 (standard) és <= 1,28e-05 (konzervatív), amelyek az r1 feltételes Brans-Dicke helyettesítő értékét (7,14e-06) váltják fel. Négy, minden lehetőséget lefedő kimenetelt határoz meg a közölt MORE-eredményre. Jelenlegi kimutatást nem állítunk.
+Címkék: Idővonzás Törvény; PPN gamma; BepiColombo; MORE; pulzáridőzítés; Cassini; skalár-tenzor gravitáció; előzetes regisztráció
+Licencsor: © 2026 Szabolcsi Dávid (ORCID: 0009-0005-6300-074X) · Licenc: CC BY-NC 4.0 International — Kereskedelmi hasznosítás kizárólag a szerző engedélyével.
+
+=====================================================================
+E. BEFORE YOU DEPOSIT / DEPOZITÁLÁS ELŐTT
+=====================================================================
+EN: Read both PDFs. Decide whether r1 is deposited first or only r2. Upload the files individually and optionally the ZIP. Later changes must be a new version.
+HU: Olvasd át mindkét PDF-et. Döntsd el, hogy előbb az r1 kerül-e feltöltésre, vagy csak az r2. A fájlokat külön-külön töltsd fel, a ZIP opcionális. Minden további változtatás új verzió legyen.

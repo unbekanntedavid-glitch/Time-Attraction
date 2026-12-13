@@ -1,3 +1,4 @@
+[![DOI BepiColombo r2](https://zenodo.org/badge/DOI/10.5281/zenodo.25153737.svg)](https://doi.org/10.5281/zenodo.25153737)
 [![DOI Yukawa binding energy b](https://zenodo.org/badge/DOI/10.5281/zenodo.24054760.svg)](https://doi.org/10.5281/zenodo.24054760)
 [![DOI Yukawa binding energy](https://zenodo.org/badge/DOI/10.5281/zenodo.24053942.svg)](https://doi.org/10.5281/zenodo.24053942)
 [![DOI TimeFieldMass r3](https://zenodo.org/badge/DOI/10.5281/zenodo.24022021.svg)](https://doi.org/10.5281/zenodo.24022021)
@@ -73,6 +74,17 @@ Numerical cross-checks with Academia Co-scientist (AI-assisted); not peer review
 
 Verification: `cd TimeFieldMass_2026-11-06 && sha256sum -c SHA256SUMS`.
 
+## BepiColombo MORE PPN gamma pre-registration, revision r2
+
+**Pre-registered prediction of the PPN parameter gamma for BepiColombo MORE: the long-range TAL H-noV branch (revision r2)** (2026-12-13)  
+Folder: [`BepiColombo_prereg_2026-12-13_r2/`](BepiColombo_prereg_2026-12-13_r2/) · License: CC BY-NC 4.0 · Zenodo DOI: [10.5281/zenodo.25153737](https://doi.org/10.5281/zenodo.25153737) · Concept DOI: [10.5281/zenodo.25153736](https://doi.org/10.5281/zenodo.25153736).
+
+Revision r2 replaces the conditional Brans–Dicke placeholder of r1 with joint bounds from 6 published pulsar systems and 6 equations of state (Step A, same date). Step A 6-pulsar cross-reference: standard 1 - γ <= 7.48e-06, 6.88e-06 without H4, and conservative 1 - γ <= 1.28e-05. The unconditional Cassini cap is 1 - γ <= 2.5e-05. No present detection is claimed; the MORE sigma_gamma values are published simulations. This record's concept DOI is separate from the series concept DOI [10.5281/zenodo.22983681](https://doi.org/10.5281/zenodo.22983681) used by the earlier folders. Author: David Szabolcsi (ORCID [0009-0005-6300-074X](https://orcid.org/0009-0005-6300-074X)).
+
+Numerical cross-checks with Academia Co-scientist (AI-assisted); not peer review.
+
+Verification: `cd BepiColombo_prereg_2026-12-13_r2 && sha256sum -c SHA256SUMS`.
+
 ## Weak-field external screen, phase 1 r2
 
 **Weak-field forces and external constraints in a local massive-scalar model: finite-source geometry and laboratory-G calibration (phase 1, revision r2)** (2026-11-08)  
@@ -119,6 +131,7 @@ From V34 on, GitHub version tags follow the Zenodo version number of the record;
 | V35 | [`TimeFieldMass_2026-11-04/`](TimeFieldMass_2026-11-04/) | v35 | [10.5281/zenodo.23964973](https://doi.org/10.5281/zenodo.23964973) |
 | V36 | [`TimeFieldMass_2026-11-06/`](TimeFieldMass_2026-11-06/) | v36 | [10.5281/zenodo.24022021](https://doi.org/10.5281/zenodo.24022021) |
 | V40 | [`YukawaExternalScreen_2026-11-08_phase1_r2/`](YukawaExternalScreen_2026-11-08_phase1_r2/) | index 39 | [10.5281/zenodo.24060636](https://doi.org/10.5281/zenodo.24060636) |
+| BepiColombo r2 | [`BepiColombo_prereg_2026-12-13_r2/`](BepiColombo_prereg_2026-12-13_r2/) | — | [10.5281/zenodo.25153737](https://doi.org/10.5281/zenodo.25153737) |
 
 ## V28 — Scalar-Tensor Yukawa Fit: Step 26 audit, simulator, and Step 27 local Yukawa branch (Zenodo V28, DOI 10.5281/zenodo.23814053)
 
@@ -228,6 +241,7 @@ Previous version: V23 (Zenodo V23, DOI [10.5281/zenodo.23639084](https://doi.org
 | v14 | Previous version | [`10.5281/zenodo.23217189`](https://doi.org/10.5281/zenodo.23217189) |
 | Parent | Parent record of v17 | [`10.5281/zenodo.22983681`](https://doi.org/10.5281/zenodo.22983681) |
 | V40 (external screen phase1 r2; Zenodo version index 39) | [Weak-field forces and external constraints, phase 1 r2](YukawaExternalScreen_2026-11-08_phase1_r2/) | [`10.5281/zenodo.24060636`](https://doi.org/10.5281/zenodo.24060636) |
+| BepiColombo r2 | [BepiColombo MORE PPN gamma pre-registration, revision r2](BepiColombo_prereg_2026-12-13_r2/) | [`10.5281/zenodo.25153737`](https://doi.org/10.5281/zenodo.25153737) |
 
 ### Contents ([`V29/`](V29/), [`V28/`](V28/), [`V27/`](V27/), [`V26/`](V26/), [`V25/`](V25/), and [`V24/`](V24/))
 

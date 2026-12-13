@@ -1,0 +1,102 @@
+\documentclass[9.5pt,a4paper]{extarticle}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage{lmodern}
+\usepackage[magyar]{babel}
+\usepackage[margin=15mm,top=13mm,bottom=16mm]{geometry}
+\usepackage{graphicx,booktabs,tabularx,xcolor,amsmath,amssymb,fancyhdr,enumitem,microtype}
+\usepackage[hidelinks,pdftitle={Előzetesen regisztrált BepiColombo PPN gamma jóslat (TAL H-noV), r2 változat},pdfauthor={Szabolcsi Dávid}]{hyperref}
+\setlist{itemsep=1pt,topsep=2pt,leftmargin=14pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{2.5pt}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[C]{\resizebox{\linewidth}{!}{\fontsize{6.2}{7}\selectfont \copyright{} 2026 Szabolcsi Dávid (ORCID: 0009-0005-6300-074X) · Licenc: CC BY-NC 4.0 International — Kereskedelmi hasznosítás kizárólag a szerző engedélyével.}}\fancyhead[R]{\scriptsize\thepage}
+\newcommand{\gh}{\hat\gamma}
+\newcommand{\qo}{\textquotedblleft}\newcommand{\qc}{\textquotedblright{}}
+\begin{document}
+
+{\Large\bfseries Előzetesen regisztrált jóslat a $\gamma$ PPN-paraméterre a BepiColombo MORE-hoz: a hosszú hatótávú TAL H-noV ág (r2 változat)}\\[2pt]
+{\small Előzetes regisztráció r2 · 2026-12-13 (UTC) · kutatási számítás, nem lektorált · az írás időpontjában semmi nincs feltöltve}\\
+{\small Szerző: Szabolcsi Dávid (ORCID: 0009-0005-6300-074X)}
+
+\medskip
+\noindent\fbox{\parbox{0.975\linewidth}{\small
+\textbf{Változtatási megjegyzés (r1 $\to$ r2).} Az r1 az erős terű korláthoz \emph{feltételes} Brans--Dicke helyettesítő értéket használt: $1-\gamma\le 7{,}14\times10^{-6}$, a PSR J0337+1715 alapján ($\omega_{\rm BD}>140\,000$), azzal a feltevéssel, hogy a TAL neutroncsillagai Brans--Dicke-csillagként viselkednek. Az A lépés (a TAL neutroncsillag skalár-érzékenysége és a közös 6 pulzáros korlát, ugyanaznap) 6 állapotegyenletre levezette a TAL saját neutroncsillag-érzékenységeit, és 6 publikált pulzárrendszert vont össze. Az r2 a helyettesítő értéket ezekkel a levezetett korlátokkal váltja fel: standard $1-\gamma\le 7{,}48\times10^{-6}$ (mind a 6 EOS) és konzervatív $1-\gamma\le 1{,}28\times10^{-5}$. A standard korlát a helyettesítő érték $1{,}047$-szerese (H4 nélkül $0{,}963$-szerese), így a levezetés nagyságrendben megerősíti a helyettesítő értéket, de már a TAL saját erős terű számítására alapozza. Az előjel-jóslat, a Cassini-korlát, a 4 kimenetel, a hivatkozások és az érvényességi határok az r1-hez képest változatlanok.
+\textbf{Jóslat (r2):} szigorúan $\gamma<1$; $0<1-\gamma\le 2{,}5\times10^{-5}$ (feltétel nélkül, Cassini); $0<1-\gamma\le 7{,}48\times10^{-6}$ (TAL 6 pulzáros standard) és $\le 1{,}28\times10^{-5}$ (TAL 6 pulzáros konzervatív, a robusztus felső plafon).
+\textbf{Őszinte státusz:} az r1 azelőtt készült, hogy a szerző bármilyen MORE-$\gamma$ becslést ismert volna; az A lépés, és így az r2, ugyanazon a napon, később készült, de továbbra is azelőtt, hogy a szerző bármilyen megjelent MORE-$\gamma$ eredményt ismerne. A dátum az előkészítés napja; a kötelező nyilvános időbélyeg a szerző által választott tárolóba történő feltöltés dátuma. 2026-12-13-án webes keresésekkel nem találtunk megjelent MORE-$\gamma$ becslést. A 2021 óta tartó repülés közbeni napkonjunkciós követési adatok a MORE archívumában vannak, a szerző számára nem hozzáférhetők; a keringési tudományos szakasz 2027 áprilisában indul (ESA).}}
+
+\section*{1. Jelölés és a pontos TAL-leképezés}
+A hosszú hatótávú H-noV ágon (csupasz tömeg és $\xi R$ tag nélkül) a TAL skalárja a Damour--Esposito-F\`arese elmélet:
+\begin{equation}
+\alpha_0=-\sqrt{\alpha_Y/4\pi},\qquad \beta_0=0,\qquad \zeta=\frac{\alpha_Y}{4\pi+\alpha_Y},\qquad 1-\gamma=2\zeta=\frac{2\alpha_Y}{\alpha_Y+4\pi},\qquad \lambda=\frac{c}{\sqrt{\alpha_Y\,G\,\rho}},
+\end{equation}
+ami egyenértékű a Jordan--Fierz--Brans--Dicke elmélettel, $\omega_{\rm BD}=1/(2\zeta)-2$; $\alpha=\alpha_Y/4\pi$ a $V=-\frac{Gm_1m_2}{r}(1+\alpha e^{-r/\lambda})$ képletben. SI-egységek; $G$, $c$ CODATA 2018. A Cassini egyoldali $2\sigma$-s értéke $b=2\times2{,}3\times10^{-5}-2{,}1\times10^{-5}=2{,}5\times10^{-5}$, ebből $\alpha_Y^*=1{,}5708159619944213\times10^{-4}$ (mint az r1-ben).
+\begin{center}\small\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+közeg & $\rho$ [kg\,m$^{-3}$] & $\lambda_{\min}$ (Cassini) [m] & $\lambda_{\min}$ (6 pulzáros std) [m] & $\lambda_{\min}$ (6 pulzáros konz.) [m]\\\midrule
+Föld (átlag) & $5{,}513\times10^{3}$ & $3{,}94\times10^{13}$ & $7{,}21\times10^{13}$ & $5{,}52\times10^{13}$\\
+laboratóriumi gránit & $2{,}700\times10^{3}$ & $5{,}63\times10^{13}$ & $1{,}03\times10^{14}$ & $7{,}88\times10^{13}$\\
+Nap (átlag) & $1{,}410\times10^{3}$ & $7{,}80\times10^{13}$ & $1{,}43\times10^{14}$ & $1{,}09\times10^{14}$\\
+bolygóközi, 1 CsE & $8{,}363\times10^{-21}$ & $3{,}20\times10^{25}$ & $5{,}85\times10^{25}$ & $4{,}48\times10^{25}$\\
+\bottomrule\end{tabular}\end{center}
+{\small 1. táblázat. A H-noV hatótáv az egyes korlátoknál ($1\,\mathrm{CsE}=1{,}496\times10^{11}$ m). $\lambda\gg1$ CsE mindenhol, így a naprendszeri fényelhajlás a hosszú hatótávú határesetet méri, az r2 működési feltevés ($e^{-\phi}\approx1$, homogén sűrűség) mellett, nem változó sűrűségű, árnyékolt megoldásra.}
+
+\section*{2. Az $1-\gamma$ korlátai (az A lépésre hivatkozva)}
+\begin{center}\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llrrrr@{}}\toprule
+korlát & EOS & $1-\gamma\le$ & $\alpha_Y\le$ & $\omega_{\rm BD}\ge$ & $\div$ r1 helyettesítő\\\midrule
+Cassini $2\sigma$ (feltétel nélkül) & -- & $2{,}50\times10^{-5}$ & $1{,}57\times10^{-4}$ & $4{,}000\times10^{4}$ & $3{,}500$\\
+r1 helyettesítő (feltételes Brans--Dicke) & -- & $7{,}14\times10^{-6}$ & $4{,}49\times10^{-5}$ & $1{,}400\times10^{5}$ & $1{,}000$\\
+6 pulzáros standard, $\Delta\chi^2=2{,}71$, mind a 6 EOS & H4 & $7{,}48\times10^{-6}$ & $4{,}70\times10^{-5}$ & $1{,}337\times10^{5}$ & $1{,}047$\\
+6 pulzáros standard, $\Delta\chi^2=2{,}71$, H4 nélkül & T2 & $6{,}88\times10^{-6}$ & $4{,}32\times10^{-5}$ & $1{,}454\times10^{5}$ & $0{,}963$\\
+6 pulzáros standard, $\Delta\chi^2=3{,}84$, mind a 6 EOS & H4 & $9{,}41\times10^{-6}$ & $5{,}91\times10^{-5}$ & $1{,}063\times10^{5}$ & $1{,}317$\\
+6 pulzáros standard, $\Delta\chi^2=3{,}84$, H4 nélkül & T2 & $8{,}66\times10^{-6}$ & $5{,}44\times10^{-5}$ & $1{,}155\times10^{5}$ & $1{,}213$\\
+6 pulzáros konzervatív C3,84, mind a 6 EOS & H4 & $1{,}28\times10^{-5}$ & $8{,}03\times10^{-5}$ & $7{,}827\times10^{4}$ & $1{,}789$\\
+6 pulzáros konzervatív C3,84, H4 nélkül & T2 & $1{,}18\times10^{-5}$ & $7{,}42\times10^{-5}$ & $8{,}466\times10^{4}$ & $1{,}654$\\
+\bottomrule\end{tabular}\end{center}
+{\small 2. táblázat. Az r2-ben használt korlátok. A 6 pulzáros korlátokat az A lépésből olvassuk (\texttt{inputs/tal\_pulsar\_numbers.json}, \texttt{joint\_EOS\_robust}), és összevetjük az \texttt{inputs/pulsar\_bounds\_summary.csv} fájllal; az \qo EOS\qc{} oszlop az adott korlát leggyengébb állapotegyenlete. Standard = profil-likelihood a fizikai $\alpha_Y\ge0$ határral; konzervatív C3,84 = $\max(\hat\zeta,0)+1{,}96\,\sigma_\zeta$, a tömegek $-1\sigma$-nál és a fehér törpe érzékenységek a felső értékükön, vagyis a J0337+1715 legjobb illesztésének kedvező előjele nélkül. A standard $\Delta\chi^2=2{,}71$ korlát EOS-tartománya: $5{,}62\times10^{-6}$ (APR4) – $7{,}48\times10^{-6}$ (H4).}
+
+A standard korlát ($7{,}48\times10^{-6}$) kihasználja a J0337+1715 mérés, $\Delta=(+0{,}5\pm1{,}8)\times10^{-6}$, kedvező előjelét, amely a skalárjel felőli oldallal ellentétes oldalon van. A konzervatív korlát ($1{,}28\times10^{-5}$) ezt a kedvezményt nem számítja be, ezért ez a robusztus felső plafon, amelyet az alábbi kimeneteli címkék használnak.
+
+\section*{3. Előzetesen regisztrált jóslat (H-noV ág, r2)}
+\begin{enumerate}[label=\textbf{P\arabic*.}]
+\item \textbf{Előjel:} szigorúan $\gamma<1$.
+\item \textbf{Nagyság, feltétel nélkül (Cassini $2\sigma$):} $0<1-\gamma\le 2{,}5\times10^{-5}$, azaz $\alpha_Y\le1{,}571\times10^{-4}$.
+\item \textbf{Nagyság, TAL 6 pulzáros standard ($\Delta\chi^2=2{,}71$):} $0<1-\gamma\le 7{,}48\times10^{-6}$ (mind a 6 EOS; H4 nélkül $6{,}88\times10^{-6}$).
+\item \textbf{Nagyság, TAL 6 pulzáros konzervatív (C3,84), robusztus plafon:} $0<1-\gamma\le 1{,}28\times10^{-5}$ (mind a 6 EOS; H4 nélkül $1{,}18\times10^{-5}$).
+\end{enumerate}
+
+\section*{4. Hamisíthatósági és döntési protokoll}
+Legyen $\gh\pm\sigma_\gamma$ a BepiColombo MORE csapat által elsőként közölt $\gamma$ eredmény ($\sigma_\gamma$ a közölt érték; ha csak 95\%-os félszélesség adott, $\sigma_\gamma=$ félszélesség$/1{,}96$). Legyen $d=1-\gh$. A határok zártak; a pontbecslést hasonlítjuk; a későbbi eredmények frissítésként szerepelnek, az elsőt nem osztályozzák át.
+\begin{center}\small\renewcommand{\arraystretch}{1.08}
+\begin{tabularx}{\linewidth}{@{}c>{\raggedright}p{40mm}X@{}}\toprule
+\# & feltétel & értelmezés\\\midrule
+1 & $3\sigma_\gamma\le d\le 2{,}5\times10^{-5}$ & Pozitív támogatás a TAL H-noV előjelének és tartományának; csak szükséges konzisztencia-próba, mert a $\gamma<1$ közös a tömeg nélküli Brans--Dicke és más skalár--tenzor elméletekkel. Címke: (a) $d\le 7{,}48\times10^{-6}$: a pulzárkorláttal összefér; (b) $7{,}48\times10^{-6}<d\le 1{,}28\times10^{-5}$: a standard és a konzervatív 6 pulzáros korlát között; (c) $d>1{,}28\times10^{-5}$: a konzervatív 6 pulzáros korlát fölött, feszültségben az A lépés korlátjával.\\
+2 & $\gh-1\ge3\sigma_\gamma$ & Rossz előjelű cáfolata a vonzó, hosszú hatótávú skalár H-noV ágnak.\\
+3 & $|\gh-1|<3\sigma_\gamma$ & Nulleredmény: nincs kimutatás, a TAL nincs cáfolva. Szigorúbb korlát: $\alpha_Y\le4\pi b/(2-b)$, $b=(1-\gh)+2\sigma_\gamma$ (az r1 Cassini-szabály).\\
+4 & $d\ge3\sigma_\gamma$ és $d>2{,}5\times10^{-5}$ & Jó előjel, de a nagyság a Cassini-korlát fölött van (azért maradt bent, hogy a négy eset minden lehetőséget lefedjen): a hosszú hatótávú H-noV csatolás ezt nem tudja előállítani; TAL-állítást nem teszünk.\\\bottomrule
+\end{tabularx}\end{center}
+{\small 3. táblázat. Előzetesen regisztrált kimenetelek, r2. Az 1. kimenetel csak $\sigma_\gamma\le8{,}33\times10^{-6}$ esetén létezik; a pulzárkorláttal összeférő (a) címke csak $\sigma_\gamma\le2{,}49\times10^{-6}$ esetén.}
+\begin{center}\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrrr@{}}\toprule
+kulcs & $\sigma_\gamma$ & $3\sigma_\gamma$ & Cassini-korlát & konz.\ (mind) & konz.\ (H4 nélkül) & std (mind) & std (H4 nélkül)\\\midrule
+DMC20 & $1{,}0\times10^{-6}$ & $3{,}0\times10^{-6}$ & 25{,}00 & 12{,}78 & 11{,}81 & 7{,}48 & 6{,}88\\
+I21 & $1{,}2\times10^{-6}$ & $3{,}6\times10^{-6}$ & 20{,}83 & 10{,}65 & 9{,}84 & 6{,}23 & 5{,}73\\
+M02 & $2{,}0\times10^{-6}$ & $6{,}0\times10^{-6}$ & 12{,}50 & 6{,}39 & 5{,}91 & 3{,}74 & 3{,}44\\
+I17a & $2{,}5\times10^{-6}$ & $7{,}5\times10^{-6}$ & 10{,}00 & 5{,}11 & 4{,}72 & 2{,}99 & 2{,}75\\
+dS21 lo & $6{,}0\times10^{-6}$ & $1{,}8\times10^{-5}$ & 4{,}17 & 2{,}13 & 1{,}97 & 1{,}25 & 1{,}15\\
+I17b & $6{,}2\times10^{-6}$ & $1{,}9\times10^{-5}$ & 4{,}03 & 2{,}06 & 1{,}91 & 1{,}21 & 1{,}11\\
+dS21 hi & $1{,}3\times10^{-5}$ & $3{,}9\times10^{-5}$ & 1{,}92 & 0{,}98 & 0{,}91 & 0{,}58 & 0{,}53\\
+\bottomrule\end{tabular}\end{center}
+{\small 4. táblázat. Tervezett MORE S/N = az $1-\gamma$ korlátja osztva $\sigma_\gamma$-val, a megjelent szimulált $\sigma_\gamma$ értékekre (szemléltetés; a protokoll a közölt $\sigma_\gamma$-t használja). Kulcsok: DMC20 = De Marchi \& Cascioli 2020 ($1{,}0\times10^{-6}$); I21 = Iess és mások 2021 ($1{,}2\times10^{-6}$); M02 = Milani és mások 2002 ($2{,}0\times10^{-6}$); I17a/I17b = Imperi \& Iess 2017 ($2{,}5\times10^{-6}$ / $6{,}2\times10^{-6}$); dS21 = di Stefano és mások 2021 ($6$--$13\times10^{-6}$). A standard korlátnál S/N $\ge3$ csak $\sigma_\gamma\lesssim2{,}5\times10^{-6}$ esetén.}
+
+\begin{center}\includegraphics[width=0.97\linewidth]{fig_bepicolombo_prereg_r2.png}\end{center}
+{\small \textbf{1. ábra} (angol feliratokkal). A: a $\gamma-1$ számegyenes a Cassini-korláttal, a TAL 6 pulzáros konzervatív korláttal, a standard korláttal és EOS-sávjával, az r1 helyettesítő értékkel, a Cassini 2003 eredménnyel és két MORE-tervezéssel, amelyek a méretarány kedvéért a GR köré vannak rajzolva. B: a tervezett S/N az egyes korlátoknál a megjelent MORE $\sigma_\gamma$ tervezések függvényében.}
+
+\section*{5. Érvényességi határok, megkülönböztethetőség és források}
+\begin{itemize}
+\item Az r2 működési hosszú hatótávú PPN feltevéshez kötött; jelenlegi kimutatást nem állítunk (a Cassini $+0{,}91\sigma$-ra van a $\gamma>1$ oldalon); nem állítjuk, hogy a TAL igaz.
+\item A 6 pulzáros korlátok öröklik az A lépés feltevéseit: Gauss-féle független likelihoodok, vezető rendű dipólképlet, publikált GR-alapú tömegek, hat EOS az EOS-poszterior helyett, a H4 mint merev szélső eset megtartva; a korlátok a H-noV ágon érvényesek, ahol a skalár mind a hat rendszerre gyakorlatilag tömeg nélküli.
+\item A $\gamma<1$ nem választja szét a TAL H-noV-t egy azonos $1-\gamma$-jú, tömeg nélküli Brans--Dicke skalártól; a TAL-specifikus tartalom a sűrűség által kijelölt $\lambda$ hatótáv.
+\item A MORE $\sigma_\gamma$ értékek megjelent szimulációk, nem mérések.
+\item Források: Bertotti, Iess \& Tortora, Nature \textbf{425}, 374--376 (2003), doi:10.1038/nature01997; Voisin és mások, A\&A \textbf{638}, A24 (2020), doi:10.1051/0004-6361/202038104; Milani és mások, PRD \textbf{66}, 082001 (2002), doi:10.1103/PhysRevD.66.082001; De Marchi \& Cascioli, CQG \textbf{37}, 095007 (2020), doi:10.1088/1361-6382/ab6ae0; Iess és mások, SSR \textbf{217}, 21 (2021), doi:10.1007/s11214-021-00800-3; Imperi \& Iess, CQG \textbf{34}, 075002 (2017), doi:10.1088/1361-6382/aa606d; di Stefano, Cappuccio \& Iess, CQG \textbf{38}, 055002 (2021), doi:10.1088/1361-6382/abd301; az A lépés pulzárbemenetei: Freire és mások 2012 (MNRAS 423, 3328), Antoniadis és mások 2013 (Science 340, 1233232), Guo és mások 2021 (A\&A 654, A16), Liu és mások 2020 (MNRAS 499, 2276), Kramer és mások 2021 (PRX 11, 041050); ESA BepiColombo érkezési oldalak (2026. nov.\ 21. és dec.\ 10.); r2 kizárási térkép csomag doi:10.5281/zenodo.23964973. Fájlok: \texttt{bepicolombo\_prereg\_r2.py} (\texttt{--check}: bájtonkénti összevetés), \texttt{inputs/}, \texttt{build\_docs\_r2.py}, \texttt{SHA256SUMS}.
+\end{itemize}
+
+\end{document}

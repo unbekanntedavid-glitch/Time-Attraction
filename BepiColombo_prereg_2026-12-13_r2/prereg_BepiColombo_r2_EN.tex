@@ -1,0 +1,103 @@
+\documentclass[9.5pt,a4paper]{extarticle}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[margin=15mm,top=13mm,bottom=16mm]{geometry}
+\usepackage{graphicx,booktabs,tabularx,xcolor,amsmath,amssymb,fancyhdr,enumitem,microtype}
+\usepackage[hidelinks,pdftitle={Pre-registered BepiColombo PPN gamma prediction (TAL H-noV), revision r2},pdfauthor={David Szabolcsi}]{hyperref}
+\setlist{itemsep=1pt,topsep=2pt,leftmargin=14pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{2.5pt}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[C]{\resizebox{\linewidth}{!}{\fontsize{6.2}{7}\selectfont \copyright{} 2026 David Szabolcsi (ORCID: 0009-0005-6300-074X) · License: CC BY-NC 4.0 International — Commercial use only with the author's permission.}}\fancyhead[R]{\scriptsize\thepage}
+\newcommand{\gh}{\hat\gamma}
+\newcommand{\qo}{\textquotedblleft}\newcommand{\qc}{\textquotedblright{}}
+\begin{document}
+
+{\Large\bfseries Pre-registered prediction of the PPN parameter $\gamma$ for BepiColombo MORE: the long-range TAL H-noV branch (revision r2)}\\[2pt]
+{\small Pre-registration r2 · 2026-12-13 (UTC) · research computation, not peer reviewed · nothing uploaded at the time of writing}\\
+{\small Author: David Szabolcsi (ORCID: 0009-0005-6300-074X)}
+
+\medskip
+\noindent\fbox{\parbox{0.975\linewidth}{\small
+\textbf{Revision note (r1 $\to$ r2).} r1 used a \emph{conditional} Brans--Dicke placeholder for the strong-field cap: $1-\gamma\le 7.14\times10^{-6}$, taken from PSR J0337+1715 ($\omega_{\rm BD}>140\,000$) under the assumption that TAL neutron stars behave like Brans--Dicke stars. Step A (TAL neutron-star scalar sensitivity and the joint 6-pulsar bound, same date) derived TAL's own neutron-star sensitivities for 6 equations of state and combined 6 published pulsar systems. r2 replaces the placeholder with these derived caps: standard $1-\gamma\le 7.48\times10^{-6}$ (all 6 EOS) and conservative $1-\gamma\le 1.28\times10^{-5}$. The standard cap is $1.047\times$ the placeholder ($0.963\times$ without H4), so the derivation confirms the placeholder in size but rests it on TAL's own strong-field calculation. The sign prediction, the Cassini cap, the 4 outcomes, the citations and the validity limits are unchanged from r1.
+\textbf{Prediction (r2):} $\gamma<1$ strictly; $0<1-\gamma\le 2.5\times10^{-5}$ (unconditional, Cassini); $0<1-\gamma\le 7.48\times10^{-6}$ (TAL 6-pulsar standard) and $\le 1.28\times10^{-5}$ (TAL 6-pulsar conservative, the robust upper ceiling).
+\textbf{Honest status:} r1 was prepared before the author knew any MORE $\gamma$ estimate; Step A, and therefore r2, was computed afterwards on the same day, still before any published MORE $\gamma$ result is known to the author. The date is the preparation date; the binding public timestamp is the deposit date at the repository chosen by the author. Web searches on 2026-12-13 found no published MORE $\gamma$ estimate. Cruise-phase solar-conjunction tracking since 2021 exists in the MORE archive and is not accessible to the author; the orbital science phase starts in April 2027 (ESA).}}
+
+\section*{1. Convention and the exact TAL map}
+On the long-range H-noV branch (no bare mass, no $\xi R$ term) the TAL scalar is the Damour--Esposito-F\`arese theory with
+\begin{equation}
+\alpha_0=-\sqrt{\alpha_Y/4\pi},\qquad \beta_0=0,\qquad \zeta=\frac{\alpha_Y}{4\pi+\alpha_Y},\qquad 1-\gamma=2\zeta=\frac{2\alpha_Y}{\alpha_Y+4\pi},\qquad \lambda=\frac{c}{\sqrt{\alpha_Y\,G\,\rho}},
+\end{equation}
+equivalently Jordan--Fierz--Brans--Dicke with $\omega_{\rm BD}=1/(2\zeta)-2$; $\alpha=\alpha_Y/4\pi$ in $V=-\frac{Gm_1m_2}{r}(1+\alpha e^{-r/\lambda})$. SI units; $G$, $c$ CODATA 2018. The Cassini one-sided $2\sigma$ reading $b=2\times2.3\times10^{-5}-2.1\times10^{-5}=2.5\times10^{-5}$ gives $\alpha_Y^*=1.5708159619944213\times10^{-4}$ (as in r1).
+\begin{center}\small\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+medium & $\rho$ [kg\,m$^{-3}$] & $\lambda_{\min}$ (Cassini) [m] & $\lambda_{\min}$ (6-pulsar std) [m] & $\lambda_{\min}$ (6-pulsar cons.) [m]\\\midrule
+Earth (mean) & $5.513\times10^{3}$ & $3.94\times10^{13}$ & $7.21\times10^{13}$ & $5.52\times10^{13}$\\
+laboratory granite & $2.700\times10^{3}$ & $5.63\times10^{13}$ & $1.03\times10^{14}$ & $7.88\times10^{13}$\\
+Sun (mean) & $1.410\times10^{3}$ & $7.80\times10^{13}$ & $1.43\times10^{14}$ & $1.09\times10^{14}$\\
+interplanetary, 1 AU & $8.363\times10^{-21}$ & $3.20\times10^{25}$ & $5.85\times10^{25}$ & $4.48\times10^{25}$\\
+\bottomrule\end{tabular}\end{center}
+{\small Table 1. H-noV range at each cap ($1\,\mathrm{AU}=1.496\times10^{11}$ m). $\lambda\gg1$ AU everywhere, so Solar-System light bending probes the long-range limit, under the r2 operational assumption ($e^{-\phi}\approx1$, homogeneous density), not for a variable-density screened solution.}
+
+\section*{2. Caps on $1-\gamma$ (Step A cross-reference)}
+\begin{center}\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llrrrr@{}}\toprule
+cap & EOS & $1-\gamma\le$ & $\alpha_Y\le$ & $\omega_{\rm BD}\ge$ & $\div$ r1 placeholder\\\midrule
+Cassini $2\sigma$ (unconditional) & -- & $2.50\times10^{-5}$ & $1.57\times10^{-4}$ & $4.000\times10^{4}$ & $3.500$\\
+r1 placeholder (conditional Brans--Dicke) & -- & $7.14\times10^{-6}$ & $4.49\times10^{-5}$ & $1.400\times10^{5}$ & $1.000$\\
+6-pulsar standard, $\Delta\chi^2=2.71$, all 6 EOS & H4 & $7.48\times10^{-6}$ & $4.70\times10^{-5}$ & $1.337\times10^{5}$ & $1.047$\\
+6-pulsar standard, $\Delta\chi^2=2.71$, without H4 & T2 & $6.88\times10^{-6}$ & $4.32\times10^{-5}$ & $1.454\times10^{5}$ & $0.963$\\
+6-pulsar standard, $\Delta\chi^2=3.84$, all 6 EOS & H4 & $9.41\times10^{-6}$ & $5.91\times10^{-5}$ & $1.063\times10^{5}$ & $1.317$\\
+6-pulsar standard, $\Delta\chi^2=3.84$, without H4 & T2 & $8.66\times10^{-6}$ & $5.44\times10^{-5}$ & $1.155\times10^{5}$ & $1.213$\\
+6-pulsar conservative C3.84, all 6 EOS & H4 & $1.28\times10^{-5}$ & $8.03\times10^{-5}$ & $7.827\times10^{4}$ & $1.789$\\
+6-pulsar conservative C3.84, without H4 & T2 & $1.18\times10^{-5}$ & $7.42\times10^{-5}$ & $8.466\times10^{4}$ & $1.654$\\
+\bottomrule\end{tabular}\end{center}
+{\small Table 2. Caps used in r2. The 6-pulsar caps are read from Step A (\texttt{inputs/tal\_pulsar\_numbers.json}, \texttt{joint\_EOS\_robust}) and checked against \texttt{inputs/pulsar\_bounds\_summary.csv}; \qo EOS\qc{} is the weakest equation of state for that cap. Standard = profile likelihood with the physical boundary $\alpha_Y\ge0$; conservative C3.84 = $\max(\hat\zeta,0)+1.96\,\sigma_\zeta$ with masses at $-1\sigma$ and white-dwarf sensitivities at their upper values, i.e.\ no credit for the favourable sign of the J0337+1715 best fit. EOS span of the standard $\Delta\chi^2=2.71$ cap: $5.62\times10^{-6}$ (APR4) to $7.48\times10^{-6}$ (H4).}
+
+The standard cap ($7.48\times10^{-6}$) benefits from the favourable sign of the J0337+1715 measurement, $\Delta=(+0.5\pm1.8)\times10^{-6}$, which lies on the side opposite to a scalar signal. The conservative cap ($1.28\times10^{-5}$) removes that credit and is therefore the robust upper ceiling used in the outcome labels below.
+
+\section*{3. Pre-registered prediction (H-noV branch, r2)}
+\begin{enumerate}[label=\textbf{P\arabic*.}]
+\item \textbf{Sign:} $\gamma<1$ strictly.
+\item \textbf{Size, unconditional (Cassini $2\sigma$):} $0<1-\gamma\le 2.5\times10^{-5}$, i.e.\ $\alpha_Y\le1.571\times10^{-4}$.
+\item \textbf{Size, TAL 6-pulsar standard ($\Delta\chi^2=2.71$):} $0<1-\gamma\le 7.48\times10^{-6}$ (all 6 EOS; $6.88\times10^{-6}$ without H4).
+\item \textbf{Size, TAL 6-pulsar conservative (C3.84), robust ceiling:} $0<1-\gamma\le 1.28\times10^{-5}$ (all 6 EOS; $1.18\times10^{-5}$ without H4).
+\end{enumerate}
+
+\section*{4. Falsification and decision protocol}
+Let $\gh\pm\sigma_\gamma$ be the first $\gamma$ result published by the BepiColombo MORE team ($\sigma_\gamma$ as reported; if only a 95\% half-width is given, $\sigma_\gamma=$ half-width$/1.96$). Put $d=1-\gh$. Boundaries are inclusive; the point estimate is compared; later results are updates and do not reclassify the first one.
+\begin{center}\small\renewcommand{\arraystretch}{1.08}
+\begin{tabularx}{\linewidth}{@{}c>{\raggedright}p{40mm}X@{}}\toprule
+\# & condition & reading\\\midrule
+1 & $3\sigma_\gamma\le d\le 2.5\times10^{-5}$ & Positive support for the TAL H-noV sign and range; only a necessary consistency pass, since $\gamma<1$ is shared with massless Brans--Dicke and other scalar--tensor theories. Label: (a) $d\le 7.48\times10^{-6}$: pulsar-compatible; (b) $7.48\times10^{-6}<d\le 1.28\times10^{-5}$: between the standard and conservative 6-pulsar caps; (c) $d>1.28\times10^{-5}$: above the conservative 6-pulsar cap, in tension with the Step A bound.\\
+2 & $\gh-1\ge3\sigma_\gamma$ & Wrong-sign falsification of the attractive long-range scalar H-noV branch.\\
+3 & $|\gh-1|<3\sigma_\gamma$ & Null result: no detection, TAL not falsified. Tighter limit $\alpha_Y\le4\pi b/(2-b)$, $b=(1-\gh)+2\sigma_\gamma$ (r1 Cassini rule).\\
+4 & $d\ge3\sigma_\gamma$ and $d>2.5\times10^{-5}$ & Right sign but size above the Cassini cap (kept so that the four cases are exhaustive): not producible by the long-range H-noV coupling; no TAL claim.\\\bottomrule
+\end{tabularx}\end{center}
+{\small Table 3. Pre-registered outcomes, r2. Outcome 1 exists only for $\sigma_\gamma\le8.33\times10^{-6}$; its pulsar-compatible label (a) only for $\sigma_\gamma\le2.49\times10^{-6}$.}
+
+\begin{center}\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrrr@{}}\toprule
+key & $\sigma_\gamma$ & $3\sigma_\gamma$ & Cassini cap & cons.\ (all) & cons.\ (no H4) & std (all) & std (no H4)\\\midrule
+DMC20 & $1.0\times10^{-6}$ & $3.0\times10^{-6}$ & 25.00 & 12.78 & 11.81 & 7.48 & 6.88\\
+I21 & $1.2\times10^{-6}$ & $3.6\times10^{-6}$ & 20.83 & 10.65 & 9.84 & 6.23 & 5.73\\
+M02 & $2.0\times10^{-6}$ & $6.0\times10^{-6}$ & 12.50 & 6.39 & 5.91 & 3.74 & 3.44\\
+I17a & $2.5\times10^{-6}$ & $7.5\times10^{-6}$ & 10.00 & 5.11 & 4.72 & 2.99 & 2.75\\
+dS21 lo & $6.0\times10^{-6}$ & $1.8\times10^{-5}$ & 4.17 & 2.13 & 1.97 & 1.25 & 1.15\\
+I17b & $6.2\times10^{-6}$ & $1.9\times10^{-5}$ & 4.03 & 2.06 & 1.91 & 1.21 & 1.11\\
+dS21 hi & $1.3\times10^{-5}$ & $3.9\times10^{-5}$ & 1.92 & 0.98 & 0.91 & 0.58 & 0.53\\
+\bottomrule\end{tabular}\end{center}
+{\small Table 4. Projected MORE S/N = cap on $1-\gamma$ divided by $\sigma_\gamma$, for the published simulated $\sigma_\gamma$ (illustration; the protocol uses the reported $\sigma_\gamma$). Keys: DMC20 = De Marchi \& Cascioli 2020 ($1.0\times10^{-6}$); I21 = Iess et al.\ 2021 ($1.2\times10^{-6}$); M02 = Milani et al.\ 2002 ($2.0\times10^{-6}$); I17a/I17b = Imperi \& Iess 2017 ($2.5\times10^{-6}$ / $6.2\times10^{-6}$); dS21 = di Stefano et al.\ 2021 ($6$--$13\times10^{-6}$). At the standard cap, S/N $\ge3$ only for $\sigma_\gamma\lesssim2.5\times10^{-6}$.}
+
+\begin{center}\includegraphics[width=0.97\linewidth]{fig_bepicolombo_prereg_r2.png}\end{center}
+{\small \textbf{Fig.\,1.} A: $\gamma-1$ number line with the Cassini cap, the TAL 6-pulsar conservative cap, the standard cap with its EOS band, the r1 placeholder, Cassini 2003 and two MORE projections drawn on GR for scale. B: projected S/N at each cap versus the published MORE $\sigma_\gamma$ projections.}
+
+\section*{5. Validity limits, distinguishability and sources}
+\begin{itemize}
+\item Conditional on the r2 operational long-range PPN assumption; no present detection is claimed (Cassini is $+0.91\sigma$ on the $\gamma>1$ side); TAL is not claimed to be true.
+\item The 6-pulsar caps inherit the Step A assumptions: Gaussian independent likelihoods, leading-order dipole formula, published GR-based masses, six EOSs rather than an EOS posterior, H4 kept as the stiff extreme; the bounds hold on the H-noV branch where the scalar is effectively massless for all six systems.
+\item $\gamma<1$ cannot separate TAL H-noV from a massless Brans--Dicke scalar with the same $1-\gamma$; the TAL-specific content is the density-set range $\lambda$.
+\item The MORE $\sigma_\gamma$ values are published simulations, not measurements.
+\item Sources: Bertotti, Iess \& Tortora, Nature \textbf{425}, 374--376 (2003), doi:10.1038/nature01997; Voisin et al., A\&A \textbf{638}, A24 (2020), doi:10.1051/0004-6361/202038104; Milani et al., PRD \textbf{66}, 082001 (2002), doi:10.1103/PhysRevD.66.082001; De Marchi \& Cascioli, CQG \textbf{37}, 095007 (2020), doi:10.1088/1361-6382/ab6ae0; Iess et al., SSR \textbf{217}, 21 (2021), doi:10.1007/s11214-021-00800-3; Imperi \& Iess, CQG \textbf{34}, 075002 (2017), doi:10.1088/1361-6382/aa606d; di Stefano, Cappuccio \& Iess, CQG \textbf{38}, 055002 (2021), doi:10.1088/1361-6382/abd301; Step A pulsar inputs: Freire et al.\ 2012 (MNRAS 423, 3328), Antoniadis et al.\ 2013 (Science 340, 1233232), Guo et al.\ 2021 (A\&A 654, A16), Liu et al.\ 2020 (MNRAS 499, 2276), Kramer et al.\ 2021 (PRX 11, 041050); ESA BepiColombo arrival pages (21 Nov and 10 Dec 2026); r2 exclusion-map package doi:10.5281/zenodo.23964973. Files: \texttt{bepicolombo\_prereg\_r2.py} (\texttt{--check}: byte-by-byte), \texttt{inputs/}, \texttt{build\_docs\_r2.py}, \texttt{SHA256SUMS}.
+\end{itemize}
+
+\end{document}
