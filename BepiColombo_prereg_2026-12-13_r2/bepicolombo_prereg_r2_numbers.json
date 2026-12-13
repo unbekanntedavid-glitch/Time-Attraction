@@ -1,0 +1,449 @@
+{
+ "caps_6pulsar": {
+  "cons_C384_all": {
+   "alpha0_sq": 6.388131865489985e-06,
+   "alphaY": 8.027563255514479e-05,
+   "eos": "H4",
+   "key": "cons_C384_all",
+   "omegaBD_min": 78268.64384300736,
+   "one_minus_gamma": 1.277618211504388e-05,
+   "zeta": 6.38809105752194e-06
+  },
+  "cons_C384_noH4": {
+   "alpha0_sq": 5.905757313310467e-06,
+   "alphaY": 7.421393515752144e-05,
+   "eos": "T2",
+   "key": "cons_C384_noH4",
+   "omegaBD_min": 84661.64707397373,
+   "one_minus_gamma": 1.1811444871094006e-05,
+   "zeta": 5.905722435547003e-06
+  },
+  "std_R271_all": {
+   "alpha0_sq": 3.7396568032521944e-06,
+   "alphaY": 4.699391336017673e-05,
+   "eos": "H4",
+   "key": "std_R271_all",
+   "omegaBD_min": 133700.60859059976,
+   "one_minus_gamma": 7.479285636542974e-06,
+   "zeta": 3.739642818271487e-06
+  },
+  "std_R271_noH4": {
+   "alpha0_sq": 3.4386185862122595e-06,
+   "alphaY": 4.321095555576702e-05,
+   "eos": "T2",
+   "key": "std_R271_noH4",
+   "omegaBD_min": 145405.7289392133,
+   "one_minus_gamma": 6.877213524310274e-06,
+   "zeta": 3.438606762155137e-06
+  },
+  "std_R384_all": {
+   "alpha0_sq": 4.7048803062626615e-06,
+   "alphaY": 5.912326962469629e-05,
+   "eos": "H4",
+   "key": "std_R384_all",
+   "omegaBD_min": 106271.12915370037,
+   "one_minus_gamma": 9.409716340936222e-06,
+   "zeta": 4.704858170468111e-06
+  },
+  "std_R384_noH4": {
+   "alpha0_sq": 4.330332253667177e-06,
+   "alphaY": 5.441655998289495e-05,
+   "eos": "T2",
+   "key": "std_R384_noH4",
+   "omegaBD_min": 115463.0811707799,
+   "one_minus_gamma": 8.660627003941902e-06,
+   "zeta": 4.330313501970951e-06
+  }
+ },
+ "cassini": {
+  "alphaY_cap": 0.00015708159619944213,
+  "b_2sigma": 2.5e-05,
+  "gamma_minus_1": 2.1e-05,
+  "sigma": 2.3e-05,
+  "sigma_units_from_GR": 0.9130434782608695
+ },
+ "comparison": {
+  "cons_C384_all": {
+   "ratio_to_cassini": 0.5110472846017552,
+   "ratio_to_r1_placeholder": 1.7886910484703733
+  },
+  "cons_C384_noH4": {
+   "ratio_to_cassini": 0.4724577948437602,
+   "ratio_to_r1_placeholder": 1.6536259048429032
+  },
+  "std_R271_all": {
+   "ratio_to_cassini": 0.29917142546171893,
+   "ratio_to_r1_placeholder": 1.0471149476872894
+  },
+  "std_R271_noH4": {
+   "ratio_to_cassini": 0.2750885409724109,
+   "ratio_to_r1_placeholder": 0.962823647830487
+  },
+  "std_R384_all": {
+   "ratio_to_cassini": 0.3763886536374489,
+   "ratio_to_r1_placeholder": 1.317379107163753
+  },
+  "std_R384_noH4": {
+   "ratio_to_cassini": 0.34642508015767604,
+   "ratio_to_r1_placeholder": 1.2125051018058741
+  }
+ },
+ "constants": {
+  "AU_m": 149597870700.0,
+  "G_m3_kg-1_s-2": 6.6743e-11,
+  "c_m_s-1": 299792458.0
+ },
+ "csv_crosscheck": {
+  "joint_rows": 12,
+  "max_rel_dev": 2.9497926323784895e-10,
+  "values_compared": 60
+ },
+ "date_utc": "2026-12-13",
+ "decision_rule": {
+  "outcome1_window_exists_if": {
+   "pulsar_compatible_sigma_gamma_max": 2.4930952121809914e-06,
+   "vs_cassini_cap_sigma_gamma_max": 8.333333333333334e-06
+  },
+  "primary_caps": {
+   "cassini_unconditional": 2.5e-05,
+   "six_pulsar_conservative_all_EOS": 1.277618211504388e-05,
+   "six_pulsar_standard_all_EOS": 7.479285636542974e-06
+  }
+ },
+ "decision_rule_selftests": [
+  {
+   "case": "inside_std",
+   "gamma_hat": 0.999994,
+   "label": "pulsar-compatible (at or below the standard 6-pulsar cap)",
+   "note": "gamma < 1 at >= 3 sigma inside the Cassini-allowed interval",
+   "outcome": 1,
+   "sigma_gamma": 2e-06
+  },
+  {
+   "case": "std_edge",
+   "gamma_hat": 0.9999925207143635,
+   "label": "pulsar-compatible (at or below the standard 6-pulsar cap)",
+   "note": "gamma < 1 at >= 3 sigma inside the Cassini-allowed interval",
+   "outcome": 1,
+   "sigma_gamma": 2e-06
+  },
+  {
+   "case": "between_std_cons",
+   "gamma_hat": 0.99999,
+   "label": "between the standard and the conservative 6-pulsar caps",
+   "note": "gamma < 1 at >= 3 sigma inside the Cassini-allowed interval",
+   "outcome": 1,
+   "sigma_gamma": 2e-06
+  },
+  {
+   "case": "cons_edge",
+   "gamma_hat": 0.999987223817885,
+   "label": "between the standard and the conservative 6-pulsar caps",
+   "note": "gamma < 1 at >= 3 sigma inside the Cassini-allowed interval",
+   "outcome": 1,
+   "sigma_gamma": 2e-06
+  },
+  {
+   "case": "above_cons_below_cassini",
+   "gamma_hat": 0.99998,
+   "label": "above the conservative 6-pulsar cap: in tension with the Step A 6-pulsar bound",
+   "note": "gamma < 1 at >= 3 sigma inside the Cassini-allowed interval",
+   "outcome": 1,
+   "sigma_gamma": 2e-06
+  },
+  {
+   "case": "cassini_edge",
+   "gamma_hat": 0.999975,
+   "label": "above the conservative 6-pulsar cap: in tension with the Step A 6-pulsar bound",
+   "note": "gamma < 1 at >= 3 sigma inside the Cassini-allowed interval",
+   "outcome": 1,
+   "sigma_gamma": 2e-06
+  },
+  {
+   "case": "above_cassini",
+   "gamma_hat": 0.99996,
+   "label": "above Cassini cap",
+   "note": "right sign at >= 3 sigma but 1 - gamma_hat above the Cassini cap: not producible by the long-range H-noV coupling; no TAL claim",
+   "outcome": 4,
+   "sigma_gamma": 2e-06
+  },
+  {
+   "case": "exactly_3sigma",
+   "gamma_hat": 0.999994,
+   "label": "pulsar-compatible (at or below the standard 6-pulsar cap)",
+   "note": "gamma < 1 at >= 3 sigma inside the Cassini-allowed interval",
+   "outcome": 1,
+   "sigma_gamma": 2e-06
+  },
+  {
+   "case": "just_below_3sigma",
+   "gamma_hat": 0.999994001,
+   "label": "null",
+   "note": "no detection; TAL not falsified; upper limit alpha_Y <= 4 pi b/(2 - b), b = (1 - gamma_hat) + 2 sigma_gamma",
+   "outcome": 3,
+   "sigma_gamma": 2e-06
+  },
+  {
+   "case": "null",
+   "gamma_hat": 1.0,
+   "label": "null",
+   "note": "no detection; TAL not falsified; upper limit alpha_Y <= 4 pi b/(2 - b), b = (1 - gamma_hat) + 2 sigma_gamma",
+   "outcome": 3,
+   "sigma_gamma": 2e-06
+  },
+  {
+   "case": "positive_2sigma",
+   "gamma_hat": 1.000004,
+   "label": "null",
+   "note": "no detection; TAL not falsified; upper limit alpha_Y <= 4 pi b/(2 - b), b = (1 - gamma_hat) + 2 sigma_gamma",
+   "outcome": 3,
+   "sigma_gamma": 2e-06
+  },
+  {
+   "case": "wrong_sign_3sigma",
+   "gamma_hat": 1.000006,
+   "label": "wrong sign",
+   "note": "gamma_hat > 1 at >= 3 sigma: attractive long-range scalar H-noV branch falsified",
+   "outcome": 2,
+   "sigma_gamma": 2e-06
+  },
+  {
+   "case": "wrong_sign_large",
+   "gamma_hat": 1.00004,
+   "label": "wrong sign",
+   "note": "gamma_hat > 1 at >= 3 sigma: attractive long-range scalar H-noV branch falsified",
+   "outcome": 2,
+   "sigma_gamma": 2e-06
+  }
+ ],
+ "eos_span_std_R271": {
+  "by_eos": {
+   "APR4": 5.619988775648183e-06,
+   "H4": 7.479285636542974e-06,
+   "MPA1": 6.6548792505981335e-06,
+   "SLy": 5.767134941777713e-06,
+   "T1": 5.76610255700451e-06,
+   "T2": 6.877213524310274e-06
+  },
+  "highest": 7.479285636542974e-06,
+  "highest_eos": "H4",
+  "lowest": 5.619988775648183e-06,
+  "lowest_eos": "APR4"
+ },
+ "inputs": {
+  "pulsar_bounds_summary.csv": "941e5f5a6b91268d001aa14515f2a4f48a4cbb5549b0f40e186c1f8e87a288e3",
+  "tal_pulsar_numbers.json": "d4b51d5df1e7169c69f531cfed5cf4bc9ea0d2aa801c6c2e1ebb651107a110c0"
+ },
+ "mapping": {
+  "alpha0": "-sqrt(alpha_Y/(4 pi))",
+  "alphaY_from_b": "4 pi b/(2 - b)",
+  "assumption": "r2 operational long-range PPN assumption exp(-phi) ~ 1, homogeneous density estimate",
+  "beta0": 0.0,
+  "omega_BD": "1/(2 zeta) - 2",
+  "one_minus_gamma": "2 zeta = 2 alpha_Y/(alpha_Y + 4 pi)",
+  "range": "lambda = c/sqrt(alpha_Y G rho)",
+  "zeta": "alpha_Y/(4 pi + alpha_Y) = alpha_0^2/(1 + alpha_0^2)"
+ },
+ "null_limits": [
+  {
+   "id": "DMC2020",
+   "improvement_vs_cassini": 12.500143751796896,
+   "improvement_vs_cons_C384_all": 6.38812547735812,
+   "improvement_vs_std_R271_all": 3.739653063595391,
+   "lambda_min_earth_m": 139412712820139.02,
+   "null_alphaY_upper_exact": 1.2566383180742352e-05,
+   "null_b_at_gamma_hat_1": 2e-06,
+   "sigma_gamma": 1e-06
+  },
+  {
+   "id": "IESS2021",
+   "improvement_vs_cassini": 10.416784376471371,
+   "improvement_vs_cons_C384_all": 5.323436833109788,
+   "improvement_vs_std_R271_all": 3.116376929720025,
+   "lambda_min_earth_m": 127265799964371.69,
+   "null_alphaY_upper_exact": 1.5079662832826407e-05,
+   "null_b_at_gamma_hat_1": 2.4e-06,
+   "sigma_gamma": 1.2e-06
+  },
+  {
+   "id": "MIL2002",
+   "improvement_vs_cassini": 6.250065625820323,
+   "improvement_vs_cons_C384_all": 3.1940595446131277,
+   "improvement_vs_std_R271_all": 1.869824661969294,
+   "lambda_min_earth_m": 98579625328834.1,
+   "null_alphaY_upper_exact": 2.513279149430133e-05,
+   "null_b_at_gamma_hat_1": 4e-06,
+   "sigma_gamma": 2e-06
+  },
+  {
+   "id": "IMP2017_ALL",
+   "improvement_vs_cassini": 5.000050000625007,
+   "improvement_vs_cons_C384_all": 2.5552463580641285,
+   "improvement_vs_std_R271_all": 1.4958589816440742,
+   "lambda_min_earth_m": 88172275329572.05,
+   "null_alphaY_upper_exact": 3.1416005075910624e-05,
+   "null_b_at_gamma_hat_1": 5e-06,
+   "sigma_gamma": 2.5e-06
+  },
+  {
+   "id": "DIS2021_LO",
+   "improvement_vs_cassini": 2.083346875169273,
+   "improvement_vs_cons_C384_all": 1.0646822561164655,
+   "improvement_vs_std_R271_all": 0.6232723942185625,
+   "lambda_min_earth_m": 56914859389926.88,
+   "null_alphaY_upper_exact": 7.53986760782115e-05,
+   "null_b_at_gamma_hat_1": 1.2e-05,
+   "sigma_gamma": 6e-06
+  },
+  {
+   "id": "IMP2017_ONE",
+   "improvement_vs_cassini": 2.01614173402974,
+   "improvement_vs_cons_C384_all": 1.030337461140713,
+   "improvement_vs_std_R271_all": 0.6031667124806475,
+   "lambda_min_earth_m": 55989347242918.28,
+   "null_alphaY_upper_exact": 7.791198086330821e-05,
+   "null_b_at_gamma_hat_1": 1.24e-05,
+   "sigma_gamma": 6.2e-06
+  },
+  {
+   "id": "DIS2021_HI",
+   "improvement_vs_cassini": 0.961537980763221,
+   "improvement_vs_cons_C384_all": 0.4913883707519795,
+   "improvement_vs_std_R271_all": 0.2876621682856732,
+   "lambda_min_earth_m": 38665897581105.84,
+   "null_alphaY_upper_exact": 0.00016336494173091175,
+   "null_b_at_gamma_hat_1": 2.6e-05,
+   "sigma_gamma": 1.3e-05
+  }
+ ],
+ "package": "TAL H-noV BepiColombo PPN gamma pre-registration r2",
+ "r1_placeholder": {
+  "definition": "conditional Brans-Dicke-like cap from PSR J0337+1715 (Voisin+2020, omega_BD > 140000), r1",
+  "one_minus_gamma": 7.142755103498521e-06
+ },
+ "ranges": [
+  {
+   "id": "earth_mean",
+   "label": "Earth (mean)",
+   "lambda_min_cassini_AU": 263.5842537654715,
+   "lambda_min_cassini_m": 39431643113362.99,
+   "lambda_min_cons_AU": 368.71452560887184,
+   "lambda_min_cons_m": 55158907927247.85,
+   "lambda_min_std_AU": 481.9048635354285,
+   "lambda_min_std_m": 72091941464874.17,
+   "rho_kg_m3": 5513.414289732336
+  },
+  {
+   "id": "lab_granite",
+   "label": "laboratory granite",
+   "lambda_min_cassini_AU": 376.6586054266562,
+   "lambda_min_cassini_m": 56347325352659.234,
+   "lambda_min_cons_AU": 526.8884504002244,
+   "lambda_min_cons_m": 78821390276296.14,
+   "lambda_min_std_AU": 688.6360291046914,
+   "lambda_min_std_m": 103018483641365.06,
+   "rho_kg_m3": 2700.0
+  },
+  {
+   "id": "sun_mean",
+   "label": "Sun (mean)",
+   "lambda_min_cassini_AU": 521.259677131245,
+   "lambda_min_cassini_m": 77979337780603.73,
+   "lambda_min_cons_AU": 729.1634907125003,
+   "lambda_min_cons_m": 109081305602769.28,
+   "lambda_min_std_AU": 953.0067520572053,
+   "lambda_min_std_m": 142567780870480.75,
+   "rho_kg_m3": 1409.7798243075254
+  },
+  {
+   "id": "interplanetary_1AU",
+   "label": "interplanetary, 1 AU",
+   "lambda_min_cassini_AU": 214017224605287.66,
+   "lambda_min_cassini_m": 3.201652109407468e+25,
+   "lambda_min_cons_AU": 299377744744489.25,
+   "lambda_min_cons_m": 4.478627314874371e+25,
+   "lambda_min_std_AU": 391282635226796.4,
+   "lambda_min_std_m": 5.853504907181355e+25,
+   "rho_kg_m3": 8.363e-21
+  }
+ ],
+ "sigma_scenarios_SN": [
+  {
+   "SN_cassini": 25.000000000000004,
+   "SN_cons_C384_all": 12.77618211504388,
+   "SN_cons_C384_noH4": 11.811444871094007,
+   "SN_std_R271_all": 7.479285636542975,
+   "SN_std_R271_noH4": 6.877213524310274,
+   "id": "DMC2020",
+   "sigma_gamma": 1e-06,
+   "source": "De Marchi & Cascioli 2020, CQG 37, 095007, Table 3 (BepiColombo, 2 yr, formal covariance)",
+   "three_sigma": 3e-06
+  },
+  {
+   "SN_cassini": 20.833333333333336,
+   "SN_cons_C384_all": 10.646818429203234,
+   "SN_cons_C384_noH4": 9.842870725911672,
+   "SN_std_R271_all": 6.232738030452479,
+   "SN_std_R271_noH4": 5.731011270258562,
+   "id": "IESS2021",
+   "sigma_gamma": 1.2e-06,
+   "source": "Iess et al. 2021, SSR 217, 21 (hermean phase, quoting Imperi+2018 and De Marchi & Cascioli 2020)",
+   "three_sigma": 3.6e-06
+  },
+  {
+   "SN_cassini": 12.500000000000002,
+   "SN_cons_C384_all": 6.38809105752194,
+   "SN_cons_C384_noH4": 5.905722435547004,
+   "SN_std_R271_all": 3.7396428182714874,
+   "SN_std_R271_noH4": 3.438606762155137,
+   "id": "MIL2002",
+   "sigma_gamma": 2e-06,
+   "source": "Milani et al. 2002, PRD 66, 082001 (realistic accuracy, dedicated superior-conjunction experiment)",
+   "three_sigma": 6e-06
+  },
+  {
+   "SN_cassini": 10.0,
+   "SN_cons_C384_all": 5.110472846017552,
+   "SN_cons_C384_noH4": 4.724577948437602,
+   "SN_std_R271_all": 2.9917142546171895,
+   "SN_std_R271_noH4": 2.750885409724109,
+   "id": "IMP2017_ALL",
+   "sigma_gamma": 2.5e-06,
+   "source": "Imperi & Iess 2017, CQG 34, 075002 (all cruise conjunctions combined)",
+   "three_sigma": 7.500000000000001e-06
+  },
+  {
+   "SN_cassini": 4.166666666666667,
+   "SN_cons_C384_all": 2.1293636858406466,
+   "SN_cons_C384_noH4": 1.9685741451823344,
+   "SN_std_R271_all": 1.2465476060904956,
+   "SN_std_R271_noH4": 1.1462022540517123,
+   "id": "DIS2021_LO",
+   "sigma_gamma": 6e-06,
+   "source": "di Stefano, Cappuccio & Iess 2021, CQG 38, 055002 (lower end of 6-13e-6, solar-irradiance noise)",
+   "three_sigma": 1.8e-05
+  },
+  {
+   "SN_cassini": 4.032258064516129,
+   "SN_cons_C384_all": 2.060674534684497,
+   "SN_cons_C384_noH4": 1.905071753402259,
+   "SN_std_R271_all": 1.2063363929908022,
+   "SN_std_R271_noH4": 1.1092279877919797,
+   "id": "IMP2017_ONE",
+   "sigma_gamma": 6.2e-06,
+   "source": "Imperi & Iess 2017, CQG 34, 075002 (single conjunction, July 2022)",
+   "three_sigma": 1.8599999999999998e-05
+  },
+  {
+   "SN_cassini": 1.9230769230769234,
+   "SN_cons_C384_all": 0.98278323961876,
+   "SN_cons_C384_noH4": 0.9085726823918466,
+   "SN_std_R271_all": 0.5753296643494595,
+   "SN_std_R271_noH4": 0.5290164249469441,
+   "id": "DIS2021_HI",
+   "sigma_gamma": 1.3e-05,
+   "source": "di Stefano, Cappuccio & Iess 2021, CQG 38, 055002 (upper end of 6-13e-6, solar-irradiance noise)",
+   "three_sigma": 3.9e-05
+  }
+ ]
+}

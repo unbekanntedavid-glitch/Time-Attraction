@@ -1,0 +1,16 @@
+Unchanged input copies for the r2 BepiColombo pre-registration package (copied 2026-12-13)
+
+file in this folder                     source path (delivered Step A package)                                   SHA-256
+inputs/tal_pulsar_numbers.json          /workspace/tal_pulsar_sensitivity_2026-12-13/tal_pulsar_numbers.json     d4b51d5df1e7169c69f531cfed5cf4bc9ea0d2aa801c6c2e1ebb651107a110c0
+inputs/pulsar_bounds_summary.csv        /workspace/tal_pulsar_sensitivity_2026-12-13/pulsar_bounds_summary.csv   941e5f5a6b91268d001aa14515f2a4f48a4cbb5549b0f40e186c1f8e87a288e3
+
+Step A package ZIP: /workspace/tal_pulsar_sensitivity_2026-12-13/TAL_pulzar_erzekenyseg_2026-12-13_EN_HU.zip
+Step A ZIP SHA-256: 3bb6dd7b526c4c59acc460c285b5b835cbcd54d56368f6930ba9afab8996b275
+
+Both copies are byte-identical to the source files (checked with cmp when copied). bepicolombo_prereg_r2.py reads
+inputs/tal_pulsar_numbers.json for every Step A number and checks the joint rows of inputs/pulsar_bounds_summary.csv
+against it. Step A derived the neutron-star scalar sensitivity of TAL and the joint 95 % bound from 6 published pulsar
+systems (PSR J0337+1715, J0737-3039A/B, J1738+0333, J0348+0432, J2222-0137, J1909-3744) for 6 equations of state
+(SLy, APR4, T1, T2, MPA1, H4). The r1 package (tal_bepicolombo_prereg_2026-12-13) is not copied here; r1 used the
+conditional Brans-Dicke placeholder 1 - gamma <= 7.142755103498521e-06, which Step A stored as
+bepicolombo.conditional_BD_cap in tal_pulsar_numbers.json.
