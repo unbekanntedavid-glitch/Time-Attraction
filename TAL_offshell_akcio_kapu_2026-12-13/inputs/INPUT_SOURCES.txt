@@ -1,0 +1,36 @@
+Input files (byte-identical copies, read-only sources; SHA-256 below):
+
+inputs/r2/tal_vs_bd_numbers.json
+  sha256 fb40a21caa30f99f083b98132c9a7e5c4c67d6631b0e38e5b9f79ab68f846b43
+  from: tal_vs_bd_separation_2026-12-13_r2/tal_vs_bd_numbers.json
+  used for: r2 numbers: alpha_Y benchmark, 6-pulsar caps, MORE sigma_gamma
+inputs/r2/part1_action_audit.json
+  sha256 7d94601a75ee46578a9c0f9c34e0b330d6cd1444db37b9833285ac305b37fb3f
+  from: tal_vs_bd_separation_2026-12-13_r2/part1_action_audit.json
+  used for: r2 action audit (alpha0(alpha_Y), 1-gamma)
+inputs/code/eosfam.py
+  sha256 776ccdb2f981a0cc85087616de27b8fbf0c5a6917506ce0daf0ebcc21c358b1c
+  from: tal_vs_bd_separation_2026-12-13_r2/inputs/code/eosfam.py
+  used for: named piecewise-polytrope EOS family used by r2
+inputs/code/tvb_core.py
+  sha256 73b9ce726ccf280f2f32ece80689e5c274149d60164943568d7eede954e863fa
+  from: tal_vs_bd_separation_2026-12-13_r2/tvb_core.py
+  used for: r2 neutron-star integrator and sensitivities
+inputs/results/truth_eos.json
+  sha256 d3ab6db7d77b276685a59d774db3e897a2d45a38087ab6f452305a28d3ecc858
+  from: tal_vs_bd_separation_2026-12-13_r2/inputs/results/truth_eos.json
+  used for: r2 EOS parameters
+inputs/data/raw/eft_band_hebeler2013_from_prior_package.json
+  sha256 dc80ada22d6b32dafdec0c1ea746cdff7420419f9e6df60e229955dd51adf10a
+  from: tal_vs_bd_separation_2026-12-13_r2/inputs/data/raw/eft_band_hebeler2013_from_prior_package.json
+  used for: Hebeler et al. 2013 EFT band, needed by eosfam.py
+inputs/matter_audit_r2/matter_audit_numbers.json
+  sha256 75739b917e49726a7cac0751d15b2e5e8a91ba04236a5d687ee910992670d3ab
+  from: tal_matter_sector_audit_2026-12-13_r2/matter_audit_numbers.json
+  used for: matter-sector audit r2: routes A, B, B' (bulk and local-density), nuclear constants, experimental limits
+inputs/nist_isotopes.json
+  sha256 dd99d077b7b9afbc938c2006975a4077a64d9343da4f16c7ff1df75b5306acfc
+  from: NIST Atomic Weights and Isotopic Compositions, retrieved 2026-12-13 (parsed)
+  used for: isotope masses and abundances for the rest-mass charges
+
+Bemeneti fájlok: bájtra azonos másolatok a fenti forrásokból; a forrásmappákat ez a csomag nem módosította.

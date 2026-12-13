@@ -1,0 +1,204 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage{lmodern}
+\usepackage[magyar]{babel}
+\usepackage[margin=1.9cm]{geometry}\usepackage{amsmath,amssymb}\usepackage{booktabs}\usepackage{graphicx}\usepackage{array}
+\usepackage{microtype}\usepackage[hidelinks]{hyperref}\usepackage{xcolor}
+\pdfinfoomitdate=1 \pdftrailerid{} \pdfsuppressptexinfo=-1
+\hypersetup{pdfauthor={David Szabolcsi},pdftitle={Egységes off-shell hatáskapu a TAL II-Fluid ágához},pdfcreator={pdfLaTeX},pdfproducer={pdfLaTeX}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}\sloppy
+\renewcommand{\arraystretch}{1.12}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\begin{document}
+
+{\Large\bfseries Egységes off-shell hatáskapu a TAL II-Fluid ágához: egyetlen $\alpha_Y$ a laboratóriumi, Naprendszer-, pulzár- és óratesztekkel szemben}\\[3pt]
+Szabolcsi Dávid (ORCID: 0009-0005-6300-074X) \hfill 2026-12-13\\[2pt]
+{\small Kutatási számítás, nem lektorált. A csomagból semmi nincs feltöltve vagy közzétéve. A szétválasztási csomag r2-re (Zenodo 10.5281/zenodo.25159054) és az anyagszektor-audit r2-re épül; az előzetesen regisztrált BepiColombo r2 döntési szabály (Zenodo 10.5281/zenodo.25157418) nem változik. Minden TAL-paraméter az r2 JSON-kimeneteiből van beolvasva; minden kísérleti szám a hivatkozott publikált szövegből származik.}
+
+\fbox{\begin{minipage}{0.97\linewidth}\small
+\textbf{Kérdés.} Az r2 szétválasztási eredmény, $s_{\rm TAL}=s_{\rm BD}/2$ (II-Fluid ág), azt az on-shell szabályt használta, hogy \glqq a skalár $\varepsilon$-hoz csatol\grqq. Létezik-e egyetlen \emph{off-shell} hatás, amely ezt a forrást adja, rögzíti a fotonokat és az órákat, és minden mai teszten \emph{egyetlen} $\alpha_Y$-nal átmegy úgy, hogy ez az érték az r2 BepiColombo (MORE) ablakba is esik: $[\ensuremath{1{,}885\times10^{-5}};\,\ensuremath{9{,}900\times10^{-5}}]$?
+
+\textbf{Röviden.}
+(1) A Brown-féle off-shell tökéletes folyadék hatása, $-\sqrt{-g}\,e^{-\varphi}\varepsilon(n)+J^\mu V_\mu$ (F1), on-shell Lagrange-sűrűsége $+e^{-\varphi}p$, skalárforrása viszont $e^{-\varphi}\varepsilon$; pontosan visszaadja az r2 forrást, és a Tolman-azonosság minden állapotegyenletre $s_{\rm fluid}=s_{\rm BD}/2$-t ad (csatolt téregyenletekkel SLy-ra számszerűen $0{,}49999997$).
+(2) Minimálisan csatolt Maxwell-térrel (négy dimenzióban konform invariáns) és bármelyik óramodellel F1 egyetlen $\alpha_Y$ mellett átmegy a laboratóriumi WEP-, a holdlézeres, a Cassini-, a hatpulzáros (J0337+1715-tel együtt) és az órateszteken, az r2 ablak egészén (megmaradó hányad $1{,}000$; együttes korlát $\alpha_Y\le\ensuremath{9{,}90\times10^{-5}}$).
+(3) Minden vizsgált, \emph{lokális mikroszkopikus} eredetű változat elbukik vagy Brans--Dicke-re esik vissza: a nyugalmitömeg-, belsőenergia- és fotoncsatolás $2{,}1$--$5{,}6$ nagyságrenddel bukik a laboratóriumi WEP-en; a vektor-diszform metrika (F6-a) pontosan megvalósítja F1-et, de a fényt lassabbá teszi a gravitációs hullámoknál, és a referenciapontban $6{,}2$ nagyságrenddel bukik a GW170817-en; két konform skalár (F6-d) Brans--Dicke; egy nyomásfüggő formafaktor (F6-c) átmegy, de szabad, folyadékszintű függvény.
+(4) \textbf{Ítélet.} Minden tesztosztályon átmenő és a TAL--BD különbséget megtartó hatások: F1-a, F1-b, F2-s, F6-c. Ezek közül lokális mikroszkopikus eredetű: üres. A II-Fluid szétválasztás tehát \emph{effektív, folyadékszintű} jóslat, a deklarált hatástól feltételesen függ; nincs kizárva, de nem mezőkből levezetett. Ez a felsorolt hatásokra vonatkozó feltételes eredmény, nem általános tiltó tétel.
+\end{minipage}}
+
+\section*{1. Közös keret és rögzített értékek}
+Minden hatás közös része $S=\int d^4x\sqrt{-g}\,[R/16\pi G-(\partial\varphi)^2/(2\alpha_Y)]+S_m[\varphi,g,\ldots]$, szignatúra $(-,+,+,+)$, a levezetésekben $G=c=1$, minden közölt mennyiség SI-egységben. A skalár egyenlete $\Box\varphi=-\alpha_Y\,\sigma$, ahol $\sigma\equiv(-g)^{-1/2}\,\partial\mathcal L_m/\partial\varphi$, a deriválás az anyaghatás független változóinak rögzítése mellett. Egy test gyengetér-töltése $K=Q/M$, $Q=\int\sigma\sqrt{-g}\,d^3x$ (az előjel úgy rögzített, hogy a pornak $K=1$), a Damour--Esposito-Far\`ese-csatolás $\alpha_0^2=\alpha_Y/4\pi$, az érzékenység $s=(1-K)/2$.
+
+\begin{center}\small\begin{tabular}{P{0.55\linewidth}P{0.37\linewidth}}\toprule
+mennyiség (forrás) & érték \\\midrule
+referenciapont (r2, \texttt{meta.alphaY\_bench}) & $\alpha_Y=\ensuremath{4{,}699\times10^{-5}}$, $\alpha_0=\ensuremath{-1{,}934\times10^{-3}}$ \\
+6-pulzáros korlát, konform = Brans--Dicke (r2) & $\alpha_Y\le\ensuremath{4{,}699\times10^{-5}}$ \\
+6-pulzáros korlát, II-Fluid (r2) & $\alpha_Y\le\ensuremath{9{,}900\times10^{-5}}$ \\
+MORE-ablak: $3\sigma$ az $1-\gamma$-ra, $\sigma_\gamma=\ensuremath{1\times10^{-6}}$ (r2), a II-Fluid korlátig & $[\ensuremath{1{,}885\times10^{-5}};\ \ensuremath{9{,}900\times10^{-5}}]$ \\
+Cassini: $|1-\gamma|\le\ensuremath{2{,}5\times10^{-5}}$ (Bertotti és mtsai 2003) & $\alpha_Y\le\ensuremath{1{,}57\times10^{-4}}$, ha $K=1$ \\
+az F6-c által használt magtelítési sűrűség & $\rho_{\rm sat}=\ensuremath{2{,}657\times10^{17}}$\,kg\,m$^{-3}$ \\
+\bottomrule\end{tabular}\end{center}
+
+A kísérleti korlátok $|c|+2\sigma$ alakban szerepelnek (statisztikus és szisztematikus hiba négyzetesen összegezve): MICROSCOPE $\eta({\rm Ti,Pt})\le\ensuremath{7{,}0\times10^{-15}}$, Eöt-Wash $\eta({\rm Be,Ti})\le\ensuremath{3{,}9\times10^{-13}}$ és $\eta({\rm Be,Al})\le\ensuremath{3{,}3\times10^{-13}}$, holdlézeres távmérés $|\Delta(m_G/m_I)_{EM}|\le\ensuremath{3{,}4\times10^{-13}}$, Galileo-vöröseltolódás $|\alpha_{\rm rs}|\le\ensuremath{5{,}1\times10^{-5}}$, óra-összehasonlítás $|(c^2/\alpha)\,d\alpha/d\Phi|\le\ensuremath{3{,}6\times10^{-8}}$, GW170817 $\ensuremath{-3\times10^{-15}}\le\delta c\le\ensuremath{7\times10^{-16}}$, J0337+1715 $|\Delta|\le\ensuremath{2{,}6\times10^{-6}}$ (Archibald és mtsai 2018) és $\Delta=\ensuremath{5\times10^{-7}}\pm\ensuremath{1{,}8\times10^{-6}}$ (95\,\%, Voisin és mtsai 2020).
+
+\section*{2. F1: Brown-féle off-shell folyadék $e^{-\varphi}\varepsilon(n)$-nel}
+\textbf{Hatás.} A sűrűsített részecskeszám-áram, $J^\mu$, a független változó:
+\[ S_m=\int d^4x\Big[-\sqrt{-g}\,e^{-\varphi}\varepsilon(n)+J^\mu\big(\partial_\mu\theta+\beta_A\partial_\mu\alpha^A\big)\Big],\qquad n=\frac{|J|}{\sqrt{-g}},\quad u^\mu=\frac{J^\mu}{|J|}. \]
+Jelölés: $V_\mu=\partial_\mu\theta+\beta_A\partial_\mu\alpha^A$, $\mu=d\varepsilon/dn$, $p=n\mu-\varepsilon$.
+
+\textbf{Téregyenletek.} A $\theta$ szerinti variáció $\partial_\mu J^\mu=0$-t ad (a részecskeszám megmaradása a hatásból következik). A $J^\mu$ szerinti variáció, $\partial n/\partial J^\mu=-u_\mu/\sqrt{-g}$ mellett, a Clebsch-relációt adja: $V_\mu=-e^{-\varphi}\mu\,u_\mu$. A $g_{\mu\nu}$ szerinti variáció rögzített $J^\mu$ mellett:
+\[ T^{\mu\nu}=e^{-\varphi}\big[(\varepsilon+p)u^\mu u^\nu+p\,g^{\mu\nu}\big]. \]
+\textbf{On-shell Lagrange-sűrűség kontra forrás.} On-shell $J^\mu V_\mu=\sqrt{-g}\,e^{-\varphi}\mu n$, így $\mathcal L_m/\sqrt{-g}=e^{-\varphi}(n\mu-\varepsilon)=+e^{-\varphi}p$. A skalárforrás a rögzített $(J^\mu,V_\mu,g_{\mu\nu})$ melletti derivált: $\sigma=+e^{-\varphi}\varepsilon$. A \glqq forrás $=$ az $\mathcal L_m$ on-shell értéke\grqq{} szabály tehát F1-re nem érvényes: csak akkor áll, ha az egész anyagi Lagrange-sűrűséget szorozzuk egy $\varphi$-függvénnyel. Ha az egész Brown-Lagrange-sűrűséget szorozzuk $e^{-\varphi}$-vel (F2-p változat), a forrás $-e^{-\varphi}p$. A Legendre-transzformációval kapott Schutz-féle sebességpotenciál-alak ugyanazt az $e^{-\varphi}\varepsilon$ forrást adja. Mindezt a szkript szimbolikusan ellenőrzi (SymPy; 23 ellenőrzés, mind igaz).
+
+\textbf{Töltések és az $1/2$-es faktor.} Sztatikus csillagra a Tolman-tömeg $M=\int(\varepsilon+3p)\sqrt{-g}\,d^3x$, ezért $K_{\rm fluid}=I_\varepsilon/M=1-3I_p/M$, a konform csatolás (forrás $\varepsilon-3p$) pedig $K_{\rm conf}=1-6I_p/M$-et ad. $s=(1-K)/2$-vel ebből lineáris rendben \emph{minden} állapotegyenletre $s_{\rm fluid}=s_{\rm BD}/2$. Számszerűen 78 neutroncsillag-modellen (6 nevesített EOS) a Tolman-maradék legfeljebb $\ensuremath{8\times10^{-10}}$, a lineáris érzékenységek $\ensuremath{3\times10^{-9}}$-on belül egyeznek az r2-vel; csatolt téregyenletekkel az arány $0{,}49999997$ (SLy) és $0{,}49999997$ (H4). Gyenge térben a viriáltétel, $3\int p\,dV=|\Omega|$, adja: $K_{\rm fluid}-1=-|\Omega|/Mc^2$ és $K_{\rm conf}-1=-2|\Omega|/Mc^2$.
+
+\textbf{Fotonok.} A Maxwell-elmélet négy dimenzióban konform invariáns, így a fény terjedése $g$-n és $e^{-2\varphi}g$-n azonos, és $K_S$ töltésű forrás, valamint $K_t$ töltésű próbatestek esetén
+\[ 1-\gamma=\frac{2\alpha_0^2K_SK_t}{1+\alpha_0^2K_SK_t}, \]
+ami $K=1$-re visszaadja az r2 relációt (szimbolikusan ellenőrizve).
+
+\section*{3. F2: a folyadékcsatolás változatai}
+\begin{center}\small\begin{tabular}{P{0.12\linewidth}P{0.34\linewidth}P{0.20\linewidth}P{0.20\linewidth}}\toprule
+változat & anyagi tag & forrás $\sigma$ & $s/s_{\rm BD}$ (SLy, 1{,}4401\,M$_\odot$) \\\midrule
+C & $\mathcal L_m[A^2g]$, $A=e^{-\varphi}$ & $e^{-\varphi}(\varepsilon-3p)$ & 1 \\
+F1, F2-s & $-e^{-\varphi}\varepsilon(n)$ vagy $-e^{-\varphi}\varepsilon(n,s)$ & $e^{-\varphi}\varepsilon$ & 0{,}5 \\
+F2-n & $-e^{-\varphi}mn-\varepsilon_{\rm int}$ & $e^{-\varphi}mn$ & 0{,}624 \\
+F2-u & $-mn-e^{-\varphi}\varepsilon_{\rm int}$ & $e^{-\varphi}(\varepsilon-mn)$ & 2{,}747 \\
+F2-p & $e^{-\varphi}\times$ a Brown-Lagrange-sűrűség egésze & $-e^{-\varphi}p$ & 3{,}038 \\
+\bottomrule\end{tabular}\end{center}
+Brown entrópiás alakja, $\varepsilon(n,s)$ (F2-s), minden termodinamikai állapotban ugyanazt a forrást adja, mint F1, így minden jóslata egybeesik F1-ével. A nyugalmitömeg-csatolás (F2-n, referenciatömeg $m=m_u$) $A\,m_u/M_{\rm atom}$-mal arányos töltést ad, vagyis a magtömeghiánytól függ, ami elemenként $10^{-4}$ szinten különbözik (NIST atomtömegek); a belsőenergia-csatolás (F2-u) töltése $(M_{\rm atom}-A\,m_u)/M_{\rm atom}$. Mindkettő laboratóriumi WEP-jelet ad, lásd a 8. szakaszt.
+
+\section*{4. F3: fotonok}
+A minimális Maxwell-taggal (F1-a/F1-b) a fény és a finomszerkezeti állandó változatlan. Ha $e^{-\varphi}F_{\mu\nu}F^{\mu\nu}$-t adunk hozzá (F3-g), $\alpha_{\rm EM}\propto e^{\varphi}$: ekkor a magkötés elektromágneses része többlet, összetételfüggő töltést hordoz, amit a Damour--Donoghue-féle elektromágneses dilatontöltéssel, $Q_e$-vel modellezünk (mint az anyagszektor-auditban), az atomórák pedig $(c^2/\alpha)d\alpha/d\Phi=-\alpha_0^2K_S$-t látnak. A laboratóriumi korlát $\alpha_Y\le\ensuremath{4{,}55\times10^{-11}}$, az órakorlát $\alpha_Y\le\ensuremath{4{,}53\times10^{-7}}$; mindkettő messze az ablak alatt van.
+
+\section*{5. F4: órák}
+A hatás önmagában nem mondja meg, melyik metrikát olvassa egy atomóra. Két modellt értékelünk. \textbf{C-a}: az óra ugyanabból az anyagból épül, és $\omega=\omega_0e^{-\varphi}$-vel jár; az óra és a próbatest metrikája egybeesik, $\alpha_{\rm rs}=0$ (szimbolikusan ellenőrizve). \textbf{C-b} (az r2 H0 határfeltétele: a nem folyadék anyag csatolását a hatás nem rögzíti): az óra frekvenciája a $g$ metrikában rögzített, a Föld viszont a folyadéktöltést hordozza, így $\alpha_{\rm rs}=-x/(1+x)$, $x=\alpha_0^2K_E^2$. A referenciapontban C-b jóslata $\alpha_{\rm rs}=\ensuremath{-3{,}74\times10^{-6}}$, a Galileo-korlát alatt (korlát $\alpha_Y\le\ensuremath{6{,}47\times10^{-4}}$). A két modell elvben $10^{-6}$ szintű vöröseltolódás-teszttel megkülönböztethető.
+
+\section*{6. F5: durvaszemcsézés és égitestenkénti töltések}
+Három szintet hasonlítunk össze: a deklarált folyadékot ($\sigma=\varepsilon$), az összes nem gravitációs mező összfeszültségét ($\sigma=T_{\mu\nu}u^\mu u^\nu$; kötött, sztatikus testre a viriáltétel miatt a nem gravitációs feszültségintegrál összetételtől függetlenül $|\Omega|/3$, így ez a folyadékszinttel egyezik), valamint egy mezőszintű olvasatot, amelyben csak a nukleonok kinetikus nyomása számít (az anyagszektor-audit B$^\prime$ útja). A Nap $n=3$ politróp ($\xi_1=6{,}89685$, $|\Omega|R/GM^2=1{,}500000$, ahogy analitikusan várható, $|\Omega|/Mc^2=\ensuremath{2{,}123\times10^{-6}}$); a fehér törpék (FT) hideg, newtoni Chandrasekhar-modellek $\mu_e=2$-vel (viriálmaradék $\le\ensuremath{5\times10^{-12}}$; $0{,}41058\,M_\odot$: $R=10834$\,km, $|\Omega|/Mc^2=\ensuremath{4{,}93\times10^{-5}}$; $1{,}319\,M_\odot$: $R=3045$\,km, $\ensuremath{7{,}10\times10^{-4}}$); a Föld és a Hold sajátenergiája homogén gömbként számolva, a holdlézeres teszthez Williams és mtsai (2012) különbségével: $(U/Mc^2)_E-(U/Mc^2)_M=\ensuremath{-4{,}45\times10^{-10}}$; a laboratóriumi tömegek 1\,kg-os, szemléltető sűrűségű gömbök.
+
+\begin{center}\footnotesize\begin{tabular}{P{0.18\linewidth}P{0.11\linewidth}P{0.13\linewidth}P{0.13\linewidth}P{0.13\linewidth}P{0.13\linewidth}}\toprule
+test & $|\Omega|/Mc^2$ & $K-1$ folyadék (F1) & $K-1$ összfeszültség & $K-1$ konform & $K-1$ mezőszint (B$^\prime$) \\\midrule
+1 kg TiAlV & \ensuremath{1{,}18\times10^{-26}} & \ensuremath{-1{,}18\times10^{-26}} & \ensuremath{-1{,}18\times10^{-26}} & \ensuremath{-2{,}36\times10^{-26}} & \ensuremath{-4{,}65\times10^{-2}} \\
+1 kg PtRh & \ensuremath{1{,}95\times10^{-26}} & \ensuremath{-1{,}95\times10^{-26}} & \ensuremath{-1{,}95\times10^{-26}} & \ensuremath{-3{,}90\times10^{-26}} & \ensuremath{-4{,}71\times10^{-2}} \\
+1 kg Be & \ensuremath{8{,}82\times10^{-27}} & \ensuremath{-8{,}82\times10^{-27}} & \ensuremath{-8{,}82\times10^{-27}} & \ensuremath{-1{,}76\times10^{-26}} & \ensuremath{-4{,}64\times10^{-2}} \\
+1 kg Ti & \ensuremath{1{,}19\times10^{-26}} & \ensuremath{-1{,}19\times10^{-26}} & \ensuremath{-1{,}19\times10^{-26}} & \ensuremath{-2{,}37\times10^{-26}} & \ensuremath{-4{,}65\times10^{-2}} \\
+1 kg Al & \ensuremath{1{,}00\times10^{-26}} & \ensuremath{-1{,}00\times10^{-26}} & \ensuremath{-1{,}00\times10^{-26}} & \ensuremath{-2{,}00\times10^{-26}} & \ensuremath{-4{,}63\times10^{-2}} \\
+1 kg Pt & \ensuremath{2{,}00\times10^{-26}} & \ensuremath{-2{,}00\times10^{-26}} & \ensuremath{-2{,}00\times10^{-26}} & \ensuremath{-3{,}99\times10^{-26}} & \ensuremath{-4{,}72\times10^{-2}} \\
+Föld & \ensuremath{4{,}18\times10^{-10}} & \ensuremath{-4{,}18\times10^{-10}} & \ensuremath{-4{,}18\times10^{-10}} & \ensuremath{-8{,}35\times10^{-10}} & \ensuremath{-4{,}62\times10^{-2}} \\
+Hold & \ensuremath{1{,}88\times10^{-11}} & \ensuremath{-1{,}88\times10^{-11}} & \ensuremath{-1{,}88\times10^{-11}} & \ensuremath{-3{,}77\times10^{-11}} & -- \\
+Nap ($n=3$ politróp) & \ensuremath{3{,}18\times10^{-6}} & \ensuremath{-3{,}18\times10^{-6}} & \ensuremath{-3{,}18\times10^{-6}} & \ensuremath{-6{,}37\times10^{-6}} & \ensuremath{-1{,}21\times10^{-2}} \\
+He FT 0{,}1978 & \ensuremath{1{,}72\times10^{-5}} & \ensuremath{-1{,}72\times10^{-5}} & \ensuremath{-1{,}72\times10^{-5}} & \ensuremath{-3{,}43\times10^{-5}} & -- \\
+He FT 0{,}41058 & \ensuremath{4{,}93\times10^{-5}} & \ensuremath{-4{,}93\times10^{-5}} & \ensuremath{-4{,}93\times10^{-5}} & \ensuremath{-9{,}85\times10^{-5}} & -- \\
+CO FT 1{,}319 & \ensuremath{7{,}10\times10^{-4}} & \ensuremath{-7{,}10\times10^{-4}} & \ensuremath{-7{,}10\times10^{-4}} & \ensuremath{-1{,}42\times10^{-3}} & -- \\
+NCS SLy 1{,}4401 & -- & \ensuremath{-1{,}74\times10^{-1}} & \ensuremath{-1{,}74\times10^{-1}} & \ensuremath{-3{,}48\times10^{-1}} & -- \\
+NCS H4 1{,}4401 & -- & \ensuremath{-1{,}41\times10^{-1}} & \ensuremath{-1{,}41\times10^{-1}} & \ensuremath{-2{,}82\times10^{-1}} & -- \\
+\bottomrule\end{tabular}\end{center}
+Folyadék- és összfeszültség-szinten a laboratóriumi testek csak gravitációs sajátenergiában különböznek ($\sim10^{-26}$); mezőszinten a nukleonok kinetikus nyomása $K-1\approx\ensuremath{-4{,}65\times10^{-2}}$ (TiAlV) és $\ensuremath{-4{,}71\times10^{-2}}$ (PtRh) értéket ad, ezért zárja ki a B$^\prime$-t a WEP (anyagszektor-audit r2: $\alpha_Y\le\ensuremath{1{,}35\times10^{-10}}$ tömbi Fermi-gáz, $\le\ensuremath{1{,}51\times10^{-11}}$ lokálissűrűség-modell).
+
+\begin{figure}[htbp]\centering\includegraphics[width=\linewidth]{fig4_body_charges_HU.png}
+\caption{Égitestenkénti töltéseltérés, $|K-1|$, a három durvaszemcsézési szinten.}\end{figure}
+
+\section*{7. F6: strukturált jelöltek}
+\textbf{F6-a, vektor-diszform metrika.} Az anyag a $\tilde g_{\mu\nu}=g_{\mu\nu}+(1-e^{-2\varphi})u_\mu u_\nu$ metrikához csatol. Ekkor $\det\tilde g=e^{-2\varphi}\det g$ és $\tilde n=n$, így $-\sqrt{-\tilde g}\,\varepsilon(\tilde n)=-e^{-\varphi}\sqrt{-g}\,\varepsilon(n)$: pontosan a II-Fluid hatás, lineáris csatolása $\varphi\,T_{\mu\nu}u^\mu u^\nu$ (szimbolikusan ellenőrizve). Lokális, univerzális metrika, de a $\tilde g$-n terjedő fény sebessége az $u$ rendszerben $c_{\rm EM}=e^{-\varphi}$, míg a gravitációs hullámok $g$-t követik. A $\varphi$ kozmológiai sodródásával (anyagkorszaki attraktor $d\varphi/d\ln a=\alpha_Y/4\pi$, ma $0{,}4493\,\alpha_Y/4\pi$; Planck 2018 $H_0=67{,}4$\,km\,s$^{-1}$\,Mpc$^{-1}$, $\Omega_m=0{,}315$) a GW170817 alsó távolságára ($26$\,Mpc) vett útátlag $\ensuremath{-1{,}32\times10^{-3}}\,\alpha_Y/4\pi$, ami a referenciapontban $\delta c=\ensuremath{-4{,}93\times10^{-9}}$ értéket és $\alpha_Y\le\ensuremath{2{,}86\times10^{-11}}$ korlátot ad. A becslés függ $\varphi$ kezdőfeltételétől; egy $\varphi$-t kozmológiailag befagyasztó többletmechanizmus megváltoztatná. \textbf{F6-b}: ugyanez a metrika $g$-n terjedő fotonokkal visszaadja a $c_{\rm EM}=c$-t, de ekkor az elektromágneses kötési energia kimarad a csatolásból, ami az F3-g-vel azonos laboratóriumi töltéseket és változó effektív $\alpha$-t ad; kizárt. \textbf{F6-c, nyomásfüggő formafaktor}: forrás $\varepsilon-3p\,(1-F(n))$, $F=0$ egy $\rho_{\rm th}$ küszöb alatt és $F=1$ fölötte; a gyengetéri testek konform módon viselkednek, a neutroncsillag-magok folyadékként. $\rho_{\rm th}=2\rho_{\rm sat}$-ra $s/s_{\rm BD}=0{,}664$, a pulzárkorlát $\ensuremath{6{,}10\times10^{-5}}$; az arány a szabad küszöbbel 0{,}5 és 1 között fut (\ref{fig:ff}.~ábra), így F6-c-nek nincs rögzített jóslata. \textbf{F6-d, két konform skalár}: mindkét forrás a nyommal arányos, így az eredmény Brans--Dicke ($s/s_{\rm BD}=1$).
+
+\begin{figure}[htbp]\centering\includegraphics[width=0.78\linewidth]{fig5_formfactor_HU.png}
+\caption{\label{fig:ff}F6-c: a neutroncsillag-töltésarány a szabad küszöbsűrűségtől függ (az SLy és a T1 görbéje szinte egybeesik).}\end{figure}
+
+\section*{8. Egyidejű jóslatok egyetlen $\alpha_Y$-nal}
+Minden hatásnál ugyanaz a töltésmodell táplál minden tesztet: laboratóriumi WEP $\eta(A,B)=\alpha_0^2K_E(K_A-K_B)$; holdlézeres távmérés $\Delta(m_G/m_I)_{EM}=\alpha_0^2K_S(K_E-K_M)$; Cassini és MORE a fenti $1-\gamma$-n keresztül (MORE-ral kimutatható, ha $\alpha_Y\ge\ensuremath{1{,}885\times10^{-5}}/|K_SK_E|$); pulzárok az r2 módszerével (hat rendszer, $\Delta\chi^2=2{,}71$ szabály, EOS-robusztus maximum az SLy, APR4, T1, T2, MPA1, H4 felett), most a fehér törpék saját gravitációs töltésével együtt; J0337+1715 SEP $\Delta=uK_o(K_p-K_i)/(1+uK_oK_i)$, $u=\alpha_Y/4\pi$; órák az 5. szakasz szerint. Validálás: r2 módban a szkript az r2 korlátokat $\ensuremath{8\times10^{-10}}$ (konform) és $\ensuremath{4\times10^{-10}}$ (II-Fluid) relatív eltéréssel adja vissza.
+
+\begin{center}\footnotesize\setlength{\tabcolsep}{3pt}\begin{tabular}{lllllllll}\toprule
+hatás & labor WEP & LLR & Cassini & 6 pulzár & óra / GW & együttes & ablak (lin) & ablak (log) \\\midrule
+C & \ensuremath{5{,}7\times10^{12}} & \ensuremath{4{,}8\times10^{-3}} & \ensuremath{1{,}6\times10^{-4}} & \ensuremath{4{,}7\times10^{-5}} & nincs & \ensuremath{4{,}7\times10^{-5}} & 0{,}351 & 0{,}551 \\
+F1-a & \ensuremath{1{,}1\times10^{13}} & \ensuremath{9{,}6\times10^{-3}} & \ensuremath{1{,}6\times10^{-4}} & \ensuremath{9{,}9\times10^{-5}} & nincs & \ensuremath{9{,}9\times10^{-5}} & 1{,}000 & 1{,}000 \\
+F1-b & \ensuremath{1{,}1\times10^{13}} & \ensuremath{9{,}6\times10^{-3}} & \ensuremath{1{,}6\times10^{-4}} & \ensuremath{9{,}9\times10^{-5}} & \ensuremath{6{,}5\times10^{-4}} & \ensuremath{9{,}9\times10^{-5}} & 1{,}000 & 1{,}000 \\
+F2-s & \ensuremath{1{,}1\times10^{13}} & \ensuremath{9{,}6\times10^{-3}} & \ensuremath{1{,}6\times10^{-4}} & \ensuremath{9{,}9\times10^{-5}} & nincs & \ensuremath{9{,}9\times10^{-5}} & 1{,}000 & 1{,}000 \\
+F2-n & \ensuremath{1{,}1\times10^{-10}} & \ensuremath{2{,}1\times10^{-8}} & \ensuremath{1{,}6\times10^{-4}} & \ensuremath{7{,}8\times10^{-5}} & nincs & \ensuremath{1{,}1\times10^{-10}} & 0{,}000 & 0{,}000 \\
+F2-u & \ensuremath{1{,}5\times10^{-7}} & \ensuremath{3{,}6\times10^{-6}} & \ensuremath{3{,}5\times10^{1}} & \ensuremath{3{,}7\times10^{-2}} & nincs & \ensuremath{1{,}5\times10^{-7}} & 0{,}000 & 0{,}000 \\
+F2-p & \ensuremath{2{,}5\times10^{23}} & \ensuremath{2{,}7\times10^{4}} & \ensuremath{1{,}1\times10^{12}} & \ensuremath{7{,}0\times10^{-3}} & nincs & \ensuremath{7{,}0\times10^{-3}} & 0{,}000 & 0{,}000 \\
+F3-g & \ensuremath{4{,}5\times10^{-11}} & \ensuremath{1{,}3\times10^{-8}} & \ensuremath{1{,}6\times10^{-4}} & \ensuremath{9{,}9\times10^{-5}} & \ensuremath{4{,}5\times10^{-7}} & \ensuremath{4{,}5\times10^{-11}} & 0{,}000 & 0{,}000 \\
+F6-a & \ensuremath{1{,}1\times10^{13}} & \ensuremath{9{,}6\times10^{-3}} & \ensuremath{1{,}6\times10^{-4}} & \ensuremath{9{,}9\times10^{-5}} & \ensuremath{2{,}9\times10^{-11}}\,(GW) & \ensuremath{2{,}9\times10^{-11}} & 0{,}000 & 0{,}000 \\
+F6-b & \ensuremath{4{,}5\times10^{-11}} & \ensuremath{1{,}3\times10^{-8}} & \ensuremath{1{,}6\times10^{-4}} & \ensuremath{9{,}9\times10^{-5}} & \ensuremath{4{,}5\times10^{-7}} & \ensuremath{4{,}5\times10^{-11}} & 0{,}000 & 0{,}000 \\
+F6-c & \ensuremath{5{,}7\times10^{12}} & \ensuremath{4{,}8\times10^{-3}} & \ensuremath{1{,}6\times10^{-4}} & \ensuremath{6{,}1\times10^{-5}} & nincs & \ensuremath{6{,}1\times10^{-5}} & 0{,}526 & 0{,}708 \\
+F6-d & \ensuremath{5{,}7\times10^{12}} & \ensuremath{4{,}8\times10^{-3}} & \ensuremath{1{,}6\times10^{-4}} & \ensuremath{4{,}7\times10^{-5}} & nincs & \ensuremath{4{,}7\times10^{-5}} & 0{,}351 & 0{,}551 \\
+A & \ensuremath{1{,}0\times10^{-12}} & nem vizsg. & \ensuremath{5{,}4\times10^{-6}} & nem vizsg. & \ensuremath{9{,}0\times10^{-8}} & \ensuremath{1{,}0\times10^{-12}} & 0{,}000 & 0{,}000 \\
+B & \ensuremath{9{,}1\times10^{-13}} & nem vizsg. & \ensuremath{5{,}4\times10^{-6}} & nem vizsg. & nem vizsg. & \ensuremath{9{,}1\times10^{-13}} & 0{,}000 & 0{,}000 \\
+B$^\prime$ & \ensuremath{1{,}3\times10^{-10}} & nem vizsg. & nem vizsg. & nem vizsg. & nem vizsg. & \ensuremath{1{,}3\times10^{-10}} & 0{,}000 & 0{,}000 \\
+\bottomrule\end{tabular}\end{center}
+{\small 1. táblázat. Felső korlátok $\alpha_Y$-ra tesztenként (\glqq nincs\grqq: a hatás abban a tesztben nem ad jelet; \glqq nem vizsg.\grqq: az anyagszektor-audit nem vizsgálta). Az ablakoszlopok az r2 MORE-ablak megmaradó hányadát adják, $\alpha_Y$-ban lineárisan és logaritmikusan.}
+
+\begin{center}\footnotesize\setlength{\tabcolsep}{3pt}\begin{tabular}{lllllllll}\toprule
+hatás & $\eta$(Ti,Pt) & $\eta$(Be,Ti) & $\eta$(Be,Al) & $\Delta_{\rm LLR}$ & $1-\gamma$ & $s/s_{\rm BD}$ & $\Delta_{\rm J0337}$ (SLy) & óra / fény \\\midrule
+C & \ensuremath{5{,}8\times10^{-32}} & \ensuremath{2{,}3\times10^{-32}} & \ensuremath{8{,}9\times10^{-33}} & \ensuremath{-3{,}3\times10^{-15}} & \ensuremath{7{,}48\times10^{-6}} & 1{,}000 & \ensuremath{-1{,}30\times10^{-6}} & 0 \\
+F1-a & \ensuremath{2{,}9\times10^{-32}} & \ensuremath{1{,}1\times10^{-32}} & \ensuremath{4{,}4\times10^{-33}} & \ensuremath{-1{,}7\times10^{-15}} & \ensuremath{7{,}48\times10^{-6}} & 0{,}500 & \ensuremath{-6{,}51\times10^{-7}} & 0 \\
+F1-b & \ensuremath{2{,}9\times10^{-32}} & \ensuremath{1{,}1\times10^{-32}} & \ensuremath{4{,}4\times10^{-33}} & \ensuremath{-1{,}7\times10^{-15}} & \ensuremath{7{,}48\times10^{-6}} & 0{,}500 & \ensuremath{-6{,}51\times10^{-7}} & $\alpha_{\rm rs}$ \ensuremath{-3{,}74\times10^{-6}} \\
+F2-s & \ensuremath{2{,}9\times10^{-32}} & \ensuremath{1{,}1\times10^{-32}} & \ensuremath{4{,}4\times10^{-33}} & \ensuremath{-1{,}7\times10^{-15}} & \ensuremath{7{,}48\times10^{-6}} & 0{,}500 & \ensuremath{-6{,}51\times10^{-7}} & 0 \\
+F2-n & \ensuremath{3{,}0\times10^{-9}} & \ensuremath{-9{,}1\times10^{-9}} & \ensuremath{-7{,}6\times10^{-9}} & \ensuremath{7{,}5\times10^{-10}} & \ensuremath{7{,}44\times10^{-6}} & 0{,}624 & \ensuremath{-8{,}10\times10^{-7}} & 0 \\
+F2-u & \ensuremath{2{,}3\times10^{-12}} & \ensuremath{-6{,}9\times10^{-12}} & \ensuremath{-5{,}8\times10^{-12}} & \ensuremath{-4{,}4\times10^{-12}} & \ensuremath{-3{,}33\times10^{-11}} & 2{,}747 & \ensuremath{1{,}04\times10^{-10}} & 0 \\
+F2-p & \ensuremath{-1{,}3\times10^{-42}} & \ensuremath{-5{,}3\times10^{-43}} & \ensuremath{-2{,}1\times10^{-43}} & \ensuremath{5{,}9\times10^{-22}} & \ensuremath{1{,}11\times10^{-21}} & 3{,}038 & \ensuremath{3{,}56\times10^{-12}} & 0 \\
+F3-g & \ensuremath{7{,}2\times10^{-9}} & \ensuremath{5{,}8\times10^{-9}} & \ensuremath{3{,}8\times10^{-9}} & \ensuremath{-1{,}2\times10^{-9}} & \ensuremath{7{,}46\times10^{-6}} & 0{,}500 & \ensuremath{-6{,}49\times10^{-7}} & $k_\alpha$ \ensuremath{-3{,}74\times10^{-6}} \\
+F6-a & \ensuremath{2{,}9\times10^{-32}} & \ensuremath{1{,}1\times10^{-32}} & \ensuremath{4{,}4\times10^{-33}} & \ensuremath{-1{,}7\times10^{-15}} & \ensuremath{7{,}48\times10^{-6}} & 0{,}500 & \ensuremath{-6{,}51\times10^{-7}} & $\delta c$ \ensuremath{-4{,}93\times10^{-9}} \\
+F6-b & \ensuremath{7{,}2\times10^{-9}} & \ensuremath{5{,}8\times10^{-9}} & \ensuremath{3{,}8\times10^{-9}} & \ensuremath{-1{,}2\times10^{-9}} & \ensuremath{7{,}46\times10^{-6}} & 0{,}500 & \ensuremath{-6{,}49\times10^{-7}} & $k_\alpha$ \ensuremath{-3{,}74\times10^{-6}} \\
+F6-c & \ensuremath{5{,}8\times10^{-32}} & \ensuremath{2{,}3\times10^{-32}} & \ensuremath{8{,}9\times10^{-33}} & \ensuremath{-3{,}3\times10^{-15}} & \ensuremath{7{,}48\times10^{-6}} & 0{,}664 & \ensuremath{-8{,}65\times10^{-7}} & 0 \\
+F6-d & \ensuremath{5{,}8\times10^{-32}} & \ensuremath{2{,}3\times10^{-32}} & \ensuremath{8{,}9\times10^{-33}} & \ensuremath{-3{,}3\times10^{-15}} & \ensuremath{7{,}48\times10^{-6}} & 1{,}000 & \ensuremath{-1{,}30\times10^{-6}} & 0 \\
+\bottomrule\end{tabular}\end{center}
+{\small 2. táblázat. Jóslatok a referenciapontban, $\alpha_Y=\ensuremath{4{,}699\times10^{-5}}$. $k_\alpha=(c^2/\alpha)d\alpha/d\Phi$, $\delta c=(v_{\rm GW}-v_{\rm EM})/v_{\rm EM}$.}
+
+\textbf{Értelmezés.} A referenciapontban F1 jóslata $1-\gamma=\ensuremath{7{,}48\times10^{-6}}$, azaz a MORE számára $7{,}5\,\sigma_\gamma$, a J0337 SEP-jel $\Delta=\ensuremath{-6{,}51\times10^{-7}}$ (EOS-tartomány $\ensuremath{-6{,}72\times10^{-7}}$ és $\ensuremath{-5{,}27\times10^{-7}}$ között), laboratóriumi $\eta\sim10^{-32}$ és $\Delta_{\rm LLR}=\ensuremath{-1{,}66\times10^{-15}}$. A konform modell ugyanezen $\alpha_Y$-nál a saját pulzárkorlátján ül ($\Delta$ egészen $\ensuremath{-1{,}34\times10^{-6}}$-ig, a Voisin-intervallum szélén), ezért C-nél az ablaknak csak mintegy harmada marad meg. F2-p minden teszten triviálisan átmegy, mert a gyengetéri testek alig hordoznak töltést, a MORE-hoz viszont $\alpha_Y\ge\ensuremath{1{,}28\times10^{11}}$ kellene, így nem hordozhatja az r2 ablakot.
+
+\begin{figure}[htbp]\centering\includegraphics[width=\linewidth]{fig1_consistency_matrix_HU.png}
+\caption{Konzisztenciamátrix az r2 referenciapontban (minden teszthez egyetlen $\alpha_Y$).}\end{figure}
+\begin{figure}[htbp]\centering\includegraphics[width=\linewidth]{fig2_alphaY_caps_HU.png}
+\caption{Megengedett $\alpha_Y$ hatásonként az r2 MORE-ablakhoz képest.}\end{figure}
+\begin{figure}[htbp]\centering\includegraphics[width=\linewidth]{fig3_pulsar_sep_HU.png}
+\caption{Bal: neutroncsillag-töltésarány. Jobb: a J0337+1715 SEP-paramétere a referenciapontban (sáv: hat EOS tartománya; kör: SLy) a publikált 95\,\%-os korlátokkal.}\end{figure}
+
+\section*{9. Ítélet}
+\textbf{Kertelés nélkül.} Deklarált, off-shell makroszkopikus hatás szintjén a II-Fluid ág konzisztens: F1 (Brown-folyadék, minimális Maxwell-tag, C-a vagy C-b óra) minden mai teszten átmegy egyetlen $\alpha_Y$-nal az r2 ablak egészén, és megtartja az $s_{\rm TAL}=s_{\rm BD}/2$-t. Egyetlen vizsgált, lokális mikroszkopikus eredetű hatás sem teszi ugyanezt: A, B, B$^\prime$, F2-n, F2-u, F3-g és F6-b elbukik a laboratóriumi WEP-en; C és F6-d Brans--Dicke; F6-a pontosan visszaadja F1-et, de elbukik a fénysebesség-teszten, hacsak $\varphi$ kozmológiai fejlődése nincs elnyomva; F6-c szabad, folyadékszintű függvény. A TAL--BD szétválasztás tehát a deklarált folyadékhatás effektív, fenomenologikus jóslata, ettől a hatástól feltételesen függ. Nem egy ismert térelmélet következménye, és ez a jegyzet nem zár ki a vizsgált listán kívüli hatásokat.
+
+\section*{10. Mi nyitná újra a kaput}
+\begin{enumerate}\itemsep1pt
+\item Az $u^\mu$ vonatkoztatási rendszer mikroszkopikus definíciója minden anyagra és sugárzásra úgy, hogy $c_{\rm GW}=c_{\rm EM}$ megmaradjon (F6-a-hoz: $\varphi$ kozmológiai sodródását befagyasztó mechanizmus, vagy annak levezetése, hogy a fotonok és a gravitonok ugyanazt a $\tilde g$-t látják).
+\item Lokális térhatás, amelynek skalárforrása minden mezőre $T_{\mu\nu}u^\mu u^\nu$, beleértve az elektromágneses kötési energiát és a sugárzást, összetételfüggő laboratóriumi töltések nélkül.
+\item Az óraszektor (C-a vagy C-b) levezetése ugyanabból a hatásból; ekkor egy $10^{-6}$ szintű vöröseltolódás-teszt eldöntené a kettő közti kérdést.
+\item A sugárzás és a fotongáz következetes kezelése a forrásban (termikus és degenerált anyag magas hőmérsékleten).
+\item Preferáltrendszer-elemzés ($\alpha_1$, $\alpha_2$) minden vektormezőt igénylő változatra, a publikált PPN-korlátokkal szemben.
+\item Olyan pulzár- vagy Naprendszer-eredmény, amely közvetlenül $s/s_{\rm BD}\neq1$-et mér (például az $1-\gamma$ MORE-kimutatása a jósolt arányú J0337 SEP-méréssel együtt).
+\end{enumerate}
+
+\section*{11. Korlátok}
+A laboratóriumi sűrűségek szemléltetők; a Föld és a Hold sajátenergiája homogén gömbként számolt (a holdlézeres teszt a publikált különbséget használja); a Nap $n=3$ politróp; a fehér törpék hideg newtoni modellek; F2-n $m=m_u$-t használ; az F6-a fénysebesség-korlátja $\varphi$ kezdőfeltételétől és történetétől függ; a vektorváltozatok preferáltrendszer-hatásai nincsenek számszerűsítve; a J0337 bemenetei az r2 értékei (Voisin és mtsai 2020; Voisin és mtsai 2024 újabb 95\,\%-os korlátait az r2 idézi, itt nem használjuk); a töltések $\alpha_0$-ban lineárisak (a csatolt ellenőrzés fent). Az ACES űróra-küldetés nem szerepel, mert ehhez a jegyzethez nem ellenőriztünk publikált eredményt.
+
+\section*{12. Reprodukálhatóság}
+A \texttt{python3 tal\_offshell\_action\_gate.py} minden számot, táblázatot és ábrát kiír; a \texttt{-{}-check} ideiglenes mappában újraszámol és bájtra összevet, a \texttt{-{}-check-tol} $10^{-9}$ relatív toleranciával veti össze a számokat (NaN-biztos, egységtesztelt). A \texttt{build\_docs.py} és a \texttt{build\_texts.py} rögzített időbélyegekkel újraépíti ezt a dokumentumot és a szövegeket (mindkettő \texttt{-{}-check} móddal).
+
+\section*{Hivatkozások}
+{\footnotesize
+Abbott B.\,P.\ és mtsai 2017, ApJL 848, L13 (arXiv:1710.05834); PRL 119, 161101 (arXiv:1710.05832) \textbullet{}
+Archibald A.\,M.\ és mtsai 2018, Nature 559, 73 (arXiv:1807.02059) \textbullet{}
+Bekenstein J.\,D.\ 1993, PRD 48, 3641 \textbullet{}
+Bertotti B., Iess L., Tortora P.\ 2003, Nature 425, 374 \textbullet{}
+Brown J.\,D.\ 1993, CQG 10, 1579 \textbullet{}
+Chandrasekhar S.\ 1939, An Introduction to the Study of Stellar Structure (Univ.\ Chicago Press) \textbullet{}
+Damour T., Donoghue J.\,F.\ 2010, PRD 82, 084033 \textbullet{}
+Damour T., Esposito-Far\`ese G.\ 1992, CQG 9, 2093; 1996, PRD 54, 1474 \textbullet{}
+De Marchi F., Cascioli G.\ 2020, CQG 37, 095007 \textbullet{}
+Delva P.\ és mtsai 2018, PRL 121, 231101 (arXiv:1812.03711) \textbullet{}
+Hebeler K.\ és mtsai 2013, ApJ 773, 11 \textbullet{}
+Herrmann S.\ és mtsai 2018, PRL 121, 231102 (arXiv:1812.09161) \textbullet{}
+Jacobson T., Mattingly D.\ 2001, PRD 64, 024028 \textbullet{}
+Lange R.\ és mtsai 2021, PRL 126, 011102 (arXiv:2010.06620) \textbullet{}
+NIST, Atomic Weights and Isotopic Compositions (lekérve 2026-12-13) \textbullet{}
+Piffl T.\ és mtsai 2014, A\&A 562, A91 (arXiv:1309.4293) \textbullet{}
+Planck Collaboration 2020, A\&A 641, A6 (arXiv:1807.06209) \textbullet{}
+Read J.\,S.\ és mtsai 2009, PRD 79, 124032 \textbullet{}
+Schlamminger S.\ és mtsai 2008, PRL 100, 041101 (arXiv:0712.0607) \textbullet{}
+Schutz B.\,F.\ 1970, PRD 2, 2762 \textbullet{}
+Tolman R.\,C.\ 1930, Phys.\ Rev.\ 35, 875 \textbullet{}
+Touboul P.\ és mtsai 2022, PRL 129, 121102 (arXiv:2209.15487) \textbullet{}
+Voisin G.\ és mtsai 2020, A\&A 638, A24 (arXiv:2005.01388) \textbullet{}
+Wagner T.\,A.\ és mtsai 2012, CQG 29, 184002 (arXiv:1207.2442) \textbullet{}
+Will C.\,M.\ 2014, Living Rev.\ Relativ.\ 17, 4 \textbullet{}
+Williams J.\,G., Turyshev S.\,G., Boggs D.\,H.\ 2012, CQG 29, 184004 (arXiv:1203.2150) \textbullet{}
+TAL szétválasztási csomag r2: Zenodo 10.5281/zenodo.25159054; BepiColombo r2 előregisztráció: Zenodo 10.5281/zenodo.25157418.}
+
+\medskip{\footnotesize Kód és adatok: \texttt{tal\_offshell\_action\_gate.py}, \texttt{gate\_figures.py}, \texttt{build\_docs.py}, \texttt{build\_texts.py}. \copyright{} 2026 Szabolcsi Dávid (ORCID: 0009-0005-6300-074X) \textperiodcentered{} Licenc: CC BY-NC 4.0 International --- Kereskedelmi hasznosítás kizárólag a szerző engedélyével.}
+\end{document}
