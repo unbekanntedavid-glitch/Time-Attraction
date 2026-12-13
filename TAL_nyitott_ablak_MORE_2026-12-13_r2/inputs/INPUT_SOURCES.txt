@@ -1,0 +1,26 @@
+Input files (copied 2026-12-13; sources read-only; the r4 zips are in h_nov_yukawa_curves_2026-12-12/inputs/r4_zips/)
+
+941e5f5a6b91268d001aa14515f2a4f48a4cbb5549b0f40e186c1f8e87a288e3  stepA_pulsar_bounds_summary.csv
+    <- tal_pulsar_sensitivity_2026-12-13/pulsar_bounds_summary.csv
+    (copied unchanged; matches the Step A SHA256SUMS)
+d4b51d5df1e7169c69f531cfed5cf4bc9ea0d2aa801c6c2e1ebb651107a110c0  stepA_tal_pulsar_numbers.json
+    <- tal_pulsar_sensitivity_2026-12-13/tal_pulsar_numbers.json
+    (copied unchanged; matches the Step A SHA256SUMS)
+12d321463fc6929647966ab3bce098aaf6d8095760753a6b5250d431ed890fe2  stepB_r2_bepicolombo_prereg_r2_numbers.json
+    <- tal_bepicolombo_prereg_2026-12-13_r2/bepicolombo_prereg_r2_numbers.json
+    (copied unchanged; matches the Step B r2 SHA256SUMS)
+c2615e6e70306a000c9b04172ea560ab58181967bc0eb985a9d07a9b5e5e664b  cassini_gamma_input.json
+    <- h_nov_yukawa_curves_2026-12-12/inputs/r2_package/cassini_gamma_input.json
+    (copied unchanged; matches the r2 SHA256SUMS)
+17498e35ef8759e5a55835c258075de0bba1308a86c49597591b3c3f798a3b32  r2_map_summary.json
+    <- h_nov_yukawa_curves_2026-12-12/inputs/r2_package/map_r3/map_summary.json
+    (copied unchanged; matches the r2 SHA256SUMS (reproduction check))
+9aa0c2023920eb60f059b08b17ed38f75ebc0813df145f4cf61e5441fd29fa26  AHN2003_fig4__fill_polygons.csv
+    <- tal_branch_clock_accel_test_r4.zip (SHA-256 6ba806210d557189fc77777a29d3e9964b0b75f81fd185230a62eedfc0daa105), member tal_branch_clock_accel_test/inputs/bounds/AHN2003_fig4__fill_polygons.csv
+    (extracted byte for byte)
+6bae3790b877816a6176dedef2833ab0fdb2b7a187128188d06a973e9f091967  setup_declared.json
+    <- tal_branch_clock_accel_test_r4.zip, member tal_branch_clock_accel_test/inputs/setup_declared.json
+    (extracted byte for byte)
+54eb95655554be451f05ba56cd2e6dde7f35d20fa2bc6347b43cef7b8f3f7630  subcm_envelopes.npz
+    <- subcm_yukawa_window_zenodo_r4.zip (SHA-256 e3f027587b7462900d607d858315668bc65346eada7489f34f3a06d31096ae46), member subcm_yukawa_window/outputs/envelopes.npz
+    (extracted byte for byte)

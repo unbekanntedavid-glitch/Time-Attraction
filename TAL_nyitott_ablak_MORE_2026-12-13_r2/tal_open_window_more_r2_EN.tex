@@ -1,0 +1,244 @@
+\documentclass[10.5pt,a4paper]{article}
+\usepackage{fontspec}
+\setmainfont{DejaVu Serif}
+\setsansfont{DejaVu Sans}
+\setmonofont{DejaVu Sans Mono}
+\usepackage[english]{babel}
+\usepackage{amsmath,amssymb,booktabs,graphicx,geometry,longtable,array,xcolor,enumitem,float}
+\usepackage[hidelinks]{hyperref}
+\geometry{margin=2.0cm,bottom=2.4cm}
+\setlength{\parskip}{0.35em}\setlength{\parindent}{0pt}
+\renewcommand{\arraystretch}{1.12}
+\usepackage{fancyhdr}\pagestyle{fancy}\fancyhf{}
+\fancyfoot[L]{\parbox{0.9\textwidth}{\scriptsize © 2026 David Szabolcsi (ORCID: 0009-0005-6300-074X) · License: CC BY-NC 4.0 International — Commercial use only with the author's permission.}}\fancyfoot[R]{\scriptsize\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\setlength{\footskip}{1.2cm}
+\begin{document}
+
+{\Large\bfseries TAL H-noV: the open $(\lambda,\alpha_Y)$ window and a pre-registered interpretation protocol for the BepiColombo MORE $\gamma$ measurement\par}
+\vspace{0.4em}
+David Szabolcsi (ORCID: 0009-0005-6300-074X) \quad·\quad independent researcher \quad·\quad 13 December 2026\par
+\vspace{0.2em}{\small Builds on Step A (6-pulsar scalar sensitivity, joint 95\% caps) and Step B r2 (BepiColombo pre-registration, DOI \href{https://doi.org/10.5281/zenodo.25154786}{10.5281/zenodo.25154786}, concept DOI 10.5281/zenodo.22983681). Both are used read-only.}\par
+\vspace{0.2em}{\small \textbf{Revision r2} (r1 is unchanged and remains available). r2 replaces the r1 classification by a gap-free, overlap-free partition: results between $2\sigma$ and $3\sigma$ are now the named Cases 2 and 4 (no claim) instead of an unnamed remainder, and a point estimate above the conservative 6-pulsar ceiling is Case 5c, separate from the point estimates inside the ceiling (5a, 5b). Numbering: r1 Case 4 $\to$ r2 Case 3; r1 2a, 2b, 2c $\to$ 5a, 5b, 5c; r1 Case 3 $\to$ Case 6. All bounds and numbers outside the classification are identical to r1.}\par
+\vspace{0.6em}
+\noindent\textbf{Abstract.} We map the part of the $(\lambda,\alpha_Y)$ plane still allowed for the linear TAL H-noV scalar-tensor branch (DEF/JFBD form, $\alpha_0=-\sqrt{\alpha_Y/4\pi}$, $\beta_0=0$) between $\lambda=10^{-6}$ m and $10^{22}$ m. The standard Yukawa strength is $\alpha_{\rm Yuk}=\alpha_0^2=\alpha_Y/(4\pi)$; the alternative $\alpha_Y/(2\pi)$ contradicts the massless limit $1-\gamma=2\alpha_Y/(4\pi+\alpha_Y)$ and is rejected. Published bounds (sub-mm torsion balances, the Adelberger--Heckel--Nelson compilation, Cassini) and the Step~A pulsar caps, now with explicit finite-range factors, give the ceiling $\alpha_{Y,\max}(\lambda)$: sub-mm bounds bind from $2.24\times10^{-6}$ to $2.82\times10^{-3}$ m, the AHN compilation (laboratory, geophysical, LLR, planetary) from $3.16\times10^{-3}$ to $1.00\times10^{13}$ m (deepest point $7.53\times10^{-10}$ at $2.51\times10^{8}$ m), and the 6-pulsar bound from $1.12\times10^{13}$ m upward, where it reaches the Step~A long-range value $4.6994\times10^{-5}$ (conservative $8.0276\times10^{-5}$). The light-propagation part of the Shapiro delay carries no scalar term at linear order (the $h_{00}$ and $h_{ij}$ Yukawa pieces, each $\propto 2K_0(b/\lambda)$, cancel); finite range enters only through the Keplerian calibration of $GM_\odot$, $1-\gamma_{\rm fit}=2\alpha_{\rm Yuk}e^{-r_{\rm cal}/\lambda}/(1+\alpha_{\rm Yuk}e^{-r_{\rm cal}/\lambda})$, so there is no impact-parameter dependence to exploit. An eight-band decision protocol (Cases 1, 2, 3, 4, 5a, 5b, 5c, 6) for the future MORE result $(\hat\gamma,\sigma_\gamma)$, an exhaustive and mutually exclusive partition of $x=1-\hat\gamma$ over the whole real line, is fixed before MORE science operations (April 2027). A Case-6 result (at least $3\sigma$ above the conservative pulsar cap) has no linear finite-range reconciliation anywhere on the grid: the required $\alpha_Y$ exceeds the non-PPN ceiling by a factor of at least 1.23. No detection is claimed.
+
+\section{Scope}
+This note answers one question: which $(\lambda,\alpha_Y)$ values of the linear H-noV branch are still allowed by published data, and how must a future BepiColombo MORE measurement of $\gamma$ be read? All numbers are produced by \texttt{tal\_open\_window\_more.py} from SHA-256-pinned inputs copied from the earlier packages (Step~A, Step~B r2 and the r2/r4 digitized bound files used by the 2026-12-12 H-noV curve package). The earlier folders were not modified.
+
+\section{Exact mapping and the Yukawa normalisation}
+Step~A writes the H-noV branch as the Damour--Esposito-Farèse action
+\begin{equation}
+S=\frac{c^4}{16\pi G_*}\int\!d^4x\sqrt{-g_*}\,\big(R_*-2g_*^{\mu\nu}\partial_\mu\varphi\partial_\nu\varphi\big)+S_m\big[\psi,A^2(\varphi)g_{*\mu\nu}\big],\qquad A=e^{\alpha_0\varphi},
+\end{equation}
+with $\alpha_0=-\sqrt{\alpha_Y/(4\pi)}$ and $\beta_0=\partial\alpha/\partial\varphi=0$, i.e.\ JFBD with $2\omega_{\rm BD}+3=4\pi/\alpha_Y$. With a mass $m_\phi$ (range $\lambda=\hbar/(m_\phi c)$) the static field of a weakly self-gravitating mass $M$ is $\varphi=-\alpha_0G_*M e^{-r/\lambda}/(c^2r)$, and the force on a test mass $m$ gives
+\begin{equation}
+V(r)=-\frac{G_*Mm}{r}\Big(1+\alpha_0^2e^{-r/\lambda}\Big)\quad\Rightarrow\quad \boxed{\alpha_{\rm Yuk}=\alpha_0^2=\frac{\alpha_Y}{4\pi}=0.0795774715\,\alpha_Y}
+\end{equation}
+in the normalisation of the inverse-square-law literature ($G$ measured at $r\gg\lambda$). Checks (sympy and numeric, all passed): (i) for $\lambda\to\infty$ a Yukawa term of strength $\alpha_{\rm Yuk}$ gives $\gamma=(1-\alpha_{\rm Yuk})/(1+\alpha_{\rm Yuk})$, i.e.\ $1-\gamma=2\alpha_Y/(4\pi+\alpha_Y)$, identical to Step~A; (ii) the alternative $\alpha_{\rm Yuk}=2\alpha_0^2=\alpha_Y/(2\pi)$ would give $1-\gamma=2\alpha_Y/(2\pi+\alpha_Y)$, twice the Step~A value, and is rejected; (iii) the inverse is $\alpha_Y=4\pi x/(2-x)=2\pi x/(1-x/2)$ with $x=1-\gamma$; (iv) $1-\gamma=1/(\omega_{\rm BD}+2)$; (v) the Step~A caps satisfy all relations to a relative deviation of $2.2\times10^{-16}$. Every digitized $|\alpha|$ limit is therefore converted as $\alpha_{Y,\max}=4\pi\,\alpha_{\lim}$, the same factor as in the earlier r2 map.
+
+\section{Finite-range observables}
+\subsection{Inverse-square-law (fifth-force) bounds}
+The sub-mm envelope (AHN 2003 Fig.~5 and Lee et al.\ 2020 Fig.~5, vector-digitized, 95\% CL) and the excluded region of AHN 2003 Fig.~4 (laboratory, geophysical, LLR and planetary bounds as compiled there) are reused unchanged. The rebuild reproduces the r2 per-bound values exactly (42 sub-mm and 201 AHN grid points, relative deviation 0). As an independent digitization check, the envelope crosses $|\alpha_{\rm Yuk}|=1$ at 38.57 µm, against the 38.6 µm quoted by Lee et al.\ (2020). Kapner et al.\ (2007; $|\alpha|\leq1$ down to 56 µm) lies inside that compilation. Below 2 µm no digitized bound is included (Casimir-subtracted measurements, Chen et al.\ 2016, cover 40--8000 nm, but were not digitized for this package); the ceiling is left undefined there. Above about 1.1 mm the Lee 2020 digitized curve ends and the weaker AHN 2003 Fig.~5 curve is used; this produces the visible step in Fig.~2 (on the conservative side).
+
+\subsection{Shapiro delay and the effective $\gamma$}
+In the Jordan frame the linear metric of a mass $M$ is
+\begin{equation}
+h_{00}=\frac{2G_*M}{c^2r}\big(1+\alpha_{\rm Yuk}e^{-r/\lambda}\big),\qquad h_{ij}=\frac{2G_*M}{c^2r}\big(1-\alpha_{\rm Yuk}e^{-r/\lambda}\big)\delta_{ij}.
+\end{equation}
+The one-way delay is $\Delta t=(1/2c)\int(h_{00}+h_{ll})\,dl$. Along a straight ray with impact parameter $b$, $\int_{-\infty}^{\infty}e^{-r/\lambda}r^{-1}dl=2K_0(b/\lambda)$, so the scalar pieces are $\pm\alpha_{\rm Yuk}(2G_*M/c^2)\,2K_0(b/\lambda)$ and \emph{cancel exactly}; the delay is the GR expression with $G_*M$ (conformal invariance of null rays). For reference, $K_0(x)\simeq-\ln(x/2)-\gamma_E$ for $x\ll1$ and $K_0(x)\simeq\sqrt{\pi/2x}\,e^{-x}$ for $x\gg1$ (numerical check of the $K_0$ identity: relative deviation $1.8\times10^{-15}$). A radio-science experiment fits $\gamma$ with the Keplerian mass $GM_K=G_*M(1+\alpha_{\rm Yuk}e^{-r_{\rm cal}/\lambda})$ fixed by orbits at the calibration scale $r_{\rm cal}$; hence
+\begin{equation}
+1-\gamma_{\rm fit}(\lambda)=\frac{2\alpha_{\rm Yuk}E}{1+\alpha_{\rm Yuk}E},\qquad E=e^{-r_{\rm cal}/\lambda},
+\end{equation}
+consistent with Alsing et al.\ (2012, eqs.~44--45). Consequences: (a) Cassini ($b\approx1.6R_\odot$) and MORE ($b\approx2$--$10R_\odot$, Mercury orbit $a=0.387$ AU) see the same $\gamma_{\rm fit}$; there is no $b/\lambda$ dependence that could break degeneracies; (b) the finite range enters through $r_{\rm cal}$, taken as 1 AU (primary) and 0.387 AU (variant); (c) the observable finite-range signature is a scale dependence of $GM_K$ between planetary orbits, which the planetary bounds of AHN Fig.~4 already constrain.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.80\textwidth]{figures/fig1_finite_range_factors_EN.png}\\
+{\footnotesize Figure 1. (a) Finite-range factors: PPN calibration $e^{-r_{\rm cal}/\lambda}$, dipole phase-space factors of the five dipole systems (J0348+0432 and J0737$-$3039 coincide), static J0337 factor. (b) The two scalar pieces of the light-path integral and their zero sum.}
+\end{figure}
+
+\subsection{Binary-pulsar cutoffs}
+A scalar of mass $m_\phi$ cannot be radiated at the orbital frequency $\Omega_b=2\pi/P_b$ when $m_\phi c^2>\hbar\Omega_b$, i.e.\ for $\lambda<\lambda_{\rm dip}=cP_b/(2\pi)$. Above it the dipole power carries the phase-space factor $F=(1-(\lambda_{\rm dip}/\lambda)^2)^{3/2}$ (power $\propto\omega k^3$ for $l=1$). For the PSR J0337+1715 triple system the test is static (universality of free fall of the pulsar and the inner white dwarf in the field of the outer white dwarf); we use the leading-order force factor $F=(1+a/\lambda)e^{-a/\lambda}$ with the outer semi-major axis $a=1.765\times10^{11}$ m ($F=1/2$ at $\lambda=1.052\times10^{11}$ m). Each Step~A per-pulsar estimate $(\hat\zeta_i,\sigma_i)$ is rescaled by $1/F_i(\lambda)$ and combined with inverse-variance weights; the Step~A rules (R2.71 standard, C3.84 conservative, EOS-robust maximum over six EOS) are applied unchanged. For $\lambda\to\infty$ this reproduces the Step~A caps to $2.3\times10^{-10}$ (joint rows: $5.8\times10^{-10}$). Pulsar bounds are used only where $\alpha_Y\leq$ $1.26\times10^{-3}$ (the $|\alpha_0|\leq0.01$ range in which Step~A verified linearity).
+
+\begin{center}\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llrrrrrr}
+\toprule
+System & test & $P_b$ [d] & $a$ [m] & $\lambda_{\rm cut}$ [m] & $m_\phi c^2$ [eV] & $\lambda(F{=}0.5)$ & $\lambda(F{=}0.9)$\\
+\midrule
+J0337+1715 & static SEP (outer orbit) & 327.255000 & $1.765\times10^{11}$ & $1.7653\times10^{11}$ & $1.118\times10^{-18}$ & $1.052\times10^{11}$ & $3.319\times10^{11}$ \\
+J1738+0333 & dipole & 0.354791 & $1.731\times10^{9}$ & $1.4626\times10^{12}$ & $1.349\times10^{-19}$ & $2.404\times10^{12}$ & $5.616\times10^{12}$ \\
+J0348+0432 & dipole & 0.102424 & $8.313\times10^{8}$ & $4.2224\times10^{11}$ & $4.673\times10^{-19}$ & $6.941\times10^{11}$ & $1.621\times10^{12}$ \\
+J2222$-$0137 & dipole & 2.445764 & $7.791\times10^{9}$ & $1.0083\times10^{13}$ & $1.957\times10^{-20}$ & $1.657\times10^{13}$ & $3.871\times10^{13}$ \\
+J1909$-$3744 & dipole & 1.533449 & $4.647\times10^{9}$ & $6.3216\times10^{12}$ & $3.121\times10^{-20}$ & $1.039\times10^{13}$ & $2.427\times10^{13}$ \\
+J0737$-$3039A/B & dipole & 0.102252 & $8.788\times10^{8}$ & $4.2153\times10^{11}$ & $4.681\times10^{-19}$ & $6.929\times10^{11}$ & $1.619\times10^{12}$ \\
+\bottomrule
+\end{tabular}}\\[0.3em]
+{\footnotesize Table 1. Cutoff scales. Dipole systems: $\lambda_{\rm cut}=cP_b/2\pi$. J0337: $\lambda_{\rm cut}=a_{\rm outer}$; inner orbit $a=$ $4.778\times10^{9}$ m, $cP_b/2\pi=$ $6.717\times10^{12}$ m; outer orbit $cP_b/2\pi=$ $1.349\times10^{15}$ m.}
+\end{center}
+
+\subsection{Bounds that do not enter the ceiling}
+\textbf{MICROSCOPE} (Touboul et al.\ 2022): $\eta({\rm Ti,Pt})=[-1.5\pm2.3({\rm stat})\pm1.5({\rm syst})]\times10^{-15}$. The TAL coupling is universal (metric), so the Eötvös parameter of weakly self-gravitating test masses is zero; MICROSCOPE constrains only composition-dependent couplings and gives no bound on $\alpha_Y$. \textbf{LLR Nordtvedt effect}: with $\beta=1$, $\eta_N=4\beta-\gamma-3=1-\gamma$; Viswanathan et al.\ (2018, Table~7) give $\eta=(3.1\pm3.6)\times10^{-4}$, whose upper edge corresponds to $\alpha_Y\leq$ $4.21\times10^{-3}$, never binding here. \textbf{BREN tower continuation} (own preliminary recomputation in the earlier map) is left out because it is not a peer-reviewed bound.
+
+\section{The open window}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.80\textwidth]{figures/fig2_open_window_map_EN.png}\\
+{\footnotesize Figure 2. (a) Ceiling $\alpha_{Y,\max}(\lambda)$ (black) and the individual bounds; grey: excluded. (b) Long-range zoom with the pulsar cutoff scales (numbered) and the projected MORE null-result curves (dashed/dotted). The lines of J0737$-$3039 and J0348+0432 practically coincide.}
+\end{figure}
+
+{\scriptsize\setlength{\tabcolsep}{2.6pt}
+\begin{longtable}{lrrrrlrr}
+\toprule
+scale & $\lambda$ [m] & $m_\phi c^2$ [eV] & $\alpha_{Y,\max}$ & $\alpha_{\rm Yuk,max}$ & binding & $\alpha_{Y,\max}$ cons. & after MORE null\\
+\midrule
+2 µm & $2.00\times10^{-6}$ & $9.87\times10^{-2}$ & $1.268\times10^{7}$ & $1.009\times10^{6}$ & sub-mm & $1.268\times10^{7}$ & $1.268\times10^{7}$ \\
+10 µm & $1.00\times10^{-5}$ & $1.97\times10^{-2}$ & $3.882\times10^{4}$ & $3.089\times10^{3}$ & sub-mm & $3.882\times10^{4}$ & $3.882\times10^{4}$ \\
+$\alpha_{\rm Yuk}=1$ edge & $3.86\times10^{-5}$ & $5.12\times10^{-3}$ & $1.257\times10^{1}$ & $1.000$ & sub-mm & $1.257\times10^{1}$ & $1.257\times10^{1}$ \\
+100 µm & $1.00\times10^{-4}$ & $1.97\times10^{-3}$ & $3.420\times10^{-1}$ & $2.721\times10^{-2}$ & sub-mm & $3.420\times10^{-1}$ & $3.420\times10^{-1}$ \\
+1 mm & $1.00\times10^{-3}$ & $1.97\times10^{-4}$ & $1.731\times10^{-2}$ & $1.378\times10^{-3}$ & sub-mm & $1.731\times10^{-2}$ & $1.731\times10^{-2}$ \\
+1 cm & $1.00\times10^{-2}$ & $1.97\times10^{-5}$ & $4.505\times10^{-3}$ & $3.585\times10^{-4}$ & AHN Fig. 4 & $4.505\times10^{-3}$ & $4.505\times10^{-3}$ \\
+1 m & $1.00$ & $1.97\times10^{-7}$ & $3.239\times10^{-2}$ & $2.577\times10^{-3}$ & AHN Fig. 4 & $3.239\times10^{-2}$ & $3.239\times10^{-2}$ \\
+1 km & $1.00\times10^{3}$ & $1.97\times10^{-10}$ & $7.465\times10^{-3}$ & $5.940\times10^{-4}$ & AHN Fig. 4 & $7.465\times10^{-3}$ & $7.465\times10^{-3}$ \\
+1000 km & $1.00\times10^{6}$ & $1.97\times10^{-13}$ & $6.782\times10^{-5}$ & $5.397\times10^{-6}$ & AHN Fig. 4 & $6.782\times10^{-5}$ & $6.782\times10^{-5}$ \\
+Earth radius & $6.37\times10^{6}$ & $3.10\times10^{-14}$ & $8.038\times10^{-7}$ & $6.397\times10^{-8}$ & AHN Fig. 4 & $8.038\times10^{-7}$ & $8.038\times10^{-7}$ \\
+Earth--Moon (LLR) & $3.84\times10^{8}$ & $5.13\times10^{-16}$ & $8.768\times10^{-10}$ & $6.977\times10^{-11}$ & AHN Fig. 4 & $8.768\times10^{-10}$ & $8.768\times10^{-10}$ \\
+$10^{10}$ m & $1.00\times10^{10}$ & $1.97\times10^{-17}$ & $1.689\times10^{-7}$ & $1.344\times10^{-8}$ & AHN Fig. 4 & $1.689\times10^{-7}$ & $1.689\times10^{-7}$ \\
+Mercury orbit 0.387 AU & $5.79\times10^{10}$ & $3.41\times10^{-18}$ & $4.440\times10^{-8}$ & $3.533\times10^{-9}$ & AHN Fig. 4 & $4.440\times10^{-8}$ & $4.440\times10^{-8}$ \\
+1 AU & $1.50\times10^{11}$ & $1.32\times10^{-18}$ & $3.819\times10^{-8}$ & $3.039\times10^{-9}$ & AHN Fig. 4 & $3.819\times10^{-8}$ & $3.819\times10^{-8}$ \\
+J0337 outer $a$ & $1.77\times10^{11}$ & $1.12\times10^{-18}$ & $4.196\times10^{-8}$ & $3.339\times10^{-9}$ & AHN Fig. 4 & $4.196\times10^{-8}$ & $4.196\times10^{-8}$ \\
+dipole cutoff J0348 & $4.22\times10^{11}$ & $4.67\times10^{-19}$ & $1.157\times10^{-7}$ & $9.209\times10^{-9}$ & AHN Fig. 4 & $1.157\times10^{-7}$ & $1.157\times10^{-7}$ \\
+$10^{12}$ m & $1.00\times10^{12}$ & $1.97\times10^{-19}$ & $4.900\times10^{-7}$ & $3.899\times10^{-8}$ & AHN Fig. 4 & $4.900\times10^{-7}$ & $4.900\times10^{-7}$ \\
+dipole cutoff J1738 & $1.46\times10^{12}$ & $1.35\times10^{-19}$ & $1.020\times10^{-6}$ & $8.118\times10^{-8}$ & AHN Fig. 4 & $1.020\times10^{-6}$ & $1.020\times10^{-6}$ \\
+dipole cutoff J1909 & $6.32\times10^{12}$ & $3.12\times10^{-20}$ & $1.567\times10^{-5}$ & $1.247\times10^{-6}$ & AHN Fig. 4 & $1.567\times10^{-5}$ & $1.287\times10^{-5}$ \\
+$10^{13}$ m & $1.00\times10^{13}$ & $1.97\times10^{-20}$ & $3.945\times10^{-5}$ & $3.139\times10^{-6}$ & AHN Fig. 4 & $3.945\times10^{-5}$ & $1.276\times10^{-5}$ \\
+dipole cutoff J2222 & $1.01\times10^{13}$ & $1.96\times10^{-20}$ & $4.010\times10^{-5}$ & $3.191\times10^{-6}$ & AHN Fig. 4 & $4.010\times10^{-5}$ & $1.275\times10^{-5}$ \\
+$10^{14}$ m & $1.00\times10^{14}$ & $1.97\times10^{-21}$ & $4.698\times10^{-5}$ & $3.738\times10^{-6}$ & 6 pulsars & $8.028\times10^{-5}$ & $1.259\times10^{-5}$ \\
+$10^{15}$ m & $1.00\times10^{15}$ & $1.97\times10^{-22}$ & $4.699\times10^{-5}$ & $3.740\times10^{-6}$ & 6 pulsars & $8.028\times10^{-5}$ & $1.257\times10^{-5}$ \\
+$10^{16}$ m & $1.00\times10^{16}$ & $1.97\times10^{-23}$ & $4.699\times10^{-5}$ & $3.740\times10^{-6}$ & 6 pulsars & $8.028\times10^{-5}$ & $1.257\times10^{-5}$ \\
+$10^{22}$ m & $1.00\times10^{22}$ & $1.97\times10^{-29}$ & $4.699\times10^{-5}$ & $3.740\times10^{-6}$ & 6 pulsars & $8.028\times10^{-5}$ & $1.257\times10^{-5}$ \\
+\bottomrule
+\end{longtable}}
+{\footnotesize Table 2. Ceiling at key scales (primary: standard pulsar cap, Cassini with $r_{\rm cal}=1$ AU). “cons.”: conservative pulsar cap. Last column: ceiling if MORE returns a null result with $\sigma_\gamma=1.0\times10^{-6}$ (projection). The 561-point grid is in \texttt{open\_window\_grid.csv}.}
+
+\textbf{Reading.} Sub-mm bounds bind from $2.24\times10^{-6}$ to $2.82\times10^{-3}$ m; the AHN compilation binds from $3.16\times10^{-3}$ to $1.00\times10^{13}$ m, with its deepest point $\alpha_{Y,\max}=$ $7.53\times10^{-10}$ at $\lambda=$ $2.51\times10^{8}$ m; from $1.12\times10^{13}$ m upward the 6-pulsar bound binds and tends to $4.6994\times10^{-5}$ (standard), $8.0276\times10^{-5}$ (conservative), $4.3211\times10^{-5}$ (without H4). Cassini alone gives $1.5708\times10^{-4}$. Below the dipole cutoffs ($\approx4\times10^{11}$--$10^{13}$ m) the dipole systems switch off and only the static J0337 test remains, but there the planetary bounds are already much stronger. A MORE null result at $\sigma_\gamma=1.0\times10^{-6}$ would become the binding bound from $6.31\times10^{12}$ m upward.
+
+\textbf{Where the TAL H-noV prediction sits.} In H-noV the scalar mass is not a free constant: $\lambda_\rho=c/\sqrt{\alpha_Y G\rho}$. At the standard cap this gives $5.85\times10^{25}$ m in the interplanetary medium ($\rho=8.4\times10^{-21}$ kg m$^{-3}$), and $7.21\times10^{13}$ m and $1.43\times10^{14}$ m for the mean densities of the Earth and the Sun (Step~A range table). All Solar-System and binary-pulsar observables are therefore in the long-range limit, where the open window for linear H-noV is $0<\alpha_Y\leq$ $4.6994\times10^{-5}$ (standard) or $8.0276\times10^{-5}$ (conservative). The finite-$\lambda$ ceiling of Fig.~2 applies to a fixed-mass variant and is the reference that any nonlinear or screened extension must respect.
+
+\section{BepiColombo MORE interpretation protocol}
+\textbf{Timeline (ESA, 2026).} BepiColombo entered Mercury orbit on 21 November 2026; MPO and Mio separated on the night of 9 December 2026; release of the Mio sunshield (MOSIF) is planned for 16 December; science operations begin in April 2027. The r2 pre-registration (DOI 10.5281/zenodo.25154786) therefore predates MORE science operations by about four months.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{figures/fig3_more_decision_EN.png}\\
+{\footnotesize Figure 3. Decision regions in the measured $1-\hat\gamma$ for the three accuracy scenarios. Top axis: $\alpha_Y=4\pi x/(2-x)$.}
+\end{figure}
+
+With $x=1-\hat\gamma$, standard cap $x_s=$ $7.479\times10^{-6}$ and conservative cap $x_c=$ $1.278\times10^{-5}$:
+\begin{itemize}[leftmargin=1.3em,itemsep=0.15em]
+\item \textbf{Case 1} ($x\leq-3\sigma_\gamma$): $\gamma>1$ at $\geq3\sigma$. Since $\alpha_Y>0$ forces $\gamma<1$, long-range H-noV is falsified (for $\lambda\gg r_{\rm cal}$).
+\item \textbf{Case 2} ($-3\sigma_\gamma<x\leq-2\sigma_\gamma$): indecisive negative hint ($2\sigma$--$3\sigma$). The result is reported as $x\pm\sigma_\gamma$; no falsification, bound or detection is claimed.
+\item \textbf{Case 3} ($|x|<2\sigma_\gamma$): null result. 95\% bound $\alpha_Y\leq4\pi u/(2-u)$, $u=\max(x,0)+2\sigma_\gamma$, for $\lambda\gg r_{\rm cal}$; at $\hat\gamma=1$: $1.2566\times10^{-5}$, $1.5080\times10^{-5}$, $2.5133\times10^{-5}$ for $\sigma_\gamma=1.0,\ 1.2,\ 2.0\times10^{-6}$; for finite $\lambda$ divide by $e^{-r_{\rm cal}/\lambda}$.
+\item \textbf{Case 4} ($2\sigma_\gamma\leq x<3\sigma_\gamma$): indecisive positive hint ($2\sigma$--$3\sigma$). Reported as $x\pm\sigma_\gamma$; no detection and no bound is claimed.
+\item \textbf{Case 5a} ($3\sigma_\gamma\leq x\leq x_s$): positive detection, \emph{point estimate inside the standard} 6-pulsar ceiling. Coupling $\alpha_Y=4\pi x/(2-x)$ with $\sigma(\alpha_Y)\simeq2\pi\sigma_\gamma$ ($6.28\times10^{-6}$ at $\sigma_\gamma=10^{-6}$). Example: $x=$ $5.0\times10^{-6}$ gives $\alpha_Y=$ $3.1416\times10^{-5}$ and $\omega_{\rm BD}=$ $2.0000\times10^{5}$.
+\item \textbf{Case 5b} ($x_s<x\leq x_c$): positive detection, point estimate above the standard but \emph{inside the conservative} ceiling; the standard pulsar cap is exceeded, which points to a stiffer EOS or a larger white-dwarf sensitivity.
+\item \textbf{Case 5c} ($x_c<x<x_c+3\sigma_\gamma$): positive detection whose point estimate lies \emph{above the conservative ceiling} and is only statistically still compatible with it (less than $3\sigma_\gamma$ above). It is \emph{not} \textquotedblleft inside the ceiling\textquotedblright{} and is not reported together with 5a or 5b.
+\item \textbf{Case 6} ($x\geq x_c+3\sigma_\gamma$): excess of at least $3\sigma_\gamma$ above the conservative ceiling. Incompatible with linear H-noV at every $\lambda$ (no linear finite-range Yukawa window exists, see below); it would require a nonlinear or screened extension.
+\end{itemize}
+
+\noindent \emergencystretch=3em The eight bands are listed in Table 3 and, scenario by scenario, in \texttt{more\_decision\_}\allowbreak\texttt{table.csv}. They are non-empty, pairwise disjoint and cover $(-\infty,+\infty)$ with no gap; each boundary belongs to exactly one band. \texttt{tal\_open\_}\allowbreak\texttt{window\_more.py} asserts this for $\sigma_\gamma=1.0,\ 1.2,\ 2.0\times10^{-6}$ (including the floating-point neighbours of every boundary).
+
+\begin{center}\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{3.7cm}>{\raggedright\arraybackslash}p{2.9cm}rrr@{}}
+\toprule
+case & name & band & $\sigma_\gamma=1.0$ & $\sigma_\gamma=1.2$ & $\sigma_\gamma=2.0$\\
+\midrule
+1 & H-noV falsified & $(-\infty,-3\sigma]$ & ($-\infty$; $-$3.000] & ($-\infty$; $-$3.600] & ($-\infty$; $-$6.000] \\
+2 & indecisive negative hint, no claim & $(-3\sigma,-2\sigma]$ & ($-$3.000; $-$2.000] & ($-$3.600; $-$2.400] & ($-$6.000; $-$4.000] \\
+3 & null result, new bound & $(-2\sigma,2\sigma)$ & ($-$2.000; 2.000) & ($-$2.400; 2.400) & ($-$4.000; 4.000) \\
+4 & indecisive positive hint, no claim & $[2\sigma,3\sigma)$ & [2.000; 3.000) & [2.400; 3.600) & [4.000; 6.000) \\
+5a & detection, point estimate inside standard ceiling & $[3\sigma,x_s]$ & [3.000; 7.479] & [3.600; 7.479] & [6.000; 7.479] \\
+5b & detection, inside conservative ceiling only & $(x_s,x_c]$ & (7.479; 12.776] & (7.479; 12.776] & (7.479; 12.776] \\
+5c & detection, point estimate ABOVE conservative ceiling, $<3\sigma$ compatible & $(x_c,x_c+3\sigma)$ & (12.776; 15.776) & (12.776; 16.376) & (12.776; 18.776) \\
+6 & excess $\geq3\sigma$ above conservative ceiling & $[x_c+3\sigma,+\infty)$ & [15.776; $+\infty$) & [16.376; $+\infty$) & [18.776; $+\infty$) \\
+\bottomrule
+\end{tabular}\\[0.3em]
+{\footnotesize Table 3. The partition of $x=1-\hat\gamma$ in units of $10^{-6}$ ($x_s=$ $7.479\times10^{-6}$, $x_c=$ $1.278\times10^{-5}$). A square bracket includes the end point, a round bracket excludes it.}
+\end{center}
+
+\begin{center}\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+case & $\sigma_\gamma=1.0$ & $\sigma_\gamma=1.2$ & $\sigma_\gamma=2.0$\\
+\midrule
+3 & $\leq$ 1.2566 & $\leq$ 1.5080 & $\leq$ 2.5133 \\
+5a & 1.885 -- 4.699 & 2.262 -- 4.699 & 3.770 -- 4.699 \\
+5b & 4.699 -- 8.028 & 4.699 -- 8.028 & 4.699 -- 8.028 \\
+5c & 8.028 -- 9.913 & 8.028 -- 10.290 & 8.028 -- 11.798 \\
+6 & $\geq$ 9.913 & $\geq$ 10.290 & $\geq$ 11.798 \\
+\bottomrule
+\end{tabular}\\[0.3em]
+{\footnotesize Table 3b. $\alpha_Y$ in units of $10^{-5}$: the 95\% bound (Case 3, $\hat\gamma=1$) and the coupling $4\pi x/(2-x)$ implied by a point estimate at the band edges (Cases 5a--6). For 5c and 6 the implied $\alpha_Y$ exceeds the ceiling.}
+\end{center}
+
+\textbf{Degeneracy with Brans--Dicke (Cases 5a--5c), stated plainly.} Linear massless H-noV \emph{is} JFBD with $\omega_{\rm BD}=2\pi/\alpha_Y-3/2$. Therefore: (i) MORE's $\beta$ cannot separate them, because $\beta=1$ for both ($\beta_0=0$); a measured $\beta\neq1$ would instead disfavour both and point to $\beta_0\neq0$; (ii) $\dot G/G$ is not used, because no TAL cosmological solution $\varphi(t)$ has been published, so there is no TAL value to compare with; (iii) there is no impact-parameter signature (Sec.~3.2). What remains specific is cross-consistency: the same $\alpha_Y$ must satisfy the 6-pulsar caps (Cases 5a/5b), and H-noV predicts no scale dependence of $GM_K$ between planetary orbits, because $\lambda_\rho$ in interplanetary space lies far beyond the Solar System. A detected scale dependence would disfavour linear H-noV.
+
+\textbf{Case 6: is there a finite-range way out?} We scanned the grid for $\lambda$ where the $\alpha_Y$ required to produce $x$ (with $E=e^{-r_{\rm cal}/\lambda}$) is allowed by all non-PPN bounds (sub-mm, AHN, conservative pulsar cap). There is none, for $r_{\rm cal}=1$ AU and 0.387 AU alike: the required value exceeds the ceiling at least by a factor 1.23, 1.28, 1.47 for $x=$ $1.578\times10^{-5}$, $1.638\times10^{-5}$, $1.878\times10^{-5}$, and 1.96 at the Cassini edge $2.5\times10^{-5}$. The window $b\lesssim\lambda<\lambda_{\rm dip}$ suggested by an impact-parameter picture does not exist: $\gamma_{\rm fit}$ does not depend on $b$, and below the dipole cutoffs the planetary bounds are stronger than the required coupling. A Case-6 result would thus require (a) a nonlinear or screened extension (not part of linear H-noV and not developed here), (b) neutron-star or white-dwarf sensitivities outside the Step~A conservative assumptions, or (c) an unmodelled MORE systematic.
+
+\section{Ruled out, open, and beyond linear H-noV}
+\textbf{Ruled out (95\%, present data):} every $(\lambda,\alpha_Y)$ above the black curve of Fig.~2; in particular $\alpha_Y>$ $4.6994\times10^{-5}$ in the long-range limit (standard; $8.0276\times10^{-5}$ conservative), and $\alpha_{\rm Yuk}\geq1$ for $\lambda\geq$ 38.57 µm.\\
+\textbf{Open for linear H-noV:} $0<\alpha_Y\leq$ $4.6994\times10^{-5}$ in the long-range limit, which is the H-noV regime for all Solar-System and pulsar tests; a MORE null result at $\sigma_\gamma=10^{-6}$ would push this to $1.2566\times10^{-5}$, a factor of 3.7 deeper.\\
+\textbf{Would need a nonlinear or screened extension:} any Case-6 outcome, and any coupling above the ceiling at a scale where H-noV itself predicts a long $\lambda_\rho$. No prediction for such extensions is made here.
+
+\begin{center}\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{4.0cm}>{\raggedright\arraybackslash}p{8.7cm}}
+\toprule
+Status & Region ($\lambda$) & Statement \\
+\midrule
+Ruled out & $2.24\times10^{-6}$ m -- $10^{22}$ m & $\alpha_Y>\alpha_{Y,\max}(\lambda)$ (Fig.~2); deepest point $7.53\times10^{-10}$ at $2.51\times10^{8}$ m \\
+Ruled out & $\geq$ $1.12\times10^{13}$ m (long range) & $\alpha_Y>$ $4.6994\times10^{-5}$ (standard), $8.0276\times10^{-5}$ (conservative), $4.3211\times10^{-5}$ (without H4) \\
+Ruled out & $\geq$ 38.57 µm & $\alpha_{\rm Yuk}\geq1$ \\
+Not constrained here & $10^{-6}$ m -- 2 µm & no digitized bound in this package \\
+Open & H-noV regime ($\lambda_\rho=$ $5.85\times10^{25}$ m) & $0<\alpha_Y\leq$ $4.6994\times10^{-5}$ (standard), $8.0276\times10^{-5}$ (conservative) \\
+Projected & $\geq$ $6.31\times10^{12}$ m & MORE null result (Case 3), $\sigma_\gamma=10^{-6}$: $\alpha_Y\leq$ $1.2566\times10^{-5}$ \\
+Needs an extension & any & MORE Case 6; any coupling above the ceiling where H-noV predicts a long $\lambda_\rho$ (nonlinear or screened model) \\
+Not a bound & -- & MICROSCOPE (universal coupling, $\eta=0$) \\
+Degeneracy & long range & Brans--Dicke with the same $\omega$: $\beta=1$ for both, no $b$-dependence; discriminators: pulsar cross-consistency, no planet-to-planet $GM$ scale dependence in H-noV \\
+\bottomrule
+\end{tabular}\\[0.3em]
+{\footnotesize Table 4. Status summary (also in \texttt{status\_summary.csv}).}
+\end{center}
+
+\section{Next concrete steps}
+\begin{enumerate}[leftmargin=1.4em,itemsep=0.1em]
+\item Keep the protocol fixed; when the first MORE PPN result appears, apply Table~3 and Fig.~3 unchanged.
+\item Digitize Chen et al.\ (2016) and recent planetary-ephemeris Yukawa results (INPOP) to close the 1--2 µm gap and update the AU-scale part of the ceiling.
+\item Publish the Step~A pulsar package so that the caps used here carry their own DOI.
+\item Derive a TAL cosmological $\varphi(t)$ before any $\dot G/G$ comparison.
+\end{enumerate}
+
+\section{Reproducibility}
+\texttt{python3 tal\_open\_window\_more.py} writes all CSV/JSON files; \texttt{--check} regenerates them in a temporary folder and compares byte by byte. \texttt{make\_figures.py} draws the figures from those files; \texttt{build\_docs.py} writes both PDFs from \texttt{templates/}. All inputs are pinned by SHA-256 (\texttt{inputs/INPUT\_SOURCES.txt}); \texttt{SHA256SUMS} covers every file of the package.
+
+\section*{References}
+{\small
+Adelberger, Heckel, Nelson, Annu.\ Rev.\ Nucl.\ Part.\ Sci.\ 53, 77 (2003). --
+Lee, Adelberger, Cook, Fleischer, Heckel, PRL 124, 101101 (2020), arXiv:2002.11761. --
+Kapner et al., PRL 98, 021101 (2007), arXiv:hep-ph/0611184. --
+Chen et al., PRL 116, 221102 (2016), arXiv:1410.7267. --
+Bertotti, Iess, Tortora, Nature 425, 374 (2003). --
+Alsing, Berti, Will, Zaglauer, PRD 85, 064041 (2012), arXiv:1112.4903. --
+Damour, Esposito-Farèse, Class.\ Quantum Grav.\ 9, 2093 (1992). --
+Touboul et al.\ (MICROSCOPE), PRL 129, 121102 (2022), arXiv:2209.15487. --
+Viswanathan et al., MNRAS 476, 1877 (2018), arXiv:1710.09167. --
+De Marchi, Cascioli, CQG 37, 095007 (2020). --
+Iess et al., Space Sci.\ Rev.\ 217, 21 (2021). --
+Milani et al., PRD 66, 082001 (2002). --
+Voisin et al., A\&A 638, A24 (2020); Freire et al., MNRAS 423, 3328 (2012); Antoniadis et al., Science 340, 1233232 (2013); Guo et al., A\&A 654, A16 (2021); Liu et al., MNRAS 499, 2276 (2020); Kramer et al., PRX 11, 041050 (2021). --
+ESA, “Arrival! BepiColombo becomes first two-spacecraft mission at Mercury” (December 2026).}
+
+\vspace{0.6em}\noindent{\small © 2026 David Szabolcsi (ORCID: 0009-0005-6300-074X) · License: CC BY-NC 4.0 International — Commercial use only with the author's permission.}
+\end{document}

@@ -1,0 +1,12 @@
+status,lambda_region_m,condition,value,basis
+ruled_out,2.239e-06 .. 1e22,alpha_Y > ceiling_primary(lambda) (column of open_window_grid.csv),deepest ceiling 7.534e-10 at lambda = 2.512e+08 m (ahn4),"sub-mm envelope, AHN 2003 Fig. 4, 6-pulsar caps with finite-range factors (95%)"
+ruled_out,>= 1.122e+13 (long-range limit),alpha_Y > long-range cap,4.6994e-05 standard (R271); 8.0276e-05 conservative (C384); 4.3211e-05 without H4,"Step A 6-pulsar caps, EOS-robust"
+ruled_out,>= 3.8574e-05,alpha_Yuk = alpha_Y/(4 pi) >= 1,edge 38.57 um (Lee et al. 2020 quote 38.6 um),combined sub-mm envelope
+not_constrained_here,1e-6 .. 1.995e-06,no digitized bound in this package,-,Casimir-subtraction data (Chen et al. 2016) not digitized here
+open,each lambda in the grid,0 < alpha_Y <= ceiling_primary(lambda),see open_window_grid.csv and open_window_key_scales.csv,fixed-mass (constant lambda) reading
+open,H-noV regime: lambda_rho = 5.85e+25 m interplanetary,0 < alpha_Y <= long-range cap,4.6994e-05 standard; 8.0276e-05 conservative,lambda_rho = c/sqrt(alpha_Y G rho) puts all Solar-System and pulsar tests in the long-range limit
+projected,>= 6.310e+12,"MORE null result (Case 3), sigma_gamma = 1.0e-6",alpha_Y <= 1.2566e-05,Step B r2 projection; same finite-range factor as Cassini
+needs_nonlinear_or_screened_extension,any,MORE Case 6: 1-gamma_hat >= conservative cap + 3 sigma,no linear finite-range window; required/ceiling >= 1.23,"case-3 scan, r_cal = 1 AU and 0.387 AU"
+needs_nonlinear_or_screened_extension,any,a coupling above the ceiling at a scale where H-noV predicts a long lambda_rho,-,not part of linear H-noV; no prediction made here
+not_a_bound,-,MICROSCOPE equivalence-principle test,Eotvos eta = 0 for a universal coupling,Touboul et al. 2022
+degeneracy,long-range,H-noV vs Brans-Dicke with the same omega,beta = 1 for both; gamma_fit has no impact-parameter dependence,discriminators: pulsar cross-consistency; no planet-to-planet GM scale dependence in H-noV

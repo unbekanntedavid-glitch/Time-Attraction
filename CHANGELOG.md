@@ -1,5 +1,15 @@
 # Changelog
 
+## TAL H-noV: open (λ, α_Y) window & MORE interpretation protocol r2 — 2026-12-13
+
+TAL H-noV open (λ, α_Y) window and BepiColombo MORE interpretation protocol (revision r2). Folder: [`TAL_nyitott_ablak_MORE_2026-12-13_r2/`](TAL_nyitott_ablak_MORE_2026-12-13_r2/). Zenodo DOI: [10.5281/zenodo.25157418](https://doi.org/10.5281/zenodo.25157418). Concept DOI: [10.5281/zenodo.22983681](https://doi.org/10.5281/zenodo.22983681). Author: David Szabolcsi (ORCID [0009-0005-6300-074X](https://orcid.org/0009-0005-6300-074X)). The MORE classification is an exhaustive, mutually exclusive 8-band partition of x = 1 − γ̂ on the whole real line: bands 1, 2, 3, 4, 5a, 5b, 5c and 6, with no gaps and no overlaps. Magyar: a MORE-osztályozás az x = 1 − γ̂ számegyenes hézag és átfedés nélküli, kimerítő, egymást kizáró 8 sávos felosztása (1, 2, 3, 4, 5a, 5b, 5c, 6). Numerical cross-checks with Academia Co-scientist (AI-assisted); not peer review.
+
+© 2026 David Szabolcsi (ORCID: 0009-0005-6300-074X) · License: CC BY-NC 4.0 International — Commercial use only with the author's permission.
+
+© 2026 Szabolcsi Dávid (ORCID: 0009-0005-6300-074X) · Licenc: CC BY-NC 4.0 International — Kereskedelmi hasznosítás kizárólag a szerző engedélyével.
+
+- Added [`TAL_nyitott_ablak_MORE_2026-12-13_r2/`](TAL_nyitott_ablak_MORE_2026-12-13_r2/): unpacked protocol files and the Zenodo deposit archive `zenodo_deposit/TAL_nyitott_ablak_MORE_2026-12-13_r2_EN_HU.zip`. The verified archive keeps deposit metadata as `templates/ZENODO_ACADEMIA_METADATA_EN_HU.txt.in` and does not place `ZENODO_ACADEMIA_METADATA_EN_HU.txt` at the folder root.
+
 ## BepiColombo MORE PPN gamma pre-registration r2 — 2026-12-13
 
 Pre-registered prediction of the PPN parameter gamma for BepiColombo MORE on the long-range TAL H-noV branch (revision r2). Folder: [`BepiColombo_prereg_2026-12-13_r2/`](BepiColombo_prereg_2026-12-13_r2/). Zenodo DOI: [10.5281/zenodo.25154786](https://doi.org/10.5281/zenodo.25154786). Concept DOI: [10.5281/zenodo.22983681](https://doi.org/10.5281/zenodo.22983681). Author: David Szabolcsi (ORCID [0009-0005-6300-074X](https://orcid.org/0009-0005-6300-074X)). Step A joint bounds from 6 published pulsar systems and 6 equations of state: standard 1 - γ <= 7.48e-06 (6.88e-06 without H4), conservative 1 - γ <= 1.28e-05; Cassini cap 1 - γ <= 2.5e-05. No present detection is claimed. Numerical cross-checks with Academia Co-scientist (AI-assisted); not peer review. License: CC BY-NC 4.0.

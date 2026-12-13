@@ -1,0 +1,254 @@
+{
+  "_status": "preliminary research; declared inputs; every number used by the code is read from this file or from inputs/bounds/",
+  "constants_SI": {
+    "G_lab_m3_kg_s2": 6.6743e-11,
+    "G_lab_source": "CODATA 2018 recommended value, taken as the laboratory-calibrated Newton constant G_lab",
+    "c_m_s": 299792458.0
+  },
+  "branch": {
+    "name": "V26 Branch II-Fluid with universal matter coupling (assumption U)",
+    "action_G_c_1": "S = int sqrt(-g) [ R/(16 pi) - (1/(2 alpha_Y)) ((d phi)^2 + phi^2/L^2) - f(phi) eps(n) ],  f(phi) = exp(-phi)",
+    "field_equation_G_c_1": "box phi - phi/L^2 = - alpha_Y exp(-phi) eps",
+    "alpha_std_definition": "alpha = alpha_Y / (4 pi); Yukawa potential V = -G_inf m1 m2/r (1 + alpha exp(-r/L))",
+    "source_of_action": "TAL V26 slow-rotation methodology, DOI 10.5281/zenodo.23727585"
+  },
+  "parameter_sets": [
+    {
+      "id": "P1",
+      "L_m": 10000.0,
+      "alpha_Y": 1.0,
+      "role": "primary V26 coupling set"
+    },
+    {
+      "id": "P2",
+      "L_m": 10000.0,
+      "alpha_Y": 0.3333333333333333,
+      "role": "V26 coupling set"
+    },
+    {
+      "id": "P3",
+      "L_m": 1000.0,
+      "alpha_Y": 1.0,
+      "role": "V26 coupling set"
+    }
+  ],
+  "lambda_scan": {
+    "alpha_Y": 1.0,
+    "quadrature_log10L_min": -2.0,
+    "quadrature_log10L_max": 5.0,
+    "quadrature_points_per_decade": 8,
+    "bound_only_log10L_min": -5.0,
+    "bound_only_points_per_decade": 8,
+    "note": "below L = 1 cm only the rigorous analytic upper bound is evaluated (log10); quadrature accuracy is claimed only on the quadrature grid"
+  },
+  "source_mass": {
+    "kind": "uniform cylindrical shell, vertical axis, midplane at clock height",
+    "r_in_m": 0.09,
+    "r_out_m": 0.22,
+    "height_m": 0.5,
+    "rho_kg_m3": 2700.0,
+    "source": "TAL V20 FoP manuscript granite shell and V20 fixed-case runner, DOI 10.5281/zenodo.23540741: RG_IN, RG_OUT, HG, RHO_G = 0.09, 0.22, 0.50, 2700.0"
+  },
+  "clocks": {
+    "A_xyz_m": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "B_xyz_m": [
+      1.6,
+      0.0,
+      0.0
+    ],
+    "source": "A-B separation 1.60 m from V20 (main OCXO to reference twin OCXO); same height (declared)"
+  },
+  "source_positions": {
+    "S1_axis_xy_m": [
+      -0.32,
+      0.0
+    ],
+    "S2_axis_xy_m": [
+      1.92,
+      0.0
+    ],
+    "rule": "DECLARED ASSUMPTION: the clock sensitive point is 0.10 m from the outer granite surface (R1/R3 rule as stated in chat; the R1/R3 plan files were not available on the box). S1: source next to A, S2: source next to B (swap).",
+    "static_during_readout": true,
+    "clock_to_surface_m": 0.1
+  },
+  "calibration": {
+    "s_cal_m": 0.1,
+    "s_cal_variants_m": [
+      0.05,
+      0.2
+    ],
+    "definition": "G_lab = G_inf (1 + alpha kappa(s_cal/L)), kappa(y) = exp(-y)(1+y); the lab G is assumed measured at the declared effective separation s_cal",
+    "limit_check": "L >> s_cal gives G_inf = G_lab/(1+alpha) (TAL V28 Step 27 convention, DOI 10.5281/zenodo.23814053)"
+  },
+  "model_uncertainty_scenarios": {
+    "eps_rel_granite": 0.0185,
+    "eps_rel_granite_source": "declared: spread of the two granite densities used in the project, 2700 vs 2750 kg/m^3 ((2750-2700)/2700 = 0.0185); a proxy for the GR-model uncertainty of the source",
+    "eps_rel_precision": 0.0001,
+    "eps_rel_precision_source": "declared best case for a precision-machined, density-mapped source (assumption, not a measured value of this setup)"
+  },
+  "clock_uncertainty": {
+    "OCXO_8663_short_term": {
+      "value": 1e-11,
+      "source": "Oscilloquartz 8662/8663 specification (Ed. March 2003): short-term stability < 1e-11 (0.2-10 s); ageing 2e-10/day",
+      "role": "concrete setup (David's lab)"
+    },
+    "OCXO_measured_beat_offset": {
+      "value": 2.5641e-11,
+      "source": "V20: mean beat offset, not a noise floor",
+      "role": "concrete setup, context only"
+    },
+    "Sr_systematic_Aeppli2024": {
+      "value": 8.1e-19,
+      "source": "Aeppli et al., PRL 133, 023401 (2024)",
+      "role": "best single-clock systematic (literature)"
+    },
+    "Sr_differential_Bothwell2022": {
+      "value": 7.6e-21,
+      "source": "Bothwell et al., Nature 602, 420 (2022): fractional frequency uncertainty 7.6e-21 (differential, one atomic sample)",
+      "role": "best demonstrated differential (literature)"
+    }
+  },
+  "acceleration_uncertainty": {
+    "concrete_setup": {
+      "value": null,
+      "note": "the concrete setup contains no accelerometer/torsion balance; only literature best cases are compared"
+    },
+    "torsion_balance_Schlamminger2008": {
+      "value": 3.1e-15,
+      "source": "Schlamminger et al., PRL 100, 041101 (2008): Delta a_N(Be-Ti) = (0.6 +- 3.1)e-15 m/s^2",
+      "role": "best demonstrated small differential acceleration (composition-dependent observable; used as an optimistic resolution only)"
+    }
+  },
+  "resolution_threshold_sigma": 5.0,
+  "bounds": {
+    "subcm_envelope_file": "bounds/subcm_envelopes.npz",
+    "subcm_envelope_key": "combined_abs",
+    "subcm_range_m": [
+      1e-06,
+      0.01
+    ],
+    "subcm_source": "AHN 2003 Fig. 5 + Lee 2020 PRL 124, 101101 Fig. 5, vector-digitized, |alpha|, 95% CL (subcm_yukawa_window package)",
+    "ahn_fig4_file": "bounds/AHN2003_fig4__fill_polygons.csv",
+    "ahn_fig4_min_lambda_m": 0.002,
+    "ahn_fig4_source": "Adelberger, Heckel, Nelson, Annu. Rev. Nucl. Part. Sci. 53, 77 (2003), Fig. 4, vector-digitized fill polygons (excluded region), lower edge used as alpha_lim; 95% CL as drawn",
+    "crossings_file": "bounds/crossings.csv",
+    "edge_curve": [
+      "Lee2020_fig5",
+      "HUST_2020"
+    ],
+    "bren_file": "bounds/bren_continuation_results_r2.json",
+    "bren_path": [
+      "lambda_scan",
+      "*",
+      "rho_2000",
+      "B89",
+      "alpha_lim_cont"
+    ],
+    "bren_variants": [
+      "A_spherical_raw",
+      "B_spherical_zero_sum",
+      "C_planar_raw"
+    ],
+    "bren_source": "BREN tower continuation, BREN continuation package (this publication set) (Kasameyer 1989 top point, B89 bound -93 - 1.96*95 uGal, rho = 2000 kg/m^3), project recomputation, preliminary; conditional single-point comparison within the examined source and operator models (synthetic ring radii, modern substitute DEM, uniform density), not a full empirical reanalysis",
+    "K90_1km": {
+      "lambda_m": 1000.0,
+      "alpha_lim_json_path": [
+        "report_alpha_limit_check_1km",
+        "report_1sigma_correlated_chi2"
+      ],
+      "source": "Kammeraad et al. 1990 report value: global multi-height correlated chi^2 fit, 1 sigma; read from the BREN input file, quoted, not reproduced here"
+    },
+    "EP_MICROSCOPE": {
+      "eta_TiPt": -1.5e-15,
+      "sigma_stat": 2.3e-15,
+      "sigma_syst": 1.5e-15,
+      "source": "Touboul et al., PRL 129, 121102 (2022)"
+    },
+    "LPI_Skytree": {
+      "alpha_rs": 1.4e-05,
+      "sigma": 9.1e-05,
+      "source": "Takamoto et al., Nat. Photon. 14, 411 (2020)"
+    },
+    "LPI_Frejus": {
+      "dU_clock_m2_s2": 10034.0,
+      "sigma_clock": 174.0,
+      "dU_geodetic": 10032.1,
+      "sigma_geodetic": 16.0,
+      "source": "Grotti et al., Nat. Phys. 14, 437 (2018)"
+    },
+    "bren_revision": "BREN continuation package (this publication set)",
+    "B90_single_point_1km": {
+      "lambda_m": 1000.0,
+      "alpha_lim_json_path": [
+        "report_alpha_limit_check_1km",
+        "this_work_single_top_point_1sigma_rho2200_contA"
+      ],
+      "note_json_path": [
+        "report_alpha_limit_check_1km",
+        "note"
+      ],
+      "source": "project BREN continuation: conditional single-point marginal comparison at the top point (B90, variant A, rho = 2200 kg/m^3, 1 sigma); a different test construction from the K90 correlated chi^2, not a reproduction of it; context only, not used in R_conservative"
+    },
+    "subcm_transition_band": {
+      "lower_edge_curve": [
+        "Lee2020_fig5",
+        "HUST_2020"
+      ],
+      "first_non_hust_curve": [
+        "Lee2020_fig5",
+        "Eot-Wash_2020"
+      ],
+      "thesis_abs_alpha95": [
+        "Lee2020_thesis_table11_4",
+        "abs_alpha95"
+      ],
+      "thesis_plus_alpha95": [
+        "Lee2020_thesis_table11_4",
+        "plus_alpha95"
+      ],
+      "source": "sub-cm Yukawa window package (this publication set): band 75.9 to ~98.1 um depends on applying the HUST 2020/2016 |alpha| curves to alpha > 0; ~98.1 to 101.0 um is the Eot-Wash 2020 |alpha95| vs +alpha95 construction difference without HUST; bounds used as published, not redefined"
+    },
+    "provenance_file": "PROVENANCE_bounds.json"
+  },
+  "nonuniversal_proxy": {
+    "a_C_MeV": 0.711,
+    "u_MeV": 931.494,
+    "Ti": {
+      "Z": 22,
+      "A": 48
+    },
+    "Pt": {
+      "Z": 78,
+      "A": 195
+    },
+    "definition": "PROXY: nuclear Coulomb-energy fraction of rest mass, xi = a_C Z(Z-1) A^(-1/3) / (A u); illustrative only, not a microphysical model",
+    "valid_range": "MICROSCOPE transfer only for L >> R_earth"
+  },
+  "quadrature": {
+    "n_per_panel": 12,
+    "n_per_panel_check": 16,
+    "r_breaks_from_outer_m": [
+      0.05,
+      0.02,
+      0.01,
+      0.004
+    ],
+    "z_breaks_abs_m": [
+      0.005,
+      0.015,
+      0.04,
+      0.1
+    ],
+    "phi_breaks_abs_rad": [
+      0.05,
+      0.15,
+      0.4,
+      1.0
+    ],
+    "stable_form_switch_L_m": 1.0
+  }
+}

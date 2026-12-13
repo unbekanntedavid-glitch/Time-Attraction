@@ -1,3 +1,4 @@
+[![DOI TAL H-noV open window MORE r2](https://zenodo.org/badge/DOI/10.5281/zenodo.25157418.svg)](https://doi.org/10.5281/zenodo.25157418)
 [![DOI BepiColombo r2](https://zenodo.org/badge/DOI/10.5281/zenodo.25154786.svg)](https://doi.org/10.5281/zenodo.25154786)
 [![DOI Yukawa binding energy b](https://zenodo.org/badge/DOI/10.5281/zenodo.24054760.svg)](https://doi.org/10.5281/zenodo.24054760)
 [![DOI Yukawa binding energy](https://zenodo.org/badge/DOI/10.5281/zenodo.24053942.svg)](https://doi.org/10.5281/zenodo.24053942)
@@ -74,6 +75,23 @@ Numerical cross-checks with Academia Co-scientist (AI-assisted); not peer review
 
 Verification: `cd TimeFieldMass_2026-11-06 && sha256sum -c SHA256SUMS`.
 
+## TAL H-noV: open (λ, α_Y) window & MORE interpretation protocol, revision r2
+
+**TAL H-noV: open (λ, α_Y) window and BepiColombo MORE interpretation protocol (revision r2)** (2026-12-13)  
+Folder: [`TAL_nyitott_ablak_MORE_2026-12-13_r2/`](TAL_nyitott_ablak_MORE_2026-12-13_r2/) · License: CC BY-NC 4.0 · Zenodo DOI: [10.5281/zenodo.25157418](https://doi.org/10.5281/zenodo.25157418) · Concept DOI: [10.5281/zenodo.22983681](https://doi.org/10.5281/zenodo.22983681).
+
+Revision r2 maps the region of the (λ, α_Y) plane that published data still allow for the linear TAL H-noV branch, and states how a future BepiColombo MORE measurement of γ is to be read. The MORE classification is an exhaustive, mutually exclusive 8-band partition of x = 1 − γ̂ on (−∞, +∞): bands 1, 2, 3, 4, 5a, 5b, 5c and 6, with no gaps and no overlaps. It uses Step A (6-pulsar caps) and Step B r2 ([`BepiColombo_prereg_2026-12-13_r2/`](BepiColombo_prereg_2026-12-13_r2/), DOI [10.5281/zenodo.25154786](https://doi.org/10.5281/zenodo.25154786)) read-only. The Zenodo deposit archive is [`zenodo_deposit/TAL_nyitott_ablak_MORE_2026-12-13_r2_EN_HU.zip`](TAL_nyitott_ablak_MORE_2026-12-13_r2/zenodo_deposit/TAL_nyitott_ablak_MORE_2026-12-13_r2_EN_HU.zip). Deposit metadata in the verified archive is `templates/ZENODO_ACADEMIA_METADATA_EN_HU.txt.in`; `ZENODO_ACADEMIA_METADATA_EN_HU.txt` is not at the folder root. Author: David Szabolcsi (ORCID [0009-0005-6300-074X](https://orcid.org/0009-0005-6300-074X)).
+
+**Magyar:** Az r2 a lineáris TAL H-noV ág még megengedett (λ, α_Y) tartományát térképezi fel, és a BepiColombo MORE jövőbeli γ-mérésének olvasására az x = 1 − γ̂ számegyenes kimerítő, egymást kizáró 8 sávos felosztását rögzíti (1, 2, 3, 4, 5a, 5b, 5c, 6), hézag és átfedés nélkül. A 6 pulzáros A lépésre és a B lépés r2 előregisztrációjára épül. Szerző: Szabolcsi Dávid (ORCID [0009-0005-6300-074X](https://orcid.org/0009-0005-6300-074X)).
+
+Numerical cross-checks with Academia Co-scientist (AI-assisted); not peer review.
+
+© 2026 David Szabolcsi (ORCID: 0009-0005-6300-074X) · License: CC BY-NC 4.0 International — Commercial use only with the author's permission.
+
+© 2026 Szabolcsi Dávid (ORCID: 0009-0005-6300-074X) · Licenc: CC BY-NC 4.0 International — Kereskedelmi hasznosítás kizárólag a szerző engedélyével.
+
+Verification: `cd TAL_nyitott_ablak_MORE_2026-12-13_r2 && sha256sum -c SHA256SUMS`.
+
 ## BepiColombo MORE PPN gamma pre-registration, revision r2
 
 **Pre-registered prediction of the PPN parameter gamma for BepiColombo MORE: the long-range TAL H-noV branch (revision r2)** (2026-12-13)  
@@ -131,6 +149,7 @@ From V34 on, GitHub version tags follow the Zenodo version number of the record;
 | V35 | [`TimeFieldMass_2026-11-04/`](TimeFieldMass_2026-11-04/) | v35 | [10.5281/zenodo.23964973](https://doi.org/10.5281/zenodo.23964973) |
 | V36 | [`TimeFieldMass_2026-11-06/`](TimeFieldMass_2026-11-06/) | v36 | [10.5281/zenodo.24022021](https://doi.org/10.5281/zenodo.24022021) |
 | V40 | [`YukawaExternalScreen_2026-11-08_phase1_r2/`](YukawaExternalScreen_2026-11-08_phase1_r2/) | index 39 | [10.5281/zenodo.24060636](https://doi.org/10.5281/zenodo.24060636) |
+| TAL H-noV open window MORE r2 | [`TAL_nyitott_ablak_MORE_2026-12-13_r2/`](TAL_nyitott_ablak_MORE_2026-12-13_r2/) | — | [10.5281/zenodo.25157418](https://doi.org/10.5281/zenodo.25157418) |
 | BepiColombo r2 | [`BepiColombo_prereg_2026-12-13_r2/`](BepiColombo_prereg_2026-12-13_r2/) | — | [10.5281/zenodo.25154786](https://doi.org/10.5281/zenodo.25154786) |
 
 ## V28 — Scalar-Tensor Yukawa Fit: Step 26 audit, simulator, and Step 27 local Yukawa branch (Zenodo V28, DOI 10.5281/zenodo.23814053)
@@ -241,6 +260,7 @@ Previous version: V23 (Zenodo V23, DOI [10.5281/zenodo.23639084](https://doi.org
 | v14 | Previous version | [`10.5281/zenodo.23217189`](https://doi.org/10.5281/zenodo.23217189) |
 | Parent | Parent record of v17 | [`10.5281/zenodo.22983681`](https://doi.org/10.5281/zenodo.22983681) |
 | V40 (external screen phase1 r2; Zenodo version index 39) | [Weak-field forces and external constraints, phase 1 r2](YukawaExternalScreen_2026-11-08_phase1_r2/) | [`10.5281/zenodo.24060636`](https://doi.org/10.5281/zenodo.24060636) |
+| TAL H-noV open window MORE r2 | [TAL H-noV: open (λ, α_Y) window & MORE interpretation protocol, revision r2](TAL_nyitott_ablak_MORE_2026-12-13_r2/) | [`10.5281/zenodo.25157418`](https://doi.org/10.5281/zenodo.25157418) |
 | BepiColombo r2 | [BepiColombo MORE PPN gamma pre-registration, revision r2](BepiColombo_prereg_2026-12-13_r2/) | [`10.5281/zenodo.25154786`](https://doi.org/10.5281/zenodo.25154786) |
 
 ### Contents ([`V29/`](V29/), [`V28/`](V28/), [`V27/`](V27/), [`V26/`](V26/), [`V25/`](V25/), and [`V24/`](V24/))
