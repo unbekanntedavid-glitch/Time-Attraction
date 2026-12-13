@@ -1,0 +1,26 @@
+Input sources / Bemenetek forrása
+These files are unchanged, byte-identical copies. / Ezek változatlan, bájtra azonos másolatok.
+
+776ccdb2f981a0cc85087616de27b8fbf0c5a6917506ce0daf0ebcc21c358b1c  inputs/code/eosfam.py
+    source / forrás: tal_ns_gr_recovery_2026-12-12_r3/code/eosfam.py
+    role / szerep: EOS family (piecewise polytropes, EFT band)
+
+dc80ada22d6b32dafdec0c1ea746cdff7420419f9e6df60e229955dd51adf10a  inputs/data/raw/eft_band_hebeler2013_from_prior_package.json
+    source / forrás: tal_ns_gr_recovery_2026-12-12_r3/data/raw/eft_band_hebeler2013_from_prior_package.json
+    role / szerep: Hebeler et al. 2013 EFT band
+
+d3ab6db7d77b276685a59d774db3e897a2d45a38087ab6f452305a28d3ecc858  inputs/results/truth_eos.json
+    source / forrás: tal_ns_gr_recovery_2026-12-12_r3/results/truth_eos.json
+    role / szerep: named EOS parameters (SLy, APR4, T1, T2, MPA1, H4)
+
+d4d747ac4aa0dede038a52b8e8cfc2870b0a6358c35079cad58cb9af12061532  inputs/data/r3_draws.json
+    source / forrás: tal_ns_gr_recovery_2026-12-12_r3/data/r3_draws.json
+    role / szerep: r3 EFT6/EFT10 EOS draws
+
+d4b51d5df1e7169c69f531cfed5cf4bc9ea0d2aa801c6c2e1ebb651107a110c0  inputs/stepA_tal_pulsar_numbers.json
+    source / forrás: Step A package (tal_open_window_more_2026-12-13/inputs/stepA_tal_pulsar_numbers.json)
+    role / szerep: Step A pulsar numbers and caps
+
+5d880c71eaa6cc78f87b0f152c25a0feb458a0d4f0ba14195631a0428853080a  inputs/bepicolombo_prereg_numbers.json
+    source / forrás: tal_bepicolombo_prereg_2026-12-13/bepicolombo_prereg_numbers.json
+    role / szerep: Step B BepiColombo pre-registration numbers

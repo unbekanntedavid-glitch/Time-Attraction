@@ -1,3 +1,4 @@
+[![DOI TAL vs GR vs matched Brans–Dicke separation r2](https://zenodo.org/badge/DOI/10.5281/zenodo.25159054.svg)](https://doi.org/10.5281/zenodo.25159054)
 [![DOI TAL H-noV open window MORE r2](https://zenodo.org/badge/DOI/10.5281/zenodo.25157418.svg)](https://doi.org/10.5281/zenodo.25157418)
 [![DOI BepiColombo r2](https://zenodo.org/badge/DOI/10.5281/zenodo.25154786.svg)](https://doi.org/10.5281/zenodo.25154786)
 [![DOI Yukawa binding energy b](https://zenodo.org/badge/DOI/10.5281/zenodo.24054760.svg)](https://doi.org/10.5281/zenodo.24054760)
@@ -75,6 +76,23 @@ Numerical cross-checks with Academia Co-scientist (AI-assisted); not peer review
 
 Verification: `cd TimeFieldMass_2026-11-06 && sha256sum -c SHA256SUMS`.
 
+## TAL vs. GR vs. matched Brans–Dicke separation, revision r2
+
+**Separating the Time Attraction Law from GR and the matched Brans–Dicke control: action audit, nuisance refitting and a three-way simulated-data test (revision r2)** (2026-12-13)  
+Folder: [`TAL_vs_BD_szetvalasztas_2026-12-13_r2/`](TAL_vs_BD_szetvalasztas_2026-12-13_r2/) · License: CC BY-NC 4.0 · Zenodo DOI: [10.5281/zenodo.25159054](https://doi.org/10.5281/zenodo.25159054) · Concept DOI: [10.5281/zenodo.22983681](https://doi.org/10.5281/zenodo.22983681).
+
+Revision r2 audits every TAL branch at the action level against Brans–Dicke and Damour–Esposito-Farèse, and shows that the only fully defined branch that differs is II-Fluid, L_m = −e^(−φ) ε(n). At identical parameters the signed differences in mass, radius, redshift and tidal deformability are below 10⁻⁵. After refitting the EOS, the pulsar masses and the GM calibration, every single-channel difference is absorbed by Brans–Dicke; only channel combinations (mainly γ + SEP) survive. Precision requirements are separated into improving all six pulsar channels together and improving only the J0337+1715 SEP error, and a 4000-realization three-way simulation (TAL, GR, BD truths) reports recovery and false-claim counts with 95 % Clopper–Pearson upper bounds. Boundary (H0): photons, atomic clocks and non-fluid test bodies are not derived from the fluid action, so the γ calibration and the γ + SEP discriminator are a conditional H0-level model test. The Zenodo deposit archive is [`zenodo_deposit/TAL_vs_BD_szetvalasztas_2026-12-13_r2_EN_HU.zip`](TAL_vs_BD_szetvalasztas_2026-12-13_r2/zenodo_deposit/TAL_vs_BD_szetvalasztas_2026-12-13_r2_EN_HU.zip). `ZENODO_ACADEMIA_METADATA_EN_HU.txt` is not in the repository folder. Author: David Szabolcsi (ORCID [0009-0005-6300-074X](https://orcid.org/0009-0005-6300-074X)).
+
+**Magyar:** Az r2 hatásszinten veti össze a TAL minden ágát a Brans–Dicke- és a Damour–Esposito-Farèse-elmélettel, és megmutatja, hogy az egyetlen pontosan definiált, eltérő ág az II-Fluid, L_m = −e^(−φ) ε(n). Azonos paramétereknél a tömeg, a sugár, a vöröseltolódás és az árapály-deformálhatóság előjeles eltérései 10⁻⁵ alatt vannak. Az állapotegyenlet, a pulzártömegek és a GM-kalibráció újraillesztése után a Brans–Dicke minden egycsatornás eltérést elnyel; csak a csatorna-kombinációk (főként γ + SEP) maradnak meg. A pontossági követelményeket külön adja meg mind a hat pulzárcsatorna együttes javítására és csak a J0337+1715 SEP-hibájának javítására, és egy 4000 realizációs, háromirányú szimuláció (TAL, GR, BD igazság) közli a felismerési és a téves állítási számokat 95 %-os Clopper–Pearson felső korlátokkal. Határ (H0): a fotonok, az atomórák és a nem folyadék jellegű próbatestek nem vezethetők le a folyadékhatásból, ezért a γ-kalibráció és a γ + SEP diszkriminátor feltételes, H0-szintű modellpróba. Szerző: Szabolcsi Dávid (ORCID [0009-0005-6300-074X](https://orcid.org/0009-0005-6300-074X)).
+
+Numerical cross-checks with Academia Co-scientist (AI-assisted); not peer review.
+
+© 2026 David Szabolcsi (ORCID: 0009-0005-6300-074X) · License: CC BY-NC 4.0 International — Commercial use only with the author's permission.
+
+© 2026 Szabolcsi Dávid (ORCID: 0009-0005-6300-074X) · Licenc: CC BY-NC 4.0 International — Kereskedelmi hasznosítás kizárólag a szerző engedélyével.
+
+Verification: `cd TAL_vs_BD_szetvalasztas_2026-12-13_r2 && sha256sum -c SHA256SUMS`.
+
 ## TAL H-noV: open (λ, α_Y) window & MORE interpretation protocol, revision r2
 
 **TAL H-noV: open (λ, α_Y) window and BepiColombo MORE interpretation protocol (revision r2)** (2026-12-13)  
@@ -149,6 +167,7 @@ From V34 on, GitHub version tags follow the Zenodo version number of the record;
 | V35 | [`TimeFieldMass_2026-11-04/`](TimeFieldMass_2026-11-04/) | v35 | [10.5281/zenodo.23964973](https://doi.org/10.5281/zenodo.23964973) |
 | V36 | [`TimeFieldMass_2026-11-06/`](TimeFieldMass_2026-11-06/) | v36 | [10.5281/zenodo.24022021](https://doi.org/10.5281/zenodo.24022021) |
 | V40 | [`YukawaExternalScreen_2026-11-08_phase1_r2/`](YukawaExternalScreen_2026-11-08_phase1_r2/) | index 39 | [10.5281/zenodo.24060636](https://doi.org/10.5281/zenodo.24060636) |
+| TAL vs GR vs matched BD separation r2 | [`TAL_vs_BD_szetvalasztas_2026-12-13_r2/`](TAL_vs_BD_szetvalasztas_2026-12-13_r2/) | — | [10.5281/zenodo.25159054](https://doi.org/10.5281/zenodo.25159054) |
 | TAL H-noV open window MORE r2 | [`TAL_nyitott_ablak_MORE_2026-12-13_r2/`](TAL_nyitott_ablak_MORE_2026-12-13_r2/) | — | [10.5281/zenodo.25157418](https://doi.org/10.5281/zenodo.25157418) |
 | BepiColombo r2 | [`BepiColombo_prereg_2026-12-13_r2/`](BepiColombo_prereg_2026-12-13_r2/) | — | [10.5281/zenodo.25154786](https://doi.org/10.5281/zenodo.25154786) |
 
@@ -260,6 +279,7 @@ Previous version: V23 (Zenodo V23, DOI [10.5281/zenodo.23639084](https://doi.org
 | v14 | Previous version | [`10.5281/zenodo.23217189`](https://doi.org/10.5281/zenodo.23217189) |
 | Parent | Parent record of v17 | [`10.5281/zenodo.22983681`](https://doi.org/10.5281/zenodo.22983681) |
 | V40 (external screen phase1 r2; Zenodo version index 39) | [Weak-field forces and external constraints, phase 1 r2](YukawaExternalScreen_2026-11-08_phase1_r2/) | [`10.5281/zenodo.24060636`](https://doi.org/10.5281/zenodo.24060636) |
+| TAL vs GR vs matched BD separation r2 | [TAL vs. GR vs. matched Brans–Dicke separation, revision r2](TAL_vs_BD_szetvalasztas_2026-12-13_r2/) | [`10.5281/zenodo.25159054`](https://doi.org/10.5281/zenodo.25159054) |
 | TAL H-noV open window MORE r2 | [TAL H-noV: open (λ, α_Y) window & MORE interpretation protocol, revision r2](TAL_nyitott_ablak_MORE_2026-12-13_r2/) | [`10.5281/zenodo.25157418`](https://doi.org/10.5281/zenodo.25157418) |
 | BepiColombo r2 | [BepiColombo MORE PPN gamma pre-registration, revision r2](BepiColombo_prereg_2026-12-13_r2/) | [`10.5281/zenodo.25154786`](https://doi.org/10.5281/zenodo.25154786) |
 
