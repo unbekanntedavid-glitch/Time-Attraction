@@ -2,8 +2,8 @@
 
 Author: David Szabolcsi (ORCID [0009-0005-6300-074X](https://orcid.org/0009-0005-6300-074X)) · License: CC BY-NC 4.0 · Publication date: 2026-12-13.
 
-Zenodo DOI: [10.5281/zenodo.25153737](https://doi.org/10.5281/zenodo.25153737)  
-Concept DOI of this Zenodo record: [10.5281/zenodo.25153736](https://doi.org/10.5281/zenodo.25153736). This is not the series concept DOI [10.5281/zenodo.22983681](https://doi.org/10.5281/zenodo.22983681) used by the earlier folders.
+Zenodo DOI: [10.5281/zenodo.25154786](https://doi.org/10.5281/zenodo.25154786)  
+Concept DOI of this Zenodo record: [10.5281/zenodo.22983681](https://doi.org/10.5281/zenodo.22983681), the series concept DOI used by the earlier folders.
 
 Numerical cross-checks with Academia Co-scientist (AI-assisted); not peer review.
 
