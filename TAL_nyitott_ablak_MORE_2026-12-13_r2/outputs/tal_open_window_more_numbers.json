@@ -1,0 +1,1751 @@
+{
+ "bound_sources": [
+  {
+   "bound": "subcm",
+   "citation": "AHN 2003 Fig. 5 + Lee 2020 PRL 124, 101101 Fig. 5, vector-digitized, |alpha|, 95% CL (subcm_yukawa_window package); Kapner et al. 2007 PRL 98, 021101 (|alpha| <= 1 down to 56 um) is inside the Lee 2020 compilation",
+   "lambda_range_m": "1.9999e-06 .. 1.0000e-02",
+   "rule": "alpha_Y,max = 4 pi |alpha|_lim, combined envelope, log-log interpolation"
+  },
+  {
+   "bound": "ahn4",
+   "citation": "Adelberger, Heckel, Nelson, Annu. Rev. Nucl. Part. Sci. 53, 77 (2003), Fig. 4, vector-digitized fill polygons (excluded region), lower edge used as alpha_lim; 95% CL as drawn (laboratory, geophysical, LLR and planetary Yukawa bounds as compiled there)",
+   "lambda_range_m": "2.0000e-03 .. 1.0094e+15",
+   "rule": "alpha_Y,max = 4 pi * lower edge of the digitized excluded region"
+  },
+  {
+   "bound": "cassini",
+   "citation": "Bertotti, Iess, Tortora 2003, Nature 425, 374, gamma - 1 = (2.1 +/- 2.3)e-5; finite-range reading: Keplerian-mass calibration, Alsing et al. 2012 PRD 85, 064041, eqs. 44-45",
+   "lambda_range_m": "all (finite-range factor exp(-r_cal/lambda), r_cal = 1 AU; variant 0.387 AU)",
+   "rule": "alpha_Y,max = 4 pi b/((2-b) exp(-r_cal/lambda)), b = |(gamma-1) - 2 sigma| = 2.500e-05"
+  },
+  {
+   "bound": "pulsar",
+   "citation": "Step A package (Voisin+2020, Freire+2012, Antoniadis+2013, Guo+2021, Liu+2020, Kramer+2021); dipole phase-space factor (1 - m^2c^4/(hbar Omega)^2)^(3/2)",
+   "lambda_range_m": "dipole: lambda > c P_b/(2 pi); J0337: (1 + a/lambda) exp(-a/lambda)",
+   "rule": "Step A per-pulsar zeta_hat, sigma rescaled by 1/F(lambda), inverse-variance joint, Step A rules R271 (std) / C384 (cons), EOS-robust maximum"
+  },
+  {
+   "bound": "MORE projected",
+   "citation": "De Marchi & Cascioli 2020 CQG 37 095007 (1.0e-6); Iess et al. 2021 SSR 217 21 (1.2e-6); Milani et al. 2002 PRD 66 082001 (2.0e-6)",
+   "lambda_range_m": "all (finite-range factor as Cassini)",
+   "rule": "null: alpha_Y <= 4 pi (2 sigma)/(2 - 2 sigma) / exp(-r_cal/lambda)"
+  },
+  {
+   "bound": "LLR Nordtvedt (comparison only)",
+   "citation": "Viswanathan et al. 2018 MNRAS 476, 1877, Table 7 (INPOP17a, green+IR): eta = (3.1 +/- 3.6)e-4; never binding here",
+   "lambda_range_m": ">> 1 AU",
+   "rule": "eta = 4 beta - gamma - 3 = 1 - gamma for beta = 1"
+  },
+  {
+   "bound": "MICROSCOPE (not a bound on universal coupling)",
+   "citation": "Touboul et al. 2022 PRL 129, 121102: eta(Ti,Pt) = [-1.5 +/- 2.3(stat) +/- 1.5(syst)]e-15; constrains only composition-dependent couplings",
+   "lambda_range_m": "-",
+   "rule": "universal metric coupling: Eotvos eta = 0 identically"
+  }
+ ],
+ "case5_examples": [
+  {
+   "alphaY": 1.884958419591505e-05,
+   "alphaYuk": 1.500002250003375e-06,
+   "omegaBD": 333331.3333333334,
+   "one_minus_gamma": 3e-06
+  },
+  {
+   "alphaY": 3.1416005075910624e-05,
+   "alphaYuk": 2.5000062500156254e-06,
+   "omegaBD": 199997.99999999997,
+   "one_minus_gamma": 5e-06
+  },
+  {
+   "alphaY": 4.699391336017673e-05,
+   "alphaYuk": 3.739656803252194e-06,
+   "omegaBD": 133700.60859059976,
+   "one_minus_gamma": 7.479285636542974e-06
+  }
+ ],
+ "case6_window": [
+  {
+   "allowed_lambda_intervals_m": [],
+   "min_ratio_required_over_ceiling": [
+    1.2348137836142972,
+    1e+22
+   ],
+   "one_minus_gamma": 1.577618211504388e-05,
+   "r_cal": "1AU"
+  },
+  {
+   "allowed_lambda_intervals_m": [],
+   "min_ratio_required_over_ceiling": [
+    1.2348137836029753,
+    1e+22
+   ],
+   "one_minus_gamma": 1.577618211504388e-05,
+   "r_cal": "Mercury"
+  },
+  {
+   "allowed_lambda_intervals_m": [],
+   "min_ratio_required_over_ceiling": [
+    1.2817766248946578,
+    1e+22
+   ],
+   "one_minus_gamma": 1.637618211504388e-05,
+   "r_cal": "1AU"
+  },
+  {
+   "allowed_lambda_intervals_m": [],
+   "min_ratio_required_over_ceiling": [
+    1.2817766248829052,
+    1e+22
+   ],
+   "one_minus_gamma": 1.637618211504388e-05,
+   "r_cal": "Mercury"
+  },
+  {
+   "allowed_lambda_intervals_m": [],
+   "min_ratio_required_over_ceiling": [
+    1.4696282717957938,
+    1e+22
+   ],
+   "one_minus_gamma": 1.8776182115043882e-05,
+   "r_cal": "1AU"
+  },
+  {
+   "allowed_lambda_intervals_m": [],
+   "min_ratio_required_over_ceiling": [
+    1.469628271782319,
+    1e+22
+   ],
+   "one_minus_gamma": 1.8776182115043882e-05,
+   "r_cal": "Mercury"
+  },
+  {
+   "allowed_lambda_intervals_m": [],
+   "min_ratio_required_over_ceiling": [
+    1.956778055567565,
+    1e+22
+   ],
+   "one_minus_gamma": 2.5e-05,
+   "r_cal": "1AU"
+  },
+  {
+   "allowed_lambda_intervals_m": [],
+   "min_ratio_required_over_ceiling": [
+    1.9567780555496235,
+    1e+22
+   ],
+   "one_minus_gamma": 2.5e-05,
+   "r_cal": "Mercury"
+  }
+ ],
+ "constants_SI": {
+  "AU": 149597870700.0,
+  "G": 6.6743e-11,
+  "R_earth": 6371000.0,
+  "R_sun": 695700000.0,
+  "a_Mercury_AU": 0.387098,
+  "c": 299792458.0,
+  "d_Moon": 384400000.0,
+  "e": 1.602176634e-19,
+  "hbar": 1.054571817e-34
+ },
+ "inputs_sha256": {
+  "AHN2003_fig4__fill_polygons.csv": "9aa0c2023920eb60f059b08b17ed38f75ebc0813df145f4cf61e5441fd29fa26",
+  "cassini_gamma_input.json": "c2615e6e70306a000c9b04172ea560ab58181967bc0eb985a9d07a9b5e5e664b",
+  "r2_map_summary.json": "17498e35ef8759e5a55835c258075de0bba1308a86c49597591b3c3f798a3b32",
+  "setup_declared.json": "6bae3790b877816a6176dedef2833ab0fdb2b7a187128188d06a973e9f091967",
+  "stepA_pulsar_bounds_summary.csv": "941e5f5a6b91268d001aa14515f2a4f48a4cbb5549b0f40e186c1f8e87a288e3",
+  "stepA_tal_pulsar_numbers.json": "d4b51d5df1e7169c69f531cfed5cf4bc9ea0d2aa801c6c2e1ebb651107a110c0",
+  "stepB_r2_bepicolombo_prereg_r2_numbers.json": "12d321463fc6929647966ab3bce098aaf6d8095760753a6b5250d431ed890fe2",
+  "subcm_envelopes.npz": "54eb95655554be451f05ba56cd2e6dde7f35d20fa2bc6347b43cef7b8f3f7630"
+ },
+ "key_scales": [
+  {
+   "ahn4": null,
+   "alphaY_max_cons": null,
+   "alphaY_max_primary": null,
+   "alphaYuk_max_primary": null,
+   "binding_primary": "none (no digitized bound)",
+   "cassini_1AU": null,
+   "lambda_m": 1e-06,
+   "mc2_eV": 0.19732698033839646,
+   "more_null_s1p0": null,
+   "projected_after_more_null_s1p0": null,
+   "pulsar_cons_all": null,
+   "pulsar_std_all": null,
+   "scale": "1 um",
+   "subcm": null
+  },
+  {
+   "ahn4": null,
+   "alphaY_max_cons": 12684156.51948793,
+   "alphaY_max_primary": 12684156.51948793,
+   "alphaYuk_max_primary": 1009373.1045138974,
+   "binding_primary": "subcm",
+   "cassini_1AU": null,
+   "lambda_m": 2e-06,
+   "mc2_eV": 0.09866349016919823,
+   "more_null_s1p0": null,
+   "projected_after_more_null_s1p0": 12684156.51948793,
+   "pulsar_cons_all": null,
+   "pulsar_std_all": null,
+   "scale": "2 um",
+   "subcm": 12684156.51948793
+  },
+  {
+   "ahn4": null,
+   "alphaY_max_cons": 38815.31616791942,
+   "alphaY_max_primary": 38815.31616791942,
+   "alphaYuk_max_primary": 3088.8247178995707,
+   "binding_primary": "subcm",
+   "cassini_1AU": null,
+   "lambda_m": 1e-05,
+   "mc2_eV": 0.019732698033839643,
+   "more_null_s1p0": null,
+   "projected_after_more_null_s1p0": 38815.31616791942,
+   "pulsar_cons_all": null,
+   "pulsar_std_all": null,
+   "scale": "10 um",
+   "subcm": 38815.31616791942
+  },
+  {
+   "ahn4": null,
+   "alphaY_max_cons": 12.566370614359133,
+   "alphaY_max_primary": 12.566370614359133,
+   "alphaYuk_max_primary": 0.9999999999999969,
+   "binding_primary": "subcm",
+   "cassini_1AU": null,
+   "lambda_m": 3.8574109046481426e-05,
+   "mc2_eV": 0.005115529177890262,
+   "more_null_s1p0": null,
+   "projected_after_more_null_s1p0": 12.566370614359133,
+   "pulsar_cons_all": null,
+   "pulsar_std_all": null,
+   "scale": "alpha_Yuk = 1 edge",
+   "subcm": 12.566370614359133
+  },
+  {
+   "ahn4": null,
+   "alphaY_max_cons": 0.34198550109320563,
+   "alphaY_max_primary": 0.34198550109320563,
+   "alphaYuk_max_primary": 0.027214341482371226,
+   "binding_primary": "subcm",
+   "cassini_1AU": null,
+   "lambda_m": 0.0001,
+   "mc2_eV": 0.0019732698033839645,
+   "more_null_s1p0": null,
+   "projected_after_more_null_s1p0": 0.34198550109320563,
+   "pulsar_cons_all": null,
+   "pulsar_std_all": null,
+   "scale": "100 um",
+   "subcm": 0.34198550109320563
+  },
+  {
+   "ahn4": null,
+   "alphaY_max_cons": 0.017311402403270743,
+   "alphaY_max_primary": 0.017311402403270743,
+   "alphaYuk_max_primary": 0.0013775976321667278,
+   "binding_primary": "subcm",
+   "cassini_1AU": null,
+   "lambda_m": 0.001,
+   "mc2_eV": 0.00019732698033839645,
+   "more_null_s1p0": null,
+   "projected_after_more_null_s1p0": 0.017311402403270743,
+   "pulsar_cons_all": null,
+   "pulsar_std_all": null,
+   "scale": "1 mm",
+   "subcm": 0.017311402403270743
+  },
+  {
+   "ahn4": 0.004504785819395464,
+   "alphaY_max_cons": 0.004504785819395464,
+   "alphaY_max_primary": 0.004504785819395464,
+   "alphaYuk_max_primary": 0.00035847946536353106,
+   "binding_primary": "ahn4",
+   "cassini_1AU": null,
+   "lambda_m": 0.01,
+   "mc2_eV": 1.9732698033839643e-05,
+   "more_null_s1p0": null,
+   "projected_after_more_null_s1p0": 0.004504785819395464,
+   "pulsar_cons_all": null,
+   "pulsar_std_all": null,
+   "scale": "1 cm",
+   "subcm": 0.006561079973227817
+  },
+  {
+   "ahn4": 0.013213671690264347,
+   "alphaY_max_cons": 0.013213671690264347,
+   "alphaY_max_primary": 0.013213671690264347,
+   "alphaYuk_max_primary": 0.0010515105829495054,
+   "binding_primary": "ahn4",
+   "cassini_1AU": null,
+   "lambda_m": 0.1,
+   "mc2_eV": 1.9732698033839643e-06,
+   "more_null_s1p0": null,
+   "projected_after_more_null_s1p0": 0.013213671690264347,
+   "pulsar_cons_all": null,
+   "pulsar_std_all": null,
+   "scale": "10 cm",
+   "subcm": null
+  },
+  {
+   "ahn4": 0.0323865034694819,
+   "alphaY_max_cons": 0.0323865034694819,
+   "alphaY_max_primary": 0.0323865034694819,
+   "alphaYuk_max_primary": 0.0025772360583154316,
+   "binding_primary": "ahn4",
+   "cassini_1AU": null,
+   "lambda_m": 1.0,
+   "mc2_eV": 1.9732698033839645e-07,
+   "more_null_s1p0": null,
+   "projected_after_more_null_s1p0": 0.0323865034694819,
+   "pulsar_cons_all": null,
+   "pulsar_std_all": null,
+   "scale": "1 m",
+   "subcm": null
+  },
+  {
+   "ahn4": 0.02323264470142926,
+   "alphaY_max_cons": 0.02323264470142926,
+   "alphaY_max_primary": 0.02323264470142926,
+   "alphaYuk_max_primary": 0.0018487951226650986,
+   "binding_primary": "ahn4",
+   "cassini_1AU": null,
+   "lambda_m": 10.0,
+   "mc2_eV": 1.9732698033839646e-08,
+   "more_null_s1p0": null,
+   "projected_after_more_null_s1p0": 0.02323264470142926,
+   "pulsar_cons_all": null,
+   "pulsar_std_all": null,
+   "scale": "10 m",
+   "subcm": null
+  },
+  {
+   "ahn4": 0.02825224220276809,
+   "alphaY_max_cons": 0.02825224220276809,
+   "alphaY_max_primary": 0.02825224220276809,
+   "alphaYuk_max_primary": 0.0022482419999999997,
+   "binding_primary": "ahn4",
+   "cassini_1AU": null,
+   "lambda_m": 100.0,
+   "mc2_eV": 1.9732698033839645e-09,
+   "more_null_s1p0": null,
+   "projected_after_more_null_s1p0": 0.02825224220276809,
+   "pulsar_cons_all": null,
+   "pulsar_std_all": null,
+   "scale": "100 m",
+   "subcm": null
+  },
+  {
+   "ahn4": 0.0074647108660112725,
+   "alphaY_max_cons": 0.0074647108660112725,
+   "alphaY_max_primary": 0.0074647108660112725,
+   "alphaYuk_max_primary": 0.0005940228165387385,
+   "binding_primary": "ahn4",
+   "cassini_1AU": null,
+   "lambda_m": 1000.0,
+   "mc2_eV": 1.9732698033839643e-10,
+   "more_null_s1p0": null,
+   "projected_after_more_null_s1p0": 0.0074647108660112725,
+   "pulsar_cons_all": null,
+   "pulsar_std_all": null,
+   "scale": "1 km",
+   "subcm": null
+  },
+  {
+   "ahn4": 0.005693379789449412,
+   "alphaY_max_cons": 0.005693379789449412,
+   "alphaY_max_primary": 0.005693379789449412,
+   "alphaYuk_max_primary": 0.00045306476819518415,
+   "binding_primary": "ahn4",
+   "cassini_1AU": null,
+   "lambda_m": 10000.0,
+   "mc2_eV": 1.9732698033839645e-11,
+   "more_null_s1p0": null,
+   "projected_after_more_null_s1p0": 0.005693379789449412,
+   "pulsar_cons_all": null,
+   "pulsar_std_all": null,
+   "scale": "10 km",
+   "subcm": null
+  },
+  {
+   "ahn4": 0.0008910590050167171,
+   "alphaY_max_cons": 0.0008910590050167171,
+   "alphaY_max_primary": 0.0008910590050167171,
+   "alphaYuk_max_primary": 7.090822261747825e-05,
+   "binding_primary": "ahn4",
+   "cassini_1AU": null,
+   "lambda_m": 100000.0,
+   "mc2_eV": 1.9732698033839644e-12,
+   "more_null_s1p0": null,
+   "projected_after_more_null_s1p0": 0.0008910590050167171,
+   "pulsar_cons_all": null,
+   "pulsar_std_all": null,
+   "scale": "100 km",
+   "subcm": null
+  },
+  {
+   "ahn4": 6.781518297262993e-05,
+   "alphaY_max_cons": 6.781518297262993e-05,
+   "alphaY_max_primary": 6.781518297262993e-05,
+   "alphaYuk_max_primary": 5.396560793387693e-06,
+   "binding_primary": "ahn4",
+   "cassini_1AU": null,
+   "lambda_m": 1000000.0,
+   "mc2_eV": 1.9732698033839646e-13,
+   "more_null_s1p0": null,
+   "projected_after_more_null_s1p0": 6.781518297262993e-05,
+   "pulsar_cons_all": null,
+   "pulsar_std_all": null,
+   "scale": "1000 km",
+   "subcm": null
+  },
+  {
+   "ahn4": 8.038163204878744e-07,
+   "alphaY_max_cons": 8.038163204878744e-07,
+   "alphaY_max_primary": 8.038163204878744e-07,
+   "alphaYuk_max_primary": 6.396567037179218e-08,
+   "binding_primary": "ahn4",
+   "cassini_1AU": null,
+   "lambda_m": 6371000.0,
+   "mc2_eV": 3.0972685659770276e-14,
+   "more_null_s1p0": null,
+   "projected_after_more_null_s1p0": 8.038163204878744e-07,
+   "pulsar_cons_all": null,
+   "pulsar_std_all": null,
+   "scale": "Earth radius",
+   "subcm": null
+  },
+  {
+   "ahn4": 4.876131589681506e-07,
+   "alphaY_max_cons": 4.876131589681506e-07,
+   "alphaY_max_primary": 4.876131589681506e-07,
+   "alphaYuk_max_primary": 3.880302228321766e-08,
+   "binding_primary": "ahn4",
+   "cassini_1AU": null,
+   "lambda_m": 10000000.0,
+   "mc2_eV": 1.9732698033839645e-14,
+   "more_null_s1p0": null,
+   "projected_after_more_null_s1p0": 4.876131589681506e-07,
+   "pulsar_cons_all": null,
+   "pulsar_std_all": null,
+   "scale": "1e7 m",
+   "subcm": null
+  },
+  {
+   "ahn4": 8.768149345190809e-10,
+   "alphaY_max_cons": 8.768149345190809e-10,
+   "alphaY_max_primary": 8.768149345190809e-10,
+   "alphaYuk_max_primary": 6.977471550275413e-11,
+   "binding_primary": "ahn4",
+   "cassini_1AU": null,
+   "lambda_m": 384400000.0,
+   "mc2_eV": 5.133376179458805e-16,
+   "more_null_s1p0": null,
+   "projected_after_more_null_s1p0": 8.768149345190809e-10,
+   "pulsar_cons_all": null,
+   "pulsar_std_all": null,
+   "scale": "Earth-Moon (LLR)",
+   "subcm": null
+  },
+  {
+   "ahn4": 2.6701087309448424e-09,
+   "alphaY_max_cons": 2.6701087309448424e-09,
+   "alphaY_max_primary": 2.6701087309448424e-09,
+   "alphaYuk_max_primary": 2.1248050156134965e-10,
+   "binding_primary": "ahn4",
+   "cassini_1AU": null,
+   "lambda_m": 1000000000.0,
+   "mc2_eV": 1.9732698033839643e-16,
+   "more_null_s1p0": null,
+   "projected_after_more_null_s1p0": 2.6701087309448424e-09,
+   "pulsar_cons_all": null,
+   "pulsar_std_all": null,
+   "scale": "1e9 m",
+   "subcm": null
+  },
+  {
+   "ahn4": 1.689213276401741e-07,
+   "alphaY_max_cons": 1.689213276401741e-07,
+   "alphaY_max_primary": 1.689213276401741e-07,
+   "alphaYuk_max_primary": 1.3442332143789658e-08,
+   "binding_primary": "ahn4",
+   "cassini_1AU": null,
+   "lambda_m": 10000000000.0,
+   "mc2_eV": 1.9732698033839647e-17,
+   "more_null_s1p0": null,
+   "projected_after_more_null_s1p0": 1.689213276401741e-07,
+   "pulsar_cons_all": null,
+   "pulsar_std_all": null,
+   "scale": "1e10 m",
+   "subcm": null
+  },
+  {
+   "ahn4": 4.4396333929259014e-08,
+   "alphaY_max_cons": 4.4396333929259014e-08,
+   "alphaY_max_primary": 4.4396333929259014e-08,
+   "alphaYuk_max_primary": 3.5329480000000005e-09,
+   "binding_primary": "ahn4",
+   "cassini_1AU": 0.0020799321337522957,
+   "lambda_m": 57909036552.2286,
+   "mc2_eV": 3.4075334712299308e-18,
+   "more_null_s1p0": 0.00016639265716070705,
+   "projected_after_more_null_s1p0": 4.4396333929259014e-08,
+   "pulsar_cons_all": 0.0004334155136417068,
+   "pulsar_std_all": 0.0002685549405753137,
+   "scale": "Mercury orbit 0.387 AU",
+   "subcm": null
+  },
+  {
+   "ahn4": 3.587769182074991e-08,
+   "alphaY_max_cons": 3.587769182074991e-08,
+   "alphaY_max_primary": 3.587769182074991e-08,
+   "alphaYuk_max_primary": 2.855056000000005e-09,
+   "binding_primary": "ahn4",
+   "cassini_1AU": 0.0007011656036940418,
+   "lambda_m": 100000000000.0,
+   "mc2_eV": 1.973269803383964e-18,
+   "more_null_s1p0": 5.6092603222522874e-05,
+   "projected_after_more_null_s1p0": 3.587769182074991e-08,
+   "pulsar_cons_all": 0.00017586488334922723,
+   "pulsar_std_all": 0.00010897106816744533,
+   "scale": "1e11 m",
+   "subcm": null
+  },
+  {
+   "ahn4": 3.587769182074991e-08,
+   "alphaY_max_cons": 3.587769182074991e-08,
+   "alphaY_max_primary": 3.587769182074991e-08,
+   "alphaYuk_max_primary": 2.855056000000005e-09,
+   "binding_primary": "ahn4",
+   "cassini_1AU": 0.0006513312094079086,
+   "lambda_m": 105183734604.86311,
+   "mc2_eV": 1.8760218115441696e-18,
+   "more_null_s1p0": 5.21058975273208e-05,
+   "projected_after_more_null_s1p0": 3.587769182074991e-08,
+   "pulsar_cons_all": 0.00016644765593395503,
+   "pulsar_std_all": 0.00010313590573520336,
+   "scale": "J0337 static factor = 1/2",
+   "subcm": null
+  },
+  {
+   "ahn4": 3.8192856975889075e-08,
+   "alphaY_max_cons": 3.8192856975889075e-08,
+   "alphaY_max_primary": 3.8192856975889075e-08,
+   "alphaYuk_max_primary": 3.039290989257262e-09,
+   "binding_primary": "ahn4",
+   "cassini_1AU": 0.00042699204853428494,
+   "lambda_m": 149597870700.0,
+   "mc2_eV": 1.3190493916461635e-18,
+   "more_null_s1p0": 3.415897104966531e-05,
+   "projected_after_more_null_s1p0": 3.8192856975889075e-08,
+   "pulsar_cons_all": 0.00012424298155771523,
+   "pulsar_std_all": 7.698473572210445e-05,
+   "scale": "1 AU",
+   "subcm": null
+  },
+  {
+   "ahn4": 4.19573369476522e-08,
+   "alphaY_max_cons": 4.19573369476522e-08,
+   "alphaY_max_primary": 4.19573369476522e-08,
+   "alphaYuk_max_primary": 3.338858787095532e-09,
+   "binding_primary": "ahn4",
+   "cassini_1AU": 0.0003665658920025627,
+   "lambda_m": 176534804372.7946,
+   "mc2_eV": 1.1177794715295592e-18,
+   "more_null_s1p0": 2.9324934119247132e-05,
+   "projected_after_more_null_s1p0": 4.19573369476522e-08,
+   "pulsar_cons_all": 0.00011311242955193127,
+   "pulsar_std_all": 7.008793028399195e-05,
+   "scale": "J0337 outer a",
+   "subcm": null
+  },
+  {
+   "ahn4": 1.1542331129944698e-07,
+   "alphaY_max_cons": 1.1542331129944698e-07,
+   "alphaY_max_primary": 1.1542331129944698e-07,
+   "alphaYuk_max_primary": 9.185095270670802e-09,
+   "binding_primary": "ahn4",
+   "cassini_1AU": 0.00022400339780950446,
+   "lambda_m": 421526144860.6477,
+   "mc2_eV": 4.681251275733579e-19,
+   "more_null_s1p0": 1.792006574142829e-05,
+   "projected_after_more_null_s1p0": 1.1542331129944698e-07,
+   "pulsar_cons_all": 8.916743240775771e-05,
+   "pulsar_std_all": 5.5250915752732685e-05,
+   "scale": "dipole cutoff J0737-3039A/B",
+   "subcm": null
+  },
+  {
+   "ahn4": 1.1571788333794339e-07,
+   "alphaY_max_cons": 1.1571788333794339e-07,
+   "alphaY_max_primary": 1.1571788333794339e-07,
+   "alphaYuk_max_primary": 9.208536568682482e-09,
+   "binding_primary": "ahn4",
+   "cassini_1AU": 0.00022386954686561266,
+   "lambda_m": 422237280261.3082,
+   "mc2_eV": 4.673367074936574e-19,
+   "more_null_s1p0": 1.7909357789059936e-05,
+   "projected_after_more_null_s1p0": 1.1571788333794339e-07,
+   "pulsar_cons_all": 8.914888020238604e-05,
+   "pulsar_std_all": 5.523843330016013e-05,
+   "scale": "dipole cutoff J0348+0432",
+   "subcm": null
+  },
+  {
+   "ahn4": 4.899786707210439e-07,
+   "alphaY_max_cons": 4.899786707210439e-07,
+   "alphaY_max_primary": 4.899786707210439e-07,
+   "alphaYuk_max_primary": 3.8991263727425135e-08,
+   "binding_primary": "ahn4",
+   "cassini_1AU": 0.00018242940240691761,
+   "lambda_m": 1000000000000.0,
+   "mc2_eV": 1.9732698033839643e-19,
+   "more_null_s1p0": 1.459418435733536e-05,
+   "projected_after_more_null_s1p0": 4.899786707210439e-07,
+   "pulsar_cons_all": 8.281886776754908e-05,
+   "pulsar_std_all": 4.8905272968068274e-05,
+   "scale": "1e12 m",
+   "subcm": null
+  },
+  {
+   "ahn4": 1.0201415103315183e-06,
+   "alphaY_max_cons": 1.0201415103315183e-06,
+   "alphaY_max_primary": 1.0201415103315183e-06,
+   "alphaYuk_max_primary": 8.118028201124649e-08,
+   "binding_primary": "ahn4",
+   "cassini_1AU": 0.00017399859729300983,
+   "lambda_m": 1462604324456.6804,
+   "mc2_eV": 1.3491480712782543e-19,
+   "more_null_s1p0": 1.3919727704571198e-05,
+   "projected_after_more_null_s1p0": 1.0201415103315183e-06,
+   "pulsar_cons_all": 8.167181703249896e-05,
+   "pulsar_std_all": 4.7904480595366876e-05,
+   "scale": "dipole cutoff J1738+0333",
+   "subcm": null
+  },
+  {
+   "ahn4": 1.5668260749826668e-05,
+   "alphaY_max_cons": 1.5668260749826668e-05,
+   "alphaY_max_primary": 1.5668260749826668e-05,
+   "alphaYuk_max_primary": 1.2468405739938203e-06,
+   "binding_primary": "ahn4",
+   "cassini_1AU": 0.00016084322149438518,
+   "lambda_m": 6321556851401.892,
+   "mc2_eV": 3.121493407033688e-20,
+   "more_null_s1p0": 1.2867309743639063e-05,
+   "projected_after_more_null_s1p0": 1.2867309743639063e-05,
+   "pulsar_cons_all": 8.046866032435312e-05,
+   "pulsar_std_all": 4.5991619346317146e-05,
+   "scale": "dipole cutoff J1909-3744",
+   "subcm": null
+  },
+  {
+   "ahn4": 3.944688371025564e-05,
+   "alphaY_max_cons": 3.944688371025564e-05,
+   "alphaY_max_primary": 3.944688371025564e-05,
+   "alphaYuk_max_primary": 3.139083266029175e-06,
+   "binding_primary": "ahn4",
+   "cassini_1AU": 0.00015944916846557177,
+   "lambda_m": 10000000000000.0,
+   "mc2_eV": 1.9732698033839644e-20,
+   "more_null_s1p0": 1.275578678386406e-05,
+   "projected_after_more_null_s1p0": 1.275578678386406e-05,
+   "pulsar_cons_all": 8.041413904846193e-05,
+   "pulsar_std_all": 4.593174676398316e-05,
+   "scale": "1e13 m",
+   "subcm": null
+  },
+  {
+   "ahn4": 4.010498793273514e-05,
+   "alphaY_max_cons": 4.010498793273514e-05,
+   "alphaY_max_primary": 4.010498793273514e-05,
+   "alphaYuk_max_primary": 3.1914535360678053e-06,
+   "binding_primary": "ahn4",
+   "cassini_1AU": 0.00015942964651629386,
+   "lambda_m": 10082522293142.709,
+   "mc2_eV": 1.9571192068933168e-20,
+   "more_null_s1p0": 1.2754225045882039e-05,
+   "projected_after_more_null_s1p0": 1.2754225045882039e-05,
+   "pulsar_cons_all": 8.041352279298282e-05,
+   "pulsar_std_all": 4.59312242882877e-05,
+   "scale": "dipole cutoff J2222-0137",
+   "subcm": null
+  },
+  {
+   "ahn4": 0.0038234105666651564,
+   "alphaY_max_cons": 8.027903062703691e-05,
+   "alphaY_max_primary": 4.697796331944716e-05,
+   "alphaYuk_max_primary": 3.73838753933988e-06,
+   "binding_primary": "pulsar",
+   "cassini_1AU": 0.00015731676278085964,
+   "lambda_m": 100000000000000.0,
+   "mc2_eV": 1.9732698033839644e-21,
+   "more_null_s1p0": 1.2585196290902282e-05,
+   "projected_after_more_null_s1p0": 1.2585196290902282e-05,
+   "pulsar_cons_all": 8.027903062703691e-05,
+   "pulsar_std_all": 4.697796331944716e-05,
+   "scale": "1e14 m",
+   "subcm": null
+  },
+  {
+   "ahn4": 0.3917769803224488,
+   "alphaY_max_cons": 8.027566685026155e-05,
+   "alphaY_max_primary": 4.699375350085452e-05,
+   "alphaYuk_max_primary": 3.7396440820515294e-06,
+   "binding_primary": "pulsar",
+   "cassini_1AU": 0.00015710509702955298,
+   "lambda_m": 1000000000000000.0,
+   "mc2_eV": 1.9732698033839643e-22,
+   "more_null_s1p0": 1.2568263225530435e-05,
+   "projected_after_more_null_s1p0": 1.2568263225530435e-05,
+   "pulsar_cons_all": 8.027566685026155e-05,
+   "pulsar_std_all": 4.699375350085452e-05,
+   "scale": "1e15 m",
+   "subcm": null
+  },
+  {
+   "ahn4": null,
+   "alphaY_max_cons": 8.027563290879238e-05,
+   "alphaY_max_primary": 4.6993911750961035e-05,
+   "alphaYuk_max_primary": 3.7396566751948777e-06,
+   "binding_primary": "pulsar",
+   "cassini_1AU": 0.00015708394612425105,
+   "lambda_m": 1e+16,
+   "mc2_eV": 1.9732698033839645e-23,
+   "more_null_s1p0": 1.2566571172565131e-05,
+   "projected_after_more_null_s1p0": 1.2566571172565131e-05,
+   "pulsar_cons_all": 8.027563290879238e-05,
+   "pulsar_std_all": 4.6993911750961035e-05,
+   "scale": "1e16 m",
+   "subcm": null
+  },
+  {
+   "ahn4": null,
+   "alphaY_max_cons": 8.027563256595163e-05,
+   "alphaY_max_primary": 4.6993913349321564e-05,
+   "alphaYuk_max_primary": 3.7396568023883673e-06,
+   "binding_primary": "pulsar",
+   "cassini_1AU": 0.0001570816196985162,
+   "lambda_m": 1e+18,
+   "mc2_eV": 1.9732698033839645e-25,
+   "more_null_s1p0": 1.2566385060646659e-05,
+   "projected_after_more_null_s1p0": 1.2566385060646659e-05,
+   "pulsar_cons_all": 8.027563256595163e-05,
+   "pulsar_std_all": 4.6993913349321564e-05,
+   "scale": "1e18 m",
+   "subcm": null
+  },
+  {
+   "ahn4": null,
+   "alphaY_max_cons": 8.027563256591734e-05,
+   "alphaY_max_primary": 4.69939133494814e-05,
+   "alphaYuk_max_primary": 3.7396568024010868e-06,
+   "binding_primary": "pulsar",
+   "cassini_1AU": 0.00015708159643443284,
+   "lambda_m": 1e+20,
+   "mc2_eV": 1.9732698033839646e-27,
+   "more_null_s1p0": 1.2566383199541393e-05,
+   "projected_after_more_null_s1p0": 1.2566383199541393e-05,
+   "pulsar_cons_all": 8.027563256591734e-05,
+   "pulsar_std_all": 4.69939133494814e-05,
+   "scale": "1e20 m",
+   "subcm": null
+  },
+  {
+   "ahn4": null,
+   "alphaY_max_cons": 8.027563256591734e-05,
+   "alphaY_max_primary": 4.6993913349481416e-05,
+   "alphaYuk_max_primary": 3.7396568024010876e-06,
+   "binding_primary": "pulsar",
+   "cassini_1AU": 0.00015708159620179203,
+   "lambda_m": 1e+22,
+   "mc2_eV": 1.9732698033839642e-29,
+   "more_null_s1p0": 1.2566383180930343e-05,
+   "projected_after_more_null_s1p0": 1.2566383180930343e-05,
+   "pulsar_cons_all": 8.027563256591734e-05,
+   "pulsar_std_all": 4.6993913349481416e-05,
+   "scale": "1e22 m",
+   "subcm": null
+  }
+ ],
+ "light_path_K0": [
+  {
+   "b_Rsun": 1.6,
+   "b_over_lambda": 11.1312,
+   "h00_scalar_piece": "+alpha_Yuk*2K0",
+   "hij_scalar_piece": "-alpha_Yuk*2K0",
+   "lambda_m": 100000000.0,
+   "net": 0.0,
+   "numeric": 1.0887400882568072e-05,
+   "two_K0": 1.0887400882568068e-05
+  },
+  {
+   "b_Rsun": 1.6,
+   "b_over_lambda": 1.11312,
+   "h00_scalar_piece": "+alpha_Yuk*2K0",
+   "hij_scalar_piece": "-alpha_Yuk*2K0",
+   "lambda_m": 1000000000.0,
+   "net": 0.0,
+   "numeric": 0.7179701256916979,
+   "two_K0": 0.7179701256916985
+  },
+  {
+   "b_Rsun": 1.6,
+   "b_over_lambda": 0.111312,
+   "h00_scalar_piece": "+alpha_Yuk*2K0",
+   "hij_scalar_piece": "-alpha_Yuk*2K0",
+   "lambda_m": 10000000000.0,
+   "net": 0.0,
+   "numeric": 4.6432321526569,
+   "two_K0": 4.643232152656902
+  },
+  {
+   "b_Rsun": 1.6,
+   "b_over_lambda": 0.0111312,
+   "h00_scalar_piece": "+alpha_Yuk*2K0",
+   "hij_scalar_piece": "-alpha_Yuk*2K0",
+   "lambda_m": 100000000000.0,
+   "net": 0.0,
+   "numeric": 9.228217433244621,
+   "two_K0": 9.228217433244625
+  },
+  {
+   "b_Rsun": 1.6,
+   "b_over_lambda": 0.00111312,
+   "h00_scalar_piece": "+alpha_Yuk*2K0",
+   "hij_scalar_piece": "-alpha_Yuk*2K0",
+   "lambda_m": 1000000000000.0,
+   "net": 0.0,
+   "numeric": 13.833044727322228,
+   "two_K0": 13.83304472732223
+  },
+  {
+   "b_Rsun": 1.6,
+   "b_over_lambda": 1.11312e-05,
+   "h00_scalar_piece": "+alpha_Yuk*2K0",
+   "hij_scalar_piece": "-alpha_Yuk*2K0",
+   "lambda_m": 100000000000000.0,
+   "net": 0.0,
+   "numeric": 23.043380195646638,
+   "two_K0": 23.043380195646634
+  },
+  {
+   "b_Rsun": 2.0,
+   "b_over_lambda": 13.914,
+   "h00_scalar_piece": "+alpha_Yuk*2K0",
+   "hij_scalar_piece": "-alpha_Yuk*2K0",
+   "lambda_m": 100000000.0,
+   "net": 0.0,
+   "numeric": 6.036978840026419e-07,
+   "two_K0": 6.03697884002642e-07
+  },
+  {
+   "b_Rsun": 2.0,
+   "b_over_lambda": 1.3914,
+   "h00_scalar_piece": "+alpha_Yuk*2K0",
+   "hij_scalar_piece": "-alpha_Yuk*2K0",
+   "lambda_m": 1000000000.0,
+   "net": 0.0,
+   "numeric": 0.4928636450599911,
+   "two_K0": 0.4928636450599909
+  },
+  {
+   "b_Rsun": 2.0,
+   "b_over_lambda": 0.13914,
+   "h00_scalar_piece": "+alpha_Yuk*2K0",
+   "hij_scalar_piece": "-alpha_Yuk*2K0",
+   "lambda_m": 10000000000.0,
+   "net": 0.0,
+   "numeric": 4.206348143180081,
+   "two_K0": 4.206348143180083
+  },
+  {
+   "b_Rsun": 2.0,
+   "b_over_lambda": 0.013914,
+   "h00_scalar_piece": "+alpha_Yuk*2K0",
+   "hij_scalar_piece": "-alpha_Yuk*2K0",
+   "lambda_m": 100000000000.0,
+   "net": 0.0,
+   "numeric": 8.782104368144603,
+   "two_K0": 8.7821043681446
+  },
+  {
+   "b_Rsun": 2.0,
+   "b_over_lambda": 0.0013914,
+   "h00_scalar_piece": "+alpha_Yuk*2K0",
+   "hij_scalar_piece": "-alpha_Yuk*2K0",
+   "lambda_m": 1000000000000.0,
+   "net": 0.0,
+   "numeric": 13.386760167432332,
+   "two_K0": 13.386760167432332
+  },
+  {
+   "b_Rsun": 2.0,
+   "b_over_lambda": 1.3914e-05,
+   "h00_scalar_piece": "+alpha_Yuk*2K0",
+   "hij_scalar_piece": "-alpha_Yuk*2K0",
+   "lambda_m": 100000000000000.0,
+   "net": 0.0,
+   "numeric": 22.597093093432967,
+   "two_K0": 22.597093093432967
+  },
+  {
+   "b_Rsun": 10.0,
+   "b_over_lambda": 69.57,
+   "h00_scalar_piece": "+alpha_Yuk*2K0",
+   "hij_scalar_piece": "-alpha_Yuk*2K0",
+   "lambda_m": 100000000.0,
+   "net": 0.0,
+   "numeric": 1.8333147528402341e-31,
+   "two_K0": 1.8333147528402308e-31
+  },
+  {
+   "b_Rsun": 10.0,
+   "b_over_lambda": 6.957,
+   "h00_scalar_piece": "+alpha_Yuk*2K0",
+   "hij_scalar_piece": "-alpha_Yuk*2K0",
+   "lambda_m": 1000000000.0,
+   "net": 0.0,
+   "numeric": 0.0008895708997894712,
+   "two_K0": 0.0008895708997894712
+  },
+  {
+   "b_Rsun": 10.0,
+   "b_over_lambda": 0.6957,
+   "h00_scalar_piece": "+alpha_Yuk*2K0",
+   "hij_scalar_piece": "-alpha_Yuk*2K0",
+   "lambda_m": 10000000000.0,
+   "net": 0.0,
+   "numeric": 1.330112280936695,
+   "two_K0": 1.3301122809366956
+  },
+  {
+   "b_Rsun": 10.0,
+   "b_over_lambda": 0.06957,
+   "h00_scalar_piece": "+alpha_Yuk*2K0",
+   "hij_scalar_piece": "-alpha_Yuk*2K0",
+   "lambda_m": 100000000000.0,
+   "net": 0.0,
+   "numeric": 5.571860690578544,
+   "two_K0": 5.571860690578541
+  },
+  {
+   "b_Rsun": 10.0,
+   "b_over_lambda": 0.006957,
+   "h00_scalar_piece": "+alpha_Yuk*2K0",
+   "hij_scalar_piece": "-alpha_Yuk*2K0",
+   "lambda_m": 1000000000000.0,
+   "net": 0.0,
+   "numeric": 10.168024126731163,
+   "two_K0": 10.168024126731162
+  },
+  {
+   "b_Rsun": 10.0,
+   "b_over_lambda": 6.957e-05,
+   "h00_scalar_piece": "+alpha_Yuk*2K0",
+   "hij_scalar_piece": "-alpha_Yuk*2K0",
+   "lambda_m": 100000000000000.0,
+   "net": 0.0,
+   "numeric": 19.378217293241836,
+   "two_K0": 19.378217293241832
+  }
+ ],
+ "llr_nordtvedt": {
+  "alphaY_from_upper_edge": 0.004211144889348254,
+  "err": 0.00036,
+  "eta": 0.00031,
+  "upper_edge": 0.00067
+ },
+ "mapping": {
+  "alpha_Yuk_equals_alpha0_sq": "alpha_Y/(4*pi)",
+  "alpha_Yuk_over_alpha_Y": 0.07957747154594767,
+  "alternative_alphaYuk_2alpha0sq_matches_stepA": false,
+  "gamma_from_alphaYuk_matches_stepA": true,
+  "inverse_formula_ok": true,
+  "max_rel_dev_stepA_caps": 2.220446049250313e-16,
+  "note": "alpha_Yuk = alpha_0^2 = alpha_Y/(4 pi). For alpha_Yuk = alpha_Y/(2 pi) the massless limit would give 1-gamma = 2 alpha_Y/(2 pi + alpha_Y), twice the Step A value: rejected.",
+  "omegaBD_relation_ok": true,
+  "stepB_mapping_strings_ok": true
+ },
+ "meta": {
+  "author": "David Szabolcsi (ORCID: 0009-0005-6300-074X)",
+  "builds_on": {
+   "prior_map": "h_nov_yukawa_curves_2026-12-12 (r2 bound inputs, r4 digitized curves)",
+   "stepA": "tal_pulsar_sensitivity_2026-12-13 (6-pulsar sensitivity, joint 95% caps)",
+   "stepB_r2": "BepiColombo pre-registration r2, DOI 10.5281/zenodo.25154786 (concept DOI 10.5281/zenodo.22983681)"
+  },
+  "date": "2026-12-13",
+  "licence": "CC BY-NC 4.0 International",
+  "revision_note": "r2 vs r1: MORE classification now an exhaustive, mutually exclusive 8-band partition of x = 1 - gamma_hat (cases 1, 2, 3, 4, 5a, 5b, 5c, 6); 2-3 sigma results are named cases 2 and 4; point estimates above the conservative ceiling are separated (5c) from those inside it (5a, 5b); r1 Case 3 -> r2 Case 6, r1 Case 4 -> r2 Case 3, r1 Case 2a/2b/2c -> r2 Case 5a/5b/5c",
+  "title": "TAL H-noV open (lambda, alpha_Y) window and BepiColombo MORE interpretation protocol",
+  "version": "r2"
+ },
+ "more_caps": {
+  "alphaY_cassini": 0.00015708159619944213,
+  "alphaY_conservative": 8.027563255514479e-05,
+  "alphaY_standard": 4.699391336017673e-05,
+  "cassini_2sigma": 2.5e-05,
+  "conservative": 1.277618211504388e-05,
+  "standard": 7.479285636542974e-06
+ },
+ "more_decision_selftests": [
+  {
+   "expected": "1",
+   "got": "1",
+   "ok": true,
+   "one_minus_gamma_hat": -4e-06,
+   "sigma": 1e-06
+  },
+  {
+   "expected": "1",
+   "got": "1",
+   "ok": true,
+   "one_minus_gamma_hat": -3e-06,
+   "sigma": 1e-06
+  },
+  {
+   "expected": "2",
+   "got": "2",
+   "ok": true,
+   "one_minus_gamma_hat": -2.5e-06,
+   "sigma": 1e-06
+  },
+  {
+   "expected": "2",
+   "got": "2",
+   "ok": true,
+   "one_minus_gamma_hat": -2e-06,
+   "sigma": 1e-06
+  },
+  {
+   "expected": "3",
+   "got": "3",
+   "ok": true,
+   "one_minus_gamma_hat": -1.9e-06,
+   "sigma": 1e-06
+  },
+  {
+   "expected": "3",
+   "got": "3",
+   "ok": true,
+   "one_minus_gamma_hat": 0.0,
+   "sigma": 1e-06
+  },
+  {
+   "expected": "3",
+   "got": "3",
+   "ok": true,
+   "one_minus_gamma_hat": 1.9e-06,
+   "sigma": 1e-06
+  },
+  {
+   "expected": "4",
+   "got": "4",
+   "ok": true,
+   "one_minus_gamma_hat": 2e-06,
+   "sigma": 1e-06
+  },
+  {
+   "expected": "4",
+   "got": "4",
+   "ok": true,
+   "one_minus_gamma_hat": 2.5e-06,
+   "sigma": 1e-06
+  },
+  {
+   "expected": "5a",
+   "got": "5a",
+   "ok": true,
+   "one_minus_gamma_hat": 3e-06,
+   "sigma": 1e-06
+  },
+  {
+   "expected": "5a",
+   "got": "5a",
+   "ok": true,
+   "one_minus_gamma_hat": 5e-06,
+   "sigma": 1e-06
+  },
+  {
+   "expected": "5a",
+   "got": "5a",
+   "ok": true,
+   "one_minus_gamma_hat": 7.479285636542974e-06,
+   "sigma": 1e-06
+  },
+  {
+   "expected": "5b",
+   "got": "5b",
+   "ok": true,
+   "one_minus_gamma_hat": 1e-05,
+   "sigma": 1e-06
+  },
+  {
+   "expected": "5b",
+   "got": "5b",
+   "ok": true,
+   "one_minus_gamma_hat": 1.277618211504388e-05,
+   "sigma": 1e-06
+  },
+  {
+   "expected": "5c",
+   "got": "5c",
+   "ok": true,
+   "one_minus_gamma_hat": 1.4e-05,
+   "sigma": 1e-06
+  },
+  {
+   "expected": "6",
+   "got": "6",
+   "ok": true,
+   "one_minus_gamma_hat": 1.577618211504388e-05,
+   "sigma": 1e-06
+  },
+  {
+   "expected": "6",
+   "got": "6",
+   "ok": true,
+   "one_minus_gamma_hat": 2e-05,
+   "sigma": 1e-06
+  },
+  {
+   "expected": "5a",
+   "got": "5a",
+   "ok": true,
+   "one_minus_gamma_hat": 6.5e-06,
+   "sigma": 2e-06
+  },
+  {
+   "expected": "4",
+   "got": "4",
+   "ok": true,
+   "one_minus_gamma_hat": 5.9e-06,
+   "sigma": 2e-06
+  },
+  {
+   "expected": "5c",
+   "got": "5c",
+   "ok": true,
+   "one_minus_gamma_hat": 1.277718211504388e-05,
+   "sigma": 2e-06
+  }
+ ],
+ "more_decision_table": [
+  {
+   "alphaY_from": null,
+   "alphaY_to": null,
+   "case": "1",
+   "condition": "x <= -3 sigma: gamma > 1 at >= 3 sigma, long-range H-noV falsified",
+   "interpretation": "long-range H-noV falsified (alpha_Y > 0 forces gamma < 1)",
+   "interval_in_x": "(-inf, -3s]",
+   "one_minus_gamma_from": null,
+   "one_minus_gamma_to": -3e-06,
+   "scenario": "DMC2020",
+   "sigma_gamma": 1e-06
+  },
+  {
+   "alphaY_from": null,
+   "alphaY_to": null,
+   "case": "2",
+   "condition": "-3 sigma < x <= -2 sigma: indecisive negative hint (2-3 sigma), no claim",
+   "interpretation": "indecisive negative hint (2-3 sigma): no detection, no bound, no claim",
+   "interval_in_x": "(-3s, -2s]",
+   "one_minus_gamma_from": -3e-06,
+   "one_minus_gamma_to": -2e-06,
+   "scenario": "DMC2020",
+   "sigma_gamma": 1e-06
+  },
+  {
+   "alphaY_from": null,
+   "alphaY_to": 1.2566383180742352e-05,
+   "case": "3",
+   "condition": "|x| < 2 sigma: null result, new upper bound on alpha_Y for lambda >> r_cal",
+   "interpretation": "null result: 95% bound alpha_Y <= 4 pi u/(2-u), u = max(1-gamma_hat,0)+2 sigma; at gamma_hat = 1: 1.2566e-05 (lambda >> 1 AU)",
+   "interval_in_x": "(-2s, 2s)",
+   "one_minus_gamma_from": -2e-06,
+   "one_minus_gamma_to": 2e-06,
+   "scenario": "DMC2020",
+   "sigma_gamma": 1e-06
+  },
+  {
+   "alphaY_from": null,
+   "alphaY_to": null,
+   "case": "4",
+   "condition": "2 sigma <= x < 3 sigma: indecisive positive hint (2-3 sigma), no claim",
+   "interpretation": "indecisive positive hint (2-3 sigma): no detection, no bound, no claim",
+   "interval_in_x": "[2s, 3s)",
+   "one_minus_gamma_from": 2e-06,
+   "one_minus_gamma_to": 3e-06,
+   "scenario": "DMC2020",
+   "sigma_gamma": 1e-06
+  },
+  {
+   "alphaY_from": 1.884958419591505e-05,
+   "alphaY_to": 4.699391336017673e-05,
+   "case": "5a",
+   "condition": "3 sigma <= x <= x_s: positive detection, point estimate inside the standard 6-pulsar ceiling",
+   "interpretation": "detection, point estimate inside the standard cap; alpha_Y = 4 pi x/(2-x), sigma(alpha_Y) ~ 2 pi sigma_gamma = 6.283e-06",
+   "interval_in_x": "[3s, x_s]",
+   "one_minus_gamma_from": 3e-06,
+   "one_minus_gamma_to": 7.479285636542974e-06,
+   "scenario": "DMC2020",
+   "sigma_gamma": 1e-06
+  },
+  {
+   "alphaY_from": 4.699391336017673e-05,
+   "alphaY_to": 8.027563255514479e-05,
+   "case": "5b",
+   "condition": "x_s < x <= x_c: positive detection, point estimate above the standard but inside the conservative 6-pulsar ceiling",
+   "interpretation": "detection, point estimate above the standard but inside the conservative cap; points to stiffer EOS / larger WD sensitivity",
+   "interval_in_x": "(x_s, x_c]",
+   "one_minus_gamma_from": 7.479285636542974e-06,
+   "one_minus_gamma_to": 1.277618211504388e-05,
+   "scenario": "DMC2020",
+   "sigma_gamma": 1e-06
+  },
+  {
+   "alphaY_from": 8.027563255514479e-05,
+   "alphaY_to": 9.912545757926858e-05,
+   "case": "5c",
+   "condition": "x_c < x < x_c + 3 sigma: positive detection, point estimate ABOVE the conservative ceiling, statistically still compatible (< 3 sigma)",
+   "interpretation": "detection, point estimate ABOVE the conservative cap, still statistically compatible (< 3 sigma); not 'inside the ceiling'",
+   "interval_in_x": "(x_c, x_c+3s)",
+   "one_minus_gamma_from": 1.277618211504388e-05,
+   "one_minus_gamma_to": 1.577618211504388e-05,
+   "scenario": "DMC2020",
+   "sigma_gamma": 1e-06
+  },
+  {
+   "alphaY_from": 9.912545757926858e-05,
+   "alphaY_to": null,
+   "case": "6",
+   "condition": "x >= x_c + 3 sigma: excess above the conservative ceiling at >= 3 sigma, no linear finite-range window; needs a nonlinear or screened extension",
+   "interpretation": "excess >= 3 sigma above the conservative cap: no linear finite-range window (see case6_window); needs nonlinear/screened extension",
+   "interval_in_x": "[x_c+3s, +inf)",
+   "one_minus_gamma_from": 1.577618211504388e-05,
+   "one_minus_gamma_to": null,
+   "scenario": "DMC2020",
+   "sigma_gamma": 1e-06
+  },
+  {
+   "alphaY_from": null,
+   "alphaY_to": null,
+   "case": "1",
+   "condition": "x <= -3 sigma: gamma > 1 at >= 3 sigma, long-range H-noV falsified",
+   "interpretation": "long-range H-noV falsified (alpha_Y > 0 forces gamma < 1)",
+   "interval_in_x": "(-inf, -3s]",
+   "one_minus_gamma_from": null,
+   "one_minus_gamma_to": -3.6e-06,
+   "scenario": "IESS2021",
+   "sigma_gamma": 1.2e-06
+  },
+  {
+   "alphaY_from": null,
+   "alphaY_to": null,
+   "case": "2",
+   "condition": "-3 sigma < x <= -2 sigma: indecisive negative hint (2-3 sigma), no claim",
+   "interpretation": "indecisive negative hint (2-3 sigma): no detection, no bound, no claim",
+   "interval_in_x": "(-3s, -2s]",
+   "one_minus_gamma_from": -3.6e-06,
+   "one_minus_gamma_to": -2.4e-06,
+   "scenario": "IESS2021",
+   "sigma_gamma": 1.2e-06
+  },
+  {
+   "alphaY_from": null,
+   "alphaY_to": 1.5079662832826407e-05,
+   "case": "3",
+   "condition": "|x| < 2 sigma: null result, new upper bound on alpha_Y for lambda >> r_cal",
+   "interpretation": "null result: 95% bound alpha_Y <= 4 pi u/(2-u), u = max(1-gamma_hat,0)+2 sigma; at gamma_hat = 1: 1.5080e-05 (lambda >> 1 AU)",
+   "interval_in_x": "(-2s, 2s)",
+   "one_minus_gamma_from": -2.4e-06,
+   "one_minus_gamma_to": 2.4e-06,
+   "scenario": "IESS2021",
+   "sigma_gamma": 1.2e-06
+  },
+  {
+   "alphaY_from": null,
+   "alphaY_to": null,
+   "case": "4",
+   "condition": "2 sigma <= x < 3 sigma: indecisive positive hint (2-3 sigma), no claim",
+   "interpretation": "indecisive positive hint (2-3 sigma): no detection, no bound, no claim",
+   "interval_in_x": "[2s, 3s)",
+   "one_minus_gamma_from": 2.4e-06,
+   "one_minus_gamma_to": 3.6e-06,
+   "scenario": "IESS2021",
+   "sigma_gamma": 1.2e-06
+  },
+  {
+   "alphaY_from": 2.261950782096059e-05,
+   "alphaY_to": 4.699391336017673e-05,
+   "case": "5a",
+   "condition": "3 sigma <= x <= x_s: positive detection, point estimate inside the standard 6-pulsar ceiling",
+   "interpretation": "detection, point estimate inside the standard cap; alpha_Y = 4 pi x/(2-x), sigma(alpha_Y) ~ 2 pi sigma_gamma = 7.540e-06",
+   "interval_in_x": "[3s, x_s]",
+   "one_minus_gamma_from": 3.6e-06,
+   "one_minus_gamma_to": 7.479285636542974e-06,
+   "scenario": "IESS2021",
+   "sigma_gamma": 1.2e-06
+  },
+  {
+   "alphaY_from": 4.699391336017673e-05,
+   "alphaY_to": 8.027563255514479e-05,
+   "case": "5b",
+   "condition": "x_s < x <= x_c: positive detection, point estimate above the standard but inside the conservative 6-pulsar ceiling",
+   "interpretation": "detection, point estimate above the standard but inside the conservative cap; points to stiffer EOS / larger WD sensitivity",
+   "interval_in_x": "(x_s, x_c]",
+   "one_minus_gamma_from": 7.479285636542974e-06,
+   "one_minus_gamma_to": 1.277618211504388e-05,
+   "scenario": "IESS2021",
+   "sigma_gamma": 1.2e-06
+  },
+  {
+   "alphaY_from": 8.027563255514479e-05,
+   "alphaY_to": 0.00010289542937008591,
+   "case": "5c",
+   "condition": "x_c < x < x_c + 3 sigma: positive detection, point estimate ABOVE the conservative ceiling, statistically still compatible (< 3 sigma)",
+   "interpretation": "detection, point estimate ABOVE the conservative cap, still statistically compatible (< 3 sigma); not 'inside the ceiling'",
+   "interval_in_x": "(x_c, x_c+3s)",
+   "one_minus_gamma_from": 1.277618211504388e-05,
+   "one_minus_gamma_to": 1.637618211504388e-05,
+   "scenario": "IESS2021",
+   "sigma_gamma": 1.2e-06
+  },
+  {
+   "alphaY_from": 0.00010289542937008591,
+   "alphaY_to": null,
+   "case": "6",
+   "condition": "x >= x_c + 3 sigma: excess above the conservative ceiling at >= 3 sigma, no linear finite-range window; needs a nonlinear or screened extension",
+   "interpretation": "excess >= 3 sigma above the conservative cap: no linear finite-range window (see case6_window); needs nonlinear/screened extension",
+   "interval_in_x": "[x_c+3s, +inf)",
+   "one_minus_gamma_from": 1.637618211504388e-05,
+   "one_minus_gamma_to": null,
+   "scenario": "IESS2021",
+   "sigma_gamma": 1.2e-06
+  },
+  {
+   "alphaY_from": null,
+   "alphaY_to": null,
+   "case": "1",
+   "condition": "x <= -3 sigma: gamma > 1 at >= 3 sigma, long-range H-noV falsified",
+   "interpretation": "long-range H-noV falsified (alpha_Y > 0 forces gamma < 1)",
+   "interval_in_x": "(-inf, -3s]",
+   "one_minus_gamma_from": null,
+   "one_minus_gamma_to": -6e-06,
+   "scenario": "MIL2002",
+   "sigma_gamma": 2e-06
+  },
+  {
+   "alphaY_from": null,
+   "alphaY_to": null,
+   "case": "2",
+   "condition": "-3 sigma < x <= -2 sigma: indecisive negative hint (2-3 sigma), no claim",
+   "interpretation": "indecisive negative hint (2-3 sigma): no detection, no bound, no claim",
+   "interval_in_x": "(-3s, -2s]",
+   "one_minus_gamma_from": -6e-06,
+   "one_minus_gamma_to": -4e-06,
+   "scenario": "MIL2002",
+   "sigma_gamma": 2e-06
+  },
+  {
+   "alphaY_from": null,
+   "alphaY_to": 2.513279149430133e-05,
+   "case": "3",
+   "condition": "|x| < 2 sigma: null result, new upper bound on alpha_Y for lambda >> r_cal",
+   "interpretation": "null result: 95% bound alpha_Y <= 4 pi u/(2-u), u = max(1-gamma_hat,0)+2 sigma; at gamma_hat = 1: 2.5133e-05 (lambda >> 1 AU)",
+   "interval_in_x": "(-2s, 2s)",
+   "one_minus_gamma_from": -4e-06,
+   "one_minus_gamma_to": 4e-06,
+   "scenario": "MIL2002",
+   "sigma_gamma": 2e-06
+  },
+  {
+   "alphaY_from": null,
+   "alphaY_to": null,
+   "case": "4",
+   "condition": "2 sigma <= x < 3 sigma: indecisive positive hint (2-3 sigma), no claim",
+   "interpretation": "indecisive positive hint (2-3 sigma): no detection, no bound, no claim",
+   "interval_in_x": "[2s, 3s)",
+   "one_minus_gamma_from": 4e-06,
+   "one_minus_gamma_to": 6e-06,
+   "scenario": "MIL2002",
+   "sigma_gamma": 2e-06
+  },
+  {
+   "alphaY_from": 3.769922494075234e-05,
+   "alphaY_to": 4.699391336017673e-05,
+   "case": "5a",
+   "condition": "3 sigma <= x <= x_s: positive detection, point estimate inside the standard 6-pulsar ceiling",
+   "interpretation": "detection, point estimate inside the standard cap; alpha_Y = 4 pi x/(2-x), sigma(alpha_Y) ~ 2 pi sigma_gamma = 1.257e-05",
+   "interval_in_x": "[3s, x_s]",
+   "one_minus_gamma_from": 6e-06,
+   "one_minus_gamma_to": 7.479285636542974e-06,
+   "scenario": "MIL2002",
+   "sigma_gamma": 2e-06
+  },
+  {
+   "alphaY_from": 4.699391336017673e-05,
+   "alphaY_to": 8.027563255514479e-05,
+   "case": "5b",
+   "condition": "x_s < x <= x_c: positive detection, point estimate above the standard but inside the conservative 6-pulsar ceiling",
+   "interpretation": "detection, point estimate above the standard but inside the conservative cap; points to stiffer EOS / larger WD sensitivity",
+   "interval_in_x": "(x_s, x_c]",
+   "one_minus_gamma_from": 7.479285636542974e-06,
+   "one_minus_gamma_to": 1.277618211504388e-05,
+   "scenario": "MIL2002",
+   "sigma_gamma": 2e-06
+  },
+  {
+   "alphaY_from": 8.027563255514479e-05,
+   "alphaY_to": 0.00011797533915339837,
+   "case": "5c",
+   "condition": "x_c < x < x_c + 3 sigma: positive detection, point estimate ABOVE the conservative ceiling, statistically still compatible (< 3 sigma)",
+   "interpretation": "detection, point estimate ABOVE the conservative cap, still statistically compatible (< 3 sigma); not 'inside the ceiling'",
+   "interval_in_x": "(x_c, x_c+3s)",
+   "one_minus_gamma_from": 1.277618211504388e-05,
+   "one_minus_gamma_to": 1.8776182115043882e-05,
+   "scenario": "MIL2002",
+   "sigma_gamma": 2e-06
+  },
+  {
+   "alphaY_from": 0.00011797533915339837,
+   "alphaY_to": null,
+   "case": "6",
+   "condition": "x >= x_c + 3 sigma: excess above the conservative ceiling at >= 3 sigma, no linear finite-range window; needs a nonlinear or screened extension",
+   "interpretation": "excess >= 3 sigma above the conservative cap: no linear finite-range window (see case6_window); needs nonlinear/screened extension",
+   "interval_in_x": "[x_c+3s, +inf)",
+   "one_minus_gamma_from": 1.8776182115043882e-05,
+   "one_minus_gamma_to": null,
+   "scenario": "MIL2002",
+   "sigma_gamma": 2e-06
+  }
+ ],
+ "partition_check": {
+  "bands": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5a",
+   "5b",
+   "5c",
+   "6"
+  ],
+  "n_probe_points": 198,
+  "ok": true,
+  "sigmas": [
+   1e-06,
+   1.2e-06,
+   2e-06
+  ],
+  "statement": "8 bands non-empty, pairwise disjoint, contiguous, covering (-inf, +inf); every boundary owned by exactly one band"
+ },
+ "pulsar_cutoffs": [
+  {
+   "P_b_days": 327.255,
+   "a_m": 176534804372.7946,
+   "lambda_F50_m": 105183734604.86986,
+   "lambda_F90_m": 331949888998.0284,
+   "lambda_cut_m": 176534804372.7946,
+   "mc2_cut_eV": 1.1177794715295592e-18,
+   "rule": "static SEP test, F = (1 + a/lambda) exp(-a/lambda), a = outer semi-major axis; outer-orbit c P_b/(2 pi) = 1.3491e+15 m; inner a = 4.7779e+09 m, inner c P_b/(2 pi) = 6.7171e+12 m",
+   "system": "J0337+1715",
+   "test": "SEP (conservative dynamics, outer orbit)"
+  },
+  {
+   "P_b_days": 0.3547907398724,
+   "a_m": 1730656343.296767,
+   "lambda_F50_m": 2404378440348.037,
+   "lambda_F90_m": 5615845484386.6,
+   "lambda_cut_m": 1462604324456.6804,
+   "mc2_cut_eV": 1.3491480712782543e-19,
+   "rule": "F = (1 - (lambda_dip/lambda)^2)^(3/2) for lambda > lambda_dip = c P_b/(2 pi); F = 0 below",
+   "system": "J1738+0333",
+   "test": "dipole radiation"
+  },
+  {
+   "P_b_days": 0.102424062722,
+   "a_m": 831277530.7842128,
+   "lambda_F50_m": 694116786334.9567,
+   "lambda_F90_m": 1621230898914.5054,
+   "lambda_cut_m": 422237280261.3082,
+   "mc2_cut_eV": 4.673367074936574e-19,
+   "rule": "F = (1 - (lambda_dip/lambda)^2)^(3/2) for lambda > lambda_dip = c P_b/(2 pi); F = 0 below",
+   "system": "J0348+0432",
+   "test": "dipole radiation"
+  },
+  {
+   "P_b_days": 2.44576437,
+   "a_m": 7790638533.300572,
+   "lambda_F50_m": 16574680397561.47,
+   "lambda_F90_m": 38713058852883.04,
+   "lambda_cut_m": 10082522293142.709,
+   "mc2_cut_eV": 1.9571192068933168e-20,
+   "rule": "F = (1 - (lambda_dip/lambda)^2)^(3/2) for lambda > lambda_dip = c P_b/(2 pi); F = 0 below",
+   "system": "J2222-0137",
+   "test": "dipole radiation"
+  },
+  {
+   "P_b_days": 1.533449474305,
+   "a_m": 4647373164.899555,
+   "lambda_F50_m": 10392021101531.555,
+   "lambda_F90_m": 24272379005460.785,
+   "lambda_cut_m": 6321556851401.892,
+   "mc2_cut_eV": 3.121493407033688e-20,
+   "rule": "F = (1 - (lambda_dip/lambda)^2)^(3/2) for lambda > lambda_dip = c P_b/(2 pi); F = 0 below",
+   "system": "J1909-3744",
+   "test": "dipole radiation"
+  },
+  {
+   "P_b_days": 0.1022515592973,
+   "a_m": 878836722.5574504,
+   "lambda_F50_m": 692947749298.1274,
+   "lambda_F90_m": 1618500408882.5752,
+   "lambda_cut_m": 421526144860.6477,
+   "mc2_cut_eV": 4.681251275733579e-19,
+   "rule": "F = (1 - (lambda_dip/lambda)^2)^(3/2) for lambda > lambda_dip = c P_b/(2 pi); F = 0 below",
+   "system": "J0737-3039A/B",
+   "test": "dipole radiation"
+  }
+ ],
+ "pulsar_systems": [
+  {
+   "P_b_days": 327.255,
+   "P_inner_days": 1.6294,
+   "a_inner_m": 4777943932.801434,
+   "a_m": 176534804372.7946,
+   "kind": "static",
+   "lambda_dip_inner_m": 6717107349326.022,
+   "lambda_dip_m": null,
+   "lambda_dip_outer_m": 1349089827914377.8,
+   "lambda_half_m": 105183734604.86311,
+   "system": "J0337+1715",
+   "test": "SEP (conservative dynamics, outer orbit)"
+  },
+  {
+   "P_b_days": 0.3547907398724,
+   "a_m": 1730656343.296767,
+   "kind": "dipole",
+   "lambda_dip_m": 1462604324456.6804,
+   "system": "J1738+0333",
+   "test": "dipole radiation"
+  },
+  {
+   "P_b_days": 0.102424062722,
+   "a_m": 831277530.7842128,
+   "kind": "dipole",
+   "lambda_dip_m": 422237280261.3082,
+   "system": "J0348+0432",
+   "test": "dipole radiation"
+  },
+  {
+   "P_b_days": 2.44576437,
+   "a_m": 7790638533.300572,
+   "kind": "dipole",
+   "lambda_dip_m": 10082522293142.709,
+   "system": "J2222-0137",
+   "test": "dipole radiation"
+  },
+  {
+   "P_b_days": 1.533449474305,
+   "a_m": 4647373164.899555,
+   "kind": "dipole",
+   "lambda_dip_m": 6321556851401.892,
+   "system": "J1909-3744",
+   "test": "dipole radiation"
+  },
+  {
+   "P_b_days": 0.1022515592973,
+   "a_m": 878836722.5574504,
+   "kind": "dipole",
+   "lambda_dip_m": 421526144860.6477,
+   "system": "J0737-3039A/B",
+   "test": "dipole radiation"
+  }
+ ],
+ "status_summary": [
+  {
+   "basis": "sub-mm envelope, AHN 2003 Fig. 4, 6-pulsar caps with finite-range factors (95%)",
+   "condition": "alpha_Y > ceiling_primary(lambda) (column of open_window_grid.csv)",
+   "lambda_region_m": "2.239e-06 .. 1e22",
+   "status": "ruled_out",
+   "value": "deepest ceiling 7.534e-10 at lambda = 2.512e+08 m (ahn4)"
+  },
+  {
+   "basis": "Step A 6-pulsar caps, EOS-robust",
+   "condition": "alpha_Y > long-range cap",
+   "lambda_region_m": ">= 1.122e+13 (long-range limit)",
+   "status": "ruled_out",
+   "value": "4.6994e-05 standard (R271); 8.0276e-05 conservative (C384); 4.3211e-05 without H4"
+  },
+  {
+   "basis": "combined sub-mm envelope",
+   "condition": "alpha_Yuk = alpha_Y/(4 pi) >= 1",
+   "lambda_region_m": ">= 3.8574e-05",
+   "status": "ruled_out",
+   "value": "edge 38.57 um (Lee et al. 2020 quote 38.6 um)"
+  },
+  {
+   "basis": "Casimir-subtraction data (Chen et al. 2016) not digitized here",
+   "condition": "no digitized bound in this package",
+   "lambda_region_m": "1e-6 .. 1.995e-06",
+   "status": "not_constrained_here",
+   "value": "-"
+  },
+  {
+   "basis": "fixed-mass (constant lambda) reading",
+   "condition": "0 < alpha_Y <= ceiling_primary(lambda)",
+   "lambda_region_m": "each lambda in the grid",
+   "status": "open",
+   "value": "see open_window_grid.csv and open_window_key_scales.csv"
+  },
+  {
+   "basis": "lambda_rho = c/sqrt(alpha_Y G rho) puts all Solar-System and pulsar tests in the long-range limit",
+   "condition": "0 < alpha_Y <= long-range cap",
+   "lambda_region_m": "H-noV regime: lambda_rho = 5.85e+25 m interplanetary",
+   "status": "open",
+   "value": "4.6994e-05 standard; 8.0276e-05 conservative"
+  },
+  {
+   "basis": "Step B r2 projection; same finite-range factor as Cassini",
+   "condition": "MORE null result (Case 3), sigma_gamma = 1.0e-6",
+   "lambda_region_m": ">= 6.310e+12",
+   "status": "projected",
+   "value": "alpha_Y <= 1.2566e-05"
+  },
+  {
+   "basis": "case-3 scan, r_cal = 1 AU and 0.387 AU",
+   "condition": "MORE Case 6: 1-gamma_hat >= conservative cap + 3 sigma",
+   "lambda_region_m": "any",
+   "status": "needs_nonlinear_or_screened_extension",
+   "value": "no linear finite-range window; required/ceiling >= 1.23"
+  },
+  {
+   "basis": "not part of linear H-noV; no prediction made here",
+   "condition": "a coupling above the ceiling at a scale where H-noV predicts a long lambda_rho",
+   "lambda_region_m": "any",
+   "status": "needs_nonlinear_or_screened_extension",
+   "value": "-"
+  },
+  {
+   "basis": "Touboul et al. 2022",
+   "condition": "MICROSCOPE equivalence-principle test",
+   "lambda_region_m": "-",
+   "status": "not_a_bound",
+   "value": "Eotvos eta = 0 for a universal coupling"
+  },
+  {
+   "basis": "discriminators: pulsar cross-consistency; no planet-to-planet GM scale dependence in H-noV",
+   "condition": "H-noV vs Brans-Dicke with the same omega",
+   "lambda_region_m": "long-range",
+   "status": "degeneracy",
+   "value": "beta = 1 for both; gamma_fit has no impact-parameter dependence"
+  }
+ ],
+ "summary": {
+  "alphaYuk_over_alphaY": "1/(4 pi) = 0.0795774715",
+  "binding_segments": [
+   [
+    "none",
+    1e-06,
+    1.9952623149688787e-06
+   ],
+   [
+    "subcm",
+    2.2387211385683376e-06,
+    0.002818382931264455
+   ],
+   [
+    "ahn4",
+    0.0031622776601683794,
+    10000000000000.0
+   ],
+   [
+    "pulsar",
+    11220184543019.652,
+    1e+22
+   ]
+  ],
+  "binding_segments_projected": [
+   [
+    "none",
+    1e-06,
+    1.9952623149688787e-06
+   ],
+   [
+    "subcm",
+    2.2387211385683376e-06,
+    0.002818382931264455
+   ],
+   [
+    "ahn4",
+    0.0031622776601683794,
+    5623413251903.491
+   ],
+   [
+    "more",
+    6309573444801.942,
+    1e+22
+   ]
+  ],
+  "hnov_lambda_earth_mean_at_std_cap_m": 72091941464874.17,
+  "hnov_lambda_interplanetary_at_std_cap_m": 5.853504907181355e+25,
+  "hnov_lambda_sun_mean_at_std_cap_m": 142567780870480.75,
+  "lee2020_edge_um": 38.574109046481425,
+  "long_range_ceiling_cons": 8.027563255514479e-05,
+  "long_range_ceiling_noH4": 4.321095555576702e-05,
+  "long_range_ceiling_std": 4.699391336017673e-05,
+  "min_ceiling": [
+   7.534037951879675e-10,
+   251188643.1509582,
+   "ahn4"
+  ],
+  "pulsar_dominates_from_m": 11220184543019.652
+ },
+ "verification": {
+  "K0_identity_numeric": {
+   "max_rel_dev": 1.7763568394002505e-15,
+   "ok": true,
+   "tolerance": 1e-09
+  },
+  "alphaYuk_1_crossing_um": {
+   "Lee2020_quoted_um": 38.6,
+   "note": "combined envelope (AHN 2003 Fig. 5 + Lee 2020 Fig. 5, vector-digitized); digitization agreement check",
+   "ok": true,
+   "rel_diff": -0.0006707500911548037,
+   "value_um": 38.574109046481425
+  },
+  "cassini_cap_reproduces_stepB": {
+   "ok": true,
+   "stepB": 0.00015708159619944213,
+   "value": 0.00015708159619944213
+  },
+  "more_null_reproduces_stepB": {
+   "max_rel_dev": 0.0,
+   "ok": true,
+   "tolerance": 1e-12
+  },
+  "pulsar_joint_reproduces_stepA": {
+   "max_rel_dev": 2.2758939177691673e-10,
+   "ok": true,
+   "tolerance": 1e-08
+  },
+  "pulsar_joint_rows_csv": {
+   "max_rel_dev": 5.844511541397424e-10,
+   "ok": true,
+   "tolerance": 1e-08
+  },
+  "r2_per_bound_reproduced": {
+   "ahn4": {
+    "max_rel_dev": 0.0,
+    "n": 201
+   },
+   "ok": true,
+   "subcm": {
+    "max_rel_dev": 0.0,
+    "n": 42
+   },
+   "tolerance": 1e-12
+  }
+ }
+}

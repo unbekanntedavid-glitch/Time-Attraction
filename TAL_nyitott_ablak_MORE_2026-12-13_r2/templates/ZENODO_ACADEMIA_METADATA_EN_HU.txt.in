@@ -1,0 +1,60 @@
+ZENODO / ACADEMIA METADATA — copy-paste (EN + HU)
+=================================================
+
+----- ENGLISH -----
+Title:
+TAL H-noV: the open (λ, α_Y) window and a pre-registered interpretation protocol for the BepiColombo MORE γ measurement
+
+Author:
+Szabolcsi, David (ORCID: 0009-0005-6300-074X), independent researcher
+
+Resource type: Publication / Preprint
+Publication date: 2026-12-13
+Version: r2
+Languages: English, Hungarian
+License: Creative Commons Attribution Non Commercial 4.0 International (CC BY-NC 4.0)
+{LIC_EN}
+
+Description:
+We map the part of the (λ, α_Y) plane still allowed for the linear TAL H-noV scalar-tensor branch (DEF/JFBD form, α_0 = −sqrt(α_Y/4π), β_0 = 0) between λ = 1e-6 m and 1e22 m, using published fifth-force bounds (sub-mm torsion balances, the Adelberger–Heckel–Nelson 2003 compilation), Cassini and the 6-pulsar caps of Step A with explicit finite-range factors (dipole cutoff λ_dip = c·P_b/2π, static J0337 factor). The Yukawa strength is α_Yuk = α_0² = α_Y/(4π); the alternative α_Y/(2π) is rejected. The Shapiro-delay light path carries no scalar term at linear order; finite range enters only through the Keplerian GM calibration, so there is no impact-parameter dependence. The long-range open window is 0 < α_Y ≤ {aYstd} (standard; {aYcons} conservative). An eight-band protocol (Cases 1, 2, 3, 4, 5a, 5b, 5c, 6; an exhaustive, mutually exclusive partition of 1−γ̂ over the whole real line, with indecisive 2σ–3σ bands and a separate band for point estimates above the conservative ceiling) for the BepiColombo MORE result is fixed before MORE science operations (April 2027); a MORE null result at σ_γ = 1e-6 would lower the bound to {n1}. A result at least 3σ above the conservative pulsar cap (Case 6) has no linear finite-range reconciliation. No detection is claimed. Package: English and Hungarian PDFs, figures, CSV/JSON tables, scripts with a byte-identity --check mode, SHA256SUMS.
+
+Keywords:
+Time Attraction Law; TAL; scalar-tensor gravity; Yukawa; fifth force; Brans-Dicke; PPN gamma; Shapiro delay; BepiColombo; MORE; binary pulsars; pre-registration
+
+Revision note (r2):
+r2 revises the MORE classification of the r1 package: results between 2σ and 3σ are named indecisive cases (2, 4); point estimates above the conservative 6-pulsar ceiling (5c) are separated from those inside it (5a, 5b); the 8 bands partition the real line with no gap and no overlap (asserted in code). All bounds and ceilings are unchanged.
+
+Related identifiers:
+- is supplement to: 10.5281/zenodo.25154786 (BepiColombo pre-registration r2)
+- is part of: 10.5281/zenodo.22983681 (TAL concept DOI)
+
+File: {ZIP}
+
+----- MAGYAR -----
+Cím:
+TAL H-noV: a nyitott (λ, α_Y) ablak és előre rögzített értelmezési protokoll a BepiColombo MORE γ-méréséhez
+
+Szerző:
+Szabolcsi Dávid (ORCID: 0009-0005-6300-074X), magánkutató
+
+Típus: Publikáció / Preprint
+Dátum: 2026-12-13
+Változat: r2
+Nyelvek: angol, magyar
+Licenc: Creative Commons Nevezd meg! – Ne add el! 4.0 Nemzetközi (CC BY-NC 4.0)
+{LIC_HU}
+
+Leírás:
+Feltérképezzük, hogy a lineáris TAL H-noV skalár-tenzor ág (DEF/JFBD alak, α_0 = −sqrt(α_Y/4π), β_0 = 0) számára a (λ, α_Y) sík mely része megengedett még λ = 1e-6 m és 1e22 m között, publikált ötödikerő-korlátok (szub-mm torziós ingák, Adelberger–Heckel–Nelson 2003 összeállítás), a Cassini és az A lépés 6 pulzáros plafonjai alapján, kifejezett véges hatótávú szorzókkal (dipól-levágás λ_dip = c·P_b/2π, a J0337 sztatikus szorzója). A Yukawa-erősség α_Yuk = α_0² = α_Y/(4π); az α_Y/(2π) változatot elvetjük. A Shapiro-késleltetés fénypályáján lineáris rendben nincs skalártag; a véges hatótáv csak a Kepler-féle GM-kalibráción át lép be, így ütközésiparaméter-függés nincs. A nagy hatótávú nyitott ablak 0 < α_Y ≤ {aYstd_hu} (standard; konzervatív: {aYcons_hu}). A BepiColombo MORE eredményéhez nyolcsávos protokollt (1, 2, 3, 4, 5a, 5b, 5c, 6. eset; az 1−γ̂ egész számegyenesének hézag és átfedés nélküli felosztása, eldöntetlen 2σ–3σ sávokkal és külön sávval a konzervatív plafon feletti pontbecslésekre) rögzítünk a tudományos mérések kezdete (2027. április) előtt; egy σ_γ = 1e-6 melletti nullmérés a korlátot {n1_hu} értékre csökkentené. A konzervatív pulzárplafon felett legalább 3σ-val lévő eredmény (6. eset) lineáris véges hatótávval nem egyeztethető össze. Jelkimutatást nem állítunk. A csomag: angol és magyar PDF, ábrák, CSV/JSON táblák, bájtazonosságot ellenőrző --check módú szkriptek, SHA256SUMS.
+
+Kulcsszavak:
+Idővonzás-törvény; TAL; skalár-tenzor gravitáció; Yukawa; ötödik erő; Brans–Dicke; PPN gamma; Shapiro-késleltetés; BepiColombo; MORE; kettős pulzárok; előregisztráció
+
+Változásjegyzet (r2):
+Az r2 javítja az r1 csomag MORE-osztályozását: a 2σ és 3σ közötti eredmények névvel ellátott, eldöntetlen esetek (2, 4); a konzervatív 6 pulzáros plafon feletti pontbecslések (5c) elkülönülnek a plafonon belüliektől (5a, 5b); a 8 sáv hézag és átfedés nélkül osztja fel a számegyenest (a kód ellenőrzi). Minden korlát és plafon változatlan.
+
+Kapcsolódó azonosítók:
+- kiegészíti: 10.5281/zenodo.25154786 (BepiColombo előregisztráció r2)
+- része: 10.5281/zenodo.22983681 (TAL gyűjtő-DOI)
+
+Fájl: {ZIP}

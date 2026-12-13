@@ -1,0 +1,30 @@
+{
+  "quantity": "PPN gamma - 1",
+  "value": 2.1e-5,
+  "sigma": 2.3e-5,
+  "unit": "dimensionless",
+  "reported_as": "gamma = 1 + (2.1 +/- 2.3) x 10^-5",
+  "citation": {
+    "authors": ["B. Bertotti", "L. Iess", "P. Tortora"],
+    "title": "A test of general relativity using radio links with the Cassini spacecraft",
+    "journal": "Nature",
+    "volume": 425,
+    "pages": "374-376",
+    "year": 2003,
+    "doi": "10.1038/nature01997",
+    "ads_bibcode": "2003Natur.425..374B"
+  },
+  "verification": {
+    "date_checked": "2026-11-04",
+    "source_url": "https://www.nature.com/articles/nature01997",
+    "fields_confirmed_on_source_page": ["citation_title", "citation_journal_title=Nature", "citation_volume=425", "citation_firstpage=374", "citation_lastpage=376", "citation_doi=10.1038/nature01997", "citation_publication_date=2003/09", "abstract text: gamma = 1 + (2.1 +/- 2.3) x 10^-5"],
+    "secondary_source_url": "https://ui.adsabs.harvard.edu/abs/2003Natur.425..374B/abstract",
+    "secondary_source_note": "seen via web search result only (direct fetch returned HTTP 405); bibcode and value match",
+    "pdf_downloaded": false
+  },
+  "derived_one_sided_readings_for_TAL": {
+    "note": "TAL conformal branch predicts gamma < 1; these are lower-edge readings of the published value, not new measurements. R = (1-gamma)/bound is a conditional ratio, not sigma.",
+    "lower_edge_1sigma_bound_on_1_minus_gamma": 2.0e-6,
+    "lower_edge_2sigma_bound_on_1_minus_gamma": 2.5e-5
+  }
+}

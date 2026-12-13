@@ -1,0 +1,63 @@
+# TAL H-noV: open (λ, α_Y) window and BepiColombo MORE interpretation protocol (r2) / nyitott (λ, α_Y) ablak és BepiColombo MORE értelmezési protokoll (r2)
+
+{LIC_EN}
+
+{LIC_HU}
+
+Author / Szerző: David Szabolcsi / Szabolcsi Dávid (ORCID: 0009-0005-6300-074X) · 2026-12-13
+
+**Version r2 / r2 változat.**
+
+EN: r2 revises r1 (r1 folder and zip are unchanged). (i) The MORE classification is now an exhaustive, mutually exclusive 8-band partition of x = 1−γ̂ on (−∞, +∞) with no gaps and no overlaps, asserted in code for σ = 1.0, 1.2, 2.0·10^-6. (ii) Results between 2σ and 3σ are named cases (2 negative, 4 positive; indecisive, no claim) instead of an unnamed "Case 0". (iii) Point estimates above the conservative 6-pulsar ceiling, x_c < x < x_c+3σ, are Case 5c and are no longer lumped with point estimates inside the ceiling (5a standard, 5b conservative). Renumbering: r1 Case 4 → r2 Case 3; r1 2a/2b/2c → 5a/5b/5c; r1 Case 3 → Case 6. All bounds, ceilings and figures 1–2 are numerically identical to r1; Figure 3, Table 3 (new Table 3b), more_decision_table.csv, the JSON keys (case5_examples, case6_window, partition_check) and both PDFs changed.
+
+HU: az r2 az r1 javítása (az r1 mappa és zip érintetlen). (i) A MORE-osztályozás az x = 1−γ̂ számegyenes (−∞, +∞) hézag és átfedés nélküli, kimerítő felosztása 8 sávra; ezt a kód a σ = 1,0; 1,2; 2,0·10^-6 értékekre ellenőrzi. (ii) A 2σ és 3σ közötti eredmények névvel ellátott esetek (2. negatív, 4. pozitív; eldöntetlen, nincs állítás) a megnevezetlen „0. eset” helyett. (iii) A konzervatív 6 pulzáros plafon feletti pontbecslések, x_c < x < x_c+3σ, külön 5c esetet alkotnak, és már nincsenek egy kalap alatt a plafonon belüli pontbecslésekkel (5a standard, 5b konzervatív). Átszámozás: r1 4. eset → r2 3. eset; r1 2a/2b/2c → 5a/5b/5c; r1 3. eset → 6. eset. A korlátok, plafonok és az 1–2. ábra számszerűen azonosak az r1-ével; a 3. ábra, a 3. táblázat (új 3b), a more_decision_table.csv, a JSON-kulcsok (case5_examples, case6_window, partition_check) és mindkét PDF megváltozott.
+
+---
+
+## English
+
+**What this package does.** It maps the part of the (λ, α_Y) plane that published data still allow for the linear TAL H-noV scalar-tensor branch (DEF/JFBD form, α_0 = −sqrt(α_Y/4π), β_0 = 0) for λ from 1e-6 m to 1e22 m, and fixes a four-case protocol for reading the future BepiColombo MORE γ measurement (Mercury orbit insertion 21 Nov 2026, module separation 9 Dec 2026, science operations from April 2027). It builds on Step A (6-pulsar caps) and Step B r2 (pre-registration, DOI 10.5281/zenodo.25154786, concept DOI 10.5281/zenodo.22983681); both were used read-only.
+
+**Key results (all numbers from outputs/tal_open_window_more_numbers.json):**
+- Exact normalisation: α_Yuk = α_0² = α_Y/(4π) = 0.0795774715·α_Y. The alternative α_Y/(2π) would double 1−γ relative to Step A and is rejected (sympy check).
+- Shapiro delay: the Yukawa pieces of h_00 and h_ij (each ∝ 2K_0(b/λ)) cancel on the light path; finite range enters only via the Keplerian GM calibration: 1−γ_fit = 2α_Yuk·e^(−r_cal/λ)/(1+α_Yuk·e^(−r_cal/λ)). No impact-parameter dependence.
+- Binding bounds: none digitized at 1–2 µm; sub-mm {sub_a}–{sub_b} m; AHN 2003 compilation {ahn_a}–{ahn_b} m (deepest α_Y,max = {minc} at λ = {minl} m); 6 pulsars from {pul_a} m upward.
+- Long-range open window for linear H-noV: 0 < α_Y ≤ {aYstd} (standard), {aYcons} (conservative), {aYnoH4} (without H4). In H-noV the range in interplanetary space is λ_ρ = {lip} m at that cap, so all Solar-System and pulsar tests are in this long-range limit.
+- Ceiling at key scales:
+{keys_en}
+- Pulsar cutoff scales λ_cut:
+{puls_en}
+- MORE null result (95%, γ̂ = 1, λ ≫ 1 AU): α_Y ≤ {n1} / {n2} / {n3} for σ_γ = 1.0 / 1.2 / 2.0·10^-6; with σ_γ = 1.0·10^-6 MORE would bind from {more_a} m upward.
+- MORE cases (x = 1−γ̂; an exhaustive, mutually exclusive partition of the whole real line, 8 bands): (1) x ≤ −3σ: long-range H-noV falsified; (2) −3σ < x ≤ −2σ: indecisive negative hint, no claim; (3) |x| < 2σ: null result, new bound; (4) 2σ ≤ x < 3σ: indecisive positive hint, no claim; (5a) 3σ ≤ x ≤ x_s = {capstd}: detection, point estimate inside the standard 6-pulsar ceiling; (5b) x_s < x ≤ x_c = {capcons}: detection, inside the conservative ceiling only; (5c) x_c < x < x_c+3σ: detection whose point estimate lies ABOVE the conservative ceiling and is only statistically still compatible (< 3σ); (6) x ≥ x_c+3σ: at least 3σ above the conservative ceiling, no linear finite-range window (required/ceiling ≥ {c3min}), needs a nonlinear or screened extension. In 5a–5c: α_Y = 4πx/(2−x).
+- MICROSCOPE does not constrain the universal TAL coupling (η = 0). LLR Nordtvedt (η = 1−γ) is weaker than Cassini. β = 1 as in Brans–Dicke, so β cannot separate the two. No detection is claimed.
+
+**Verification:** pulsar joint reproduces Step A (max. rel. dev. {dev_p}); r2 sub-mm/AHN values reproduced exactly; α_Yuk = 1 edge {lee} µm vs 38.6 µm quoted by Lee et al. 2020; K_0 identity {k0}; @@--check@@ of all four scripts byte-identical (outputs, figures, .tex and PDF, README/metadata); @@sha256sum -c SHA256SUMS@@ passes.
+
+**Files:** @@tal_open_window_more_r2_EN.pdf@@, @@tal_open_window_more_r2_HU.pdf@@ (and their .tex sources); @@figures/@@ (EN and HU versions); @@outputs/@@ (CSV/JSON); @@tal_open_window_more.py@@ (with @@--check@@), @@make_figures.py@@, @@build_docs.py@@, @@build_texts.py@@, @@repro_check.py@@, @@templates/@@; @@inputs/@@ (SHA-256-pinned copies, see @@inputs/INPUT_SOURCES.txt@@); @@ZENODO_ACADEMIA_METADATA_EN_HU.txt@@; @@LICENSE_NOTICE.txt@@; @@SHA256SUMS@@.
+
+**Reproduce:** @@python3 tal_open_window_more.py && python3 tal_open_window_more.py --check && python3 make_figures.py && python3 build_docs.py && python3 build_texts.py@@ (Python 3 with numpy, scipy, sympy, matplotlib; XeLaTeX with DejaVu fonts).
+
+---
+
+## Magyar
+
+**Mit tartalmaz a csomag?** Feltérképezi, hogy a publikált adatok a (λ, α_Y) sík mely részét engedik még meg a lineáris TAL H-noV skalár-tenzor ág számára (DEF/JFBD alak, α_0 = −sqrt(α_Y/4π), β_0 = 0) λ = 1e-6 m és 1e22 m között, és négyesetes protokollt rögzít a BepiColombo MORE jövőbeli γ-mérésének olvasására (Merkúr körüli pályára állás 2026. nov. 21., modulszétválás 2026. dec. 9., tudományos mérések 2027 áprilisától). Az A lépésre (6 pulzáros plafonok) és a B lépés r2-re (előregisztráció, DOI 10.5281/zenodo.25154786, gyűjtő-DOI 10.5281/zenodo.22983681) épül; mindkettőt csak olvasva használtuk.
+
+**Fő eredmények (minden szám az outputs/tal_open_window_more_numbers.json fájlból):**
+- Pontos normálás: α_Yuk = α_0² = α_Y/(4π) = 0,0795774715·α_Y. Az α_Y/(2π) változat az A lépéshez képest megkétszerezné az 1−γ-t, ezért elvetjük (sympy-ellenőrzés).
+- Shapiro-késleltetés: a h_00 és h_ij Yukawa-darabjai (mindkettő ∝ 2K_0(b/λ)) a fénypályán kiejtik egymást; a véges hatótáv csak a Kepler-féle GM-kalibráción át lép be: 1−γ_fit = 2α_Yuk·e^(−r_cal/λ)/(1+α_Yuk·e^(−r_cal/λ)). Nincs ütközésiparaméter-függés.
+- Kötő korlátok: 1–2 µm között nincs digitalizált korlát; szub-mm {sub_a_hu}–{sub_b_hu} m; AHN 2003 összeállítás {ahn_a_hu}–{ahn_b_hu} m (legmélyebb α_Y,max = {minc_hu}, λ = {minl_hu} m); 6 pulzár {pul_a_hu} m felett.
+- Nagy hatótávú nyitott ablak a lineáris H-noV-ra: 0 < α_Y ≤ {aYstd_hu} (standard), {aYcons_hu} (konzervatív), {aYnoH4_hu} (H4 nélkül). A H-noV-ban a hatótáv a bolygóközi térben ennél a plafonnál λ_ρ = {lip_hu} m, így minden naprendszerbeli és pulzáros teszt ebben a határesetben van.
+- Plafon kulcsskálákon:
+{keys_hu}
+- Pulzár-levágási skálák λ_cut:
+{puls_hu}
+- MORE-nullmérés (95%, γ̂ = 1, λ ≫ 1 CsE): α_Y ≤ {n1_hu} / {n2_hu} / {n3_hu}, ha σ_γ = 1,0 / 1,2 / 2,0·10^-6; σ_γ = 1,0·10^-6 mellett a MORE {more_a_hu} m felett lenne a kötő korlát.
+- MORE-esetek (x = 1−γ̂; az egész számegyenes hézag és átfedés nélküli felosztása, 8 sáv): (1) x ≤ −3σ: a nagy hatótávú H-noV cáfolva; (2) −3σ < x ≤ −2σ: eldöntetlen negatív eltérés, nincs állítás; (3) |x| < 2σ: nulleredmény, új korlát; (4) 2σ ≤ x < 3σ: eldöntetlen pozitív eltérés, nincs állítás; (5a) 3σ ≤ x ≤ x_s = {capstd_hu}: kimutatás, a pontbecslés a standard 6 pulzáros plafonon belül; (5b) x_s < x ≤ x_c = {capcons_hu}: kimutatás, csak a konzervatív plafonon belül; (5c) x_c < x < x_c+3σ: kimutatás, amelynek pontbecslése a konzervatív plafon FELETT van, és csak statisztikailag összeférhető (< 3σ); (6) x ≥ x_c+3σ: legalább 3σ-val a konzervatív plafon felett, lineáris véges hatótávú ablak nincs (szükséges/plafon ≥ {c3min_hu}), nemlineáris vagy árnyékolt kiterjesztés kellene. Az 5a–5c esetben α_Y = 4πx/(2−x).
+- A MICROSCOPE nem korlátozza az univerzális TAL-csatolást (η = 0). Az LLR Nordtvedt-teszt (η = 1−γ) gyengébb a Cassininál. β = 1, mint a Brans–Dicke-elméletben, így β nem választja szét a kettőt. Jelkimutatást nem állítunk.
+
+**Ellenőrzés:** a pulzáros közös becslés visszaadja az A lépést (max. rel. eltérés {dev_p_hu}); az r2 szub-mm/AHN értékei pontosan visszajönnek; az α_Yuk = 1 él {lee_hu} µm, szemben a Lee et al. 2020 által közölt 38,6 µm-rel; K_0-azonosság {k0_hu}; mind a négy szkript @@--check@@ módja bájtra azonos eredményt ad (kimenetek, ábrák, .tex és PDF, README/metaadat); a @@sha256sum -c SHA256SUMS@@ hibátlan.
+
+**Fájlok:** @@tal_open_window_more_r2_EN.pdf@@, @@tal_open_window_more_r2_HU.pdf@@ (és .tex forrásaik); @@figures/@@ (EN és HU változat); @@outputs/@@ (CSV/JSON); @@tal_open_window_more.py@@ (@@--check@@ móddal), @@make_figures.py@@, @@build_docs.py@@, @@build_texts.py@@, @@repro_check.py@@, @@templates/@@; @@inputs/@@ (SHA-256-tal rögzített másolatok, lásd @@inputs/INPUT_SOURCES.txt@@); @@ZENODO_ACADEMIA_METADATA_EN_HU.txt@@; @@LICENSE_NOTICE.txt@@; @@SHA256SUMS@@.
+
+**Újrafuttatás:** @@python3 tal_open_window_more.py && python3 tal_open_window_more.py --check && python3 make_figures.py && python3 build_docs.py && python3 build_texts.py@@.

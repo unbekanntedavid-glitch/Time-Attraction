@@ -1,0 +1,204 @@
+\documentclass[10.5pt,a4paper]{article}
+\usepackage{fontspec}
+\setmainfont{DejaVu Serif}
+\setsansfont{DejaVu Sans}
+\setmonofont{DejaVu Sans Mono}
+\usepackage[magyar]{babel}
+\usepackage{amsmath,amssymb,booktabs,graphicx,geometry,longtable,array,xcolor,enumitem,float}
+\usepackage[hidelinks]{hyperref}
+\geometry{margin=2.0cm,bottom=2.4cm}
+\setlength{\parskip}{0.35em}\setlength{\parindent}{0pt}
+\renewcommand{\arraystretch}{1.12}
+\usepackage{fancyhdr}\pagestyle{fancy}\fancyhf{}
+\fancyfoot[L]{\parbox{0.9\textwidth}{\scriptsize <<LIC>>}}\fancyfoot[R]{\scriptsize\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\setlength{\footskip}{1.2cm}
+\begin{document}
+
+{\Large\bfseries TAL H-noV: a nyitott $(\lambda,\alpha_Y)$ ablak és előre rögzített értelmezési protokoll a BepiColombo MORE $\gamma$-méréséhez\par}
+\vspace{0.4em}
+Szabolcsi Dávid (ORCID: 0009-0005-6300-074X) \quad·\quad magánkutató \quad·\quad 2026. december 13.\par
+\vspace{0.2em}{\small Előzmények: A lépés (6 pulzáros skalár-érzékenység, közös 95\%-os plafonok) és B lépés r2 (BepiColombo előregisztráció, DOI \href{https://doi.org/<<DOI_B>>}{<<DOI_B>>}, gyűjtő-DOI <<DOI_C>>). Mindkettőt csak olvasva használtuk.}\par
+\vspace{0.2em}{\small \textbf{r2 változat} (az r1 érintetlen, és továbbra is elérhető). Az r2 az r1 osztályozását hézag és átfedés nélküli felosztásra cseréli: a $2\sigma$ és $3\sigma$ közötti eredmények most névvel ellátott esetek (2. és 4. eset, nincs állítás) a megnevezetlen maradék helyett, a konzervatív 6 pulzáros plafon feletti pontbecslés pedig külön 5c eset, elválasztva a plafonon belüli pontbecslésektől (5a, 5b). Számozás: r1 4. eset $\to$ r2 3. eset; r1 2a, 2b, 2c $\to$ 5a, 5b, 5c; r1 3. eset $\to$ 6. eset. A besoroláson kívüli korlátok és számok azonosak az r1-ével.}\par
+\vspace{0.6em}
+\noindent\textbf{Kivonat.} Feltérképezzük, hogy a lineáris TAL H-noV skalár-tenzor ág (DEF/JFBD alak, $\alpha_0=-\sqrt{\alpha_Y/4\pi}$, $\beta_0=0$) számára a $(\lambda,\alpha_Y)$ sík mely része megengedett még $\lambda=10^{-6}$ m és $10^{22}$ m között. A szokásos Yukawa-erősség $\alpha_{\rm Yuk}=\alpha_0^2=\alpha_Y/(4\pi)$; az $\alpha_Y/(2\pi)$ változat ellentmond a tömeg nélküli határesetnek ($1-\gamma=2\alpha_Y/(4\pi+\alpha_Y)$), ezért elvetjük. A publikált korlátok (szub-mm torziós ingák, az Adelberger--Heckel--Nelson összeállítás, Cassini) és az A lépés pulzár-plafonjai -- most kifejezett véges hatótávú szorzókkal -- adják az $\alpha_{Y,\max}(\lambda)$ plafont: a szub-mm korlátok <<sub_from>> és <<sub_to>> m között kötnek, az AHN-összeállítás (labor, geofizika, LLR, bolygók) <<ahn_from>> és <<ahn_to>> m között (legmélyebb pont: <<minc>>, itt: <<minl>> m), a 6 pulzáros korlát pedig <<pul_from>> m felett, ahol eléri az A lépés nagy hatótávú értékét: <<aYstd>> (konzervatív: <<aYcons>>). A Shapiro-késleltetés fényterjedési részében lineáris rendben nincs skalár-tag (a $h_{00}$ és $h_{ij}$ Yukawa-darabjai, mindkettő $\propto 2K_0(b/\lambda)$, kiejtik egymást); a véges hatótáv csak a $GM_\odot$ Kepler-kalibrációján át lép be: $1-\gamma_{\rm fit}=2\alpha_{\rm Yuk}e^{-r_{\rm cal}/\lambda}/(1+\alpha_{\rm Yuk}e^{-r_{\rm cal}/\lambda})$, tehát nincs kihasználható ütközési-paraméter függés. A jövőbeli MORE-eredmény $(\hat\gamma,\sigma_\gamma)$ nyolcsávos döntési protokollját (1, 2, 3, 4, 5a, 5b, 5c, 6. eset; az $x=1-\hat\gamma$ egész számegyenesének hézag és átfedés nélküli felosztása) a MORE tudományos méréseinek kezdete (2027. április) előtt rögzítjük. A 6. eset (a konzervatív pulzár-plafon felett legalább $3\sigma$-val) a rácson sehol sem egyeztethető össze lineáris véges hatótávval: a szükséges $\alpha_Y$ legalább <<c3ra>>-szorosan meghaladja a nem-PPN plafont. Jelkimutatást nem állítunk.
+
+\section{Tárgy}
+A jegyzet egy kérdésre felel: a lineáris H-noV ág mely $(\lambda,\alpha_Y)$ értékei megengedettek még a publikált adatok szerint, és hogyan kell olvasni a BepiColombo MORE jövőbeli $\gamma$-mérését? Minden számot a \texttt{tal\_open\_window\_more.py} állít elő SHA-256-tal rögzített bemenetekből, amelyeket a korábbi csomagokból (A lépés, B lépés r2, valamint a 2026-12-12-i H-noV görbecsomag r2/r4 digitalizált korlátfájljai) másoltunk. A korábbi mappákhoz nem nyúltunk.
+
+\section{Pontos leképezés és a Yukawa-normálás}
+Az A lépés a H-noV ágat Damour--Esposito-Farèse hatásként írja fel:
+\begin{equation}
+S=\frac{c^4}{16\pi G_*}\int\!d^4x\sqrt{-g_*}\,\big(R_*-2g_*^{\mu\nu}\partial_\mu\varphi\partial_\nu\varphi\big)+S_m\big[\psi,A^2(\varphi)g_{*\mu\nu}\big],\qquad A=e^{\alpha_0\varphi},
+\end{equation}
+ahol $\alpha_0=-\sqrt{\alpha_Y/(4\pi)}$ és $\beta_0=\partial\alpha/\partial\varphi=0$, vagyis JFBD $2\omega_{\rm BD}+3=4\pi/\alpha_Y$ értékkel. $m_\phi$ tömeg (hatótáv $\lambda=\hbar/(m_\phi c)$) esetén egy gyengén öngravitáló $M$ tömeg sztatikus tere $\varphi=-\alpha_0G_*M e^{-r/\lambda}/(c^2r)$, és egy $m$ próbatömegre ható erőből
+\begin{equation}
+V(r)=-\frac{G_*Mm}{r}\Big(1+\alpha_0^2e^{-r/\lambda}\Big)\quad\Rightarrow\quad \boxed{\alpha_{\rm Yuk}=\alpha_0^2=\frac{\alpha_Y}{4\pi}=<<aYuk_ratio>>\,\alpha_Y}
+\end{equation}
+a négyzetes erőtörvény-irodalom normálásában (a $G$-t $r\gg\lambda$ távolságon mérik). Ellenőrzések (sympy és numerikus, mind sikeres): (i) $\lambda\to\infty$ esetén egy $\alpha_{\rm Yuk}$ erősségű Yukawa-tag $\gamma=(1-\alpha_{\rm Yuk})/(1+\alpha_{\rm Yuk})$ értéket ad, azaz $1-\gamma=2\alpha_Y/(4\pi+\alpha_Y)$, ami azonos az A lépéssel; (ii) az $\alpha_{\rm Yuk}=2\alpha_0^2=\alpha_Y/(2\pi)$ változat $1-\gamma=2\alpha_Y/(2\pi+\alpha_Y)$-t adna, az A lépés értékének kétszeresét, ezért elvetjük; (iii) az inverz $\alpha_Y=4\pi x/(2-x)=2\pi x/(1-x/2)$, ahol $x=1-\gamma$; (iv) $1-\gamma=1/(\omega_{\rm BD}+2)$; (v) az A lépés plafonjai minden relációt <<mapdev>> relatív eltéréssel kielégítenek. Ezért minden digitalizált $|\alpha|$ korlátot $\alpha_{Y,\max}=4\pi\,\alpha_{\lim}$ szerint váltunk át, ugyanazzal a szorzóval, mint a korábbi r2 térkép.
+
+\section{Véges hatótávú megfigyelhetők}
+\subsection{Négyzetes erőtörvény (ötödik erő) korlátai}
+A szub-mm burkolót (AHN 2003, 5. ábra és Lee et al.\ 2020, 5. ábra, vektoros digitalizálás, 95\% CL) és az AHN 2003 4. ábrájának kizárt tartományát (labor-, geofizikai, LLR- és bolygókorlátok az ottani összeállítás szerint) változatlanul használjuk. Az újraépítés pontosan visszaadja az r2 korlátonkénti értékeit (<<n_sub>> szub-mm és <<n_ahn>> AHN rácspont, relatív eltérés 0). Független digitalizálási ellenőrzésként a burkoló <<lee>> µm-nél metszi az $|\alpha_{\rm Yuk}|=1$ szintet, szemben a Lee et al.\ (2020) által közölt 38,6 µm-rel. Kapner et al.\ (2007; $|\alpha|\leq1$ 56 µm-ig) ennek az összeállításnak a része. 2 µm alatt nincs digitalizált korlát a csomagban (a Casimir-levonásos mérések, Chen et al.\ 2016, 40--8000 nm-t fednek le, de ehhez a csomaghoz nem digitalizáltuk őket); ott a plafon nincs megadva. Kb.\ 1,1 mm felett a Lee 2020 digitalizált görbéje véget ér, és a gyengébb AHN 2003 5. ábra lép be; ez okozza a 2. ábrán látható lépcsőt (konzervatív irányban).
+
+\subsection{Shapiro-késleltetés és az effektív $\gamma$}
+A Jordan-keretben egy $M$ tömeg lineáris metrikája
+\begin{equation}
+h_{00}=\frac{2G_*M}{c^2r}\big(1+\alpha_{\rm Yuk}e^{-r/\lambda}\big),\qquad h_{ij}=\frac{2G_*M}{c^2r}\big(1-\alpha_{\rm Yuk}e^{-r/\lambda}\big)\delta_{ij}.
+\end{equation}
+Az egyirányú késleltetés $\Delta t=(1/2c)\int(h_{00}+h_{ll})\,dl$. Egy $b$ ütközési paraméterű egyenes sugár mentén $\int_{-\infty}^{\infty}e^{-r/\lambda}r^{-1}dl=2K_0(b/\lambda)$, így a skalár-darabok $\pm\alpha_{\rm Yuk}(2G_*M/c^2)\,2K_0(b/\lambda)$, és \emph{pontosan kiejtik egymást}; a késleltetés az ÁR-kifejezés $G_*M$-mel (a fénysugarak konform invarianciája). Tájékoztatásul: $K_0(x)\simeq-\ln(x/2)-\gamma_E$, ha $x\ll1$, és $K_0(x)\simeq\sqrt{\pi/2x}\,e^{-x}$, ha $x\gg1$ (a $K_0$-azonosság numerikus ellenőrzése: <<k0dev>> relatív eltérés). Egy rádiótudományi kísérlet a $\gamma$-t a pályákból, az $r_{\rm cal}$ kalibrációs skálán rögzített Kepler-tömeggel ($GM_K=G_*M(1+\alpha_{\rm Yuk}e^{-r_{\rm cal}/\lambda})$) illeszti; ezért
+\begin{equation}
+1-\gamma_{\rm fit}(\lambda)=\frac{2\alpha_{\rm Yuk}E}{1+\alpha_{\rm Yuk}E},\qquad E=e^{-r_{\rm cal}/\lambda},
+\end{equation}
+összhangban Alsing et al.\ (2012, 44--45. egyenlet) eredményével. Következmények: (a) a Cassini ($b\approx1{,}6R_\odot$) és a MORE ($b\approx2$--$10R_\odot$, Merkúr-pálya $a=0{,}387$ CsE) ugyanazt a $\gamma_{\rm fit}$-et látja; nincs $b/\lambda$ függés, amellyel elfajulást lehetne feloldani; (b) a véges hatótáv az $r_{\rm cal}$-on át lép be: 1 CsE (elsődleges) és 0,387 CsE (változat); (c) a véges hatótáv megfigyelhető jele a $GM_K$ bolygópályák közötti skálafüggése, és éppen ezt korlátozzák már az AHN 4. ábra bolygókorlátai.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.80\textwidth]{figures/fig1_finite_range_factors_HU.png}\\
+{\footnotesize 1. ábra. (a) Véges hatótávú szorzók: PPN-kalibráció $e^{-r_{\rm cal}/\lambda}$, az öt dipól-rendszer fázistér-szorzója (a J0348+0432 és a J0737$-$3039 egybeesik), a J0337 sztatikus szorzója. (b) A fénypálya-integrál két skalár-darabja és nulla összegük.}
+\end{figure}
+
+\subsection{Kettős pulzárok levágási skálái}
+Egy $m_\phi$ tömegű skalár nem sugározható ki a $\Omega_b=2\pi/P_b$ pályafrekvencián, ha $m_\phi c^2>\hbar\Omega_b$, azaz ha $\lambda<\lambda_{\rm dip}=cP_b/(2\pi)$. E felett a dipólsugárzás fázistér-szorzója $F=(1-(\lambda_{\rm dip}/\lambda)^2)^{3/2}$ (kisugárzott energiaáram $\propto\omega k^3$, ha $l=1$). A PSR J0337+1715 hármas rendszernél a teszt sztatikus (a pulzár és a belső fehér törpe szabadesésének univerzalitása a külső fehér törpe terében); itt a vezető rendű erőszorzót használjuk: $F=(1+a/\lambda)e^{-a/\lambda}$, a külső fél nagytengellyel, $a=<<j0337a>>$ m ($F=1/2$, ha $\lambda=<<j0337half>>$ m). Az A lépés pulzáronkénti becsléseit $(\hat\zeta_i,\sigma_i)$ $1/F_i(\lambda)$-val skálázzuk és inverz variancia-súlyokkal kombináljuk; az A lépés szabályait (R2,71 standard, C3,84 konzervatív, hat EOS feletti EOS-robusztus maximum) változatlanul alkalmazzuk. $\lambda\to\infty$ határesetben ez <<dev_puls>> pontossággal visszaadja az A lépés plafonjait (közös sorok: <<dev_rows>>). Pulzárkorlátot csak $\alpha_Y\leq$ <<aYlin>> esetén használunk (az $|\alpha_0|\leq0{,}01$ tartomány, ahol az A lépés a linearitást ellenőrizte).
+
+\begin{center}\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llrrrrrr}
+\toprule
+Rendszer & teszt & $P_b$ [nap] & $a$ [m] & $\lambda_{\rm cut}$ [m] & $m_\phi c^2$ [eV] & $\lambda(F{=}0{,}5)$ & $\lambda(F{=}0{,}9)$\\
+\midrule
+<<tab_puls>>
+\bottomrule
+\end{tabular}}\\[0.3em]
+{\footnotesize 1. táblázat. Levágási skálák. Dipól-rendszerek: $\lambda_{\rm cut}=cP_b/2\pi$. J0337: $\lambda_{\rm cut}=a_{\rm külső}$; belső pálya: $a=$ <<j_ain>> m, $cP_b/2\pi=$ <<j_lin>> m; külső pálya: $cP_b/2\pi=$ <<j_lout>> m.}
+\end{center}
+
+\subsection{A plafonba be nem számított korlátok}
+\textbf{MICROSCOPE} (Touboul et al.\ 2022): $\eta({\rm Ti,Pt})=[-1{,}5\pm2{,}3({\rm stat})\pm1{,}5({\rm syst})]\times10^{-15}$. A TAL-csatolás univerzális (metrikus), ezért gyengén öngravitáló próbatestek Eötvös-paramétere nulla; a MICROSCOPE csak összetételfüggő csatolást korlátoz, $\alpha_Y$-ra nem ad korlátot. \textbf{LLR Nordtvedt-effektus}: $\beta=1$ mellett $\eta_N=4\beta-\gamma-3=1-\gamma$; Viswanathan et al.\ (2018, 7. táblázat) szerint $\eta=(3{,}1\pm3{,}6)\times10^{-4}$, ennek felső széle $\alpha_Y\leq$ <<llr_aY>> értéknek felel meg, itt sehol sem köt. \textbf{BREN-torony folytatás} (saját előzetes újraszámolás a korábbi térképben): kihagyjuk, mert nem lektorált korlát.
+
+\section{A nyitott ablak}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.80\textwidth]{figures/fig2_open_window_map_HU.png}\\
+{\footnotesize 2. ábra. (a) Az $\alpha_{Y,\max}(\lambda)$ plafon (fekete) és az egyes korlátok; szürke: kizárt. (b) Nagy hatótávú nagyítás a pulzár-levágási skálákkal (számozva) és a tervezett MORE nullmérés-görbékkel (szaggatott/pontozott). A J0737$-$3039 és a J0348+0432 vonala gyakorlatilag egybeesik.}
+\end{figure}
+
+{\scriptsize\setlength{\tabcolsep}{2.6pt}
+\begin{longtable}{lrrrrlrr}
+\toprule
+skála & $\lambda$ [m] & $m_\phi c^2$ [eV] & $\alpha_{Y,\max}$ & $\alpha_{\rm Yuk,max}$ & kötő korlát & $\alpha_{Y,\max}$ konz. & nullmérés után\\
+\midrule
+<<tab_key>>
+\bottomrule
+\end{longtable}}
+{\footnotesize 2. táblázat. A plafon kulcsskálákon (elsődleges: standard pulzár-plafon, Cassini $r_{\rm cal}=1$ CsE-vel). „konz.”: konzervatív pulzár-plafon. Utolsó oszlop: a plafon, ha a MORE $\sigma_\gamma=1{,}0\times10^{-6}$ mellett nullmérést ad (előrevetítés). Az 561 pontos rács: \texttt{open\_window\_grid.csv}.}
+
+\textbf{Olvasat.} A szub-mm korlátok <<sub_from>> és <<sub_to>> m között kötnek; az AHN-összeállítás <<ahn_from>> és <<ahn_to>> m között, legmélyebb pontja $\alpha_{Y,\max}=$ <<minc>>, itt: $\lambda=$ <<minl>> m; <<pul_from>> m felett a 6 pulzáros korlát köt, és tart a <<aYstd>> (standard), <<aYcons>> (konzervatív), <<aYnoH4>> (H4 nélkül) értékhez. A Cassini önmagában <<aYcas>>. A dipól-levágások alatt ($\approx4\times10^{11}$--$10^{13}$ m) a dipól-rendszerek kikapcsolnak, csak a sztatikus J0337-teszt marad, de ott a bolygókorlátok már sokkal erősebbek. Egy $\sigma_\gamma=1{,}0\times10^{-6}$ melletti MORE-nullmérés <<more_from>> m felett lenne a kötő korlát.
+
+\textbf{Hol van a TAL H-noV jóslata?} A H-noV-ban a skalár tömege nem szabad állandó: $\lambda_\rho=c/\sqrt{\alpha_Y G\rho}$. A standard plafonon ez a bolygóközi térben ($\rho=8{,}4\times10^{-21}$ kg m$^{-3}$) <<lip>> m, a Föld és a Nap átlagsűrűségére <<learth>> m és <<lsun>> m (az A lépés hatótáv-táblázata). Így minden naprendszerbeli és kettőspulzár-megfigyelhető a nagy hatótávú határesetben van, ahol a lineáris H-noV nyitott ablaka $0<\alpha_Y\leq$ <<aYstd>> (standard), illetve <<aYcons>> (konzervatív). A 2. ábra véges $\lambda$-jú plafonja rögzített tömegű változatra vonatkozik, és ez a viszonyítási alap, amelyet minden nemlineáris vagy árnyékolt kiterjesztésnek tiszteletben kell tartania.
+
+\section{BepiColombo MORE értelmezési protokoll}
+\textbf{Idővonal (ESA, 2026).} A BepiColombo 2026. november 21-én állt Merkúr körüli pályára; az MPO és a Mio 2026. december 9-én éjjel vált szét; a Mio napernyőjének (MOSIF) leválasztása december 16-ra tervezett; a tudományos mérések 2027 áprilisában indulnak. Az r2 előregisztráció (DOI <<DOI_B>>) így kb.\ négy hónappal megelőzi a MORE tudományos méréseit.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{figures/fig3_more_decision_HU.png}\\
+{\footnotesize 3. ábra. Döntési tartományok a mért $1-\hat\gamma$ szerint a három pontossági forgatókönyvre. Felső tengely: $\alpha_Y=4\pi x/(2-x)$.}
+\end{figure}
+
+Jelölések: $x=1-\hat\gamma$, standard plafon $x_s=$ <<capstd>>, konzervatív plafon $x_c=$ <<capcons>>:
+\begin{itemize}[leftmargin=1.3em,itemsep=0.15em]
+\item \textbf{1. eset} ($x\leq-3\sigma_\gamma$): $\gamma>1$ legalább $3\sigma$-val. Mivel $\alpha_Y>0$ mindig $\gamma<1$-et ad, a nagy hatótávú H-noV cáfolva ($\lambda\gg r_{\rm cal}$ esetén).
+\item \textbf{2. eset} ($-3\sigma_\gamma<x\leq-2\sigma_\gamma$): eldöntetlen negatív eltérés ($2\sigma$--$3\sigma$). Az eredményt $x\pm\sigma_\gamma$ alakban közöljük; cáfolatot, korlátot vagy kimutatást nem állítunk.
+\item \textbf{3. eset} ($|x|<2\sigma_\gamma$): nulleredmény. 95\%-os korlát $\alpha_Y\leq4\pi u/(2-u)$, $u=\max(x,0)+2\sigma_\gamma$, ha $\lambda\gg r_{\rm cal}$; $\hat\gamma=1$-nél: <<n1>>, <<n2>>, <<n3>> a $\sigma_\gamma=1{,}0;\ 1{,}2;\ 2{,}0\times10^{-6}$ értékekre; véges $\lambda$-ra osztani kell $e^{-r_{\rm cal}/\lambda}$-val.
+\item \textbf{4. eset} ($2\sigma_\gamma\leq x<3\sigma_\gamma$): eldöntetlen pozitív eltérés ($2\sigma$--$3\sigma$). $x\pm\sigma_\gamma$ alakban közöljük; kimutatást és korlátot nem állítunk.
+\item \textbf{5a eset} ($3\sigma_\gamma\leq x\leq x_s$): pozitív kimutatás, a \emph{pontbecslés a standard} 6 pulzáros plafonon \emph{belül} van. A csatolás $\alpha_Y=4\pi x/(2-x)$, $\sigma(\alpha_Y)\simeq2\pi\sigma_\gamma$ (<<sig_aY>>, ha $\sigma_\gamma=10^{-6}$). Példa: $x=$ <<ex1x>> esetén $\alpha_Y=$ <<ex1a>> és $\omega_{\rm BD}=$ <<ex1w>>.
+\item \textbf{5b eset} ($x_s<x\leq x_c$): pozitív kimutatás, a pontbecslés a standard plafon felett, de a \emph{konzervatív plafonon belül} van; a standard pulzár-plafon túllépése merevebb állapotegyenletre vagy nagyobb fehértörpe-érzékenységre utal.
+\item \textbf{5c eset} ($x_c<x<x_c+3\sigma_\gamma$): pozitív kimutatás, amelynek \emph{pontbecslése a konzervatív plafon felett} van, és a plafonnal csak statisztikailag összeférhető (kevesebb mint $3\sigma_\gamma$-val van felette). Ez \emph{nem} „plafonon belüli”, és nem közöljük együtt az 5a vagy 5b esettel.
+\item \textbf{6. eset} ($x\geq x_c+3\sigma_\gamma$): legalább $3\sigma_\gamma$-val a konzervatív plafon feletti többlet. Minden $\lambda$-nál összeegyeztethetetlen a lineáris H-noV-val (lineáris véges hatótávú Yukawa-ablak nincs, lásd lent); nemlineáris vagy árnyékolt kiterjesztés kellene hozzá.
+\end{itemize}
+
+\noindent A nyolc sáv a 3. táblázatban látható (minden sáv, forgatókönyv és határ a \texttt{more\_decision\_}\allowbreak\texttt{table.csv} fájlban is megvan). A sávok nem üresek, páronként diszjunktak, és hézag nélkül lefedik a $(-\infty,+\infty)$ számegyenest; minden határpont pontosan egy sávhoz tartozik. A \texttt{tal\_open\_}\allowbreak\texttt{window\_more.py} ezt ellenőrzi a $\sigma_\gamma=1{,}0;\ 1{,}2;\ 2{,}0\times10^{-6}$ értékekre (a határok lebegőpontos szomszédait is beleértve).
+
+\begin{center}\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{3.7cm}>{\raggedright\arraybackslash}p{2.9cm}rrr@{}}
+\toprule
+eset & név & sáv & $\sigma_\gamma=1{,}0$ & $\sigma_\gamma=1{,}2$ & $\sigma_\gamma=2{,}0$\\
+\midrule
+<<tab_case>>
+\bottomrule
+\end{tabular}\\[0.3em]
+{\footnotesize 3. táblázat. Az $x=1-\hat\gamma$ felosztása $10^{-6}$ egységben ($x_s=$ <<capstd>>, $x_c=$ <<capcons>>). A szögletes zárójel a végpontot beleérti, a kerek kizárja.}
+\end{center}
+
+\begin{center}\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+eset & $\sigma_\gamma=1{,}0$ & $\sigma_\gamma=1{,}2$ & $\sigma_\gamma=2{,}0$\\
+\midrule
+<<tab_alpha>>
+\bottomrule
+\end{tabular}\\[0.3em]
+{\footnotesize 3b. táblázat. $\alpha_Y$ $10^{-5}$ egységben: a 95\%-os korlát (3. eset, $\hat\gamma=1$) és a pontbecslés által a sávhatárokon implikált $4\pi x/(2-x)$ csatolás (5a--6. eset). Az 5c és 6 esetben az implikált $\alpha_Y$ meghaladja a plafont.}
+\end{center}
+
+\textbf{Elfajulás a Brans--Dicke-elmélettel (5a--5c eset), nyíltan.} A lineáris, tömeg nélküli H-noV \emph{maga} a JFBD, $\omega_{\rm BD}=2\pi/\alpha_Y-3/2$ értékkel. Ezért: (i) a MORE $\beta$-mérése nem választja szét őket, mert mindkettőnél $\beta=1$ ($\beta_0=0$); egy $\beta\neq1$ mérés mindkettőt gyengítené, és $\beta_0\neq0$ felé mutatna; (ii) a $\dot G/G$-t nem használjuk, mert nincs publikált TAL kozmológiai $\varphi(t)$ megoldás, így nincs mivel összevetni; (iii) nincs ütközési-paraméter jel (3.2. pont). Ami sajátos marad, az a kereszt-konzisztencia: ugyanannak az $\alpha_Y$-nak a 6 pulzáros plafonokat is ki kell elégítenie (5a/5b eset), és a H-noV szerint a $GM_K$ nem függ a bolygópálya skálájától, mert a bolygóközi $\lambda_\rho$ messze túlnyúlik a Naprendszeren. Egy kimutatott skálafüggés a lineáris H-noV ellen szólna.
+
+\textbf{6. eset: van-e véges hatótávú kiút?} A rácson kerestünk olyan $\lambda$-t, ahol az $x$ előállításához szükséges $\alpha_Y$ (az $E=e^{-r_{\rm cal}/\lambda}$ szorzóval) minden nem-PPN korlát (szub-mm, AHN, konzervatív pulzár-plafon) szerint megengedett. Nincs ilyen, sem $r_{\rm cal}=1$ CsE, sem 0,387 CsE mellett: a szükséges érték legalább <<c3ra>>-, <<c3rb>>-, <<c3rc>>-szorosan haladja meg a plafont az $x=$ <<c3xa>>, <<c3xb>>, <<c3xc>> értékekre, és <<c3rcass>>-szorosan a Cassini-élen (<<cass>>). Az ütközési-paraméteres képből adódó $b\lesssim\lambda<\lambda_{\rm dip}$ ablak nem létezik: a $\gamma_{\rm fit}$ nem függ $b$-től, a dipól-levágások alatt pedig a bolygókorlátok erősebbek a szükséges csatolásnál. Egy 6. esetű eredményhez tehát (a) nemlineáris vagy árnyékolt kiterjesztés kellene (ez nem része a lineáris H-noV-nak, és itt nem dolgozzuk ki), vagy (b) az A lépés konzervatív feltevésein kívüli neutroncsillag- vagy fehértörpe-érzékenységek, vagy (c) modellezetlen MORE-szisztematika.
+
+\section{Kizárt, nyitott, és ami túlmutat a lineáris H-noV-on}
+\textbf{Kizárt (95\%, mai adatok):} minden $(\lambda,\alpha_Y)$ a 2. ábra fekete görbéje felett; különösen $\alpha_Y>$ <<aYstd>> a nagy hatótávú határesetben (standard; konzervatív: <<aYcons>>), valamint $\alpha_{\rm Yuk}\geq1$, ha $\lambda\geq$ <<lee>> µm.\\
+\textbf{Nyitott a lineáris H-noV számára:} $0<\alpha_Y\leq$ <<aYstd>> a nagy hatótávú határesetben, ami minden naprendszerbeli és pulzáros tesztnél a H-noV tartománya; egy $\sigma_\gamma=10^{-6}$ melletti MORE-nullmérés ezt <<n1>>-ig tolná, <<gain>>-szer mélyebbre.\\
+\textbf{Nemlineáris vagy árnyékolt kiterjesztést igényelne:} bármely 6. esetű eredmény, és bármely csatolás a plafon felett olyan skálán, ahol maga a H-noV hosszú $\lambda_\rho$-t jósol. Ilyen kiterjesztésekre itt nem adunk jóslatot.
+
+\begin{center}\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{4.0cm}>{\raggedright\arraybackslash}p{8.7cm}}
+\toprule
+Állapot & Tartomány ($\lambda$) & Állítás \\
+\midrule
+Kizárt & <<sub_from>> m -- $10^{22}$ m & $\alpha_Y>\alpha_{Y,\max}(\lambda)$ (2. ábra); legmélyebb pont: <<minc>>, <<minl>> m-nél \\
+Kizárt & $\geq$ <<pul_from>> m (nagy hatótáv) & $\alpha_Y>$ <<aYstd>> (standard), <<aYcons>> (konzervatív), <<aYnoH4>> (H4 nélkül) \\
+Kizárt & $\geq$ <<lee>> µm & $\alpha_{\rm Yuk}\geq1$ \\
+Itt nem korlátozott & $10^{-6}$ m -- 2 µm & a csomagban nincs digitalizált korlát \\
+Nyitott & H-noV tartomány ($\lambda_\rho=$ <<lip>> m) & $0<\alpha_Y\leq$ <<aYstd>> (standard), <<aYcons>> (konzervatív) \\
+Projekció & $\geq$ <<more_from>> m & MORE-nullmérés, $\sigma_\gamma=10^{-6}$: $\alpha_Y\leq$ <<n1>> \\
+Kiterjesztést igényel & bármely & 3. MORE-eset; bármely plafon feletti csatolás ott, ahol a H-noV hosszú $\lambda_\rho$-t jósol (nemlineáris vagy árnyékolt modell) \\
+Nem korlát & -- & MICROSCOPE (univerzális csatolás, $\eta=0$) \\
+Degeneráció & nagy hatótáv & azonos $\omega$-jú Brans--Dicke: mindkettőnél $\beta=1$, nincs $b$-függés; megkülönböztetés: a pulzárok egymás közti konzisztenciája, a H-noV-ban nincs bolygóról bolygóra változó $GM$-skálafüggés \\
+\bottomrule
+\end{tabular}\\[0.3em]
+{\footnotesize 4. táblázat. Állapotösszegzés (a \texttt{status\_summary.csv} fájlban is).}
+\end{center}
+
+\section{Következő konkrét lépések}
+\begin{enumerate}[leftmargin=1.4em,itemsep=0.1em]
+\item A protokoll rögzített marad; az első MORE PPN-eredménynél a 3. táblázatot és a 3. ábrát változtatás nélkül alkalmazzuk.
+\item Chen et al.\ (2016) és az újabb bolygóefemerisz Yukawa-eredmények (INPOP) digitalizálása az 1--2 µm-es rés bezárására és a CsE-skálájú plafonrész frissítésére.
+\item Az A lépés pulzárcsomagjának publikálása, hogy az itt használt plafonoknak saját DOI-ja legyen.
+\item TAL kozmológiai $\varphi(t)$ levezetése bármilyen $\dot G/G$ összevetés előtt.
+\end{enumerate}
+
+\section{Reprodukálhatóság}
+A \texttt{python3 tal\_open\_window\_more.py} megírja az összes CSV/JSON fájlt; a \texttt{--check} egy ideiglenes mappában újragenerálja és bájtra összeveti őket. A \texttt{make\_figures.py} ezekből rajzolja az ábrákat; a \texttt{build\_docs.py} a \texttt{templates/} mappából írja a két PDF-et. Minden bemenet SHA-256-tal rögzített (\texttt{inputs/INPUT\_SOURCES.txt}); a \texttt{SHA256SUMS} a csomag minden fájlját lefedi.
+
+\section*{Hivatkozások}
+{\small
+Adelberger, Heckel, Nelson, Annu.\ Rev.\ Nucl.\ Part.\ Sci.\ 53, 77 (2003). --
+Lee, Adelberger, Cook, Fleischer, Heckel, PRL 124, 101101 (2020), arXiv:2002.11761. --
+Kapner et al., PRL 98, 021101 (2007), arXiv:hep-ph/0611184. --
+Chen et al., PRL 116, 221102 (2016), arXiv:1410.7267. --
+Bertotti, Iess, Tortora, Nature 425, 374 (2003). --
+Alsing, Berti, Will, Zaglauer, PRD 85, 064041 (2012), arXiv:1112.4903. --
+Damour, Esposito-Farèse, Class.\ Quantum Grav.\ 9, 2093 (1992). --
+Touboul et al.\ (MICROSCOPE), PRL 129, 121102 (2022), arXiv:2209.15487. --
+Viswanathan et al., MNRAS 476, 1877 (2018), arXiv:1710.09167. --
+De Marchi, Cascioli, CQG 37, 095007 (2020). --
+Iess et al., Space Sci.\ Rev.\ 217, 21 (2021). --
+Milani et al., PRD 66, 082001 (2002). --
+Voisin et al., A\&A 638, A24 (2020); Freire et al., MNRAS 423, 3328 (2012); Antoniadis et al., Science 340, 1233232 (2013); Guo et al., A\&A 654, A16 (2021); Liu et al., MNRAS 499, 2276 (2020); Kramer et al., PRX 11, 041050 (2021). --
+ESA, „Arrival! BepiColombo becomes first two-spacecraft mission at Mercury” (2026. december).}
+
+\vspace{0.6em}\noindent{\small <<LIC>>}
+\end{document}

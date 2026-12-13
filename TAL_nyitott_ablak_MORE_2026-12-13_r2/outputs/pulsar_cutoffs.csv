@@ -1,0 +1,7 @@
+system,test,P_b_days,a_m,lambda_cut_m,mc2_cut_eV,lambda_F50_m,lambda_F90_m,rule
+J0337+1715,"SEP (conservative dynamics, outer orbit)",3.272550e+02,1.765348e+11,1.765348e+11,1.117779e-18,1.051837e+11,3.319499e+11,"static SEP test, F = (1 + a/lambda) exp(-a/lambda), a = outer semi-major axis; outer-orbit c P_b/(2 pi) = 1.3491e+15 m; inner a = 4.7779e+09 m, inner c P_b/(2 pi) = 6.7171e+12 m"
+J1738+0333,dipole radiation,3.547907e-01,1.730656e+09,1.462604e+12,1.349148e-19,2.404378e+12,5.615845e+12,F = (1 - (lambda_dip/lambda)^2)^(3/2) for lambda > lambda_dip = c P_b/(2 pi); F = 0 below
+J0348+0432,dipole radiation,1.024241e-01,8.312775e+08,4.222373e+11,4.673367e-19,6.941168e+11,1.621231e+12,F = (1 - (lambda_dip/lambda)^2)^(3/2) for lambda > lambda_dip = c P_b/(2 pi); F = 0 below
+J2222-0137,dipole radiation,2.445764e+00,7.790639e+09,1.008252e+13,1.957119e-20,1.657468e+13,3.871306e+13,F = (1 - (lambda_dip/lambda)^2)^(3/2) for lambda > lambda_dip = c P_b/(2 pi); F = 0 below
+J1909-3744,dipole radiation,1.533449e+00,4.647373e+09,6.321557e+12,3.121493e-20,1.039202e+13,2.427238e+13,F = (1 - (lambda_dip/lambda)^2)^(3/2) for lambda > lambda_dip = c P_b/(2 pi); F = 0 below
+J0737-3039A/B,dipole radiation,1.022516e-01,8.788367e+08,4.215261e+11,4.681251e-19,6.929477e+11,1.618500e+12,F = (1 - (lambda_dip/lambda)^2)^(3/2) for lambda > lambda_dip = c P_b/(2 pi); F = 0 below
