@@ -1,0 +1,247 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[margin=1.9cm]{geometry}\usepackage{amsmath,amssymb}\usepackage{booktabs}\usepackage{graphicx}\usepackage{array}
+\usepackage{microtype}\usepackage[hidelinks]{hyperref}\usepackage{xcolor}
+\pdfinfoomitdate=1 \pdftrailerid{} \pdfsuppressptexinfo=-1
+\hypersetup{pdfauthor={David Szabolcsi},pdftitle={Separating TAL from GR and the matched Brans-Dicke control},pdfcreator={pdfLaTeX},pdfproducer={pdfLaTeX}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}\sloppy
+\renewcommand{\arraystretch}{1.12}\setlength{\tabcolsep}{4pt}
+\begin{document}
+
+{\Large\bfseries Separating the Time Attraction Law from GR and from the matched Brans--Dicke control: action audit, nuisance refitting and a three-way simulated-data test}\\[3pt]
+David Szabolcsi (ORCID: 0009-0005-6300-074X) \hfill 2026-12-13\\[2pt]
+{\small Research computation, not peer reviewed. Nothing has been uploaded or published from this package. Revision r2: corrected $\omega(\Phi)$ audit of the $F=e^{2\varphi}$ route, explicit H0 matter-sector boundary, J0337-only precision scenario, exact false-claim counts with Clopper--Pearson bounds.}
+
+\fbox{\begin{minipage}{0.97\linewidth}\small
+\textbf{Result in brief.}
+(0) \textbf{Matter-sector boundary (H0).} Photons, atomic clocks and non-fluid test bodies are \emph{not} derived from the fluid action $\mathcal L_m=-e^{-\varphi}\varepsilon(n)$. The $\gamma$ calibration (Cassini, MORE) and the $\gamma$ + SEP discriminator are therefore a \textbf{conditional H0-level model test} (assuming that non-fluid clocks and light follow $g_{\mu\nu}$), not a closed multi-sector theory derived from one variational principle.
+(1) Of the TAL branches written down in the corpus, the long-range H-noV branch with conformal coupling (II-Conf) is massless Jordan--Fierz--Brans--Dicke, the bare-mass branch is massive Brans--Dicke and the $\xi\varphi^2\mathcal R$ route is the Damour--Esposito-Far\`ese (DEF) class with $\beta_0=\xi\alpha_Y/4\pi$; for these $\Delta\mathcal L=0$ identically. The route $F=e^{2\varphi}$, $F\mathcal R/16\pi-(\partial\varphi)^2/(2\alpha_Y)$, is a Bergmann--Wagoner theory with \emph{non-constant} $\omega(\Phi)=2\pi/(\alpha_Y\Phi)$, $\Phi=F$ (r1 had a spurious extra factor $\Phi$ that made $\omega$ constant); it is constant-$\omega$ Brans--Dicke, $\omega=2\pi/\alpha_Y$, only if the kinetic term is also multiplied by $F$, and a matching gravitational sector does not by itself establish action identity once matter couplings are included.
+(2) The only fully defined branch whose action differs from \emph{every} metric scalar--tensor control is \textbf{II-Fluid} (V23 Formulation~II, V26 \textquotedblleft{}Branch II-Fluid\textquotedblright{}), with matter Lagrangian $-e^{-\varphi}\varepsilon(n)$: $\Delta\mathcal L=e^{-4\varphi}\varepsilon(ne^{3\varphi})-e^{-\varphi}\varepsilon(n)=3p\,\varphi+O(\varphi^2)$. It vanishes for dust, so $\gamma$, Cassini and BepiColombo cannot see it.
+(3) Exact at linear order in $\alpha_0$ (Tolman identity) and confirmed by the coupled solver to $\le\ensuremath{3.8\times10^{-8}}$: $s_A^{\rm TAL}=s_A^{\rm BD}/2$ for every star and every EOS.
+(4) At $\alpha_Y=\ensuremath{4.699\times10^{-5}}$ the differences in $M,R,z_s,\Lambda$ are $O(\alpha_0^2)\lesssim10^{-5}$ relative and unobservable; the difference lives only in scalar charges.
+(5) Nuisance refitting: dipole radiation alone or SEP alone (any number of pulsars, any masses) is absorbed exactly by refitting $\alpha_0$; $\Delta\chi^2_{\rm post}=0$. The difference survives only when different channels are combined (mainly $\gamma$ + SEP; $\gamma$ + dipole and SEP + dipole only weakly at present dipole precision), because BD would then need an EOS with half the sensitivity; none of 106 admissible EOSs comes close (range of $s_A$ at $1.44\,M_\odot$: 0.1341--0.1991).
+(6) Simulated data (EOS refitted, leave-one-out library; $\Delta\chi^2\ge9$ and $\ge25$ are \emph{conventional fixed thresholds}, not exact frequentist $3\sigma$/$5\sigma$ $p$-values): with MORE ($\sigma_\gamma=\ensuremath{1\times10^{-6}}$) and today's pulsar errors the TAL-claim rate is 0.0\,\% (0/4000). Noiselessly, $\Delta\chi^2=9$ needs \textbf{all six} pulsar channels improved \emph{together} by $f=23.81$; improving \textbf{only J0337} needs $f_{J0337}=32.8$ ($\sigma_\Delta\approx\ensuremath{2.9\times10^{-8}}$) and then saturates at $\Delta\chi^2=9.32$, so $\Delta\chi^2=25$ is not reachable by J0337 alone. False TAL claims at the benchmark: GR truth 0/4000 (one-sided 95\,\% Clopper--Pearson upper bound $<0.075\,\%$); BD truth at most 4/4000 over the scenarios (upper bound $\le0.229\,\%$); over the scanned allowed BD $(\alpha_Y,{\rm EOS})$ space the worst cell is 0.30\,\% (3/1000) and the pooled rate 0.021\,\% (upper bound 0.024\,\%).
+(7) Classification: II-Fluid is not a metric theory; it belongs to the known class of non-minimal scalar--fluid couplings $f(\varphi)\mathcal L_m$ with $\mathcal L_m=-\varepsilon$. On II-Fluid the 6-pulsar cap weakens to $\alpha_Y\le\ensuremath{9.90\times10^{-5}}$ ($1-\gamma\le\ensuremath{1.58\times10^{-5}}$).
+\end{minipage}}
+
+\section*{Part 1 --- action audit}
+\textbf{Common notation} ($G=c=1$): the corpus action of the scalar branch is
+\[S=\int\! d^4x\sqrt{-g}\Big[\frac{\mathcal R}{16\pi}-\frac{1}{2\alpha_Y}\Big((\partial\varphi)^2+\frac{\varphi^2}{L^2}\Big)-\frac{\xi}{16\pi}\varphi^2\mathcal R\Big]+S_m ,\]
+with $f_L=e^{-\varphi}$ (records 10.5281/zenodo.23960821 and 23964973; \texttt{theory\_checks/checks.py} keeps the optional bare mass $1/L^2$ and the $\xi$ term). The canonical DEF field is $\phi=\sqrt{4\pi/\alpha_Y}\,\varphi$, so that the kinetic terms agree exactly (sympy: true) and $A(\phi)=e^{-\varphi}=e^{\alpha_0\phi}$ with $\alpha_0=-\sqrt{\alpha_Y/4\pi}$; then $1-\gamma=2\alpha_Y/(\alpha_Y+4\pi)$.
+
+\begin{center}\footnotesize
+\begin{tabular}{>{\raggedright}p{3.0cm}>{\raggedright}p{3.3cm}>{\raggedright}p{4.9cm}>{\raggedright\arraybackslash}p{4.1cm}}
+\toprule
+branch (corpus source) & definition & Einstein-frame equivalent (sympy) & verdict\\\midrule
+H-noV, II-Conf (23960821, 23964973; Step A) & $L\to\infty$, $\xi=0$, $S_m[A^2g]$ & DEF with $\alpha_0=-\sqrt{\alpha_Y/4\pi}$, $\beta_0=0$ (JFBD, $\omega_{\rm BD}=2\pi/\alpha_Y-3/2$) & $\Delta\mathcal L\equiv0$ vs.\ massless BD; not TAL-specific\\
+bare mass, II-Conf & $\varphi^2/(2\alpha_YL^2)$ & DEF potential $V=\tfrac12m^2\phi^2$, $m=1/L$; difference $=0$ & $\Delta\mathcal L\equiv0$ vs.\ massive BD; not TAL-specific\\
+non-minimal $\xi\varphi^2\mathcal R$ (23964973, Table~1) & $F=1-\xi\varphi^2$ & $A_*=e^{-\varphi}/\sqrt F$; $\alpha_0$ unchanged, $\beta_0=\xi\alpha_Y/4\pi$; $\beta_{\rm PPN}-1=\xi\alpha_Y^2/[2(\alpha_Y+4\pi)^2]$ & DEF class (quadratic coupling); spontaneous scalarization would need $\beta_0\lesssim-4.35$, i.e.\ $\xi\lesssim\ensuremath{-1.16\times10^{6}}$ at the benchmark\\
+$F\mathcal R-\frac{1}{2\alpha_Y}(\partial\varphi)^2$, $F=e^{2\varphi}$ (23964973) & Jordan form, $\Phi=F$ & Bergmann--Wagoner with $\omega(\Phi)=2\pi/(\alpha_Y\Phi)$ (sympy; \emph{not} constant) & scalar--tensor, non-constant $\omega$; constant-$\omega$ BD ($2\pi/\alpha_Y$) only if the kinetic term is also multiplied by $F$; action identity not established (matter couplings open)\\
+exponential potential (23964973) & $Ae^{p\varphi}+\dots$ & needs a new dimensional constant $A$; no value in the corpus & not fully defined; not usable\\
+nonlocal Formulation I, V21 $f_L$ modes (23639084) & kernel action / algebraic closure & corpus: \textquotedblleft{}neither row is an EL solution of action (2)\textquotedblright{} & not an action branch\\
+\textbf{II-Fluid} (23639084 Formulation II \texttt{yukawa\_action\_el}; 23727585 \textquotedblleft{}Branch II-Fluid\textquotedblright{}) & $\mathcal L_m=-e^{-\varphi}\varepsilon(n)$ & no metric $A(\phi)$ reproduces it; scalar source $\varepsilon$ instead of $\varepsilon-3p$ & \textbf{differs from massless and massive BD and from DEF}; selected\\
+\bottomrule
+\end{tabular}\end{center}
+
+\textbf{The differing term.} With the same $\alpha_0$, the same $L$ and $\xi=0$, the matched BD control (II-Conf) has $\mathcal L_m^{\rm BD}=-A^4\varepsilon(n/A^3)$ (fluid minimally coupled to $A^2g$; $n$ is the baryon density measured with $g$), while II-Fluid has $\mathcal L_m^{\rm TAL}=-A\,\varepsilon(n)$, $A=e^{-\varphi}$. The kinetic and mass terms cancel exactly, so
+\[\Delta\mathcal L=\mathcal L_{\rm TAL}-\mathcal L_{\rm BD}=\sqrt{-g}\,\big[e^{-4\varphi}\varepsilon(ne^{3\varphi})-e^{-\varphi}\varepsilon(n)\big]=\sqrt{-g}\,\Big[3p\,\varphi+\Big(\tfrac92(\varepsilon+p)c_s^2-\tfrac{15}{2}p\Big)\varphi^2+O(\varphi^3)\Big]\]
+(sympy, generic $\varepsilon(n)$, $p=n\varepsilon'-\varepsilon$). In SI units $\Delta\mathcal L_{\rm SI}=3p\,\varphi+\dots$ with $p$ in Pa and $\varphi$ dimensionless. Against GR the difference is the whole scalar sector, $\Delta\mathcal L_{\rm TAL-GR}=-\frac{1}{2\alpha_Y}[(\partial\varphi)^2+\varphi^2/L^2]-e^{-\varphi}\varepsilon(n)+\varepsilon(n)$. For dust ($\varepsilon=m_bn$) $\Delta\mathcal L\equiv0$ exactly; for a radiation-like piece $\varepsilon\propto n^{4/3}$ BD decouples while II-Fluid keeps the factor $e^{-\varphi}$.
+
+\textbf{What it changes.} The scalar equation becomes $\Box\phi=4\pi\alpha_0A\varepsilon$ (BD: $4\pi\alpha_0A^4(\varepsilon-3p)$), while the hydrostatic equation keeps the same form, $p'=-(\varepsilon+p)(\nu'/2+\alpha_0\phi')$ (sympy: true). On a GR background the scalar charge is $\alpha_A/\alpha_0=4\pi\int S\,e^{(\nu+\lambda)/2}r^2dr/M$; with Tolman's identity $M=4\pi\int(\varepsilon+3p)e^{(\nu+\lambda)/2}r^2dr$ and $P\equiv4\pi\int p\,e^{(\nu+\lambda)/2}r^2dr$:
+\[\frac{\alpha_A^{\rm BD}}{\alpha_0}=1-\frac{6P}{M},\qquad \frac{\alpha_A^{\rm TAL}}{\alpha_0}=1-\frac{3P}{M}\quad\Longrightarrow\quad s_A^{\rm TAL}=\tfrac12\,s_A^{\rm BD}.\]
+So $\Delta\mathcal L$ alters exactly these observables: the strong-field scalar charge $\alpha_A$ (and $s_A$), hence the SEP parameter $\Delta$ of J0337+1715, dipole radiation $\dot P_b^{\rm dip}$ and the Nordtvedt-type part of body couplings (halved); $M$, $R$, $z_s$ and $\Lambda$ only at $O(\alpha_0^2)$. The weak-field $\gamma$ is unchanged.
+
+\textbf{Admissibility.} Kinetic sign $1/(2\alpha_Y)>0$ (no ghost) and $m^2=1/L^2\ge0$ (no tachyon in vacuum); $\varepsilon_{\rm eff}=A\varepsilon>0$; sound speed $dp_{\rm eff}/d\varepsilon_{\rm eff}=dp/d\varepsilon$ is that of the EOS (checked $\le1$, max $c_s^2=0.904$ in all stars used); every star lies on the rising branch $dM/dh_c>0$ below $M_{\max}$ (static turning-point criterion, the one used in the corpus V23); $\gamma$ is that of BD, so Cassini and the MORE protocol apply unchanged. \textbf{Open points, stated plainly:} II-Fluid is a non-metric coupling of the fluid energy density. Its relationship to the literature: it is a member of the class of non-minimal scalar--matter couplings $f(\varphi)\mathcal L_m$ in which the on-shell choice $\mathcal L_m=-\varepsilon$ versus $p$ matters (Brown 1993; Bertolami, Lobo \& P\'aramos 2008). It is not a new theory class, but it is not Brans--Dicke and not DEF either.
+
+\fbox{\begin{minipage}{0.97\linewidth}\small
+\textbf{Matter-sector boundary (H0).} The action $\mathcal L_m=-e^{-\varphi}\varepsilon(n)$ defines the coupling of a perfect fluid only. \textbf{Photons, atomic clocks and non-fluid test bodies are not derived from it.} Everything below that uses $\gamma$ (Cassini, MORE), clock and orbit calibration, or the $\gamma$ + SEP discriminator assumes hypothesis H0 --- non-fluid clocks and light follow $g_{\mu\nu}$, with the BD value of $\gamma$ --- and is therefore a \textbf{conditional H0-level model test}, not a closed multi-sector theory derived from one variational principle. Fixing baryon-current and off-shell matter variables, and all other matter sectors, from one action is an open task.
+\end{minipage}}
+
+\section*{Part 2 --- signed differences at identical parameters}
+(All results of this part and Part 4 are conditional on the H0 boundary of Part 1: non-fluid clocks and light follow $g_{\mu\nu}$.) One solver family (\texttt{tvb\_core.py}): GR TOV, the Step A DEF solver for BD (II-Conf), and the same equations with the II-Fluid weights for TAL; identical EOS, identical central enthalpy $h_c$, identical $\alpha_0=\ensuremath{-1.934\times10^{-3}}$ ($\alpha_Y=\ensuremath{4.699\times10^{-5}}$, the Step A EOS-robust 95\,\% cap, $1-\gamma=\ensuremath{7.48\times10^{-6}}$), $\phi_0=0$, $G$ calibrated identically. Six EOSs (SLy, APR4, MPA1, H4 of Read et al.\ 2009; T1, T2 of the r3 EFT6 family), 78 stars. Linear Tolman charges agree with the coupled BD charges to $\le\ensuremath{7.1\times10^{-8}}$; $|\phi_0|$ residual $\le\ensuremath{1\times10^{-15}}$.
+
+\begin{center}\footnotesize
+\begin{tabular}{lrrrrrrrr}\toprule
+EOS & $R_{\rm GR}$ [km] & $z_s$ & $\Lambda_{\rm GR}$ & $s_{\rm BD}$ & $s_{\rm TAL}$ & $\Delta M/M$ (TAL$-$BD) & $\Delta R$ [km] & $\Delta\Lambda/\Lambda$\\\midrule
+SLy & 11.680 & 0.2540 & 244.1 & 0.17413 & 0.08706 & $\ensuremath{-2.4\times10^{-6}}$ & $\ensuremath{-1.3\times10^{-5}}$ & $\ensuremath{-1.3\times10^{-5}}$ \\
+APR4 & 11.311 & 0.2659 & 206.6 & 0.17959 & 0.08979 & $\ensuremath{-2.4\times10^{-6}}$ & $\ensuremath{-1.1\times10^{-5}}$ & $\ensuremath{-1.2\times10^{-5}}$ \\
+T1 & 11.725 & 0.2527 & 244.2 & 0.17413 & 0.08707 & $\ensuremath{-2.4\times10^{-6}}$ & $\ensuremath{-1.3\times10^{-5}}$ & $\ensuremath{-1.3\times10^{-5}}$ \\
+T2 & 12.761 & 0.2247 & 465.0 & 0.15278 & 0.07639 & $\ensuremath{-2.3\times10^{-6}}$ & $\ensuremath{-1.1\times10^{-5}}$ & $\ensuremath{-1.0\times10^{-5}}$ \\
+MPA1 & 12.444 & 0.2326 & 406.2 & 0.15695 & 0.07847 & $\ensuremath{-2.3\times10^{-6}}$ & $\ensuremath{-1.0\times10^{-5}}$ & $\ensuremath{-1.0\times10^{-5}}$ \\
+H4 & 13.922 & 0.1999 & 713.8 & 0.14084 & 0.07042 & $\ensuremath{-2.2\times10^{-6}}$ & $\ensuremath{-1.4\times10^{-5}}$ & $\ensuremath{-1.1\times10^{-5}}$ \\
+\bottomrule\end{tabular}\\[2pt]
+Table 2. Stars of $1.4401\,M_\odot$ (J0337+1715). $\Delta R$, $\Delta\Lambda$ at fixed $M$.
+\end{center}
+
+Ranges over all 78 stars (relative mass at fixed $h_c$; $R$ in km, $z_s$ and $\Lambda$ at fixed $M$):
+$\Delta M/M$: TAL$-$GR $[\ensuremath{-3.6\times10^{-6}},\ \ensuremath{-4.9\times10^{-7}}]$, BD$-$GR $[\ensuremath{-1.9\times10^{-6}},\ \ensuremath{1.4\times10^{-6}}]$, TAL$-$BD $[\ensuremath{-2.5\times10^{-6}},\ \ensuremath{-1.7\times10^{-6}}]$;
+$\Delta R$: TAL$-$GR $[\ensuremath{-6.1\times10^{-5}},\ \ensuremath{-2.2\times10^{-6}}]$, BD$-$GR $[\ensuremath{-6.9\times10^{-6}},\ \ensuremath{9.5\times10^{-5}}]$, TAL$-$BD $[\ensuremath{-1.6\times10^{-4}},\ \ensuremath{-8.1\times10^{-6}}]$;
+$\Delta z_s$: TAL$-$GR $[\ensuremath{1.4\times10^{-7}},\ \ensuremath{3.5\times10^{-6}}]$, BD$-$GR $[\ensuremath{-5.1\times10^{-6}},\ \ensuremath{4.5\times10^{-7}}]$, TAL$-$BD $[\ensuremath{-2.7\times10^{-7}},\ \ensuremath{8.6\times10^{-6}}]$;
+$\Delta\Lambda/\Lambda$: TAL$-$GR $[\ensuremath{-5.1\times10^{-5}},\ \ensuremath{-4.1\times10^{-6}}]$, BD$-$GR $[\ensuremath{-3.4\times10^{-6}},\ \ensuremath{7.9\times10^{-5}}]$, TAL$-$BD $[\ensuremath{-1.3\times10^{-4}},\ \ensuremath{-6.8\times10^{-6}}]$.
+$\Lambda$ in the scalar models is a background-only estimate (GR tidal equation on the coupled background); the scalar tidal channel (Brown 2023; Creci, Hinderer \& Steinhoff 2023) is also $O(\alpha_0^2)$ and was not computed. These numbers are $10^{3}$--$10^{6}$ times below NICER and GW precision; they cannot separate anything.
+
+\begin{center}\includegraphics[width=0.93\linewidth]{fig1_sensitivity_EN.png}\\
+\small Figure 1. $s_A(M)$ for BD and TAL; panel (b) shows $s_{\rm TAL}/s_{\rm BD}-\tfrac12$ from the coupled solver.\end{center}
+\begin{center}\includegraphics[width=0.93\linewidth]{fig2_signed_differences_EN.png}\\
+\small Figure 2. Signed $O(\alpha_0^2)$ differences in $M$, $R$, $z_s$, $\Lambda$.\end{center}
+
+\textbf{Pulsar observables at the benchmark} (coupled-solver charges; $\Delta=\alpha_0^2(K_p-1)/(1+\alpha_0^2)$, $\dot P_b^{\rm dip}=-\frac{4\pi^2T_\odot\mu f(e)}{P_b}\alpha_0^2(K_p-K_c)^2$, $K=\alpha_A/\alpha_0$; GR: 0):
+\begin{center}\footnotesize
+\begin{tabular}{lrrrrrr}\toprule
+EOS & $\Delta_{\rm BD}$ & $\Delta_{\rm TAL}$ & $|\Delta_{\rm TAL}-\Delta_{\rm BD}|/\sigma_\Delta$ & $\dot P^{\rm dip}_{\rm BD}$ (J1738) & $\dot P^{\rm dip}_{\rm TAL}$ (J1738) & $|{\rm diff}|/\sigma$\\\midrule
+SLy & $\ensuremath{-1.30\times10^{-6}}$ & $\ensuremath{-6.51\times10^{-7}}$ & 0.69 & $\ensuremath{-4.81\times10^{-16}}$ & $\ensuremath{-1.20\times10^{-16}}$ & 0.098 \\
+APR4 & $\ensuremath{-1.34\times10^{-6}}$ & $\ensuremath{-6.72\times10^{-7}}$ & 0.71 & $\ensuremath{-5.11\times10^{-16}}$ & $\ensuremath{-1.28\times10^{-16}}$ & 0.103 \\
+T1 & $\ensuremath{-1.30\times10^{-6}}$ & $\ensuremath{-6.51\times10^{-7}}$ & 0.69 & $\ensuremath{-4.81\times10^{-16}}$ & $\ensuremath{-1.20\times10^{-16}}$ & 0.098 \\
+T2 & $\ensuremath{-1.14\times10^{-6}}$ & $\ensuremath{-5.71\times10^{-7}}$ & 0.60 & $\ensuremath{-3.68\times10^{-16}}$ & $\ensuremath{-9.20\times10^{-17}}$ & 0.075 \\
+MPA1 & $\ensuremath{-1.17\times10^{-6}}$ & $\ensuremath{-5.87\times10^{-7}}$ & 0.62 & $\ensuremath{-3.89\times10^{-16}}$ & $\ensuremath{-9.72\times10^{-17}}$ & 0.079 \\
+H4 & $\ensuremath{-1.05\times10^{-6}}$ & $\ensuremath{-5.27\times10^{-7}}$ & 0.55 & $\ensuremath{-3.14\times10^{-16}}$ & $\ensuremath{-7.86\times10^{-17}}$ & 0.064 \\
+\bottomrule\end{tabular}\\[2pt]
+Table 3. Today's errors: $\sigma_\Delta=\ensuremath{9.5\times10^{-7}}$ (Voisin et al.\ 2020), $\sigma(\dot P^{\rm xs}_b)=\ensuremath{3.7\times10^{-15}}$ (Freire et al.\ 2012).
+\end{center}
+
+\textbf{Bounds.} With the Step A likelihood (six systems, central masses, white-dwarf $s=0$), the BD cap is reproduced ($\alpha_Y\le\ensuremath{4.70\times10^{-5}}$, relative difference to Step A $\ensuremath{4\times10^{-8}}$). On II-Fluid the same data give $\alpha_Y\le\ensuremath{9.90\times10^{-5}}$ ($1-\gamma\le\ensuremath{1.58\times10^{-5}}$; $\Delta\chi^2=3.84$: $\ensuremath{1.24\times10^{-4}}$; C3.84: $\ensuremath{1.64\times10^{-4}}$), a factor 2.107 weaker, still below the Cassini cap $\ensuremath{1.57\times10^{-4}}$. The benchmark respects Cassini and both 6-pulsar caps; the caps use the BD value of $\gamma$ and clocks following $g$ (H0, conditional). Consequence for Steps A/B: the 6-pulsar cap and the BepiColombo pre-registered cap $1-\gamma\le7.48\times10^{-6}$ belong to II-Conf; for II-Fluid the corresponding cap is $\ensuremath{1.58\times10^{-5}}$. The bare mass enters both models identically and cancels in $\Delta\mathcal L$; all six systems lie in the massless regime (Step A, Sec.~5).
+
+\section*{Part 3 --- does the difference survive nuisance refitting?}
+Nuisances in every model: the EOS (library of 106 members --- the six named EOSs plus 20 EFT6 and 80 EFT10 draws of the r3 package; 106 admissible: causal up to the $2.01\,M_\odot$ star and $M_{\max}\ge2.01\,M_\odot$), $\alpha_0^2\ge0$ (BD and TAL), pulsar masses (propagated from their published errors), and the $GM$ calibration (the factor $1+\alpha_A\alpha_B$ rescales all Keplerian masses equally; it shifts $s_A$ by $O(\alpha_0^2)$ and is absorbed). Channels: $\gamma$, $\Delta$ (J0337+1715), five $\dot P_b^{\rm xs}$, and the NICER radius of J0030 ($12.71\pm1.19$ km at $1.34\,M_\odot$). Truth: TAL at the benchmark for each of the six named EOSs; the table gives the smallest (EOS-robust) value.
+
+\begin{center}\fontsize{6.6}{8}\selectfont\setlength{\tabcolsep}{2pt}
+\begin{tabular}{lrrrrrrrrrr}\toprule
+& \multicolumn{3}{c}{MORE, today's pulsars} & \multicolumn{3}{c}{MORE, pulsars $\times10$} & \multicolumn{3}{c}{MORE, only J0337 ($f$=32.8)} & \\
+observable set & BD pre & BD post & GR post & BD pre & BD post & GR post & BD pre & BD post & GR post & $\hat u_{\rm BD}/u_{\rm true}$\\\midrule
+$\gamma$ only & $0$ & $0$ & $\ensuremath{5.6\times10^{1}}$ & $0$ & $0$ & $\ensuremath{5.6\times10^{1}}$ & $0$ & $0$ & $\ensuremath{5.6\times10^{1}}$ & 1.000 \\
+J0337 SEP only & $\ensuremath{3.1\times10^{-1}}$ & $0$ & $\ensuremath{3.1\times10^{-1}}$ & $\ensuremath{3.1\times10^{1}}$ & $0$ & $\ensuremath{3.1\times10^{1}}$ & $\ensuremath{3.3\times10^{2}}$ & $0$ & $\ensuremath{3.3\times10^{2}}$ & 0.501--0.623 \\
+J1738 dipole only & $\ensuremath{4.1\times10^{-3}}$ & $0$ & $\ensuremath{4.5\times10^{-4}}$ & $\ensuremath{4.1\times10^{-1}}$ & $0$ & $\ensuremath{4.5\times10^{-2}}$ & $\ensuremath{4.1\times10^{-3}}$ & $0$ & $\ensuremath{4.5\times10^{-4}}$ & 0.182--0.336 \\
+5 dipole systems & $\ensuremath{5.4\times10^{-2}}$ & $0$ & $\ensuremath{6.0\times10^{-3}}$ & $\ensuremath{5.4}$ & $0$ & $\ensuremath{6.0\times10^{-1}}$ & $\ensuremath{5.4\times10^{-2}}$ & $0$ & $\ensuremath{6.0\times10^{-3}}$ & 0.250 \\
+SEP + 5 dipoles & $\ensuremath{3.6\times10^{-1}}$ & $\ensuremath{3.0\times10^{-4}}$ & $\ensuremath{3.1\times10^{-1}}$ & $\ensuremath{3.6\times10^{1}}$ & $\ensuremath{3.0\times10^{-2}}$ & $\ensuremath{3.1\times10^{1}}$ & $\ensuremath{3.3\times10^{2}}$ & $\ensuremath{3.0\times10^{-4}}$ & $\ensuremath{3.3\times10^{2}}$ & 0.521--0.669 \\
+$\gamma$ + SEP & $\ensuremath{3.1\times10^{-1}}$ & $\ensuremath{1.2\times10^{-1}}$ & $\ensuremath{5.6\times10^{1}}$ & $\ensuremath{3.1\times10^{1}}$ & $\ensuremath{4.1}$ & $\ensuremath{8.7\times10^{1}}$ & $\ensuremath{3.3\times10^{2}}$ & $\ensuremath{5.8}$ & $\ensuremath{3.9\times10^{2}}$ & 0.991--0.994 \\
+$\gamma$ + 5 dipoles & $\ensuremath{5.4\times10^{-2}}$ & $\ensuremath{5.4\times10^{-3}}$ & $\ensuremath{5.6\times10^{1}}$ & $\ensuremath{5.4}$ & $\ensuremath{5.0\times10^{-1}}$ & $\ensuremath{5.7\times10^{1}}$ & $\ensuremath{5.4\times10^{-2}}$ & $\ensuremath{5.4\times10^{-3}}$ & $\ensuremath{5.6\times10^{1}}$ & 1.000 \\
+$\gamma$ + SEP + 5 dip. + $R$ & $\ensuremath{3.6\times10^{-1}}$ & $\ensuremath{2.8\times10^{-1}}$ & $\ensuremath{5.6\times10^{1}}$ & $\ensuremath{3.6\times10^{1}}$ & $\ensuremath{7.0}$ & $\ensuremath{8.7\times10^{1}}$ & $\ensuremath{3.3\times10^{2}}$ & $\ensuremath{9.0}$ & $\ensuremath{3.9\times10^{2}}$ & 0.983--0.990 \\
+\bottomrule\end{tabular}\\[2pt]
+Table 4. $\Delta\chi^2$ of the best BD and GR fit to noiseless TAL data (pre: same EOS and $\alpha_0$; post: EOS and $\alpha_0$ refitted).
+\end{center}
+
+\textbf{Single observables are absorbed.} (i) $\gamma$ alone: TAL and BD are identical. (ii) J0337 alone: with the same EOS BD reproduces the data exactly with $\alpha_0^2\to\alpha_0^2/2$; (iii) any set of dipole systems: with the same EOS exactly with $\alpha_0^2\to\alpha_0^2/4$. Post-refit $\Delta\chi^2=0$ (to rounding) because $s^{\rm TAL}/s^{\rm BD}=\tfrac12$ is the same at every mass, so there is no mass-dependent curvature to exploit; other EOSs with other $\alpha_0^2$ fit equally well (last column), the minimum is degenerate. SEP + dipoles without $\gamma$ survives only weakly (post-refit $\Delta\chi^2\approx0.03$ even with P10), because the dipole channels are much less precise than the SEP channel. (iv) $R$ or $\Lambda$ alone: the TAL$-$GR radius shift at $1.4\,M_\odot$ (SLy, $\ensuremath{-9.1\times10^{-6}}$ km) is absorbed by changing $\log_{10}p_1$ of the EOS by $\ensuremath{-1.3\times10^{-6}}$ dex ($\Lambda$: $\ensuremath{-2.6\times10^{-3}}$, i.e.\ $\ensuremath{-2.2\times10^{-6}}$ dex).
+\textbf{Combinations survive.} With $\gamma$ fixing $\alpha_0^2$ (identical in TAL and BD) BD must explain the strong-field data with $s'_A=s_A/2$; the same holds for SEP + dipole. Across the library $s_A(1.4401\,M_\odot)$ spans only 0.1341--0.1991 (ratio 0.673) and $R(1.34\,M_\odot)$ spans 10.49--13.99 km, so no EOS halves $s_A$ (Figure 4). The residual is therefore set by measurement noise, not by EOS freedom.
+
+\begin{center}\includegraphics[width=0.93\linewidth]{fig3_refit_survival_EN.png}\\
+\small Figure 3. Before vs.\ after refitting (dotted: $\Delta\chi^2=9$, dashed: 25).\end{center}
+\begin{center}\includegraphics[width=0.66\linewidth]{fig4_eos_absorption_EN.png}\\
+\small Figure 4. Library EOSs (grey), named EOSs (circles) and the halved sensitivity BD would need (crosses).\end{center}
+
+\section*{Part 4 --- measurements and the three-way simulated-data test}
+\textbf{Matching.} Surviving channels and published precision: $\gamma$ --- Cassini $\sigma=2.3\times10^{-5}$ (Bertotti et al.\ 2003), BepiColombo MORE $\sigma_\gamma=\ensuremath{1\times10^{-6}}$ (De Marchi \& Cascioli 2020; $1.2\times10^{-6}$ Iess et al.\ 2021; $2\times10^{-6}$ Milani et al.\ 2002); SEP $\Delta$ (J0337+1715) --- $\sigma=0.95\times10^{-6}$ (68\,\%, Voisin et al.\ 2020), newer 95\,\% limits $|\Delta|<1.5\times10^{-6}$ or $2.3\times10^{-6}$ depending on the noise model (Voisin et al.\ 2024, arXiv:2411.10066); dipole $\dot P_b^{\rm xs}$ --- the five published values of Table~3 and Step A. For future pulsar precision we use only the published SKA statement that SKA1-MID improves timing precision by about one order of magnitude and SKA2 by up to two (Shao et al.\ 2015, arXiv:1501.00058); scenarios P10 and P100 divide every pulsar error by 10 or 100. This linear scaling is an assumption, not a published projection for these systems. $\Lambda$ (Einstein Telescope, Cosmic Explorer) and NICER radii do not carry a surviving TAL$-$BD signal (Part 2) and enter only as EOS anchors.
+
+\textbf{Test.} For each scenario and truth (TAL at the benchmark, GR, BD at the benchmark) 4000 data sets are drawn: the truth EOS is drawn from the admissible library and \emph{removed} from the fit library (out-of-family test), Gaussian noise is added to all 8 channels, and GR, BD and TAL are each refitted (EOS, $\alpha_0^2\ge0$). A \textquotedblleft{}TAL claim\textquotedblright{} requires $\chi^2_{\rm GR}-\chi^2_{\rm TAL}\ge9$ (25) \emph{and} $\chi^2_{\rm BD}-\chi^2_{\rm TAL}\ge9$ (25). TAL and BD have the same number of parameters, so $\Delta$BIC equals $\Delta\chi^2$ between them.
+\textbf{Thresholds.} $\Delta\chi^2\ge9$ and $\ge25$ are \emph{conventional fixed thresholds} (the one-parameter Gaussian $3\sigma$ and $5\sigma$ values), \emph{not} exact frequentist $3\sigma$/$5\sigma$ $p$-values: GR, BD and TAL are not nested, the EOS is a discrete composite nuisance profiled over a finite library, and $\alpha_0^2\ge0$ sits on a boundary. The false-claim rates are therefore measured, not assumed: Tables 5 and 6 give exact counts $k/N$ and one-sided 95\,\% Clopper--Pearson upper bounds ($0/4000$ gives $<0.075\,\%$, never \textquotedblleft{}zero\textquotedblright{}).
+\textbf{Scenarios.} CUR: Cassini $\gamma$ and today's pulsar errors; MORE: $\sigma_\gamma=\ensuremath{1\times10^{-6}}$; P10, P100: all six pulsar errors divided by 10 or 100; \textbf{MORE+J0337 $f$}: \emph{only} $\sigma_\Delta$ of J0337+1715 is divided by $f$ (here $f=32.8$, the noiseless value for $\Delta\chi^2=9$, and $f=1000$, the plateau), while the five dipole pulsars stay at today's errors.
+
+\begin{center}\scriptsize\setlength{\tabcolsep}{2pt}
+\begin{tabular}{llrrrrrr}\toprule
+scenario & truth & $k/N$ ($\Delta\chi^2\!\ge\!9$) & rate / 95\,\% UB & $k/N$ ($\ge\!25$) & rate / 95\,\% UB & TAL$>$GR alone ($\ge\!9$) & median $\chi^2_{\rm BD}-\chi^2_{\rm TAL}$\\\midrule
+CUR & TAL & 0/4000 & 0.00\,\% & 0/4000 & 0.00\,\% & 1.10\,\% & $0.00$ \\
+CUR & GR & 0/4000 & $\le$0.075\,\% & 0/4000 & $\le$0.075\,\% & 0.12\,\% & $0.00$ \\
+CUR & BD & 0/4000 & $\le$0.075\,\% & 0/4000 & $\le$0.075\,\% & 4.78\,\% & $-0.04$ \\
+MORE & TAL & 0/4000 & 0.00\,\% & 0/4000 & 0.00\,\% & 100.00\,\% & $0.39$ \\
+MORE & GR & 0/4000 & $\le$0.075\,\% & 0/4000 & $\le$0.075\,\% & 0.15\,\% & $0.00$ \\
+MORE & BD & 0/4000 & $\le$0.075\,\% & 0/4000 & $\le$0.075\,\% & 100.00\,\% & $-0.47$ \\
+MORE+P10 & TAL & 1925/4000 & 48.12\,\% & 23/4000 & 0.57\,\% & 100.00\,\% & $8.74$ \\
+MORE+P10 & GR & 0/4000 & $\le$0.075\,\% & 0/4000 & $\le$0.075\,\% & 0.27\,\% & $0.00$ \\
+MORE+P10 & BD & 4/4000 & $\le$0.229\,\% & 0/4000 & $\le$0.075\,\% & 100.00\,\% & $-16.22$ \\
+MORE+P100 & TAL & 3674/4000 & 91.85\,\% & 1868/4000 & 46.70\,\% & 100.00\,\% & $24.03$ \\
+MORE+P100 & GR & 0/4000 & $\le$0.075\,\% & 0/4000 & $\le$0.075\,\% & 0.10\,\% & $0.00$ \\
+MORE+P100 & BD & 1/4000 & $\le$0.119\,\% & 0/4000 & $\le$0.075\,\% & 100.00\,\% & $-82.88$ \\
+MORE$+$J0337 $f{=}32.8$ & TAL & 2575/4000 & 64.38\,\% & 127/4000 & 3.17\,\% & 100.00\,\% & $11.37$ \\
+MORE$+$J0337 $f{=}32.8$ & GR & 0/4000 & $\le$0.075\,\% & 0/4000 & $\le$0.075\,\% & 0.10\,\% & $0.00$ \\
+MORE$+$J0337 $f{=}32.8$ & BD & 3/4000 & $\le$0.194\,\% & 0/4000 & $\le$0.075\,\% & 100.00\,\% & $-20.26$ \\
+MORE$+$J0337 $f{=}1000$ & TAL & 2641/4000 & 66.03\,\% & 155/4000 & 3.88\,\% & 100.00\,\% & $11.76$ \\
+MORE$+$J0337 $f{=}1000$ & GR & 0/4000 & $\le$0.075\,\% & 0/4000 & $\le$0.075\,\% & 0.20\,\% & $0.00$ \\
+MORE$+$J0337 $f{=}1000$ & BD & 2/4000 & $\le$0.157\,\% & 0/4000 & $\le$0.075\,\% & 100.00\,\% & $-22.43$ \\
+\bottomrule\end{tabular}\\[2pt]
+Table 5. TAL claim (beats GR and BD) at the benchmark $\alpha_Y=\ensuremath{4.699\times10^{-5}}$; for GR and BD truth the entry is the one-sided 95\,\% Clopper--Pearson upper bound (UB) of the false-claim rate.
+\end{center}
+
+\textbf{Scan over the allowed BD space.} To avoid reading the false-claim rate off one benchmark point, BD data were simulated at 16 values of $\alpha_Y$ between $3\times10^{-6}$ and the Cassini cap, with the truth EOS drawn from the library (3000 runs) and for each of the six named EOSs (1000 runs each); GR data likewise (4000 + 6$\times$1000). \textquotedblleft{}Allowed\textquotedblright{} means $\alpha_Y\le\ensuremath{4.70\times10^{-5}}$ (BD six-pulsar cap). Table 6 lists the pooled counts, the worst single cell and the empirical 99.865\,\% quantile of the claim statistic $\min(\Delta\chi^2_{\rm GR-TAL},\Delta\chi^2_{\rm BD-TAL})$ (one-sided $3\sigma$ tail $1.35\times10^{-3}$; the $5\sigma$ tail $2.9\times10^{-7}$ cannot be resolved with $\sim10^{5}$ runs and is only bounded).
+
+\begin{center}\begin{minipage}{\linewidth}\centering\scriptsize\setlength{\tabcolsep}{2pt}
+\begin{tabular}{llrrrlrr}\toprule
+scenario & truth / $\alpha_Y$ range & $N$ & $k$ ($\ge\!9$) & rate UB & worst cell $k/N$ ($\alpha_Y$, EOS) & $k$ ($\ge\!25$) & $q_{0.99865}$\\\midrule
+MORE & BD, $\alpha_Y\le$ cap & 99000 & 0 & $\le$0.003\,\% & 0/3000 ($\alpha_Y{=}\ensuremath{3.0\times10^{-6}}$, lib) & 0 & 2.41 \\
+MORE & BD, $\alpha_Y\le$ Cassini & 144000 & 5 & $\le$0.007\,\% & 1/1000 ($\alpha_Y{=}\ensuremath{1.2\times10^{-4}}$, MPA1) & 0 & 4.88 \\
+MORE & GR & 10000 & 0 & $\le$0.030\,\% & 0/4000 (--, lib) & 0 & 0.75 \\
+MORE+P10 & BD, $\alpha_Y\le$ cap & 99000 & 24 & $\le$0.034\,\% & 2/1000 ($\alpha_Y{=}\ensuremath{2.5\times10^{-5}}$, MPA1) & 0 & 6.30 \\
+MORE+P10 & BD, $\alpha_Y\le$ Cassini & 144000 & 28 & $\le$0.027\,\% & 2/1000 ($\alpha_Y{=}\ensuremath{2.5\times10^{-5}}$, MPA1) & 0 & 5.85 \\
+MORE+P10 & GR & 10000 & 0 & $\le$0.030\,\% & 0/4000 (--, lib) & 0 & 2.63 \\
+MORE+P100 & BD, $\alpha_Y\le$ cap & 99000 & 11 & $\le$0.018\,\% & 3/3000 ($\alpha_Y{=}\ensuremath{1.5\times10^{-5}}$, lib) & 0 & 5.32 \\
+MORE+P100 & BD, $\alpha_Y\le$ Cassini & 144000 & 11 & $\le$0.013\,\% & 3/3000 ($\alpha_Y{=}\ensuremath{1.5\times10^{-5}}$, lib) & 0 & 4.81 \\
+MORE+P100 & GR & 10000 & 0 & $\le$0.030\,\% & 0/4000 (--, lib) & 0 & 1.11 \\
+MORE$+$J0337 $f{=}32.8$ & BD, $\alpha_Y\le$ cap & 99000 & 38 & $\le$0.050\,\% & 3/1000 ($\alpha_Y{=}\ensuremath{1.9\times10^{-5}}$, H4) & 0 & 6.67 \\
+MORE$+$J0337 $f{=}32.8$ & BD, $\alpha_Y\le$ Cassini & 144000 & 38 & $\le$0.035\,\% & 3/1000 ($\alpha_Y{=}\ensuremath{1.9\times10^{-5}}$, H4) & 0 & 6.03 \\
+MORE$+$J0337 $f{=}32.8$ & GR & 10000 & 0 & $\le$0.030\,\% & 0/4000 (--, lib) & 0 & 1.53 \\
+MORE$+$J0337 $f{=}1000$ & BD, $\alpha_Y\le$ cap & 99000 & 29 & $\le$0.040\,\% & 2/1000 ($\alpha_Y{=}\ensuremath{1.9\times10^{-5}}$, SLy) & 0 & 6.67 \\
+MORE$+$J0337 $f{=}1000$ & BD, $\alpha_Y\le$ Cassini & 144000 & 30 & $\le$0.028\,\% & 2/1000 ($\alpha_Y{=}\ensuremath{1.9\times10^{-5}}$, SLy) & 0 & 6.14 \\
+MORE$+$J0337 $f{=}1000$ & GR & 10000 & 0 & $\le$0.030\,\% & 0/4000 (--, lib) & 0 & 0.05 \\
+\bottomrule\end{tabular}\\[2pt]
+Table 6. False TAL claims over the scanned space. \textquotedblleft{}lib\textquotedblright{}: truth EOS drawn from the library; otherwise the named truth EOS. $q_{0.99865}$ is the empirical claim-statistic quantile (a claim needs $\ge9$).
+\end{minipage}\end{center}
+
+\textbf{Reading.} (a) TAL truth, recovery of a TAL claim ($\Delta\chi^2\ge9$): 0.0\,\% with MORE and today's pulsars, 48.1\,\% with P10, 91.8\,\% with P100 ($\ge25$: 0.6\,\%, 46.7\,\%); with only J0337 improved: 64.4\,\% at $f_{J0337}=32.8$ ($\ge25$: 3.2\,\%) and 66.0\,\% at $f_{J0337}=1000$ ($\ge25$: 3.9\,\%). (b) GR truth: at most 0 false TAL claims in 4000 at the benchmark; pooled over the scan 0/50000 (upper bound 0.006\,\%). TAL beats GR alone in $\le$ 0.27\,\%. (c) BD truth: at the benchmark at most 4 ($\ge9$) and 0 ($\ge25$) false claims in 4000; over the allowed scan the worst cell is 3/1000 = 0.30\,\% (MORE$+$J0337 $f{=}32.8$, $\alpha_Y=\ensuremath{1.90\times10^{-5}}$, EOS H4); for MORE+P10 it is 2/1000 = 0.20\,\% at $\alpha_Y=\ensuremath{2.48\times10^{-5}}$ (MPA1). Pooled over the allowed space (the five non-CUR scenarios pooled): 102/495000 = 0.021\,\%, upper bound 0.024\,\%; the empirical 99.865\,\% quantile of the claim statistic never exceeds 6.67 (largest value seen 17.29) against the fixed threshold 9. The single-benchmark rate must therefore not be quoted as the false-claim probability. BD itself is recovered in 78.8\,\% (P10), 96.5\,\% (P100), 89.4\,\% (J0337 $f=32.8$) and 89.8\,\% (J0337 $f=1000$).
+
+\textbf{Precision requirement: all six channels versus J0337 alone.} Noiseless, EOS-robust (minimum over the six truth EOSs), BD refitted with free EOS and $\alpha_0^2$. \emph{All six pulsar channels} ($\Delta$ of J0337 and the five dipoles) divided by the same $f$: $\Delta\chi^2=9$ at $f=23.81$, 25 at $f=219$ (MORE). \emph{J0337 alone} ($\sigma_\Delta/f_{J0337}$, dipoles unchanged): $\Delta\chi^2=9$ is reached only at $f_{J0337}=32.8$, and the curve then saturates at $\Delta\chi^2=9.32$ (the remaining information sits in $\gamma$ and the unchanged dipoles), so $\Delta\chi^2=25$ is unreachable for any J0337 precision; with the all-six factor $23.81$ applied to J0337 only, $\Delta\chi^2=8.73<9$. With Cassini $\gamma$, J0337 alone never exceeds $0.028$. The statement \textquotedblleft{}23.8 times better J0337\textquotedblright{} of r1 is therefore withdrawn: the factor belongs to all six channels together. Minimum $\alpha_Y$ for $\Delta\chi^2=9$ / 25 (noiseless): MORE $>1.5\times10^{-4}$ / $>1.5\times10^{-4}$; P10 \ensuremath{5.5\times10^{-5}} / \ensuremath{1.0\times10^{-4}}; P100 \ensuremath{3.8\times10^{-5}} / \ensuremath{7.2\times10^{-5}}; J0337 only ($f=32.8$) \ensuremath{4.7\times10^{-5}} / \ensuremath{8.8\times10^{-5}}; ($f=1000$) \ensuremath{4.6\times10^{-5}} / \ensuremath{8.6\times10^{-5}}.
+
+\begin{center}\footnotesize
+\begin{tabular}{llrrrr}\toprule
+improved channels & $\gamma$ & $f$ for 9 & $f$ for 25 & $\sigma_\Delta$ for 9 & $\sigma_\Delta$ for 25\\\midrule
+all six pulsar channels $\div f$ & MORE & 23.8 & 219 & \ensuremath{4.0\times10^{-8}} & \ensuremath{4.3\times10^{-9}} \\
+all six pulsar channels $\div f$ & Cassini & 138 & 261 & \ensuremath{6.9\times10^{-9}} & \ensuremath{3.6\times10^{-9}} \\
+only J0337 $\sigma_\Delta\div f_{J0337}$ & MORE & 32.8 & unreachable & \ensuremath{2.9\times10^{-8}} & -- \\
+only J0337 $\sigma_\Delta\div f_{J0337}$ & Cassini & unreachable & unreachable & -- & -- \\
+\bottomrule\end{tabular}\\[2pt]
+Table 7. Noiseless precision requirements at the benchmark $\alpha_Y=\ensuremath{4.699\times10^{-5}}$ ($\sigma_\Delta$ today $\ensuremath{9.5\times10^{-7}}$).
+\end{center}
+
+(e) Today's published values (Cassini, J0337, five dipoles, NICER) give $\chi^2_{\rm GR}=2.54$, $\chi^2_{\rm BD}=2.54$, $\chi^2_{\rm TAL}=2.54$ for 8 data: no preference.
+
+\begin{center}\includegraphics[width=0.93\linewidth]{fig5_simulation_EN.png}\\
+\small Figure 5. (a), (b) Distributions of $\chi^2_{\rm BD}-\chi^2_{\rm TAL}$ for the three truths (MORE+P10; MORE + J0337 only); (c) TAL-claim rate versus the true $\alpha_Y$ (solid: TAL truth; dotted: BD truth).\end{center}
+\begin{center}\includegraphics[width=0.93\linewidth]{fig6_precision_false_positive_EN.png}\\
+\small Figure 6. (a) Noiseless $\Delta\chi^2$ against the improvement factor: all six pulsar channels versus J0337 alone; (b) false TAL claims for BD truth with 95\,\% Clopper--Pearson upper bounds (lines) and observed rates (dots).\end{center}
+
+\section*{Conclusions}
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item \textbf{Boundary.} Photons, atomic clocks and non-fluid test bodies are not derived from $\mathcal L_m=-e^{-\varphi}\varepsilon(n)$; the $\gamma$ calibration and the $\gamma$ + SEP discriminator are a conditional H0-level model test (non-fluid clocks and light follow $g_{\mu\nu}$), not a closed multi-sector theory.
+\item On H-noV and the bare-mass branch TAL and Brans--Dicke are the same action; the $\xi\varphi^2\mathcal R$ route is DEF; the $F=e^{2\varphi}$ route is a non-constant-$\omega(\Phi)=2\pi/(\alpha_Y\Phi)$ Bergmann--Wagoner theory (constant-$\omega$ BD only with an additional factor $F$ in the kinetic term).
+\item II-Fluid is the one fully defined branch with a genuinely different action. Its strong-field difference is a universal factor $\tfrac12$ in $s_A$; it hides from every single-channel test.
+\item It becomes testable only by combining channels with different powers of $s_A$: $\gamma$ (power 0), SEP $\Delta$ (power 1), dipole radiation (power 2). Noiselessly, $\Delta\chi^2=9$ needs all six pulsar channels improved together by $23.81$; J0337 alone must improve by $32.8$ and still saturates at $9.32$; $\Delta\chi^2=25$ is not reachable that way.
+\item Simulated-data error rates are measured, not assumed: benchmark 0/4000 false claims means $<0.075\,\%$ (95\,\%); the worst scanned allowed BD cell is 0.30\,\%; $\Delta\chi^2\ge9$ and $\ge25$ are conventional thresholds.
+\item The BepiColombo GR counter-test stays valuable independently; on II-Fluid its pre-registered cap reads $1-\gamma\le\ensuremath{1.58\times10^{-5}}$ instead of $7.48\times10^{-6}$.
+\end{itemize}
+
+\textbf{Limits.} Linear order in $\alpha_0$ for the library charges (coupled check $\le\ensuremath{3.8\times10^{-8}}$); white-dwarf sensitivities set to 0; Gaussian independent likelihoods with the larger side of asymmetric errors; leading-order dipole formula; future pulsar precision by linear scaling; the EOS library is a finite set of draws, not a posterior; $\Lambda$ in the scalar models without the scalar tidal channel; no slow cosmological change of $\phi_0$; couplings of non-fluid matter are not defined by the action (H0 boundary); the noiseless requirements ignore propagated pulsar-mass noise, which the Monte Carlo includes. Reproducibility: the scripts reproduce every output byte for byte on the machine that wrote them; on another CPU or BLAS build use \texttt{--check-tol} (subtracted residuals such as $\Delta z$, $\Delta\Lambda$ and $\phi_0$ residuals can differ by $\sim10^{-11}$, physical observables and bounds agree to machine precision).
+
+\section*{References}
+{\footnotesize
+Antoniadis J.\ et al.\ 2013, Science 340, 1233232 \textbullet{}
+Bertolami O., Lobo F.\,S.\,N., P\'aramos J.\ 2008, PRD 78, 064036 \textbullet{}
+Bertotti B., Iess L., Tortora P.\ 2003, Nature 425, 374 \textbullet{}
+Brown J.\,D.\ 1993, CQG 10, 1579 \textbullet{}
+Brown S.\,M.\ 2023, arXiv:2210.14025 \textbullet{}
+Creci G., Hinderer T., Steinhoff J.\ 2023, PRD 108, 124073 \textbullet{}
+Damour T., Esposito-Far\`ese G.\ 1992, CQG 9, 2093; 1993, PRL 70, 2220; 1996, PRD 54, 1474 \textbullet{}
+De Marchi F., Cascioli G.\ 2020, CQG 37, 095007 \textbullet{}
+Freire P.\,C.\,C.\ et al.\ 2012, MNRAS 423, 3328 \textbullet{}
+Guo Y.\,J.\ et al.\ 2021, A\&A 654, A16 \textbullet{}
+Hebeler K.\ et al.\ 2013, ApJ 773, 11 \textbullet{}
+Hinderer T.\ 2008, ApJ 677, 1216 \textbullet{}
+Kramer M.\ et al.\ 2021, PRX 11, 041050 \textbullet{}
+Liu K.\ et al.\ 2020, MNRAS 499, 2276 \textbullet{}
+Read J.\,S.\ et al.\ 2009, PRD 79, 124032 \textbullet{}
+Riley T.\,E.\ et al.\ 2019, ApJL 887, L21 \textbullet{}
+Shao L.\ et al.\ 2015, PoS(AASKA14)042, arXiv:1501.00058 \textbullet{}
+Tolman R.\,C.\ 1930, Phys.\ Rev.\ 35, 875 \textbullet{}
+Voisin G.\ et al.\ 2020, A\&A 638, A24; Voisin G.\ et al.\ 2024, arXiv:2411.10066 \textbullet{}
+BepiColombo $\sigma_\gamma$ scenarios as in the Step B package (De Marchi \& Cascioli 2020; Iess et al.\ 2021; Milani et al.\ 2002) \textbullet{}
+TAL corpus: Zenodo 10.5281/zenodo.23639084 (V23), 23727585 (V26), 23960821, 23964973; BepiColombo pre-registration r2: 10.5281/zenodo.25154786.}
+
+\medskip{\footnotesize Code and data: \texttt{tal\_vs\_bd\_separation.py}, \texttt{tvb\_core.py}, \texttt{build\_docs.py} (each with \texttt{--check}; the first also \texttt{--check-tol}). \copyright{} 2026 David Szabolcsi (ORCID: 0009-0005-6300-074X) \textperiodcentered{} License: CC BY-NC 4.0 International --- Commercial use only with the author\textquotesingle{}s permission.}
+\end{document}

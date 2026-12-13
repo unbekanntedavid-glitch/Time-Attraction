@@ -1,5 +1,15 @@
 # Changelog
 
+## TAL vs. GR vs. matched Brans–Dicke separation r2 — 2026-12-13
+
+Separating the Time Attraction Law from GR and the matched Brans–Dicke control: action audit, nuisance refitting and a three-way simulated-data test (revision r2). Folder: [`TAL_vs_BD_szetvalasztas_2026-12-13_r2/`](TAL_vs_BD_szetvalasztas_2026-12-13_r2/). Zenodo DOI: [10.5281/zenodo.25159054](https://doi.org/10.5281/zenodo.25159054). Concept DOI: [10.5281/zenodo.22983681](https://doi.org/10.5281/zenodo.22983681). Author: David Szabolcsi (ORCID [0009-0005-6300-074X](https://orcid.org/0009-0005-6300-074X)). Action-level audit of every TAL branch: only II-Fluid differs from Brans–Dicke; after nuisance refitting only channel combinations (mainly γ + SEP) survive; three-way simulated-data test with 4000 realizations per truth. Boundary (H0): the γ calibration and the γ + SEP discriminator are a conditional H0-level model test. Magyar: az r2 hatásszinten veti össze a TAL ágait a Brans–Dicke-elmélettel; csak az II-Fluid ág tér el, és a zavaró paraméterek újraillesztése után csak a csatorna-kombinációk maradnak meg. Numerical cross-checks with Academia Co-scientist (AI-assisted); not peer review.
+
+© 2026 David Szabolcsi (ORCID: 0009-0005-6300-074X) · License: CC BY-NC 4.0 International — Commercial use only with the author's permission.
+
+© 2026 Szabolcsi Dávid (ORCID: 0009-0005-6300-074X) · Licenc: CC BY-NC 4.0 International — Kereskedelmi hasznosítás kizárólag a szerző engedélyével.
+
+- Added [`TAL_vs_BD_szetvalasztas_2026-12-13_r2/`](TAL_vs_BD_szetvalasztas_2026-12-13_r2/): unpacked package files (English and Hungarian PDFs) and the Zenodo deposit archive `zenodo_deposit/TAL_vs_BD_szetvalasztas_2026-12-13_r2_EN_HU.zip`. `ZENODO_ACADEMIA_METADATA_EN_HU.txt` is not placed in the repository folder.
+
 ## TAL H-noV: open (λ, α_Y) window & MORE interpretation protocol r2 — 2026-12-13
 
 TAL H-noV open (λ, α_Y) window and BepiColombo MORE interpretation protocol (revision r2). Folder: [`TAL_nyitott_ablak_MORE_2026-12-13_r2/`](TAL_nyitott_ablak_MORE_2026-12-13_r2/). Zenodo DOI: [10.5281/zenodo.25157418](https://doi.org/10.5281/zenodo.25157418). Concept DOI: [10.5281/zenodo.22983681](https://doi.org/10.5281/zenodo.22983681). Author: David Szabolcsi (ORCID [0009-0005-6300-074X](https://orcid.org/0009-0005-6300-074X)). The MORE classification is an exhaustive, mutually exclusive 8-band partition of x = 1 − γ̂ on the whole real line: bands 1, 2, 3, 4, 5a, 5b, 5c and 6, with no gaps and no overlaps. Magyar: a MORE-osztályozás az x = 1 − γ̂ számegyenes hézag és átfedés nélküli, kimerítő, egymást kizáró 8 sávos felosztása (1, 2, 3, 4, 5a, 5b, 5c, 6). Numerical cross-checks with Academia Co-scientist (AI-assisted); not peer review.
