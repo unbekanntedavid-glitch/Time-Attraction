@@ -1,0 +1,788 @@
+{
+ "anchors": {
+  "alpha0_bench": -0.001933819227,
+  "alpha0_expr": "-sqrt(alpha_Y)/(2*sqrt(pi))",
+  "alpha0_sq_bench": 3.739656803e-06,
+  "alpha0_sq_is_aY_over_4pi": true,
+  "alphaY_bench": 4.699391336e-05,
+  "bench_consistent": true,
+  "cap6_conf_alphaY": 4.699391547e-05,
+  "cap6_conf_omg": 7.479285972e-06,
+  "cap6_fluid_alphaY": 9.900190458e-05,
+  "cap6_fluid_omg": 1.575651835e-05,
+  "cassini_cap_alphaY": 0.0001570815962,
+  "cassini_cap_consistent": true,
+  "cassini_central": 2.1e-05,
+  "cassini_omg_max": 2.5e-05,
+  "cassini_ref": "Bertotti, Iess & Tortora 2003, Nature 425, 374: gamma - 1 = (2.1 +- 2.3) x 10^-5",
+  "cassini_sigma": 2.3e-05,
+  "omg_is_2a0sq_over_1pa0sq": true,
+  "one_minus_gamma_expr": "2*alpha_Y/(alpha_Y + 4*pi)",
+  "phi_conversion": "phi_DEF = kappa*phi_DD = sqrt(4 pi/alpha_Y) phi_TAL ; A = exp(a0 phi_DEF) = exp(-phi_TAL), a0 = -sqrt(alpha_Y/4 pi)",
+  "s_ratio_max_dev": 3.802574505e-08,
+  "s_ratio_statement": "s_TAL = s_BD/2 (r2, Tolman identity, coupled check)",
+  "sigma_gamma_MORE": 1e-06,
+  "sigma_gamma_MORE_consistent": true
+ },
+ "classical": {
+  "aY_MORE_3sigma": 1.884955592e-05,
+  "window_conf": [
+   1.884955592e-05,
+   4.699391547e-05
+  ],
+  "window_fluid": [
+   1.884955592e-05,
+   9.900190458e-05
+  ]
+ },
+ "couplings": {
+  "conversion": "d_i(DD) = sqrt(alpha_Y/4 pi) * d_i(TAL)",
+  "d_e": 0.9335503148,
+  "d_g_mZ": 5.916370346,
+  "d_m_mZ": -0.3505211614,
+  "inv_alpha_s": {
+   "1.22e+19": 52.47623839,
+   "1000.0": 11.21030818,
+   "10000000000.0": 29.16723035,
+   "1e+16": 44.55887793,
+   "2.0": 3.735521485,
+   "91.1876": 8.474576271
+  }
+ },
+ "dd_table1_check": {
+  "Al": {
+   "Qe_prime": 0.001482962963,
+   "minusQm_prime": 0.01226962963,
+   "rel_dev_Qe": 0.002002002002,
+   "rel_dev_Qm": -3.018503426e-05
+  },
+  "Be": {
+   "Qe_prime": 0.0004935698529,
+   "minusQm_prime": 0.01739673482,
+   "rel_dev_Qe": -0.0008707430169,
+   "rel_dev_Qm": -0.0001876541981
+  },
+  "Pt": {
+   "Qe_prime": 0.004086953475,
+   "minusQm_prime": 0.006950106255,
+   "rel_dev_Qe": -0.0007448715966,
+   "rel_dev_Qm": 1.528846643e-05
+  },
+  "Ti": {
+   "Qe_prime": 0.002044962505,
+   "minusQm_prime": 0.0102844817,
+   "rel_dev_Qe": 0.002432600518,
+   "rel_dev_Qm": 0.0004359626496
+  }
+ },
+ "electrons": {
+  "c1": 14.4381,
+  "c2": 1.55468e-06,
+  "g1": 2.39,
+  "g2": 5.35,
+  "ref": "total electronic binding energy B_e(Z) = 14.4381 Z^2.39 + 1.55468e-6 Z^5.35 eV (Lunney, Pearson & Thibault, Rev. Mod. Phys. 75, 1021 (2003); coefficients as quoted by Dzuba & Flambaum, arXiv:2408.04231, fit range 18 <= Z <= 106)"
+ },
+ "experiments": {
+  "CLOCK_alpha": {
+   "c": 1.4e-08,
+   "dPhi": 1.65e-10,
+   "ref": "Lange et al., Phys. Rev. Lett. 126, 011102 (2021), arXiv:2010.06620: (c^2/alpha) d alpha/d Phi = 14(11) x 10^-9, annual Delta Phi/c^2 = 1.65 x 10^-10",
+   "stat": 1.1e-08,
+   "syst": 0.0
+  },
+  "CLOCK_mu": {
+   "c": 7e-08,
+   "ref": "Lange et al., Phys. Rev. Lett. 126, 011102 (2021), arXiv:2010.06620: (c^2/mu) d mu/d Phi = 7(45) x 10^-8, mu = m_p/m_e",
+   "stat": 4.5e-07,
+   "syst": 0.0
+  },
+  "EW_BeAl": {
+   "c": -7e-14,
+   "pair": [
+    "Be",
+    "Al"
+   ],
+   "ref": "Wagner et al., Class. Quantum Grav. 29, 184002 (2012), arXiv:1207.2442: eta_Earth(Be,Al) = (-0.7 +- 1.3) x 10^-13",
+   "stat": 1.3e-13,
+   "syst": 0.0
+  },
+  "EW_BeTi": {
+   "c": 3e-14,
+   "pair": [
+    "Be",
+    "Ti"
+   ],
+   "ref": "Schlamminger et al., Phys. Rev. Lett. 100, 041101 (2008), arXiv:0712.0607; Wagner et al., Class. Quantum Grav. 29, 184002 (2012), arXiv:1207.2442: eta_Earth(Be,Ti) = (0.3 +- 1.8) x 10^-13",
+   "stat": 1.8e-13,
+   "syst": 0.0
+  },
+  "GALILEO_Delva": {
+   "c": 1.9e-06,
+   "ref": "Delva et al., Phys. Rev. Lett. 121, 231101 (2018), arXiv:1812.03711: redshift deviation (0.19 +- 2.48) x 10^-5 (passive H masers)",
+   "stat": 2.48e-05,
+   "syst": 0.0
+  },
+  "GALILEO_Herrmann": {
+   "c": 4.5e-05,
+   "ref": "Herrmann et al., Phys. Rev. Lett. 121, 231102 (2018), arXiv:1812.09161: alpha_rs = (4.5 +- 3.1) x 10^-5",
+   "stat": 3.1e-05,
+   "syst": 0.0
+  },
+  "LLR_DD": {
+   "c": -1e-13,
+   "ref": "lunar laser ranging (Delta a/a)_Earth-Moon = (-1.0 +- 1.4) x 10^-13 as quoted by Damour & Donoghue, Class. Quantum Grav. 27, 202001 (2010), arXiv:1007.2790, Eq. (30)",
+   "stat": 1.4e-13,
+   "syst": 0.0
+  },
+  "MICROSCOPE": {
+   "c": -1.5e-15,
+   "pair": [
+    "TiAlV",
+    "PtRh"
+   ],
+   "ref": "Touboul et al., Phys. Rev. Lett. 129, 121102 (2022), arXiv:2209.15487: eta(Ti,Pt) = [-1.5 +- 2.3(stat) +- 1.5(syst)] x 10^-15; test masses PtRh(90/10) and TiAlV(90/6/4)",
+   "stat": 2.3e-15,
+   "syst": 1.5e-15
+  }
+ },
+ "kinetic": {
+  "Al": {
+   "A": 27,
+   "Be_MeV": 0.006636320784,
+   "Ekin_bulk": 589.2210501,
+   "Ekin_lda": 395.7957005,
+   "K_bulk": 0.04625852736,
+   "K_e": 5.28084133e-07,
+   "K_lda": 0.0311571748,
+   "M_MeV": 25133.57387,
+   "P3_bulk": 1162.642115,
+   "P3_lda": 783.0911545,
+   "Z": 13
+  },
+  "Be": {
+   "A": 9,
+   "Be_MeV": 0.0003966763023,
+   "Ekin_bulk": 197.5757077,
+   "Ekin_lda": 105.8782177,
+   "K_bulk": 0.04643341763,
+   "K_e": 9.450511637e-08,
+   "K_lda": 0.02498894937,
+   "M_MeV": 8394.81115,
+   "P3_bulk": 389.7997721,
+   "P3_lda": 209.7775108,
+   "Z": 4
+  },
+  "Fe": {
+   "A": 56,
+   "Be_MeV": 0.034835115,
+   "Ekin_bulk": 1224.559273,
+   "Ekin_lda": 913.7305932,
+   "K_bulk": 0.04644754904,
+   "K_e": 1.339315328e-06,
+   "K_lda": 0.03472618432,
+   "M_MeV": 52019.28815,
+   "P3_bulk": 2416.168437,
+   "P3_lda": 1806.431389,
+   "Z": 26
+  },
+  "H": {
+   "A": 1,
+   "Be_MeV": 1.443810155e-05,
+   "Ekin_bulk": 0.0,
+   "Ekin_lda": 0.0,
+   "K_bulk": 0.0,
+   "K_e": 3.075384677e-08,
+   "K_lda": 0.0,
+   "M_MeV": 938.9460552,
+   "P3_bulk": 0.0,
+   "P3_lda": 0.0,
+   "Z": 1
+  },
+  "He": {
+   "A": 4,
+   "Be_MeV": 7.567842743e-05,
+   "Ekin_bulk": 87.22711167,
+   "Ekin_lda": 36.93168916,
+   "K_bulk": 0.04616411485,
+   "K_e": 4.059567753e-08,
+   "K_lda": 0.01965616704,
+   "M_MeV": 3728.398294,
+   "P3_bulk": 172.1182071,
+   "P3_lda": 73.28601965,
+   "Z": 2
+  },
+  "O": {
+   "A": 16,
+   "Be_MeV": 0.002079299965,
+   "Ekin_bulk": 348.9084467,
+   "Ekin_lda": 212.9224158,
+   "K_bulk": 0.04619700884,
+   "K_e": 2.790449671e-07,
+   "K_lda": 0.02828647603,
+   "M_MeV": 14902.97414,
+   "P3_bulk": 688.4728283,
+   "P3_lda": 421.5526209,
+   "Z": 8
+  },
+  "Pt": {
+   "A": 195,
+   "Be_MeV": 0.5010373197,
+   "Ekin_bulk": 4344.71547,
+   "Ekin_lda": 3665.976674,
+   "K_bulk": 0.04715420065,
+   "K_e": 5.514400561e-06,
+   "K_lda": 0.03983181823,
+   "M_MeV": 181719.5955,
+   "P3_bulk": 8568.842267,
+   "P3_lda": 7238.221896,
+   "Z": 78
+  },
+  "Rh": {
+   "A": 103,
+   "Be_MeV": 0.1301164311,
+   "Ekin_bulk": 2265.515129,
+   "Ekin_lda": 1808.496916,
+   "K_bulk": 0.0466267175,
+   "K_e": 2.714821823e-06,
+   "K_lda": 0.03727657271,
+   "M_MeV": 95856.3321,
+   "P3_bulk": 4469.466118,
+   "P3_lda": 3573.195534,
+   "Z": 45
+  },
+  "Si": {
+   "A": 28,
+   "Be_MeV": 0.007922668807,
+   "Ekin_bulk": 610.5897817,
+   "Ekin_lda": 412.6072177,
+   "K_bulk": 0.04605431379,
+   "K_e": 6.056851966e-07,
+   "K_lda": 0.03120410074,
+   "M_MeV": 26161.01187,
+   "P3_bulk": 1204.82745,
+   "P3_lda": 816.3308498,
+   "Z": 14
+  },
+  "Ti": {
+   "A": 48,
+   "Be_MeV": 0.02335285937,
+   "Ekin_bulk": 1050.66862,
+   "Ekin_lda": 768.6269423,
+   "K_bulk": 0.04649291698,
+   "K_e": 1.047499298e-06,
+   "K_lda": 0.03408437669,
+   "M_MeV": 44587.8282,
+   "P3_bulk": 2073.018195,
+   "P3_lda": 1519.748332,
+   "Z": 22
+  },
+  "V": {
+   "A": 51,
+   "Be_MeV": 0.02597414126,
+   "Ekin_bulk": 1117.945224,
+   "Ekin_lda": 824.3525165,
+   "K_bulk": 0.04648226424,
+   "K_e": 1.09475035e-06,
+   "K_lda": 0.0343459888,
+   "M_MeV": 47452.17257,
+   "P3_bulk": 2205.684424,
+   "P3_lda": 1629.791788,
+   "Z": 23
+  }
+ },
+ "kinetic_materials": {
+  "Al": {
+   "K_bulk": 0.04625852736,
+   "K_e": 5.28084133e-07,
+   "K_lda": 0.0311571748
+  },
+  "Be": {
+   "K_bulk": 0.04643341763,
+   "K_e": 9.450511637e-08,
+   "K_lda": 0.02498894937
+  },
+  "Earth": {
+   "K_bulk": 0.04623605497,
+   "K_e": 7.342575109e-07,
+   "K_lda": 0.03134224873
+  },
+  "Pt": {
+   "K_bulk": 0.04715420065,
+   "K_e": 5.514400561e-06,
+   "K_lda": 0.03983181823
+  },
+  "PtRh": {
+   "K_bulk": 0.04710145233,
+   "K_e": 5.234442688e-06,
+   "K_lda": 0.03957629368
+  },
+  "Sun": {
+   "K_bulk": 0.01209082246,
+   "K_e": 3.652664273e-08,
+   "K_lda": 0.005263596287
+  },
+  "Ti": {
+   "K_bulk": 0.04649291698,
+   "K_e": 1.047499298e-06,
+   "K_lda": 0.03408437669
+  },
+  "TiAlV": {
+   "K_bulk": 0.04647842749,
+   "K_e": 1.01822443e-06,
+   "K_lda": 0.03391920906
+  }
+ },
+ "llr_total_stress": {
+  "Egrav_over_Mc2_Earth_uniform": 4.176764752e-10,
+  "Egrav_over_Mc2_Moon_uniform": 1.884679403e-11,
+  "aY_LLR": 0.01197308289,
+  "coef": 3.17378576e-11,
+  "da_bench": 1.491486131e-15
+ },
+ "materials": {
+  "Al": {
+   "Al": 1.0
+  },
+  "Be": {
+   "Be": 1.0
+  },
+  "Earth": {
+   "Fe": 0.3333333333,
+   "O": 0.3550421916,
+   "Si": 0.311624475
+  },
+  "Pt": {
+   "Pt": 1.0
+  },
+  "PtRh": {
+   "Pt": 0.9,
+   "Rh": 0.1
+  },
+  "Sun": {
+   "H": 0.7381,
+   "He": 0.2485,
+   "O": 0.0134
+  },
+  "Ti": {
+   "Ti": 1.0
+  },
+  "TiAlV": {
+   "Al": 0.06,
+   "Ti": 0.9,
+   "V": 0.04
+  }
+ },
+ "materials_note": "MICROSCOPE alloys by mass (Touboul 2022); Earth = 2/3 SiO2 mantle + 1/3 Fe core (the approximation of Damour & Donoghue 2010); Sun = present-day photosphere X = 0.7381, Y = 0.2485, Z = 0.0134 (Asplund et al., ARA&A 47, 481 (2009)), metals represented by O",
+ "meta": {
+  "author": "David Szabolcsi (ORCID: 0009-0005-6300-074X)",
+  "date": "2026-12-13",
+  "inputs": {
+   "part1_action_audit.json": "7d94601a75ee46578a9c0f9c34e0b330d6cd1444db37b9833285ac305b37fb3f",
+   "tal_vs_bd_numbers.json": "fb40a21caa30f99f083b98132c9a7e5c4c67d6631b0e38e5b9f79ab68f846b43"
+  },
+  "json_precision": "10 significant digits; nuclear-kinetic inputs quantised to 12 significant digits",
+  "licence": "CC BY-NC 4.0 International",
+  "revision": "audit r2 (r1 reviewed; see README changelog)",
+  "title": "Microphysical matter-sector and WEP audit of the TAL II-Fluid coupling"
+ },
+ "nuclear": {
+  "EA0": -16.0,
+  "HBARC": 197.3269804,
+  "K0": 240.0,
+  "MAMU_DD": 931.0,
+  "MN": 938.91875,
+  "N0": 0.16,
+  "U_MEV": 931.4941024,
+  "ref": "n0 = 0.16 fm^-3, E/A = -16 MeV, K = 240 MeV (standard nuclear-matter saturation values); m_amu(DD) = 931 MeV as in Damour-Donoghue Eq. (15)"
+ },
+ "nuclear_matter": {
+  "EA_at_n0": -16.0,
+  "EF0": 36.84587921,
+  "P_kin_at_n0": 2.35813627,
+  "P_tot_at_n0": 0.0,
+  "P_tot_zero_threshold": 1e-09,
+  "T0": 22.10752753,
+  "a": -209.2479677,
+  "b": 156.4020884,
+  "eps_at_n0": 147.667,
+  "sigma": 1.351329237,
+  "threeP_kin_over_eps_at_n0": 0.04790785219
+ },
+ "part1": {
+  "Dirac_T00": "2*k**2 + 2*m**2",
+  "Dirac_eom_residual_zero": true,
+  "Dirac_onshell_L": "0",
+  "Dirac_rescaling_f_L(f^-1/2 chi) - L(chi)": "0",
+  "KG_rescaling_leftover": "(-4*F(t, z)*Derivative(F(t, z), t)*Derivative(s(t, z), t) + 4*F(t, z)*Derivative(F(t, z), z)*Derivative(s(t, z), z) + s(t, z)*Derivative(F(t, z), t)**2 - s(t, z)*Derivative(F(t, z), z)**2)*s(t, z)/(8*F(t, z)**2)",
+  "KG_rescaling_leftover_has_no_mass_term": true,
+  "KG_wave_avg_L": "0",
+  "KG_wave_avg_energy": "a**2*(k**2 + m**2)/2",
+  "Maxwell_plane_wave_L": "0  (E^2 = B^2 for a null wave)",
+  "disformal_linear_dg_equals_conformal": true,
+  "dln_Lambda_dphiT_tree": "2*pi/(alpha_UV*b0)",
+  "dln_alpha_dphiT_tree": "1",
+  "fluid_Leps_force_is_minus_(e+p)h": true,
+  "fluid_Leps_no_energy_exchange": true,
+  "fluid_Lp_force_is_minus_(e+p)uu": true,
+  "fluid_note": "same T_{mu nu}, different f(phi) physics: L_m=-eps gives a force orthogonal to u (fifth force, no energy exchange) and scalar source -eps; L_m=+p gives exchange along u and scalar source +p; conformal coupling gives the trace T=-eps+3p",
+  "identity": "nabla_mu T^{mu nu} = (f'/f) (L_m g^{mu nu} - T^{mu nu}) nabla_mu phi  <=>  nabla_mu (f T^{mu nu}) = f' L_m nabla^nu phi",
+  "identity_maxwell_field": true,
+  "identity_scalar_field": true,
+  "radiation_fluid_note": "r2 Part 1: conformal radiation-like fluid -kappa n^{4/3} (decoupled), II-Fluid -kappa n^{4/3} e^{-phi} (coupled); keeping photons on g is the extra assumption H0",
+  "scalar_eq": "Box phi = - alpha_Y f'(phi) L_m   (scalar source = on-shell value of L_m)",
+  "source_table": {
+   "II-Fluid (L=-eps)": "-eps",
+   "Schutz-type (L=+p)": "+p",
+   "conformal A^2 g (Einstein frame)": "T = -eps + 3p",
+   "free Dirac field (on shell)": "0",
+   "free Klein-Gordon wave (time average)": "0",
+   "free Maxwell radiation (time average)": "0",
+   "point particle at rest": "-m"
+  }
+ },
+ "routes": {
+  "A_1loop@mZ": {
+   "aY_CASSINI": 5.435105111e-06,
+   "aY_CLOCK_alpha": 9.014023175e-08,
+   "aY_CLOCK_mu": 4.242097863e-07,
+   "aY_EW_BeAl": 2.4086612e-11,
+   "aY_EW_BeTi": 2.082437903e-11,
+   "aY_GALILEO_Delva": 1.589102192e-05,
+   "aY_GALILEO_Herrmann": 3.301629796e-05,
+   "aY_MICROSCOPE": 1.010382949e-12,
+   "aY_MORE_3sigma": 6.522126134e-07,
+   "aY_best": 1.010382949e-12,
+   "aY_best_by": "aY_MICROSCOPE",
+   "alpha_Earth": 5.410476984,
+   "alpha_Sun": 5.375959209,
+   "alpha_proton": 5.34496604,
+   "annual_dlnalpha_bench": 3.096773105e-15,
+   "coef_CLOCK_alpha": 0.3993777174,
+   "coef_CLOCK_mu": 2.286604485,
+   "coef_EW_BeAl": 0.01370055697,
+   "coef_EW_BeTi": 0.01872804944,
+   "coef_GALILEO": -3.240823672,
+   "coef_MICROSCOPE": 0.006919962469,
+   "d": [
+    0.9335503148,
+    5.916370346,
+    -0.3505211614,
+    -0.3505211614,
+    0.0
+   ],
+   "eta_bench_EW_BeAl": 6.438427874e-07,
+   "eta_bench_EW_BeTi": 8.801043327e-07,
+   "eta_bench_MICROSCOPE": 3.251961167e-07,
+   "gap_MORE_over_best": 645510.3126,
+   "omg_at_best": 4.647485782e-12,
+   "omg_bench": 0.0002161591745,
+   "omg_coef": 4.59972705
+  },
+  "A_de_only": {
+   "aY_CASSINI": 437.3475714,
+   "aY_CLOCK_alpha": 0.0008085894231,
+   "aY_CLOCK_mu": 32.36646252,
+   "aY_EW_BeAl": 2.409318725e-06,
+   "aY_EW_BeTi": 1.858283964e-06,
+   "aY_GALILEO_Delva": 0.0961017416,
+   "aY_GALILEO_Herrmann": 0.1996676961,
+   "aY_MICROSCOPE": 2.69902593e-08,
+   "aY_MORE_3sigma": 52.48170857,
+   "aY_best": 2.69902593e-08,
+   "aY_best_by": "aY_MICROSCOPE",
+   "alpha_Earth": 0.001803687123,
+   "alpha_Sun": 0.0005993031755,
+   "alpha_proton": 0.0006284052192,
+   "annual_dlnalpha_bench": 3.452232213e-19,
+   "coef_CLOCK_alpha": 4.452197737e-05,
+   "coef_CLOCK_mu": 2.996929304e-08,
+   "coef_EW_BeAl": -1.369681797e-07,
+   "coef_EW_BeTi": -2.098710464e-07,
+   "coef_GALILEO": 0.0005358903923,
+   "coef_MICROSCOPE": -2.590494597e-07,
+   "d": [
+    0.9335503148,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "eta_bench_EW_BeAl": -6.436670768e-12,
+   "eta_bench_EW_BeTi": -9.862661773e-12,
+   "eta_bench_MICROSCOPE": -1.217374786e-11,
+   "gap_MORE_over_best": 1944468484.0,
+   "omg_at_best": 1.542838069e-15,
+   "omg_bench": 2.686302408e-12,
+   "omg_coef": 5.716277312e-08
+  },
+  "A_tree@mZ": {
+   "aY_CASSINI": 5.374744373e-06,
+   "aY_CLOCK_alpha": 8.963829833e-08,
+   "aY_CLOCK_mu": 4.193374714e-07,
+   "aY_EW_BeAl": 2.542017433e-11,
+   "aY_EW_BeTi": 2.198558167e-11,
+   "aY_GALILEO_Delva": 1.574140131e-05,
+   "aY_GALILEO_Herrmann": 3.270543573e-05,
+   "aY_MICROSCOPE": 1.072542634e-12,
+   "aY_MORE_3sigma": 6.449693248e-07,
+   "aY_best": 1.072542634e-12,
+   "aY_best_by": "aY_MICROSCOPE",
+   "alpha_Earth": 5.438784825,
+   "alpha_Sun": 5.406062118,
+   "alpha_proton": 5.3769611,
+   "annual_dlnalpha_bench": 3.114113616e-15,
+   "coef_CLOCK_alpha": 0.4016140497,
+   "coef_CLOCK_mu": 2.313172722,
+   "coef_EW_BeAl": 0.01298181499,
+   "coef_EW_BeTi": 0.01773889842,
+   "coef_GALILEO": -3.271627411,
+   "coef_MICROSCOPE": 0.006518912972,
+   "d": [
+    0.9335503148,
+    5.916370346,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "eta_bench_EW_BeAl": 6.100662887e-07,
+   "eta_bench_EW_BeTi": 8.336202554e-07,
+   "eta_bench_MICROSCOPE": 3.063492314e-07,
+   "gap_MORE_over_best": 601346.0954,
+   "omg_at_best": 4.988807649e-12,
+   "omg_bench": 0.0002185867369,
+   "omg_coef": 4.651384003
+  },
+  "B_1loop@mZ": {
+   "aY_CASSINI": 5.436317107e-06,
+   "aY_CLOCK_alpha": "inf",
+   "aY_CLOCK_mu": 4.243069674e-07,
+   "aY_EW_BeAl": 2.339311817e-11,
+   "aY_EW_BeTi": 2.015384999e-11,
+   "aY_GALILEO_Delva": 1.062577578e-05,
+   "aY_GALILEO_Herrmann": 2.207685454e-05,
+   "aY_MICROSCOPE": 9.086812084e-13,
+   "aY_MORE_3sigma": 6.523580529e-07,
+   "aY_best": 9.086812084e-13,
+   "aY_best_by": "aY_MICROSCOPE",
+   "alpha_Earth": 5.408673297,
+   "alpha_Sun": 5.375359906,
+   "alpha_proton": 5.344337635,
+   "annual_dlnalpha_bench": 0.0,
+   "coef_CLOCK_alpha": 0.0,
+   "coef_CLOCK_mu": 2.286080773,
+   "coef_EW_BeAl": 0.01410671282,
+   "coef_EW_BeTi": 0.01935114135,
+   "coef_GALILEO": -4.846704942,
+   "coef_MICROSCOPE": 0.007694460965,
+   "d": [
+    0.0,
+    5.916370346,
+    -0.3505211614,
+    -0.3505211614,
+    0.0
+   ],
+   "eta_bench_EW_BeAl": 6.629296401e-07,
+   "eta_bench_EW_BeTi": 9.093858601e-07,
+   "eta_bench_MICROSCOPE": 3.615928319e-07,
+   "gap_MORE_over_best": 717917.4026,
+   "omg_at_best": 4.178753697e-12,
+   "omg_bench": 0.000216110983,
+   "omg_coef": 4.598701567
+  },
+  "B_tree@mZ": {
+   "aY_CASSINI": 5.375936234e-06,
+   "aY_CLOCK_alpha": "inf",
+   "aY_CLOCK_mu": 4.194329824e-07,
+   "aY_EW_BeAl": 2.464455347e-11,
+   "aY_EW_BeTi": 2.12353014e-11,
+   "aY_GALILEO_Delva": 1.054050355e-05,
+   "aY_GALILEO_Herrmann": 2.189968699e-05,
+   "aY_MICROSCOPE": 9.580945658e-13,
+   "aY_MORE_3sigma": 6.451123481e-07,
+   "aY_best": 9.580945658e-13,
+   "aY_best_by": "aY_MICROSCOPE",
+   "alpha_Earth": 5.436981138,
+   "alpha_Sun": 5.405462815,
+   "alpha_proton": 5.376332695,
+   "annual_dlnalpha_bench": 0.0,
+   "coef_CLOCK_alpha": 0.0,
+   "coef_CLOCK_mu": 2.312645979,
+   "coef_EW_BeAl": 0.0133903826,
+   "coef_EW_BeTi": 0.01836564467,
+   "coef_GALILEO": -4.885914582,
+   "coef_MICROSCOPE": 0.00729762211,
+   "d": [
+    0.0,
+    5.916370346,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "eta_bench_EW_BeAl": 6.292664799e-07,
+   "eta_bench_EW_BeTi": 8.630735145e-07,
+   "eta_bench_MICROSCOPE": 3.429438212e-07,
+   "gap_MORE_over_best": 673328.47,
+   "omg_at_best": 4.455477725e-12,
+   "omg_bench": 0.0002185382755,
+   "omg_coef": 4.650352778
+  },
+  "Bkin_bulk_nucleons": {
+   "aY_EW_BeAl": 2.266357743e-08,
+   "aY_EW_BeTi": 7.872861813e-08,
+   "aY_MICROSCOPE": 1.347921387e-10,
+   "aY_MORE_3sigma": 1.884955592e-05,
+   "aY_best": 1.347921387e-10,
+   "aY_best_by": "MICROSCOPE",
+   "alpha_Earth": -1.046236055,
+   "coef_EW_BeAl": 1.456080802e-05,
+   "coef_EW_BeTi": -4.953725967e-06,
+   "coef_MICROSCOPE": -5.187106724e-05,
+   "eta_bench_EW_BeAl": 6.842693505e-10,
+   "eta_bench_EW_BeTi": -2.327949689e-10,
+   "eta_bench_MICROSCOPE": -2.43762444e-09,
+   "gap_MORE_over_best": 139841.6563
+  },
+  "Bkin_bulk_nucleons_electrons": {
+   "aY_EW_BeAl": 2.271988751e-08,
+   "aY_EW_BeTi": 7.748745513e-08,
+   "aY_MICROSCOPE": 1.338859926e-10,
+   "aY_MORE_3sigma": 1.884955592e-05,
+   "aY_best": 1.338859926e-10,
+   "aY_best_by": "MICROSCOPE",
+   "alpha_Earth": -1.046236789,
+   "coef_EW_BeAl": 1.45247198e-05,
+   "coef_EW_BeTi": -5.033072765e-06,
+   "coef_MICROSCOPE": -5.222213281e-05,
+   "eta_bench_EW_BeAl": 6.82573424e-10,
+   "eta_bench_EW_BeTi": -2.365237854e-10,
+   "eta_bench_MICROSCOPE": -2.454122385e-09,
+   "gap_MORE_over_best": 140788.1105
+  },
+  "Bkin_lda_nucleons": {
+   "aY_EW_BeAl": 6.518696436e-10,
+   "aY_EW_BeTi": 5.224545964e-10,
+   "aY_MICROSCOPE": 1.505927721e-11,
+   "aY_MORE_3sigma": 1.884955592e-05,
+   "aY_best": 1.505927721e-11,
+   "aY_best_by": "MICROSCOPE",
+   "alpha_Earth": -1.031342249,
+   "coef_EW_BeAl": -0.0005062361827,
+   "coef_EW_BeTi": -0.0007464763497,
+   "coef_MICROSCOPE": -0.0004642860339,
+   "eta_bench_EW_BeAl": -2.379001931e-08,
+   "eta_bench_EW_BeTi": -3.507984491e-08,
+   "eta_bench_MICROSCOPE": -2.181861765e-08,
+   "gap_MORE_over_best": 1251690.613
+  },
+  "Bkin_lda_nucleons_electrons": {
+   "aY_EW_BeAl": 6.518233613e-10,
+   "aY_EW_BeTi": 5.223994888e-10,
+   "aY_MICROSCOPE": 1.504805119e-11,
+   "aY_MORE_3sigma": 1.884955592e-05,
+   "aY_best": 1.504805119e-11,
+   "aY_best_by": "MICROSCOPE",
+   "alpha_Earth": -1.031342983,
+   "coef_EW_BeAl": -0.0005062721277,
+   "coef_EW_BeTi": -0.000746555095,
+   "coef_MICROSCOPE": -0.0004646323965,
+   "eta_bench_EW_BeAl": -2.37917085e-08,
+   "eta_bench_EW_BeTi": -3.508354545e-08,
+   "eta_bench_MICROSCOPE": -2.183489458e-08,
+   "gap_MORE_over_best": 1252624.389
+  }
+ },
+ "scan_summary": {
+  "A_aY_best_max": 5.395500966e-12,
+  "A_gap_min": 634928.1918,
+  "B_aY_best_max": 4.278964889e-12,
+  "B_gap_min": 673328.4697,
+  "mu_range": [
+   2.0,
+   6.32455532e+18
+  ],
+  "n": 75
+ },
+ "standard_model": {
+  "AEM0_INV": 137.035999,
+  "AEMZ_INV": 127.93,
+  "ASMZ": 0.118,
+  "MB": 4.18,
+  "MC": 1.27,
+  "MT": 172.57,
+  "MZ": 91.1876,
+  "ref": "PDG 2024: alpha_s(m_Z) = 0.1180 +- 0.0009 (QCD review); MSbar alpha^(5)(M_Z)^-1 = 127.930 +- 0.008 (SM review); m_t = 172.57, m_b(m_b) = 4.18, m_c(m_c) = 1.27 GeV"
+ },
+ "verdict": [
+  {
+   "MORE_gap_min": 634928.1918,
+   "WEP": "violated",
+   "aY_max": 1.010382949e-12,
+   "aY_max_any_scale": 5.395500966e-12,
+   "action": "f(phi) L_SM (all SM fields, Maxwell included)",
+   "keeps_sTAL": "not established",
+   "route": "A",
+   "status": "excluded under stated conditions (C1-C4)"
+  },
+  {
+   "MORE_gap_min": 673328.4697,
+   "WEP": "violated",
+   "aY_max": 9.086812084e-13,
+   "aY_max_any_scale": 4.278964889e-12,
+   "action": "f(phi) L_QCD (Maxwell exempt)",
+   "keeps_sTAL": "not established",
+   "route": "B",
+   "status": "excluded under stated conditions (C1-C4)"
+  },
+  {
+   "MORE_gap_min": 139841.6563,
+   "WEP": "violated",
+   "aY_max": 1.347921387e-10,
+   "aY_max_bulk": 1.347921387e-10,
+   "aY_max_bulk_by": "MICROSCOPE",
+   "aY_max_lda": 1.505927721e-11,
+   "aY_max_lda_by": "MICROSCOPE",
+   "action": "Delta L = 3 p_kin phi (kinetic pressure only)",
+   "keeps_sTAL": "no (only the kinetic part of p couples; r2 used the total EOS pressure)",
+   "route": "B'",
+   "status": "excluded under stated conditions (C1-C4)"
+  },
+  {
+   "WEP": "satisfied at leading order (von Laue)",
+   "aY_max": 9.900190458e-05,
+   "action": "Delta L = phi h_{mu nu} T^{mu nu} of all non-gravitational fields",
+   "keeps_sTAL": "yes",
+   "route": "II-Fluid total stress",
+   "status": "fluid-level ansatz; not a covariant completion (needs a material rest frame u^mu); conditional on H0"
+  },
+  {
+   "WEP": "exact for test bodies",
+   "aY_max": 4.699391547e-05,
+   "action": "conformal A^2(phi) g (BD/DEF)",
+   "keeps_sTAL": "no (s = s_BD)",
+   "route": "C",
+   "status": "viable, identical to BD"
+  },
+  {
+   "WEP": "exact for test bodies",
+   "aY_max": 4.699391547e-05,
+   "action": "disformal A^2 g + B dphi dphi",
+   "keeps_sTAL": "no at linear order",
+   "route": "D",
+   "status": "viable, BD-like at linear static order; other disformal/dynamical/nonlinear effects not excluded"
+  },
+  {
+   "WEP": "suppressed if Earth screened",
+   "aY_max": null,
+   "action": "screened scalar (chameleon/symmetron/Vainshtein)",
+   "keeps_sTAL": "heuristic: no",
+   "route": "E",
+   "status": "heuristic only (one-parameter potential-threshold ordering); not a no-go"
+  }
+ ],
+ "woods_saxon": {
+  "a": 0.54,
+  "r1": 1.12,
+  "r2": 0.86,
+  "ref": "Woods-Saxon half-density radius R = 1.12 A^{1/3} - 0.86 A^{-1/3} fm, diffuseness a = 0.54 fm (typical textbook parameters; model input)"
+ }
+}

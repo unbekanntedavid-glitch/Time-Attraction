@@ -1,4 +1,5 @@
 [![DOI TAL microscopic action 2026-12-14](https://zenodo.org/badge/DOI/10.5281/zenodo.25198968.svg)](https://doi.org/10.5281/zenodo.25198968)
+[![DOI TAL II-Fluid unified off-shell action gate](https://zenodo.org/badge/DOI/10.5281/zenodo.25165325.svg)](https://doi.org/10.5281/zenodo.25165325)
 [![DOI TAL vs GR vs matched Brans–Dicke separation r2](https://zenodo.org/badge/DOI/10.5281/zenodo.25159054.svg)](https://doi.org/10.5281/zenodo.25159054)
 [![DOI TAL H-noV open window MORE r2](https://zenodo.org/badge/DOI/10.5281/zenodo.25157418.svg)](https://doi.org/10.5281/zenodo.25157418)
 [![DOI BepiColombo r2](https://zenodo.org/badge/DOI/10.5281/zenodo.25154786.svg)](https://doi.org/10.5281/zenodo.25154786)
@@ -94,6 +95,23 @@ Research computation, not peer reviewed.
 
 Verification: `cd TAL_mikro_akcio_2026-12-14 && sha256sum -c SHA256SUMS`.
 
+## TAL II-Fluid unified off-shell action gate
+
+**Unified off-shell action gate for the TAL II-Fluid branch** (2026-12-13)  
+Folder: [`TAL_offshell_akcio_kapu_2026-12-13/`](TAL_offshell_akcio_kapu_2026-12-13/) · License: CC BY-NC 4.0 · Zenodo DOI: [10.5281/zenodo.25165325](https://doi.org/10.5281/zenodo.25165325) · Concept DOI: [10.5281/zenodo.22983681](https://doi.org/10.5281/zenodo.22983681).
+
+The Brown off-shell perfect-fluid action with e^(−φ) ε(n) passes laboratory WEP, lunar laser ranging, Cassini, the six-pulsar set including the J0337 SEP, clocks and GW170817 with one α_Y over the whole BepiColombo window (cap 9.901e-5) and keeps s_TAL = s_BD/2. No tested action with a local microscopic origin does the same. The separation is an effective fluid-level prediction conditional on the declared action, not a general no-go. The Zenodo deposit archive is [`zenodo_deposit/TAL_offshell_akcio_kapu_2026-12-13_EN_HU.zip`](TAL_offshell_akcio_kapu_2026-12-13/zenodo_deposit/TAL_offshell_akcio_kapu_2026-12-13_EN_HU.zip). `ZENODO_ACADEMIA_METADATA_EN_HU.txt` is not in the repository folder. Author: David Szabolcsi (ORCID [0009-0005-6300-074X](https://orcid.org/0009-0005-6300-074X)).
+
+**Magyar:** A Brown-féle off-shell tökéletesfolyadék-hatás e^(−φ) ε(n) alakkal átmegy a laboratóriumi WEP-en, a holdlézeres távmérésen, a Cassini-teszten, a hatpulzáros készleten (benne a J0337 SEP), az órateszteken és a GW170817-en egyetlen α_Y-nal a BepiColombo-ablak egészén (korlát 9.901e-5), és megtartja az s_TAL = s_BD/2 összefüggést. Lokális mikroszkopikus eredetű vizsgált hatás ugyanezt nem adja. A szétválasztás a deklarált hatástól feltételes, effektív, folyadékszintű jóslat, nem általános tiltó tétel. Szerző: Szabolcsi Dávid (ORCID [0009-0005-6300-074X](https://orcid.org/0009-0005-6300-074X)).
+
+Research computation, not peer reviewed.
+
+© 2026 David Szabolcsi (ORCID: 0009-0005-6300-074X) · License: CC BY-NC 4.0 International — Commercial use only with the author's permission.
+
+© 2026 Szabolcsi Dávid (ORCID: 0009-0005-6300-074X) · Licenc: CC BY-NC 4.0 International — Kereskedelmi hasznosítás kizárólag a szerző engedélyével.
+
+Verification: `cd TAL_offshell_akcio_kapu_2026-12-13 && sha256sum -c SHA256SUMS`.
+
 ## TAL vs. GR vs. matched Brans–Dicke separation, revision r2
 
 **Separating the Time Attraction Law from GR and the matched Brans–Dicke control: action audit, nuisance refitting and a three-way simulated-data test (revision r2)** (2026-12-13)  
@@ -186,6 +204,7 @@ From V34 on, GitHub version tags follow the Zenodo version number of the record;
 | V36 | [`TimeFieldMass_2026-11-06/`](TimeFieldMass_2026-11-06/) | v36 | [10.5281/zenodo.24022021](https://doi.org/10.5281/zenodo.24022021) |
 | V40 | [`YukawaExternalScreen_2026-11-08_phase1_r2/`](YukawaExternalScreen_2026-11-08_phase1_r2/) | index 39 | [10.5281/zenodo.24060636](https://doi.org/10.5281/zenodo.24060636) |
 | TAL microscopic action 2026-12-14 | [`TAL_mikro_akcio_2026-12-14/`](TAL_mikro_akcio_2026-12-14/) | — | [10.5281/zenodo.25198968](https://doi.org/10.5281/zenodo.25198968) |
+| TAL II-Fluid off-shell action gate | [`TAL_offshell_akcio_kapu_2026-12-13/`](TAL_offshell_akcio_kapu_2026-12-13/) | — | [10.5281/zenodo.25165325](https://doi.org/10.5281/zenodo.25165325) |
 | TAL vs GR vs matched BD separation r2 | [`TAL_vs_BD_szetvalasztas_2026-12-13_r2/`](TAL_vs_BD_szetvalasztas_2026-12-13_r2/) | — | [10.5281/zenodo.25159054](https://doi.org/10.5281/zenodo.25159054) |
 | TAL H-noV open window MORE r2 | [`TAL_nyitott_ablak_MORE_2026-12-13_r2/`](TAL_nyitott_ablak_MORE_2026-12-13_r2/) | — | [10.5281/zenodo.25157418](https://doi.org/10.5281/zenodo.25157418) |
 | BepiColombo r2 | [`BepiColombo_prereg_2026-12-13_r2/`](BepiColombo_prereg_2026-12-13_r2/) | — | [10.5281/zenodo.25154786](https://doi.org/10.5281/zenodo.25154786) |
@@ -299,6 +318,7 @@ Previous version: V23 (Zenodo V23, DOI [10.5281/zenodo.23639084](https://doi.org
 | Parent | Parent record of v17 | [`10.5281/zenodo.22983681`](https://doi.org/10.5281/zenodo.22983681) |
 | V40 (external screen phase1 r2; Zenodo version index 39) | [Weak-field forces and external constraints, phase 1 r2](YukawaExternalScreen_2026-11-08_phase1_r2/) | [`10.5281/zenodo.24060636`](https://doi.org/10.5281/zenodo.24060636) |
 | TAL microscopic action 2026-12-14 | [A microscopic action for the TAL candidate U2-Y](TAL_mikro_akcio_2026-12-14/) | [`10.5281/zenodo.25198968`](https://doi.org/10.5281/zenodo.25198968) |
+| TAL II-Fluid off-shell action gate | [TAL II-Fluid unified off-shell action gate](TAL_offshell_akcio_kapu_2026-12-13/) | [`10.5281/zenodo.25165325`](https://doi.org/10.5281/zenodo.25165325) |
 | TAL vs GR vs matched BD separation r2 | [TAL vs. GR vs. matched Brans–Dicke separation, revision r2](TAL_vs_BD_szetvalasztas_2026-12-13_r2/) | [`10.5281/zenodo.25159054`](https://doi.org/10.5281/zenodo.25159054) |
 | TAL H-noV open window MORE r2 | [TAL H-noV: open (λ, α_Y) window & MORE interpretation protocol, revision r2](TAL_nyitott_ablak_MORE_2026-12-13_r2/) | [`10.5281/zenodo.25157418`](https://doi.org/10.5281/zenodo.25157418) |
 | BepiColombo r2 | [BepiColombo MORE PPN gamma pre-registration, revision r2](BepiColombo_prereg_2026-12-13_r2/) | [`10.5281/zenodo.25154786`](https://doi.org/10.5281/zenodo.25154786) |
