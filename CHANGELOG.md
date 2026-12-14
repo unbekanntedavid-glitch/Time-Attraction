@@ -1,5 +1,15 @@
 # Changelog
 
+## TAL microscopic action — 2026-12-14
+
+A microscopic action for the TAL candidate U2-Y. Folder: [`TAL_mikro_akcio_2026-12-14/`](TAL_mikro_akcio_2026-12-14/). Zenodo DOI: [10.5281/zenodo.25198968](https://doi.org/10.5281/zenodo.25198968). Concept DOI: [10.5281/zenodo.22983681](https://doi.org/10.5281/zenodo.22983681). Author: David Szabolcsi (ORCID [0009-0005-6300-074X](https://orcid.org/0009-0005-6300-074X)). The fluid limit is the II-Fluid source exp(−φ) ε, with s = s_BD/2. Benchmark: 1 − γ = 3.740×10⁻⁶, weak-field α₁ = −1.50×10⁻⁵, J0337 Δ = −6.511×10⁻⁷. Deposit archive SHA-256: `1e6873dcb1105af307d35c0196eba92c89d57444b6ee9bc9c8272dd194091b73` (3617590 bytes). Magyar: a csomag a TAL U2-Y keret jelölt mikroszkopikus hatását rögzíti; a folyadékhatár az II-Fluid forrás, s = s_BD/2. Research computation, not peer reviewed.
+
+© 2026 David Szabolcsi (ORCID: 0009-0005-6300-074X) · License: CC BY-NC 4.0 International — Commercial use only with the author's permission.
+
+© 2026 Szabolcsi Dávid (ORCID: 0009-0005-6300-074X) · Licenc: CC BY-NC 4.0 International — Kereskedelmi hasznosítás kizárólag a szerző engedélyével.
+
+- Added [`TAL_mikro_akcio_2026-12-14/`](TAL_mikro_akcio_2026-12-14/): unpacked package files (English and Hungarian PDFs) and the Zenodo deposit archive `zenodo_deposit/TAL_mikro_akcio_2026-12-14_EN_HU.zip`. `ZENODO_ACADEMIA_METADATA_EN_HU.txt` is not placed in the repository folder.
+
 ## TAL II-Fluid unified off-shell action gate — 2026-12-13
 
 Unified off-shell action gate for the TAL II-Fluid branch. Folder: [`TAL_offshell_akcio_kapu_2026-12-13/`](TAL_offshell_akcio_kapu_2026-12-13/). Zenodo DOI: [10.5281/zenodo.25165325](https://doi.org/10.5281/zenodo.25165325). Concept DOI: [10.5281/zenodo.22983681](https://doi.org/10.5281/zenodo.22983681). Author: David Szabolcsi (ORCID [0009-0005-6300-074X](https://orcid.org/0009-0005-6300-074X)). The Brown off-shell perfect-fluid action with e^(−φ) ε(n) passes laboratory WEP, lunar laser ranging, Cassini, the six-pulsar set including the J0337 SEP, clocks and GW170817 with one α_Y over the whole BepiColombo window (cap 9.901e-5) and keeps s_TAL = s_BD/2. No tested action with a local microscopic origin does the same. The separation is an effective fluid-level prediction conditional on the declared action, not a general no-go. Magyar: a Brown-féle off-shell tökéletesfolyadék-hatás e^(−φ) ε(n) alakkal átmegy a laboratóriumi WEP-en, az LLR-en, a Cassini-teszten, a hatpulzáros készleten (J0337 SEP), az órákon és a GW170817-en egyetlen α_Y-nal a BepiColombo-ablak egészén (korlát 9.901e-5), és megtartja az s_TAL = s_BD/2 összefüggést; lokális mikroszkopikus eredetű vizsgált hatás ugyanezt nem adja; a szétválasztás a deklarált hatástól feltételes, effektív, folyadékszintű jóslat, nem általános tiltó tétel. Research computation, not peer reviewed.

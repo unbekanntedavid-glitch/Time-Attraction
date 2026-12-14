@@ -1,0 +1,581 @@
+{
+ "U1": {
+  "cases": {
+   "Earth surface": {
+    "g": 9.82025048706,
+    "grad_over_c2": 1.09265022549e-16,
+    "ratio": 33374656759.9
+   },
+   "NS surface (1.4 Msun, 12 km)": {
+    "g": 1290259833330.0,
+    "grad_over_c2": 1.43560767588e-05,
+    "ratio": 4.38501839901e+21
+   },
+   "Sun at 1 AU": {
+    "g": 0.00593008351815,
+    "grad_over_c2": 6.59810775888e-20,
+    "ratio": 20153712.1927
+   },
+   "Sun surface": {
+    "g": 274.200111657,
+    "grad_over_c2": 3.05088769605e-15,
+    "ratio": 931884031080.0
+   }
+  },
+  "r_timelike_sun_m": 671588016494000.0,
+  "r_timelike_sun_pc": 0.0217646853489,
+  "rate_m": 3.27389202337e-27
+ },
+ "U2": {
+  "J0337_a_outer_m": 176574464267.0,
+  "alpha1_weak": -1.49585712731e-05,
+  "alpha1hat_J1738": {
+   "APR4": -1.22241334912e-05,
+   "H4": -1.28133619128e-05,
+   "MPA1": -1.25726630049e-05,
+   "SLy": -1.23042055946e-05,
+   "T1": -1.23039268211e-05,
+   "T2": -1.26366953765e-05
+  },
+  "alpha1hat_J1738_window_lo": {
+   "APR4": -9.8063898873e-06,
+   "H4": -1.0279078385e-05,
+   "MPA1": -1.00859858542e-05,
+   "SLy": -9.87062501233e-06,
+   "T1": -9.87040137575e-06,
+   "T2": -1.0137353651e-05
+  },
+  "alpha1hat_bound_95": [
+   -3.5e-05,
+   3.3e-05
+  ],
+  "alpha2_linear": 0.0,
+  "alpha2_quadratic_scale": 1.39850330061e-11,
+  "alphaY_cap_alpha1hat": 0.000128365693715,
+  "alphaY_cap_cassini": 0.000314167119537,
+  "alphaY_cap_pulsar6": 9.90019045758e-05,
+  "alphaY_more_lo": 3.76992249408e-05,
+  "c14_room_alpha1hat": 5.54665952179e-06,
+  "c_over_omega_b": {
+   "J0348+0432": 422237280261.0,
+   "J0737-3039A/B": 421526144861.0,
+   "J1738+0333": 1462604324460.0,
+   "J1909-3744": 6321556851400.0,
+   "J2222-0137": 10082522293100.0
+  },
+  "c_tilt_min": 3.54412736871e-06,
+  "c_tilt_min_wintop": 7.46640010318e-06,
+  "dc_eff_at_lvalid": 7.0830538863e-18,
+  "dc_eff_at_lvalid_wintop": 1.49218435924e-17,
+  "dc_massless_from_gate_F6a": -4.92535910425e-09,
+  "delay_at_lvalid_s": 0.0189549977012,
+  "dgamma_GW_EM_massless": -3.73964281827e-06,
+  "dgamma_eff_at_lvalid": -1.61984785471e-09,
+  "dgamma_eff_at_lvalid_wintop": -3.41252752266e-09,
+  "lambda_min": 100825222931000.0,
+  "lambda_shapiro_formal": 3.90930996623e+19,
+  "lambda_valid_max": 3.08567758149e+18,
+  "mass_eV_range": [
+   6.39493191129e-26,
+   1.95711920689e-21
+  ],
+  "more_sigma_at_bench": 3.73964281827,
+  "ns_compactness_max_2.01": 0.2810270753,
+  "omg_bench": 3.73964281827e-06,
+  "omg_r2_F1": 7.47928563655e-06,
+  "phi_cosmic_tracking_at_lvalid": 8.9312438669e-22,
+  "phi_local_at_lvalid": 2.18138854929e-15,
+  "rho_dm_SI": 8.79827692022e-22,
+  "rho_loc_SI": 6.56486816355e-21,
+  "rho_mean_SI": 2.68784937658e-27,
+  "shapiro_ratio_at_lvalid": 0.000433154147541,
+  "window": [
+   3.76992249408e-05,
+   9.90019045758e-05
+  ],
+  "window_fraction_lin_vs_gate": 0.764826990903,
+  "x_bench": 3.73965680325e-06,
+  "yukawa_corr_1AU_at_lmin": 1.10073416519e-06,
+  "yukawa_corr_J0337_at_lmin": 1.53351284118e-06
+ },
+ "U3a": {
+  "K": {
+   "Al": 0.99849904017,
+   "Be": 0.999345764118,
+   "Earth": 0.998338583559,
+   "Pt": 0.996374688412,
+   "PtRh": 0.996449845895,
+   "Sun": 0.999464356176,
+   "Ti": 0.998042656211,
+   "TiAlV": 0.998069676788
+  },
+  "alphaY_cap_MICROSCOPE": 5.43317501814e-11,
+  "eta_BeAl": 3.16118438067e-09,
+  "eta_BeTi": 4.86506183554e-09,
+  "eta_TiPt": 6.0475248884e-09,
+  "eta_TiPt_pure": 6.22724064851e-09,
+  "fail_factor_EW_BeTi": 12474.517527,
+  "fail_factor_MICROSCOPE": 864943.853333,
+  "omg": 7.47527941836e-06
+ },
+ "U3c": {
+  "alpha_min_at_1m": 36983660299.1,
+  "alpha_min_coeff_m2": 1875439450.52,
+  "alpha_min_in_gap": [
+   53957843893500.0,
+   77920459205100.0
+  ],
+  "dBperM_BeTi_per_kg": 1.46271612424e+24,
+  "ell_at_min_eta": 3162277.66017,
+  "grav_coupling": 5.82112673762e-39,
+  "min_ratio_alpha_route": 202.12456725,
+  "min_ratio_eta_route": 6565777.74266,
+  "n_test": 2.71649929415e+30,
+  "phi_lab": 3.95160416085e-14,
+  "unexcluded_ell": [
+   0.0133352143216,
+   0.0237137370566
+  ]
+ },
+ "anchors": {
+  "F1_eta_BeTi": 1.13913290405e-32,
+  "F1_eta_TiPt": 2.87593170843e-32,
+  "F1_omg": 7.4792618213e-06,
+  "F1_sep_SLy": -6.51074584341e-07,
+  "F1_sep_range": [
+   -6.7150182071e-07,
+   -5.26599298458e-07
+  ],
+  "alphaY_bench": 4.69939133602e-05,
+  "cap6_TAL": 9.90019045758e-05,
+  "cassini": 2.5e-05,
+  "gate_window": [
+   1.88495559215e-05,
+   9.90019045758e-05
+  ],
+  "gw_speed": [
+   -3e-15,
+   7e-16
+  ],
+  "lim_EW_BeAl": 3.3e-13,
+  "lim_EW_BeTi": 3.9e-13,
+  "lim_MICROSCOPE": 6.9918120871e-15,
+  "lim_SEP_J0337": 2.3e-06,
+  "sigma_MORE": 1e-06,
+  "x_bench": 3.73965680325e-06
+ },
+ "bounds_used": {
+  "a1_ss": 0.0001,
+  "a1hat_c": -4e-06,
+  "a1hat_hi": 3.7e-05,
+  "a1hat_lo": 3.1e-05,
+  "a2_ss": 4e-07,
+  "a2hat": 1.6e-09,
+  "c13_max": 1e-15,
+  "c14_max": 2.5e-05,
+  "dd_coulomb": 0.00077,
+  "rho_dm": 0.013,
+  "rho_loc": 0.097,
+  "shapiro_hi": 1.2e-06,
+  "shapiro_lo": -2.6e-07,
+  "yuk": [
+   [
+    1e-10,
+    1.65e+23,
+    "Haddock et al. 2018 (arXiv:1712.02984), 95 %"
+   ],
+   [
+    1e-08,
+    1e+19,
+    "Harris et al. 2000, quoted in Murata & Tanaka 2015 (arXiv:1408.3588)"
+   ],
+   [
+    2e-08,
+    5e+17,
+    "Ederth 2000, quoted in Murata & Tanaka 2015"
+   ],
+   [
+    1e-07,
+    10000000000000.0,
+    "Decca et al. 2005/2007, quoted in Murata & Tanaka 2015"
+   ],
+   [
+    5.6e-05,
+    1.0,
+    "Kapner et al. 2007 (hep-ph/0611184), abstract"
+   ]
+  ]
+ },
+ "gate_erratum_F6a": {
+  "correct_omg_bench": 3.73964281827e-06,
+  "gate_omg_bench": 7.4792618213e-06,
+  "note": "photons on g~ = g + 2 phi u u: 1 - gamma = x/(1+x), not 2x/(1+x)"
+ },
+ "matrix": [
+  {
+   "a1": 0.0,
+   "a2": 0.0,
+   "dc": 0.0,
+   "dgam": "nan",
+   "eta_BeTi": 1.13913290405e-32,
+   "eta_TiPt": 2.87593170843e-32,
+   "key": "F1",
+   "label": "F1-a/b (gate reference, declared fluid)",
+   "micro": "no (declared fluid)",
+   "note": "gate result; charges are a coarse-graining choice",
+   "omg": 7.4792618213e-06,
+   "s_ratio": 0.5,
+   "sep": -6.51074584341e-07,
+   "stability": "fluid action, no frame field",
+   "status": {
+    "a1": "pass",
+    "a2": "pass",
+    "cgw": "pass",
+    "gamma": "pass",
+    "lab": "pass",
+    "micro": "fail",
+    "sep": "pass",
+    "shapiro": "pass",
+    "stab": "pass",
+    "tal": "pass"
+   },
+   "verdict": "macroscopic pass only"
+  },
+  {
+   "a1": "nan",
+   "a2": "nan",
+   "dc": "nan",
+   "dgam": "nan",
+   "eta_BeTi": "nan",
+   "eta_TiPt": "nan",
+   "key": "U1",
+   "label": "u ~ grad phi (TAL scalar)",
+   "micro": "local, but frame spacelike",
+   "note": "|grad phi| c/|phi_dot| = 3.3e+10 at the Earth surface",
+   "omg": "nan",
+   "s_ratio": "nan",
+   "sep": "nan",
+   "stability": "frame undefined",
+   "status": {
+    "a1": "n/a",
+    "a2": "n/a",
+    "cgw": "n/a",
+    "gamma": "n/a",
+    "lab": "n/a",
+    "micro": "fail",
+    "sep": "n/a",
+    "shapiro": "n/a",
+    "stab": "n/a",
+    "tal": "n/a"
+   },
+   "verdict": "fail"
+  },
+  {
+   "a1": "nan",
+   "a2": "nan",
+   "dc": "nan",
+   "dgam": "nan",
+   "eta_BeTi": "nan",
+   "eta_TiPt": "nan",
+   "key": "U1-m",
+   "label": "mimetic constraint field",
+   "micro": "local",
+   "note": "Ijjas et al. 2016; Firouzjahi et al. 2017",
+   "omg": "nan",
+   "s_ratio": "nan",
+   "sep": "nan",
+   "stability": "ghost/gradient instabilities (literature)",
+   "status": {
+    "a1": "n/a",
+    "a2": "n/a",
+    "cgw": "n/a",
+    "gamma": "n/a",
+    "lab": "n/a",
+    "micro": "pass",
+    "sep": "n/a",
+    "shapiro": "n/a",
+    "stab": "fail",
+    "tal": "n/a"
+   },
+   "verdict": "fail"
+  },
+  {
+   "a1": -1.23042055946e-05,
+   "a2": 0.0,
+   "dc": 7.0830538863e-18,
+   "dgam": -1.61984785471e-09,
+   "eta_BeTi": 1.13913290405e-32,
+   "eta_TiPt": 2.87593170843e-32,
+   "key": "U1-kh",
+   "label": "khronon frame + Yukawa phi",
+   "micro": "local (khronon)",
+   "note": "matter sector identical to U2-Y; khronon alpha1, alpha2 add",
+   "omg": 3.73964281827e-06,
+   "s_ratio": 0.5,
+   "sep": -6.51074584341e-07,
+   "stability": "khronon tilt stiffness not computed",
+   "status": {
+    "a1": "conditional",
+    "a2": "conditional",
+    "cgw": "pass",
+    "gamma": "pass",
+    "lab": "pass",
+    "micro": "pass",
+    "sep": "pass",
+    "shapiro": "pass",
+    "stab": "not evaluated",
+    "tal": "pass"
+   },
+   "verdict": "conditional, partly evaluated"
+  },
+  {
+   "a1": -1.23042055946e-05,
+   "a2": 0.0,
+   "dc": -4.92535910425e-09,
+   "dgam": -3.73964281827e-06,
+   "eta_BeTi": 1.13913290405e-32,
+   "eta_TiPt": 2.87593170843e-32,
+   "key": "U2-0",
+   "label": "aether frame, massless phi",
+   "micro": "yes (universal metric g~)",
+   "note": "GW170817 speed and Shapiro",
+   "omg": 3.73964281827e-06,
+   "s_ratio": 0.5,
+   "sep": -6.51074584341e-07,
+   "stability": "needs c1 >= 3.5e-06",
+   "status": {
+    "a1": "pass",
+    "a2": "pass",
+    "cgw": "fail",
+    "gamma": "pass",
+    "lab": "pass",
+    "micro": "pass",
+    "sep": "pass",
+    "shapiro": "fail",
+    "stab": "conditional",
+    "tal": "pass"
+   },
+   "verdict": "fail"
+  },
+  {
+   "a1": -1.23042055946e-05,
+   "a2": 0.0,
+   "dc": 7.0830538863e-18,
+   "dgam": -1.61984785471e-09,
+   "eta_BeTi": 1.13913290405e-32,
+   "eta_TiPt": 2.87593170843e-32,
+   "key": "U2-Y",
+   "label": "aether frame, Yukawa phi (lambda window)",
+   "micro": "yes (universal metric g~)",
+   "note": "requires lambda in [1e+14, >= 3.1e+18] m",
+   "omg": 3.73964281827e-06,
+   "s_ratio": 0.5,
+   "sep": -6.51074584341e-07,
+   "stability": "needs c1 >= 3.5e-06",
+   "status": {
+    "a1": "pass",
+    "a2": "pass",
+    "cgw": "pass",
+    "gamma": "pass",
+    "lab": "pass",
+    "micro": "pass",
+    "sep": "pass",
+    "shapiro": "pass",
+    "stab": "conditional",
+    "tal": "pass"
+   },
+   "verdict": "conditional pass"
+  },
+  {
+   "a1": 0.0,
+   "a2": 0.0,
+   "dc": 0.0,
+   "dgam": 0.0,
+   "eta_BeTi": 4.86506183554e-09,
+   "eta_TiPt": 6.0475248884e-09,
+   "key": "U3a",
+   "label": "microscopic baryon current J_B",
+   "micro": "local, singular where J_B = 0",
+   "note": "uncounted electron and outer Coulomb energy",
+   "omg": 7.47527941836e-06,
+   "s_ratio": 0.5,
+   "sep": -6.51074584341e-07,
+   "stability": "no frame field",
+   "status": {
+    "a1": "pass",
+    "a2": "pass",
+    "cgw": "pass",
+    "gamma": "pass",
+    "lab": "fail",
+    "micro": "conditional",
+    "sep": "pass",
+    "shapiro": "pass",
+    "stab": "pass",
+    "tal": "pass"
+   },
+   "verdict": "fail"
+  },
+  {
+   "a1": "nan",
+   "a2": "nan",
+   "dc": "nan",
+   "dgam": "nan",
+   "eta_BeTi": "nan",
+   "eta_TiPt": "nan",
+   "key": "U3b",
+   "label": "microscopic J_{B-L}",
+   "micro": "J_{B-L} = 0 for hydrogen",
+   "note": "B - L of a hydrogen atom is zero",
+   "omg": "nan",
+   "s_ratio": "nan",
+   "sep": "nan",
+   "stability": "frame undefined",
+   "status": {
+    "a1": "n/a",
+    "a2": "n/a",
+    "cgw": "n/a",
+    "gamma": "n/a",
+    "lab": "fail",
+    "micro": "fail",
+    "sep": "n/a",
+    "shapiro": "n/a",
+    "stab": "n/a",
+    "tal": "n/a"
+   },
+   "verdict": "fail"
+  },
+  {
+   "a1": 0.0,
+   "a2": 0.0,
+   "dc": 0.0,
+   "dgam": 0.0,
+   "eta_BeTi": "nan",
+   "eta_TiPt": "nan",
+   "key": "U3c",
+   "label": "Proca-smeared J_B (range ell)",
+   "micro": "yes",
+   "note": "fifth-force bounds for every ell",
+   "omg": 7.4792618213e-06,
+   "s_ratio": 0.5,
+   "sep": -6.51074584341e-07,
+   "stability": "tilt stability needs alpha_5 >= 1.9e+09 (1 m/ell)^2",
+   "status": {
+    "a1": "pass",
+    "a2": "pass",
+    "cgw": "pass",
+    "gamma": "pass",
+    "lab": "fail",
+    "micro": "pass",
+    "sep": "pass",
+    "shapiro": "pass",
+    "stab": "fail",
+    "tal": "pass"
+   },
+   "verdict": "fail"
+  },
+  {
+   "a1": 0.0,
+   "a2": 0.0,
+   "dc": 0.0,
+   "dgam": 0.0,
+   "eta_BeTi": 1.13913290405e-32,
+   "eta_TiPt": 2.87593170843e-32,
+   "key": "U4",
+   "label": "Landau frame of <T>",
+   "micro": "no (non-analytic functional)",
+   "note": "reproduces F1 charges by construction",
+   "omg": 7.4792618213e-06,
+   "s_ratio": 0.5,
+   "sep": -6.51074584341e-07,
+   "stability": "ill-defined for null T",
+   "status": {
+    "a1": "pass",
+    "a2": "pass",
+    "cgw": "conditional",
+    "gamma": "conditional",
+    "lab": "conditional",
+    "micro": "fail",
+    "sep": "conditional",
+    "shapiro": "conditional",
+    "stab": "not evaluated",
+    "tal": "pass"
+   },
+   "verdict": "fail (origin)"
+  },
+  {
+   "a1": "nan",
+   "a2": "nan",
+   "dc": "nan",
+   "dgam": "nan",
+   "eta_BeTi": "nan",
+   "eta_TiPt": "nan",
+   "key": "U5",
+   "label": "chameleon / symmetron",
+   "micro": "yes",
+   "note": "screening removes the Solar-System TAL signal",
+   "omg": "nan",
+   "s_ratio": "nan",
+   "sep": "nan",
+   "stability": "n/a",
+   "status": {
+    "a1": "n/a",
+    "a2": "n/a",
+    "cgw": "n/a",
+    "gamma": "fail",
+    "lab": "n/a",
+    "micro": "pass",
+    "sep": "n/a",
+    "shapiro": "n/a",
+    "stab": "n/a",
+    "tal": "fail"
+   },
+   "verdict": "fail"
+  }
+ ],
+ "meta": {
+  "author": "David Szabolcsi (ORCID: 0009-0005-6300-074X)",
+  "date": "2026-12-13",
+  "inputs": {
+   "inputs/gate/ns_charges.csv": "aa9c8d4a23921ce282f4089762ddde7656078840e209d4ee3aa654a467c92955",
+   "inputs/gate/offshell_gate_numbers.json": "acba802926f8b58b9566784f4f0a9cbde584f3fc6a20901de79751fbae59e6e9",
+   "inputs/nist_isotopes.json": "dd99d077b7b9afbc938c2006975a4077a64d9343da4f16c7ff1df75b5306acfc"
+  },
+  "licence": "CC BY-NC 4.0 International",
+  "title": "Search for a microscopic frame u^mu for the TAL energy source"
+ },
+ "symbolic": {
+  "T1_v2": "(1 - phi)/(phi + 1)",
+  "T1_v_series": "phi**2/2 - phi + 1",
+  "T2_cone_speed": "[sqrt(A - B)/sqrt(A)]",
+  "T3_Tuu_series": "epsilon + w**2*(epsilon + p)",
+  "T4_alpha1": "-4*kappa",
+  "T4_alpha2": "0",
+  "T4_coeffs": [
+   "4*kappa",
+   "2*kappa"
+  ],
+  "T4_conformal_alpha1": "0",
+  "T5_dgamma_GW_minus_EM_disformal": "-x/(x + 1)",
+  "T5_gamma_EM_on_gtilde": "1/(x + 1)",
+  "T5_gamma_on_g": "(1 - x)/(x + 1)",
+  "n_assertions": 14
+ },
+ "verdict": {
+  "conditional_pass": [
+   "U2-Y"
+  ],
+  "fail": [
+   "U1",
+   "U1-m",
+   "U2-0",
+   "U3a",
+   "U3b",
+   "U3c",
+   "U4",
+   "U5"
+  ],
+  "partly_evaluated": [
+   "U1-kh"
+  ]
+ }
+}
