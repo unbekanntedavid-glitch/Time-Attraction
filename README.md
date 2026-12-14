@@ -1,3 +1,4 @@
+[![DOI TAL microscopic action 2026-12-14](https://zenodo.org/badge/DOI/10.5281/zenodo.25198968.svg)](https://doi.org/10.5281/zenodo.25198968)
 [![DOI TAL vs GR vs matched Brans–Dicke separation r2](https://zenodo.org/badge/DOI/10.5281/zenodo.25159054.svg)](https://doi.org/10.5281/zenodo.25159054)
 [![DOI TAL H-noV open window MORE r2](https://zenodo.org/badge/DOI/10.5281/zenodo.25157418.svg)](https://doi.org/10.5281/zenodo.25157418)
 [![DOI BepiColombo r2](https://zenodo.org/badge/DOI/10.5281/zenodo.25154786.svg)](https://doi.org/10.5281/zenodo.25154786)
@@ -75,6 +76,23 @@ This record applies published Eöt-Wash Yukawa limits as an external constraint,
 Numerical cross-checks with Academia Co-scientist (AI-assisted); not peer review.
 
 Verification: `cd TimeFieldMass_2026-11-06 && sha256sum -c SHA256SUMS`.
+
+## TAL microscopic action — 2026-12-14
+
+**A microscopic action for the TAL candidate U2-Y** (2026-12-14)  
+Folder: [`TAL_mikro_akcio_2026-12-14/`](TAL_mikro_akcio_2026-12-14/) · License: CC BY-NC 4.0 · Zenodo DOI: [10.5281/zenodo.25198968](https://doi.org/10.5281/zenodo.25198968) · Concept DOI: [10.5281/zenodo.22983681](https://doi.org/10.5281/zenodo.22983681).
+
+The package records a candidate microscopic action for the TAL U2-Y frame. It was written after the BepiColombo/MORE priority pre-registration ([10.5281/zenodo.25154786](https://doi.org/10.5281/zenodo.25154786)) and the eight-band pre-registration ([10.5281/zenodo.25157418](https://doi.org/10.5281/zenodo.25157418)), and it leaves both records unchanged. The fluid limit is the II-Fluid source exp(−φ) ε, with s = s_BD/2. Benchmark numbers from the action: 1 − γ = 3.740×10⁻⁶, weak-field α₁ = −1.50×10⁻⁵, J0337 Δ = −6.511×10⁻⁷. The test list has 29 rows: 21 pass, 1 prediction, 3 constrained, 2 parameter, 2 open; none fails. The Zenodo deposit archive is [`zenodo_deposit/TAL_mikro_akcio_2026-12-14_EN_HU.zip`](TAL_mikro_akcio_2026-12-14/zenodo_deposit/TAL_mikro_akcio_2026-12-14_EN_HU.zip) (3617590 bytes, SHA-256 `1e6873dcb1105af307d35c0196eba92c89d57444b6ee9bc9c8272dd194091b73`). `ZENODO_ACADEMIA_METADATA_EN_HU.txt` is not in the repository folder. Author: David Szabolcsi (ORCID [0009-0005-6300-074X](https://orcid.org/0009-0005-6300-074X)).
+
+**Magyar:** A csomag a TAL U2-Y keret jelölt mikroszkopikus hatását rögzíti. A BepiColombo/MORE elsőbbségi előregisztráció ([10.5281/zenodo.25154786](https://doi.org/10.5281/zenodo.25154786)) és a nyolcsávos előregisztráció ([10.5281/zenodo.25157418](https://doi.org/10.5281/zenodo.25157418)) után készült, és egyik rekordot sem módosítja. A folyadékhatár az II-Fluid forrás, exp(−φ) ε, és s = s_BD/2. A hatásból adódó referenciapont: 1 − γ = 3,740×10⁻⁶, gyenge téri α₁ = −1,50×10⁻⁵, J0337 Δ = −6,511×10⁻⁷. A tesztlista 29 sor: 21 megfelel, 1 jóslat, 3 korlátozott, 2 paraméter, 2 nyitott; egyik sem bukik. A Zenodo-archívum 3617590 bájt, SHA-256 `1e6873dcb1105af307d35c0196eba92c89d57444b6ee9bc9c8272dd194091b73`. Szerző: Szabolcsi Dávid (ORCID [0009-0005-6300-074X](https://orcid.org/0009-0005-6300-074X)).
+
+Research computation, not peer reviewed.
+
+© 2026 David Szabolcsi (ORCID: 0009-0005-6300-074X) · License: CC BY-NC 4.0 International — Commercial use only with the author's permission.
+
+© 2026 Szabolcsi Dávid (ORCID: 0009-0005-6300-074X) · Licenc: CC BY-NC 4.0 International — Kereskedelmi hasznosítás kizárólag a szerző engedélyével.
+
+Verification: `cd TAL_mikro_akcio_2026-12-14 && sha256sum -c SHA256SUMS`.
 
 ## TAL vs. GR vs. matched Brans–Dicke separation, revision r2
 
@@ -167,6 +185,7 @@ From V34 on, GitHub version tags follow the Zenodo version number of the record;
 | V35 | [`TimeFieldMass_2026-11-04/`](TimeFieldMass_2026-11-04/) | v35 | [10.5281/zenodo.23964973](https://doi.org/10.5281/zenodo.23964973) |
 | V36 | [`TimeFieldMass_2026-11-06/`](TimeFieldMass_2026-11-06/) | v36 | [10.5281/zenodo.24022021](https://doi.org/10.5281/zenodo.24022021) |
 | V40 | [`YukawaExternalScreen_2026-11-08_phase1_r2/`](YukawaExternalScreen_2026-11-08_phase1_r2/) | index 39 | [10.5281/zenodo.24060636](https://doi.org/10.5281/zenodo.24060636) |
+| TAL microscopic action 2026-12-14 | [`TAL_mikro_akcio_2026-12-14/`](TAL_mikro_akcio_2026-12-14/) | — | [10.5281/zenodo.25198968](https://doi.org/10.5281/zenodo.25198968) |
 | TAL vs GR vs matched BD separation r2 | [`TAL_vs_BD_szetvalasztas_2026-12-13_r2/`](TAL_vs_BD_szetvalasztas_2026-12-13_r2/) | — | [10.5281/zenodo.25159054](https://doi.org/10.5281/zenodo.25159054) |
 | TAL H-noV open window MORE r2 | [`TAL_nyitott_ablak_MORE_2026-12-13_r2/`](TAL_nyitott_ablak_MORE_2026-12-13_r2/) | — | [10.5281/zenodo.25157418](https://doi.org/10.5281/zenodo.25157418) |
 | BepiColombo r2 | [`BepiColombo_prereg_2026-12-13_r2/`](BepiColombo_prereg_2026-12-13_r2/) | — | [10.5281/zenodo.25154786](https://doi.org/10.5281/zenodo.25154786) |
@@ -279,6 +298,7 @@ Previous version: V23 (Zenodo V23, DOI [10.5281/zenodo.23639084](https://doi.org
 | v14 | Previous version | [`10.5281/zenodo.23217189`](https://doi.org/10.5281/zenodo.23217189) |
 | Parent | Parent record of v17 | [`10.5281/zenodo.22983681`](https://doi.org/10.5281/zenodo.22983681) |
 | V40 (external screen phase1 r2; Zenodo version index 39) | [Weak-field forces and external constraints, phase 1 r2](YukawaExternalScreen_2026-11-08_phase1_r2/) | [`10.5281/zenodo.24060636`](https://doi.org/10.5281/zenodo.24060636) |
+| TAL microscopic action 2026-12-14 | [A microscopic action for the TAL candidate U2-Y](TAL_mikro_akcio_2026-12-14/) | [`10.5281/zenodo.25198968`](https://doi.org/10.5281/zenodo.25198968) |
 | TAL vs GR vs matched BD separation r2 | [TAL vs. GR vs. matched Brans–Dicke separation, revision r2](TAL_vs_BD_szetvalasztas_2026-12-13_r2/) | [`10.5281/zenodo.25159054`](https://doi.org/10.5281/zenodo.25159054) |
 | TAL H-noV open window MORE r2 | [TAL H-noV: open (λ, α_Y) window & MORE interpretation protocol, revision r2](TAL_nyitott_ablak_MORE_2026-12-13_r2/) | [`10.5281/zenodo.25157418`](https://doi.org/10.5281/zenodo.25157418) |
 | BepiColombo r2 | [BepiColombo MORE PPN gamma pre-registration, revision r2](BepiColombo_prereg_2026-12-13_r2/) | [`10.5281/zenodo.25154786`](https://doi.org/10.5281/zenodo.25154786) |

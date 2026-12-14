@@ -1,5 +1,15 @@
 # Changelog
 
+## TAL microscopic action — 2026-12-14
+
+A microscopic action for the TAL candidate U2-Y. Folder: [`TAL_mikro_akcio_2026-12-14/`](TAL_mikro_akcio_2026-12-14/). Zenodo DOI: [10.5281/zenodo.25198968](https://doi.org/10.5281/zenodo.25198968). Concept DOI: [10.5281/zenodo.22983681](https://doi.org/10.5281/zenodo.22983681). Author: David Szabolcsi (ORCID [0009-0005-6300-074X](https://orcid.org/0009-0005-6300-074X)). The fluid limit is the II-Fluid source exp(−φ) ε, with s = s_BD/2. Benchmark: 1 − γ = 3.740×10⁻⁶, weak-field α₁ = −1.50×10⁻⁵, J0337 Δ = −6.511×10⁻⁷. Deposit archive SHA-256: `1e6873dcb1105af307d35c0196eba92c89d57444b6ee9bc9c8272dd194091b73` (3617590 bytes). Magyar: a csomag a TAL U2-Y keret jelölt mikroszkopikus hatását rögzíti; a folyadékhatár az II-Fluid forrás, s = s_BD/2. Research computation, not peer reviewed.
+
+© 2026 David Szabolcsi (ORCID: 0009-0005-6300-074X) · License: CC BY-NC 4.0 International — Commercial use only with the author's permission.
+
+© 2026 Szabolcsi Dávid (ORCID: 0009-0005-6300-074X) · Licenc: CC BY-NC 4.0 International — Kereskedelmi hasznosítás kizárólag a szerző engedélyével.
+
+- Added [`TAL_mikro_akcio_2026-12-14/`](TAL_mikro_akcio_2026-12-14/): unpacked package files (English and Hungarian PDFs) and the Zenodo deposit archive `zenodo_deposit/TAL_mikro_akcio_2026-12-14_EN_HU.zip`. `ZENODO_ACADEMIA_METADATA_EN_HU.txt` is not placed in the repository folder.
+
 ## TAL vs. GR vs. matched Brans–Dicke separation r2 — 2026-12-13
 
 Separating the Time Attraction Law from GR and the matched Brans–Dicke control: action audit, nuisance refitting and a three-way simulated-data test (revision r2). Folder: [`TAL_vs_BD_szetvalasztas_2026-12-13_r2/`](TAL_vs_BD_szetvalasztas_2026-12-13_r2/). Zenodo DOI: [10.5281/zenodo.25159054](https://doi.org/10.5281/zenodo.25159054). Concept DOI: [10.5281/zenodo.22983681](https://doi.org/10.5281/zenodo.22983681). Author: David Szabolcsi (ORCID [0009-0005-6300-074X](https://orcid.org/0009-0005-6300-074X)). Action-level audit of every TAL branch: only II-Fluid differs from Brans–Dicke; after nuisance refitting only channel combinations (mainly γ + SEP) survive; three-way simulated-data test with 4000 realizations per truth. Boundary (H0): the γ calibration and the γ + SEP discriminator are a conditional H0-level model test. Magyar: az r2 hatásszinten veti össze a TAL ágait a Brans–Dicke-elmélettel; csak az II-Fluid ág tér el, és a zavaró paraméterek újraillesztése után csak a csatorna-kombinációk maradnak meg. Numerical cross-checks with Academia Co-scientist (AI-assisted); not peer review.

@@ -1,0 +1,298 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[margin=1.9cm]{geometry}\usepackage{amsmath,amssymb}\usepackage{booktabs}\usepackage{graphicx}\usepackage{array}
+\usepackage{placeins}\usepackage{microtype}\usepackage[hidelinks]{hyperref}\usepackage{xcolor}
+\pdfinfoomitdate=1 \pdftrailerid{} \pdfsuppressptexinfo=-1
+\hypersetup{pdfauthor={David Szabolcsi},pdftitle={A microscopic action for the TAL candidate U2-Y},pdfcreator={pdfLaTeX},pdfproducer={pdfLaTeX}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}\sloppy
+\renewcommand{\arraystretch}{1.12}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\begin{document}
+
+\begin{center}
+{\Large\bfseries A microscopic action for the TAL candidate U2-Y}\\[4pt]
+{\large Field equations, fluid limit, clocks, and an optional extra electromagnetic coupling}\\[6pt]
+David Szabolcsi (ORCID: 0009-0005-6300-074X)\quad\textperiodcentered\quad 14 December 2026\\[2pt]
+{\small Companion of the off-shell action gate (10.5281/zenodo.25165325), the separation package r2 (10.5281/zenodo.25159054) and the u-frame search (2026-12-13)}
+\end{center}
+
+\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\small
+\textbf{Chronology and status.} The priority pre-registration for classifying the real BepiColombo/MORE result is Zenodo 10.5281/zenodo.25154786 (2026-12-13 12:56:24 UTC = 13:56:24 CET); the eight-band pre-registration 10.5281/zenodo.25157418 is secondary. Neither is changed or reinterpreted here. The action below is a candidate microscopic completion of the U2-Y frame, written after both pre-registrations; it must not be used to re-sort their bands. There is no positive TAL observation; everything below is a consistency analysis of a hypothesis.}}
+
+\section*{Abstract}
+The u-frame search left one candidate, U2-Y, that passes the listed tests conditionally: an Einstein-aether unit vector $u^\mu$, every Standard-Model field on $\tilde g=g+(1-e^{-2\varphi})\,u\otimes u$, and a Yukawa time scalar $\varphi$. Here these ingredients are written as one explicit action $S[g,\varphi,u,\lambda_u,\psi_{SM},A_\mu]$: Einstein--Hilbert gravity, the scalar with a Yukawa mass, the aether with couplings $c_1$--$c_4$ and Lagrange multiplier $\lambda_u$, Dirac fermions through a tetrad of $\tilde g$, gauge fields and the Maxwell term on $\tilde g$. We derive the metric, scalar, aether and Maxwell equations and verify with 36 sympy assertions that the fluid limit reproduces the II-Fluid source $e^{-\varphi}\varepsilon$ of the gate exactly, that $s=s_{BD}/2$, and that the U2-Y numbers follow from the action (largest relative difference to the u-frame package $\ensuremath{4.2\times10^{-12}}$). All atomic and nuclear clocks tick in $\tilde g$ proper time: the redshift is universal ($\alpha_{rs}=0$) and clock ratios are constant. An aether benchmark point meets every listed aether bound. With the strong-field aether sensitivities of neutron stars (Gupta et al.\ 2021), $\hat\alpha_1$ passes for J1738 and J1909 on six equations of state and caps $\alpha_Y\le \ensuremath{6.60\times10^{-5}}$; the strong-field $\hat\alpha_2$ stays open because the derivative $\sigma'$ of the sensitivity has not been computed, and the weak-field $\alpha_2$ is a relation for $c_2$, not a consequence of the action. An optional extra coupling $f(\varphi)F^2$ with $f=e^{\beta\varphi}$ gives $\Delta\alpha_{EM}/\alpha_{EM}=-\beta\,\Delta\varphi$, a composition-dependent force and clock-ratio modulation; MICROSCOPE gives $|\beta|\le \ensuremath{9.67\times10^{-7}}$, atomic clocks $|\beta|\le \ensuremath{9.63\times10^{-3}}$. A parity-odd term $\theta_1\varphi F\tilde F$ rotates polarisation by $\theta_1\Delta\varphi/2$ with $\Delta\varphi\lesssim10^{-12}$, so it is effectively untested ($|\theta_1|\lesssim \ensuremath{4.6\times10^{12}}$). Neither extra term is required by any measurement. Radiatively, matter loops regulated on $\tilde g$ give $\beta=0$ exactly; a $g$-defined matter cutoff would give $|\beta|=\ensuremath{1.06\times10^{-3}}$ and is excluded, and graviton loops with a hard cutoff stay below the MICROSCOPE bound only for $\Lambda<\ensuremath{4.3\times10^{16}}$\,GeV. $\lambda$ and $\alpha_Y$ are free parameters. Of 29 rows of the rerun test list, 21 pass, 1 is a prediction (MORE), 3 are bounds on the optional terms, 2 are free parameters, 2 are open and 0 are conditional; none fails. MORE is the decisive channel: at the projected formal sensitivity $1-\gamma$ would be seen at $4.9\sigma$, and a null result would exclude $\alpha_Y>\ensuremath{1.91\times10^{-5}}$.
+
+\section{The action}
+Signature $(-,+,+,+)$, $x^0=ct$, $\varphi$ and $u^\mu$ dimensionless, $u_\mu=g_{\mu\nu}u^\nu$, $x\equiv\alpha_0^2=\alpha_Y/4\pi=\ensuremath{3.740\times10^{-6}}$ at the benchmark $\alpha_Y=\ensuremath{4.699\times10^{-5}}$. The action is $S=S_g+S_\varphi+S_{\ae}+S_{SM}[\tilde g,\tilde e;\psi,A]\,(+S_{EM}')$ with
+\begin{align}
+S_g&=\frac{c^3}{16\pi G}\int d^4x\sqrt{-g}\,R,\qquad
+S_\varphi=-\frac{c^3}{2\alpha_Y G}\int d^4x\sqrt{-g}\,\Big[g^{\mu\nu}\partial_\mu\varphi\,\partial_\nu\varphi+\frac{\varphi^2}{\lambda^2}\Big],\\
+S_{\ae}&=\frac{c^3}{16\pi G}\int d^4x\sqrt{-g}\,\Big[-K^{\alpha\beta}{}_{\mu\nu}\nabla_\alpha u^\mu\nabla_\beta u^\nu+\lambda_u\,(g_{\mu\nu}u^\mu u^\nu+1)\Big],\\
+K^{\alpha\beta}{}_{\mu\nu}&=c_1g^{\alpha\beta}g_{\mu\nu}+c_2\delta^\alpha_\mu\delta^\beta_\nu+c_3\delta^\alpha_\nu\delta^\beta_\mu-c_4u^\alpha u^\beta g_{\mu\nu},\\
+\tilde g_{\mu\nu}&=g_{\mu\nu}+\big(1-e^{-2\varphi}\big)u_\mu u_\nu,\qquad \tilde e^{\hat0}=e^{-\varphi}\,(-u_\mu dx^\mu),\quad \tilde e^{\hat\imath}=e^{\hat\imath}\ \ (e^{\hat\imath}\perp u),\\
+S_{SM}&=\frac1c\int d^4x\sqrt{-\tilde g}\,\Big[\sum_f\bar\psi_f\big(i\hbar c\,\gamma^a\tilde e_a{}^\mu\tilde D_\mu-m_fc^2\big)\psi_f-\frac{1}{4\mu_0}\tilde g^{\mu\alpha}\tilde g^{\nu\beta}F_{\mu\nu}F_{\alpha\beta}+\mathcal L_{\rm SM}^{\rm rest}[\tilde g,\tilde e]\Big],\\
+S_{EM}'&=\frac1c\int d^4x\sqrt{-\tilde g}\,\Big[-\frac{f(\varphi)-1}{4\mu_0}F_{\mu\nu}F^{\mu\nu}-\frac{\theta(\varphi)}{4\mu_0}F_{\mu\nu}\tilde F^{\mu\nu}\Big],\qquad f=e^{\beta\varphi},\ \theta=\theta_1\varphi .
+\end{align}
+$\tilde D_\mu=\partial_\mu+\tfrac14\tilde\omega_\mu{}^{ab}\gamma_a\gamma_b-i(q/\hbar)A_\mu+\dots$ uses the spin connection of $\tilde e$; $\mathcal L^{\rm rest}_{\rm SM}$ (gluon and electroweak field strengths, Higgs kinetic term and potential, Yukawa terms) contracts every index with $\tilde g$. The $c_i$ are those of Foster \& Jacobson (2006); in this signature only the sign in front of $c_4$ changes relative to the $(+,-,-,-)$ form of Jacobson (2008, Eqs.\ 1--2). Indices in $S_{SM}$ and $S_{EM}'$ are raised with $\tilde g$; $\sqrt{-g}\,F\tilde F$ is metric independent (S18), so the parity-odd term does not depend on the choice of metric. In the static weak field the scalar is $\varphi=x\,GMe^{-r/\lambda}/(rc^2)$ (S10).
+
+\section{Fluid limit and scalar source}
+Four exact identities hold for any metric $g$ and unit timelike $u$ (checked on random rational metrics, S1--S2): $\det\tilde g=e^{-2\varphi}\det g$, so $\sqrt{-\tilde g}=e^{-\varphi}\sqrt{-g}$; $\tilde g^{\mu\nu}=g^{\mu\nu}+(1-e^{2\varphi})u^\mu u^\nu$; the number density of a fluid comoving with $u$ is the same on both metrics, $\tilde n=n$; and $\tilde e$ is an orthonormal tetrad of $\tilde g$. The coarse-grained matter action is therefore
+\[-\int\!\sqrt{-\tilde g}\,\varepsilon(\tilde n)+\int\!J^\mu V_\mu=-\int\!\sqrt{-g}\,e^{-\varphi}\varepsilon(n)+\int\!J^\mu V_\mu ,\]
+which is exactly the Brown II-Fluid action of the gate ($J^\mu V_\mu$ is metric independent). The scalar source $\sigma\equiv(1/\sqrt{-g})\,\partial(\sqrt{-g}\mathcal L_m)/\partial\varphi$ is $\sigma=e^{-3\varphi}\,\tilde T^{\mu\nu}u_\mu u_\nu$, and for a comoving perfect fluid $\sigma=e^{-\varphi}\varepsilon$ (S2c, symbolic in a boosted aether frame). A point particle in the aether frame has $L=-mc^2\sqrt{e^{-2\varphi}-v^2/c^2}$: rest energy $mc^2e^{-\varphi}$, inertial mass $me^{\varphi}$ (S4). The gate's Tolman identity then gives $K=I_\varepsilon/M$, $K_{BD}=(I_\varepsilon-3I_p)/M$ and $s=s_{BD}/2$ (S8); on the gate's neutron-star table the largest deviation of $s/s_{BD}$ from $1/2$ is $\ensuremath{2.4\times10^{-10}}$. Matter moving through the aether exerts a transverse force on it, $-(\varepsilon+p)e^{2\varphi}w$ at linear order in the tilt $w$ (S3); this is the coupling behind the stiffness condition $c_1\gtrsim \ensuremath{3.54\times10^{-6}}$ (T3 of the u-frame package).
+
+\section{Field equations}
+With $\kappa=8\pi G/c^4$, $B\equiv1-e^{-2\varphi}$, $J^\alpha{}_\mu=K^{\alpha\beta}{}_{\mu\nu}\nabla_\beta u^\nu$, $a^\nu=u^\alpha\nabla_\alpha u^\nu$ and $\tilde T^{\mu\nu}=(2/\sqrt{-\tilde g})\,\delta S_{SM}/\delta\tilde g_{\mu\nu}$:
+\begin{align}
+&G_{\mu\nu}=T^{\ae}_{\mu\nu}+\kappa\big(T^{\varphi}_{\mu\nu}+T^{(m)}_{\mu\nu}\big),\quad
+T^\varphi_{\mu\nu}=\frac{c^4}{\alpha_YG}\Big[\partial_\mu\varphi\partial_\nu\varphi-\tfrac12g_{\mu\nu}\Big((\partial\varphi)^2+\frac{\varphi^2}{\lambda^2}\Big)\Big],\\
+&T_{(m)}^{\mu\nu}=e^{-\varphi}\Big[\tilde T^{\mu\nu}+2B\,u^{(\mu}\tilde T^{\nu)\alpha}u_\alpha\Big]\quad(\text{at fixed }u^\mu),\\
+&\Big(\Box-\frac{1}{\lambda^2}\Big)\varphi=-\frac{\alpha_YG}{c^4}\,(\sigma+\sigma_{EM}),\qquad \sigma=e^{-3\varphi}\tilde T^{\mu\nu}u_\mu u_\nu,\\
+&\nabla_\alpha J^\alpha{}_\mu+c_4\,a_\nu\nabla_\mu u^\nu+\lambda_u u_\mu=-\kappa\,e^{-\varphi}B\,g_{\mu\alpha}\tilde T^{\alpha\nu}u_\nu,\qquad u^\mu u_\mu=-1,\\
+&\tilde\nabla_\mu\big(fF^{\mu\nu}\big)+\partial_\mu\theta\,\tilde F^{\mu\nu}=-\mu_0J_q^\nu,\qquad \big(i\hbar c\,\gamma^a\tilde e_a{}^\mu\tilde D_\mu-mc^2\big)\psi=0 .
+\end{align}
+$T^{\ae}_{\mu\nu}$ is the standard aether stress tensor (Jacobson 2008 and references there); it is not re-derived here. Contracting the aether equation with $u^\mu$ fixes $\lambda_u$. For matter comoving with the aether the right-hand side is parallel to $u_\mu$ ($\tilde T^{\alpha\nu}u_\nu=-\varepsilon e^{2\varphi}u^\alpha$), so it only shifts $\lambda_u$; tilted matter pushes the aether (S3). The optional terms add $\sigma_{EM}=e^{-\varphi}\big[\beta f(\tfrac12\epsilon_0\tilde E^2-\tilde B^2/2\mu_0)+\theta_1\epsilon_0c\,\tilde E\!\cdot\!\tilde B\big]$ to the scalar source (fields measured in the $\tilde g$ aether frame); free radiation has $\tilde E^2=c^2\tilde B^2$ and contributes no $\beta$ source. Photons in vacuum do source $\varphi$ through $\sigma$, with their energy density in the aether frame.
+
+\textbf{Clocks and light.} Every Standard-Model field sees one metric $\tilde g$ with the usual constants, so every atomic and nuclear transition has its usual frequency in $\tilde g$ proper time $d\tilde\tau=\sqrt{-\tilde g_{\mu\nu}dx^\mu dx^\nu}$. A static clock at rest in the aether frame ticks as $d\tilde\tau=[1-(1+x)U]\,dt$ (S5), with $U=GM/rc^2$; test bodies feel the same $(1+x)U$, so the redshift parameter is $\alpha_{rs}=0$ (S5c) and the ratio of any two clocks is constant (no composition dependence at this order). Light follows the $\tilde g$ cone with speed $e^{-\varphi}c$ in units of the $g$ cone of gravitational waves (S7a); $\gamma_{EM}=1/(1+x)$, $1-\gamma=x/(1+x)$, $\gamma_{GW}-\gamma_{EM}=-x/(1+x)$ (S6). For constant $\varphi$ the matter metric is the aether redefinition of Jacobson (2008, Eq.\ 3) with $\zeta=e^{-2\varphi}$: $c'_{13}=1-e^{-2\varphi}(1-c_{13})$, so $c'^2_T=e^{2\varphi}$ for $c_{13}=0$ (S7b), the same light-cone difference. Where $\varphi>0$ the matter cone lies inside the graviton cone, so matter cannot emit gravitational Cherenkov radiation.
+
+\section{U2-Y numbers from the action}
+The action's own expressions ($1-\gamma$ from S6, $\alpha_1=-4\kappa$ from S9) evaluated on the u-frame inputs (gate anchors, neutron-star charges, pulsar list, Galactic densities) reproduce the U2-Y numbers; Table~\ref{tab:cmp} lists the comparison (19 compared quantities, largest relative difference $\ensuremath{4.2\times10^{-12}}$). The laboratory, J0337 and $s/s_{BD}$ values follow from the fluid charges of Sec.~2: $\eta(\mathrm{Ti,Pt})=\ensuremath{2.88\times10^{-32}}$, $\eta(\mathrm{Be,Ti})=\ensuremath{1.14\times10^{-32}}$, $\Delta_{\rm J0337}=\ensuremath{-6.51\times10^{-7}}$ (EOS range $\ensuremath{-6.72\times10^{-7}}$ to $\ensuremath{-5.27\times10^{-7}}$), $s/s_{BD}=0.5$.
+\begin{table}[h]\centering\footnotesize
+\begin{tabular}{lccc}\toprule
+quantity & from the action & u-frame package & rel.\ difference\\\midrule
+$1-\gamma$ & \ensuremath{3.73964\times10^{-6}} & \ensuremath{3.73964\times10^{-6}} & \ensuremath{9\times10^{-13}} \\
+$\alpha_1$ (weak field) & \ensuremath{-1.49586\times10^{-5}} & \ensuremath{-1.49586\times10^{-5}} & \ensuremath{4\times10^{-13}} \\
+$\hat\alpha_1$(J1738), SLy & \ensuremath{-1.23042\times10^{-5}} & \ensuremath{-1.23042\times10^{-5}} & \ensuremath{4\times10^{-12}} \\
+$\alpha_Y$ window, low & \ensuremath{3.76992\times10^{-5}} & \ensuremath{3.76992\times10^{-5}} & \ensuremath{1\times10^{-12}} \\
+$\alpha_Y$ window, high & \ensuremath{9.90019\times10^{-5}} & \ensuremath{9.90019\times10^{-5}} & 0 \\
+$\lambda_{\min}$ [m] & \ensuremath{1.00825\times10^{14}} & \ensuremath{1.00825\times10^{14}} & \ensuremath{4\times10^{-12}} \\
+$\lambda_{\max}$ [m] & \ensuremath{3.08568\times10^{18}} & \ensuremath{3.08568\times10^{18}} & \ensuremath{4\times10^{-13}} \\
+$c_{GW}-c_{EM}$ & \ensuremath{7.08305\times10^{-18}} & \ensuremath{7.08305\times10^{-18}} & \ensuremath{2\times10^{-13}} \\
+$\gamma_{GW}-\gamma_{EM}$ & \ensuremath{-1.61985\times10^{-9}} & \ensuremath{-1.61985\times10^{-9}} & \ensuremath{5\times10^{-13}} \\
+$c_1$ minimum & \ensuremath{3.54413\times10^{-6}} & \ensuremath{3.54413\times10^{-6}} & \ensuremath{2\times10^{-13}} \\
+$c_{14}$ room & \ensuremath{5.54666\times10^{-6}} & \ensuremath{5.54666\times10^{-6}} & \ensuremath{3\times10^{-13}} \\
+\bottomrule\end{tabular}
+\caption{U2-Y numbers at the benchmark recomputed through the action's expressions (independent code path, same inputs).}\label{tab:cmp}
+\end{table}
+
+\section{Aether sector}
+Benchmark point (exact rational arithmetic): $c_1=\ensuremath{5.0\times10^{-6}}$, $c_{13}=\ensuremath{5\times10^{-16}}$, $c_{14}=\ensuremath{4.0\times10^{-6}}$ (so $c_3=\ensuremath{-4.9999999995\times10^{-6}}$, $c_4=\ensuremath{-1.0\times10^{-6}}$), $c_2=c_{14}/(1-2c_{14})+\delta c_2$ with $\delta c_2=\ensuremath{1\times10^{-9}}$ ($c_2=\ensuremath{4.001032\times10^{-6}}$). With the Foster--Jacobson expressions the squared speeds minus one are $\ensuremath{5\times10^{-16}}$ (spin 2), $1.250-1$ (spin 1) and $\ensuremath{2.50\times10^{-4}}$ (spin 0), so there is no gravitational or aether Cherenkov emission; mode energies are positive ($\ensuremath{3.7\times10^{-15}}$, $\ensuremath{8.00\times10^{-6}}$); $G_{\rm cosmo}/G_N-1=\ensuremath{-8.0\times10^{-6}}$ (nucleosynthesis needs $<1/8$); $G_N/G-1=\ensuremath{2.0\times10^{-6}}$. Aether PPN: $\alpha_1^{\ae}=\ensuremath{-1.60\times10^{-5}}$ $(=-4c_{14})$, $\alpha_2^{\ae}=\ensuremath{-5.00\times10^{-10}}$. Added to the TAL preferred-frame terms without neutron-star sensitivities (linear superposition, cross terms of order $xc_{14}\sim10^{-11}$ neglected): $\hat\alpha_1(\mathrm{J1738})=\ensuremath{-2.83\times10^{-5}}$ (SLy; six EOS $\ensuremath{-2.88\times10^{-5}}$ to $\ensuremath{-2.82\times10^{-5}}$) inside $(\ensuremath{-3.5\times10^{-5}},\,\ensuremath{3.3\times10^{-5}})$, weak field $\alpha_1=\ensuremath{-3.10\times10^{-5}}$, $\alpha_2=\ensuremath{-5.00\times10^{-10}}$ (TAL $\alpha_2=0$ at linear order, $x^2=\ensuremath{1.4\times10^{-11}}$ beyond). Section~\ref{sec:sf} adds the sensitivities and gives $\hat\alpha_1(\mathrm{J1738})=\ensuremath{-1.10\times10^{-5}}$.
+
+\textbf{An exact identity and a tuning.} For $c_{13}=0$ the Foster--Jacobson $\alpha_2$ equals $\alpha_2^{\ae}=-\tfrac12c_{14}\,(1-c_S^{-2})$ (S11b), where $c_S$ is the spin-0 speed; it agrees with Oost et al.\ (2018, Eq.\ 3.21) (S11c). The no-Cherenkov condition $c_S\ge1$ therefore forces $\alpha_2^{\ae}\le0$, and $|\alpha_2|<\ensuremath{1.6\times10^{-9}}$ (strong field, if the sensitivity derivative $\sigma'$ were negligible, Sec.~\ref{sec:sf}) needs $0\le\delta c_2\le \ensuremath{3.2\times10^{-9}}$, a relative window $\ensuremath{8\times10^{-4}}$ in $c_2$. Oost et al.'s weak-field form ($|\alpha_2|\le10^{-7}$) allows $\delta c_2\le \ensuremath{2.1\times10^{-7}}$, Will's $4\times10^{-7}$ allows $\ensuremath{1.0\times10^{-6}}$. The aether sector is consistent but not generic: $c_1\ge \ensuremath{3.54\times10^{-6}}$ (tilt), $c_{14}\le c_1$ (spin 1), $c_{14}\le \ensuremath{5.55\times10^{-6}}$ ($\hat\alpha_1$ room) and the $c_2$ tuning (Fig.~\ref{fig:ae}).
+
+\begin{figure}[htbp]\centering\includegraphics[width=0.9\linewidth]{fig5_aether_EN.png}
+\caption{Left: allowed $(c_{14},c_1)$ region; star: benchmark. Right: $|\alpha_2^{\ae}|$ against the offset of $c_2$ from the luminal spin-0 value.}\label{fig:ae}\end{figure}
+
+\section{Optional extra electromagnetic coupling}
+\subsection{$f(\varphi)F^2$ on $\tilde g$}
+With $f=e^{\beta\varphi}$ multiplying $F^2$ the Coulomb energy scales as $1/f$, so $\alpha_{EM}\propto1/f$ and $\Delta\alpha_{EM}/\alpha_{EM}=-\beta\,\Delta\varphi$ (S13). Sign convention: written as $e^{-\beta\varphi}F^2$ the same physics has the opposite sign of $\beta$. The term does not change light propagation: in four dimensions Maxwell's action is conformally invariant and a constant $f$ only rescales the action, so the plane-wave speed stays $e^{-\varphi}c$ (S12); $\gamma$, $c_{GW}-c_{EM}$ and the Shapiro numbers are unchanged.
+
+\textbf{WEP.} A body whose mass has the electromagnetic sensitivity $Q_e=\partial\ln m/\partial\ln\alpha_{EM}$ has $L=-m(\varphi)e^{-\varphi}c^2$ with $\partial\ln m/\partial\varphi=-\beta Q_e$, so its scalar charge is $1+\beta Q_e$ (S14) and, near the Earth, $a=g\,[1+x(1+\beta Q_E)(1+\beta Q)]$. To leading order $\eta_{AB}=x\beta(Q_A-Q_B)/(1+x)$ (S15). We use Damour \& Donoghue (2010) Eq.\ (21), $Q_e=F_A[-1.4+8.2Z/A+7.7Z(Z-1)/A^{4/3}]\times10^{-4}$ (their Eq.\ (25) and Table~I are reproduced within 0.5\,\%): Be $\ensuremath{7.17\times10^{-4}}$, Al $\ensuremath{1.74\times10^{-3}}$, Ti $\ensuremath{2.28\times10^{-3}}$, Pt $\ensuremath{4.27\times10^{-3}}$, TiAlV $\ensuremath{2.25\times10^{-3}}$, PtRh $\ensuremath{4.18\times10^{-3}}$, Earth $\ensuremath{1.93\times10^{-3}}$. Table~\ref{tab:eta} gives $\eta$ per unit $\beta$ (Al--Pt $\ensuremath{-9.48\times10^{-9}}$, Ti--Pt $\ensuremath{-7.45\times10^{-9}}$) and at the MICROSCOPE bound.
+\begin{table}[h]\centering\footnotesize
+\begin{tabular}{lccc}\toprule
+pair & $\Delta Q_e$ & $\eta/\beta$ & $\eta$ at $|\beta|=\ensuremath{9.67\times10^{-7}}$\\\midrule
+Al--Pt & \ensuremath{-2.53\times10^{-3}} & \ensuremath{-9.48\times10^{-9}} & \ensuremath{-9.17\times10^{-15}} \\
+Be--Al & \ensuremath{-1.02\times10^{-3}} & \ensuremath{-3.82\times10^{-9}} & \ensuremath{-3.69\times10^{-15}} \\
+Be--Ti & \ensuremath{-1.57\times10^{-3}} & \ensuremath{-5.85\times10^{-9}} & \ensuremath{-5.66\times10^{-15}} \\
+Ti--Pt & \ensuremath{-1.99\times10^{-3}} & \ensuremath{-7.45\times10^{-9}} & \ensuremath{-7.20\times10^{-15}} \\
+TiAlV--PtRh & \ensuremath{-1.93\times10^{-3}} & \ensuremath{-7.23\times10^{-9}} & \ensuremath{-6.99\times10^{-15}} \\
+\bottomrule\end{tabular}
+\caption{Composition dependence from the extra term (Earth as source, $x=\ensuremath{3.740\times10^{-6}}$).}\label{tab:eta}
+\end{table}
+
+\textbf{Clocks.} With $\nu_i\propto\alpha_{EM}^{\kappa_i}$ and $\varphi=xU$, $U=-\Phi/c^2$: $(c^2/\alpha)\,d\alpha/d\Phi=\beta x$, and a clock pair is modulated by $(\kappa_1-\kappa_2)\beta x\,\Delta\Phi/c^2$ over the year (S16; the Yukawa factor at 1\,AU differs from 1 by $\ensuremath{1.1\times10^{-6}}$ at $\lambda_{\min}$). Lange et al.\ (2021) measured $(c^2/\alpha)\,d\alpha/d\Phi=14(11)\times10^{-9}$ with $\Delta\Phi/c^2=1.65\times10^{-10}$ and the Yb$^+$ E3/E2 ratio ($\kappa_\alpha=-6.95$, amplitude $-16(13)\times10^{-18}$).
+
+\begin{table}[h]\centering\footnotesize
+\begin{tabular}{lccccc}\toprule
+test & measured & limit & coefficient & $|\beta|_{\max}$ & $2\sigma$ interval of $\beta$\\\midrule
+MICROSCOPE Ti--Pt & \ensuremath{-1.5\times10^{-15}} & \ensuremath{7.0\times10^{-15}} & \ensuremath{-7.23\times10^{-9}} & \ensuremath{9.67\times10^{-7}} & [\ensuremath{-5.5\times10^{-7}};\ \ensuremath{9.7\times10^{-7}}] \\
+E\"ot-Wash Be--Ti & \ensuremath{3.0\times10^{-14}} & \ensuremath{3.9\times10^{-13}} & \ensuremath{-5.85\times10^{-9}} & \ensuremath{6.66\times10^{-5}} & [\ensuremath{-6.7\times10^{-5}};\ \ensuremath{5.6\times10^{-5}}] \\
+E\"ot-Wash Be--Al & \ensuremath{-7.0\times10^{-14}} & \ensuremath{3.3\times10^{-13}} & \ensuremath{-3.82\times10^{-9}} & \ensuremath{8.64\times10^{-5}} & [\ensuremath{-5.0\times10^{-5}};\ \ensuremath{8.6\times10^{-5}}] \\
+Yb$^+$ E3/E2 annual & \ensuremath{1.4\times10^{-8}} & \ensuremath{3.6\times10^{-8}} & \ensuremath{3.74\times10^{-6}} & \ensuremath{9.63\times10^{-3}} & [\ensuremath{-2.1\times10^{-3}};\ \ensuremath{9.6\times10^{-3}}] \\
+\bottomrule\end{tabular}
+\caption{Bounds on $\beta$. Limit $=|c|+2\sqrt{\sigma_{\rm stat}^2+\sigma_{\rm syst}^2}$ (gate convention). Coefficient: $\eta/\beta$ for WEP rows, $(c^2/\alpha)(d\alpha/d\Phi)/\beta=x$ for the clock row.}\label{tab:beta}
+\end{table}
+MICROSCOPE (Touboul et al.\ 2022, $\eta(\mathrm{Ti,Pt})=[-1.5\pm2.3\pm1.5]\times10^{-15}$) gives $|\beta|\le \ensuremath{9.67\times10^{-7}}$ ($2\sigma$ interval $[\ensuremath{-5.52\times10^{-7}};\ \ensuremath{9.67\times10^{-7}}]$; in Damour--Donoghue normalisation $|d_e|\le \ensuremath{1.87\times10^{-9}}$); the clock bound is $9956$ times weaker. At the MICROSCOPE bound the annual $\Delta\alpha/\alpha$ is $\ensuremath{5.97\times10^{-22}}$ and the Yb$^+$ E3/E2 amplitude $\ensuremath{4.15\times10^{-21}}$ ($\ensuremath{3.2\times10^{-4}}$ of the measured $1\sigma$); a Th-229 nuclear clock ($K=5900(2300)$, Beeks et al.\ 2024) against an optical clock with $|\kappa|\lesssim1$ would show $\ensuremath{3.52\times10^{-18}}$, i.e.\ $0.27$ of that $1\sigma$, so a nuclear clock at the $10^{-18}$ level would reach the MICROSCOPE sensitivity (Fig.~\ref{fig:clk}). Cosmological drifts are negligible: $\dot\alpha/\alpha\approx \ensuremath{1.8\times10^{-37}}$\,yr$^{-1}$ (Lange et al.: $1.0(1.1)\times10^{-18}$\,yr$^{-1}$), $\Delta\alpha/\alpha\approx \ensuremath{1.1\times10^{-18}}$ at photon decoupling. The term shifts the scalar source of ordinary matter by at most $x|\beta|Q_e=\ensuremath{1.5\times10^{-14}}$, so the U2-Y numbers of Sec.~4 are unchanged.
+
+\begin{figure}[htbp]\centering\includegraphics[width=0.66\linewidth]{fig2_beta_bounds_EN.png}\\
+\includegraphics[width=0.66\linewidth]{fig3_clock_modulation_EN.png}
+\caption{Top: bounds on $|\beta|$. Bottom: annual clock-ratio amplitude against $|\beta|$; shaded: excluded by MICROSCOPE.}\label{fig:clk}\end{figure}
+
+\subsection{Parity-odd $\theta(\varphi)F\tilde F$}
+For $\mathcal L=\tfrac12(E^2-B^2)+\theta E\!\cdot\!B$ the two helicities obey $\omega^2=k^2\pm\dot\theta k$ and the polarisation plane rotates by $\Delta\chi=\Delta\theta/2$ (S17), as in Diego-Palazuelos et al.\ (2022). With $\theta=\theta_1\varphi$, $\Delta\chi=\theta_1\Delta\varphi/2$. In U2-Y $\varphi$ tracks the local density on scales below $\lambda$: at photon decoupling ($z\approx1090$) $\varphi\approx \ensuremath{1.16\times10^{-12}}$ for $\lambda=100$\,pc, scaling as $\lambda^2$. For the CMB the rotation is measured relative to Galactic dust, so $\Delta\varphi_{\rm CMB}=\ensuremath{1.16\times10^{-12}}$ at $\lambda=100$\,pc and $\ensuremath{1.2\times10^{-21}}$ at $\lambda_{\min}$. Eskilt \& Komatsu (2022) find $0.342^{+0.094}_{-0.091}$\,deg; using $|\Delta\chi|\le 0.53$\,deg gives $|\theta_1|\le \ensuremath{1.6\times10^{10}}$ at 100\,pc and $\ensuremath{1.5\times10^{19}}$ at $\lambda_{\min}$. UV polarisation of radio galaxies at $z>2$ ($-0.8\pm2.2$\,deg, di Serego Alighieri et al.\ 2010) compares with the observer's $\varphi$, dominated by the Sun and the Earth, $\Delta\varphi\approx \ensuremath{3.95\times10^{-14}}$: $|\theta_1|\le \ensuremath{4.6\times10^{12}}$ for every $\lambda$; the CMB bound is stronger above $\lambda\approx \ensuremath{1.8\times10^{17}}$\,m (Fig.~\ref{fig:th}). Producing the reported CMB angle would need $|\theta_1|\approx \ensuremath{1.0\times10^{10}}$; for $|\theta_1|\sim1$ the rotation is $\ensuremath{5.8\times10^{-13}}$\,rad. We therefore do not connect the reported CMB angle to TAL. Because $\varphi$ is sourced by energy it is parity even, so $\theta_1\ne0$ would violate P and CP.
+
+\begin{figure}[htbp]\centering\includegraphics[width=0.7\linewidth]{fig4_theta_lambda_EN.png}
+\caption{Bounds on $|\theta_1|$ against the Yukawa range. Dotted: beyond the local tracking estimate.}\label{fig:th}\end{figure}
+
+\subsection{Required, allowed or constrained?}
+Neither term is required: U2-Y passes every listed test with $\beta=\theta_1=0$, and no measurement asks for a nonzero value. $f(\varphi)F^2$ is allowed for $|\beta|\le \ensuremath{9.67\times10^{-7}}$ and then breaks the universality of U2-Y at that level; it is constrained, not predicted. $\theta_1\varphi F\tilde F$ is constrained only very weakly. No TAL prediction is derived from either bound. Radiative stability is computed in Sec.~\ref{sec:rad}: matter loops give $\beta=0$ exactly, graviton loops stay below the bound for $\Lambda<\ensuremath{4.3\times10^{16}}$\,GeV.
+
+
+\section{Radiative stability of $\beta$ (computed)}\label{sec:rad}
+Here we compute whether $\beta=0$ survives quantum corrections. $\beta$ is the coefficient of $\varphi F^2$ in $f=e^{\beta\varphi}$; results are quoted as $|\beta_{\rm eff}|$ and compared with MICROSCOPE ($|\beta|\le \ensuremath{9.67\times10^{-7}}$) and atomic clocks ($|\beta|\le \ensuremath{9.63\times10^{-3}}$). The script \texttt{micro\_action\_ext.py} checks each step with 16 sympy assertions (X1--X13); the cutoffs $1$\,TeV, $2\times10^{16}$\,GeV (GUT) and $\bar M_{\rm Pl}=\ensuremath{2.435\times10^{18}}$\,GeV are assumptions, not results.
+
+\textbf{Matter loops with a $\tilde g$-covariant regulator.} The Maxwell density on $\tilde g$ is $\sqrt{-\tilde g}\,\tilde g^{\mu\alpha}\tilde g^{\nu\beta}F_{\mu\nu}F_{\alpha\beta}$ with $\det\tilde g=e^{-2\varphi}\det g$, i.e.\ $\sqrt{-\tilde g}=e^{-\varphi}\sqrt{-g}$ (X1). For constant $\varphi$ the map $\tilde t=e^{-\varphi}t$ takes $\tilde g$ to the Minkowski metric (X2a). The matter action, its fields and any regulator built from $\tilde g$ (Pauli--Villars masses, dimensional regularisation, or a cutoff on $\tilde g^{\mu\nu}k_\mu k_\nu$) become the flat-space ones, so every renormalised coupling, $\alpha_{EM}(\mu)$ included, is the same function of the $\tilde g$ renormalisation scale for every value of $\varphi$ (X2b). QED and QCD vacuum polarisation make $\alpha_{EM}$ run in $\tilde g$ units as usual, and that running carries no $\varphi$ dependence. The trace anomaly ($\propto b\,F^2$) is a functional of $\tilde g$ as well. A slowly varying $\varphi$ adds only operators built from the curvature of $\tilde g$ (Drummond--Hathrell type, $\sim\alpha\lambda_e^2\tilde RF^2$), of size $\ensuremath{7\times10^{-58}}$ near the Earth. Result: $\beta_{\rm matter}=0$ exactly, and matter loops give no $\varphi F\tilde F$.
+
+\textbf{Matter loops with a $g$-defined cutoff.} If the UV cutoff is imposed with $g$, the region $g^{\mu\nu}k_\mu k_\nu\le\Lambda^2$ is an ellipsoid in $\tilde g$ units. The Euclidean average over the 3-sphere is $\langle n_0^2\rangle=1/4$ (X3), so the logarithm shifts by $\varphi/4$ (X4), $\kappa_{\rm cut}=0.25$, and $\beta_{\rm cut}=\alpha_{EM}\kappa_{\rm cut}b/(2\pi)$ (X5). With $b=\tfrac43\sum N_cQ^2=32/3$ for the charged fermions ($\sum N_cQ^2=8$) and $b=32/3-7=11/3$ with the $W$ loop, $\beta_{\rm cut}=\ensuremath{1.06\times10^{-3}}$ ($b=11/3$) or $\ensuremath{3.10\times10^{-3}}$ (fermions only): $1101$ times the MICROSCOPE bound. A $g$-defined matter cutoff is therefore excluded. The action requires the UV completion of the matter sector to respect the $\tilde g$ light cone; this is a condition on the completion, stated here, not a fit.
+
+\textbf{Mixed loops ($\varphi$, aether, graviton).} Loops with these quanta see both cones; their mismatch factor is $\kappa_{\rm mix}=0.50$ (X7). With the canonical normalisation $\varphi=\alpha_0\chi/(\sqrt2\bar M_{\rm Pl})$ (X6):
+\[\beta_\varphi\simeq\frac12\,\frac{\alpha_0^2}{2}\,\frac{\Lambda^2}{16\pi^2\bar M_{\rm Pl}^2},\qquad
+\beta_h\simeq\frac12\,\frac{\Lambda^2}{16\pi^2\bar M_{\rm Pl}^2},\qquad
+\beta_{\ae}\simeq\frac{8\,\varphi_{\rm lab}\,\Lambda^2}{16\pi^2c_{14}\bar M_{\rm Pl}^2}.\]
+The term linear in the aether fluctuation vanishes; $\beta_{\ae}$ is evaluated at $\varphi_{\rm lab}=\ensuremath{3.95\times10^{-14}}$. These are quadratic divergences, whose coefficients depend on gauge and regulator (Robinson \& Wilczek 2006; Pietrykowski 2007); in dimensional regularisation only logarithms remain, $\beta\sim \ensuremath{1\times10^{-33}}$. Table~\ref{tab:rad} and Fig.~\ref{fig:rad} give the hard-cutoff values. The graviton term dominates: at $\Lambda=\bar M_{\rm Pl}$, $\beta_h=\ensuremath{3.17\times10^{-3}}$, i.e.\ $3275$ times the MICROSCOPE bound. It stays below the bound for $\Lambda<\ensuremath{4.3\times10^{16}}$\,GeV and below the projected $10^{-17}$-class reach ($|\beta|\le \ensuremath{2.8\times10^{-9}}$) for $\Lambda<\ensuremath{2.3\times10^{15}}$\,GeV. The $\varphi$ term alone stays below the bound up to $\ensuremath{3.1\times10^{19}}$\,GeV. A hard cutoff at $\bar M_{\rm Pl}$ would need a cancellation at the level $\ensuremath{3\times10^{-4}}$.
+\begin{table}[h]\centering\footnotesize
+\begin{tabular}{cccccc}\toprule
+$\alpha_Y$ & $\Lambda$ & $\beta_\varphi$ & $\beta_h$ & $\beta_{\ae}$ & $\beta_{\rm mixed}/\beta_{\rm MICROSCOPE}$\\\midrule
+\ensuremath{3.770\times10^{-5}} & 1\,TeV & \ensuremath{8.0\times10^{-40}} & \ensuremath{5.3\times10^{-34}} & \ensuremath{8.4\times10^{-41}} & \ensuremath{5.5\times10^{-28}} \\
+\ensuremath{3.770\times10^{-5}} & $2\times10^{16}$\,GeV & \ensuremath{3.2\times10^{-13}} & \ensuremath{2.1\times10^{-7}} & \ensuremath{3.4\times10^{-14}} & \ensuremath{2.2\times10^{-1}} \\
+\ensuremath{3.770\times10^{-5}} & $\bar M_{\rm Pl}$ & \ensuremath{4.7\times10^{-9}} & \ensuremath{3.2\times10^{-3}} & \ensuremath{5.0\times10^{-10}} & \ensuremath{3.3\times10^{3}} \\
+\ensuremath{4.699\times10^{-5}} & 1\,TeV & \ensuremath{1.0\times10^{-39}} & \ensuremath{5.3\times10^{-34}} & \ensuremath{8.4\times10^{-41}} & \ensuremath{5.5\times10^{-28}} \\
+\ensuremath{4.699\times10^{-5}} & $2\times10^{16}$\,GeV & \ensuremath{4.0\times10^{-13}} & \ensuremath{2.1\times10^{-7}} & \ensuremath{3.4\times10^{-14}} & \ensuremath{2.2\times10^{-1}} \\
+\ensuremath{4.699\times10^{-5}} & $\bar M_{\rm Pl}$ & \ensuremath{5.9\times10^{-9}} & \ensuremath{3.2\times10^{-3}} & \ensuremath{5.0\times10^{-10}} & \ensuremath{3.3\times10^{3}} \\
+\ensuremath{9.900\times10^{-5}} & 1\,TeV & \ensuremath{2.1\times10^{-39}} & \ensuremath{5.3\times10^{-34}} & \ensuremath{8.4\times10^{-41}} & \ensuremath{5.5\times10^{-28}} \\
+\ensuremath{9.900\times10^{-5}} & $2\times10^{16}$\,GeV & \ensuremath{8.4\times10^{-13}} & \ensuremath{2.1\times10^{-7}} & \ensuremath{3.4\times10^{-14}} & \ensuremath{2.2\times10^{-1}} \\
+\ensuremath{9.900\times10^{-5}} & $\bar M_{\rm Pl}$ & \ensuremath{1.2\times10^{-8}} & \ensuremath{3.2\times10^{-3}} & \ensuremath{5.0\times10^{-10}} & \ensuremath{3.3\times10^{3}} \\
+\bottomrule\end{tabular}
+\caption{Radiatively generated $\beta$ with a hard cutoff at both ends of the gate window and at the benchmark. Matter loops with a $\tilde g$-covariant regulator give exactly zero and are not listed.}\label{tab:rad}
+\end{table}
+\begin{figure}[htbp]\centering\includegraphics[width=0.9\linewidth]{fig6_radiative_EN.png}
+\caption{$|\beta|$ generated by loops against the cutoff, with the MICROSCOPE, clock and projected bounds.}\label{fig:rad}\end{figure}
+
+\textbf{Parity-odd term.} For a twist-free aether $\varphi$ enters the tetrad only through $\tilde e^{\hat0}=e^{-\varphi}(-u)$, and the axial part of the spin connection contains no $\partial\varphi$ (X8a), so the chiral anomaly does not produce $\varphi F\tilde F$. Aether twist $\epsilon^{\mu\nu\rho\sigma}u_\nu\nabla_\rho u_\sigma$ would give a Carroll--Field--Jackiw-type term (X8b), not $\theta(\varphi)$. A generous upper estimate, the CP-odd Jarlskog factor $J=3.08\times10^{-5}$ times the largest $\beta_h$, gives $|\theta_1|\lesssim \ensuremath{9.8\times10^{-8}}$, far below the radio-galaxy bound $\ensuremath{4.6\times10^{12}}$.
+
+\textbf{Status.} Matter loops: \emph{pass} ($\beta=0$ exactly for a $\tilde g$-covariant completion). Mixed loops: \emph{open}. They stay below the bound for a cutoff $\Lambda<\ensuremath{4.3\times10^{16}}$\,GeV or for a regulator without power divergences; with a hard cutoff at $\bar M_{\rm Pl}$ they exceed it by a factor $3275$. The required condition is either that cutoff or that the gravitational UV completion respects the $\tilde g$ cone.
+
+\FloatBarrier
+\section{Strong-field preferred-frame parameters with aether sensitivities}\label{sec:sf}
+In Einstein-aether theory each body of a binary carries a sensitivity $\sigma_A$, and the strong-field $\hat\alpha_{1,2}$ differ from the weak-field values (Yagi et al.\ 2014; Gupta et al.\ 2021). For neutron stars we use Gupta et al.\ (2021) Eq.~(80), a Tolman VII fit to $O(C^3)$ that is universal within 3\,\%. Its printed $C^3$ coefficient contains $(4\alpha_1)^2$, while their Eq.~(82) implies $4\alpha_1^2$; both versions are computed and the spread is reported. For white dwarfs we use the weak-field limit of the same expansion (X9). $\hat\alpha_1$ follows from their Eq.~(A.14), which reduces to $\alpha_1$ for $\sigma\to0$ (X10). The derivative $\sigma'_A$ of the sensitivity enters through $A_A=-\sigma'_A/(1+\sigma_A)$; Gupta et al.\ state that it is currently unknown, so we quote the tolerance on it.
+
+\textbf{$\hat\alpha_1$.} For J1738 (SLy, $C$ from the gate table), $\sigma_{NS}=\ensuremath{1.95\times10^{-6}}$ (alternative reading $\ensuremath{1.64\times10^{-6}}$; $\ensuremath{1.85\times10^{-6}}$ at $1.4\,M_\odot$). The aether contribution changes from $\alpha_1^{\ae}=\ensuremath{-1.60\times10^{-5}}$ without sensitivities to $\ensuremath{1.28\times10^{-6}}$ (alternative $\ensuremath{-1.52\times10^{-6}}$), and the total is $\hat\alpha_1=\ensuremath{-1.10\times10^{-5}}$; over six EOS and both readings it lies in $[\ensuremath{-1.64\times10^{-5}};\ \ensuremath{-1.03\times10^{-5}}]$, inside $(\ensuremath{-3.5\times10^{-5}},\,\ensuremath{3.3\times10^{-5}})$. For J1909$-$3744 (Liu et al.\ 2020, $|\hat\alpha_1|<2.1\times10^{-5}$ at 95\,\%), the total is $\ensuremath{-1.02\times10^{-5}}$, range $[\ensuremath{-1.59\times10^{-5}};\ \ensuremath{-9.41\times10^{-6}}]$. Without sensitivities this system would give $\ensuremath{-2.82\times10^{-5}}$ and fail, so the pass depends on the sensitivity computation. The sensitivity derivative changes $\hat\alpha_1$ by $\ensuremath{-3.1\times10^{-2}}\,\sigma'$ (J1738), and every row passes for $|\sigma'|<\ensuremath{1.3\times10^{-4}}$, about $62$ times $\sigma$ itself (Table~\ref{tab:a1s}, Fig.~\ref{fig:a1s}). Status: \emph{pass} for both pulsars.
+
+\textbf{$\alpha_Y$ cap.} Requiring the J1909 bound in the least favourable EOS and reading gives $\alpha_Y\le \ensuremath{6.60\times10^{-5}}$; TAL alone would allow $\ensuremath{7.74\times10^{-5}}$, and without aether sensitivities the cap would be $\ensuremath{1.84\times10^{-5}}$, below the benchmark. The upper end of the gate window ($\ensuremath{9.90\times10^{-5}}$, from J1738) is therefore lowered to $\ensuremath{6.60\times10^{-5}}$.
+
+\textbf{$\hat\alpha_2$.} For a solitary pulsar $\sigma'$ enters with coefficient $1.0000$. At $c_{13}=0$ the $Q-R$ term cancels at $O(\sigma)$ (X11), and the part without $\sigma'$ is $\ensuremath{-3.8\times10^{-11}}$, inside $|\hat\alpha_2|<\ensuremath{1.6\times10^{-9}}$. The bound then needs $|\sigma'|<\ensuremath{1.6\times10^{-9}}$, i.e.\ $\ensuremath{8.4\times10^{-4}}\,\sigma$. Because $\sigma'$ has not been computed, the strong-field $\hat\alpha_2$ is \emph{open}.
+
+\textbf{Weak-field $\alpha_2$ and $c_2$.} $\alpha_2=-\tfrac12c_{14}(1-c_S^{-2})$ vanishes exactly when $c_S=1$, i.e.\ $c_2=c_{14}/(1-2c_{14})$. The action does not force this: at $c_{13}=0$ the surface $\alpha_1=\alpha_2=0$ is $c_{14}=0$, where the spin-0 and spin-1 speeds diverge. No natural relation fixes $c_2$; $|\alpha_2|\le4\times10^{-7}$ is a statement about the parameter space, $0\le\delta c_2\le \ensuremath{1.0\times10^{-6}}$. Status: \emph{pass} as a parameter relation.
+\begin{table}[h]\centering\scriptsize
+\setlength{\tabcolsep}{3pt}\begin{tabular}{llccccccc}\toprule
+system & EOS & $\sigma_{NS}$ & $\sigma_{NS}$ (alt.) & $\hat\alpha_1^{\ae}$ & $\hat\alpha_1$ & range & $|\sigma'|$ tol. & pass\\\midrule
+J1738+0333 & SLy & \ensuremath{1.95\times10^{-6}} & \ensuremath{1.64\times10^{-6}} & \ensuremath{1.28\times10^{-6}} & \ensuremath{-1.10\times10^{-5}} & [\ensuremath{-1.38\times10^{-5}};\ \ensuremath{-1.10\times10^{-5}}] & \ensuremath{6.8\times10^{-4}} & yes \\
+J1738+0333 & APR4 & \ensuremath{2.03\times10^{-6}} & \ensuremath{1.68\times10^{-6}} & \ensuremath{1.95\times10^{-6}} & \ensuremath{-1.03\times10^{-5}} & [\ensuremath{-1.33\times10^{-5}};\ \ensuremath{-1.03\times10^{-5}}] & \ensuremath{6.9\times10^{-4}} & yes \\
+J1738+0333 & T1 & \ensuremath{1.94\times10^{-6}} & \ensuremath{1.63\times10^{-6}} & \ensuremath{1.20\times10^{-6}} & \ensuremath{-1.11\times10^{-5}} & [\ensuremath{-1.39\times10^{-5}};\ \ensuremath{-1.11\times10^{-5}}] & \ensuremath{6.8\times10^{-4}} & yes \\
+J1738+0333 & T2 & \ensuremath{1.76\times10^{-6}} & \ensuremath{1.51\times10^{-6}} & \ensuremath{-4.63\times10^{-7}} & \ensuremath{-1.31\times10^{-5}} & [\ensuremath{-1.52\times10^{-5}};\ \ensuremath{-1.31\times10^{-5}}] & \ensuremath{6.3\times10^{-4}} & yes \\
+J1738+0333 & MPA1 & \ensuremath{1.81\times10^{-6}} & \ensuremath{1.55\times10^{-6}} & \ensuremath{-2.52\times10^{-9}} & \ensuremath{-1.26\times10^{-5}} & [\ensuremath{-1.49\times10^{-5}};\ \ensuremath{-1.26\times10^{-5}}] & \ensuremath{6.4\times10^{-4}} & yes \\
+J1738+0333 & H4 & \ensuremath{1.59\times10^{-6}} & \ensuremath{1.41\times10^{-6}} & \ensuremath{-1.89\times10^{-6}} & \ensuremath{-1.47\times10^{-5}} & [\ensuremath{-1.64\times10^{-5}};\ \ensuremath{-1.47\times10^{-5}}] & \ensuremath{6.0\times10^{-4}} & yes \\
+J1909--3744 & SLy & \ensuremath{2.01\times10^{-6}} & \ensuremath{1.67\times10^{-6}} & \ensuremath{2.04\times10^{-6}} & \ensuremath{-1.02\times10^{-5}} & [\ensuremath{-1.32\times10^{-5}};\ \ensuremath{-1.02\times10^{-5}}] & \ensuremath{1.9\times10^{-4}} & yes \\
+J1909--3744 & APR4 & \ensuremath{2.09\times10^{-6}} & \ensuremath{1.71\times10^{-6}} & \ensuremath{2.73\times10^{-6}} & \ensuremath{-9.41\times10^{-6}} & [\ensuremath{-1.28\times10^{-5}};\ \ensuremath{-9.41\times10^{-6}}] & \ensuremath{2.1\times10^{-4}} & yes \\
+J1909--3744 & T1 & \ensuremath{2.00\times10^{-6}} & \ensuremath{1.66\times10^{-6}} & \ensuremath{1.97\times10^{-6}} & \ensuremath{-1.03\times10^{-5}} & [\ensuremath{-1.33\times10^{-5}};\ \ensuremath{-1.03\times10^{-5}}] & \ensuremath{1.9\times10^{-4}} & yes \\
+J1909--3744 & T2 & \ensuremath{1.80\times10^{-6}} & \ensuremath{1.54\times10^{-6}} & \ensuremath{1.53\times10^{-7}} & \ensuremath{-1.24\times10^{-5}} & [\ensuremath{-1.47\times10^{-5}};\ \ensuremath{-1.24\times10^{-5}}] & \ensuremath{1.6\times10^{-4}} & yes \\
+J1909--3744 & MPA1 & \ensuremath{1.85\times10^{-6}} & \ensuremath{1.58\times10^{-6}} & \ensuremath{6.38\times10^{-7}} & \ensuremath{-1.19\times10^{-5}} & [\ensuremath{-1.44\times10^{-5}};\ \ensuremath{-1.19\times10^{-5}}] & \ensuremath{1.7\times10^{-4}} & yes \\
+J1909--3744 & H4 & \ensuremath{1.64\times10^{-6}} & \ensuremath{1.44\times10^{-6}} & \ensuremath{-1.30\times10^{-6}} & \ensuremath{-1.41\times10^{-5}} & [\ensuremath{-1.59\times10^{-5}};\ \ensuremath{-1.41\times10^{-5}}] & \ensuremath{1.3\times10^{-4}} & yes \\
+\bottomrule\end{tabular}
+\caption{Strong-field $\hat\alpha_1$ with aether sensitivities (Gupta et al.\ 2021, Eqs.~80 and A.14). Range: both readings of Eq.~(80). Bounds: J1738 $(\ensuremath{-3.5\times10^{-5}},\,\ensuremath{3.3\times10^{-5}})$, J1909 $\pm2.1\times10^{-5}$.}\label{tab:a1s}
+\end{table}
+\begin{figure}[htbp]\centering\includegraphics[width=0.95\linewidth]{fig7_alpha1hat_strong_EN.png}
+\caption{$\hat\alpha_1$ per EOS: TAL, aether without and with sensitivities, total; dashed: 95\,\% bounds.}\label{fig:a1s}\end{figure}
+
+\FloatBarrier
+\section{Free parameters: $\lambda$ and $\alpha_Y$}\label{sec:par}
+\textbf{$\lambda$.} The action contains $\lambda$ as the scalar mass, $m_\varphi c^2=\hbar c/\lambda$ ($\ensuremath{6.4\times10^{-26}}$ to $\ensuremath{2.0\times10^{-21}}$\,eV over the analysed range). Two mechanisms could fix it; neither does. (i) Vacuum energy on $\tilde g$: $-\rho_\Lambda\sqrt{-\tilde g}=-\rho_\Lambda e^{-\varphi}\sqrt{-g}$ gives $\delta(1/\lambda^2)=\alpha_YG\rho_\Lambda/c^4>0$ (X13), a positive mass. With the observed $\rho_\Lambda=\ensuremath{5.25\times10^{-10}}$\,J\,m$^{-3}$ the resulting range is $\ensuremath{7.0\times10^{28}}$\,m, $\ensuremath{2\times10^{10}}$ times $\lambda_{\max}$, so it does not set $\lambda$; a larger, unsuppressed vacuum energy would shorten the range and is tied to the cosmological-constant problem. (ii) Graviton loops shift the mass by $\delta m^2/m^2\sim\Lambda^2/(16\pi^2\bar M_{\rm Pl}^2)=\ensuremath{6.3\times10^{-3}}$ at $\bar M_{\rm Pl}$, which is small and does not select a value. $\lambda$ is therefore a free parameter. The analysed range is $\lambda\in[\ensuremath{1.01\times10^{14}},\,\ge \ensuremath{3.09\times10^{18}}]$\,m (at $\lambda_{\min}$ the Yukawa factor at 1\,AU differs from 1 by $\ensuremath{1.1\times10^{-6}}$); outside it the model is not evaluated, which is not the same as excluded.
+
+\textbf{$\alpha_Y$.} The allowed range is $0<\alpha_Y\le \ensuremath{6.60\times10^{-5}}$ (J1909, Sec.~\ref{sec:sf}). The lower end of the former window, $\ensuremath{3.77\times10^{-5}}$, is not a data bound: it is the value at which MORE with $\sigma=10^{-6}$ reaches $3\sigma$. Smaller $\alpha_Y$ is allowed but out of reach of MORE. The falsification channel is MORE (Sec.~\ref{sec:det}): a null result at the projected sensitivity excludes $\alpha_Y>\ensuremath{1.91\times10^{-5}}$, i.e.\ the whole detectable range. Status of both rows: \emph{parameter}.
+
+\FloatBarrier
+\section{Detectability}\label{sec:det}
+For each channel Table~\ref{tab:det} lists the TAL prediction, the current bound, the sourced projected sensitivity, the expected significance and what a null result would exclude. Only sourced projections are used; where none was found, this is said. Timelines (sources): BepiColombo Mercury orbit insertion 21 Nov 2026, MPO/Mio separation 9--10 Dec 2026, science phase from April 2027 (ESA 2026); SKA AA* likely 2029--2031 (Joshi et al.\ 2025); a MICROSCOPE successor at $\eta\le10^{-17}$ aimed for 2035 or later (Wolf et al.\ 2019); $\dot P_b$ uncertainties of the NS--WD systems negligible in about 10 years (Ding et al.\ 2020).
+\begin{table}[h]\centering\scriptsize
+\setlength{\tabcolsep}{4pt}\begin{tabular}{P{2.0cm}P{2.3cm}P{2.1cm}P{3.0cm}P{2.3cm}P{2.8cm}}\toprule
+channel & TAL prediction & current & projected (source) & expected significance & a null result excludes\\\midrule
+MORE $1-\gamma$ & $\ensuremath{3.74\times10^{-6}}$ (range $\ensuremath{3.00\times10^{-6}}$--$\ensuremath{5.25\times10^{-6}}$) & Cassini bound $\ensuremath{2.5\times10^{-5}}$ & $\sigma_\gamma=7.6\times10^{-7}$ formal (Schettino et al.\ 2018); cruise $6$--$13\times10^{-6}$ (arXiv:2201.05107) & $4.9\sigma$ ($3.9$--$6.9\sigma$) & $\alpha_Y>\ensuremath{1.91\times10^{-5}}$, every $\lambda\ge\lambda_{\min}$\\
+MORE $\alpha_1$ & $\ensuremath{-3.10\times10^{-5}}$ (TAL alone $\ensuremath{-1.50\times10^{-5}}$) & $|\alpha_1|<10^{-4}$ & $\sigma_{\alpha_1}=4.4$--$7.6\times10^{-7}$ (Schettino et al.\ 2018) & $20$--$70\sigma$ & $\alpha_Y>\ensuremath{4.78\times10^{-6}}$ (aether adds with the same sign)\\
+pulsar $\hat\alpha_1$ (J1909) & $\ensuremath{-1.02\times10^{-5}}$ & $<2.1\times10^{-5}$ (Liu et al.\ 2020) & no sourced numeric SKA projection; SKA AA* 2029--2031 & $0.97\sigma$ now; $3\sigma$ needs $\sigma\le \ensuremath{3.4\times10^{-6}}$ & now: $\alpha_Y>\ensuremath{6.60\times10^{-5}}$\\
+NS--WD dipole & $\kappa_D=\ensuremath{3.74\times10^{-6}}$; $\dot P_{\rm dip}$ J1738 $\ensuremath{-1.2\times10^{-16}}$, J0348 $\ensuremath{-1.4\times10^{-15}}$ & $\kappa_D=(-1.7\pm1.7)\times10^{-4}$ (Ding et al.\ 2020) & $\dot P_b$ errors negligible in $\sim$10\,yr (Ding et al.) & $0.022\sigma$ ($\kappa_D$); J1738 $0.032\sigma$, J0348 $0.031\sigma$ & nothing in the window\\
+GW dipole & BBH $B=0$; BNS $\ensuremath{3.4\times10^{-11}}$; NS--BH $\ensuremath{1.3\times10^{-7}}$ & -- & BNS $|B|\lesssim10^{-9}$ (ZAIGA), $10^{-10}$ (Z+) (arXiv:2106.04883); BBH $\lesssim10^{-10}$ (Barausse et al.\ 2016) & BNS: $0.34$ of the Z+ reach; no verified NS--BH projection & nothing in the window\\
+J0337 SEP & $\Delta=\ensuremath{-6.51\times10^{-7}}$ & $(0.5\pm1.8)\times10^{-6}$ (95\,\%, Voisin et al.\ 2020) & no sourced numeric projection & $1.28\sigma$ from the current centre; $\Delta\ne0$ at 95\,\% needs half-width $<\ensuremath{6.5\times10^{-7}}$ & $\alpha_Y>72.2\,h$ for a 95\,\% half-width $h$\\
+clocks, $\alpha$ ($\beta$) & $\beta=0$ (matter); graviton loops at GUT $\ensuremath{2.1\times10^{-7}}$ & MICROSCOPE $\ensuremath{9.67\times10^{-7}}$ & $\eta\le10^{-17}$: $|\beta|\le \ensuremath{2.8\times10^{-9}}$ (Wolf et al.\ 2019); Th-229 $10^{-19}$: $\ensuremath{5.5\times10^{-8}}$ (Campbell et al.\ 2012) & zero for $\tilde g$ matter; GUT-cutoff estimate detectable & hard graviton cutoffs above $\ensuremath{2.3\times10^{15}}$\,GeV; nothing in $\alpha_Y$, $\lambda$\\
+\bottomrule\end{tabular}
+\caption{Detectability per channel at the benchmark ($\alpha_Y=\ensuremath{4.699\times10^{-5}}$, aether benchmark, SLy). Significances are prediction over $1\sigma$; ranges cover the allowed $\alpha_Y$ range and the six EOS. The $\dot P_{\rm dip}$ use $s_{BD}=0.177$ (J1738) and $0.330$ (J0348).}\label{tab:det}
+\end{table}
+\begin{figure}[htbp]\centering\includegraphics[width=0.9\linewidth]{fig8_detectability_EN.png}
+\caption{Current and projected sensitivity relative to the TAL prediction; below 1 the channel can detect the prediction.}\label{fig:det}\end{figure}
+MORE is the decisive channel: at the projected formal sensitivity $1-\gamma$ would be seen at $4.9\sigma$ and $\alpha_1$ at $20$--$70\sigma$ (formal errors; the cruise conjunction analyses reached only $6$--$13\times10^{-6}$ on $\gamma$). A null result in $\gamma$ would exclude $\alpha_Y>\ensuremath{1.91\times10^{-5}}$, the whole detectable range, for every analysed $\lambda$. Dipole radiation is out of reach: TAL has $s=s_{BD}/2$, so its dipole flux is one quarter of a Brans--Dicke model with equal coupling, and $\kappa_D$ would need a $91$-fold improvement for $2\sigma$. Binary black holes carry no scalar charge, so their dipole is zero. The $\beta$ channels test the radiative question of Sec.~\ref{sec:rad}, not $\alpha_Y$ or $\lambda$.
+
+\FloatBarrier
+\section{U2-Y test list rerun with the action}
+\begin{table}[h]\centering\footnotesize
+\begin{tabular}{lccc}\toprule
+test & value & bound & status\\\midrule
+fluid limit $=$ II-Fluid source $e^{-\varphi}\varepsilon$ & -- & -- & pass \\
+$s/s_{BD}$ (Tolman) & \ensuremath{5.00\times10^{-1}} & \ensuremath{5.00\times10^{-1}} & pass \\
+MICROSCOPE $\eta$(Ti,Pt) & \ensuremath{2.88\times10^{-32}} & [\ensuremath{-7.0\times10^{-15}};\ \ensuremath{7.0\times10^{-15}}] & pass \\
+E\"ot-Wash $\eta$(Be,Ti) & \ensuremath{1.14\times10^{-32}} & [\ensuremath{-3.9\times10^{-13}};\ \ensuremath{3.9\times10^{-13}}] & pass \\
+Cassini $1-\gamma$ & \ensuremath{3.74\times10^{-6}} & [0;\ \ensuremath{2.5\times10^{-5}}] & pass \\
+MORE $(1-\gamma)/\sigma$ & \ensuremath{3.74} & $\ge$ \ensuremath{3.00} & prediction \\
+PSR J0337 $\Delta$ (SLy) & \ensuremath{-6.51\times10^{-7}} & [\ensuremath{-2.3\times10^{-6}};\ \ensuremath{2.3\times10^{-6}}] & pass \\
+$c_{GW}-c_{EM}$ (path mean, 100 pc) & \ensuremath{7.08\times10^{-18}} & [\ensuremath{-3.0\times10^{-15}};\ \ensuremath{7.0\times10^{-16}}] & pass \\
+$\gamma_{GW}-\gamma_{EM}$ (100 pc) & \ensuremath{-1.62\times10^{-9}} & [\ensuremath{-2.6\times10^{-7}};\ \ensuremath{1.2\times10^{-6}}] & pass \\
+$\hat\alpha_1$ J1738, TAL $+$ aether, NS sensitivities & \ensuremath{-1.10\times10^{-5}} & [\ensuremath{-3.5\times10^{-5}};\ \ensuremath{3.3\times10^{-5}}] & pass \\
+$\hat\alpha_1$ J1909, TAL $+$ aether, NS sensitivities & \ensuremath{-1.02\times10^{-5}} & [\ensuremath{-2.1\times10^{-5}};\ \ensuremath{2.1\times10^{-5}}] & pass \\
+$\hat\alpha_2$ strong field (needs $\sigma'$) & \ensuremath{-3.76\times10^{-11}} & [\ensuremath{-1.6\times10^{-9}};\ \ensuremath{1.6\times10^{-9}}] & open \\
+weak-field $\alpha_2$ (relation for $c_2$) & \ensuremath{-5.00\times10^{-10}} & [\ensuremath{-4.0\times10^{-7}};\ \ensuremath{4.0\times10^{-7}}] & pass \\
+weak-field $\alpha_1$, TAL $+$ aether & \ensuremath{-3.10\times10^{-5}} & [\ensuremath{-1.0\times10^{-4}};\ \ensuremath{1.0\times10^{-4}}] & pass \\
+aether speed$^2-1$ (min) & \ensuremath{5.00\times10^{-16}} & $\ge$ 0 & pass \\
+$G_{\rm cosmo}/G_N-1$ & \ensuremath{-8.00\times10^{-6}} & [\ensuremath{-1.2\times10^{-1}};\ \ensuremath{1.2\times10^{-1}}] & pass \\
+$|c_{13}|$ & \ensuremath{5.00\times10^{-16}} & [0;\ \ensuremath{1.0\times10^{-15}}] & pass \\
+aether stiffness $c_1$ & \ensuremath{5.00\times10^{-6}} & $\ge$ \ensuremath{3.54\times10^{-6}} & pass \\
+redshift $\alpha_{rs}$, clock ratios & -- & -- & pass \\
+matter-sector Lorentz invariance & -- & -- & pass \\
+extra EM $|\beta|$, MICROSCOPE & \ensuremath{9.67\times10^{-7}} & (bound) & constrained \\
+extra EM $|\beta|$, clocks & \ensuremath{9.63\times10^{-3}} & (bound) & constrained \\
+parity-odd $|\theta_1|$, radio galaxies & \ensuremath{4.59\times10^{12}} & (bound) & constrained \\
+Yukawa range $\lambda$ [m], free parameter & \ensuremath{1.01\times10^{14}} & [\ensuremath{1.0\times10^{14}};\ \ensuremath{3.1\times10^{18}}] & parameter \\
+$\alpha_Y$, free parameter (maximum) & \ensuremath{6.60\times10^{-5}} & [0;\ \ensuremath{6.6\times10^{-5}}] & parameter \\
+local action, all SM fields & -- & -- & pass \\
+$\beta$ from matter loops ($\tilde g$ regulator) & 0 & -- & pass \\
+$\beta$ from graviton loops, cutoff $\bar M_{\rm Pl}$ & \ensuremath{3.17\times10^{-3}} & [0;\ \ensuremath{9.7\times10^{-7}}] & open \\
+generated $|\theta_1|$ (upper estimate) & \ensuremath{9.75\times10^{-8}} & [0;\ \ensuremath{4.6\times10^{12}}] & pass \\
+\bottomrule\end{tabular}
+\caption{Rerun at the benchmark ($\alpha_Y=\ensuremath{4.699\times10^{-5}}$, $\lambda=100$\,pc where needed, aether benchmark point, $\beta=\theta_1=0$ except in the three \emph{constrained} rows). Bounds: MICROSCOPE $\ensuremath{6.99\times10^{-15}}$, E\"ot-Wash $\ensuremath{3.9\times10^{-13}}$, Cassini $\ensuremath{2.5\times10^{-5}}$, MORE $\sigma=10^{-6}$, J0337 $\ensuremath{2.3\times10^{-6}}$, GW170817 $[\ensuremath{-3\times10^{-15}},\,\ensuremath{7\times10^{-16}}]$, Shapiro $[\ensuremath{-2.6\times10^{-7}},\,\ensuremath{1.2\times10^{-6}}]$, $\hat\alpha_1$ $(\ensuremath{-3.5\times10^{-5}},\,\ensuremath{3.3\times10^{-5}})$, $|\hat\alpha_2|<\ensuremath{1.6\times10^{-9}}$, J1909 $|\hat\alpha_1|<2.1\times10^{-5}$.}\label{tab:tests}
+\end{table}
+\begin{figure}[htbp]\centering\includegraphics[width=0.95\linewidth]{fig1_tests_EN.png}
+\caption{Status per test.}\label{fig:tests}\end{figure}
+No row is conditional. The two \emph{parameter} rows are $\lambda$ and $\alpha_Y$ (Sec.~\ref{sec:par}); the two \emph{open} rows are the strong-field $\hat\alpha_2$ (unknown $\sigma'$) and the graviton-loop $\beta$ with a hard cutoff at $\bar M_{\rm Pl}$ (Sec.~\ref{sec:rad}). MORE is a prediction: $1-\gamma=\ensuremath{3.74\times10^{-6}}$, i.e.\ $3.74\,\sigma$ for $\sigma=10^{-6}$ and $4.9\sigma$ at the projected formal sensitivity (Sec.~\ref{sec:det}). No row fails.
+
+\FloatBarrier
+\section{What is not shown}
+Not computed here: the aether stress tensor and the second post-Newtonian order; the sensitivity derivative $\sigma'$ of neutron stars (needed for $\hat\alpha_2$) and sensitivities beyond the Tolman VII fit; the Hamiltonian analysis of the coupled system beyond the tilt mode and the linear wave modes; nonlinear stability of the aether; a mechanism that fixes $\lambda$ or $\alpha_Y$; gauge-independent power-law gravitational loop terms; cosmology with the aether and the massive scalar; a sourced numeric SKA projection for $\hat\alpha_1$ and numeric projections for J0337 and for NS--BH dipole radiation. The pass entries hold at the benchmark and inside the stated ranges.
+
+\section{Conclusion}
+The action is consistent with every listed test that could be computed: it is a candidate microscopic completion of TAL. It reproduces the II-Fluid source and $s=s_{BD}/2$ exactly, makes all clocks universal, and keeps the U2-Y predictions ($1-\gamma=\ensuremath{3.74\times10^{-6}}$, $\hat\alpha_1(\mathrm{J1738})=\ensuremath{-1.10\times10^{-5}}$ with aether sensitivities, $\Delta_{\rm J0337}=\ensuremath{-6.51\times10^{-7}}$, $c_{GW}-c_{EM}\approx \ensuremath{7.08\times10^{-18}}$). The aether couplings are constrained ($c_1\ge \ensuremath{3.54\times10^{-6}}$, $c_{14}\le c_1$, $|c_{13}|\le10^{-15}$, $c_2$ within $\ensuremath{1.0\times10^{-6}}$ of $c_{14}/(1-2c_{14})$); $\lambda\in[\ensuremath{1.01\times10^{14}},\,\ge \ensuremath{3.09\times10^{18}}]$\,m and $0<\alpha_Y\le \ensuremath{6.60\times10^{-5}}$ are free parameters, not derived. Matter loops keep $\beta=0$ exactly if the matter UV completion respects $\tilde g$; graviton loops need $\Lambda<\ensuremath{4.3\times10^{16}}$\,GeV or a regulator without power divergences (open). The strong-field $\hat\alpha_2$ stays open until $\sigma'$ is computed. MORE is the decisive test: projected $4.9\sigma$, and a null result would exclude $\alpha_Y>\ensuremath{1.91\times10^{-5}}$. An extra electromagnetic term is not required; $f(\varphi)F^2$ is bounded by MICROSCOPE at $|\beta|\le \ensuremath{9.67\times10^{-7}}$, and $\theta_1\varphi F\tilde F$ is effectively untested. The action was written after the pre-registrations; there is no positive TAL observation, and no prediction is drawn from a failed fit.
+
+\section*{Reproducibility}
+\texttt{python3 micro\_action.py} writes every table and figure; \texttt{-{}-check} rebuilds them in a temporary folder and compares bytes; \texttt{-{}-check-tol} applies \texttt{tolcompare.py} (observables relative $10^{-9}$, residual fields absolute $10^{-9}$ with $|r|\le10^{-8}$, PNG pixels and metadata); \texttt{-{}-unit-test} runs 23 unit tests. \texttt{build\_docs.py} and \texttt{build\_texts.py} rebuild the documents and texts.
+
+\section*{References}
+{\footnotesize [v]: abstract or text read for this package on 2026-12-14; [u]: verified in the u-frame package; [g]: verified in the gate package.\par
+\begin{itemize}\itemsep0pt
+\item[{[v]}] Touboul P. et al.\ 2022, PRL 129, 121102, arXiv:2209.15487 (MICROSCOPE).
+\item[{[v]}] Lange R. et al.\ 2021, PRL 126, 011102, arXiv:2010.06620.
+\item[{[v]}] Beeks K. et al.\ 2024, arXiv:2407.17300 (Th-229 $\alpha$ sensitivity).
+\item[{[v]}] Damour T., Donoghue J.\,F.\ 2010, arXiv:1007.2790 (Eqs.\ 21, 25, Table I).
+\item[{[v]}] Eskilt J.\,R., Komatsu E.\ 2022, PRD 106, 063503, arXiv:2205.13962. \quad Minami Y., Komatsu E.\ 2020, PRL 125, 221301, arXiv:2011.11254.
+\item[{[v]}] Diego-Palazuelos P. et al.\ 2022, PRL 128, 091302, arXiv:2201.07682.
+\item[{[v]}] di Serego Alighieri S., Ni W.-T., Pan W.-P.\ 2010, ApJ 715, 33, arXiv:1003.4823.
+\item[{[v]}] Foster B.\,Z., Jacobson T.\ 2006, PRD 73, 064015, arXiv:gr-qc/0509083 (Eqs.\ 3, 10, 11, 14, 15, 17).
+\item[{[v]}] Jacobson T.\ 2008, arXiv:0801.1547 (Eqs.\ 1--3). \quad Oost J., Mukohyama S., Wang A.\ 2018, PRD 97, 124023, arXiv:1802.04303.
+\item[{[u]}] Abbott B.\,P. et al.\ 2017, ApJL 848, L13. \quad Shao L., Wex N.\ 2012, arXiv:1209.4503. \quad Shao L. et al.\ 2013, arXiv:1307.2552. \quad McKee C.\,F. et al.\ 2015, arXiv:1509.05334.
+\item[{[g]}] Schlamminger S. et al.\ 2008; Wagner T.\,A. et al.\ 2012; Voisin G. et al.\ 2020; Brown J.\,D.\ 1993; Planck Collaboration 2020; NIST isotopic compositions; CODATA 2018.
+\item[{[v]}] Gupta T. et al.\ 2021, Class.\ Quantum Grav.\ 38, 195003, arXiv:2104.04596 (Eqs.\ 21, 80, 82, A.14). \quad Yagi K., Blas D., Barausse E., Yunes N.\ 2014, PRD 89, 084067, arXiv:1311.7144.
+\item[{[v]}] Liu et al.\ 2020, MNRAS 499, 2276, arXiv:2009.12544 (J1909$-$3744). \quad Freire P.\,C.\,C. et al.\ 2012, MNRAS 423, 3328, arXiv:1205.1450. \quad Antoniadis J. et al.\ 2013, Science 340, 1233232, arXiv:1304.6875. \quad Ding et al.\ 2020, ApJ 896, 85, arXiv:2004.14668.
+\item[{[v]}] Schettino G. et al.\ 2018, Celest.\ Mech.\ Dyn.\ Astron.\ 130, 72, arXiv:1804.02996. \quad BepiColombo solar conjunction experiments, arXiv:2201.05107. \quad Iess L. et al.\ 2021, Space Sci.\ Rev.\ 217, 21. \quad ESA 2026, BepiColombo arrival updates.
+\item[{[v]}] Barausse E., Yunes N., Chamberlain K.\ 2016, PRL 116, 241104, arXiv:1603.04075. \quad Dipole radiation from binary neutron stars (ZAIGA), arXiv:2106.04883.
+\item[{[v]}] Wolf P. et al.\ 2019, arXiv:1908.11785. \quad Campbell C.\,J. et al.\ 2012, PRL 108, 120802, arXiv:1110.2490. \quad Joshi et al.\ 2025, arXiv:2512.16152. \quad Venkatraman Krishnan et al.\ 2026, arXiv:2607.02064.
+\item[{[v]}] Robinson S.\,P., Wilczek F.\ 2006, PRL 96, 231601, hep-th/0509050. \quad Pietrykowski A.\,R.\ 2007, PRL 98, 061801, hep-th/0606208. \quad Drummond I.\,T., Hathrell S.\,J.\ 1980, PRD 22, 343.
+\item Szabolcsi D.\ 2026: Zenodo 10.5281/zenodo.25154786 (priority pre-registration), 10.5281/zenodo.25157418 (eight-band pre-registration), 10.5281/zenodo.25159054 (separation package r2), 10.5281/zenodo.25165325 (off-shell action gate); u-frame search package (2026-12-13).
+\end{itemize}}
+
+\medskip{\footnotesize \copyright{} 2026 David Szabolcsi (ORCID: 0009-0005-6300-074X) \textperiodcentered{} License: CC BY-NC 4.0 International --- Commercial use only with the author's permission.}
+\end{document}

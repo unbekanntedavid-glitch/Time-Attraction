@@ -1,0 +1,12 @@
+Input sources / Bemeneti források (SHA-256 of the read-only copies)
+
+aa9c8d4a23921ce282f4089762ddde7656078840e209d4ee3aa654a467c92955  inputs/gate/ns_charges.csv
+    from / forrás: /workspace/tal_offshell_action_gate_2026-12-13/ns_charges.csv (off-shell action gate, 10.5281/zenodo.25165325)
+acba802926f8b58b9566784f4f0a9cbde584f3fc6a20901de79751fbae59e6e9  inputs/gate/offshell_gate_numbers.json
+    from / forrás: /workspace/tal_offshell_action_gate_2026-12-13/offshell_gate_numbers.json (off-shell action gate, 10.5281/zenodo.25165325)
+dd99d077b7b9afbc938c2006975a4077a64d9343da4f16c7ff1df75b5306acfc  inputs/nist_isotopes.json
+    from / forrás: /workspace/tal_offshell_action_gate_2026-12-13/inputs/nist_isotopes.json (NIST isotopic compositions, copied by the gate)
+deaf5f45fe2dfa505dde9e5744a70a9087ceaf39774235c66d3abc0df505bea8  inputs/u_frame/u_frame_numbers.json
+    from / forrás: /workspace/tal_u_frame_search_2026-12-13/u_frame_numbers.json (u-frame search package, 2026-12-13)
+
+No third-party PDF is bundled. / Harmadik féltől származó PDF nincs a csomagban.
