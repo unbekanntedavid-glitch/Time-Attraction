@@ -1,0 +1,12 @@
+© 2026 David Szabolcsi (ORCID: 0009-0005-6300-074X) · License: CC BY-NC 4.0 International — Commercial use only with the author's permission.
+© 2026 Szabolcsi Dávid (ORCID: 0009-0005-6300-074X) · Licenc: CC BY-NC 4.0 International — Kereskedelmi hasznosítás kizárólag a szerző engedélyével.
+
+This package (text, figures, code, data) is licensed under Creative Commons
+Attribution-NonCommercial 4.0 International (https://creativecommons.org/licenses/by-nc/4.0/).
+Commercial use only with the author's permission.
+
+A csomag (szöveg, ábrák, kód, adatok) a Creative Commons Nevezd meg! – Ne add el! 4.0
+Nemzetközi licenc alatt áll (https://creativecommons.org/licenses/by-nc/4.0/).
+Kereskedelmi hasznosítás kizárólag a szerző engedélyével.
+
+Author / Szerző: David Szabolcsi (Szabolcsi Dávid), ORCID: 0009-0005-6300-074X

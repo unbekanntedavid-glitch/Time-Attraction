@@ -1,0 +1,30 @@
+key,test_en,test_hu,value,bound_lo,bound_hi,status,note_en,note_hu
+fluid,fluid limit = II-Fluid source e^-phi eps,folyadékhatár = II-Fluid forrás e^-phi eps,0,nan,nan,pass,"exact identity (S1, S2)","egzakt azonosság (S1, S2)"
+tolman,s / s_BD (Tolman),s / s_BD (Tolman),0.5,0.5,0.5,pass,TAL-BD difference kept,a TAL-BD különbség megmarad
+wep_mic,"MICROSCOPE eta(Ti,Pt)","MICROSCOPE eta(Ti,Pt)",2.875931708e-32,-6.991812087e-15,6.991812087e-15,pass,beta = 0,beta = 0
+wep_ew,"Eot-Wash eta(Be,Ti)","Eöt-Wash eta(Be,Ti)",1.139132904e-32,-3.9e-13,3.9e-13,pass,beta = 0,beta = 0
+cassini,Cassini 1 - gamma,Cassini 1 - gamma,3.739642818e-06,0,2.5e-05,pass,photons on g~,fotonok g~-n
+more,MORE 1 - gamma (sigma units),MORE 1 - gamma (szigmában),3.739642818,3,nan,prediction,detectable at 3 sigma,3 szigmán kimutatható
+sep,PSR J0337 Delta (SLy),PSR J0337 Delta (SLy),-6.510745843e-07,-2.3e-06,2.3e-06,pass,F1 charges from the action,F1 töltések a hatásból
+cgw,c_GW - c_EM (path mean),c_GW - c_EM (útátlag),7.083053886e-18,-3e-15,7e-16,pass,lambda = 100 pc,lambda = 100 pc
+shapiro,gamma_GW - gamma_EM,gamma_GW - gamma_EM,-1.619847855e-09,-2.6e-07,1.2e-06,pass,lambda = 100 pc,lambda = 100 pc
+a1hat,"alpha1-hat J1738 (TAL + aether with NS sensitivities, SLy)","alpha1-kalap J1738 (TAL + éter NS-érzékenységgel, SLy)",-1.102511936e-05,-3.5e-05,3.3e-05,pass,"Gupta et al. 2021 Eq. (80), (A.14); all six EOS pass","Gupta és mtsai 2021, (80), (A.14); mind a hat EOS megfelel"
+a1hat_j1909,"alpha1-hat J1909 (TAL + aether with NS sensitivities, SLy)","alpha1-kalap J1909 (TAL + éter NS-érzékenységgel, SLy)",-1.017779001e-05,-2.1e-05,2.1e-05,pass,Liu et al. 2020 bound; all six EOS pass,Liu és mtsai 2020 korlát; mind a hat EOS megfelel
+a2hat,alpha2-hat strong field (solitary pulsars),alpha2-kalap erős tér (magányos pulzárok),-3.760744686e-11,-1.6e-09,1.6e-09,open,needs |sigma'| < 1.6e-09; sigma' not computed in the literature,"|sigma'| < 1,6e-09 kell; sigma' az irodalomban nincs kiszámolva"
+a2weak,"weak-field alpha2 (aether, c2 relation)","gyenge tér alpha2 (éter, c2-reláció)",-4.998687836e-10,-4e-07,4e-07,pass,parameter relation c2 = c14/(1-2c14) + dc2,paraméter-reláció c2 = c14/(1-2c14) + dc2
+weak,weak-field alpha1 (TAL + aether),gyenge tér alpha1 (TAL + éter),-3.095857127e-05,-0.0001,0.0001,pass,alpha2 = -5.0e-10,"alpha2 = -5,0e-10"
+speeds,aether mode speeds^2 - 1 (min),éter módusok sebesség^2 - 1 (min),5e-16,0,nan,pass,"no Cherenkov, positive energy","nincs Cserenkov, pozitív energia"
+bbn,G_cosmo / G_N - 1,G_cosmo / G_N - 1,-8.001499979e-06,-0.125,0.125,pass,nucleosynthesis,nukleoszintézis
+c13,|c13| (GW speed),|c13| (GW-sebesség),5e-16,0,1e-15,pass,benchmark,referencia
+tilt,aether stiffness c1,éter merevség c1,5e-06,3.544127369e-06,nan,pass,tilt stability (T3),billenési stabilitás (T3)
+lpi,clock redshift alpha_rs; clock ratios,óra-vöröseltolódás alpha_rs; óraarányok,0,nan,nan,pass,all clocks on g~ proper time,minden óra g~ sajátidején
+lli,matter-sector Lorentz invariance,anyagszektor Lorentz-invariancia,0,nan,nan,pass,one metric g~ for all SM fields,egyetlen g~ minden SM-mezőre
+em_beta,extra EM |beta| (MICROSCOPE),extra EM |beta| (MICROSCOPE),9.668962265e-07,0,nan,constrained,not required by any data,semmilyen adat nem kívánja
+em_clock,extra EM |beta| (clocks),extra EM |beta| (órák),0.009626551819,0,nan,constrained,weaker than MICROSCOPE,gyengébb a MICROSCOPE-nál
+em_theta,parity-odd |theta_1| (radio galaxies),paritássértő |theta_1| (rádiógalaxisok),4.593431802e+12,0,nan,constrained,effectively untested,gyakorlatilag nem tesztelt
+lambda,Yukawa range lambda [m] (free parameter),Yukawa-hatótáv lambda [m] (szabad paraméter),1.008252229e+14,1.008252229e+14,3.085677581e+18,parameter,analysed range; not fixed by the action,vizsgált tartomány; a hatás nem rögzíti
+alphaY,"alpha_Y (free parameter), allowed maximum","alpha_Y (szabad paraméter), megengedett maximum",6.596229232e-05,0,6.596229232e-05,parameter,J1909 alpha1-hat cap; MORE is the falsification channel,J1909 alpha1-kalap korlát; a MORE a cáfolási csatorna
+micro,"local microscopic action, all SM fields","lokális mikroszkopikus hatás, minden SM-mező",0,nan,nan,pass,"candidate, after the pre-registrations","jelölt, az előregisztrációk után"
+radiative_matter,beta from matter loops (g~-covariant regulator),beta anyaghurkokból (g~-kovariáns regularizálás),0,nan,nan,pass,exact: constant phi is a coordinate change of g~,egzakt: állandó phi a g~ koordinátacseréje
+radiative_mixed,"beta from graviton loops, hard cutoff at M_Pl","beta gravitonhurkokból, éles levágás M_Pl-nél",0.003166286989,0,9.668962265e-07,open,below the bound for Lambda < 4.3e+16 GeV or dim. reg.,"a korlát alatt, ha Lambda < 4,3e+16 GeV vagy dim, reg,"
+theta_gen,generated |theta_1| (upper estimate),keltett |theta_1| (felső becslés),9.752163926e-08,0,4.593431802e+12,pass,zero for a twist-free aether; CP-odd factor J,csavarodásmentes éternél nulla; CP-sértő J-faktor
