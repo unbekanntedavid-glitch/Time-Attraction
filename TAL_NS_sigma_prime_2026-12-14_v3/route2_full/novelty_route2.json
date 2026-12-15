@@ -1,0 +1,135 @@
+{
+ "date": "2026-12-14",
+ "arxiv": [
+  {
+   "query": "abs:\"spin precession\" AND abs:\"Einstein-aether\"",
+   "status": 200,
+   "hits": 0,
+   "ids": []
+  },
+  {
+   "query": "abs:\"spin precession\" AND abs:aether AND abs:pulsar",
+   "status": 200,
+   "hits": 0,
+   "ids": []
+  },
+  {
+   "query": "abs:\"preferred frame\" AND abs:\"spin precession\" AND abs:\"neutron star\"",
+   "status": 200,
+   "hits": 0,
+   "ids": []
+  },
+  {
+   "query": "abs:\"alpha_2\" AND abs:aether AND abs:\"spin\"",
+   "status": 200,
+   "hits": 0,
+   "ids": []
+  },
+  {
+   "query": "abs:\"Hartle-Thorne\" AND abs:aether",
+   "status": 200,
+   "hits": 0,
+   "ids": []
+  },
+  {
+   "query": "abs:\"slowly rotating\" AND abs:aether AND abs:scalar",
+   "status": 200,
+   "hits": 1,
+   "ids": [
+    "1212.1334v2"
+   ]
+  },
+  {
+   "query": "abs:\"preferred frame\" AND abs:\"scalar-tensor\" AND abs:\"pulsar\" AND abs:\"spin\"",
+   "status": 200,
+   "hits": 0,
+   "ids": []
+  }
+ ],
+ "inspire": [
+  {
+   "query": "abstracts.value:\"spin precession\" and abstracts.value:aether",
+   "status": 200,
+   "hits": 0,
+   "first": []
+  },
+  {
+   "query": "abstracts.value:\"spin precession\" and abstracts.value:\"preferred frame\"",
+   "status": 200,
+   "hits": 1,
+   "first": [
+    [
+     "-",
+     "Precision Tests of Theories of Gravity Using Pulsars"
+    ]
+   ]
+  },
+  {
+   "query": "abstracts.value:\"slowly rotating\" and abstracts.value:aether and abstracts.value:\"neutron star\"",
+   "status": 200,
+   "hits": 1,
+   "first": [
+    [
+     "2306.11930",
+     "I-Love-Q relations in Einstein-aether theory"
+    ]
+   ]
+  },
+  {
+   "query": "abstracts.value:\"Hartle-Thorne\" and abstracts.value:aether",
+   "status": 200,
+   "hits": 0,
+   "first": []
+  },
+  {
+   "query": "fulltext:\"spin precession\" and fulltext:\"Einstein-aether\" and fulltext:\"Hartle\"",
+   "status": 200,
+   "hits": 16,
+   "first": [
+    [
+     "1008.0296",
+     "Resource Letter PTG-1: Precision Tests of Gravity"
+    ],
+    [
+     "1302.1918",
+     "Isolated and Binary Neutron Stars in Dynamical Chern-Simons Gravity"
+    ],
+    [
+     "2211.12188",
+     "Gravitational waveform and polarization from binary black hole inspiral in dynamical Chern-Simons gravity: from generation to propagation"
+    ],
+    [
+     "2408.05240",
+     "Gravitational-Wave Tests of General Relativity with Ground-Based Detectors and Pulsar-Timing Arrays"
+    ],
+    [
+     "-",
+     "Lorentz invariance violation a study in the context of effective theories"
+    ],
+    [
+     "1212.5575",
+     "Testing General Relativity with Low-Frequency, Space-Based Gravitational-Wave Detectors"
+    ],
+    [
+     "1304.3473",
+     "Gravitational-Wave Tests of General Relativity with Ground-Based Detectors and Pulsar Timing-Arrays"
+    ],
+    [
+     "1501.07274",
+     "Testing General Relativity with Present and Future Astrophysical Observations"
+    ]
+   ]
+  },
+  {
+   "query": "abstracts.value:\"preferred frame\" and abstracts.value:scalar and abstracts.value:aether and abstracts.value:pulsar",
+   "status": 200,
+   "hits": 0,
+   "first": []
+  }
+ ],
+ "ads": {
+  "query": "abs:\"spin precession\" abs:aether",
+  "status": 401,
+  "note": "token required; not searched"
+ }
+}

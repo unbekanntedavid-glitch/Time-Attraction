@@ -1,0 +1,9 @@
+LICENSE NOTICE / LICENC
+
+© 2026 David Szabolcsi (ORCID: 0009-0005-6300-074X) · License: CC BY-NC 4.0 International — Commercial use only with the author's permission.
+© 2026 Szabolcsi Dávid (ORCID: 0009-0005-6300-074X) · Licenc: CC BY-NC 4.0 International — Kereskedelmi hasznosítás kizárólag a szerző engedélyével.
+
+Full licence text / A licenc szövege: https://creativecommons.org/licenses/by-nc/4.0/legalcode
+
+Applies to the text, figures, data and code of this package. / A csomag szövegére, ábráira, adataira és kódjára vonatkozik.
+Third-party works are cited, not redistributed. / Harmadik felek műveit csak idézzük, nem terjesztjük.

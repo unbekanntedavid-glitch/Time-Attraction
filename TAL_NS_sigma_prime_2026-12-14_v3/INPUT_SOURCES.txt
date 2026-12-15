@@ -1,0 +1,23 @@
+INPUT SOURCES / BEMENETI FORRÁSOK
+
+Read-only copies; SHA-256 of the copy and the original location on the author's machine.
+Csak olvasott másolatok; a másolat SHA-256 összege és az eredeti hely a szerző gépén.
+
+776ccdb2f981a0cc85087616de27b8fbf0c5a6917506ce0daf0ebcc21c358b1c  inputs/code/eosfam.py
+    from / forrás: /workspace/tal_ns_gr_recovery_2026-12-12_r2/code/eosfam.py (EOS fits; identical in the GR recovery package r1 and r2)
+dc80ada22d6b32dafdec0c1ea746cdff7420419f9e6df60e229955dd51adf10a  inputs/data/raw/eft_band_hebeler2013_from_prior_package.json
+    from / forrás: /workspace/tal_ns_gr_recovery_2026-12-12_r2/data/eft_band_hebeler2013_from_prior_package.json
+d3ab6db7d77b276685a59d774db3e897a2d45a38087ab6f452305a28d3ecc858  inputs/results/truth_eos.json
+    from / forrás: /workspace/tal_ns_gr_recovery_2026-12-12_r2/results/truth_eos.json
+3e84e896754628641e99f8ae568abbd0676e0e517faa989a85bb345da3c31d55  inputs/micro/ext_numbers.json
+    from / forrás: /workspace/tal_micro_action_2026-12-14/ext_numbers.json (micro-action package, 10.5281/zenodo.25198968)
+a5d13ae9b6070c31c02af1820a76d50655b6e219ec93e66ed9daf92f63e6f86a  inputs/micro/micro_action_numbers.json
+    from / forrás: /workspace/tal_micro_action_2026-12-14/micro_action_numbers.json (micro-action package, 10.5281/zenodo.25198968)
+aa9c8d4a23921ce282f4089762ddde7656078840e209d4ee3aa654a467c92955  inputs/micro/ns_charges.csv
+    from / forrás: /workspace/tal_offshell_action_gate_2026-12-13/ns_charges.csv (off-shell gate, 10.5281/zenodo.25165325)
+acba802926f8b58b9566784f4f0a9cbde584f3fc6a20901de79751fbae59e6e9  inputs/micro/offshell_gate_numbers.json
+    from / forrás: /workspace/tal_offshell_action_gate_2026-12-13/offshell_gate_numbers.json (off-shell gate, 10.5281/zenodo.25165325)
+6e06b338abd965503202d7c24e73441459c17b2afdd1b14af25f46a1d5544ad8  inputs/micro/test_table.csv
+    from / forrás: /workspace/tal_micro_action_2026-12-14/test_table.csv (micro-action package, 10.5281/zenodo.25198968)
+(folder)  rescue_2026-12-14/
+    from / forrás: /workspace/tal_alpha2_rescue_2026-12-14/ (rescue study; copied, path constant adapted, INSPIRE queries rerun with abstract fields)

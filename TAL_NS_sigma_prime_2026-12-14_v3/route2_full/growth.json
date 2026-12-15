@@ -1,0 +1,37 @@
+{
+ "rows": [
+  {
+   "eos": "SLy",
+   "M": 2.0,
+   "kT": 1.0,
+   "N": 800,
+   "n_negative": 7,
+   "omega2_min_per_km2": -0.26037511445387784,
+   "growth_rate_per_s": 152974.99224697295,
+   "e_folding_time_ms": 0.006537016183570278,
+   "R_km": 10.626593454616128
+  },
+  {
+   "eos": "SLy",
+   "M": 2.0,
+   "kT": 1.0,
+   "N": 1200,
+   "n_negative": 7,
+   "omega2_min_per_km2": -0.2604282191182742,
+   "growth_rate_per_s": 152990.59141717036,
+   "e_folding_time_ms": 0.006536349658739659,
+   "R_km": 10.626593454616128
+  },
+  {
+   "eos": "SLy",
+   "M": 2.0,
+   "kT": 0.0,
+   "N": 800,
+   "n_negative": 0,
+   "omega2_min_per_km2": 9.948006864167869e-12,
+   "growth_rate_per_s": 0.0,
+   "e_folding_time_ms": null,
+   "R_km": 10.626593454616128
+  }
+ ]
+}

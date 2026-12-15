@@ -1,0 +1,813 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[margin=1.8cm]{geometry}\usepackage{amsmath,amssymb}\usepackage{booktabs}\usepackage{graphicx}\usepackage{array}\usepackage{longtable}\usepackage{multicol}
+\usepackage{placeins}\usepackage{microtype}\usepackage[hidelinks]{hyperref}\usepackage{xcolor}
+\pdfinfoomitdate=1 \pdftrailerid{} \pdfsuppressptexinfo=-1
+\hypersetup{pdfauthor={David Szabolcsi},pdftitle={Second-order aether sensitivity of neutron stars},pdfcreator={pdfLaTeX},pdfproducer={pdfLaTeX}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}\sloppy
+\renewcommand{\arraystretch}{1.12}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\begin{document}
+
+\begin{center}
+{\Large\bfseries Second-order aether sensitivity $\sigma'$ of neutron stars}\\[4pt]
+{\large Einstein-aether theory with the TAL scalar coupling: computation, validation,\\ and the strong-field $\hat\alpha_2$ and graviton-loop $\beta$ rows}\\[6pt]
+David Szabolcsi (ORCID: 0009-0005-6300-074X)\quad\textperiodcentered\quad 14 December 2026\\[2pt]
+{\small Supplement to the micro-action package (10.5281/zenodo.25198968); continues 10.5281/zenodo.25165325 and 10.5281/zenodo.25159054; TAL concept DOI 10.5281/zenodo.22983681}\\[1mm]{\small Version 3 (2026-12-14): answers to an external review, Route 2 computed with the $l=2$ deformation and response terms, scalar boost response of $\sigma'$, rescue-mechanism study. Versions 1 and 2 of the same date are unchanged.}
+\end{center}
+
+\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\small
+\textbf{Chronology and status.} The priority pre-registration for classifying the real BepiColombo/MORE result is Zenodo 10.5281/zenodo.25154786 (2026-12-13 12:56:24 UTC = 13:56:24 CET); the eight-band pre-registration 10.5281/zenodo.25157418 is secondary. Neither is changed or reinterpreted here. This report closes two rows that the micro-action package left open. There is no positive TAL observation; everything below is a consistency analysis of a hypothesis, and no prediction is drawn from a failed fit.}}
+
+\section*{Abstract}
+Foster's second-order sensitivity $\sigma'$, the coefficient of $\tfrac12(1-\gamma)^2$ in the mass function of a body moving through the aether, enters the strong-field preferred-frame parameter $\hat\alpha_2$ of pulsars, but Gupta et al.\ (2021) state that it is currently unknown. We compute $\sigma'$ for neutron stars at linear order in the aether couplings $c_i$ and in the TAL scalar coupling $x$, for six equations of state (SLy, APR4, T1, T2, MPA1, H4) and seven masses from 1.2 to 2.0 solar masses ($C=0.126$--$0.278$). Three independent numerical schemes agree to $\ensuremath{7.2\times10^{-5}}$ in $\sigma'$, all 33 derived relations are checked by sympy assertions, and the closed-form weak-field limit and Gupta et al.'s Eq.~(80) are reproduced. For the TAL benchmark star (SLy, 1.4 solar masses) $\sigma=\ensuremath{2.327\times10^{-6}}$ and $\sigma'=\ensuremath{-3.099\times10^{-6}}$ with the scalar field held fixed. Version 3 adds the boost response of the TAL scalar, $\Delta\sigma'=\ensuremath{-1.43\times10^{-6}}$ to $\ensuremath{-9.70\times10^{-7}}$ at that benchmark, negative and comparable to $\sigma'$ (weak field: $\sigma'_T=-3\sigma_T$). Inserted into the orbital expression (A.14) of Gupta et al.\ for a solitary pulsar (Route 1), $|\hat\alpha_2|$ is 2528--2612 times the spin-precession bound $1.6\times10^{-9}$; because (A.14) is an orbital term, Route 1 is reported only as a model-internal tension indicator, and against the orbital bound $1.8\times10^{-4}$ it passes. The observational test is Route 2, the spin-precession coefficient in Foutch's definition, which we compute for Einstein-aether with the TAL coupling: the kinematic term, the $l=2$ Hartle--Thorne deformation term and the aether and scalar response terms, combined by a two-parameter $2n+1$ rule and validated by a weak-field limit, a GR limit, convergence tests and an independent radial method. For 6 EOS $\times$ 4 masses $\times$ 2 aether benchmarks the self-consistent sum, which applies because $x/c_i$ is of order one, is 485--1971 times the bound and does not change sign with mass (the sum at first order in $x$ would pass only in mass windows of about $\pm0.007$ solar masses near a zero crossing): the row \texttt{a2hat\_spin\_route2\_TAL} \textbf{fails}, and the pure TAL coupling at the benchmark $x$ is excluded by the solitary-pulsar spin-precession test under stated assumptions. The aether sector alone passes at the proposed aether benchmark ($c_{14}=5\times10^{-10}$; Route 2 aether part at most 0.36 times the bound). Of eleven rescue mechanisms nine fail or give no rescue; a cubic galileon term and a conformal admixture pass the Route 1 indicator and, by scaling estimates, possibly Route 2; both are conditional and not adopted. With the Einstein-aether EFT strong-coupling scale as cutoff, the graviton-loop estimate $\beta=\ensuremath{1.27\times10^{-8}}$ lies 76 times below the MICROSCOPE bound under assumptions A10--A12 (an estimate by naive dimensional analysis). Rows of the updated test list (41): pass 26, fail 5, model-internal indicator 3, parameter 6, open 1. Section~\ref{sec:v3rev} answers an external review of version 2 point by point.
+
+\section{Novelty and literature search}
+\label{sec:novelty}
+The searches below were run on 14 December 2026 before any claim of priority was written.
+\begin{center}\small
+\begin{tabular}{P{2.6cm}P{7.2cm}P{5.9cm}}
+\toprule
+Database & Query / scope & Result \\
+\midrule
+INSPIRE-HEP & \texttt{refersto:recid:1857836} (all 55 papers citing Gupta et al.\ 2021) & titles and abstracts screened; none computes $\sigma'$ \\
+INSPIRE-HEP & \texttt{refersto:recid:1266694} (all 244 papers citing Yagi et al.\ 2014) & none computes $\sigma'$ \\
+INSPIRE-HEP & \texttt{refersto:recid:752346} (all 110 papers citing Foster 2007) & none computes $\sigma'$ \\
+INSPIRE-HEP full text & {\textquotedblleft}derivatives of the sensitivities'', {\textquotedblleft}second-order sensitivity'', {\textquotedblleft}sensitivity derivative'' & no computation of $\sigma'$ for stars \\
+arXiv API & \texttt{abs:sensitivity AND abs:aether AND abs:neutron}; \texttt{all:"Einstein-aether" AND all:sensitivities}; \texttt{all:aether AND all:sensitivities AND all:neutron} & 3, 0 and 0 hits (1802.04303, 0706.0704, 1810.07707); none computes $\sigma'$ \\
+Web search engine & seven phrasings (sigma prime and sensitivity derivative; second derivative of the sensitivity and solitary pulsars; second-order velocity expansion; khronometric spin precession; 2025--2026 sensitivities; Gupta follow-ups) & found the prior work listed below \\
+INSPIRE-HEP full text & \texttt{fulltext:\"second-order sensitivity\" and fulltext:aether}; \texttt{fulltext:\"sigma prime\" and fulltext:aether and fulltext:sensitivity} & 0 and 0 hits \\
+Crossref & four bibliographic queries (second-order sensitivity / sensitivity derivative / neutron-star sensitivities / strong-field $\alpha_2$, each with Einstein-aether) & top 20 per query screened; nothing relevant beyond the works listed below \\
+OpenAlex, Semantic Scholar & public APIs & HTTP 429 (rate limit); not queried \\
+NASA ADS / SciX (browser) & abstract: {\textquotedblleft}Einstein-aether'' AND {\textquotedblleft}neutron star'' AND sensitivit*; abstract: {\textquotedblleft}Einstein-aether'', {\textquotedblleft}second-order'', sensitivity; full text: {\textquotedblleft}sigma''', {\textquotedblleft}Einstein-aether'', {\textquotedblleft}neutron star'' & 5 hits (Gupta 2021, Oost 2018, Foster 2007, Will 2018, Schumacher 2022), none computes a neutron-star $\sigma'$; 0 hits; top 20 screened, no neutron-star $\sigma'$ (Kidnew 2026 treats black holes) \\
+Google Scholar & browser and automated query & HTTP 403; not searched \\
+arXiv API (khronometric, second order) & abstract: khronometric, {\textquotedblleft}neutron star'', sensitivit*; khronometric, {\textquotedblleft}neutron star''; {\textquotedblleft}second order'', sensitivity, aether; {\textquotedblleft}second-order sensitivity'', aether & 0, 3, 0, 0 hits; the 3 (I-Love-Q in Ho\v{r}ava gravity, a modified EIH framework, GW projections) do not compute $\sigma'$ \\
+INSPIRE-HEP (khronometric, second order) & title and abstract: khronometric, {\textquotedblleft}neutron star'', sensitivit*; abstract: {\textquotedblleft}second order sensitivity'', aether; full text: {\textquotedblleft}second order sensitivity'', {\textquotedblleft}Einstein-aether''; full text: khronometric, {\textquotedblleft}neutron star'', sensitivities & 0, 0, 0, 0, 46 hits; the first 15 of the 46 were screened by title, none has a second-order sensitivity; the 46 texts were not all read \\
+\bottomrule
+\end{tabular}
+\end{center}
+Closest prior work: Foster (2007) defines $\sigma'$; Yagi et al.\ (2014) and Gupta et al.\ (2021) give $\hat\alpha_2$ in terms of $A=-\sigma'/(1+\sigma)$ and do not use the solitary-pulsar bound because $\sigma'$ is unknown; Vaglio et al.\ (2026) treat $\sigma'$ through a prior; Barausse (2019) computes first-order sensitivities in Ho\v{r}ava gravity; Kidnew, Kovachik \& Sibiryakov (2026) compute the first-order $\sigma$ of black holes; Foutch (2026, Zenodo, unreviewed) computes a strong-field spin-precession coefficient for khronometric and Einstein-aether gravity and states that this route avoids the sensitivity derivative. \textbf{Verdict:} to our knowledge this is the first computation of $\sigma'$ for neutron stars (Einstein-aether, linear order in $c_i$) and the first with a TAL scalar coupling. The verdict is limited by the databases that could not be queried (ADS, Google Scholar, OpenAlex, Semantic Scholar; a manual browser search of ADS and Google Scholar is still to be done) and by possible unpublished work. The computation has not been peer reviewed; independent reproduction with the enclosed code is invited.
+
+\section{Definitions}
+A body moving with four-velocity $v^\mu$ through the aether $u^\mu$ has the point-particle action $S=-\int d\tau\,\mu(\gamma)$, $\gamma=-u_\mu v^\mu$, with (Foster 2007; Gupta et al.\ 2021, Eqs.~15--17)
+\begin{equation}
+\mu(\gamma)=\tilde m\left[1+\sigma(1-\gamma)+\tfrac12\sigma'(1-\gamma)^2+O\big((1-\gamma)^3\big)\right].
+\end{equation}
+Let $E(p)=m+Q_2p^2+Q_4p^4+\dots$ be the energy of the star at rest in an aether that streams with $p=\gamma v$ at infinity. Matching the two expansions gives (sympy assertions S8a, S8b)
+\begin{equation}
+\sigma=-\frac{2Q_2}{M},\qquad \sigma'=-\sigma+\frac{8Q_4}{M}.
+\end{equation}
+For a solitary pulsar ($m_2\to\infty$) Gupta et al.\ (A.14) give $\hat\alpha_2=\mathcal E-\mathcal G\,\mathcal A^{(1)}$ with $\mathcal A=-\sigma'/(1+\sigma)$ and $\mathcal G=1/(1+\sigma)$; $\mathcal E$ contains $\alpha_2$ and terms in $\sigma$ (for the benchmark $\mathcal E=\ensuremath{8.2\times10^{-11}}$, negligible). To pass the bound $|\hat\alpha_2|<1.6\times10^{-9}$ (Shao et al.\ 2013) the micro-action package required $|\sigma'|<\ensuremath{1.56\times10^{-9}}$.
+
+\section{Method}
+\textbf{Action and order.} Einstein-Hilbert gravity, the aether term $\frac{1}{16\pi G}\int\sqrt{-g}\,K^{\alpha\beta}{}_{\mu\nu}\nabla_\alpha u^\mu\nabla_\beta u^\nu$ with couplings $c_1$--$c_4$ and the unit constraint, the TAL scalar $\varphi$ with $\alpha_Y=4\pi x$, and matter on $\tilde g=g+(1-e^{-2\varphi})\,u\otimes u$. At linear order in $c_i$ and $x$ the metric is the GR (TOV) solution and the aether energy is the aether action evaluated on it.
+
+\textbf{Boosted aether.} In the star frame the aether tilt is $w=p\,(f(r)\cos\theta,\,-g(r)\sin\theta)$ in the orthonormal $(\hat r,\hat\theta)$ frame, with $f,g\to1$ at infinity (uniform stream) and regularity at the centre. The energy $E[w]=\frac{1}{16\pi}\int\sqrt{-g}\,K\nabla u\nabla u+\Delta E_{\rm TAL}$ is expanded in $p$; odd orders vanish pointwise (S1) and the angle integrates out exactly (S1b, S7). The quadratic part is a radial Lagrangian $\ell_2=\tfrac12 y_1^{T}Ay_1+y_1^{T}By_0+\tfrac12y_0^{T}Cy_0$ with $y_0=(f,g)$, $y_1=y_0'$ and diagonal $A$ (S10, S11; S4a--S4c give the gradient coefficients $\tfrac23c_{123}e^{-\lambda}$ and $\tfrac43c_1e^{-\lambda}$). Its Euler-Lagrange equations are integrated as a Hamiltonian system in $(f,g,P_f,P_g)$, and $Q_2=\tfrac12[y_0\cdot P]$ at the boundaries. The quartic coefficient is $Q_4=q_4[W_1]$ evaluated on the first-order solution: the cross term with the $O(p^3)$ field correction vanishes because $W_1$ is stationary for $\ell_2$ with fixed far-field data (2n+1 rule); the finite-boost scheme below checks this independently.
+
+\textbf{TAL term.} Matter on $\tilde g$ in the tilted aether gives exactly at $O(\varphi)$ $\Delta E_{\rm TAL}=-\int(\varepsilon+P)\,\varphi\,|w|^2\,dV$ (S6), with $(r^2e^{(\nu-\lambda)/2}\varphi')'=-\alpha_Y r^2e^{(\nu+\lambda)/2}\varepsilon$ and the exterior solution $Q/r$ (S9, S9b).
+
+\textbf{Three numerical schemes.} (i) Superposition shooting (two interior and three exterior solutions matched at $R$; DOP853, rtol $10^{-11}$); (ii) collocation boundary-value solver (\texttt{solve\_bvp}, aether only); (iii) finite-element minimisation in $\ln r$ of the unexpanded energy functional at finite boosts $p=0.1$--$0.4$, Gauss-Legendre angular quadrature, complex-step gradients and Newton iteration, followed by a polynomial fit of $E(p)$ in $p^2$. Scheme (iii) uses neither the $p$-expansion nor the 2n+1 rule. The outer boundary is placed at $r_{\rm out}=10^5R$ and $10^6R$ and extrapolated (error $\propto R/r_{\rm out}$).
+
+\section{Symbolic verification}
+18 assertions on the expansion and 15 on the weak-field limit, 33 in total, all hold (\texttt{sp\_core.py}, \texttt{sp\_weak.py}; they run in every \texttt{--check} and \texttt{--unit-test}):
+{\footnotesize\begin{multicols}{2}\begin{itemize}\setlength\itemsep{0pt}
+\item \texttt{S0\_\allowbreak{}unit\_\allowbreak{}aether\_\allowbreak{}u.u=\allowbreak{}-1}
+\item \texttt{S1\_\allowbreak{}odd\_\allowbreak{}orders\_\allowbreak{}p1\_\allowbreak{}p3\_\allowbreak{}vanish\_\allowbreak{}pointwise}
+\item \texttt{S1b\_\allowbreak{}angle\_\allowbreak{}fully\_\allowbreak{}integrated\_\allowbreak{}no\_\allowbreak{}theta\_\allowbreak{}left}
+\item \texttt{S2\_\allowbreak{}static\_\allowbreak{}aether\_\allowbreak{}K=\allowbreak{}-c14\_\allowbreak{}a\textasciicircum{}2\_\allowbreak{}(angle\_\allowbreak{}factor\_\allowbreak{}2)}
+\item \texttt{S3\_\allowbreak{}uniform\_\allowbreak{}flow\_\allowbreak{}in\_\allowbreak{}flat\_\allowbreak{}space\_\allowbreak{}costs\_\allowbreak{}no\_\allowbreak{}energy\_\allowbreak{}p2\_\allowbreak{}p4}
+\item \texttt{S4a\_\allowbreak{}radial\_\allowbreak{}gradient\_\allowbreak{}coefficient\_\allowbreak{}(2/\allowbreak{}3)c123\_\allowbreak{}e\textasciicircum{}-lam}
+\item \texttt{S4b\_\allowbreak{}tangential\_\allowbreak{}gradient\_\allowbreak{}coefficient\_\allowbreak{}(4/\allowbreak{}3)c1\_\allowbreak{}e\textasciicircum{}-lam}
+\item \texttt{S4c\_\allowbreak{}no\_\allowbreak{}f'g'\_\allowbreak{}cross\_\allowbreak{}term}
+\item \texttt{S5\_\allowbreak{}c1(T1-T3)=\allowbreak{}c1\_\allowbreak{}F\textasciicircum{}2/\allowbreak{}2\_\allowbreak{}at\_\allowbreak{}p0\_\allowbreak{}p2}
+\item \texttt{S6\_\allowbreak{}TAL\_\allowbreak{}energy\_\allowbreak{}shift\_\allowbreak{}-m\_\allowbreak{}phi\_\allowbreak{}w\textasciicircum{}2\_\allowbreak{}at\_\allowbreak{}O(phi)\_\allowbreak{}all\_\allowbreak{}orders\_\allowbreak{}w4}
+\item \texttt{S7\_\allowbreak{}angle\_\allowbreak{}integral\_\allowbreak{}\textbar{}w\textbar{}\textasciicircum{}2}
+\item \texttt{S8a\_\allowbreak{}sigma=\allowbreak{}-2Q2/\allowbreak{}m}
+\item \texttt{S8b\_\allowbreak{}sigma'=\allowbreak{}-sigma+\allowbreak{}8Q4/\allowbreak{}m}
+\item \texttt{S8c\_\allowbreak{}Gupta\_\allowbreak{}eq15\_\allowbreak{}expansion}
+\item \texttt{S9\_\allowbreak{}scalar\_\allowbreak{}exterior\_\allowbreak{}solution}
+\item \texttt{S9b\_\allowbreak{}scalar\_\allowbreak{}far\_\allowbreak{}field\_\allowbreak{}Q/\allowbreak{}r}
+\item \texttt{S10\_\allowbreak{}l2\_\allowbreak{}is\_\allowbreak{}a\_\allowbreak{}pure\_\allowbreak{}quadratic\_\allowbreak{}form}
+\item \texttt{S11\_\allowbreak{}A\_\allowbreak{}diagonal}
+\item \texttt{W1\_\allowbreak{}no\_\allowbreak{}O(C)\_\allowbreak{}term\_\allowbreak{}in\_\allowbreak{}l2\_\allowbreak{}for\_\allowbreak{}uniform\_\allowbreak{}flow}
+\item \texttt{W2\_\allowbreak{}no\_\allowbreak{}O(1),\allowbreak{}O(C)\_\allowbreak{}term\_\allowbreak{}in\_\allowbreak{}l4}
+\item \texttt{W3\_\allowbreak{}TAL\_\allowbreak{}term\_\allowbreak{}absent\_\allowbreak{}from\_\allowbreak{}O(C)\_\allowbreak{}field\_\allowbreak{}equations}
+\item \texttt{W4\_\allowbreak{}unique\_\allowbreak{}solution\_\allowbreak{}TolmanVII}
+\item \texttt{W4\_\allowbreak{}unique\_\allowbreak{}solution\_\allowbreak{}uniform}
+\item \texttt{W5\_\allowbreak{}no\_\allowbreak{}logarithmic\_\allowbreak{}terms\_\allowbreak{}TolmanVII}
+\item \texttt{W5\_\allowbreak{}no\_\allowbreak{}logarithmic\_\allowbreak{}terms\_\allowbreak{}uniform}
+\item \texttt{W6\_\allowbreak{}field\_\allowbreak{}equations\_\allowbreak{}satisfied\_\allowbreak{}TolmanVII}
+\item \texttt{W6\_\allowbreak{}field\_\allowbreak{}equations\_\allowbreak{}satisfied\_\allowbreak{}uniform}
+\item \texttt{W7\_\allowbreak{}profile\_\allowbreak{}independent\_\allowbreak{}sigma\_\allowbreak{}and\_\allowbreak{}sigma'\_\allowbreak{}per\_\allowbreak{}Omega/\allowbreak{}M}
+\item \texttt{W8\_\allowbreak{}sigma\_\allowbreak{}weak\_\allowbreak{}equals\_\allowbreak{}(alpha1-2alpha2/\allowbreak{}3)Omega/\allowbreak{}M\_\allowbreak{}(Foster)}
+\item \texttt{W9\_\allowbreak{}sigma'\_\allowbreak{}weak=\allowbreak{}c14(227c2\textasciicircum{}2+\allowbreak{}61c14c2+\allowbreak{}12c14\textasciicircum{}2)/\allowbreak{}(15c2\textasciicircum{}2)Omega/\allowbreak{}M}
+\item \texttt{W10\_\allowbreak{}alpha\_\allowbreak{}form\_\allowbreak{}-(alpha1/\allowbreak{}60)(227+\allowbreak{}61y+\allowbreak{}12y\textasciicircum{}2),\allowbreak{}y=\allowbreak{}c14/\allowbreak{}c2}
+\item \texttt{W11\_\allowbreak{}TolmanVII\_\allowbreak{}Omega=\allowbreak{}-(5/\allowbreak{}7)M\textasciicircum{}2/\allowbreak{}R}
+\item \texttt{W12\_\allowbreak{}TAL\_\allowbreak{}Q2=\allowbreak{}2xOmega\_\allowbreak{}-\textgreater{}\_\allowbreak{}sigma\_\allowbreak{}T=\allowbreak{}-4xOmega/\allowbreak{}M,\allowbreak{}\_\allowbreak{}sigma'\_\allowbreak{}T=\allowbreak{}-sigma\_\allowbreak{}T}
+\end{itemize}\end{multicols}}
+
+\section{Weak-field limit (analytic, this work)}
+Expanding the radial equations to first order in compactness (uniform and Tolman VII profiles, $c_{13}=0$) gives, with $\Omega$ the Newtonian binding energy,
+\begin{align}
+\sigma_{\rm wf}&=-\frac{c_{14}(c_{14}+11c_2)}{3c_2}\,\frac{\Omega}{M}=\Big(\alpha_1-\frac{2\alpha_2}{3}\Big)\frac{\Omega}{M},\\
+\sigma'_{\rm wf}&=\frac{c_{14}\,(227c_2^2+61c_{14}c_2+12c_{14}^2)}{15\,c_2^2}\,\frac{\Omega}{M}\\ &=-\frac{\alpha_1}{60}\,(227+61y+12y^2)\frac{\Omega}{M},\qquad y=\frac{c_{14}}{c_2}.
+\end{align}
+The first line is Foster's result (W8). Both are profile independent per $\Omega/M$ (W7) and contain no logarithms (W5). Since $12y^2+61y+227$ has negative discriminant ($61^2-4\cdot12\cdot227=-7175$), $\sigma'_{\rm wf}\neq0$ whenever $c_{14}\neq0$: no choice of $c_2$ cancels $\sigma'$ at weak field, unlike $\alpha_2$. The TAL term adds $\sigma_T=-4x\,\Omega/M$ and $\sigma'_T=-\sigma_T$ (W12). For neutron stars the strong-field $\sigma'$ is smaller than this formula by the factor 0.17--0.41 (Table~\ref{tab:ns}).
+
+\section{Validation}
+\textbf{Weak field and Gupta et al.\ Eq.~(80).} Tolman VII stars with $C=0.001$--$0.02$ were computed with scheme (iii) for three coupling sets (Table~\ref{tab:val}). Writing $\sigma=aC+bC^2+cC^3+\dots$, the fitted leading coefficients reproduce the analytic $a$ to $\ensuremath{3.6\times10^{-6}}$ and $a'$ (for $\sigma'$) to $\ensuremath{2.6\times10^{-4}}$. The $C^2$ coefficient $b$ reproduces Gupta et al.\ Eq.~(80) to $\ensuremath{8.6\times10^{-4}}$ (V1: $\ensuremath{-2.9039\times10^{-5}}$ against $\ensuremath{-2.9034\times10^{-5}}$).
+
+\textbf{The $b$ drift and the $C\ln C$ test.} Earlier single-$r_{\rm out}$ estimates of $b$ drifted with decreasing $C$. A relative truncation error $\epsilon$ of $\sigma$ that does not depend on $C$ shifts the estimator $\hat b=(\sigma/C-a)/C$ by $\epsilon a/C$, which grows at small $C$ and imitates a logarithmic term. After extrapolation in $r_{\rm out}$ the drift disappears: the residuals of the fit $b+cC+dC^2$ are at most $\ensuremath{8.5\times10^{-9}}$, and a fit with an explicit $C\ln C$ term returns a logarithmic coefficient of at most $\ensuremath{1.2\times10^{-3}}$ of $b$ (V1: $\ensuremath{1.7\times10^{-8}}$). There is no $C\ln C$ term, in agreement with assertion W5 and with Eq.~(80).
+\begin{table}[h]\centering\footnotesize\setlength{\tabcolsep}{1.5pt}
+\caption{Tolman VII validation (scheme iii, $r_{\rm out}$ extrapolated). Relative deviations are numerical/reference $-1$; $\ell$ is the coefficient of $C\ln C$ in a free fit.}\label{tab:val}
+\begin{tabular}{lccccccccc}
+\toprule
+set & $\alpha_1$ & $\alpha_2$ & $c_\omega$ & $a$ dev. & $a'$ dev. & $b$ fit & $b$ (80) & $b$ dev. & $\ell/b$\\
+\midrule
+V1 & \ensuremath{-1.6\times10^{-5}} & \ensuremath{2.0\times10^{-6}} & \ensuremath{1.0\times10^{-5}} & \ensuremath{-6.6\times10^{-7}} & \ensuremath{5.1\times10^{-5}} & \ensuremath{-2.9039\times10^{-5}} & \ensuremath{-2.9034\times10^{-5}} & \ensuremath{1.9\times10^{-4}} & \ensuremath{-5.7\times10^{-4}}\\
+V2 & \ensuremath{-1.6\times10^{-5}} & 0 & \ensuremath{4.0\times10^{-6}} & \ensuremath{-9.2\times10^{-8}} & \ensuremath{-1.9\times10^{-6}} & \ensuremath{-2.1461\times10^{-5}} & \ensuremath{-2.1461\times10^{-5}} & \ensuremath{-1.1\times10^{-7}} & \ensuremath{-5.0\times10^{-4}}\\
+V4 & \ensuremath{-1.2\times10^{-5}} & \ensuremath{3.0\times10^{-6}} & \ensuremath{2.0\times10^{-5}} & \ensuremath{-3.6\times10^{-6}} & \ensuremath{2.6\times10^{-4}} & \ensuremath{-2.8196\times10^{-5}} & \ensuremath{-2.8172\times10^{-5}} & \ensuremath{8.6\times10^{-4}} & \ensuremath{-1.2\times10^{-3}}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{The $C^3$ coefficient (decided).} Gupta et al.\ Eq.~(82) is Eq.~(80) rewritten with Eq.~(81): the coefficient of $C^3$ in Eq.~(82) equals $a\,k-\tfrac{343}{125}\,s_3^{(80)}$ with $a=\tfrac5{21}(-3\alpha_1+2\alpha_2)$ and $k=\tfrac{35819}{85800}\alpha_1$ (the denominator of Eq.~82 is $1801079280\times125/343=656370000$). A sympy computation (\texttt{gaps\_2026-12-14/c3\_reading.py}) shows that this identity holds term by term only for the prefactor $4\alpha_1^2$ with a plus sign in front of $16\alpha_1^2\alpha_2(\dots)$; the typeset $(4\alpha_1)^2$ contradicts Eq.~(82). The fits agree (Table~\ref{tab:c3}): set V2 deviates by -0.16\,\% (fit spread 2.3\,\%), against -66\,\% for $(4\alpha_1)^2$; set V1 by -2.6\,\% (spread 6.5\,\%), against +179\,\% for the minus sign; set V4 (spread 29\,\%) does not discriminate. The $C^3$ term does not enter $\sigma'$ or any neutron-star number.
+\begin{table}[h]\centering\small
+\caption{$C^3$ coefficient of $\sigma$: fit against four readings of Gupta et al.\ Eq.~(80) (fit/reading $-1$).}\label{tab:c3}
+\begin{tabular}{lcccccc}
+\toprule
+set & fit & as typeset & $(4\alpha_1)^2$, $-$ & $(4\alpha_1)^2$, $+$ & $4\alpha_1^2$, $-$ & $4\alpha_1^2$, $+$\\
+\midrule
+V1 & \ensuremath{7.150\times10^{-5}} & \ensuremath{8.184\times10^{-5}} & \ensuremath{-1.3\times10^{-1}} & \ensuremath{-4.4\times10^{-1}} & \ensuremath{1.9} & \ensuremath{1.2\times10^{-2}}\\
+V2 & \ensuremath{6.570\times10^{-5}} & \ensuremath{1.912\times10^{-4}} & \ensuremath{-6.6\times10^{-1}} & \ensuremath{-6.6\times10^{-1}} & \ensuremath{-1.4\times10^{-3}} & \ensuremath{-1.4\times10^{-3}}\\
+V4 & \ensuremath{7.740\times10^{-5}} & \ensuremath{2.238\times10^{-5}} & \ensuremath{2.5} & \ensuremath{-1.5\times10^{-1}} & \ensuremath{1.7\times10^{1}} & \ensuremath{5.7\times10^{-2}}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{TAL term and the small-$C$ gap.} For set V1 with the benchmark $x$ the TAL increment of $\sigma$ lies 1.34\,\% below the analytic $-4x\Omega/M$ at $C=0.002$ and 3.30\,\% below at $C=0.005$. The ratio of the two gaps is 2.47; a gap linear in $C$ gives 2.50, a $C\ln C$ gap gives 2.13. The gap is therefore the ordinary $O(C)$ relative correction, not a logarithm; extrapolated linearly to $C\to0$ the increment equals the analytic value times $0.9997$, and $\sigma'_T/\sigma_T\to-0.9969$ (analytic $-1$). \textbf{Definite answer:} neither the earlier 2--3\,\% drift of $b$ (an outer-boundary truncation artefact, removed by the $r_{\rm out}$ extrapolation) nor this gap is a $C\ln C$ term.
+
+\begin{figure}[h]\centering\includegraphics[width=\linewidth]{fig2_validation_EN.png}
+\caption{Left: $(\sigma/C-a)/C$ for the three coupling sets with linear fits; stars: Gupta et al.\ Eq.~(80). Right: $\sigma'/C$; stars: analytic weak-field limit.}\end{figure}
+\FloatBarrier
+
+\section{Results for neutron stars}
+Benchmark couplings of the micro-action package: $c_1=5\times10^{-6}$, $c_2=4.001032\times10^{-6}$, $c_3=-4.9999999995\times10^{-6}$, $c_4=-10^{-6}$ ($c_{14}=4\times10^{-6}$, $c_{13}=5\times10^{-16}$), $x=3.7397\times10^{-6}$. For SLy at 1.4 solar masses ($R=11.706$~km, $C=0.1766$): aether only $\sigma=\ensuremath{1.529\times10^{-6}}$, $\sigma'=\ensuremath{-3.709\times10^{-6}}$; aether + TAL $\sigma=\ensuremath{2.327\times10^{-6}}$, $\sigma'=\ensuremath{-3.099\times10^{-6}}$. Over all stars, $\sigma'$ (aether + TAL) lies in $[\ensuremath{-3.12\times10^{-6}},\,\ensuremath{-2.65\times10^{-6}}]$ and $\sigma'$ (aether only) in $[\ensuremath{-3.77\times10^{-6}},\,\ensuremath{-3.45\times10^{-6}}]$; it is negative everywhere and depends weakly on compactness.
+{\small\setlength{\tabcolsep}{4pt}
+\begin{longtable}{lcccccccc}
+\caption{Sensitivities of all 42 stars (values extrapolated in $r_{\rm out}$; largest change from the extrapolation $\ensuremath{3.0\times10^{-4}}$). Last column: weak-field formula with the Newtonian $\Omega/M$ of the same star.}\label{tab:ns}\\
+\toprule
+EOS & $M/M_\odot$ & $R$ [km] & $C$ & $\sigma$ (aether) & $\sigma'$ (aether) & $\sigma$ (+TAL) & $\sigma'$ (+TAL) & $\sigma'_{\rm wf}$ \\
+\midrule\endfirsthead
+\toprule
+EOS & $M/M_\odot$ & $R$ [km] & $C$ & $\sigma$ (aether) & $\sigma'$ (aether) & $\sigma$ (+TAL) & $\sigma'$ (+TAL) & $\sigma'_{\rm wf}$ \\
+\midrule\endhead
+SLy & 1.2 & 11.804 & 0.1501 & \ensuremath{1.363\times10^{-6}} & \ensuremath{-3.607\times10^{-6}} & \ensuremath{2.129\times10^{-6}} & \ensuremath{-3.114\times10^{-6}} & \ensuremath{-8.73\times10^{-6}}\\
+SLy & 1.4 & 11.706 & 0.1766 & \ensuremath{1.529\times10^{-6}} & \ensuremath{-3.709\times10^{-6}} & \ensuremath{2.327\times10^{-6}} & \ensuremath{-3.099\times10^{-6}} & \ensuremath{-1.01\times10^{-5}}\\
+SLy & 1.460 & 11.666 & 0.1848 & \ensuremath{1.579\times10^{-6}} & \ensuremath{-3.729\times10^{-6}} & \ensuremath{2.384\times10^{-6}} & \ensuremath{-3.085\times10^{-6}} & \ensuremath{-1.06\times10^{-5}}\\
+SLy & 1.492 & 11.642 & 0.1892 & \ensuremath{1.605\times10^{-6}} & \ensuremath{-3.738\times10^{-6}} & \ensuremath{2.413\times10^{-6}} & \ensuremath{-3.075\times10^{-6}} & \ensuremath{-1.08\times10^{-5}}\\
+SLy & 1.6 & 11.546 & 0.2046 & \ensuremath{1.696\times10^{-6}} & \ensuremath{-3.758\times10^{-6}} & \ensuremath{2.513\times10^{-6}} & \ensuremath{-3.032\times10^{-6}} & \ensuremath{-1.16\times10^{-5}}\\
+SLy & 1.8 & 11.267 & 0.2359 & \ensuremath{1.874\times10^{-6}} & \ensuremath{-3.756\times10^{-6}} & \ensuremath{2.696\times10^{-6}} & \ensuremath{-2.906\times10^{-6}} & \ensuremath{-1.33\times10^{-5}}\\
+SLy & 2.0 & 10.627 & 0.2779 & \ensuremath{2.107\times10^{-6}} & \ensuremath{-3.672\times10^{-6}} & \ensuremath{2.908\times10^{-6}} & \ensuremath{-2.653\times10^{-6}} & \ensuremath{-1.58\times10^{-5}}\\
+APR4 & 1.2 & 11.342 & 0.1562 & \ensuremath{1.399\times10^{-6}} & \ensuremath{-3.636\times10^{-6}} & \ensuremath{2.173\times10^{-6}} & \ensuremath{-3.117\times10^{-6}} & \ensuremath{-9.02\times10^{-6}}\\
+APR4 & 1.4 & 11.320 & 0.1826 & \ensuremath{1.558\times10^{-6}} & \ensuremath{-3.724\times10^{-6}} & \ensuremath{2.361\times10^{-6}} & \ensuremath{-3.093\times10^{-6}} & \ensuremath{-1.04\times10^{-5}}\\
+APR4 & 1.460 & 11.306 & 0.1907 & \ensuremath{1.606\times10^{-6}} & \ensuremath{-3.740\times10^{-6}} & \ensuremath{2.415\times10^{-6}} & \ensuremath{-3.077\times10^{-6}} & \ensuremath{-1.08\times10^{-5}}\\
+APR4 & 1.492 & 11.298 & 0.1950 & \ensuremath{1.631\times10^{-6}} & \ensuremath{-3.748\times10^{-6}} & \ensuremath{2.442\times10^{-6}} & \ensuremath{-3.067\times10^{-6}} & \ensuremath{-1.10\times10^{-5}}\\
+APR4 & 1.6 & 11.259 & 0.2098 & \ensuremath{1.715\times10^{-6}} & \ensuremath{-3.763\times10^{-6}} & \ensuremath{2.534\times10^{-6}} & \ensuremath{-3.024\times10^{-6}} & \ensuremath{-1.18\times10^{-5}}\\
+APR4 & 1.8 & 11.130 & 0.2388 & \ensuremath{1.873\times10^{-6}} & \ensuremath{-3.759\times10^{-6}} & \ensuremath{2.696\times10^{-6}} & \ensuremath{-2.909\times10^{-6}} & \ensuremath{-1.33\times10^{-5}}\\
+APR4 & 2.0 & 10.867 & 0.2718 & \ensuremath{2.048\times10^{-6}} & \ensuremath{-3.705\times10^{-6}} & \ensuremath{2.859\times10^{-6}} & \ensuremath{-2.730\times10^{-6}} & \ensuremath{-1.51\times10^{-5}}\\
+T1 & 1.2 & 11.866 & 0.1493 & \ensuremath{1.363\times10^{-6}} & \ensuremath{-3.607\times10^{-6}} & \ensuremath{2.128\times10^{-6}} & \ensuremath{-3.114\times10^{-6}} & \ensuremath{-8.73\times10^{-6}}\\
+T1 & 1.4 & 11.754 & 0.1759 & \ensuremath{1.529\times10^{-6}} & \ensuremath{-3.709\times10^{-6}} & \ensuremath{2.327\times10^{-6}} & \ensuremath{-3.099\times10^{-6}} & \ensuremath{-1.01\times10^{-5}}\\
+T1 & 1.460 & 11.709 & 0.1841 & \ensuremath{1.579\times10^{-6}} & \ensuremath{-3.729\times10^{-6}} & \ensuremath{2.384\times10^{-6}} & \ensuremath{-3.085\times10^{-6}} & \ensuremath{-1.06\times10^{-5}}\\
+T1 & 1.492 & 11.683 & 0.1886 & \ensuremath{1.606\times10^{-6}} & \ensuremath{-3.738\times10^{-6}} & \ensuremath{2.414\times10^{-6}} & \ensuremath{-3.075\times10^{-6}} & \ensuremath{-1.08\times10^{-5}}\\
+T1 & 1.6 & 11.578 & 0.2041 & \ensuremath{1.697\times10^{-6}} & \ensuremath{-3.758\times10^{-6}} & \ensuremath{2.514\times10^{-6}} & \ensuremath{-3.032\times10^{-6}} & \ensuremath{-1.16\times10^{-5}}\\
+T1 & 1.8 & 11.285 & 0.2355 & \ensuremath{1.875\times10^{-6}} & \ensuremath{-3.755\times10^{-6}} & \ensuremath{2.697\times10^{-6}} & \ensuremath{-2.904\times10^{-6}} & \ensuremath{-1.34\times10^{-5}}\\
+T1 & 2.0 & 10.653 & 0.2772 & \ensuremath{2.105\times10^{-6}} & \ensuremath{-3.673\times10^{-6}} & \ensuremath{2.906\times10^{-6}} & \ensuremath{-2.655\times10^{-6}} & \ensuremath{-1.58\times10^{-5}}\\
+T2 & 1.2 & 12.689 & 0.1396 & \ensuremath{1.282\times10^{-6}} & \ensuremath{-3.538\times10^{-6}} & \ensuremath{2.027\times10^{-6}} & \ensuremath{-3.104\times10^{-6}} & \ensuremath{-8.06\times10^{-6}}\\
+T2 & 1.4 & 12.751 & 0.1621 & \ensuremath{1.423\times10^{-6}} & \ensuremath{-3.653\times10^{-6}} & \ensuremath{2.202\times10^{-6}} & \ensuremath{-3.118\times10^{-6}} & \ensuremath{-9.20\times10^{-6}}\\
+T2 & 1.460 & 12.766 & 0.1689 & \ensuremath{1.464\times10^{-6}} & \ensuremath{-3.679\times10^{-6}} & \ensuremath{2.251\times10^{-6}} & \ensuremath{-3.115\times10^{-6}} & \ensuremath{-9.54\times10^{-6}}\\
+T2 & 1.492 & 12.772 & 0.1725 & \ensuremath{1.486\times10^{-6}} & \ensuremath{-3.691\times10^{-6}} & \ensuremath{2.277\times10^{-6}} & \ensuremath{-3.111\times10^{-6}} & \ensuremath{-9.72\times10^{-6}}\\
+T2 & 1.6 & 12.788 & 0.1847 & \ensuremath{1.558\times10^{-6}} & \ensuremath{-3.725\times10^{-6}} & \ensuremath{2.361\times10^{-6}} & \ensuremath{-3.095\times10^{-6}} & \ensuremath{-1.03\times10^{-5}}\\
+T2 & 1.8 & 12.788 & 0.2078 & \ensuremath{1.690\times10^{-6}} & \ensuremath{-3.761\times10^{-6}} & \ensuremath{2.508\times10^{-6}} & \ensuremath{-3.039\times10^{-6}} & \ensuremath{-1.15\times10^{-5}}\\
+T2 & 2.0 & 12.736 & 0.2319 & \ensuremath{1.823\times10^{-6}} & \ensuremath{-3.766\times10^{-6}} & \ensuremath{2.646\times10^{-6}} & \ensuremath{-2.951\times10^{-6}} & \ensuremath{-1.28\times10^{-5}}\\
+MPA1 & 1.2 & 12.372 & 0.1432 & \ensuremath{1.301\times10^{-6}} & \ensuremath{-3.557\times10^{-6}} & \ensuremath{2.052\times10^{-6}} & \ensuremath{-3.108\times10^{-6}} & \ensuremath{-8.21\times10^{-6}}\\
+MPA1 & 1.4 & 12.434 & 0.1663 & \ensuremath{1.445\times10^{-6}} & \ensuremath{-3.667\times10^{-6}} & \ensuremath{2.229\times10^{-6}} & \ensuremath{-3.116\times10^{-6}} & \ensuremath{-9.39\times10^{-6}}\\
+MPA1 & 1.460 & 12.448 & 0.1732 & \ensuremath{1.487\times10^{-6}} & \ensuremath{-3.691\times10^{-6}} & \ensuremath{2.279\times10^{-6}} & \ensuremath{-3.111\times10^{-6}} & \ensuremath{-9.74\times10^{-6}}\\
+MPA1 & 1.492 & 12.453 & 0.1769 & \ensuremath{1.509\times10^{-6}} & \ensuremath{-3.703\times10^{-6}} & \ensuremath{2.304\times10^{-6}} & \ensuremath{-3.107\times10^{-6}} & \ensuremath{-9.93\times10^{-6}}\\
+MPA1 & 1.6 & 12.466 & 0.1895 & \ensuremath{1.584\times10^{-6}} & \ensuremath{-3.734\times10^{-6}} & \ensuremath{2.390\times10^{-6}} & \ensuremath{-3.086\times10^{-6}} & \ensuremath{-1.06\times10^{-5}}\\
+MPA1 & 1.8 & 12.458 & 0.2134 & \ensuremath{1.719\times10^{-6}} & \ensuremath{-3.765\times10^{-6}} & \ensuremath{2.539\times10^{-6}} & \ensuremath{-3.022\times10^{-6}} & \ensuremath{-1.18\times10^{-5}}\\
+MPA1 & 2.0 & 12.392 & 0.2383 & \ensuremath{1.856\times10^{-6}} & \ensuremath{-3.763\times10^{-6}} & \ensuremath{2.679\times10^{-6}} & \ensuremath{-2.924\times10^{-6}} & \ensuremath{-1.31\times10^{-5}}\\
+H4 & 1.2 & 14.045 & 0.1262 & \ensuremath{1.201\times10^{-6}} & \ensuremath{-3.451\times10^{-6}} & \ensuremath{1.923\times10^{-6}} & \ensuremath{-3.074\times10^{-6}} & \ensuremath{-7.45\times10^{-6}}\\
+H4 & 1.4 & 13.952 & 0.1482 & \ensuremath{1.349\times10^{-6}} & \ensuremath{-3.595\times10^{-6}} & \ensuremath{2.111\times10^{-6}} & \ensuremath{-3.112\times10^{-6}} & \ensuremath{-8.62\times10^{-6}}\\
+H4 & 1.460 & 13.905 & 0.1550 & \ensuremath{1.395\times10^{-6}} & \ensuremath{-3.630\times10^{-6}} & \ensuremath{2.167\times10^{-6}} & \ensuremath{-3.115\times10^{-6}} & \ensuremath{-9.00\times10^{-6}}\\
+H4 & 1.492 & 13.875 & 0.1588 & \ensuremath{1.420\times10^{-6}} & \ensuremath{-3.647\times10^{-6}} & \ensuremath{2.197\times10^{-6}} & \ensuremath{-3.114\times10^{-6}} & \ensuremath{-9.20\times10^{-6}}\\
+H4 & 1.6 & 13.744 & 0.1719 & \ensuremath{1.505\times10^{-6}} & \ensuremath{-3.696\times10^{-6}} & \ensuremath{2.298\times10^{-6}} & \ensuremath{-3.103\times10^{-6}} & \ensuremath{-9.94\times10^{-6}}\\
+H4 & 1.8 & 13.326 & 0.1995 & \ensuremath{1.681\times10^{-6}} & \ensuremath{-3.752\times10^{-6}} & \ensuremath{2.496\times10^{-6}} & \ensuremath{-3.036\times10^{-6}} & \ensuremath{-1.15\times10^{-5}}\\
+H4 & 2.0 & 12.183 & 0.2424 & \ensuremath{1.955\times10^{-6}} & \ensuremath{-3.728\times10^{-6}} & \ensuremath{2.770\times10^{-6}} & \ensuremath{-2.821\times10^{-6}} & \ensuremath{-1.43\times10^{-5}}\\
+\bottomrule
+\end{longtable}}
+\begin{figure}[h]\centering\includegraphics[width=\linewidth]{fig1_sigma_prime_EN.png}
+\caption{Left: $|\sigma'|$ against compactness (solid: aether + TAL; dashed: aether only) and the value needed for $|\hat\alpha_2|<1.6\times10^{-9}$ (dotted). Right: $\sigma$.}\end{figure}
+\FloatBarrier
+
+\section{Independent schemes and convergence}
+At 1.4 solar masses for every EOS, the three schemes agree in $\sigma'$ to $\ensuremath{7.2\times10^{-5}}$ (aether) and $\ensuremath{2.5\times10^{-5}}$ (aether + TAL), and in $\sigma$ to $\ensuremath{6.5\times10^{-5}}$ (Table~\ref{tab:meth}). Varying the inner radius, the integrator tolerance, the integrator (explicit DOP853 against implicit Radau), the element number, the boost set and the angular quadrature changes $\sigma'$ by at most $\ensuremath{1.5\times10^{-4}}$ (Table~\ref{tab:conv}, Fig.~\ref{fig:conv}).
+\begin{table}[h]\centering\small
+\caption{$\sigma'$ at 1.4 solar masses from the three schemes ($r_{\rm out}=10^5R$).}\label{tab:meth}
+\begin{tabular}{llcccc}
+\toprule
+EOS & variant & shooting & collocation BVP & finite boost (FD) & largest rel.\ difference\\
+\midrule
+SLy & aether & \ensuremath{-3.70920\times10^{-6}} & \ensuremath{-3.70920\times10^{-6}} & \ensuremath{-3.70894\times10^{-6}} & \ensuremath{7.1\times10^{-5}}\\
+SLy & aether + TAL & \ensuremath{-3.09938\times10^{-6}} & -- & \ensuremath{-3.09937\times10^{-6}} & \ensuremath{4.2\times10^{-6}}\\
+APR4 & aether & \ensuremath{-3.72378\times10^{-6}} & \ensuremath{-3.72378\times10^{-6}} & \ensuremath{-3.72351\times10^{-6}} & \ensuremath{7.2\times10^{-5}}\\
+APR4 & aether + TAL & \ensuremath{-3.09310\times10^{-6}} & -- & \ensuremath{-3.09309\times10^{-6}} & \ensuremath{4.1\times10^{-6}}\\
+T1 & aether & \ensuremath{-3.70905\times10^{-6}} & \ensuremath{-3.70905\times10^{-6}} & \ensuremath{-3.70879\times10^{-6}} & \ensuremath{7.1\times10^{-5}}\\
+T1 & aether + TAL & \ensuremath{-3.09930\times10^{-6}} & -- & \ensuremath{-3.09925\times10^{-6}} & \ensuremath{1.6\times10^{-5}}\\
+T2 & aether & \ensuremath{-3.65291\times10^{-6}} & \ensuremath{-3.65291\times10^{-6}} & \ensuremath{-3.65267\times10^{-6}} & \ensuremath{6.7\times10^{-5}}\\
+T2 & aether + TAL & \ensuremath{-3.11803\times10^{-6}} & -- & \ensuremath{-3.11795\times10^{-6}} & \ensuremath{2.5\times10^{-5}}\\
+MPA1 & aether & \ensuremath{-3.66714\times10^{-6}} & \ensuremath{-3.66714\times10^{-6}} & \ensuremath{-3.66689\times10^{-6}} & \ensuremath{6.8\times10^{-5}}\\
+MPA1 & aether + TAL & \ensuremath{-3.11636\times10^{-6}} & -- & \ensuremath{-3.11634\times10^{-6}} & \ensuremath{6.2\times10^{-6}}\\
+H4 & aether & \ensuremath{-3.59512\times10^{-6}} & \ensuremath{-3.59512\times10^{-6}} & \ensuremath{-3.59489\times10^{-6}} & \ensuremath{6.4\times10^{-5}}\\
+H4 & aether + TAL & \ensuremath{-3.11230\times10^{-6}} & -- & \ensuremath{-3.11226\times10^{-6}} & \ensuremath{1.4\times10^{-5}}\\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{table}[h]\centering\small
+\caption{Convergence, SLy 1.4 solar masses, aether + TAL.}\label{tab:conv}
+\begin{tabular}{P{6.0cm}cccc}
+\toprule
+case & $\sigma$ & $\sigma'$ & rel.\ dev.\ $\sigma$ & rel.\ dev.\ $\sigma'$\\
+\midrule
+shooting: reference r0=1e-3 km, r\_out=1e5 R, rtol=1e-11, DOP853 & \ensuremath{2.326937\times10^{-6}} & \ensuremath{-3.099380\times10^{-6}} & 0 & 0\\
+shooting: r\_out = 1e4 R & \ensuremath{2.326922\times10^{-6}} & \ensuremath{-3.099341\times10^{-6}} & \ensuremath{-6.5\times10^{-6}} & \ensuremath{-1.3\times10^{-5}}\\
+shooting: r\_out = 1e6 R & \ensuremath{2.326730\times10^{-6}} & \ensuremath{-3.099356\times10^{-6}} & \ensuremath{-8.9\times10^{-5}} & \ensuremath{-7.8\times10^{-6}}\\
+shooting: r0 = 1e-2 km & \ensuremath{2.326937\times10^{-6}} & \ensuremath{-3.099380\times10^{-6}} & \ensuremath{2.1\times10^{-7}} & \ensuremath{-4.4\times10^{-8}}\\
+shooting: rtol = 1e-9 & \ensuremath{2.326936\times10^{-6}} & \ensuremath{-3.099379\times10^{-6}} & \ensuremath{-1.6\times10^{-7}} & \ensuremath{-9.4\times10^{-8}}\\
+shooting: rtol = 1e-13 & \ensuremath{2.326939\times10^{-6}} & \ensuremath{-3.099379\times10^{-6}} & \ensuremath{8.9\times10^{-7}} & \ensuremath{-1.4\times10^{-7}}\\
+shooting: Radau (implicit) integrator & \ensuremath{2.326980\times10^{-6}} & \ensuremath{-3.099382\times10^{-6}} & \ensuremath{1.8\times10^{-5}} & \ensuremath{9.0\times10^{-7}}\\
+FD: N = 1000 elements & \ensuremath{2.326612\times10^{-6}} & \ensuremath{-3.099469\times10^{-6}} & \ensuremath{-1.4\times10^{-4}} & \ensuremath{2.9\times10^{-5}}\\
+FD: N = 2000 elements & \ensuremath{2.326858\times10^{-6}} & \ensuremath{-3.099367\times10^{-6}} & \ensuremath{-3.4\times10^{-5}} & \ensuremath{-4.2\times10^{-6}}\\
+FD: N = 4000 elements & \ensuremath{2.326926\times10^{-6}} & \ensuremath{-3.099339\times10^{-6}} & \ensuremath{-4.8\times10^{-6}} & \ensuremath{-1.3\times10^{-5}}\\
+FD: boosts p = 0.05..0.25, cubic in p\textasciicircum{}2 & \ensuremath{2.326859\times10^{-6}} & \ensuremath{-3.098919\times10^{-6}} & \ensuremath{-3.3\times10^{-5}} & \ensuremath{-1.5\times10^{-4}}\\
+FD: 32 angular nodes & \ensuremath{2.326858\times10^{-6}} & \ensuremath{-3.099367\times10^{-6}} & \ensuremath{-3.4\times10^{-5}} & \ensuremath{-4.2\times10^{-6}}\\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{figure}[h]\centering\includegraphics[width=0.85\linewidth]{fig3_methods_EN.png}
+\caption{Relative deviation of $\sigma'$ from the reference run for every convergence case.}\label{fig:conv}\end{figure}
+\FloatBarrier
+
+\section{Error budget and limitations}
+\begin{itemize}\setlength\itemsep{1pt}
+\item Numerical: scheme spread $\le\ensuremath{7.2\times10^{-5}}$, convergence $\le\ensuremath{1.5\times10^{-4}}$, outer-boundary extrapolation $\le\ensuremath{3.0\times10^{-4}}$ (relative). We quote $3\times10^{-4}$ relative as the numerical uncertainty of $\sigma'$.
+\item Truncation in the couplings: terms of order $c_i$ and $x$ relative to the computed ones (about $10^{-5}$) are dropped.
+\item Equation of state: the spread over six EOS at fixed mass is physical, not an error; it is shown in Table~\ref{tab:ns} (about 15\,\% in $\sigma'$ over all stars).
+\item Limitations: non-rotating, cold stars on GR backgrounds; piecewise-polytrope EOS fits; linear order in $c_i$ and $x$; the solitary-pulsar mapping of Section~\ref{sec:a2} is an assumption; the $C^3$ term of Eq.~(80) is not settled.
+\end{itemize}
+None of these uncertainties is within three orders of magnitude of changing the $\hat\alpha_2$ verdict.
+
+\section{The strong-field $\hat\alpha_2$ row}\label{sec:a2}
+\textbf{Route 1, Gupta et al.\ (A.14) with $m_2\to\infty$ (computed).} With the computed $\sigma$ and $\sigma'$, $\hat\alpha_2\in[\ensuremath{-3.12\times10^{-6}},\,\ensuremath{-2.65\times10^{-6}}]$ over all stars (aether + TAL; SLy 1.4: $\ensuremath{-3.10\times10^{-6}}$) and $[\ensuremath{-3.77\times10^{-6}},\,\ensuremath{-3.45\times10^{-6}}]$ for the aether alone. The smallest ratio to the bound $1.6\times10^{-9}$ is 1658. \textbf{Status (version 3): model-internal tension indicator} (A6; Section~\ref{sec:v3r1}). Against the orbital bound $1.8\times10^{-4}$ (Shao \& Wex 2012) the largest ratio is $\ensuremath{2.1\times10^{-2}}$: pass.
+
+\textbf{Can the couplings be retuned?} Scaling every aether coupling by $k$ (Fig.~\ref{fig:tune}): without TAL the row passes only for $k\le\ensuremath{4.2\times10^{-4}}$, i.e.\ $c_{14}\le\ensuremath{1.7\times10^{-9}}$. The TAL part alone contributes $\ensuremath{3.8\times10^{-7}}$--$\ensuremath{1.0\times10^{-6}}$ to $|\hat\alpha_2|$ at the benchmark aether point, which would require $x\le\ensuremath{5.9\times10^{-9}}$ ($\alpha_Y\le\ensuremath{7.4\times10^{-8}}$). A cancellation between the two parts exists for each star, but at $k$ between 0.109 and 0.277 (spread 154\,\%) depending on EOS and mass; the best common value $k=0.196$ leaves $|\hat\alpha_2|=\ensuremath{3.0\times10^{-7}}$, 188 times the bound. No rescaling of the aether couplings in $k\in[\ensuremath{1\times10^{-5}},10]$ rescues the benchmark $x$.
+
+\textbf{Route 2, spin precession (external).} The bound of Shao et al.\ (2013) comes from the absence of spin-precession profile changes of two solitary millisecond pulsars, a different observable from the orbital (A.14). Foutch (2026, unreviewed) computes it as $\hat\alpha_2^{\rm spin}=\eta F(x,C)$ with $\eta=c_{14}$; on the line $x\simeq1$ (our benchmark has $x=c_{14}/c_2=0.99974$) $F=-0.209$ to $-0.193$ for $C=0.1318$--$0.2024$ (n = 1 polytropes). With $\eta=4\times10^{-6}$ this gives $\hat\alpha_2^{\rm spin}=\ensuremath{-8.36\times10^{-7}}$ to $\ensuremath{-7.72\times10^{-7}}$, 483--523 times the bound; passing needs $\eta<\ensuremath{7.684\times10^{-9}}$ (a factor 521 below the benchmark). At the proposed aether benchmark ($\eta=5\times10^{-10}$, Section~\ref{sec:bench}) the aether part is at most \ensuremath{1.05\times10^{-10}}, 0.065 times the bound. The TAL part is treated in Section~\ref{sec:route2}. \textbf{Status of the aether part:} fail at the old benchmark, pass at the proposed aether benchmark (Foutch's khronometric $F$, see Section~\ref{sec:route2}).
+
+\textbf{Verdict (version 3).} Route 1 is a model-internal indicator (Section~\ref{sec:v3r1}). The observational verdict comes from Route 2, which is now computed with all terms of its order (Section~\ref{sec:v3r2}): it fails for the TAL coupling at the benchmark $x$ at both benchmarks; the aether part alone passes at the proposed aether benchmark.
+
+\textbf{Passing region (both routes).} Since the old benchmark fails, $\hat\alpha_2$ was scanned over $c_{14}\in\{10^{-8},10^{-7},10^{-6},4\times10^{-6},2.5\times10^{-5}\}$, $y=c_{14}/c_2\in\{0.3,1,3\}$ and $c_1\in\{3.6,5\}\times10^{-6}$ (at or above the tilt-stability minimum $3.544\times10^{-6}$), with $c_{13}=0$, for five stars (H4 1.2; SLy 1.2, 1.4, 1.6, 2.0 solar masses), 30 points (Fig.~\ref{fig:region}, \texttt{region\_scan.py}), and down to $c_{14}=10^{-9}$ with the Ritz finite-element scheme of Section~\ref{sec:stab}. Points with $c_{14}>c_1$ have a subluminal spin-1 mode and are excluded by the no-Cherenkov condition (grey band and crosses); 21 points remain. \emph{Aether part:} $|\hat\alpha_2|/c_{14}$ lies between 0.73 and 1.04, independent of $c_1$ and nearly independent of $y$, so Route 1 passes for $c_{14}\le\ensuremath{1.5\times10^{-9}}$ and Route 2 (Foutch 2026) for $c_{14}<\ensuremath{7.684\times10^{-9}}$ on $x\simeq1$ and $<\ensuremath{3.925\times10^{-9}}$ for $x\ll1$. \emph{With the TAL coupling at the benchmark $x$:} the points that the shooting scheme could not resolve are not numerical failures: there the second-order energy of the dipole aether mode has 1 to 21 negative eigenvalues (Section~\ref{sec:stab}), so the static star is a saddle and $\sigma$ has no physical meaning. On all 43 linearly stable points of the finite-element scan the worst-case coupled $|\hat\alpha_2|$ is at least \ensuremath{6.99\times10^{-7}} (Fig.~\ref{fig:cpl}). \textbf{Answer:} the aether sector passes for $c_{13}=0$, $c_{14}\le\ensuremath{1.5\times10^{-9}}$, $c_{14}\le c_1$, $c_1\ge3.544\times10^{-6}$ and $c_{123}$ above its critical value (at most \ensuremath{7.95\times10^{-7}} for the five stars); the proposed aether benchmark of Section~\ref{sec:bench} lies inside this region. With the TAL coupling at the benchmark $x$ no stable point passes Route 1; passing would need $x\le\ensuremath{3.4\times10^{-9}}$ ($\alpha_Y\le\ensuremath{4.2\times10^{-8}}$), far below the range in which MORE can test TAL.
+\begin{figure}[h]\centering\includegraphics[width=0.8\linewidth]{fig6_alpha2hat_region_EN.png}
+\caption{Largest $|\hat\alpha_2|$ over five stars against $c_{14}$. Solid: Route 1, aether only (three values of $c_{14}/c_2$; squares: $c_1=3.6\times10^{-6}$; thick grey: Ritz finite elements down to $10^{-9}$); dotted diamonds: Route 1 with TAL on linearly stable points; triangles: the coupled problem has a negative mode (no value); grey band and crosses: excluded by $c_{14}>c_1$; dashed: Route 2 aether part; star: proposed aether benchmark; red: bound.}\label{fig:region}\end{figure}
+\begin{figure}[h]\centering\includegraphics[width=0.8\linewidth]{fig5_alpha2hat_scaling_EN.png}
+\caption{Largest $|\hat\alpha_2|$ (Route 1) over all stars when every aether coupling is scaled by $k$; solid: with the benchmark TAL coupling, dashed: aether only.}\label{fig:tune}\end{figure}
+\FloatBarrier
+
+\section{Stability of the coupled dipole problem}\label{sec:stab}
+The second-order energy $E_2[W]=\int l_2\,dr$ of the dipole ($l=1$) aether mode is a quadratic form; the static solution with $W\to1$ far away is a minimum only if this form is positive definite on perturbations that are regular at the centre and vanish at $r_{\rm out}$. Two independent tests were used (\texttt{gaps\_2026-12-14/stab.py}): the inertia of its Hessian, built with linear Ritz finite elements in $\ln r$ and Gauss quadrature (by Sylvester's law of inertia the number of negative eigenvalues does not depend on the basis), and the number of Jacobi conjugate points of the Euler--Lagrange system (regular solutions from the centre, QR re-orthonormalisation). Jacobi count and Morse index agree at all cross-checked points (7/7, 4/4, 0/0, 0/0). Since $H=H_{ae}+k_TH_T$ is linear in the TAL strength $k_T=x/x_{\rm bench}$, the critical strength follows from a generalised eigenproblem, $k_T^*=1/\max{\rm eig}(-H_T,H_{ae})$.
+
+Results. (i) Every point that the shooting scheme could not resolve has 1 to 21 negative modes, and the earlier resolution criterion agrees with the Morse index on 21/21 speed-allowed points. (ii) The control parameter is $c_{123}$ ($=c_2$ at $c_{13}=0$), not $c_{14}$: at the benchmark $x$ and $c_{14}=10^{-9}$, $c_1=5\times10^{-6}$ the critical value is H4 1.2: \ensuremath{1.78\times10^{-7}}, SLy 1.2: \ensuremath{2.43\times10^{-7}}, SLy 1.4: \ensuremath{3.27\times10^{-7}}, SLy 1.6: \ensuremath{4.30\times10^{-7}}, SLy 2.0: \ensuremath{7.95\times10^{-7}} (Fig.~\ref{fig:stab}), nearly independent of $c_1$ and $c_{14}$. (iii) At $c_{123}=4\times10^{-6}$ the smallest $k_T^*$ of the five stars is 2.68 (proposed benchmark) and 2.60 (old benchmark), so both are linearly stable. For $c_{14}>0$ the kinetic energy of the aether is positive, so such a point has a static $\ell=1$ negative mode with outer Dirichlet condition, conditional on that boundary condition and on the $l=1$ sector; a growth-rate estimate is given in Section~\ref{sec:v3grow}. The Ritz scheme also yields $\sigma$ and $\sigma'$; at the old benchmark (SLy 1.4) it agrees with shooting to $1.3\times10^{-4}$ in $\sigma$ and $2\times10^{-5}$ in $\sigma'$. With it the coupled scan was repeated for $c_{14}=10^{-9}$ to $4\times10^{-6}$, $c_2\in\{1,2,4,10,25\}\times10^{-6}$, $c_1\in\{3.6,5\}\times10^{-6}$ (43 points, 43 linearly stable): the smallest worst-case coupled $|\hat\alpha_2|$ is \ensuremath{6.99\times10^{-7}} (Fig.~\ref{fig:cpl}); close to $c_{123}^*$ the coupled value is amplified (up to \ensuremath{2.0\times10^{-4}} at $c_2=10^{-6}$).
+\begin{figure}[h]\centering\includegraphics[width=0.78\linewidth]{fig7_stability_EN.png}
+\caption{Stability of the coupled dipole problem: Morse index and critical $c_{123}$ for five stars (Hessian inertia, Ritz finite elements; confirmed by Jacobi conjugate points).}\label{fig:stab}\end{figure}
+\begin{figure}[h]\centering\includegraphics[width=0.78\linewidth]{fig8_alpha2hat_coupled_EN.png}
+\caption{Worst-case coupled $|\hat\alpha_2|$ (Route 1, five stars) on linearly stable points of the finite-element scan, against $c_{14}$ for several $c_2$; red: bound $1.6\times10^{-9}$.}\label{fig:cpl}\end{figure}
+\FloatBarrier
+
+\section{Aether benchmarks side by side}\label{sec:bench}
+The old benchmark of the micro-action package and the proposed aether benchmark $c_1=5\times10^{-6}$, $c_2=4\times10^{-6}$, $c_3=-5\times10^{-6}$, $c_4=-4.9995\times10^{-6}$ ($c_{14}=5\times10^{-10}$, $c_{13}=0$) are shown side by side (Table~\ref{tab:bench}, \texttt{gaps\_2026-12-14/bench\_compare.py}). The TAL scalar sector ($x$, $\alpha_Y$) is unchanged. Weak-field rows use the exact Foster--Jacobson expressions of the micro-action package; the $\mathrm{d}c_2$ rows are recomputed with its relation $c_2=c_{14}/(1-2c_{14})+\mathrm{d}c_2$, and at the old point the recomputation reproduces the stored values. At the new point $|\alpha_2|\le\ensuremath{2.50\times10^{-10}}$ for every $c_2$, far below each $\alpha_2$ bound, so no bound limits $\mathrm{d}c_2$ (window unbounded). The strong-field rows use the same five stars as Section~\ref{sec:stab} ($\hat\alpha_1$: the six-EOS ranges of Section~\ref{sec:a2}).
+{\footnotesize\begin{longtable}{p{4.6cm}p{3.7cm}p{3.7cm}p{1.3cm}p{1.3cm}}
+\caption{Old benchmark and proposed aether benchmark, row by row.}\label{tab:bench}\\
+\toprule Row & old benchmark & proposed benchmark & old & proposed \\ \midrule\endhead
+$c_1$ & \ensuremath{5.000\times10^{-6}} & \ensuremath{5.000\times10^{-6}} & parameter & parameter \\
+$c_2$ & \ensuremath{4.001032\times10^{-6}} & \ensuremath{4.000\times10^{-6}} & parameter & parameter \\
+$c_3$ & \ensuremath{-4.9999999995\times10^{-6}} & \ensuremath{-5.000\times10^{-6}} & parameter & parameter \\
+$c_4$ & \ensuremath{-1.000\times10^{-6}} & \ensuremath{-4.9995\times10^{-6}} & parameter & parameter \\
+$c_{14}$ & \ensuremath{4.00\times10^{-6}} & \ensuremath{5.00\times10^{-10}} & \textbf{pass} & \textbf{pass} \\
+$c_{13}$ & \ensuremath{5.0\times10^{-16}} & 0 & \textbf{pass} & \textbf{pass} \\
+$c_{123}$ & \ensuremath{4.001032\times10^{-6}} & \ensuremath{4.000\times10^{-6}} & parameter & parameter \\
+$\alpha_1$ (aether) & \ensuremath{-1.600\times10^{-5}} & \ensuremath{-2.000\times10^{-9}} & parameter & parameter \\
+$\alpha_2$ (aether), $|\alpha_2|<4\times10^{-7}$ & \ensuremath{-4.9987\times10^{-10}} & \ensuremath{-2.4997\times10^{-10}} & \textbf{pass} & \textbf{pass} \\
+weak-field $\alpha_1$ (TAL + aether), $|\alpha_1|<10^{-4}$ & \ensuremath{-3.0959\times10^{-5}} & \ensuremath{-1.4961\times10^{-5}} & \textbf{pass} & \textbf{pass} \\
+speed$^2$ spin-0 & 1.00025 & 7999.95 & \textbf{pass} & \textbf{pass} \\
+speed$^2$ spin-1 & 1.25 & 10000 & \textbf{pass} & \textbf{pass} \\
+speed$^2$ spin-2 & 1 & 1 & \textbf{pass} & \textbf{pass} \\
+energy spin-0 & \ensuremath{8.00\times10^{-6}} & \ensuremath{1.00\times10^{-9}} & \textbf{pass} & \textbf{pass} \\
+energy spin-1 & \ensuremath{1.00\times10^{-5}} & \ensuremath{1.00\times10^{-5}} & \textbf{pass} & \textbf{pass} \\
+tilt stability $c_1\ge3.544\times10^{-6}$ & \ensuremath{5.00\times10^{-6}} & \ensuremath{5.00\times10^{-6}} & \textbf{pass} & \textbf{pass} \\
+$G_N/G$ & 1.000002000 & 1.00000000025 & parameter & parameter \\
+$G_{\rm c}/G_N-1$ (BBN, $|\cdot|<1/8$) & \ensuremath{-8.001\times10^{-6}} & \ensuremath{-6.000\times10^{-6}} & \textbf{pass} & \textbf{pass} \\
+$\Lambda_{ae}$ [GeV] & \ensuremath{4.87\times10^{15}} & \ensuremath{5.76\times10^{12}} & parameter & parameter \\
+$\beta$ (graviton loop) & \ensuremath{1.27\times10^{-8}} & \ensuremath{1.77\times10^{-14}} & \textbf{pass} & \textbf{pass} \\
+$c_2$ for luminal spin-0 & \ensuremath{4.000032\times10^{-6}} & \ensuremath{5.000\times10^{-10}} & parameter & parameter \\
+$\mathrm{d}c_2$ & \ensuremath{1.00\times10^{-9}} & \ensuremath{3.9995\times10^{-6}} & parameter & parameter \\
+$\mathrm{d}c_2$ max ($\hat\alpha_2$ / Oost / weak) & \ensuremath{3.203\times10^{-9}} / \ensuremath{2.105\times10^{-7}} / \ensuremath{1.000\times10^{-6}} & unbounded & parameter & parameter \\
+relative $\mathrm{d}c_2$ window & \ensuremath{8.01\times10^{-4}} & unbounded & parameter & parameter \\
+$\max|\alpha_2|$ over any $c_2$ & \ensuremath{2.00\times10^{-6}} & \ensuremath{2.50\times10^{-10}} & parameter & parameter \\
+$k_T^*$ (min, 5 stars), $>1$ & 2.599 & 2.680 & \textbf{pass} & \textbf{pass} \\
+$c_{123}/c_{123}^*$ (SLy 2.0) & 5.03 & 5.03 & \textbf{pass} & \textbf{pass} \\
+$\hat\alpha_1$ J1738+0333 & \ensuremath{-1.64\times10^{-5}}..\ensuremath{-6.76\times10^{-6}} & \ensuremath{-1.28\times10^{-5}}..\ensuremath{-5.54\times10^{-6}} & \textbf{pass} & \textbf{pass} \\
+$\hat\alpha_1$ J1909$-$3744 & \ensuremath{-1.59\times10^{-5}}..\ensuremath{-6.10\times10^{-6}} & \ensuremath{-1.28\times10^{-5}}..\ensuremath{-5.40\times10^{-6}} & \textbf{pass} & \textbf{pass} \\
+$\hat\alpha_2$ Route 1, aether only & \ensuremath{-3.77\times10^{-6}}..\ensuremath{-3.45\times10^{-6}} & \ensuremath{-4.47\times10^{-10}}..\ensuremath{-4.11\times10^{-10}} & \textbf{fail} & \textbf{pass} \\
+$\hat\alpha_2$ Route 1, with TAL & \ensuremath{-3.12\times10^{-6}}..\ensuremath{-2.65\times10^{-6}} & \ensuremath{1.10\times10^{-6}}..\ensuremath{1.78\times10^{-6}} & \textbf{fail} & \textbf{fail} \\
+$\hat\alpha_2^{\rm spin}$ Route 2, aether part (Foutch) & \ensuremath{8.36\times10^{-7}} & \ensuremath{1.05\times10^{-10}} & \textbf{fail} & \textbf{pass} \\
+$\hat\alpha_2^{\rm spin}$ Route 2, TAL kinematic term & \ensuremath{-1.32\times10^{-6}}..\ensuremath{-4.01\times10^{-7}} & \ensuremath{-9.96\times10^{-7}}..\ensuremath{-2.74\times10^{-7}} & open & open \\
+orbital $\hat\alpha_2$ / $1.8\times10^{-4}$ (max) & 0.0209 & 0.0099 & \textbf{pass} & \textbf{pass} \\
+\bottomrule\end{longtable}}
+
+\section{Route 2 extended to TAL}\label{sec:route2}
+\textbf{Definition.} We use Foutch's normalisation $\hat\alpha_2^{\rm spin}\equiv(2/T_{\rm rot})\,\partial L_{\rm PF}/\partial(\hat s\cdot\mathbf v)^2$ with $T_{\rm rot}=\tfrac12I\Omega^2$, which reproduces Shao et al.\ (2013) eq.~(5) in Will's convention. An orientation energy $L(\psi)=-\mathcal K\,\Omega^2w^2\cos^2\psi$ therefore gives $\hat\alpha_2^{\rm spin}=-4\mathcal K/I$.
+
+\textbf{Theorem (first order in the TAL coupling).} Let matter couple to $\tilde g=g+(1-e^{-2\varphi})\,u\otimes u$, and let $q_0$ be the stationary solution at $\varphi=0$ (rotating, boosted GR star with its aether or khronon configuration). Then
+\[\hat\alpha_2^{\rm spin}=\hat\alpha_2^{\rm spin}\big|_{\varphi=0}+\hat\alpha_{2,\rm TAL}^{(1)}+O(\varphi^2),\qquad \hat\alpha_{2,\rm TAL}^{(1)}=\frac2{T_{\rm rot}}\frac{\partial\bar L_{\rm TAL}[q_0]}{\partial(\hat s\cdot\mathbf v)^2},\]
+where $\bar L_{\rm TAL}$ is the time average of the Lagrangian of $S_{\rm TAL}=\int\sqrt{-g}\,\varphi\,[(\varepsilon+P)\gamma_{\rm rel}^2-P]\,d^4x$ and $\gamma_{\rm rel}=-u\cdot v$. In the khronometric case $\hat\alpha_2^{\rm spin}|_{\varphi=0}=\eta F(x,C)+O(\eta^2)$ (Foutch's decoupling theorem); the TAL source on the khronon changes the foliation only at $O(\varphi)$ and the energy of the $\lambda$ sector only at $O(\varphi^2/(\lambda-1))$, so the decoupling survives at first order in $\varphi$.
+
+\textbf{Proof steps} (sympy assertions R1--R8 in \texttt{route2\_tal.py}). R1: the first-order expansion of the matter action in $\delta g=(1-e^{-2\varphi})uu$ is $S_{\rm TAL}$. R2: $\gamma_{\rm rel}=\gamma_a\gamma_u(1-\mathbf a\cdot\mathbf u)$ exactly. R3: a comoving aether gives $\gamma_{\rm rel}=1$, hence no orientation dependence. R4: the first-order change of a stationary action is the perturbation evaluated on the unperturbed solution, so the changes of metric, matter, aether and foliation caused by TAL do not enter at $O(\varphi)$. R5: for the linear scalar sector the change of the on-shell value is $\int\varphi_0\,\delta J$, so $\varphi$ is the static field of the star. R6: the TAL force on the aether vanishes when the aether comoves with the matter. R7: the angular averages $\langle(\mathbf w\cdot\mathbf n)^2(1-(\hat s\cdot\mathbf n)^2)\rangle=\tfrac13-\tfrac{1+2\cos^2\psi}{15}$ and $\langle(\mathbf w\cdot(\hat s\times\mathbf n))^2\rangle=\tfrac13\sin^2\psi$. R8: for the dipole profile $\mathbf a=-[g\,\mathbf w+(f-g)(\mathbf w\cdot\mathbf n)\mathbf n]$ and rigid rotation, the orientation-dependent part of $\gamma_{\rm rel}^2$ at $O(w^2\Omega^2)$ is $-\cos^2\psi\,r^2[\tfrac2{15}(f^2-g^2)+\tfrac13g^2]$.
+
+\textbf{What enters.} At $O(\varphi\,w^2\Omega^2)$, $\hat\alpha^{(1)}_{2,\rm TAL}$ is the sum of three terms. (a) The kinematic term, matter rotating through the static aether profile $(f,g)$ of the boosted star:
+\[\hat\alpha^{(1)}_{2,\rm kin}=-\frac{4}{I}\int_0^R4\pi\,e^{(\nu+\lambda)/2}r^2\,(\varepsilon+P)\,\varphi\,e^{-\nu}\frac{\tilde\Omega^2}{\Omega^2}\,r^2\Big[\tfrac2{15}(f^2-g^2)+\tfrac13g^2\Big]dr,\]
+with $\tilde\Omega=\Omega$ if the aether rests relative to static observers and $\tilde\Omega=\varpi=\Omega-\omega$ if it rests relative to zero-angular-momentum observers; the two choices bracket the rotational response of the aether. (b) The deformation term: the $O(\Omega^2)$ $l=2$ change of $\sqrt{-g}\,\varphi(\varepsilon+P)$ weighted by $(f^2-g^2)$. (c) The aether-response terms: the change of the aether profile at $O(w\Omega)$ and $O(w\Omega^2)$ in the rotating, deformed star. Version 2 computed term (a); version 3 computes (b) and (c) (Section~\ref{sec:v3r2}).
+
+\textbf{Numbers.} Term (a) was evaluated on Hartle--Thorne $O(\Omega)$ stars (frame dragging $\omega$, $I=J/\Omega$) with the $\varphi=0$ aether profiles of both benchmarks, for six EOS at 1.2, 1.4, 1.6 and 2.0 solar masses, 96 cases (Table~\ref{tab:r2}, Fig.~\ref{fig:r2}). Validation: $I$ agrees with the universal fit of Breu \& Rezzolla (2016) within 5.0\,\% and with Lattimer \& Schutz (2005) within 5.0\,\%; a direct three-dimensional quadrature of the exact $\gamma_{\rm rel}^2$ (method 2) agrees with the radial formula (method 1) to \ensuremath{1.8\times10^{-4}} and reproduces the pure $\cos^2\psi$ shape; for Tolman VII stars the ratio to the uniform-aether weak-field value $-2\langle\varphi\rangle$ is 0.99673 (0.001), 0.98694 (0.004), 0.96752 (0.010), 0.90417 (0.030) (ratio, $C$) and extrapolates to 1.0000 for $C\to0$; the GR limit $\varphi\to0$ gives zero. Result: $\hat\alpha^{(1)}_{2,\rm kin}$ from \ensuremath{-1.32\times10^{-6}} to \ensuremath{-4.01\times10^{-7}} (old benchmark) and from \ensuremath{-9.96\times10^{-7}} to \ensuremath{-2.74\times10^{-7}} (proposed benchmark), i.e.\ 171--826 times the bound $1.6\times10^{-9}$.
+{\footnotesize\begin{longtable}{llrrrrrr}
+\caption{Kinematic TAL term of Route 2. st: aether at rest relative to static observers; Z: relative to ZAMOs; $\bar I=I/M^3$.}\label{tab:r2}\\
+\toprule EOS & $M/M_\odot$ & $C$ & $\bar I$ & old, st & old, Z & proposed, st & proposed, Z \\ \midrule\endhead
+SLy & 1.2 & 0.1501 & 14.84 & \ensuremath{-9.44\times10^{-7}} & \ensuremath{-5.72\times10^{-7}} & \ensuremath{-9.24\times10^{-7}} & \ensuremath{-5.58\times10^{-7}} \\
+SLy & 1.4 & 0.1766 & 11.46 & \ensuremath{-1.03\times10^{-6}} & \ensuremath{-5.60\times10^{-7}} & \ensuremath{-9.70\times10^{-7}} & \ensuremath{-5.26\times10^{-7}} \\
+SLy & 1.6 & 0.2046 & 9.11 & \ensuremath{-1.11\times10^{-6}} & \ensuremath{-5.31\times10^{-7}} & \ensuremath{-9.90\times10^{-7}} & \ensuremath{-4.71\times10^{-7}} \\
+SLy & 2.0 & 0.2779 & 5.76 & \ensuremath{-1.32\times10^{-6}} & \ensuremath{-4.01\times10^{-7}} & \ensuremath{-9.04\times10^{-7}} & \ensuremath{-2.74\times10^{-7}} \\
+APR4 & 1.2 & 0.1562 & 13.98 & \ensuremath{-9.66\times10^{-7}} & \ensuremath{-5.70\times10^{-7}} & \ensuremath{-9.39\times10^{-7}} & \ensuremath{-5.53\times10^{-7}} \\
+APR4 & 1.4 & 0.1826 & 10.97 & \ensuremath{-1.05\times10^{-6}} & \ensuremath{-5.54\times10^{-7}} & \ensuremath{-9.80\times10^{-7}} & \ensuremath{-5.16\times10^{-7}} \\
+APR4 & 1.6 & 0.2098 & 8.88 & \ensuremath{-1.13\times10^{-6}} & \ensuremath{-5.24\times10^{-7}} & \ensuremath{-9.96\times10^{-7}} & \ensuremath{-4.62\times10^{-7}} \\
+APR4 & 2.0 & 0.2718 & 6.09 & \ensuremath{-1.30\times10^{-6}} & \ensuremath{-4.19\times10^{-7}} & \ensuremath{-9.40\times10^{-7}} & \ensuremath{-3.02\times10^{-7}} \\
+T1 & 1.2 & 0.1493 & 14.85 & \ensuremath{-9.44\times10^{-7}} & \ensuremath{-5.72\times10^{-7}} & \ensuremath{-9.23\times10^{-7}} & \ensuremath{-5.58\times10^{-7}} \\
+T1 & 1.4 & 0.1759 & 11.47 & \ensuremath{-1.03\times10^{-6}} & \ensuremath{-5.60\times10^{-7}} & \ensuremath{-9.69\times10^{-7}} & \ensuremath{-5.26\times10^{-7}} \\
+T1 & 1.6 & 0.2041 & 9.10 & \ensuremath{-1.11\times10^{-6}} & \ensuremath{-5.31\times10^{-7}} & \ensuremath{-9.90\times10^{-7}} & \ensuremath{-4.71\times10^{-7}} \\
+T1 & 2.0 & 0.2772 & 5.77 & \ensuremath{-1.32\times10^{-6}} & \ensuremath{-4.02\times10^{-7}} & \ensuremath{-9.05\times10^{-7}} & \ensuremath{-2.75\times10^{-7}} \\
+T2 & 1.2 & 0.1396 & 17.02 & \ensuremath{-9.05\times10^{-7}} & \ensuremath{-5.71\times10^{-7}} & \ensuremath{-8.98\times10^{-7}} & \ensuremath{-5.66\times10^{-7}} \\
+T2 & 1.4 & 0.1621 & 13.47 & \ensuremath{-9.81\times10^{-7}} & \ensuremath{-5.68\times10^{-7}} & \ensuremath{-9.49\times10^{-7}} & \ensuremath{-5.48\times10^{-7}} \\
+T2 & 1.6 & 0.1847 & 10.98 & \ensuremath{-1.05\times10^{-6}} & \ensuremath{-5.53\times10^{-7}} & \ensuremath{-9.82\times10^{-7}} & \ensuremath{-5.16\times10^{-7}} \\
+T2 & 2.0 & 0.2319 & 7.77 & \ensuremath{-1.18\times10^{-6}} & \ensuremath{-4.95\times10^{-7}} & \ensuremath{-9.95\times10^{-7}} & \ensuremath{-4.15\times10^{-7}} \\
+MPA1 & 1.2 & 0.1432 & 16.46 & \ensuremath{-9.15\times10^{-7}} & \ensuremath{-5.71\times10^{-7}} & \ensuremath{-9.06\times10^{-7}} & \ensuremath{-5.64\times10^{-7}} \\
+MPA1 & 1.4 & 0.1663 & 13.00 & \ensuremath{-9.92\times10^{-7}} & \ensuremath{-5.66\times10^{-7}} & \ensuremath{-9.55\times10^{-7}} & \ensuremath{-5.44\times10^{-7}} \\
+MPA1 & 1.6 & 0.1895 & 10.59 & \ensuremath{-1.06\times10^{-6}} & \ensuremath{-5.50\times10^{-7}} & \ensuremath{-9.86\times10^{-7}} & \ensuremath{-5.08\times10^{-7}} \\
+MPA1 & 2.0 & 0.2383 & 7.47 & \ensuremath{-1.20\times10^{-6}} & \ensuremath{-4.85\times10^{-7}} & \ensuremath{-9.91\times10^{-7}} & \ensuremath{-3.99\times10^{-7}} \\
+H4 & 1.2 & 0.1262 & 19.72 & \ensuremath{-8.55\times10^{-7}} & \ensuremath{-5.68\times10^{-7}} & \ensuremath{-8.57\times10^{-7}} & \ensuremath{-5.68\times10^{-7}} \\
+H4 & 1.4 & 0.1482 & 15.19 & \ensuremath{-9.35\times10^{-7}} & \ensuremath{-5.73\times10^{-7}} & \ensuremath{-9.17\times10^{-7}} & \ensuremath{-5.60\times10^{-7}} \\
+H4 & 1.6 & 0.1719 & 11.89 & \ensuremath{-1.01\times10^{-6}} & \ensuremath{-5.65\times10^{-7}} & \ensuremath{-9.60\times10^{-7}} & \ensuremath{-5.33\times10^{-7}} \\
+H4 & 2.0 & 0.2424 & 6.72 & \ensuremath{-1.22\times10^{-6}} & \ensuremath{-4.69\times10^{-7}} & \ensuremath{-9.43\times10^{-7}} & \ensuremath{-3.62\times10^{-7}} \\
+\bottomrule\end{longtable}}
+\begin{figure}[h]\centering\includegraphics[width=0.78\linewidth]{fig9_route2_tal_EN.png}
+\caption{Kinematic TAL term of Route 2 against compactness for both benchmarks (filled: static observers, open: ZAMOs), the bound and the Foutch aether part at the old benchmark.}\label{fig:r2}\end{figure}
+
+\textbf{Comparison with Foutch's $F$.} The first-order TAL term does not contain the aether part $\eta F$, and our aether has $c_1\ge3.544\times10^{-6}$. Foutch's $F$ is khronometric (hypersurface-orthogonal aether, no $c_1$ sector), and the limit $c_1\to0$ is not available here because it violates the tilt row and the spin-1 speed condition. A direct comparison with his $F$ table therefore cannot be made with the quantities computed here; the aether part of Route 2 is taken from his table (Section~\ref{sec:a2}).
+
+\textbf{Verdict for the row \texttt{a2hat\_spin\_route2\_TAL}:} open in version 2; computed in version 3, where terms (b) and (c) are added and the row \textbf{fails} (Section~\ref{sec:v3r2}). The aether-only Route 2 is also computed there for full Einstein-aether, which answers the comparison with Foutch's khronometric $F$.
+
+\textbf{Novelty.} To our knowledge no published work treats the strong-field spin-precession $\hat\alpha_2$ with matter coupled to a disformal aether metric; the searches of Section~\ref{sec:novelty} (including the khronometric queries) found none.
+\FloatBarrier
+
+\section{The strong-field $\hat\alpha_1$ rows}
+With the computed $\sigma$ and $\sigma'$ (and white-dwarf sensitivities from the off-shell gate), $\hat\alpha_1$ for PSR J1738+0333 lies in $[\ensuremath{-1.64\times10^{-5}},\,\ensuremath{-6.76\times10^{-6}}]$ (bound $[\ensuremath{-3.5\times10^{-5}},\,\ensuremath{3.3\times10^{-5}}]$) and for PSR J1909$-$3744 in $[\ensuremath{-1.59\times10^{-5}},\,\ensuremath{-6.10\times10^{-6}}]$ (bound $[\ensuremath{-2.1\times10^{-5}},\,\ensuremath{2.1\times10^{-5}}]$) for all six EOS and both variants. \textbf{Status: pass.}
+
+\section{Graviton-loop $\beta$ with the Einstein-aether EFT cutoff}
+The micro-action package found $\beta_{\rm grav}=k_{\rm mix}(\Lambda/M_P)^2/(16\pi^2)=\ensuremath{3.17\times10^{-3}}$ for a hard cutoff at the reduced Planck mass $M_P=\ensuremath{2.43532\times10^{18}}$~GeV ($k_{\rm mix}=0.5$), above the MICROSCOPE bound $|\beta|\le\ensuremath{9.669\times10^{-7}}$, and below it for $\Lambda<\ensuremath{4.26\times10^{16}}$~GeV. Einstein-aether theory is an effective theory with a strong-coupling scale far below $M_P$. In the khronometric language (Jacobson 2010: $\alpha=c_{14}/(1-c_{13})$, $\lambda-1=(c_2+c_{13})/(1-c_{13})$), Blas, Pujol\`as \& Sibiryakov (2011) define $M_\alpha^2=\alpha M_P^2$, $M_\lambda^2=(\lambda-1)M_P^2$ (their Eq.~13) and find the cutoffs $\Lambda_p=\min\{M_\alpha^{-1/2}M_\lambda^{3/2},M_\alpha^{3/2}M_\lambda^{-1/2}\}$ and $\Lambda_\omega=\min\{(M_\alpha M_\lambda)^{1/2},M_\alpha^{-3/2}M_\lambda^{5/2}\}$ (Eqs.~71, 72), both about $M_\alpha$ when $M_\alpha\simeq M_\lambda$; for the vector sector Withers (2009) writes $c_i=(v/M)^2\tilde c_i$, giving $\Lambda_v=\sqrt{c_1}M_P$. For the benchmark: $M_\alpha=\ensuremath{4.87\times10^{15}}$, $M_\lambda=\ensuremath{4.87\times10^{15}}$, $\Lambda_p=\ensuremath{4.87\times10^{15}}$, $\Lambda_\omega=\ensuremath{4.87\times10^{15}}$, $\Lambda_v=\ensuremath{5.45\times10^{15}}$~GeV, so $\Lambda_{ae}=\ensuremath{4.87\times10^{15}}$~GeV and
+\begin{equation}
+\beta_{\rm grav}(\Lambda_{ae})=\frac{k_{\rm mix}\,c_{14}}{16\pi^2}=\ensuremath{1.27\times10^{-8}},\qquad \text{margin } 76.
+\end{equation}
+The row passes for $c_{14}<\ensuremath{3.05\times10^{-4}}$, so for the whole observationally allowed range $c_{14}\le\ensuremath{2.5\times10^{-5}}$ (Oost et al.\ 2018); a scan over $c_{14}$ and $c_1/c_{14}=1$, 1.5, 5 gives at most $\beta=\ensuremath{7.92\times10^{-8}}$ (Fig.~\ref{fig:eft}). Aether loops at $\Lambda_{ae}$ give $\beta\approx\ensuremath{2.0\times10^{-15}}$ and the $\varphi$ loops with $\alpha_Y$ give $\ensuremath{5.9\times10^{-9}}$ even at $M_P$. \textbf{Status: pass under these EFT cutoff and UV assumptions (A10--A12)}: the estimated contribution is below the MICROSCOPE bound; it is an estimate by naive dimensional analysis, not a renormalised loop amplitude (Section~\ref{sec:v3beta}) (Section~\ref{sec:ass}); it would be overturned by a UV completion that contributes above $\Lambda_{ae}$ without respecting the matter metric $\tilde g$.
+\begin{figure}[h]\centering\includegraphics[width=0.8\linewidth]{fig4_eft_cutoff_EN.png}
+\caption{$\beta_{\rm grav}$ with a hard cutoff at $\Lambda_{ae}$ across the allowed $c_{14}$ range.}\label{fig:eft}\end{figure}
+\FloatBarrier
+
+\section{Version 3: response to the external review, the computed Route 2, and the rescue study}\label{sec:v3}
+Version 3 answers an external review of version 2, computes the two Route 2 terms that version 2 left out, adds the scalar boost response to $\sigma'$, replaces the unconverged aether-only $\sigma$, $\sigma'$ at the proposed benchmark, and includes the rescue-mechanism study. Versions 1 and 2 of the same date are unchanged. Where this section contradicts an earlier section, this section holds (list in Section~\ref{sec:v3super}).
+
+\subsection{Review points and where they are answered}\label{sec:v3rev}
+\begin{description}\setlength\itemsep{2pt}
+\item[R1, scalar boost response.] Computed (Section~\ref{sec:v3sc}). The boost changes the TAL source and therefore $\varphi$; this adds $\Delta\sigma'$ from \ensuremath{-1.02\times10^{-6}} to \ensuremath{-6.23\times10^{-7}} (proposed benchmark) and from \ensuremath{-1.43\times10^{-6}} to \ensuremath{-9.70\times10^{-7}} (old benchmark). The sign is negative and the size is comparable to the coupled $\sigma'$ itself. The weak-field relation $\sigma'_T=-\sigma_T$ of version 2 becomes $\sigma'_T=-3\sigma_T$ for a uniform aether.
+\item[R2, \texttt{stab.py} unit test.] Root cause found (Section~\ref{sec:v3stab}). At $c_{14}/c_1=10^{-4}$ the aether-only energy is a near-cancellation, and the direct FEM converges slowly, so the stored version 2 values were not converged; they are not a conditioning failure. They are replaced by the $c_{14}\to0$ constrained-flow limit and a well-conditioned FEM extrapolation. The test now compares like with like at a tolerance of $10^{-5}$, derived from the scaled condition number, and passes.
+\item[R3, Route 1 and A6.] Route 1 is now reported as a model-internal tension indicator, not an observational exclusion (Section~\ref{sec:v3r1}). Against the orbital bound $1.8\times10^{-4}$ (Shao \& Wex 2012, checked in the arXiv:1209.4503 abstract) the largest ratio is 0.0232. Only the computed Route 2 sum (a)+(b)+(c) is compared with $1.6\times10^{-9}$ (checked in the arXiv:1307.2552 abstract). The transfer of Foutch's khronometric result to Einstein-aether is answered by computing the aether-only Route 2 directly, with the $c_1$ sector included.
+\item[R4, stability wording.] Now reads ``static $\ell=1$ negative mode with outer Dirichlet condition, conditional''. A growth-rate estimate is computed (Section~\ref{sec:v3grow}).
+\item[R5, graviton-loop row.] Reworded (Section~\ref{sec:v3beta}).
+\item[Row \texttt{a2hat\_spin\_route2\_TAL}.] Computed (Section~\ref{sec:v3r2}). \textbf{Verdict: fail.}
+\end{description}
+
+\subsection{Route 2 computed: terms (a), (b), (c) and their sum}\label{sec:v3r2}
+\textbf{Observable.} We use Foutch's definition (Section~\ref{sec:route2}), $\hat\alpha_2^{\rm spin}=4[L(\psi=0)-L(\psi=\pi/2)]/(I\Omega^2w^2)$, where $L$ is the body Lagrangian (TAL action density minus $\ell_{ae}/16\pi$ plus the on-shell scalar part) of a star rotating with angular velocity $\Omega$ and moving with velocity $w$ through the aether; $\psi$ is the angle between spin and velocity.
+
+\textbf{Method} (\texttt{route2\_full/r2main.py}, driver \texttt{r2run.py}). $L$ is evaluated pointwise in three dimensions ($r$: Gauss panels refined towards the crust; $\theta,\phi$: Gauss and uniform nodes) with the exact nonlinear densities (sympy for the aether, explicit $\gamma_{\rm rel}$ for TAL). The $w^2\Omega^2$ coefficient comes from four-point Richardson extrapolation in $w^2$ and $\Omega^2$. By the two-parameter $2n+1$ rule, with time-reversal symmetry (the spatial aether velocity has no even powers of $w\Omega$), this coefficient needs only the fields at orders $(1,0)$, $(0,1)$, $(1,1)$ and $(0,2)$ in $(w,\Omega)$:
+\begin{itemize}\setlength\itemsep{0pt}
+\item $(1,0)$: the dipole aether profile $f,g$;
+\item $(0,1)$: fluid rotation, frame dragging $\omega$, and the aether rotation $a=\Omega_{ae}/\Omega$;
+\item $(1,1)$: the $l=1$ scalar $\varphi_{11}$;
+\item $(0,2)$: the $l=2$ Hartle--Thorne metric functions $h_2,k_2,m_2$, the fluid perturbation $p_2$, and the scalar $\varphi_{02}$.
+\end{itemize}
+The $l=0$ parts at order $(0,2)$ are isotropic in $\psi$ and drop out. Metric and fluid responses to the aether and scalar enter at second order in the small couplings and are omitted (A20). The Hartle--Thorne $O(\Omega^2)$ equations were derived from the Einstein tensor with sympy (\texttt{ht\_sym.py}, \texttt{ht.py}).
+
+\textbf{Terms.}
+\begin{itemize}\setlength\itemsep{0pt}
+\item (a) The kinematic TAL term on the $\varphi=0$ dipole profile, as in version 2, now with frame dragging.
+\item (b) The change when the $l=2$ deformation is switched on, in the TAL density and in the aether density.
+\item (c) Everything else at the same order: the coupled dipole profile instead of the $\varphi=0$ profile, the aether Lagrangian at $O(w^2\Omega^2)$, and the $\varphi_{11}$ term.
+\end{itemize}
+
+\textbf{Aether rotation.} The physical state is \emph{self}: $a(r)$ is solved from the coupled action, so the $2n+1$ rule applies. The variants \emph{static} (aether at rest relative to static observers) and \emph{ZAMO} (aether co-rotating with frame dragging) impose $a$ instead of solving for it. They are not stationary points, so their values depend on the parametrisation. They are reported only to show the spread. The solved rotation is $a\approx0.184$--$0.318$ at the centre and $0.065$--$0.202$ at the surface; the frame dragging there is $\bar\omega/\Omega=0.078$--$0.244$.
+
+\textbf{First order in $x$ versus coupled.} At first order in the TAL coupling (Section~\ref{sec:route2}), the result is the aether-only Route 2 plus the TAL action and on-shell scalar evaluated on the $\varphi=0$ aether solution (\texttt{r2first.py}). Because $x/c_i$ is of order one at the benchmarks, the coupled (non-perturbative in $x/c_i$) sum is also given. Both are compared with the bound.
+
+\textbf{Validation.}
+\begin{itemize}\setlength\itemsep{0pt}
+\item HT: the exterior constant of Hartle's solution is constant to \ensuremath{2.2\times10^{-8}}, and $\bar I(\bar Q)$ agrees with the Yagi--Yunes (2013) fit to \ensuremath{1.0\times10^{-2}}, within the fit's quoted accuracy of about 1\,\% (Table~\ref{tab:v3ht}).
+\item V1: with frame dragging switched off, the 3D code reproduces the version 2 radial static result to \ensuremath{9.4\times10^{-6}}. The ZAMO variant differs by $-16 and -90$\,\%, as expected for an imposed, non-stationary $a$.
+\item V2: the $l=2$ TAL term agrees between the 3D and radial quadratures: \ensuremath{1.00390\times10^{-6}} against \ensuremath{1.00539\times10^{-6}} (\ensuremath{1.5\times10^{-3}}).
+\item V3: the $\varphi_{11}$ source agrees between the analytic and numerical forms to \ensuremath{1.9\times10^{-7}}.
+\item V4: halved Richardson steps, finer grids and a 2.5 times larger outer radius change the SLy 1.4 total ($\ensuremath{9.5177\times10^{-7}}$) by at most \ensuremath{2.8\times10^{-3}}.
+\item V5: weak-field limit. For SLy stars with $C=0.099, 0.124, 0.177$ the total divided by $C$ is \ensuremath{6.64\times10^{-6}}, \ensuremath{6.21\times10^{-6}}, \ensuremath{5.39\times10^{-6}}; it tends to a finite limit as $C\to0$, as the $O(C)$ counting requires.
+\item GR limit: the TAL terms vanish for $\varphi\to0$ by construction, and the aether-only part is computed separately.
+\end{itemize}
+
+\textbf{Results} (Table~\ref{tab:v3r2}, Fig.~\ref{fig:v3r2}). At the proposed aether benchmark, self-consistent aether rotation:
+\begin{itemize}\setlength\itemsep{0pt}
+\item (a): \ensuremath{-6.10\times10^{-7}} to \ensuremath{-4.12\times10^{-7}};
+\item (b): \ensuremath{1.17\times10^{-6}} to \ensuremath{1.66\times10^{-6}} (TAL part \ensuremath{8.66\times10^{-7}} to \ensuremath{1.04\times10^{-6}}, aether part \ensuremath{2.85\times10^{-7}} to \ensuremath{6.76\times10^{-7}});
+\item (c): \ensuremath{-1.62\times10^{-7}} to \ensuremath{2.02\times10^{-7}};
+\item total: \ensuremath{7.76\times10^{-7}} to \ensuremath{1.05\times10^{-6}}, which is 485--656 times the bound;
+\item first order in $x$: \ensuremath{-1.72\times10^{-7}} to \ensuremath{5.04\times10^{-8}} (2--108 times).
+\end{itemize}
+At the old benchmark:
+\begin{itemize}\setlength\itemsep{0pt}
+\item total: \ensuremath{-3.15\times10^{-6}} to \ensuremath{-1.69\times10^{-6}} (1055--1971 times);
+\item first order in $x$: \ensuremath{-1.86\times10^{-6}} to \ensuremath{-1.66\times10^{-6}} (1040--1164 times).
+\end{itemize}
+Example, SLy 1.4 at the proposed benchmark: (a) \ensuremath{-5.97\times10^{-7}}, (b) \ensuremath{1.65\times10^{-6}}, (c) \ensuremath{-1.01\times10^{-7}}, total \ensuremath{9.52\times10^{-7}}, first order \ensuremath{-1.01\times10^{-7}}. Terms (b) and (c) do not cancel (a); at the proposed benchmark (b) is the largest term, with the opposite sign to (a). The imposed variants give totals from \ensuremath{1.36\times10^{-6}} to \ensuremath{1.81\times10^{-6}} (static) and from \ensuremath{3.93\times10^{-7}} to \ensuremath{5.75\times10^{-7}} (ZAMO) at the proposed benchmark, all far above the bound as well.
+
+\textbf{Aether-only Route 2 in Einstein-aether (transfer of Foutch's result).} With TAL switched off, the same machinery gives the aether-only Route 2 with the $c_1$ sector:
+\begin{itemize}\setlength\itemsep{0pt}
+\item proposed benchmark: \ensuremath{1.36\times10^{-11}} to \ensuremath{5.79\times10^{-10}} (at most 0.36 times the bound): \textbf{pass};
+\item old benchmark: \ensuremath{-1.31\times10^{-6}} to \ensuremath{-9.02\times10^{-7}} (820 times the bound): \textbf{fail}.
+\end{itemize}
+At the old benchmark this is of the same sign and order as Foutch's khronometric $\eta F$ ($-8.4\times10^{-7}$ to $-7.7\times10^{-7}$). The khronometric pattern therefore carries over to Einstein-aether at the level relevant for the verdicts; the difference of order tens of per cent is expected from the $c_1$ sector and the EOS.
+
+\textbf{Verdict for \texttt{a2hat\_spin\_route2\_TAL}: fail.} The coupled computation is the applicable one: $x/c_i$ is of order one at both benchmarks, and the difference between the coupled and the first-order sums (up to \ensuremath{1.3\times10^{-6}}) exceeds the first-order sum itself. In all 48 cases (6 EOS $\times$ 4 masses $\times$ 2 benchmarks) the self-consistent sum (a)+(b)+(c) is 485 to 1971 times the solitary-pulsar bound $1.6\times10^{-9}$, with one sign per benchmark, so there is no mass at which it vanishes; the imposed static and ZAMO variants behave the same way. The strictly first-order sum exceeds the bound at every grid point (2 to 1164 times). At the proposed benchmark, however, it changes sign between 1.6 and 2.0 solar masses for 4 of 6 EOS (zero at 1.80--1.99 solar masses), and there it would pass within about $\pm0.007$ solar masses of the zero. The masses of the two solitary pulsars behind the bound are not measured. This narrow window belongs to an approximation that does not apply at the benchmark, and it is recorded as such. The pure TAL coupling at the benchmark $x$ is therefore excluded by the spin-precession test, under assumptions A16 and A19--A22 (Section~\ref{sec:ass}). The aether sector alone passes at the proposed benchmark.
+{\scriptsize\setlength{\tabcolsep}{2.5pt}\begin{longtable}{llrrrrrrrrr}
+\caption{Route 2 terms and sums ($\hat\alpha_2^{\rm spin}$). Upper block: proposed aether benchmark; lower block: old benchmark. (a), (b), (c), total: self-consistent aether rotation; st, Z: imposed static or ZAMO aether rotation (parametrisation-dependent); 1st: first order in $x$; ae: aether only.}\label{tab:v3r2}\\
+\toprule EOS & $M$ & $C$ & (a) & (b) & (c) & total & total st & total Z & total 1st & ae only \\ \midrule\endhead
+APR4 & 1.2 & 0.156 & \ensuremath{-6.08\times10^{-7}} & \ensuremath{1.64\times10^{-6}} & \ensuremath{-1.32\times10^{-7}} & \ensuremath{8.96\times10^{-7}} & \ensuremath{1.77\times10^{-6}} & \ensuremath{5.65\times10^{-7}} & \ensuremath{-1.30\times10^{-7}} & \ensuremath{2.7\times10^{-10}}\\
+APR4 & 1.4 & 0.183 & \ensuremath{-5.92\times10^{-7}} & \ensuremath{1.66\times10^{-6}} & \ensuremath{-9.09\times10^{-8}} & \ensuremath{9.76\times10^{-7}} & \ensuremath{1.80\times10^{-6}} & \ensuremath{5.75\times10^{-7}} & \ensuremath{-8.74\times10^{-8}} & \ensuremath{2.5\times10^{-10}}\\
+APR4 & 1.6 & 0.210 & \ensuremath{-5.60\times10^{-7}} & \ensuremath{1.62\times10^{-6}} & \ensuremath{-3.11\times10^{-8}} & \ensuremath{1.02\times10^{-6}} & \ensuremath{1.77\times10^{-6}} & \ensuremath{5.57\times10^{-7}} & \ensuremath{-4.56\times10^{-8}} & \ensuremath{2.0\times10^{-10}}\\
+APR4 & 2.0 & 0.272 & \ensuremath{-4.40\times10^{-7}} & \ensuremath{1.28\times10^{-6}} & \ensuremath{1.67\times10^{-7}} & \ensuremath{1.01\times10^{-6}} & \ensuremath{1.49\times10^{-6}} & \ensuremath{4.38\times10^{-7}} & \ensuremath{4.36\times10^{-8}} & \ensuremath{4.8\times10^{-11}}\\
+H4 & 1.2 & 0.126 & \ensuremath{-6.03\times10^{-7}} & \ensuremath{1.54\times10^{-6}} & \ensuremath{-1.62\times10^{-7}} & \ensuremath{7.76\times10^{-7}} & \ensuremath{1.66\times10^{-6}} & \ensuremath{5.28\times10^{-7}} & \ensuremath{-1.72\times10^{-7}} & \ensuremath{4.9\times10^{-10}}\\
+H4 & 1.4 & 0.148 & \ensuremath{-6.10\times10^{-7}} & \ensuremath{1.61\times10^{-6}} & \ensuremath{-1.42\times10^{-7}} & \ensuremath{8.63\times10^{-7}} & \ensuremath{1.73\times10^{-6}} & \ensuremath{5.57\times10^{-7}} & \ensuremath{-1.44\times10^{-7}} & \ensuremath{4.8\times10^{-10}}\\
+H4 & 1.6 & 0.172 & \ensuremath{-6.00\times10^{-7}} & \ensuremath{1.64\times10^{-6}} & \ensuremath{-1.09\times10^{-7}} & \ensuremath{9.35\times10^{-7}} & \ensuremath{1.75\times10^{-6}} & \ensuremath{5.67\times10^{-7}} & \ensuremath{-1.10\times10^{-7}} & \ensuremath{4.7\times10^{-10}}\\
+H4 & 2.0 & 0.242 & \ensuremath{-4.82\times10^{-7}} & \ensuremath{1.38\times10^{-6}} & \ensuremath{8.48\times10^{-8}} & \ensuremath{9.79\times10^{-7}} & \ensuremath{1.47\times10^{-6}} & \ensuremath{4.59\times10^{-7}} & \ensuremath{3.81\times10^{-9}} & \ensuremath{2.0\times10^{-10}}\\
+MPA1 & 1.2 & 0.143 & \ensuremath{-6.10\times10^{-7}} & \ensuremath{1.60\times10^{-6}} & \ensuremath{-1.50\times10^{-7}} & \ensuremath{8.42\times10^{-7}} & \ensuremath{1.74\times10^{-6}} & \ensuremath{5.50\times10^{-7}} & \ensuremath{-1.51\times10^{-7}} & \ensuremath{5.4\times10^{-10}}\\
+MPA1 & 1.4 & 0.166 & \ensuremath{-6.06\times10^{-7}} & \ensuremath{1.65\times10^{-6}} & \ensuremath{-1.22\times10^{-7}} & \ensuremath{9.22\times10^{-7}} & \ensuremath{1.80\times10^{-6}} & \ensuremath{5.69\times10^{-7}} & \ensuremath{-1.18\times10^{-7}} & \ensuremath{5.2\times10^{-10}}\\
+MPA1 & 1.6 & 0.190 & \ensuremath{-5.88\times10^{-7}} & \ensuremath{1.65\times10^{-6}} & \ensuremath{-8.23\times10^{-8}} & \ensuremath{9.84\times10^{-7}} & \ensuremath{1.80\times10^{-6}} & \ensuremath{5.71\times10^{-7}} & \ensuremath{-8.26\times10^{-8}} & \ensuremath{4.8\times10^{-10}}\\
+MPA1 & 2.0 & 0.238 & \ensuremath{-5.17\times10^{-7}} & \ensuremath{1.52\times10^{-6}} & \ensuremath{4.30\times10^{-8}} & \ensuremath{1.05\times10^{-6}} & \ensuremath{1.70\times10^{-6}} & \ensuremath{5.25\times10^{-7}} & \ensuremath{-3.69\times10^{-9}} & \ensuremath{3.2\times10^{-10}}\\
+SLy & 1.2 & 0.150 & \ensuremath{-6.10\times10^{-7}} & \ensuremath{1.62\times10^{-6}} & \ensuremath{-1.40\times10^{-7}} & \ensuremath{8.72\times10^{-7}} & \ensuremath{1.75\times10^{-6}} & \ensuremath{5.58\times10^{-7}} & \ensuremath{-1.40\times10^{-7}} & \ensuremath{3.8\times10^{-10}}\\
+SLy & 1.4 & 0.177 & \ensuremath{-5.97\times10^{-7}} & \ensuremath{1.65\times10^{-6}} & \ensuremath{-1.01\times10^{-7}} & \ensuremath{9.52\times10^{-7}} & \ensuremath{1.78\times10^{-6}} & \ensuremath{5.68\times10^{-7}} & \ensuremath{-1.01\times10^{-7}} & \ensuremath{3.2\times10^{-10}}\\
+SLy & 1.6 & 0.205 & \ensuremath{-5.65\times10^{-7}} & \ensuremath{1.62\times10^{-6}} & \ensuremath{-4.16\times10^{-8}} & \ensuremath{1.01\times10^{-6}} & \ensuremath{1.75\times10^{-6}} & \ensuremath{5.59\times10^{-7}} & \ensuremath{-5.34\times10^{-8}} & \ensuremath{2.2\times10^{-10}}\\
+SLy & 2.0 & 0.278 & \ensuremath{-4.12\times10^{-7}} & \ensuremath{1.17\times10^{-6}} & \ensuremath{2.02\times10^{-7}} & \ensuremath{9.59\times10^{-7}} & \ensuremath{1.36\times10^{-6}} & \ensuremath{3.94\times10^{-7}} & \ensuremath{5.04\times10^{-8}} & \ensuremath{1.7\times10^{-11}}\\
+T1 & 1.2 & 0.149 & \ensuremath{-6.10\times10^{-7}} & \ensuremath{1.62\times10^{-6}} & \ensuremath{-1.39\times10^{-7}} & \ensuremath{8.73\times10^{-7}} & \ensuremath{1.75\times10^{-6}} & \ensuremath{5.59\times10^{-7}} & \ensuremath{-1.40\times10^{-7}} & \ensuremath{3.9\times10^{-10}}\\
+T1 & 1.4 & 0.176 & \ensuremath{-5.97\times10^{-7}} & \ensuremath{1.65\times10^{-6}} & \ensuremath{-1.01\times10^{-7}} & \ensuremath{9.55\times10^{-7}} & \ensuremath{1.78\times10^{-6}} & \ensuremath{5.71\times10^{-7}} & \ensuremath{-9.90\times10^{-8}} & \ensuremath{3.2\times10^{-10}}\\
+T1 & 1.6 & 0.204 & \ensuremath{-5.65\times10^{-7}} & \ensuremath{1.62\times10^{-6}} & \ensuremath{-4.15\times10^{-8}} & \ensuremath{1.01\times10^{-6}} & \ensuremath{1.75\times10^{-6}} & \ensuremath{5.60\times10^{-7}} & \ensuremath{-5.21\times10^{-8}} & \ensuremath{2.2\times10^{-10}}\\
+T1 & 2.0 & 0.277 & \ensuremath{-4.13\times10^{-7}} & \ensuremath{1.17\times10^{-6}} & \ensuremath{2.01\times10^{-7}} & \ensuremath{9.59\times10^{-7}} & \ensuremath{1.36\times10^{-6}} & \ensuremath{3.93\times10^{-7}} & \ensuremath{4.96\times10^{-8}} & \ensuremath{1.4\times10^{-11}}\\
+T2 & 1.2 & 0.140 & \ensuremath{-6.09\times10^{-7}} & \ensuremath{1.59\times10^{-6}} & \ensuremath{-1.53\times10^{-7}} & \ensuremath{8.27\times10^{-7}} & \ensuremath{1.73\times10^{-6}} & \ensuremath{5.42\times10^{-7}} & \ensuremath{-1.58\times10^{-7}} & \ensuremath{5.8\times10^{-10}}\\
+T2 & 1.4 & 0.162 & \ensuremath{-6.07\times10^{-7}} & \ensuremath{1.64\times10^{-6}} & \ensuremath{-1.27\times10^{-7}} & \ensuremath{9.09\times10^{-7}} & \ensuremath{1.79\times10^{-6}} & \ensuremath{5.65\times10^{-7}} & \ensuremath{-1.25\times10^{-7}} & \ensuremath{5.7\times10^{-10}}\\
+T2 & 1.6 & 0.185 & \ensuremath{-5.92\times10^{-7}} & \ensuremath{1.66\times10^{-6}} & \ensuremath{-9.03\times10^{-8}} & \ensuremath{9.76\times10^{-7}} & \ensuremath{1.81\times10^{-6}} & \ensuremath{5.73\times10^{-7}} & \ensuremath{-8.84\times10^{-8}} & \ensuremath{5.4\times10^{-10}}\\
+T2 & 2.0 & 0.232 & \ensuremath{-5.28\times10^{-7}} & \ensuremath{1.55\times10^{-6}} & \ensuremath{2.39\times10^{-8}} & \ensuremath{1.05\times10^{-6}} & \ensuremath{1.72\times10^{-6}} & \ensuremath{5.35\times10^{-7}} & \ensuremath{-1.28\times10^{-8}} & \ensuremath{4.1\times10^{-10}}\\
+\midrule
+APR4 & 1.2 & 0.156 & \ensuremath{-6.52\times10^{-7}} & \ensuremath{1.18\times10^{-7}} & \ensuremath{-1.35\times10^{-6}} & \ensuremath{-1.89\times10^{-6}} & \ensuremath{-1.38\times10^{-6}} & \ensuremath{-2.33\times10^{-6}} & \ensuremath{-1.76\times10^{-6}} & \ensuremath{-1.0\times10^{-6}}\\
+APR4 & 1.4 & 0.183 & \ensuremath{-6.72\times10^{-7}} & \ensuremath{1.48\times10^{-7}} & \ensuremath{-1.53\times10^{-6}} & \ensuremath{-2.05\times10^{-6}} & \ensuremath{-1.64\times10^{-6}} & \ensuremath{-2.63\times10^{-6}} & \ensuremath{-1.81\times10^{-6}} & \ensuremath{-1.1\times10^{-6}}\\
+APR4 & 1.6 & 0.210 & \ensuremath{-6.87\times10^{-7}} & \ensuremath{1.68\times10^{-7}} & \ensuremath{-1.73\times10^{-6}} & \ensuremath{-2.25\times10^{-6}} & \ensuremath{-1.97\times10^{-6}} & \ensuremath{-2.97\times10^{-6}} & \ensuremath{-1.83\times10^{-6}} & \ensuremath{-1.1\times10^{-6}}\\
+APR4 & 2.0 & 0.272 & \ensuremath{-7.25\times10^{-7}} & \ensuremath{1.59\times10^{-7}} & \ensuremath{-2.39\times10^{-6}} & \ensuremath{-2.95\times10^{-6}} & \ensuremath{-3.23\times10^{-6}} & \ensuremath{-4.16\times10^{-6}} & \ensuremath{-1.86\times10^{-6}} & \ensuremath{-1.3\times10^{-6}}\\
+H4 & 1.2 & 0.126 & \ensuremath{-6.17\times10^{-7}} & \ensuremath{7.94\times10^{-8}} & \ensuremath{-1.15\times10^{-6}} & \ensuremath{-1.69\times10^{-6}} & \ensuremath{-1.13\times10^{-6}} & \ensuremath{-2.01\times10^{-6}} & \ensuremath{-1.66\times10^{-6}} & \ensuremath{-9.0\times10^{-7}}\\
+H4 & 1.4 & 0.148 & \ensuremath{-6.44\times10^{-7}} & \ensuremath{1.08\times10^{-7}} & \ensuremath{-1.29\times10^{-6}} & \ensuremath{-1.83\times10^{-6}} & \ensuremath{-1.30\times10^{-6}} & \ensuremath{-2.24\times10^{-6}} & \ensuremath{-1.73\times10^{-6}} & \ensuremath{-9.7\times10^{-7}}\\
+H4 & 1.6 & 0.172 & \ensuremath{-6.66\times10^{-7}} & \ensuremath{1.34\times10^{-7}} & \ensuremath{-1.45\times10^{-6}} & \ensuremath{-1.98\times10^{-6}} & \ensuremath{-1.53\times10^{-6}} & \ensuremath{-2.50\times10^{-6}} & \ensuremath{-1.78\times10^{-6}} & \ensuremath{-1.0\times10^{-6}}\\
+H4 & 2.0 & 0.242 & \ensuremath{-7.13\times10^{-7}} & \ensuremath{1.46\times10^{-7}} & \ensuremath{-2.11\times10^{-6}} & \ensuremath{-2.67\times10^{-6}} & \ensuremath{-2.70\times10^{-6}} & \ensuremath{-3.69\times10^{-6}} & \ensuremath{-1.82\times10^{-6}} & \ensuremath{-1.2\times10^{-6}}\\
+MPA1 & 1.2 & 0.143 & \ensuremath{-6.36\times10^{-7}} & \ensuremath{9.95\times10^{-8}} & \ensuremath{-1.26\times10^{-6}} & \ensuremath{-1.80\times10^{-6}} & \ensuremath{-1.25\times10^{-6}} & \ensuremath{-2.18\times10^{-6}} & \ensuremath{-1.73\times10^{-6}} & \ensuremath{-9.7\times10^{-7}}\\
+MPA1 & 1.4 & 0.166 & \ensuremath{-6.58\times10^{-7}} & \ensuremath{1.27\times10^{-7}} & \ensuremath{-1.41\times10^{-6}} & \ensuremath{-1.94\times10^{-6}} & \ensuremath{-1.45\times10^{-6}} & \ensuremath{-2.42\times10^{-6}} & \ensuremath{-1.79\times10^{-6}} & \ensuremath{-1.0\times10^{-6}}\\
+MPA1 & 1.6 & 0.190 & \ensuremath{-6.74\times10^{-7}} & \ensuremath{1.51\times10^{-7}} & \ensuremath{-1.57\times10^{-6}} & \ensuremath{-2.09\times10^{-6}} & \ensuremath{-1.69\times10^{-6}} & \ensuremath{-2.68\times10^{-6}} & \ensuremath{-1.82\times10^{-6}} & \ensuremath{-1.1\times10^{-6}}\\
+MPA1 & 2.0 & 0.238 & \ensuremath{-7.00\times10^{-7}} & \ensuremath{1.78\times10^{-7}} & \ensuremath{-1.97\times10^{-6}} & \ensuremath{-2.49\times10^{-6}} & \ensuremath{-2.38\times10^{-6}} & \ensuremath{-3.38\times10^{-6}} & \ensuremath{-1.84\times10^{-6}} & \ensuremath{-1.2\times10^{-6}}\\
+SLy & 1.2 & 0.150 & \ensuremath{-6.46\times10^{-7}} & \ensuremath{1.10\times10^{-7}} & \ensuremath{-1.31\times10^{-6}} & \ensuremath{-1.84\times10^{-6}} & \ensuremath{-1.32\times10^{-6}} & \ensuremath{-2.26\times10^{-6}} & \ensuremath{-1.74\times10^{-6}} & \ensuremath{-9.8\times10^{-7}}\\
+SLy & 1.4 & 0.177 & \ensuremath{-6.69\times10^{-7}} & \ensuremath{1.39\times10^{-7}} & \ensuremath{-1.48\times10^{-6}} & \ensuremath{-2.01\times10^{-6}} & \ensuremath{-1.58\times10^{-6}} & \ensuremath{-2.56\times10^{-6}} & \ensuremath{-1.79\times10^{-6}} & \ensuremath{-1.1\times10^{-6}}\\
+SLy & 1.6 & 0.205 & \ensuremath{-6.86\times10^{-7}} & \ensuremath{1.63\times10^{-7}} & \ensuremath{-1.69\times10^{-6}} & \ensuremath{-2.22\times10^{-6}} & \ensuremath{-1.91\times10^{-6}} & \ensuremath{-2.91\times10^{-6}} & \ensuremath{-1.82\times10^{-6}} & \ensuremath{-1.1\times10^{-6}}\\
+SLy & 2.0 & 0.278 & \ensuremath{-7.36\times10^{-7}} & \ensuremath{1.31\times10^{-7}} & \ensuremath{-2.55\times10^{-6}} & \ensuremath{-3.15\times10^{-6}} & \ensuremath{-3.58\times10^{-6}} & \ensuremath{-4.48\times10^{-6}} & \ensuremath{-1.86\times10^{-6}} & \ensuremath{-1.3\times10^{-6}}\\
+T1 & 1.2 & 0.149 & \ensuremath{-6.46\times10^{-7}} & \ensuremath{1.11\times10^{-7}} & \ensuremath{-1.31\times10^{-6}} & \ensuremath{-1.84\times10^{-6}} & \ensuremath{-1.32\times10^{-6}} & \ensuremath{-2.26\times10^{-6}} & \ensuremath{-1.74\times10^{-6}} & \ensuremath{-9.8\times10^{-7}}\\
+T1 & 1.4 & 0.176 & \ensuremath{-6.69\times10^{-7}} & \ensuremath{1.40\times10^{-7}} & \ensuremath{-1.48\times10^{-6}} & \ensuremath{-2.01\times10^{-6}} & \ensuremath{-1.57\times10^{-6}} & \ensuremath{-2.55\times10^{-6}} & \ensuremath{-1.79\times10^{-6}} & \ensuremath{-1.1\times10^{-6}}\\
+T1 & 1.6 & 0.204 & \ensuremath{-6.86\times10^{-7}} & \ensuremath{1.64\times10^{-7}} & \ensuremath{-1.69\times10^{-6}} & \ensuremath{-2.22\times10^{-6}} & \ensuremath{-1.91\times10^{-6}} & \ensuremath{-2.91\times10^{-6}} & \ensuremath{-1.82\times10^{-6}} & \ensuremath{-1.1\times10^{-6}}\\
+T1 & 2.0 & 0.277 & \ensuremath{-7.36\times10^{-7}} & \ensuremath{1.31\times10^{-7}} & \ensuremath{-2.54\times10^{-6}} & \ensuremath{-3.15\times10^{-6}} & \ensuremath{-3.57\times10^{-6}} & \ensuremath{-4.47\times10^{-6}} & \ensuremath{-1.86\times10^{-6}} & \ensuremath{-1.3\times10^{-6}}\\
+T2 & 1.2 & 0.140 & \ensuremath{-6.33\times10^{-7}} & \ensuremath{9.49\times10^{-8}} & \ensuremath{-1.24\times10^{-6}} & \ensuremath{-1.78\times10^{-6}} & \ensuremath{-1.23\times10^{-6}} & \ensuremath{-2.16\times10^{-6}} & \ensuremath{-1.73\times10^{-6}} & \ensuremath{-9.6\times10^{-7}}\\
+T2 & 1.4 & 0.162 & \ensuremath{-6.55\times10^{-7}} & \ensuremath{1.23\times10^{-7}} & \ensuremath{-1.38\times10^{-6}} & \ensuremath{-1.92\times10^{-6}} & \ensuremath{-1.42\times10^{-6}} & \ensuremath{-2.38\times10^{-6}} & \ensuremath{-1.78\times10^{-6}} & \ensuremath{-1.0\times10^{-6}}\\
+T2 & 1.6 & 0.185 & \ensuremath{-6.72\times10^{-7}} & \ensuremath{1.47\times10^{-7}} & \ensuremath{-1.54\times10^{-6}} & \ensuremath{-2.06\times10^{-6}} & \ensuremath{-1.64\times10^{-6}} & \ensuremath{-2.63\times10^{-6}} & \ensuremath{-1.81\times10^{-6}} & \ensuremath{-1.1\times10^{-6}}\\
+T2 & 2.0 & 0.232 & \ensuremath{-6.97\times10^{-7}} & \ensuremath{1.78\times10^{-7}} & \ensuremath{-1.91\times10^{-6}} & \ensuremath{-2.43\times10^{-6}} & \ensuremath{-2.28\times10^{-6}} & \ensuremath{-3.28\times10^{-6}} & \ensuremath{-1.84\times10^{-6}} & \ensuremath{-1.2\times10^{-6}}\\
+\bottomrule\end{longtable}}
+{\footnotesize\begin{longtable}{llrrrrrrrr}
+\caption{Hartle--Thorne checks and aether rotation: $\bar I=I/M^3$, $\bar Q$, deviation from the Yagi--Yunes (2013) $\bar I$--$\bar Q$ fit, spread of Hartle's exterior constant, frame dragging $\bar\omega/\Omega$ at $R$, and the solved aether rotation $a(R)$ at both benchmarks.}\label{tab:v3ht}\\
+\toprule EOS & $M$ & $C$ & $\bar I$ & $\bar Q$ & I--Q dev. & $K$ spread & $\bar\omega/\Omega$ & $a(R)$ new & $a(R)$ old \\ \midrule\endhead
+APR4 & 1.2 & 0.156 & 13.979 & 6.370 & \ensuremath{2.0\times10^{-3}} & \ensuremath{7\times10^{-9}} & 0.105 & 0.092 & 0.084\\
+APR4 & 1.4 & 0.183 & 10.974 & 4.751 & \ensuremath{3.5\times10^{-3}} & \ensuremath{4\times10^{-9}} & 0.132 & 0.114 & 0.102\\
+APR4 & 1.6 & 0.210 & 8.879 & 3.582 & \ensuremath{3.7\times10^{-3}} & \ensuremath{4\times10^{-9}} & 0.162 & 0.137 & 0.120\\
+APR4 & 2.0 & 0.272 & 6.090 & 2.026 & \ensuremath{3.9\times10^{-3}} & \ensuremath{1\times10^{-8}} & 0.241 & 0.200 & 0.164\\
+H4 & 1.2 & 0.126 & 19.725 & 9.249 & \ensuremath{-1.5\times10^{-3}} & \ensuremath{6\times10^{-9}} & 0.078 & 0.070 & 0.065\\
+H4 & 1.4 & 0.148 & 15.189 & 7.014 & \ensuremath{-6.7\times10^{-4}} & \ensuremath{3\times10^{-9}} & 0.097 & 0.086 & 0.079\\
+H4 & 1.6 & 0.172 & 11.895 & 5.280 & \ensuremath{-6.5\times10^{-4}} & \ensuremath{1\times10^{-8}} & 0.119 & 0.103 & 0.093\\
+H4 & 2.0 & 0.242 & 6.723 & 2.422 & \ensuremath{-1.0\times10^{-2}} & \ensuremath{6\times10^{-9}} & 0.189 & 0.157 & 0.131\\
+MPA1 & 1.2 & 0.143 & 16.458 & 7.631 & \ensuremath{2.2\times10^{-3}} & \ensuremath{8\times10^{-9}} & 0.095 & 0.085 & 0.078\\
+MPA1 & 1.4 & 0.166 & 13.000 & 5.843 & \ensuremath{3.9\times10^{-3}} & \ensuremath{6\times10^{-10}} & 0.118 & 0.103 & 0.093\\
+MPA1 & 1.6 & 0.190 & 10.590 & 4.533 & \ensuremath{4.7\times10^{-3}} & \ensuremath{3\times10^{-9}} & 0.142 & 0.122 & 0.109\\
+MPA1 & 2.0 & 0.238 & 7.473 & 2.785 & \ensuremath{4.2\times10^{-3}} & \ensuremath{4\times10^{-9}} & 0.199 & 0.167 & 0.143\\
+SLy & 1.2 & 0.150 & 14.838 & 6.827 & \ensuremath{3.5\times10^{-4}} & \ensuremath{2\times10^{-9}} & 0.099 & 0.087 & 0.080\\
+SLy & 1.4 & 0.177 & 11.464 & 5.032 & \ensuremath{1.5\times10^{-3}} & \ensuremath{2\times10^{-9}} & 0.124 & 0.108 & 0.097\\
+SLy & 1.6 & 0.205 & 9.107 & 3.722 & \ensuremath{1.3\times10^{-3}} & \ensuremath{9\times10^{-10}} & 0.154 & 0.131 & 0.115\\
+SLy & 2.0 & 0.278 & 5.764 & 1.865 & \ensuremath{5.2\times10^{-4}} & \ensuremath{2\times10^{-8}} & 0.244 & 0.202 & 0.162\\
+T1 & 1.2 & 0.149 & 14.847 & 6.833 & \ensuremath{4.5\times10^{-5}} & \ensuremath{4\times10^{-9}} & 0.097 & 0.086 & 0.078\\
+T1 & 1.4 & 0.176 & 11.467 & 5.035 & \ensuremath{1.3\times10^{-3}} & \ensuremath{7\times10^{-9}} & 0.123 & 0.106 & 0.095\\
+T1 & 1.6 & 0.204 & 9.098 & 3.718 & \ensuremath{1.2\times10^{-3}} & \ensuremath{3\times10^{-9}} & 0.152 & 0.130 & 0.114\\
+T1 & 2.0 & 0.277 & 5.771 & 1.869 & \ensuremath{5.9\times10^{-4}} & \ensuremath{8\times10^{-9}} & 0.242 & 0.201 & 0.161\\
+T2 & 1.2 & 0.140 & 17.023 & 7.913 & \ensuremath{2.0\times10^{-3}} & \ensuremath{2\times10^{-9}} & 0.091 & 0.081 & 0.075\\
+T2 & 1.4 & 0.162 & 13.465 & 6.089 & \ensuremath{3.7\times10^{-3}} & \ensuremath{2\times10^{-9}} & 0.113 & 0.099 & 0.090\\
+T2 & 1.6 & 0.185 & 10.983 & 4.749 & \ensuremath{4.8\times10^{-3}} & \ensuremath{4\times10^{-9}} & 0.136 & 0.118 & 0.105\\
+T2 & 2.0 & 0.232 & 7.770 & 2.951 & \ensuremath{4.4\times10^{-3}} & \ensuremath{5\times10^{-9}} & 0.191 & 0.160 & 0.138\\
+\bottomrule\end{longtable}}
+\begin{figure}[h]\centering\includegraphics[width=0.95\linewidth]{fig10_route2_terms_EN.png}
+\caption{Route 2 against compactness: $|$(a)$|$, $|$(b)$|$, $|$(c)$|$ and $|$total$|$ (self-consistent aether rotation), the first-order total (crosses), and the bound (red). Left: proposed aether benchmark; right: old benchmark.}\label{fig:v3r2}\end{figure}
+\FloatBarrier
+
+\subsection{Scalar boost response of $\sigma'$}\label{sec:v3sc}
+Versions 1 and 2 evaluated the TAL energy of the boosted star with $\varphi$ fixed to the static field (assumption A4). The source $J=(\varepsilon+P)\gamma^2-P$ changes at $O(w^2)$, so $\varphi$ acquires $\varphi_2=\varphi_{2,0}+\varphi_{2,2}P_2(\cos\theta)$. By the $2n+1$ rule the quartic energy changes by
+\[\Delta Q_4=-\tfrac12\int 4\pi\,{\rm vol}\,\big[S_0\,\varphi_{2,0}+\tfrac15S_2\,\varphi_{2,2}\big]\,dr,\qquad S_0=\tfrac13(\varepsilon+P)(f^2+2g^2),\quad S_2=\tfrac23(\varepsilon+P)(f^2-g^2),\]
+and $\Delta\sigma'=8\Delta Q_4/M$ (\texttt{route2\_full/scalar\_boost.py}). The static $\varphi_0$ from the same solver agrees with the stored field to \ensuremath{7.7\times10^{-5}}. Uniform aether ($f=g=1$) gives $\Delta Q_4/Q_{2,T}=1/2$ at weak field; numerically, for Tolman VII, the ratio is 0.5065 (C = 0.033); 0.5106 (C = 0.060); 0.5175 (C = 0.099), tending to $1/2$. Hence the weak-field TAL relation becomes $\sigma'_T=-3\sigma_T$ instead of $-\sigma_T$; the symbolic relation of version 2 holds for the fixed-$\varphi$ energy only. On the real stars the ratio is 0.52--0.59 with uniform $W$ and 0.19--0.31 with the dipole profile.
+
+$\Delta\sigma'$ is \ensuremath{-1.02\times10^{-6}} to \ensuremath{-6.23\times10^{-7}} (proposed benchmark) and \ensuremath{-1.43\times10^{-6}} to \ensuremath{-9.70\times10^{-7}} (old benchmark). It is negative and comparable in size to the coupled $\sigma'$ (Table~\ref{tab:v3cor}, Fig.~\ref{fig:v3sc}). Consequences:
+\begin{itemize}\setlength\itemsep{0pt}
+\item Route 1 coupled, proposed benchmark: from \ensuremath{1.10\times10^{-6}}--\ensuremath{1.78\times10^{-6}} to \ensuremath{9.36\times10^{-8}}--\ensuremath{1.02\times10^{-6}}.
+\item Route 1 coupled, old benchmark: from \ensuremath{-3.12\times10^{-6}}--\ensuremath{-2.65\times10^{-6}} to \ensuremath{-4.18\times10^{-6}}--\ensuremath{-4.04\times10^{-6}}.
+\item $\hat\alpha_1$ moves by at most \ensuremath{4.4\times10^{-8}}; every $\hat\alpha_1$ row still passes.
+\item Route 2 above is not affected, because there the scalar response is part of the $(1,1)$ and $(0,2)$ fields.
+\end{itemize}
+The column $\sigma'_{\rm cpl}$ of Table~\ref{tab:ns} is the version 1 definition, without this term.
+{\scriptsize\setlength{\tabcolsep}{3pt}\begin{longtable}{llrrrrrrr}
+\caption{Version 3 sensitivities and Route 1 indicator. Proposed benchmark: aether-only $\sigma$ and $\sigma'$ (constrained-flow limit and extrapolated FEM), scalar boost term $\Delta\sigma'$, Route 1 aether only and coupled. Old benchmark: $\Delta\sigma'$ and Route 1 coupled.}\label{tab:v3cor}\\
+\toprule EOS & $M$ & $\sigma_{ae}$ new & $\sigma'_{ae}$ new & $\Delta\sigma'$ new & $\hat\alpha_2^{R1}$ ae new & $\hat\alpha_2^{R1}$ cpl new & $\Delta\sigma'$ old & $\hat\alpha_2^{R1}$ cpl old \\ \midrule\endhead
+APR4 & 1.2 & \ensuremath{1.635\times10^{-10}} & \ensuremath{-3.641\times10^{-10}} & \ensuremath{-1.02\times10^{-6}} & \ensuremath{-4.51\times10^{-10}} & \ensuremath{3.60\times10^{-7}} & \ensuremath{-1.03\times10^{-6}} & \ensuremath{-4.15\times10^{-6}}\\
+APR4 & 1.4 & \ensuremath{1.811\times10^{-10}} & \ensuremath{-3.669\times10^{-10}} & \ensuremath{-9.89\times10^{-7}} & \ensuremath{-4.36\times10^{-10}} & \ensuremath{5.79\times10^{-7}} & \ensuremath{-1.08\times10^{-6}} & \ensuremath{-4.18\times10^{-6}}\\
+APR4 & 1.6 & \ensuremath{1.974\times10^{-10}} & \ensuremath{-3.631\times10^{-10}} & \ensuremath{-9.34\times10^{-7}} & \ensuremath{-4.16\times10^{-10}} & \ensuremath{7.77\times10^{-7}} & \ensuremath{-1.15\times10^{-6}} & \ensuremath{-4.17\times10^{-6}}\\
+APR4 & 2.0 & \ensuremath{2.287\times10^{-10}} & \ensuremath{-3.389\times10^{-10}} & \ensuremath{-6.92\times10^{-7}} & \ensuremath{-3.60\times10^{-10}} & \ensuremath{1.02\times10^{-6}} & \ensuremath{-1.36\times10^{-6}} & \ensuremath{-4.09\times10^{-6}}\\
+H4 & 1.2 & \ensuremath{1.409\times10^{-10}} & \ensuremath{-3.501\times10^{-10}} & \ensuremath{-1.01\times10^{-6}} & \ensuremath{-4.59\times10^{-10}} & \ensuremath{9.36\times10^{-8}} & \ensuremath{-9.70\times10^{-7}} & \ensuremath{-4.04\times10^{-6}}\\
+H4 & 1.4 & \ensuremath{1.579\times10^{-10}} & \ensuremath{-3.615\times10^{-10}} & \ensuremath{-1.02\times10^{-6}} & \ensuremath{-4.54\times10^{-10}} & \ensuremath{2.92\times10^{-7}} & \ensuremath{-1.02\times10^{-6}} & \ensuremath{-4.13\times10^{-6}}\\
+H4 & 1.6 & \ensuremath{1.752\times10^{-10}} & \ensuremath{-3.663\times10^{-10}} & \ensuremath{-9.99\times10^{-7}} & \ensuremath{-4.41\times10^{-10}} & \ensuremath{5.07\times10^{-7}} & \ensuremath{-1.07\times10^{-6}} & \ensuremath{-4.17\times10^{-6}}\\
+H4 & 2.0 & \ensuremath{2.206\times10^{-10}} & \ensuremath{-3.465\times10^{-10}} & \ensuremath{-7.70\times10^{-7}} & \ensuremath{-3.76\times10^{-10}} & \ensuremath{9.79\times10^{-7}} & \ensuremath{-1.29\times10^{-6}} & \ensuremath{-4.11\times10^{-6}}\\
+MPA1 & 1.2 & \ensuremath{1.524\times10^{-10}} & \ensuremath{-3.588\times10^{-10}} & \ensuremath{-1.02\times10^{-6}} & \ensuremath{-4.56\times10^{-10}} & \ensuremath{2.25\times10^{-7}} & \ensuremath{-1.00\times10^{-6}} & \ensuremath{-4.11\times10^{-6}}\\
+MPA1 & 1.4 & \ensuremath{1.686\times10^{-10}} & \ensuremath{-3.658\times10^{-10}} & \ensuremath{-1.01\times10^{-6}} & \ensuremath{-4.47\times10^{-10}} & \ensuremath{4.23\times10^{-7}} & \ensuremath{-1.05\times10^{-6}} & \ensuremath{-4.16\times10^{-6}}\\
+MPA1 & 1.6 & \ensuremath{1.837\times10^{-10}} & \ensuremath{-3.666\times10^{-10}} & \ensuremath{-9.83\times10^{-7}} & \ensuremath{-4.33\times10^{-10}} & \ensuremath{6.12\times10^{-7}} & \ensuremath{-1.09\times10^{-6}} & \ensuremath{-4.18\times10^{-6}}\\
+MPA1 & 2.0 & \ensuremath{2.114\times10^{-10}} & \ensuremath{-3.552\times10^{-10}} & \ensuremath{-8.55\times10^{-7}} & \ensuremath{-3.94\times10^{-10}} & \ensuremath{9.21\times10^{-7}} & \ensuremath{-1.22\times10^{-6}} & \ensuremath{-4.14\times10^{-6}}\\
+SLy & 1.2 & \ensuremath{1.594\times10^{-10}} & \ensuremath{-3.623\times10^{-10}} & \ensuremath{-1.02\times10^{-6}} & \ensuremath{-4.53\times10^{-10}} & \ensuremath{3.11\times10^{-7}} & \ensuremath{-1.02\times10^{-6}} & \ensuremath{-4.13\times10^{-6}}\\
+SLy & 1.4 & \ensuremath{1.778\times10^{-10}} & \ensuremath{-3.667\times10^{-10}} & \ensuremath{-9.95\times10^{-7}} & \ensuremath{-4.39\times10^{-10}} & \ensuremath{5.40\times10^{-7}} & \ensuremath{-1.07\times10^{-6}} & \ensuremath{-4.17\times10^{-6}}\\
+SLy & 1.6 & \ensuremath{1.955\times10^{-10}} & \ensuremath{-3.637\times10^{-10}} & \ensuremath{-9.41\times10^{-7}} & \ensuremath{-4.18\times10^{-10}} & \ensuremath{7.54\times10^{-7}} & \ensuremath{-1.14\times10^{-6}} & \ensuremath{-4.17\times10^{-6}}\\
+SLy & 2.0 & \ensuremath{2.336\times10^{-10}} & \ensuremath{-3.329\times10^{-10}} & \ensuremath{-6.23\times10^{-7}} & \ensuremath{-3.49\times10^{-10}} & \ensuremath{1.01\times10^{-6}} & \ensuremath{-1.43\times10^{-6}} & \ensuremath{-4.08\times10^{-6}}\\
+T1 & 1.2 & \ensuremath{1.594\times10^{-10}} & \ensuremath{-3.622\times10^{-10}} & \ensuremath{-1.02\times10^{-6}} & \ensuremath{-4.53\times10^{-10}} & \ensuremath{3.10\times10^{-7}} & \ensuremath{-1.02\times10^{-6}} & \ensuremath{-4.13\times10^{-6}}\\
+T1 & 1.4 & \ensuremath{1.778\times10^{-10}} & \ensuremath{-3.666\times10^{-10}} & \ensuremath{-9.95\times10^{-7}} & \ensuremath{-4.39\times10^{-10}} & \ensuremath{5.39\times10^{-7}} & \ensuremath{-1.07\times10^{-6}} & \ensuremath{-4.17\times10^{-6}}\\
+T1 & 1.6 & \ensuremath{1.956\times10^{-10}} & \ensuremath{-3.636\times10^{-10}} & \ensuremath{-9.41\times10^{-7}} & \ensuremath{-4.18\times10^{-10}} & \ensuremath{7.55\times10^{-7}} & \ensuremath{-1.14\times10^{-6}} & \ensuremath{-4.17\times10^{-6}}\\
+T1 & 2.0 & \ensuremath{2.334\times10^{-10}} & \ensuremath{-3.331\times10^{-10}} & \ensuremath{-6.24\times10^{-7}} & \ensuremath{-3.50\times10^{-10}} & \ensuremath{1.01\times10^{-6}} & \ensuremath{-1.42\times10^{-6}} & \ensuremath{-4.08\times10^{-6}}\\
+T2 & 1.2 & \ensuremath{1.502\times10^{-10}} & \ensuremath{-3.575\times10^{-10}} & \ensuremath{-1.02\times10^{-6}} & \ensuremath{-4.57\times10^{-10}} & \ensuremath{1.99\times10^{-7}} & \ensuremath{-9.96\times10^{-7}} & \ensuremath{-4.10\times10^{-6}}\\
+T2 & 1.4 & \ensuremath{1.661\times10^{-10}} & \ensuremath{-3.651\times10^{-10}} & \ensuremath{-1.01\times10^{-6}} & \ensuremath{-4.49\times10^{-10}} & \ensuremath{3.92\times10^{-7}} & \ensuremath{-1.04\times10^{-6}} & \ensuremath{-4.16\times10^{-6}}\\
+T2 & 1.6 & \ensuremath{1.810\times10^{-10}} & \ensuremath{-3.669\times10^{-10}} & \ensuremath{-9.90\times10^{-7}} & \ensuremath{-4.36\times10^{-10}} & \ensuremath{5.78\times10^{-7}} & \ensuremath{-1.08\times10^{-6}} & \ensuremath{-4.18\times10^{-6}}\\
+T2 & 2.0 & \ensuremath{2.082\times10^{-10}} & \ensuremath{-3.574\times10^{-10}} & \ensuremath{-8.77\times10^{-7}} & \ensuremath{-3.99\times10^{-10}} & \ensuremath{8.91\times10^{-7}} & \ensuremath{-1.20\times10^{-6}} & \ensuremath{-4.15\times10^{-6}}\\
+\bottomrule\end{longtable}}
+\begin{figure}[h]\centering\includegraphics[width=0.95\linewidth]{fig11_scalar_boost_EN.png}
+\caption{Left: scalar boost-response term $\Delta\sigma'$ against compactness. Right: Route 1 indicator before (open) and after (filled) adding it, both benchmarks; red: $1.6\times10^{-9}$.}\label{fig:v3sc}\end{figure}
+\FloatBarrier
+
+\subsection{Proposed benchmark: aether-only $\sigma$, $\sigma'$ and the \texttt{stab.py} unit test}\label{sec:v3stab}
+\textbf{Cause.} The review reported that the \texttt{stab.py} unit test failed by 0.346\,\% and 0.150\,\%. At $c_{14}=5\times10^{-10}$, $c_{14}/c_1=10^{-4}$, the $l=1$ energy $q_2=c_1Q_{\rm vort}+c_2Q_{\rm div}+c_{14}Q_{\rm acc}$ is dominated by two large positive terms that the flow nearly zeroes. The minimiser approaches the constrained flow $Q_{\rm vort}=Q_{\rm div}=0$, i.e.
+\[r g'=f e^{\lambda/2}+g(r\nu'/2-1),\qquad 2rf'=4g e^{\lambda/2}-f(r\nu'+4),\]
+which is regular at the centre with $f,g\to1$. Version 2 obtained $\sigma$ there by a direct FEM. Its square terms converge slowly in $N$ and $r_{\rm out}$: between $N=800$ and $N=3200$ the FEM $\sigma$ lies $-126$\,\% to $-5$\,\% from the limit (Fig.~\ref{fig:v3bench}). The stored values, and with them the unit-test reference, were therefore not converged, and different machines' rounding was amplified by $c_1/c_{14}$. The scaled condition number is the same ($6.5\times10^{7}$) at $c_{14}=5\times10^{-8}$ and $5\times10^{-10}$, so conditioning is not the cause.
+
+\textbf{Replacement} (\texttt{route2\_full/bench\_pf.py}).
+\begin{itemize}\setlength\itemsep{0pt}
+\item $\sigma$: the constrained-flow limit, with relative corrections of $O(c_{14}/c_1)=10^{-4}$. A second method, FEM at $c_{14}/c_1=0.1,0.03,0.01$ ($N=3200$) extrapolated to 0, agrees to \ensuremath{1.2\times10^{-3}}.
+\item $\sigma'$: the extrapolated FEM. The $O(c_{14}/c_1)$ flow correction enters $q_4$ through the $c_1$ quartic terms, so the limit flow alone is not enough; the linear and quadratic fits differ by at most \ensuremath{6.3\times10^{-5}}.
+\item Coupled values (TAL at the benchmark $x$): the version 2 values are confirmed to \ensuremath{1.0\times10^{-4}}.
+\end{itemize}
+New aether-only values: $\sigma_{ae}$ from \ensuremath{1.41\times10^{-10}} to \ensuremath{2.34\times10^{-10}} ($18$\,\% to $22$\,\% relative to version 2) and $\sigma'_{ae}$ from \ensuremath{-3.67\times10^{-10}} to \ensuremath{-3.33\times10^{-10}} ($-6$\,\% to $12$\,\%).
+
+\textbf{Unit test.} \texttt{stab.py -{}-unit-test} now asserts:
+\begin{enumerate}\setlength\itemsep{0pt}
+\item[(i)] the FEM at $c_{14}/c_1=0.01$ against stored values, with relative tolerance $10^{-5}$. This is justified by $6.5\times10^7\times2.2\times10^{-16}\times100\approx1.4\times10^{-6}$, a margin of 7.
+\item[(ii)] the constrained-flow $\sigma$ against \texttt{bench\_pf.json} at $10^{-6}$.
+\item[(iii)] the direct FEM at $c_{14}=5\times10^{-10}$ within 25\,\% of the limit. This is a documented bound on its known slow convergence, not a precision claim.
+\end{enumerate}
+All assertions pass.
+\begin{figure}[h]\centering\includegraphics[width=0.95\linewidth]{fig12_bench_sigma_EN.png}
+\caption{Left: direct FEM $\sigma$ (SLy 1.4, $c_{14}=5\times10^{-10}$) against grid size for several outer radii, and the constrained-flow limit. Right: FEM over limit-flow value against $c_{14}/c_1$ for $\sigma$ and $\sigma'$, the basis of the extrapolation. For $\sigma'$ the ratio tends to about 0.67, not 1, because the $O(c_{14}/c_1)$ flow correction enters $q_4$ through the $c_1$ quartic terms; $\sigma'$ is therefore taken from the extrapolated FEM.}\label{fig:v3bench}\end{figure}
+\FloatBarrier
+
+\subsection{Route 1 as an indicator}\label{sec:v3r1}
+Route 1 inserts $\sigma,\sigma'$ into the orbital expression (A.14) of Gupta et al.\ with $m_2\to\infty$ and compares the result with the spin-precession bound. The two observables differ: (A.14) is a two-body orbital term, and $\sigma'$ of a non-rotating spherical star has no orientation dependence. Route 1 is therefore reported only as a model-internal tension indicator (A6). In version 3:
+\begin{itemize}\setlength\itemsep{0pt}
+\item proposed benchmark, coupled: \ensuremath{9.36\times10^{-8}} to \ensuremath{1.02\times10^{-6}} (59--637 times $1.6\times10^{-9}$);
+\item old benchmark, coupled: \ensuremath{-4.18\times10^{-6}} to \ensuremath{-4.04\times10^{-6}} (2528--2612 times);
+\item proposed benchmark, aether only: \ensuremath{-4.59\times10^{-10}} to \ensuremath{-3.49\times10^{-10}} (margin 3.48).
+\end{itemize}
+The orbital comparison it does support, with the binary-pulsar bound $|\hat\alpha_2|<1.8\times10^{-4}$ (95\,\%; Shao \& Wex 2012), passes with a largest ratio of 0.0232. The observational verdict on the spin-precession bound comes from Route 2 alone (Section~\ref{sec:v3r2}).
+
+\subsection{Stability: wording and growth-rate estimate}\label{sec:v3grow}
+The unresolved coupled points of Section~\ref{sec:stab} have a \emph{static $\ell=1$ negative mode with outer Dirichlet condition, conditional} on that boundary condition, on the $l=1$ sector and on linear order. To estimate the time scale, the aether kinetic term $+\frac{c_{14}}{16\pi}\sqrt{-g}\,e^{-\nu}|\dot W|^2$ gives $T=\frac{c_{14}}{12}\int{\rm vol}\,e^{-\nu}(\dot f^2+2\dot g^2)\,dr$, and $\omega^2$ follows from the generalised eigenproblem of the Hessian and this mass matrix (\texttt{route2\_full/growth.py}). For SLy 2.0 at $c_{14}=10^{-7}$, $c_2=c_{14}/3$, $c_1=5\times10^{-6}$ and the benchmark $x$ there are 7 negative modes. The most negative has $\omega^2=\ensuremath{-2.60\times10^{-1}}$~km$^{-2}$, i.e.\ growth rate $\Gamma\approx\ensuremath{1.53\times10^{5}}$~s$^{-1}$ (e-folding time 6.5~$\mu$s), stable to \ensuremath{1\times10^{-4}} between $N=800$ and $N=1200$. Without TAL the same point has 0 negative modes. This is an estimate: the kinetic normalisation of the $l=1$ sector and the boundary condition at $r_{\rm out}$ are assumptions (A15).
+
+\subsection{Graviton-loop row}\label{sec:v3beta}
+Under the EFT cutoff and UV assumptions A10--A12, the estimated graviton-loop contribution is below the MICROSCOPE bound (margin 76). It is an estimate by naive dimensional analysis, not a renormalised loop amplitude. The row status \emph{pass} is meant in this sense only.
+
+\subsection{Rescue mechanisms for $\hat\alpha_2$}\label{sec:v3rescue}
+Following the decision to keep the TAL action unchanged until Route 2 is decided, eleven mechanisms were examined (\texttt{rescue\_2026-12-14/}, \texttt{rescue.py -{}-check}). The table lists the verdicts of the study, which were made against the Route 1 indicator with the version 2 $\sigma'$, and their re-evaluation with the version 3 results.
+{\footnotesize\begin{longtable}{p{0.5cm}p{4.2cm}p{4.6cm}p{5.6cm}}
+\caption{Rescue mechanisms: study verdict and version 3 re-evaluation.}\label{tab:v3rescue}\\
+\toprule \# & Mechanism & Study verdict (Route 1 indicator) & Version 3 re-evaluation \\ \midrule\endhead
+1a & frame change / field redefinition & fail (no-go identity) & unchanged; independent of $\sigma'$ \\
+1b & Route 1 mapping itself (A6) & open & \textbf{changed: decided by Route 2, fail} for pure TAL \\
+1c & conformal admixture, $a/b\ge227$ & pass of the indicator (conditional, not adopted) & Route 2 scaling estimate, not recomputed: $a/b=300$: \ensuremath{1.8\times10^{-9}}; $a/b=1000$: \ensuremath{9.2\times10^{-10}}; $a/b=3000$: \ensuremath{6.9\times10^{-10}} \\
+2a & Yukawa range & fail (factor $4\times10^{11}$ in $\lambda$) & unchanged \\
+2b & thin shell & fail (joint window 2\,\% wide) & unchanged (dipole-limited) \\
+2c & cubic galileon (Vainshtein) & pass of the indicator for $35.2\lesssim\rho_V\lesssim\ensuremath{1.02\times10^{5}}$~g\,cm$^{-3}$ (conditional, not adopted) & Route 2 scaling estimate, not recomputed: $\rho_V=\ensuremath{1\times10^{2}}$: \ensuremath{6.9\times10^{-10}}; $\rho_V=\ensuremath{1\times10^{3}}$: \ensuremath{8.2\times10^{-10}}; $\rho_V=\ensuremath{1\times10^{4}}$: \ensuremath{1.1\times10^{-9}}; $\rho_V=\ensuremath{1\times10^{5}}$: \ensuremath{1.7\times10^{-9}}; $\rho_V=\ensuremath{3\times10^{5}}$: \ensuremath{2.2\times10^{-9}}; $\rho_V=\ensuremath{1\times10^{6}}$: \ensuremath{3.0\times10^{-9}} \\
+3a & cancellation by aether choice & fail (factor 445) & unchanged; Route 2 fails at both benchmarks \\
+3b & $c_i(1+b\varphi)$ & fail (factor 708) & unchanged \\
+4a & quadratic coupling & fail (factor 57) & unchanged \\
+4b & saturated coupling & fail (J1738 dipole, factor 14--23) & unchanged (dipole-limited) \\
+5 & assumptions of Shao et al.\ 2013 & no rescue & unchanged \\
+\bottomrule\end{longtable}}
+\textbf{Re-evaluation.} With the scalar term, the worst-case coupled Route 1 value at the proposed benchmark falls from \ensuremath{1.78\times10^{-6}} to \ensuremath{1.02\times10^{-6}}. A failing verdict would change only if its factor were below about 2; the smallest such factor is 14 (4b, set by the dipole bound and independent of $\sigma'$). The failing verdicts therefore stand. Mechanism 1b changes from open to fail, because Route 2 is now computed. For 1c and 2c the Route 2 values are \emph{scaling estimates}, not recomputations: the TAL-driven part of the Route 2 total (at most \ensuremath{1.0\times10^{-6}} at the proposed benchmark) is multiplied by the suppression of the central scalar field in each model (for 1c also by the TAL density factor $b/(2a+b)$), and the aether-only part is added. These estimates suggest that both mechanisms could bring Route 2 below the bound. A Route 2 computation inside each model is needed before either could be adopted, and neither is adopted. In 1c the dipole and SEP numbers of the study (J1738+0333 margin 2.0; J0337 $\Delta$ from $-5.3\times10^{-7}$ to $-6.7\times10^{-7}$ against $2.3\times10^{-6}$) were \emph{scaled} from the conformal row of the off-shell gate package by $\alpha_{0,\rm eff}^2/x\approx1/2$, not recomputed.
+
+\textbf{Candidate new results} (worded ``to our knowledge''; queries in \texttt{rescue\_2026-12-14/\allowbreak results/\allowbreak novelty\_search.json}). Version 1 of the study's search script used the INSPIRE code ``a'', which INSPIRE reads as \emph{author}. The INSPIRE queries were rerun with abstract fields; the superseded counts are kept separately and not used.
+\begin{enumerate}\setlength\itemsep{1pt}
+\item \emph{No-go identity.} For matter on $e^{-2a\varphi}[g+(1-e^{-2b\varphi})u\otimes u]$, the velocity-dependent energy of a body is $\mathrm{d}E_w=-[b/(2a+b)](1-\gamma)\,mUw^2$. A measured $1-\gamma$ therefore fixes the preferred-frame matter coupling; at strong field $\mathrm{d}\hat\alpha_2/x=0.295$--$0.475$ for the 24 stars. Hit counts (arXiv, then INSPIRE): 3, 0, 7, 2, 1. Closest prior art: the preferred-frame parameters of TeVeS, whose matter metric is disformal along a vector (Sagi, MG12 proceedings, INSPIRE 1126405). To our knowledge the identity for this class has not been published.
+\item \emph{TAL Vainshtein window.} A cubic galileon term with $35.2\lesssim\rho_V\lesssim\ensuremath{1.02\times10^{5}}$~g\,cm$^{-3}$ suppresses the Route 1 indicator below $1.6\times10^{-9}$ for all 24 stars, while the Sun stays linear to 1\,\% and pulsar charges are unchanged. Hit counts: 1, 2, 0, 1, 1, 0, 0. Precedent for Vainshtein-type screening in TeVeS-type models: Babichev, Deffayet \& Esposito-Far\`ese (2011), arXiv:1106.2538. To our knowledge the window for a disformally coupled aether scalar has not been published. It is conditional and not adopted (Route 2 not recomputed inside the model).
+\item \emph{The J1738+0333 dipole bound excludes NS-only screening} (saturated coupling: dipole power 30--48 times that of pure TAL; thin shell: a joint window 2\,\% wide). Hit counts: 1, 0, 0, 0 (preferred-frame screening), 0, 0, 0, 0 (aether chameleon/symmetron). To our knowledge this has not been published.
+\end{enumerate}
+\begin{figure}[h]\centering\includegraphics[width=0.85\linewidth]{fig13_rescue_verdicts_EN.png}
+\caption{Rescue mechanisms at their best allowed setting, Route 1 indicator with the version 2 $\sigma'$ (state of the study; copied from \texttt{rescue\_2026-12-14/figures}). Asterisk: excluded by the J1738+0333 dipole bound.}\label{fig:v3rescue}\end{figure}
+\begin{figure}[h]\centering\includegraphics[width=0.85\linewidth]{fig14_rescue_scans_EN.png}
+\caption{Parameter scans of four mechanisms (Route 1 indicator, version 2 $\sigma'$): conformal admixture, cubic galileon, saturated coupling, thin shell.}\label{fig:v3rescue2}\end{figure}
+\FloatBarrier
+\textbf{Not adopted.} The galileon and conformal admixtures are conditional options; following the decision above, the TAL action is not extended.
+
+\subsection{Novelty of the Route 2 extension}\label{sec:v3nov}
+Queries run on 14 December 2026 (\texttt{route2\_full/novelty\_route2.py}, \texttt{novelty\_route2.json}).
+\begin{itemize}\setlength\itemsep{0pt}
+\item arXiv API, abstract fields: hits 0, 0, 0, 0, 0, 1, 0. The only hit is arXiv:1212.1334 (Ho\v{r}ava black holes).
+\item INSPIRE, abstract and full-text fields: hits 0, 1, 1, 0, 16, 0. Relevant hits are the review ``Precision tests of theories of gravity using pulsars'' and arXiv:2306.11930 (I-Love-Q relations in Einstein-aether theory), which is prior art for slowly rotating Einstein-aether neutron stars but does not treat spin precession or a matter coupling to a disformal aether metric.
+\item ADS: HTTP 401 (API token required), not searched.
+\end{itemize}
+To our knowledge, this is the first computation of the strong-field spin-precession $\hat\alpha_2$ for neutron stars in Einstein-aether theory with the $c_1$ sector and with a disformally coupled scalar. ADS and unpublished work remain unchecked.
+
+\subsection{Statements of earlier versions that are superseded}\label{sec:v3super}
+\begin{itemize}\setlength\itemsep{0pt}
+\item ``Route 2 TAL row open'': replaced by the computed verdict (Section~\ref{sec:v3r2}).
+\item ``Route 1 fails'' as an exclusion: Route 1 is an indicator (Section~\ref{sec:v3r1}).
+\item ``genuine linear instability'': replaced by the conditional wording and the growth estimate (Section~\ref{sec:v3grow}).
+\item aether-only $\sigma,\sigma'$ at the proposed benchmark in Table~\ref{tab:bench}: replaced by Table~\ref{tab:v3cor}.
+\item $\sigma'_{\rm cpl}$ without the scalar boost response, and the weak-field relation $\sigma'_T=-\sigma_T$: corrected in Section~\ref{sec:v3sc}.
+\item the plain ``pass'' of the graviton-loop row: qualified (Section~\ref{sec:v3beta}).
+\end{itemize}
+\FloatBarrier
+
+\section{Updated test list}
+Every row is pass, fail, indicator, parameter, or open with a stated reason; \emph{indicator} (version 3) marks the Route 1 rows, which are model-internal tension indicators (A6), not observational tests. Rows of the micro-action package that are not touched here are carried over; its \emph{prediction} row (MORE) is open until the measurement is published, and its \emph{constrained} rows (optional couplings) are parameters with an upper bound.
+{\small\setlength{\tabcolsep}{3pt}
+\begin{longtable}{P{1.9cm}P{3.4cm}P{1.6cm}P{2.2cm}P{1.6cm}P{5.0cm}}
+\toprule
+key & test & value & bounds & status & note\\
+\midrule\endfirsthead
+\toprule
+key & test & value & bounds & status & note\\
+\midrule\endhead
+fluid & fluid limit = II-Fluid source e\textasciicircum{}-phi eps & 0 & -- / -- & \textbf{pass} & exact identity (S1, S2)\\
+tolman & s / s\_BD (Tolman) & \ensuremath{5.00\times10^{-1}} & \ensuremath{5.0\times10^{-1}} / \ensuremath{5.0\times10^{-1}} & \textbf{pass} & TAL-BD difference kept\\
+wep\_\allowbreak{}mic & MICROSCOPE eta(Ti,Pt) & \ensuremath{2.88\times10^{-32}} & \ensuremath{-7.0\times10^{-15}} / \ensuremath{7.0\times10^{-15}} & \textbf{pass} & beta = 0\\
+wep\_\allowbreak{}ew & Eot-Wash eta(Be,Ti) & \ensuremath{1.14\times10^{-32}} & \ensuremath{-3.9\times10^{-13}} / \ensuremath{3.9\times10^{-13}} & \textbf{pass} & beta = 0\\
+cassini & Cassini 1 - gamma & \ensuremath{3.74\times10^{-6}} & 0 / \ensuremath{2.5\times10^{-5}} & \textbf{pass} & photons on g\textasciitilde{}\\
+more & MORE 1 - gamma (sigma units) & \ensuremath{3.74} & \ensuremath{3.0} / -- & \textbf{open} & detectable at 3 sigma; open until the BepiColombo/MORE result is published (prediction 3.74 sigma)\\
+sep & PSR J0337 Delta (SLy) & \ensuremath{-6.51\times10^{-7}} & \ensuremath{-2.3\times10^{-6}} / \ensuremath{2.3\times10^{-6}} & \textbf{pass} & F1 charges from the action\\
+cgw & c\_GW - c\_EM (path mean) & \ensuremath{7.08\times10^{-18}} & \ensuremath{-3.0\times10^{-15}} / \ensuremath{7.0\times10^{-16}} & \textbf{pass} & lambda = 100 pc\\
+shapiro & gamma\_GW - gamma\_EM & \ensuremath{-1.62\times10^{-9}} & \ensuremath{-2.6\times10^{-7}} / \ensuremath{1.2\times10^{-6}} & \textbf{pass} & lambda = 100 pc\\
+a1hat & alpha1-hat J1738 (TAL + aether with NS sensitivities, SLy) & \ensuremath{-1.42\times10^{-5}} & \ensuremath{-3.5\times10^{-5}} / \ensuremath{3.3\times10^{-5}} & \textbf{pass} & recomputed with sigma and sigma' from this work (6 of 6 EOS pass); v3: the scalar boost response shifts alpha1-hat by at most 4.45e-08\\
+a1hat\_\allowbreak{}j1909 & alpha1-hat J1909 (TAL + aether with NS sensitivities, SLy) & \ensuremath{-1.37\times10^{-5}} & \ensuremath{-2.1\times10^{-5}} / \ensuremath{2.1\times10^{-5}} & \textbf{pass} & recomputed with sigma and sigma' from this work (6 of 6 EOS pass); v3: the scalar boost response shifts alpha1-hat by at most 4.45e-08\\
+a2hat & alpha2-hat strong field (solitary pulsars) & \ensuremath{-4.17\times10^{-6}} & \ensuremath{-1.6\times10^{-9}} / \ensuremath{1.6\times10^{-9}} & \textbf{indicator} & v3: model-internal tension indicator (A6), not an observational exclusion; with the scalar boost response -4.18e-06..-4.04e-06 (6 EOS x 4 masses), 2528-2612x the spin bound; the spin test is Route 2\\
+a2weak & weak-field alpha2 (aether, c2 relation) & \ensuremath{-5.00\times10^{-10}} & \ensuremath{-4.0\times10^{-7}} / \ensuremath{4.0\times10^{-7}} & \textbf{pass} & parameter relation c2 = c14/(1-2c14) + dc2\\
+weak & weak-field alpha1 (TAL + aether) & \ensuremath{-3.10\times10^{-5}} & \ensuremath{-1.0\times10^{-4}} / \ensuremath{1.0\times10^{-4}} & \textbf{pass} & alpha2 = -5.0e-10\\
+speeds & aether mode speeds\textasciicircum{}2 - 1 (min) & \ensuremath{5.00\times10^{-16}} & 0 / -- & \textbf{pass} & no Cherenkov, positive energy\\
+bbn & G\_cosmo / G\_N - 1 & \ensuremath{-8.00\times10^{-6}} & \ensuremath{-1.2\times10^{-1}} / \ensuremath{1.2\times10^{-1}} & \textbf{pass} & nucleosynthesis\\
+c13 & \textbar{}c13\textbar{} (GW speed) & \ensuremath{5.00\times10^{-16}} & 0 / \ensuremath{1.0\times10^{-15}} & \textbf{pass} & benchmark\\
+tilt & aether stiffness c1 & \ensuremath{5.00\times10^{-6}} & \ensuremath{3.5\times10^{-6}} / -- & \textbf{pass} & tilt stability (T3)\\
+lpi & clock redshift alpha\_rs; clock ratios & 0 & -- / -- & \textbf{pass} & all clocks on g\textasciitilde{} proper time\\
+lli & matter-sector Lorentz invariance & 0 & -- / -- & \textbf{pass} & one metric g\textasciitilde{} for all SM fields\\
+em\_\allowbreak{}beta & extra EM \textbar{}beta\textbar{} (MICROSCOPE) & \ensuremath{9.67\times10^{-7}} & 0 / -- & \textbf{parameter} & not required by any data; optional coupling, bounded from above (value = allowed maximum)\\
+em\_\allowbreak{}clock & extra EM \textbar{}beta\textbar{} (clocks) & \ensuremath{9.63\times10^{-3}} & 0 / -- & \textbf{parameter} & weaker than MICROSCOPE; optional coupling, bounded from above (value = allowed maximum)\\
+em\_\allowbreak{}theta & parity-odd \textbar{}theta\_1\textbar{} (radio galaxies) & \ensuremath{4.59\times10^{12}} & 0 / -- & \textbf{parameter} & effectively untested; optional coupling, bounded from above (value = allowed maximum)\\
+lambda & Yukawa range lambda [m] (free parameter) & \ensuremath{1.01\times10^{14}} & \ensuremath{1.0\times10^{14}} / \ensuremath{3.1\times10^{18}} & \textbf{parameter} & analysed range; not fixed by the action\\
+alphaY & alpha\_Y (free parameter), allowed maximum & \ensuremath{6.60\times10^{-5}} & 0 / \ensuremath{6.6\times10^{-5}} & \textbf{parameter} & J1909 alpha1-hat cap; MORE is the falsification channel\\
+micro & local microscopic action, all SM fields & 0 & -- / -- & \textbf{pass} & candidate, after the pre-registrations\\
+radiative\_\allowbreak{}matter & beta from matter loops (g\textasciitilde{}-covariant regulator) & 0 & -- / -- & \textbf{pass} & exact: constant phi is a coordinate change of g\textasciitilde{}\\
+radiative\_\allowbreak{}mixed & beta from graviton loops, hard cutoff at M\_Pl & \ensuremath{1.27\times10^{-8}} & 0 / \ensuremath{9.7\times10^{-7}} & \textbf{pass} & under these EFT cutoff and UV assumptions (A10-A12) the estimated contribution is below the MICROSCOPE bound; NDA estimate, not a renormalized loop amplitude; cutoff 4.87e+15 GeV, margin 76x\\
+theta\_\allowbreak{}gen & generated \textbar{}theta\_1\textbar{} (upper estimate) & \ensuremath{9.75\times10^{-8}} & 0 / \ensuremath{4.6\times10^{12}} & \textbf{pass} & zero for a twist-free aether; CP-odd factor J\\
+a2hat\_\allowbreak{}spin & alpha2-hat solitary pulsars, spin-precession route (aether part, F(x, C) of Foutch 2026) & \ensuremath{-7.72\times10^{-7}} & \ensuremath{-1.6\times10^{-9}} / \ensuremath{1.6\times10^{-9}} & \textbf{fail} & eta F with eta = c14 = 4.0e-06, F = -0.209..-0.193; exceeds the bound by 483-523x; external unreviewed table, khronometric/n = 1 polytrope, TAL part not included; v3: the aether-only Route 2 computed here for full Einstein-aether at this benchmark: see a2hat\_spin\_route2\_ae\_old\\
+a2hat\_\allowbreak{}region & alpha2-hat passing region over (c14, c14/c2, c1), solitary-pulsar bound & \ensuremath{1.54\times10^{-9}} & -- / -- & \textbf{fail} & aether part passes for c14 \textless{}= 1.54e-09 (Route 1) and c14 \textless{} 7.68e-09 (Route 2, line L); the unresolved coupled points have a static l = 1 negative mode with outer Dirichlet condition (conditional) (Hessian inertia and Jacobi agree); with the benchmark x no linearly stable point passes Route 1 (smallest worst case 6.99e-07); v3: Route 1 is an indicator only\\
+dipole\_\allowbreak{}stability & coupled dipole aether mode, linear stability at c123 = 4e-6 (min k\_T* over 5 stars) & \ensuremath{2.68} & \ensuremath{1.0} / -- & \textbf{pass} & static l = 1 second-order energy, outer Dirichlet condition (conditional); Hessian inertia (Ritz FEM) and Jacobi conjugate points; critical c123 at most 7.95e-07 (SLy 2.0)\\
+a2hat\_\allowbreak{}spin\_\allowbreak{}aether\_\allowbreak{}new & alpha2-hat Route 1, aether only, proposed aether benchmark (c14 = 5e-10) & \ensuremath{-4.59\times10^{-10}} & \ensuremath{-1.6\times10^{-9}} / \ensuremath{1.6\times10^{-9}} & \textbf{indicator} & v3: sigma, sigma' from the c14 -\textgreater{} 0 constrained-flow limit and the extrapolated FEM (v2 FEM was unconverged); -4.59e-10..-3.49e-10, 6 EOS x 4 masses; below the bound (margin 3.48); indicator only (A6)\\
+a2hat\_\allowbreak{}route1\_\allowbreak{}cpl\_\allowbreak{}new & alpha2-hat Route 1 with TAL at benchmark x, proposed aether benchmark & \ensuremath{1.02\times10^{-6}} & \ensuremath{-1.6\times10^{-9}} / \ensuremath{1.6\times10^{-9}} & \textbf{indicator} & v3: with the scalar boost response 9.36e-08..1.02e-06 (6 EOS x 4 masses; v2 without it 1.1e-06..1.8e-06); 59-637x the bound; indicator only (A6)\\
+a2hat\_\allowbreak{}spin\_\allowbreak{}route2\_\allowbreak{}aether\_\allowbreak{}new & alpha2-hat spin precession, Route 2 aether part (Foutch F), proposed aether benchmark & \ensuremath{1.05\times10^{-10}} & \ensuremath{-1.6\times10^{-9}} / \ensuremath{1.6\times10^{-9}} & \textbf{pass} & eta = 5e-10, 0.065x the bound; external khronometric table (no c1 sector)\\
+a2hat\_\allowbreak{}spin\_\allowbreak{}route2\_\allowbreak{}TAL & alpha2-hat spin precession, Route 2 total (a)+(b)+(c), TAL + aether, proposed aether benchmark & \ensuremath{7.76\times10^{-7}} & \ensuremath{-1.6\times10^{-9}} / \ensuremath{1.6\times10^{-9}} & \textbf{fail} & v3 computed: self-consistent aether rotation (decisive, x/c\_i of order one) 7.76e-07..1.05e-06, 485-656x the bound, no sign change in mass; first order in x -1.72e-07..5.04e-08, changes sign between 1.6 and 2.0 Msun for 4 EOS (window +-0.007 Msun); 6 EOS x 4 masses\\
+a2hat\_\allowbreak{}spin\_\allowbreak{}route2\_\allowbreak{}total\_\allowbreak{}old & alpha2-hat spin precession, Route 2 total (a)+(b)+(c), TAL + aether, old benchmark & \ensuremath{-1.69\times10^{-6}} & \ensuremath{-1.6\times10^{-9}} / \ensuremath{1.6\times10^{-9}} & \textbf{fail} & v3 computed: self-consistent -3.15e-06..-1.69e-06, 1055-1971x the bound; first order in x -1.86e-06..-1.66e-06; 6 EOS x 4 masses\\
+a2hat\_\allowbreak{}spin\_\allowbreak{}route2\_\allowbreak{}ae\_\allowbreak{}new & alpha2-hat spin precession, Route 2 aether only, full Einstein-aether (this work), proposed aether benchmark & \ensuremath{5.79\times10^{-10}} & \ensuremath{-1.6\times10^{-9}} / \ensuremath{1.6\times10^{-9}} & \textbf{pass} & 1.36e-11..5.79e-10, 6 EOS x 4 masses, ratio to the bound up to 0.362; c1 sector included (Foutch's F is khronometric)\\
+a2hat\_\allowbreak{}spin\_\allowbreak{}route2\_\allowbreak{}ae\_\allowbreak{}old & alpha2-hat spin precession, Route 2 aether only, full Einstein-aether (this work), old benchmark & \ensuremath{-1.31\times10^{-6}} & \ensuremath{-1.6\times10^{-9}} / \ensuremath{1.6\times10^{-9}} & \textbf{fail} & -1.31e-06..-9.02e-07, 6 EOS x 4 masses, ratio to the bound up to 820; c1 sector included (Foutch's F is khronometric)\\
+a2hat\_\allowbreak{}orbital & alpha2-hat (orbital, Gupta A.14) vs binary-pulsar bound & \ensuremath{-4.18\times10^{-6}} & \ensuremath{-1.8\times10^{-4}} / \ensuremath{1.8\times10^{-4}} & \textbf{pass} & Shao \& Wex 2012 (arXiv:1209.4503): \textbar{}alpha2-hat\textbar{} \textless{} 1.8e-4 (95 \%); v3 values with the scalar boost response, both benchmarks, largest ratio 0.0232\\
+sigma\_\allowbreak{}prime\_\allowbreak{}ns & NS second-order aether sensitivity sigma' (SLy 1.4, coupled) & \ensuremath{-3.10\times10^{-6}} & -- / -- & \textbf{parameter} & derived quantity (this work), three methods agree\\
+\bottomrule
+\end{longtable}}
+
+\section{Assumptions}\label{sec:ass}
+\begin{enumerate}\setlength\itemsep{1pt}
+\item[A1] Linear order in the aether couplings $c_i$ and in the TAL coupling $x$; products are dropped.
+\item[A2] Non-rotating, cold neutron stars on GR (TOV) backgrounds; six piecewise-polytrope EOS fits.
+\item[A3] Expansion of the boosted-star energy to $O(p^4)$, aether tilt in the $l=1$ sector, $Q_4$ from the 2n+1 rule (checked by the finite-boost scheme).
+\item[A4] TAL coupling at $O(\varphi)$: $\Delta E=-\int(\varepsilon+P)\varphi|w|^2$; Yukawa range much larger than the star. Version 3 adds the boost response of $\varphi$ (Section~\ref{sec:v3sc}).
+\item[A5] Two aether benchmarks side by side (Section~\ref{sec:bench}): the old benchmark of the micro-action package and the proposed aether benchmark; the TAL scalar sector is that of the micro-action package.
+\item[A6] Route 1 maps the solitary-pulsar bound onto Gupta et al.\ (A.14) with $m_2\to\infty$. Version 3: Route 1 is a model-internal tension indicator only (Section~\ref{sec:v3r1}).
+\item[A7] The aether part of Route 2 uses the unreviewed $F(x,C)$ of Foutch (2026): khronometric at $O(\eta)$, n = 1 polytropes; the TAL part is treated in Section~\ref{sec:route2}.
+\item[A8] $\hat\alpha_1$ rows: white-dwarf sensitivities and the TAL part $-4k/(1+k)$ as in the micro-action package.
+\item[A9] Weak-field comparison with Tolman VII; the $C^3$ term of Gupta et al.\ Eq.~(80) is read with prefactor $4\alpha_1^2$ and a plus sign, decided by Eq.~(82) and the fits (Table~\ref{tab:c3}).
+\item[A10] The hard cutoff of the graviton loops equals the EFT strong-coupling scale $\Lambda_{ae}=\min(\Lambda_p,\Lambda_\omega,\Lambda_v)$, with $M_*\lesssim M_\alpha$ (Blas, Pujol\`as \& Sibiryakov 2011, Eq.~73).
+\item[A11] No larger contribution from above $\Lambda_{ae}$: the UV completion respects the matter metric $\tilde g$ (in dimensional regularisation $\beta=0$).
+\item[A12] Mixing coefficient $k_{\rm mix}=0.5$ and the Jacobson (2010) map at $c_{13}\simeq0$.
+\item[A13] Numerical uncertainty $3\times10^{-4}$ relative in $\sigma'$ (Section 9).
+\item[A14] Region scan: $c_{13}=0$, $c_3=-c_1$, five stars; below $c_{14}=10^{-8}$ the Ritz finite-element scheme is used; the unresolved coupled points have a static $\ell=1$ negative mode with outer Dirichlet condition (conditional) (Hessian inertia and Jacobi conjugate points agree); a growth-rate estimate is given in Section~\ref{sec:v3grow}.
+\item[A15] Stability is judged by the static second-order energy of the $l=1$ dipole mode with a Dirichlet condition at $r_{\rm out}$; other multipoles and time-dependent modes are not examined. The growth estimate of Section~\ref{sec:v3grow} uses the aether kinetic term of the $l=1$ sector with the same boundary condition.
+\item[A16] Route 2 TAL: first order in $\varphi$; matter is a perfect fluid on $\tilde g$; the observable is Foutch's definition of $\hat\alpha_2^{\rm spin}$ (Will's convention), whose relation to Shao et al.\ (2013) eq.~(5) is taken from Foutch (2026).
+\item[A17] Kinematic term: rigid rotation at $O(\Omega)$ with Hartle frame dragging, the $\varphi=0$ spherical aether profile of the boosted star, the aether rest frame bracketed between static observers and ZAMOs. (Version 2; version 3 solves the aether rotation, Section~\ref{sec:v3r2}.)
+\item[A18] Version 3 computes the $l=2$ deformation and the aether-response terms of Route 2 (Section~\ref{sec:v3r2}).
+\item[A19] Route 2 at $O(w^2\Omega^2)$ on the Hartle--Thorne $O(\Omega^2)$ background (uniform rotation); the $l=2$ sector of the deformation, validated by the $\bar I$--$\bar Q$ relation.
+\item[A20] Metric and fluid responses to the aether and the scalar at orders $(1,1)$ and $(2,0)$ are omitted; they enter at second order in the small couplings ($x^2$, $xc_i$, $c_i^2$).
+\item[A21] The physical aether rotation is the solved one (self); the static and ZAMO variants are imposed, parametrisation-dependent, and shown only for the spread.
+\item[A22] Route 2 is evaluated both at first order in $x$ (decoupling theorem) and coupled (non-perturbative in $x/c_i$); the coupled sum decides, because $x/c_i$ is of order one; the zero crossings of the first-order sum are reported.
+\item[A23] For the rescue mechanisms 1c and 2c the Route 2 values are scaling estimates, and the admixture dipole and SEP numbers are scaled from the off-shell gate package; none of these is recomputed.
+\end{enumerate}
+
+\section{Summary}
+$\sigma'$ is computed for neutron stars, to our knowledge for the first time, with three agreeing schemes, 33 sympy assertions and a weak-field limit derived in closed form; version 3 adds the boost response of the TAL scalar, which is negative and of the same size. The decisive observable for solitary pulsars is the spin-precession $\hat\alpha_2$ (Route 2). Computed here for Einstein-aether with the TAL coupling, including the $l=2$ deformation and the aether and scalar response terms, it is 485--1971 times the bound $1.6\times10^{-9}$ in all 48 cases, with no sign change in mass; the first-order sum, not applicable at $x/c_i$ of order one, has narrow zero-crossing windows of about $\pm0.007$ solar masses. The pure TAL coupling at the benchmark $x$ therefore fails the solitary-pulsar test, under assumptions A16 and A19--A22. The aether sector alone passes at the proposed aether benchmark. Route 1 is a model-internal indicator and passes the orbital bound. The graviton-loop $\beta$ row passes as an estimate under the EFT assumptions A10--A12. A rescue would need a change of the TAL action, such as a cubic galileon term or a conformal admixture, whose Route 2 value has to be computed inside the model; following the decision recorded in Section~\ref{sec:v3rescue}, the action is not extended here.
+
+\section*{References}
+{\small
+Foster B.Z.\ 2007, PRD 76, 084033, arXiv:0706.0704 \textperiodcentered{}
+Gupta T.\ et al.\ 2021, CQG 38, 195003, arXiv:2104.04596 \textperiodcentered{}
+Yagi K., Blas D., Barausse E., Yunes N.\ 2014, PRD 89, 084067, arXiv:1311.7144 \textperiodcentered{}
+Shao L.\ et al.\ 2013, CQG 30, 165019, arXiv:1307.2552 \textperiodcentered{}
+Hartle J.\ B.\ 1967, ApJ 150, 1005 \textperiodcentered{}
+Hartle J.\ B.\ \& Thorne K.\ S.\ 1968, ApJ 153, 807 \textperiodcentered{}
+Breu C.\ \& Rezzolla L.\ 2016, MNRAS 459, 646, arXiv:1601.06083 \textperiodcentered{}
+Lattimer J.\ M.\ \& Schutz B.\ F.\ 2005, ApJ 629, 979, arXiv:astro-ph/0411470 \textperiodcentered{}
+Shao L., Wex N.\ 2012, CQG 29, 215018, arXiv:1209.4503 \textperiodcentered{}
+Foutch M.\ 2026, Zenodo 10.5281/zenodo.24121549 (unreviewed preprint, Draft 6R.20) \textperiodcentered{}
+Yagi K.\ \& Yunes N.\ 2013, Science 341, 365, arXiv:1302.4499 \textperiodcentered{}
+Babichev E., Deffayet C.\ \& Esposito-Far\`ese G.\ 2011, arXiv:1106.2538 \textperiodcentered{}
+arXiv:2306.11930, I-Love-Q relations in Einstein-aether theory \textperiodcentered{}
+Sagi E., Preferred frame parameters in the tensor-vector-scalar theory of gravity, MG12 proceedings, INSPIRE 1126405 \textperiodcentered{}
+Vaglio M.\ et al.\ 2026, arXiv:2605.01436 \textperiodcentered{}
+Barausse E.\ 2019, arXiv:1907.05958 \textperiodcentered{}
+Kidnew M., Kovachik A., Sibiryakov S.\ 2026, arXiv:2610.00503 \textperiodcentered{}
+Kovachik A., Sibiryakov S.\ 2023, arXiv:2311.12936 \textperiodcentered{}
+Will C.M.\ 2018, arXiv:1801.08999 \textperiodcentered{}
+Taherasghari F., Will C.M.\ 2023, 2025, arXiv:2308.13243, arXiv:2506.03843 \textperiodcentered{}
+Freire P.C.C., Wex N.\ 2024, arXiv:2407.16540 \textperiodcentered{}
+Jacobson T.\ 2010, PRD 81, 101502, arXiv:1001.4823 \textperiodcentered{}
+Withers T.\ 2009, CQG 26, 225009, arXiv:0905.2446 \textperiodcentered{}
+Blas D., Pujol\`as O., Sibiryakov S.\ 2011, JHEP 04, 018, arXiv:1007.3503 \textperiodcentered{}
+Oost J., Mukohyama S., Wang A.\ 2018, PRD 97, 124023, arXiv:1802.04303 \textperiodcentered{}
+Liu X.J.\ et al.\ 2020, MNRAS 499, 2276, arXiv:2009.12544 \textperiodcentered{}
+Touboul P.\ et al.\ 2022, PRL 129, 121102 (MICROSCOPE) \textperiodcentered{}
+Read J.S.\ et al.\ 2009, PRD 79, 124032 (piecewise-polytrope EOS fits)
+}
+
+\vspace{6pt}
+\noindent Signed: David Szabolcsi (ORCID: 0009-0005-6300-074X)\\
+\noindent{\small © 2026 David Szabolcsi (ORCID: 0009-0005-6300-074X) · License: CC BY-NC 4.0 International — Commercial use only with the author's permission.}
+\end{document}

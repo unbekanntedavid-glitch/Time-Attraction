@@ -1,0 +1,813 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage{lmodern}
+\usepackage[magyar]{babel}
+\usepackage[margin=1.8cm]{geometry}\usepackage{amsmath,amssymb}\usepackage{booktabs}\usepackage{graphicx}\usepackage{array}\usepackage{longtable}\usepackage{multicol}
+\usepackage{placeins}\usepackage{microtype}\usepackage[hidelinks]{hyperref}\usepackage{xcolor}
+\pdfinfoomitdate=1 \pdftrailerid{} \pdfsuppressptexinfo=-1
+\hypersetup{pdfauthor={David Szabolcsi},pdftitle={Neutroncsillagok másodrendű éter-érzékenysége},pdfcreator={pdfLaTeX},pdfproducer={pdfLaTeX}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}\sloppy
+\renewcommand{\arraystretch}{1.12}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\begin{document}
+
+\begin{center}
+{\Large\bfseries Neutroncsillagok másodrendű éter-érzékenysége, $\sigma'$}\\[4pt]
+{\large Einstein-éter elmélet a TAL skalár csatolásával: számítás, ellenőrzés,\\ valamint az erős téri $\hat\alpha_2$ és a gravitonhurok-$\beta$ sor}\\[6pt]
+Szabolcsi Dávid (ORCID: 0009-0005-6300-074X)\quad\textperiodcentered\quad 2026. december 14.\\[2pt]
+{\small A mikrohatás-csomag (10.5281/zenodo.25198968) kiegészítése; folytatja: 10.5281/zenodo.25165325 és 10.5281/zenodo.25159054; TAL koncepció-DOI: 10.5281/zenodo.22983681}\\[1mm]{\small 3. változat (2026-12-14): válasz egy külső bírálatra, a 2. út kiszámolva az $l=2$ deformációs és válasz tagokkal, $\sigma'$ skalár boost-válasza, a mentési mechanizmusok vizsgálata. Az azonos napi 1. és 2. változat változatlan.}
+\end{center}
+
+\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\small
+\textbf{Időrend és státusz.} A valódi BepiColombo/MORE-eredmény besorolásának elsőbbségi előregisztrációja a Zenodo 10.5281/zenodo.25154786 (2026-12-13 12:56:24 UTC = 13:56:24 CET); a nyolcsávos előregisztráció (10.5281/zenodo.25157418) másodlagos. Egyiket sem módosítjuk és nem értelmezzük át. Ez a jelentés a mikrohatás-csomag két nyitott sorát zárja le. Pozitív TAL-megfigyelés nincs; minden alábbi egy hipotézis konzisztenciavizsgálata, és bukott illesztésből nem vezetünk le jóslatot.}}
+
+\section*{Kivonat}
+Foster másodrendű érzékenysége, $\sigma'$ -- az éterben mozgó test tömegfüggvényében az $\tfrac12(1-\gamma)^2$ együtthatója -- belép a pulzárok erős téri, kitüntetett keretes $\hat\alpha_2$ paraméterébe, de Gupta és mtsai (2021) szerint jelenleg ismeretlen. Kiszámoljuk $\sigma'$-t neutroncsillagokra az éter-csatolásokban ($c_i$) és a TAL skalár csatolásban ($x$) lineáris rendben, hat állapotegyenletre (SLy, APR4, T1, T2, MPA1, H4) és hét tömegre 1,2 és 2,0 naptömeg között ($C=0{,}126$--$0{,}278$). Három független numerikus módszer $\sigma'$-ben $\ensuremath{7{,}2\times10^{-5}}$ pontossággal egyezik, mind a(z) 33 levezetett összefüggést sympy-állítások ellenőrzik, és a zárt alakú gyenge téri határt, valamint Gupta és mtsai 80. egyenletét visszakapjuk. A TAL benchmark csillagra (SLy, 1,4 naptömeg) rögzített skalártérrel $\sigma=\ensuremath{2{,}327\times10^{-6}}$ és $\sigma'=\ensuremath{-3{,}099\times10^{-6}}$. A 3. változat hozzáadja a TAL-skalár boost-válaszát: ezen a benchmarkon $\Delta\sigma'=\ensuremath{-1{,}43\times10^{-6}}$ és $\ensuremath{-9{,}70\times10^{-7}}$ között, negatív és $\sigma'$-vel összemérhető (gyenge térben $\sigma'_T=-3\sigma_T$). Gupta és mtsai (A.14) pályakifejezésébe magányos pulzárra beírva (1. út) $|\hat\alpha_2|$ az $1{,}6\times10^{-9}$ spinprecessziós korlát 2528--2612-szerese; mivel (A.14) pályatag, az 1. utat csak modellen belüli feszültségjelzőként közöljük, az $1{,}8\times10^{-4}$ pályakorláthoz mérve pedig megfelel. A megfigyelési próba a 2. út, a spinprecessziós együttható Foutch definíciójával, amelyet Einstein-éterre a TAL-csatolással kiszámolunk: a kinematikai tag, az $l=2$ Hartle--Thorne-deformációs tag, valamint az éter- és skalárválasz tagjai, kétparaméteres $2n+1$ szabállyal összegezve, gyenge téri határral, ÁR-határral, konvergenciapróbákkal és független radiális módszerrel ellenőrizve. 6 EOS $\times$ 4 tömeg $\times$ 2 éter-benchmark esetén az önkonzisztens összeg, amely alkalmazható, mert $x/c_i$ egyrendű, a korlát 485--1971-szerese, és a tömeggel nem vált előjelet (az $x$-ben elsőrendű összeg csak egy zérushely körüli, kb. $\pm0{,}007$ naptömeges ablakban felelne meg): az \texttt{a2hat\_spin\_route2\_TAL} sor \textbf{bukik}, és a benchmark $x$ melletti tiszta TAL-csatolást a magányos pulzárok spinprecessziós próbája a kimondott feltevések mellett kizárja. A javasolt éter-benchmarkon ($c_{14}=5\times10^{-10}$) az éter-szektor egymagában megfelel (a 2. út éter-része legfeljebb a korlát 0{,}36-szerese). Tizenegy mentési mechanizmusból kilenc bukik vagy nem ment; egy köbös galileon-tag és egy konform keverék az 1. úti jelzőnek megfelel, skálázási becslés szerint talán a 2. útnak is; mindkettő feltételes, és nem fogadjuk el. Az Einstein-éter EFT erős csatolási skálájával mint levágással a gravitonhurok-becslés, $\beta=\ensuremath{1{,}27\times10^{-8}}$, 76-szer a MICROSCOPE-korlát alatt van az A10--A12 feltevések mellett (naiv dimenzióanalízisen alapuló becslés). A frissített tesztlista sorai (41): megfelel 26, bukik 5, modellen belüli jelző 3, paraméter 6, nyitott 1. A \ref{sec:v3rev}.~alszakasz pontonként válaszol a 2. változat külső bírálatára.
+
+\section{Újdonság és irodalomkeresés}
+\label{sec:novelty}
+Az alábbi kereséseket 2026. december 14-én futtattuk, mielőtt bármilyen elsőbbségi állítást leírtunk.
+\begin{center}\small
+\begin{tabular}{P{2.6cm}P{7.2cm}P{5.9cm}}
+\toprule
+Adatbázis & Lekérdezés / kör & Eredmény \\
+\midrule
+INSPIRE-HEP & \texttt{refersto:recid:1857836} (Gupta és mtsai 2021 mind az 55 hivatkozója) & címek és kivonatok átnézve; egyik sem számol $\sigma'$-t \\
+INSPIRE-HEP & \texttt{refersto:recid:1266694} (Yagi és mtsai 2014 mind a 244 hivatkozója) & egyik sem számol $\sigma'$-t \\
+INSPIRE-HEP & \texttt{refersto:recid:752346} (Foster 2007 mind a 110 hivatkozója) & egyik sem számol $\sigma'$-t \\
+INSPIRE-HEP szövegkeresés & {\textquotedblleft}derivatives of the sensitivities'', {\textquotedblleft}second-order sensitivity'', {\textquotedblleft}sensitivity derivative'' & csillagra $\sigma'$-számítás nincs \\
+arXiv API & \texttt{abs:sensitivity AND abs:aether AND abs:neutron}; \texttt{all:"Einstein-aether" AND all:sensitivities}; \texttt{all:aether AND all:sensitivities AND all:neutron} & 3, 0 és 0 találat (1802.04303, 0706.0704, 1810.07707); egyik sem számol $\sigma'$-t \\
+Webes keresőmotor & hét megfogalmazás (sigma prime és érzékenység-derivált; az érzékenység második deriváltja és magányos pulzárok; másodrendű sebességkifejtés; khronometrikus spinprecesszió; 2025--2026-os érzékenységek; Gupta-folytatások) & megtalálta az alább felsorolt előzményeket \\
+INSPIRE-HEP szövegkeresés & \texttt{fulltext:\"second-order sensitivity\" and fulltext:aether}; \texttt{fulltext:\"sigma prime\" and fulltext:aether and fulltext:sensitivity} & 0 és 0 találat \\
+Crossref & négy bibliográfiai lekérdezés (másodrendű érzékenység / érzékenység-derivált / neutroncsillag-érzékenységek / erős téri $\alpha_2$, mindegyik Einstein-éterrel) & lekérdezésenként az első 20 átnézve; az alább felsoroltakon túl nincs releváns \\
+OpenAlex, Semantic Scholar & nyilvános API & HTTP 429 (kéréskorlát); nem kérdeztük le \\
+NASA ADS / SciX (böngésző) & absztrakt: {\textquotedblleft}Einstein-aether'' AND {\textquotedblleft}neutron star'' AND sensitivit*; absztrakt: {\textquotedblleft}Einstein-aether'', {\textquotedblleft}second-order'', sensitivity; szöveg: {\textquotedblleft}sigma''', {\textquotedblleft}Einstein-aether'', {\textquotedblleft}neutron star'' & 5 találat (Gupta 2021, Oost 2018, Foster 2007, Will 2018, Schumacher 2022), egyik sem számol neutroncsillag-$\sigma'$-t; 0 találat; az első 20 átnézve, neutroncsillag-$\sigma'$ nincs (Kidnew 2026 fekete lyukakról szól) \\
+Google Scholar & böngésző és automatikus lekérdezés & HTTP 403; nem kerestünk benne \\
+arXiv API (khronometrikus, másodrend) & absztrakt: khronometric, {\textquotedblleft}neutron star'', sensitivit*; khronometric, {\textquotedblleft}neutron star''; {\textquotedblleft}second order'', sensitivity, aether; {\textquotedblleft}second-order sensitivity'', aether & 0, 3, 0, 0 találat; a 3 (I-Love-Q Ho\v{r}ava-gravitációban, módosított EIH-keret, GW-előrejelzések) nem számol $\sigma'$-t \\
+INSPIRE-HEP (khronometrikus, másodrend) & cím és absztrakt: khronometric, {\textquotedblleft}neutron star'', sensitivit*; absztrakt: {\textquotedblleft}second order sensitivity'', aether; szöveg: {\textquotedblleft}second order sensitivity'', {\textquotedblleft}Einstein-aether''; szöveg: khronometric, {\textquotedblleft}neutron star'', sensitivities & 0, 0, 0, 0, 46 találat; a 46-ból az első 15-öt cím alapján átnéztük, egyikben sincs másodrendű érzékenység; nem olvastuk el mind a 46 szöveget \\
+\bottomrule
+\end{tabular}
+\end{center}
+Legközelebbi előzmények: Foster (2007) definiálja $\sigma'$-t; Yagi és mtsai (2014) és Gupta és mtsai (2021) $\hat\alpha_2$-t az $A=-\sigma'/(1+\sigma)$ segítségével adják meg, és a magányos pulzár korlátot nem használják, mert $\sigma'$ ismeretlen; Vaglio és mtsai (2026) $\sigma'$-t priorral kezelik; Barausse (2019) elsőrendű érzékenységeket számol Ho\v{r}ava-gravitációban; Kidnew, Kovachik és Sibiryakov (2026) fekete lyukak elsőrendű $\sigma$-ját számolja; Foutch (2026, Zenodo, nem lektorált) erős téri spinprecessziós együtthatót számol khronometrikus és Einstein-éter gravitációra, és kimondja, hogy ez az út megkerüli az érzékenység-deriváltat. \textbf{Ítélet:} tudomásunk szerint ez $\sigma'$ első kiszámítása neutroncsillagokra (Einstein-éter, $c_i$-ben lineáris rend), és az első TAL skalár csatolással. Az ítéletet korlátozzák a le nem kérdezett adatbázisok (ADS, Google Scholar, OpenAlex, Semantic Scholar; az ADS és a Google Scholar kézi, böngészős átnézése még hátravan) és az esetleges közöletlen munka. A számítás nem esett át szakmai lektoráláson; a mellékelt kóddal végzett független reprodukciót szívesen fogadjuk.
+
+\section{Definíciók}
+Egy $v^\mu$ négyessebességgel az $u^\mu$ éteren át mozgó test pontrészecske-hatása $S=-\int d\tau\,\mu(\gamma)$, $\gamma=-u_\mu v^\mu$, ahol (Foster 2007; Gupta és mtsai 2021, 15--17. egyenlet)
+\begin{equation}
+\mu(\gamma)=\tilde m\left[1+\sigma(1-\gamma)+\tfrac12\sigma'(1-\gamma)^2+O\big((1-\gamma)^3\big)\right].
+\end{equation}
+Legyen $E(p)=m+Q_2p^2+Q_4p^4+\dots$ a nyugvó csillag energiája olyan éterben, amely a végtelenben $p=\gamma v$-vel áramlik. A két kifejtés összevetése adja (S8a, S8b sympy-állítás):
+\begin{equation}
+\sigma=-\frac{2Q_2}{M},\qquad \sigma'=-\sigma+\frac{8Q_4}{M}.
+\end{equation}
+Magányos pulzárra ($m_2\to\infty$) Gupta és mtsai (A.14): $\hat\alpha_2=\mathcal E-\mathcal G\,\mathcal A^{(1)}$, ahol $\mathcal A=-\sigma'/(1+\sigma)$ és $\mathcal G=1/(1+\sigma)$; $\mathcal E$ $\alpha_2$-t és $\sigma$-tagokat tartalmaz (a benchmarkra $\mathcal E=\ensuremath{8{,}2\times10^{-11}}$, elhanyagolható). Az $|\hat\alpha_2|<1{,}6\times10^{-9}$ korláthoz (Shao és mtsai 2013) a mikrohatás-csomag $|\sigma'|<\ensuremath{1{,}56\times10^{-9}}$ értéket kívánt.
+
+\section{Módszer}
+\textbf{Hatás és rend.} Einstein--Hilbert gravitáció, a $\frac{1}{16\pi G}\int\sqrt{-g}\,K^{\alpha\beta}{}_{\mu\nu}\nabla_\alpha u^\mu\nabla_\beta u^\nu$ étertag $c_1$--$c_4$ csatolásokkal és egységfeltétellel, a TAL skalár $\varphi$ ($\alpha_Y=4\pi x$), és az anyag a $\tilde g=g+(1-e^{-2\varphi})\,u\otimes u$ metrikán. $c_i$-ben és $x$-ben lineáris rendben a metrika az általános relativitáselmélet TOV-megoldása, az éterenergia pedig az éterhatás ezen kiértékelve.
+
+\textbf{Boostolt éter.} A csillag rendszerében az éter dőlése $w=p\,(f(r)\cos\theta,\,-g(r)\sin\theta)$ az ortonormált $(\hat r,\hat\theta)$ bázisban, $f,g\to1$ a végtelenben (egyenletes áramlás) és regularitás a középpontban. Az $E[w]=\frac{1}{16\pi}\int\sqrt{-g}\,K\nabla u\nabla u+\Delta E_{\rm TAL}$ energiát $p$ szerint fejtjük ki; a páratlan rendek pontonként eltűnnek (S1), a szögfüggés egzaktul kiintegrálódik (S1b, S7). A másodrendű rész radiális Lagrange-függvény: $\ell_2=\tfrac12 y_1^{T}Ay_1+y_1^{T}By_0+\tfrac12y_0^{T}Cy_0$, $y_0=(f,g)$, $y_1=y_0'$, $A$ diagonális (S10, S11; S4a--S4c adja a $\tfrac23c_{123}e^{-\lambda}$ és $\tfrac43c_1e^{-\lambda}$ gradiens-együtthatót). Euler--Lagrange-egyenleteit Hamilton-rendszerként integráljuk $(f,g,P_f,P_g)$-ben, és $Q_2=\tfrac12[y_0\cdot P]$ a határokon. A negyedrendű együttható $Q_4=q_4[W_1]$ az elsőrendű megoldáson: az $O(p^3)$ térkorrekcióval vett kereszttag eltűnik, mert $W_1$ rögzített távoli adatok mellett stacionárius $\ell_2$-re (2n+1 szabály); ezt az alábbi véges boostos módszer függetlenül ellenőrzi.
+
+\textbf{TAL-tag.} A $\tilde g$-n lévő anyag a dőlt éterben $O(\varphi)$-ben egzaktul $\Delta E_{\rm TAL}=-\int(\varepsilon+P)\,\varphi\,|w|^2\,dV$-t ad (S6), ahol $(r^2e^{(\nu-\lambda)/2}\varphi')'=-\alpha_Y r^2e^{(\nu+\lambda)/2}\varepsilon$, a külső megoldás $Q/r$ (S9, S9b).
+
+\textbf{Három numerikus módszer.} (i) Szuperpozíciós lövés (két belső és három külső megoldás illesztése $R$-nél; DOP853, rtol $10^{-11}$); (ii) kollokációs peremérték-megoldó (\texttt{solve\_bvp}, csak éter); (iii) a ki nem fejtett energiafunkcionál végeselemes minimalizálása $\ln r$-ben, véges $p=0{,}1$--$0{,}4$ boostoknál, Gauss--Legendre szögkvadratúrával, komplex lépéses gradienssel és Newton-iterációval, majd $E(p)$ polinomillesztése $p^2$-ben. A (iii) módszer sem a $p$-kifejtést, sem a 2n+1 szabályt nem használja. A külső határ $r_{\rm out}=10^5R$ és $10^6R$, ezekből extrapolálunk (hiba $\propto R/r_{\rm out}$).
+
+\section{Szimbolikus ellenőrzés}
+18 állítás a kifejtésre és 15 a gyenge térre, összesen 33, mind igaz (\texttt{sp\_core.py}, \texttt{sp\_weak.py}; minden \texttt{--check} és \texttt{--unit-test} futtatja őket):
+{\footnotesize\begin{multicols}{2}\begin{itemize}\setlength\itemsep{0pt}
+\item \texttt{S0\_\allowbreak{}unit\_\allowbreak{}aether\_\allowbreak{}u.u=\allowbreak{}-1}
+\item \texttt{S1\_\allowbreak{}odd\_\allowbreak{}orders\_\allowbreak{}p1\_\allowbreak{}p3\_\allowbreak{}vanish\_\allowbreak{}pointwise}
+\item \texttt{S1b\_\allowbreak{}angle\_\allowbreak{}fully\_\allowbreak{}integrated\_\allowbreak{}no\_\allowbreak{}theta\_\allowbreak{}left}
+\item \texttt{S2\_\allowbreak{}static\_\allowbreak{}aether\_\allowbreak{}K=\allowbreak{}-c14\_\allowbreak{}a\textasciicircum{}2\_\allowbreak{}(angle\_\allowbreak{}factor\_\allowbreak{}2)}
+\item \texttt{S3\_\allowbreak{}uniform\_\allowbreak{}flow\_\allowbreak{}in\_\allowbreak{}flat\_\allowbreak{}space\_\allowbreak{}costs\_\allowbreak{}no\_\allowbreak{}energy\_\allowbreak{}p2\_\allowbreak{}p4}
+\item \texttt{S4a\_\allowbreak{}radial\_\allowbreak{}gradient\_\allowbreak{}coefficient\_\allowbreak{}(2/\allowbreak{}3)c123\_\allowbreak{}e\textasciicircum{}-lam}
+\item \texttt{S4b\_\allowbreak{}tangential\_\allowbreak{}gradient\_\allowbreak{}coefficient\_\allowbreak{}(4/\allowbreak{}3)c1\_\allowbreak{}e\textasciicircum{}-lam}
+\item \texttt{S4c\_\allowbreak{}no\_\allowbreak{}f'g'\_\allowbreak{}cross\_\allowbreak{}term}
+\item \texttt{S5\_\allowbreak{}c1(T1-T3)=\allowbreak{}c1\_\allowbreak{}F\textasciicircum{}2/\allowbreak{}2\_\allowbreak{}at\_\allowbreak{}p0\_\allowbreak{}p2}
+\item \texttt{S6\_\allowbreak{}TAL\_\allowbreak{}energy\_\allowbreak{}shift\_\allowbreak{}-m\_\allowbreak{}phi\_\allowbreak{}w\textasciicircum{}2\_\allowbreak{}at\_\allowbreak{}O(phi)\_\allowbreak{}all\_\allowbreak{}orders\_\allowbreak{}w4}
+\item \texttt{S7\_\allowbreak{}angle\_\allowbreak{}integral\_\allowbreak{}\textbar{}w\textbar{}\textasciicircum{}2}
+\item \texttt{S8a\_\allowbreak{}sigma=\allowbreak{}-2Q2/\allowbreak{}m}
+\item \texttt{S8b\_\allowbreak{}sigma'=\allowbreak{}-sigma+\allowbreak{}8Q4/\allowbreak{}m}
+\item \texttt{S8c\_\allowbreak{}Gupta\_\allowbreak{}eq15\_\allowbreak{}expansion}
+\item \texttt{S9\_\allowbreak{}scalar\_\allowbreak{}exterior\_\allowbreak{}solution}
+\item \texttt{S9b\_\allowbreak{}scalar\_\allowbreak{}far\_\allowbreak{}field\_\allowbreak{}Q/\allowbreak{}r}
+\item \texttt{S10\_\allowbreak{}l2\_\allowbreak{}is\_\allowbreak{}a\_\allowbreak{}pure\_\allowbreak{}quadratic\_\allowbreak{}form}
+\item \texttt{S11\_\allowbreak{}A\_\allowbreak{}diagonal}
+\item \texttt{W1\_\allowbreak{}no\_\allowbreak{}O(C)\_\allowbreak{}term\_\allowbreak{}in\_\allowbreak{}l2\_\allowbreak{}for\_\allowbreak{}uniform\_\allowbreak{}flow}
+\item \texttt{W2\_\allowbreak{}no\_\allowbreak{}O(1),\allowbreak{}O(C)\_\allowbreak{}term\_\allowbreak{}in\_\allowbreak{}l4}
+\item \texttt{W3\_\allowbreak{}TAL\_\allowbreak{}term\_\allowbreak{}absent\_\allowbreak{}from\_\allowbreak{}O(C)\_\allowbreak{}field\_\allowbreak{}equations}
+\item \texttt{W4\_\allowbreak{}unique\_\allowbreak{}solution\_\allowbreak{}TolmanVII}
+\item \texttt{W4\_\allowbreak{}unique\_\allowbreak{}solution\_\allowbreak{}uniform}
+\item \texttt{W5\_\allowbreak{}no\_\allowbreak{}logarithmic\_\allowbreak{}terms\_\allowbreak{}TolmanVII}
+\item \texttt{W5\_\allowbreak{}no\_\allowbreak{}logarithmic\_\allowbreak{}terms\_\allowbreak{}uniform}
+\item \texttt{W6\_\allowbreak{}field\_\allowbreak{}equations\_\allowbreak{}satisfied\_\allowbreak{}TolmanVII}
+\item \texttt{W6\_\allowbreak{}field\_\allowbreak{}equations\_\allowbreak{}satisfied\_\allowbreak{}uniform}
+\item \texttt{W7\_\allowbreak{}profile\_\allowbreak{}independent\_\allowbreak{}sigma\_\allowbreak{}and\_\allowbreak{}sigma'\_\allowbreak{}per\_\allowbreak{}Omega/\allowbreak{}M}
+\item \texttt{W8\_\allowbreak{}sigma\_\allowbreak{}weak\_\allowbreak{}equals\_\allowbreak{}(alpha1-2alpha2/\allowbreak{}3)Omega/\allowbreak{}M\_\allowbreak{}(Foster)}
+\item \texttt{W9\_\allowbreak{}sigma'\_\allowbreak{}weak=\allowbreak{}c14(227c2\textasciicircum{}2+\allowbreak{}61c14c2+\allowbreak{}12c14\textasciicircum{}2)/\allowbreak{}(15c2\textasciicircum{}2)Omega/\allowbreak{}M}
+\item \texttt{W10\_\allowbreak{}alpha\_\allowbreak{}form\_\allowbreak{}-(alpha1/\allowbreak{}60)(227+\allowbreak{}61y+\allowbreak{}12y\textasciicircum{}2),\allowbreak{}y=\allowbreak{}c14/\allowbreak{}c2}
+\item \texttt{W11\_\allowbreak{}TolmanVII\_\allowbreak{}Omega=\allowbreak{}-(5/\allowbreak{}7)M\textasciicircum{}2/\allowbreak{}R}
+\item \texttt{W12\_\allowbreak{}TAL\_\allowbreak{}Q2=\allowbreak{}2xOmega\_\allowbreak{}-\textgreater{}\_\allowbreak{}sigma\_\allowbreak{}T=\allowbreak{}-4xOmega/\allowbreak{}M,\allowbreak{}\_\allowbreak{}sigma'\_\allowbreak{}T=\allowbreak{}-sigma\_\allowbreak{}T}
+\end{itemize}\end{multicols}}
+
+\section{Gyenge téri határ (analitikus, ez a munka)}
+A radiális egyenleteket a kompaktságban első rendig kifejtve (egyenletes és Tolman VII profil, $c_{13}=0$), $\Omega$ newtoni kötési energiával:
+\begin{align}
+\sigma_{\rm wf}&=-\frac{c_{14}(c_{14}+11c_2)}{3c_2}\,\frac{\Omega}{M}=\Big(\alpha_1-\frac{2\alpha_2}{3}\Big)\frac{\Omega}{M},\\
+\sigma'_{\rm wf}&=\frac{c_{14}\,(227c_2^2+61c_{14}c_2+12c_{14}^2)}{15\,c_2^2}\,\frac{\Omega}{M}\\ &=-\frac{\alpha_1}{60}\,(227+61y+12y^2)\frac{\Omega}{M},\qquad y=\frac{c_{14}}{c_2}.
+\end{align}
+Az első sor Foster eredménye (W8). Mindkettő profilfüggetlen $\Omega/M$-re vetítve (W7), és nincs bennük logaritmus (W5). Mivel $12y^2+61y+227$ diszkriminánsa negatív ($61^2-4\cdot12\cdot227=-7175$), $\sigma'_{\rm wf}\neq0$, ha $c_{14}\neq0$: gyenge térben $c_2$ semmilyen választása nem oltja ki $\sigma'$-t, ellentétben $\alpha_2$-vel. A TAL-tag járuléka $\sigma_T=-4x\,\Omega/M$ és $\sigma'_T=-\sigma_T$ (W12). Neutroncsillagokra az erős téri $\sigma'$ e képletnél kisebb, a szorzó 0{,}17--0{,}41 (\ref{tab:ns}.~táblázat).
+
+\section{Ellenőrzés}
+\textbf{Gyenge tér és Gupta és mtsai 80. egyenlete.} $C=0{,}001$--$0{,}02$ kompaktságú Tolman VII csillagokat számoltunk a (iii) módszerrel három csatolás-készletre (\ref{tab:val}.~táblázat). $\sigma=aC+bC^2+cC^3+\dots$ alakban az illesztett vezető együtthatók az analitikus $a$-t $\ensuremath{3{,}6\times10^{-6}}$, $\sigma'$ esetén $a'$-t $\ensuremath{2{,}6\times10^{-4}}$ pontossággal adják vissza. A $C^2$-es $b$ együttható Gupta és mtsai 80. egyenletét $\ensuremath{8{,}6\times10^{-4}}$ pontossággal reprodukálja (V1: $\ensuremath{-2{,}9039\times10^{-5}}$, szemben $\ensuremath{-2{,}9034\times10^{-5}}$-gyel).
+
+\textbf{A $b$-sodródás és a $C\ln C$ próba.} Korábbi, egyetlen $r_{\rm out}$-os $b$-becslések csökkenő $C$-vel sodródtak. Ha $\sigma$ relatív levágási hibája, $\epsilon$, nem függ $C$-től, a $\hat b=(\sigma/C-a)/C$ becslő $\epsilon a/C$-vel tolódik el, ami kis $C$-nél nő, és logaritmikus tagot utánoz. Az $r_{\rm out}$-beli extrapoláció után a sodródás eltűnik: a $b+cC+dC^2$ illesztés maradékai legfeljebb $\ensuremath{8{,}5\times10^{-9}}$, és egy explicit $C\ln C$ tagos illesztés logaritmikus együtthatója legfeljebb $b$ $\ensuremath{1{,}2\times10^{-3}}$-szerese (V1: $\ensuremath{1{,}7\times10^{-8}}$). $C\ln C$ tag nincs, összhangban a W5 állítással és a 80. egyenlettel.
+\begin{table}[h]\centering\footnotesize\setlength{\tabcolsep}{1.5pt}
+\caption{Tolman VII ellenőrzés ((iii) módszer, $r_{\rm out}$-ban extrapolálva). A relatív eltérés numerikus/referencia $-1$; $\ell$ a $C\ln C$ együtthatója szabad illesztésben.}\label{tab:val}
+\begin{tabular}{lccccccccc}
+\toprule
+készlet & $\alpha_1$ & $\alpha_2$ & $c_\omega$ & $a$ eltér. & $a'$ eltér. & $b$ illesztés & $b$ (80) & $b$ eltér. & $\ell/b$\\
+\midrule
+V1 & \ensuremath{-1{,}6\times10^{-5}} & \ensuremath{2{,}0\times10^{-6}} & \ensuremath{1{,}0\times10^{-5}} & \ensuremath{-6{,}6\times10^{-7}} & \ensuremath{5{,}1\times10^{-5}} & \ensuremath{-2{,}9039\times10^{-5}} & \ensuremath{-2{,}9034\times10^{-5}} & \ensuremath{1{,}9\times10^{-4}} & \ensuremath{-5{,}7\times10^{-4}}\\
+V2 & \ensuremath{-1{,}6\times10^{-5}} & 0 & \ensuremath{4{,}0\times10^{-6}} & \ensuremath{-9{,}2\times10^{-8}} & \ensuremath{-1{,}9\times10^{-6}} & \ensuremath{-2{,}1461\times10^{-5}} & \ensuremath{-2{,}1461\times10^{-5}} & \ensuremath{-1{,}1\times10^{-7}} & \ensuremath{-5{,}0\times10^{-4}}\\
+V4 & \ensuremath{-1{,}2\times10^{-5}} & \ensuremath{3{,}0\times10^{-6}} & \ensuremath{2{,}0\times10^{-5}} & \ensuremath{-3{,}6\times10^{-6}} & \ensuremath{2{,}6\times10^{-4}} & \ensuremath{-2{,}8196\times10^{-5}} & \ensuremath{-2{,}8172\times10^{-5}} & \ensuremath{8{,}6\times10^{-4}} & \ensuremath{-1{,}2\times10^{-3}}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{A $C^3$-es együttható (eldöntve).} Gupta és mtsai 82. egyenlete a 80. egyenlet a 81. egyenlettel átírva: a 82. egyenlet $C^3$-es együtthatója $a\,k-\tfrac{343}{125}\,s_3^{(80)}$, ahol $a=\tfrac5{21}(-3\alpha_1+2\alpha_2)$ és $k=\tfrac{35819}{85800}\alpha_1$ (a 82. egyenlet nevezője $1801079280\times125/343=656370000$). Egy sympy-számítás (\texttt{gaps\_2026-12-14/c3\_reading.py}) szerint ez az azonosság tagonként csak a $4\alpha_1^2$ előtényezővel és a $16\alpha_1^2\alpha_2(\dots)$ előtti plusz előjellel áll fenn; a szedett $(4\alpha_1)^2$ ellentmond a 82. egyenletnek. Az illesztések ezt megerősítik (\ref{tab:c3}.~táblázat): a V2 készlet eltérése -0{,}16\,\% (illesztési szórás 2{,}3\,\%), szemben a $(4\alpha_1)^2$ -66\,\% értékével; a V1 készleté -2{,}6\,\% (szórás 6{,}5\,\%), szemben a mínusz előjel +179\,\% értékével; a V4 készlet (szórás 29\,\%) nem dönt. A $C^3$-es tag nem lép be $\sigma'$-be és egyetlen neutroncsillag-számba sem.
+\begin{table}[h]\centering\small
+\caption{$\sigma$ $C^3$-es együtthatója: illesztés Gupta és mtsai 80. egyenletének négy olvasatával szemben (illesztés/olvasat $-1$).}\label{tab:c3}
+\begin{tabular}{lcccccc}
+\toprule
+készlet & illesztés & ahogy szedve & $(4\alpha_1)^2$, $-$ & $(4\alpha_1)^2$, $+$ & $4\alpha_1^2$, $-$ & $4\alpha_1^2$, $+$\\
+\midrule
+V1 & \ensuremath{7{,}150\times10^{-5}} & \ensuremath{8{,}184\times10^{-5}} & \ensuremath{-1{,}3\times10^{-1}} & \ensuremath{-4{,}4\times10^{-1}} & \ensuremath{1{,}9} & \ensuremath{1{,}2\times10^{-2}}\\
+V2 & \ensuremath{6{,}570\times10^{-5}} & \ensuremath{1{,}912\times10^{-4}} & \ensuremath{-6{,}6\times10^{-1}} & \ensuremath{-6{,}6\times10^{-1}} & \ensuremath{-1{,}4\times10^{-3}} & \ensuremath{-1{,}4\times10^{-3}}\\
+V4 & \ensuremath{7{,}740\times10^{-5}} & \ensuremath{2{,}238\times10^{-5}} & \ensuremath{2{,}5} & \ensuremath{-1{,}5\times10^{-1}} & \ensuremath{1{,}7\times10^{1}} & \ensuremath{5{,}7\times10^{-2}}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{TAL-tag és a kis-$C$ eltérés.} A V1 készletre a benchmark $x$-szel $\sigma$ TAL-növekménye $C=0{,}002$-nél 1{,}34\,\%-kal, $C=0{,}005$-nél 3{,}30\,\%-kal marad el az analitikus $-4x\Omega/M$-től. A két eltérés aránya 2{,}47; $C$-ben lineáris eltérés 2{,}50-et, $C\ln C$ eltérés 2{,}13-et adna. Az eltérés tehát a szokásos $O(C)$ relatív korrekció, nem logaritmus; $C\to0$-ra lineárisan extrapolálva a növekmény az analitikus érték $0{,}9997$-szorosa, és $\sigma'_T/\sigma_T\to-0{,}9969$ (analitikusan $-1$). \textbf{Határozott válasz:} sem a $b$ korábbi 2--3\,\%-os sodródása (külső határ okozta levágási műtermék, amelyet az $r_{\rm out}$-extrapoláció eltüntet), sem ez az eltérés nem $C\ln C$ tag.
+
+\begin{figure}[h]\centering\includegraphics[width=\linewidth]{fig2_validation_HU.png}
+\caption{Balra: $(\sigma/C-a)/C$ a három csatolás-készletre, lineáris illesztéssel; csillag: Gupta és mtsai 80. egyenlete. Jobbra: $\sigma'/C$; csillag: analitikus gyenge téri határ.}\end{figure}
+\FloatBarrier
+
+\section{Eredmények neutroncsillagokra}
+A mikrohatás-csomag benchmark csatolásai: $c_1=5\times10^{-6}$, $c_2=4{,}001032\times10^{-6}$, $c_3=-4{,}9999999995\times10^{-6}$, $c_4=-10^{-6}$ ($c_{14}=4\times10^{-6}$, $c_{13}=5\times10^{-16}$), $x=3{,}7397\times10^{-6}$. SLy, 1,4 naptömeg ($R=11{,}706$~km, $C=0{,}1766$): csak éter $\sigma=\ensuremath{1{,}529\times10^{-6}}$, $\sigma'=\ensuremath{-3{,}709\times10^{-6}}$; éter + TAL $\sigma=\ensuremath{2{,}327\times10^{-6}}$, $\sigma'=\ensuremath{-3{,}099\times10^{-6}}$. Az összes csillagon $\sigma'$ (éter + TAL) a $[\ensuremath{-3{,}12\times10^{-6}},\,\ensuremath{-2{,}65\times10^{-6}}]$, $\sigma'$ (csak éter) a $[\ensuremath{-3{,}77\times10^{-6}},\,\ensuremath{-3{,}45\times10^{-6}}]$ tartományba esik; mindenütt negatív, és gyengén függ a kompaktságtól.
+{\small\setlength{\tabcolsep}{4pt}
+\begin{longtable}{lcccccccc}
+\caption{Mind a(z) 42 csillag érzékenységei ($r_{\rm out}$-ban extrapolált értékek; az extrapoláció legnagyobb hatása $\ensuremath{3{,}0\times10^{-4}}$). Utolsó oszlop: gyenge téri képlet ugyanannak a csillagnak a newtoni $\Omega/M$ értékével.}\label{tab:ns}\\
+\toprule
+EOS & $M/M_\odot$ & $R$ [km] & $C$ & $\sigma$ (éter) & $\sigma'$ (éter) & $\sigma$ (+TAL) & $\sigma'$ (+TAL) & $\sigma'_{\rm wf}$ \\
+\midrule\endfirsthead
+\toprule
+EOS & $M/M_\odot$ & $R$ [km] & $C$ & $\sigma$ (éter) & $\sigma'$ (éter) & $\sigma$ (+TAL) & $\sigma'$ (+TAL) & $\sigma'_{\rm wf}$ \\
+\midrule\endhead
+SLy & 1{,}2 & 11{,}804 & 0{,}1501 & \ensuremath{1{,}363\times10^{-6}} & \ensuremath{-3{,}607\times10^{-6}} & \ensuremath{2{,}129\times10^{-6}} & \ensuremath{-3{,}114\times10^{-6}} & \ensuremath{-8{,}73\times10^{-6}}\\
+SLy & 1{,}4 & 11{,}706 & 0{,}1766 & \ensuremath{1{,}529\times10^{-6}} & \ensuremath{-3{,}709\times10^{-6}} & \ensuremath{2{,}327\times10^{-6}} & \ensuremath{-3{,}099\times10^{-6}} & \ensuremath{-1{,}01\times10^{-5}}\\
+SLy & 1{,}460 & 11{,}666 & 0{,}1848 & \ensuremath{1{,}579\times10^{-6}} & \ensuremath{-3{,}729\times10^{-6}} & \ensuremath{2{,}384\times10^{-6}} & \ensuremath{-3{,}085\times10^{-6}} & \ensuremath{-1{,}06\times10^{-5}}\\
+SLy & 1{,}492 & 11{,}642 & 0{,}1892 & \ensuremath{1{,}605\times10^{-6}} & \ensuremath{-3{,}738\times10^{-6}} & \ensuremath{2{,}413\times10^{-6}} & \ensuremath{-3{,}075\times10^{-6}} & \ensuremath{-1{,}08\times10^{-5}}\\
+SLy & 1{,}6 & 11{,}546 & 0{,}2046 & \ensuremath{1{,}696\times10^{-6}} & \ensuremath{-3{,}758\times10^{-6}} & \ensuremath{2{,}513\times10^{-6}} & \ensuremath{-3{,}032\times10^{-6}} & \ensuremath{-1{,}16\times10^{-5}}\\
+SLy & 1{,}8 & 11{,}267 & 0{,}2359 & \ensuremath{1{,}874\times10^{-6}} & \ensuremath{-3{,}756\times10^{-6}} & \ensuremath{2{,}696\times10^{-6}} & \ensuremath{-2{,}906\times10^{-6}} & \ensuremath{-1{,}33\times10^{-5}}\\
+SLy & 2{,}0 & 10{,}627 & 0{,}2779 & \ensuremath{2{,}107\times10^{-6}} & \ensuremath{-3{,}672\times10^{-6}} & \ensuremath{2{,}908\times10^{-6}} & \ensuremath{-2{,}653\times10^{-6}} & \ensuremath{-1{,}58\times10^{-5}}\\
+APR4 & 1{,}2 & 11{,}342 & 0{,}1562 & \ensuremath{1{,}399\times10^{-6}} & \ensuremath{-3{,}636\times10^{-6}} & \ensuremath{2{,}173\times10^{-6}} & \ensuremath{-3{,}117\times10^{-6}} & \ensuremath{-9{,}02\times10^{-6}}\\
+APR4 & 1{,}4 & 11{,}320 & 0{,}1826 & \ensuremath{1{,}558\times10^{-6}} & \ensuremath{-3{,}724\times10^{-6}} & \ensuremath{2{,}361\times10^{-6}} & \ensuremath{-3{,}093\times10^{-6}} & \ensuremath{-1{,}04\times10^{-5}}\\
+APR4 & 1{,}460 & 11{,}306 & 0{,}1907 & \ensuremath{1{,}606\times10^{-6}} & \ensuremath{-3{,}740\times10^{-6}} & \ensuremath{2{,}415\times10^{-6}} & \ensuremath{-3{,}077\times10^{-6}} & \ensuremath{-1{,}08\times10^{-5}}\\
+APR4 & 1{,}492 & 11{,}298 & 0{,}1950 & \ensuremath{1{,}631\times10^{-6}} & \ensuremath{-3{,}748\times10^{-6}} & \ensuremath{2{,}442\times10^{-6}} & \ensuremath{-3{,}067\times10^{-6}} & \ensuremath{-1{,}10\times10^{-5}}\\
+APR4 & 1{,}6 & 11{,}259 & 0{,}2098 & \ensuremath{1{,}715\times10^{-6}} & \ensuremath{-3{,}763\times10^{-6}} & \ensuremath{2{,}534\times10^{-6}} & \ensuremath{-3{,}024\times10^{-6}} & \ensuremath{-1{,}18\times10^{-5}}\\
+APR4 & 1{,}8 & 11{,}130 & 0{,}2388 & \ensuremath{1{,}873\times10^{-6}} & \ensuremath{-3{,}759\times10^{-6}} & \ensuremath{2{,}696\times10^{-6}} & \ensuremath{-2{,}909\times10^{-6}} & \ensuremath{-1{,}33\times10^{-5}}\\
+APR4 & 2{,}0 & 10{,}867 & 0{,}2718 & \ensuremath{2{,}048\times10^{-6}} & \ensuremath{-3{,}705\times10^{-6}} & \ensuremath{2{,}859\times10^{-6}} & \ensuremath{-2{,}730\times10^{-6}} & \ensuremath{-1{,}51\times10^{-5}}\\
+T1 & 1{,}2 & 11{,}866 & 0{,}1493 & \ensuremath{1{,}363\times10^{-6}} & \ensuremath{-3{,}607\times10^{-6}} & \ensuremath{2{,}128\times10^{-6}} & \ensuremath{-3{,}114\times10^{-6}} & \ensuremath{-8{,}73\times10^{-6}}\\
+T1 & 1{,}4 & 11{,}754 & 0{,}1759 & \ensuremath{1{,}529\times10^{-6}} & \ensuremath{-3{,}709\times10^{-6}} & \ensuremath{2{,}327\times10^{-6}} & \ensuremath{-3{,}099\times10^{-6}} & \ensuremath{-1{,}01\times10^{-5}}\\
+T1 & 1{,}460 & 11{,}709 & 0{,}1841 & \ensuremath{1{,}579\times10^{-6}} & \ensuremath{-3{,}729\times10^{-6}} & \ensuremath{2{,}384\times10^{-6}} & \ensuremath{-3{,}085\times10^{-6}} & \ensuremath{-1{,}06\times10^{-5}}\\
+T1 & 1{,}492 & 11{,}683 & 0{,}1886 & \ensuremath{1{,}606\times10^{-6}} & \ensuremath{-3{,}738\times10^{-6}} & \ensuremath{2{,}414\times10^{-6}} & \ensuremath{-3{,}075\times10^{-6}} & \ensuremath{-1{,}08\times10^{-5}}\\
+T1 & 1{,}6 & 11{,}578 & 0{,}2041 & \ensuremath{1{,}697\times10^{-6}} & \ensuremath{-3{,}758\times10^{-6}} & \ensuremath{2{,}514\times10^{-6}} & \ensuremath{-3{,}032\times10^{-6}} & \ensuremath{-1{,}16\times10^{-5}}\\
+T1 & 1{,}8 & 11{,}285 & 0{,}2355 & \ensuremath{1{,}875\times10^{-6}} & \ensuremath{-3{,}755\times10^{-6}} & \ensuremath{2{,}697\times10^{-6}} & \ensuremath{-2{,}904\times10^{-6}} & \ensuremath{-1{,}34\times10^{-5}}\\
+T1 & 2{,}0 & 10{,}653 & 0{,}2772 & \ensuremath{2{,}105\times10^{-6}} & \ensuremath{-3{,}673\times10^{-6}} & \ensuremath{2{,}906\times10^{-6}} & \ensuremath{-2{,}655\times10^{-6}} & \ensuremath{-1{,}58\times10^{-5}}\\
+T2 & 1{,}2 & 12{,}689 & 0{,}1396 & \ensuremath{1{,}282\times10^{-6}} & \ensuremath{-3{,}538\times10^{-6}} & \ensuremath{2{,}027\times10^{-6}} & \ensuremath{-3{,}104\times10^{-6}} & \ensuremath{-8{,}06\times10^{-6}}\\
+T2 & 1{,}4 & 12{,}751 & 0{,}1621 & \ensuremath{1{,}423\times10^{-6}} & \ensuremath{-3{,}653\times10^{-6}} & \ensuremath{2{,}202\times10^{-6}} & \ensuremath{-3{,}118\times10^{-6}} & \ensuremath{-9{,}20\times10^{-6}}\\
+T2 & 1{,}460 & 12{,}766 & 0{,}1689 & \ensuremath{1{,}464\times10^{-6}} & \ensuremath{-3{,}679\times10^{-6}} & \ensuremath{2{,}251\times10^{-6}} & \ensuremath{-3{,}115\times10^{-6}} & \ensuremath{-9{,}54\times10^{-6}}\\
+T2 & 1{,}492 & 12{,}772 & 0{,}1725 & \ensuremath{1{,}486\times10^{-6}} & \ensuremath{-3{,}691\times10^{-6}} & \ensuremath{2{,}277\times10^{-6}} & \ensuremath{-3{,}111\times10^{-6}} & \ensuremath{-9{,}72\times10^{-6}}\\
+T2 & 1{,}6 & 12{,}788 & 0{,}1847 & \ensuremath{1{,}558\times10^{-6}} & \ensuremath{-3{,}725\times10^{-6}} & \ensuremath{2{,}361\times10^{-6}} & \ensuremath{-3{,}095\times10^{-6}} & \ensuremath{-1{,}03\times10^{-5}}\\
+T2 & 1{,}8 & 12{,}788 & 0{,}2078 & \ensuremath{1{,}690\times10^{-6}} & \ensuremath{-3{,}761\times10^{-6}} & \ensuremath{2{,}508\times10^{-6}} & \ensuremath{-3{,}039\times10^{-6}} & \ensuremath{-1{,}15\times10^{-5}}\\
+T2 & 2{,}0 & 12{,}736 & 0{,}2319 & \ensuremath{1{,}823\times10^{-6}} & \ensuremath{-3{,}766\times10^{-6}} & \ensuremath{2{,}646\times10^{-6}} & \ensuremath{-2{,}951\times10^{-6}} & \ensuremath{-1{,}28\times10^{-5}}\\
+MPA1 & 1{,}2 & 12{,}372 & 0{,}1432 & \ensuremath{1{,}301\times10^{-6}} & \ensuremath{-3{,}557\times10^{-6}} & \ensuremath{2{,}052\times10^{-6}} & \ensuremath{-3{,}108\times10^{-6}} & \ensuremath{-8{,}21\times10^{-6}}\\
+MPA1 & 1{,}4 & 12{,}434 & 0{,}1663 & \ensuremath{1{,}445\times10^{-6}} & \ensuremath{-3{,}667\times10^{-6}} & \ensuremath{2{,}229\times10^{-6}} & \ensuremath{-3{,}116\times10^{-6}} & \ensuremath{-9{,}39\times10^{-6}}\\
+MPA1 & 1{,}460 & 12{,}448 & 0{,}1732 & \ensuremath{1{,}487\times10^{-6}} & \ensuremath{-3{,}691\times10^{-6}} & \ensuremath{2{,}279\times10^{-6}} & \ensuremath{-3{,}111\times10^{-6}} & \ensuremath{-9{,}74\times10^{-6}}\\
+MPA1 & 1{,}492 & 12{,}453 & 0{,}1769 & \ensuremath{1{,}509\times10^{-6}} & \ensuremath{-3{,}703\times10^{-6}} & \ensuremath{2{,}304\times10^{-6}} & \ensuremath{-3{,}107\times10^{-6}} & \ensuremath{-9{,}93\times10^{-6}}\\
+MPA1 & 1{,}6 & 12{,}466 & 0{,}1895 & \ensuremath{1{,}584\times10^{-6}} & \ensuremath{-3{,}734\times10^{-6}} & \ensuremath{2{,}390\times10^{-6}} & \ensuremath{-3{,}086\times10^{-6}} & \ensuremath{-1{,}06\times10^{-5}}\\
+MPA1 & 1{,}8 & 12{,}458 & 0{,}2134 & \ensuremath{1{,}719\times10^{-6}} & \ensuremath{-3{,}765\times10^{-6}} & \ensuremath{2{,}539\times10^{-6}} & \ensuremath{-3{,}022\times10^{-6}} & \ensuremath{-1{,}18\times10^{-5}}\\
+MPA1 & 2{,}0 & 12{,}392 & 0{,}2383 & \ensuremath{1{,}856\times10^{-6}} & \ensuremath{-3{,}763\times10^{-6}} & \ensuremath{2{,}679\times10^{-6}} & \ensuremath{-2{,}924\times10^{-6}} & \ensuremath{-1{,}31\times10^{-5}}\\
+H4 & 1{,}2 & 14{,}045 & 0{,}1262 & \ensuremath{1{,}201\times10^{-6}} & \ensuremath{-3{,}451\times10^{-6}} & \ensuremath{1{,}923\times10^{-6}} & \ensuremath{-3{,}074\times10^{-6}} & \ensuremath{-7{,}45\times10^{-6}}\\
+H4 & 1{,}4 & 13{,}952 & 0{,}1482 & \ensuremath{1{,}349\times10^{-6}} & \ensuremath{-3{,}595\times10^{-6}} & \ensuremath{2{,}111\times10^{-6}} & \ensuremath{-3{,}112\times10^{-6}} & \ensuremath{-8{,}62\times10^{-6}}\\
+H4 & 1{,}460 & 13{,}905 & 0{,}1550 & \ensuremath{1{,}395\times10^{-6}} & \ensuremath{-3{,}630\times10^{-6}} & \ensuremath{2{,}167\times10^{-6}} & \ensuremath{-3{,}115\times10^{-6}} & \ensuremath{-9{,}00\times10^{-6}}\\
+H4 & 1{,}492 & 13{,}875 & 0{,}1588 & \ensuremath{1{,}420\times10^{-6}} & \ensuremath{-3{,}647\times10^{-6}} & \ensuremath{2{,}197\times10^{-6}} & \ensuremath{-3{,}114\times10^{-6}} & \ensuremath{-9{,}20\times10^{-6}}\\
+H4 & 1{,}6 & 13{,}744 & 0{,}1719 & \ensuremath{1{,}505\times10^{-6}} & \ensuremath{-3{,}696\times10^{-6}} & \ensuremath{2{,}298\times10^{-6}} & \ensuremath{-3{,}103\times10^{-6}} & \ensuremath{-9{,}94\times10^{-6}}\\
+H4 & 1{,}8 & 13{,}326 & 0{,}1995 & \ensuremath{1{,}681\times10^{-6}} & \ensuremath{-3{,}752\times10^{-6}} & \ensuremath{2{,}496\times10^{-6}} & \ensuremath{-3{,}036\times10^{-6}} & \ensuremath{-1{,}15\times10^{-5}}\\
+H4 & 2{,}0 & 12{,}183 & 0{,}2424 & \ensuremath{1{,}955\times10^{-6}} & \ensuremath{-3{,}728\times10^{-6}} & \ensuremath{2{,}770\times10^{-6}} & \ensuremath{-2{,}821\times10^{-6}} & \ensuremath{-1{,}43\times10^{-5}}\\
+\bottomrule
+\end{longtable}}
+\begin{figure}[h]\centering\includegraphics[width=\linewidth]{fig1_sigma_prime_HU.png}
+\caption{Balra: $|\sigma'|$ a kompaktság függvényében (folytonos: éter + TAL; szaggatott: csak éter) és az $|\hat\alpha_2|<1{,}6\times10^{-9}$-hez szükséges érték (pontozott). Jobbra: $\sigma$.}\end{figure}
+\FloatBarrier
+
+\section{Független módszerek és konvergencia}
+1,4 naptömegnél minden EOS-ra a három módszer $\sigma'$-ben $\ensuremath{7{,}2\times10^{-5}}$ (éter) és $\ensuremath{2{,}5\times10^{-5}}$ (éter + TAL), $\sigma$-ban $\ensuremath{6{,}5\times10^{-5}}$ pontossággal egyezik (\ref{tab:meth}.~táblázat). A belső sugár, az integrátor-tolerancia, az integrátor (explicit DOP853 kontra implicit Radau), az elemszám, a boostkészlet és a szögkvadratúra változtatása $\sigma'$-t legfeljebb $\ensuremath{1{,}5\times10^{-4}}$-del mozdítja (\ref{tab:conv}.~táblázat, \ref{fig:conv}.~ábra).
+\begin{table}[h]\centering\small
+\caption{$\sigma'$ 1,4 naptömegnél a három módszerrel ($r_{\rm out}=10^5R$).}\label{tab:meth}
+\begin{tabular}{llcccc}
+\toprule
+EOS & változat & lövés & kollokációs BVP & véges boost (FD) & legnagyobb rel.\ eltérés\\
+\midrule
+SLy & éter & \ensuremath{-3{,}70920\times10^{-6}} & \ensuremath{-3{,}70920\times10^{-6}} & \ensuremath{-3{,}70894\times10^{-6}} & \ensuremath{7{,}1\times10^{-5}}\\
+SLy & éter + TAL & \ensuremath{-3{,}09938\times10^{-6}} & -- & \ensuremath{-3{,}09937\times10^{-6}} & \ensuremath{4{,}2\times10^{-6}}\\
+APR4 & éter & \ensuremath{-3{,}72378\times10^{-6}} & \ensuremath{-3{,}72378\times10^{-6}} & \ensuremath{-3{,}72351\times10^{-6}} & \ensuremath{7{,}2\times10^{-5}}\\
+APR4 & éter + TAL & \ensuremath{-3{,}09310\times10^{-6}} & -- & \ensuremath{-3{,}09309\times10^{-6}} & \ensuremath{4{,}1\times10^{-6}}\\
+T1 & éter & \ensuremath{-3{,}70905\times10^{-6}} & \ensuremath{-3{,}70905\times10^{-6}} & \ensuremath{-3{,}70879\times10^{-6}} & \ensuremath{7{,}1\times10^{-5}}\\
+T1 & éter + TAL & \ensuremath{-3{,}09930\times10^{-6}} & -- & \ensuremath{-3{,}09925\times10^{-6}} & \ensuremath{1{,}6\times10^{-5}}\\
+T2 & éter & \ensuremath{-3{,}65291\times10^{-6}} & \ensuremath{-3{,}65291\times10^{-6}} & \ensuremath{-3{,}65267\times10^{-6}} & \ensuremath{6{,}7\times10^{-5}}\\
+T2 & éter + TAL & \ensuremath{-3{,}11803\times10^{-6}} & -- & \ensuremath{-3{,}11795\times10^{-6}} & \ensuremath{2{,}5\times10^{-5}}\\
+MPA1 & éter & \ensuremath{-3{,}66714\times10^{-6}} & \ensuremath{-3{,}66714\times10^{-6}} & \ensuremath{-3{,}66689\times10^{-6}} & \ensuremath{6{,}8\times10^{-5}}\\
+MPA1 & éter + TAL & \ensuremath{-3{,}11636\times10^{-6}} & -- & \ensuremath{-3{,}11634\times10^{-6}} & \ensuremath{6{,}2\times10^{-6}}\\
+H4 & éter & \ensuremath{-3{,}59512\times10^{-6}} & \ensuremath{-3{,}59512\times10^{-6}} & \ensuremath{-3{,}59489\times10^{-6}} & \ensuremath{6{,}4\times10^{-5}}\\
+H4 & éter + TAL & \ensuremath{-3{,}11230\times10^{-6}} & -- & \ensuremath{-3{,}11226\times10^{-6}} & \ensuremath{1{,}4\times10^{-5}}\\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{table}[h]\centering\small
+\caption{Konvergencia, SLy 1,4 naptömeg, éter + TAL.}\label{tab:conv}
+\begin{tabular}{P{6.0cm}cccc}
+\toprule
+eset & $\sigma$ & $\sigma'$ & rel.\ eltér.\ $\sigma$ & rel.\ eltér.\ $\sigma'$\\
+\midrule
+lövés: referencia r0=1e-3 km, r\_out=1e5 R, rtol=1e-11, DOP853 & \ensuremath{2{,}326937\times10^{-6}} & \ensuremath{-3{,}099380\times10^{-6}} & 0 & 0\\
+lövés: r\_out = 1e4 R & \ensuremath{2{,}326922\times10^{-6}} & \ensuremath{-3{,}099341\times10^{-6}} & \ensuremath{-6{,}5\times10^{-6}} & \ensuremath{-1{,}3\times10^{-5}}\\
+lövés: r\_out = 1e6 R & \ensuremath{2{,}326730\times10^{-6}} & \ensuremath{-3{,}099356\times10^{-6}} & \ensuremath{-8{,}9\times10^{-5}} & \ensuremath{-7{,}8\times10^{-6}}\\
+lövés: r0 = 1e-2 km & \ensuremath{2{,}326937\times10^{-6}} & \ensuremath{-3{,}099380\times10^{-6}} & \ensuremath{2{,}1\times10^{-7}} & \ensuremath{-4{,}4\times10^{-8}}\\
+lövés: rtol = 1e-9 & \ensuremath{2{,}326936\times10^{-6}} & \ensuremath{-3{,}099379\times10^{-6}} & \ensuremath{-1{,}6\times10^{-7}} & \ensuremath{-9{,}4\times10^{-8}}\\
+lövés: rtol = 1e-13 & \ensuremath{2{,}326939\times10^{-6}} & \ensuremath{-3{,}099379\times10^{-6}} & \ensuremath{8{,}9\times10^{-7}} & \ensuremath{-1{,}4\times10^{-7}}\\
+lövés: Radau (implicit) integrátor & \ensuremath{2{,}326980\times10^{-6}} & \ensuremath{-3{,}099382\times10^{-6}} & \ensuremath{1{,}8\times10^{-5}} & \ensuremath{9{,}0\times10^{-7}}\\
+FD: N = 1000 elem & \ensuremath{2{,}326612\times10^{-6}} & \ensuremath{-3{,}099469\times10^{-6}} & \ensuremath{-1{,}4\times10^{-4}} & \ensuremath{2{,}9\times10^{-5}}\\
+FD: N = 2000 elem & \ensuremath{2{,}326858\times10^{-6}} & \ensuremath{-3{,}099367\times10^{-6}} & \ensuremath{-3{,}4\times10^{-5}} & \ensuremath{-4{,}2\times10^{-6}}\\
+FD: N = 4000 elem & \ensuremath{2{,}326926\times10^{-6}} & \ensuremath{-3{,}099339\times10^{-6}} & \ensuremath{-4{,}8\times10^{-6}} & \ensuremath{-1{,}3\times10^{-5}}\\
+FD: boostok p = 0.05..0.25, p\textasciicircum{}2-ben harmadfokú & \ensuremath{2{,}326859\times10^{-6}} & \ensuremath{-3{,}098919\times10^{-6}} & \ensuremath{-3{,}3\times10^{-5}} & \ensuremath{-1{,}5\times10^{-4}}\\
+FD: 32 szögcsomópont & \ensuremath{2{,}326858\times10^{-6}} & \ensuremath{-3{,}099367\times10^{-6}} & \ensuremath{-3{,}4\times10^{-5}} & \ensuremath{-4{,}2\times10^{-6}}\\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{figure}[h]\centering\includegraphics[width=0.85\linewidth]{fig3_methods_HU.png}
+\caption{$\sigma'$ relatív eltérése a referenciafutástól minden konvergencia-esetre.}\label{fig:conv}\end{figure}
+\FloatBarrier
+
+\section{Hibakeret és korlátok}
+\begin{itemize}\setlength\itemsep{1pt}
+\item Numerikus: módszerek közti szórás $\le\ensuremath{7{,}2\times10^{-5}}$, konvergencia $\le\ensuremath{1{,}5\times10^{-4}}$, külső határ extrapolációja $\le\ensuremath{3{,}0\times10^{-4}}$ (relatív). $\sigma'$ numerikus bizonytalanságaként $3\times10^{-4}$ relatív értéket adunk meg.
+\item Csatolásbeli csonkolás: a számolt tagokhoz képest $c_i$ és $x$ rendű (kb. $10^{-5}$) tagokat elhagyunk.
+\item Állapotegyenlet: a hat EOS közti szórás rögzített tömegnél fizikai, nem hiba; a \ref{tab:ns}.~táblázat mutatja (az összes csillagon $\sigma'$-ben kb. 15\,\%).
+\item Korlátok: nem forgó, hideg csillagok általános relativitáselméleti háttéren; szakaszonként politróp EOS-illesztések; $c_i$-ben és $x$-ben lineáris rend; a \ref{sec:a2}.~szakasz magányos pulzár megfeleltetése feltevés; a 80. egyenlet $C^3$-es tagja nincs eldöntve.
+\end{itemize}
+E bizonytalanságok egyike sem esik három nagyságrenden belül ahhoz, hogy az $\hat\alpha_2$ ítéletet megváltoztassa.
+
+\section{Az erős téri $\hat\alpha_2$ sor}\label{sec:a2}
+\textbf{1. út: Gupta és mtsai (A.14), $m_2\to\infty$ (számolva).} A számolt $\sigma$ és $\sigma'$ értékekkel $\hat\alpha_2\in[\ensuremath{-3{,}12\times10^{-6}},\,\ensuremath{-2{,}65\times10^{-6}}]$ az összes csillagon (éter + TAL; SLy 1,4: $\ensuremath{-3{,}10\times10^{-6}}$), csak éterrel $[\ensuremath{-3{,}77\times10^{-6}},\,\ensuremath{-3{,}45\times10^{-6}}]$. A legkisebb arány az $1{,}6\times10^{-9}$ korláthoz 1658. \textbf{Státusz (3. változat): modellen belüli feszültségjelző} (A6; \ref{sec:v3r1}.~alszakasz). Az $1{,}8\times10^{-4}$ pályakorláthoz (Shao és Wex 2012) a legnagyobb arány $\ensuremath{2{,}1\times10^{-2}}$: megfelel.
+
+\textbf{Áthangolhatók-e a csatolások?} Minden éter-csatolást $k$-val skálázva (\ref{fig:tune}.~ábra): TAL nélkül a sor csak $k\le\ensuremath{4{,}2\times10^{-4}}$, azaz $c_{14}\le\ensuremath{1{,}7\times10^{-9}}$ esetén felel meg. A TAL-rész egymagában $\ensuremath{3{,}8\times10^{-7}}$--$\ensuremath{1{,}0\times10^{-6}}$ járulékot ad $|\hat\alpha_2|$-höz a benchmark éterpontban, ami $x\le\ensuremath{5{,}9\times10^{-9}}$-t ($\alpha_Y\le\ensuremath{7{,}4\times10^{-8}}$) kívánna. A két rész kioltása csillagonként létezik, de EOS-tól és tömegtől függően 0{,}109 és 0{,}277 közötti $k$-nál (szórás 154\,\%); a legjobb közös érték, $k=0{,}196$, mellett $|\hat\alpha_2|=\ensuremath{3{,}0\times10^{-7}}$ marad, a korlát 188-szorosa. Az éter-csatolások semmilyen $k\in[\ensuremath{1\times10^{-5}},10]$ skálázása nem menti meg a benchmark $x$-et.
+
+\textbf{2. út: spinprecesszió (külső).} Shao és mtsai (2013) korlátja két magányos milliszekundumos pulzár profiljának spinprecessziós változása hiányából származik; ez más megfigyelhető, mint az (A.14) pályamennyiség. Foutch (2026, nem lektorált) ezt $\hat\alpha_2^{\rm spin}=\eta F(x,C)$ alakban számolja, $\eta=c_{14}$; az $x\simeq1$ egyenesen (benchmarkunkban $x=c_{14}/c_2=0{,}99974$) $F=-0{,}209$ és $-0{,}193$ között van $C=0{,}1318$--$0{,}2024$ esetén (n = 1 politrópok). $\eta=4\times10^{-6}$ mellett ez $\hat\alpha_2^{\rm spin}=\ensuremath{-8{,}36\times10^{-7}}$ és $\ensuremath{-7{,}72\times10^{-7}}$ közötti értéket ad, a korlát 483--523-szeresét; megfeleléshez $\eta<\ensuremath{7{,}684\times10^{-9}}$ kellene (a benchmarknál 521-szor kisebb). A javasolt éter-benchmarkon ($\eta=5\times10^{-10}$, \ref{sec:bench}.~szakasz) az éter-rész legfeljebb \ensuremath{1{,}05\times10^{-10}}, a korlát 0{,}065-szerese. A TAL-részt a \ref{sec:route2}.~szakasz tárgyalja. \textbf{Az éter-rész státusza:} a régi benchmarkon bukik, a javasolt éter-benchmarkon megfelel (Foutch khronometrikus $F$-je, lásd \ref{sec:route2}.~szakasz).
+
+\textbf{Ítélet (3. változat).} Az 1. út modellen belüli jelző (\ref{sec:v3r1}.~alszakasz). A megfigyelési ítélet a 2. útból jön, amelyet most a rendjének minden tagjával kiszámoltunk (\ref{sec:v3r2}.~alszakasz): a benchmark $x$ TAL-csatolással mindkét benchmarkon bukik; az éter-rész egymagában a javasolt éter-benchmarkon megfelel.
+
+\textbf{Megfelelő tartomány (mindkét út).} Mivel a régi benchmark bukik, $\hat\alpha_2$-t végigpásztáztuk a $c_{14}\in\{10^{-8},10^{-7},10^{-6},4\times10^{-6},2{,}5\times10^{-5}\}$, $y=c_{14}/c_2\in\{0{,}3;1;3\}$ és $c_1\in\{3{,}6;5\}\times10^{-6}$ értékeken (a $3{,}544\times10^{-6}$ dőlés-stabilitási minimumon vagy felette), $c_{13}=0$ mellett, öt csillagra (H4 1,2; SLy 1,2, 1,4, 1,6, 2,0 naptömeg), 30 pontban (\ref{fig:region}.~ábra, \texttt{region\_scan.py}), a \ref{sec:stab}.~szakasz Ritz-féle végeselem-módszerével pedig $c_{14}=10^{-9}$-ig. A $c_{14}>c_1$ pontokban a spin-1 módus fénynél lassabb, ezeket a Cserenkov-feltétel kizárja (szürke sáv és keresztek); 21 pont marad. \emph{Éter-rész:} $|\hat\alpha_2|/c_{14}$ 0{,}73 és 1{,}04 között van, $c_1$-től független és $y$-tól alig függ, így az 1. út $c_{14}\le\ensuremath{1{,}5\times10^{-9}}$ esetén, a 2. út (Foutch 2026) $x\simeq1$ mellett $c_{14}<\ensuremath{7{,}684\times10^{-9}}$, $x\ll1$ mellett $<\ensuremath{3{,}925\times10^{-9}}$ esetén felel meg. \emph{A benchmark $x$ TAL-csatolással:} azok a pontok, amelyeket a lövéses módszer nem tudott feloldani, nem numerikus hibák: ott a dipól éter-módus másodrendű energiájának 1--21 negatív sajátértéke van (\ref{sec:stab}.~szakasz), a sztatikus csillag nyeregpont, és $\sigma$-nak nincs fizikai értelme. A végeselemes pásztázás mind a(z) 43 lineárisan stabil pontjában a csatolt $|\hat\alpha_2|$ legrosszabb értéke legalább \ensuremath{6{,}99\times10^{-7}} (\ref{fig:cpl}.~ábra). \textbf{Válasz:} az éter-szektor megfelel, ha $c_{13}=0$, $c_{14}\le\ensuremath{1{,}5\times10^{-9}}$, $c_{14}\le c_1$, $c_1\ge3{,}544\times10^{-6}$ és $c_{123}$ a kritikus értéke felett van (az öt csillagra legfeljebb \ensuremath{7{,}95\times10^{-7}}); a \ref{sec:bench}.~szakasz javasolt éter-benchmarkja ebben a tartományban van. A benchmark $x$ TAL-csatolással egyetlen stabil pont sem felel meg az 1. úton; ehhez $x\le\ensuremath{3{,}4\times10^{-9}}$ ($\alpha_Y\le\ensuremath{4{,}2\times10^{-8}}$) kellene, messze a MORE TAL-tesztelési tartománya alatt.
+\begin{figure}[h]\centering\includegraphics[width=0.8\linewidth]{fig6_alpha2hat_region_HU.png}
+\caption{A legnagyobb $|\hat\alpha_2|$ öt csillagon $c_{14}$ függvényében. Folytonos: 1. út, csak éter (három $c_{14}/c_2$ érték; négyzetek: $c_1=3{,}6\times10^{-6}$; vastag szürke: Ritz-végeselem $10^{-9}$-ig); pontozott rombuszok: 1. út TAL-lal, lineárisan stabil pontokon; háromszögek: a csatolt feladatnak negatív módusa van (nincs érték); szürke sáv és keresztek: $c_{14}>c_1$ miatt kizárva; szaggatott: 2. út éter-része; csillag: javasolt éter-benchmark; piros: korlát.}\label{fig:region}\end{figure}
+\begin{figure}[h]\centering\includegraphics[width=0.8\linewidth]{fig5_alpha2hat_scaling_HU.png}
+\caption{A legnagyobb $|\hat\alpha_2|$ (1. út) az összes csillagon, ha minden éter-csatolást $k$-val skálázunk; folytonos: a benchmark TAL-csatolással, szaggatott: csak éter.}\label{fig:tune}\end{figure}
+\FloatBarrier
+
+\section{A csatolt dipól-feladat stabilitása}\label{sec:stab}
+A dipól ($l=1$) éter-módus $E_2[W]=\int l_2\,dr$ másodrendű energiája kvadratikus forma; a távol $W\to1$ sztatikus megoldás csak akkor minimum, ha ez a forma pozitív definit a középpontban reguláris, $r_{\rm out}$-ban eltűnő perturbációkon. Két független próbát használtunk (\texttt{gaps\_2026-12-14/stab.py}): a Hesse-mátrix tehetetlenségét lineáris Ritz-végeselemekkel $\ln r$-ben és Gauss-kvadratúrával (Sylvester tehetetlenségi tétele szerint a negatív sajátértékek száma nem függ a bázistól), valamint az Euler--Lagrange-rendszer Jacobi-konjugált pontjainak számát (a középpontból induló reguláris megoldások, QR-újraortonormálás). A Jacobi-szám és a Morse-index minden ellenőrzött pontban egyezik (7/7, 4/4, 0/0, 0/0). Mivel $H=H_{ae}+k_TH_T$ a $k_T=x/x_{\rm bench}$ TAL-erősségben lineáris, a kritikus erősség egy általánosított sajátérték-feladatból adódik: $k_T^*=1/\max{\rm eig}(-H_T,H_{ae})$.
+
+Eredmények. (i) Minden pontnak, amelyet a lövéses módszer nem tudott feloldani, 1--21 negatív módusa van, és a korábbi feloldási kritérium 21/21 sebesség szerint megengedett pontban egyezik a Morse-indexszel. (ii) A szabályozó paraméter $c_{123}$ ($c_{13}=0$ mellett $=c_2$), nem $c_{14}$: a benchmark $x$, $c_{14}=10^{-9}$ és $c_1=5\times10^{-6}$ mellett a kritikus érték H4 1{,}2: \ensuremath{1{,}78\times10^{-7}}, SLy 1{,}2: \ensuremath{2{,}43\times10^{-7}}, SLy 1{,}4: \ensuremath{3{,}27\times10^{-7}}, SLy 1{,}6: \ensuremath{4{,}30\times10^{-7}}, SLy 2{,}0: \ensuremath{7{,}95\times10^{-7}} (\ref{fig:stab}.~ábra), $c_1$-től és $c_{14}$-től alig függ. (iii) $c_{123}=4\times10^{-6}$ mellett az öt csillag legkisebb $k_T^*$ értéke 2{,}68 (javasolt benchmark) és 2{,}60 (régi benchmark), tehát mindkettő lineárisan stabil. $c_{14}>0$ esetén az éter kinetikus energiája pozitív, így egy ilyen pontnak sztatikus $\ell=1$ negatív módusa van külső Dirichlet-feltétellel, feltételesen (e peremfeltételtől és az $l=1$ szektortól függően); a növekedési ráta becslése a \ref{sec:v3grow}.~alszakaszban. A Ritz-módszer $\sigma$-t és $\sigma'$-t is adja; a régi benchmarkon (SLy 1,4) a lövéses módszerrel $\sigma$-ban $1{,}3\times10^{-4}$, $\sigma'$-ben $2\times10^{-5}$ pontossággal egyezik. Ezzel megismételtük a csatolt pásztázást $c_{14}=10^{-9}$ és $4\times10^{-6}$ között, $c_2\in\{1,2,4,10,25\}\times10^{-6}$, $c_1\in\{3{,}6;5\}\times10^{-6}$ mellett (43 pont, ebből 43 lineárisan stabil): a csatolt $|\hat\alpha_2|$ legrosszabb értékének minimuma \ensuremath{6{,}99\times10^{-7}} (\ref{fig:cpl}.~ábra); $c_{123}^*$ közelében a csatolt érték felerősödik ($c_2=10^{-6}$ mellett legfeljebb \ensuremath{2{,}0\times10^{-4}}).
+\begin{figure}[h]\centering\includegraphics[width=0.78\linewidth]{fig7_stability_HU.png}
+\caption{A csatolt dipól-feladat stabilitása: Morse-index és kritikus $c_{123}$ öt csillagra (Hesse-tehetetlenség, Ritz-végeselem; Jacobi-konjugált pontokkal megerősítve).}\label{fig:stab}\end{figure}
+\begin{figure}[h]\centering\includegraphics[width=0.78\linewidth]{fig8_alpha2hat_coupled_HU.png}
+\caption{A csatolt $|\hat\alpha_2|$ legrosszabb értéke (1. út, öt csillag) a végeselemes pásztázás lineárisan stabil pontjain, $c_{14}$ függvényében több $c_2$-re; piros: $1{,}6\times10^{-9}$ korlát.}\label{fig:cpl}\end{figure}
+\FloatBarrier
+
+\section{Az éter-benchmarkok egymás mellett}\label{sec:bench}
+A mikrohatás-csomag régi benchmarkját és a javasolt éter-benchmarkot ($c_1=5\times10^{-6}$, $c_2=4\times10^{-6}$, $c_3=-5\times10^{-6}$, $c_4=-4{,}9995\times10^{-6}$; $c_{14}=5\times10^{-10}$, $c_{13}=0$) egymás mellett mutatjuk (\ref{tab:bench}.~táblázat, \texttt{gaps\_2026-12-14/bench\_compare.py}). A TAL skalár szektor ($x$, $\alpha_Y$) változatlan. A gyenge téri sorok a mikrohatás-csomag egzakt Foster--Jacobson-kifejezéseit használják; a $\mathrm{d}c_2$ sorokat a csomag $c_2=c_{14}/(1-2c_{14})+\mathrm{d}c_2$ relációjával számoltuk újra, és a régi pontban az újraszámolás visszaadja a tárolt értékeket. Az új pontban minden $c_2$-re $|\alpha_2|\le\ensuremath{2{,}50\times10^{-10}}$, messze minden $\alpha_2$-korlát alatt, így egyik korlát sem szűkíti $\mathrm{d}c_2$-t (az ablak korlátlan). Az erős téri sorok ugyanazt az öt csillagot használják, mint a \ref{sec:stab}.~szakasz ($\hat\alpha_1$: a \ref{sec:a2}.~szakasz hat EOS-os tartományai).
+{\footnotesize\begin{longtable}{p{4.6cm}p{3.7cm}p{3.7cm}p{1.3cm}p{1.3cm}}
+\caption{A régi benchmark és a javasolt éter-benchmark soronként.}\label{tab:bench}\\
+\toprule Sor & régi benchmark & javasolt benchmark & régi & javasolt \\ \midrule\endhead
+$c_1$ & \ensuremath{5{,}000\times10^{-6}} & \ensuremath{5{,}000\times10^{-6}} & paraméter & paraméter \\
+$c_2$ & \ensuremath{4{,}001032\times10^{-6}} & \ensuremath{4{,}000\times10^{-6}} & paraméter & paraméter \\
+$c_3$ & \ensuremath{-4{,}9999999995\times10^{-6}} & \ensuremath{-5{,}000\times10^{-6}} & paraméter & paraméter \\
+$c_4$ & \ensuremath{-1{,}000\times10^{-6}} & \ensuremath{-4{,}9995\times10^{-6}} & paraméter & paraméter \\
+$c_{14}$ & \ensuremath{4{,}00\times10^{-6}} & \ensuremath{5{,}00\times10^{-10}} & \textbf{megfelel} & \textbf{megfelel} \\
+$c_{13}$ & \ensuremath{5{,}0\times10^{-16}} & 0 & \textbf{megfelel} & \textbf{megfelel} \\
+$c_{123}$ & \ensuremath{4{,}001032\times10^{-6}} & \ensuremath{4{,}000\times10^{-6}} & paraméter & paraméter \\
+$\alpha_1$ (éter) & \ensuremath{-1{,}600\times10^{-5}} & \ensuremath{-2{,}000\times10^{-9}} & paraméter & paraméter \\
+$\alpha_2$ (éter), $|\alpha_2|<4\times10^{-7}$ & \ensuremath{-4{,}9987\times10^{-10}} & \ensuremath{-2{,}4997\times10^{-10}} & \textbf{megfelel} & \textbf{megfelel} \\
+gyenge tér $\alpha_1$ (TAL + éter), $|\alpha_1|<10^{-4}$ & \ensuremath{-3{,}0959\times10^{-5}} & \ensuremath{-1{,}4961\times10^{-5}} & \textbf{megfelel} & \textbf{megfelel} \\
+sebesség$^2$ spin-0 & 1{,}00025 & 7999{,}95 & \textbf{megfelel} & \textbf{megfelel} \\
+sebesség$^2$ spin-1 & 1{,}25 & 10000 & \textbf{megfelel} & \textbf{megfelel} \\
+sebesség$^2$ spin-2 & 1 & 1 & \textbf{megfelel} & \textbf{megfelel} \\
+energia spin-0 & \ensuremath{8{,}00\times10^{-6}} & \ensuremath{1{,}00\times10^{-9}} & \textbf{megfelel} & \textbf{megfelel} \\
+energia spin-1 & \ensuremath{1{,}00\times10^{-5}} & \ensuremath{1{,}00\times10^{-5}} & \textbf{megfelel} & \textbf{megfelel} \\
+dőlés-stabilitás $c_1\ge3{,}544\times10^{-6}$ & \ensuremath{5{,}00\times10^{-6}} & \ensuremath{5{,}00\times10^{-6}} & \textbf{megfelel} & \textbf{megfelel} \\
+$G_N/G$ & 1{,}000002000 & 1{,}00000000025 & paraméter & paraméter \\
+$G_{\rm c}/G_N-1$ (BBN, $|\cdot|<1/8$) & \ensuremath{-8{,}001\times10^{-6}} & \ensuremath{-6{,}000\times10^{-6}} & \textbf{megfelel} & \textbf{megfelel} \\
+$\Lambda_{ae}$ [GeV] & \ensuremath{4{,}87\times10^{15}} & \ensuremath{5{,}76\times10^{12}} & paraméter & paraméter \\
+$\beta$ (gravitonhurok) & \ensuremath{1{,}27\times10^{-8}} & \ensuremath{1{,}77\times10^{-14}} & \textbf{megfelel} & \textbf{megfelel} \\
+$c_2$ fénysebességű spin-0-hoz & \ensuremath{4{,}000032\times10^{-6}} & \ensuremath{5{,}000\times10^{-10}} & paraméter & paraméter \\
+$\mathrm{d}c_2$ & \ensuremath{1{,}00\times10^{-9}} & \ensuremath{3{,}9995\times10^{-6}} & paraméter & paraméter \\
+$\mathrm{d}c_2$ max ($\hat\alpha_2$ / Oost / gyenge) & \ensuremath{3{,}203\times10^{-9}} / \ensuremath{2{,}105\times10^{-7}} / \ensuremath{1{,}000\times10^{-6}} & korlátlan & paraméter & paraméter \\
+relatív $\mathrm{d}c_2$ ablak & \ensuremath{8{,}01\times10^{-4}} & korlátlan & paraméter & paraméter \\
+$\max|\alpha_2|$ bármely $c_2$-re & \ensuremath{2{,}00\times10^{-6}} & \ensuremath{2{,}50\times10^{-10}} & paraméter & paraméter \\
+$k_T^*$ (min, 5 csillag), $>1$ & 2{,}599 & 2{,}680 & \textbf{megfelel} & \textbf{megfelel} \\
+$c_{123}/c_{123}^*$ (SLy 2,0) & 5{,}03 & 5{,}03 & \textbf{megfelel} & \textbf{megfelel} \\
+$\hat\alpha_1$ J1738+0333 & \ensuremath{-1{,}64\times10^{-5}}..\ensuremath{-6{,}76\times10^{-6}} & \ensuremath{-1{,}28\times10^{-5}}..\ensuremath{-5{,}54\times10^{-6}} & \textbf{megfelel} & \textbf{megfelel} \\
+$\hat\alpha_1$ J1909$-$3744 & \ensuremath{-1{,}59\times10^{-5}}..\ensuremath{-6{,}10\times10^{-6}} & \ensuremath{-1{,}28\times10^{-5}}..\ensuremath{-5{,}40\times10^{-6}} & \textbf{megfelel} & \textbf{megfelel} \\
+$\hat\alpha_2$ 1. út, csak éter & \ensuremath{-3{,}77\times10^{-6}}..\ensuremath{-3{,}45\times10^{-6}} & \ensuremath{-4{,}47\times10^{-10}}..\ensuremath{-4{,}11\times10^{-10}} & \textbf{bukik} & \textbf{megfelel} \\
+$\hat\alpha_2$ 1. út, TAL-lal & \ensuremath{-3{,}12\times10^{-6}}..\ensuremath{-2{,}65\times10^{-6}} & \ensuremath{1{,}10\times10^{-6}}..\ensuremath{1{,}78\times10^{-6}} & \textbf{bukik} & \textbf{bukik} \\
+$\hat\alpha_2^{\rm spin}$ 2. út, éter-rész (Foutch) & \ensuremath{8{,}36\times10^{-7}} & \ensuremath{1{,}05\times10^{-10}} & \textbf{bukik} & \textbf{megfelel} \\
+$\hat\alpha_2^{\rm spin}$ 2. út, TAL kinematikai tag & \ensuremath{-1{,}32\times10^{-6}}..\ensuremath{-4{,}01\times10^{-7}} & \ensuremath{-9{,}96\times10^{-7}}..\ensuremath{-2{,}74\times10^{-7}} & nyitott & nyitott \\
+pálya $\hat\alpha_2$ / $1{,}8\times10^{-4}$ (max) & 0{,}0209 & 0{,}0099 & \textbf{megfelel} & \textbf{megfelel} \\
+\bottomrule\end{longtable}}
+
+\section{A 2. út kiterjesztése a TAL-ra}\label{sec:route2}
+\textbf{Definíció.} Foutch normálását használjuk: $\hat\alpha_2^{\rm spin}\equiv(2/T_{\rm rot})\,\partial L_{\rm PF}/\partial(\hat s\cdot\mathbf v)^2$, $T_{\rm rot}=\tfrac12I\Omega^2$, amely Will konvenciójában visszaadja Shao és mtsai (2013) (5) egyenletét. Egy $L(\psi)=-\mathcal K\,\Omega^2w^2\cos^2\psi$ orientációs energia így $\hat\alpha_2^{\rm spin}=-4\mathcal K/I$ értéket ad.
+
+\textbf{Tétel (a TAL-csatolásban elsőrendben).} Csatolódjon az anyag a $\tilde g=g+(1-e^{-2\varphi})\,u\otimes u$ metrikához, és legyen $q_0$ a $\varphi=0$ melletti stacionárius megoldás (forgó, boostolt ÁR-csillag az éter- vagy khronon-konfigurációjával). Ekkor
+\[\hat\alpha_2^{\rm spin}=\hat\alpha_2^{\rm spin}\big|_{\varphi=0}+\hat\alpha_{2,\rm TAL}^{(1)}+O(\varphi^2),\qquad \hat\alpha_{2,\rm TAL}^{(1)}=\frac2{T_{\rm rot}}\frac{\partial\bar L_{\rm TAL}[q_0]}{\partial(\hat s\cdot\mathbf v)^2},\]
+ahol $\bar L_{\rm TAL}$ az $S_{\rm TAL}=\int\sqrt{-g}\,\varphi\,[(\varepsilon+P)\gamma_{\rm rel}^2-P]\,d^4x$ hatás Lagrange-függvényének időátlaga és $\gamma_{\rm rel}=-u\cdot v$. Khronometrikus esetben $\hat\alpha_2^{\rm spin}|_{\varphi=0}=\eta F(x,C)+O(\eta^2)$ (Foutch szétcsatolási tétele); a khrononra ható TAL-forrás a foliációt csak $O(\varphi)$-ben, a $\lambda$-szektor energiáját csak $O(\varphi^2/(\lambda-1))$-ben változtatja meg, így a szétcsatolás $\varphi$-ben elsőrendben megmarad.
+
+\textbf{A bizonyítás lépései} (R1--R8 sympy-állítások a \texttt{route2\_tal.py} fájlban). R1: az anyag hatásának elsőrendű kifejtése $\delta g=(1-e^{-2\varphi})uu$-ban $S_{\rm TAL}$. R2: $\gamma_{\rm rel}=\gamma_a\gamma_u(1-\mathbf a\cdot\mathbf u)$ egzaktul. R3: együttmozgó éterre $\gamma_{\rm rel}=1$, tehát nincs orientációfüggés. R4: egy stacionárius hatás elsőrendű változása a perturbáció a perturbálatlan megoldáson kiértékelve, így a TAL okozta metrika-, anyag-, éter- és fóliáció-változás $O(\varphi)$-ben nem lép be. R5: a lineáris skalár szektorban a héjon vett érték változása $\int\varphi_0\,\delta J$, tehát $\varphi$ a csillag sztatikus tere. R6: az éterre ható TAL-erő eltűnik, ha az éter együtt mozog az anyaggal. R7: a szögátlagok $\langle(\mathbf w\cdot\mathbf n)^2(1-(\hat s\cdot\mathbf n)^2)\rangle=\tfrac13-\tfrac{1+2\cos^2\psi}{15}$ és $\langle(\mathbf w\cdot(\hat s\times\mathbf n))^2\rangle=\tfrac13\sin^2\psi$. R8: az $\mathbf a=-[g\,\mathbf w+(f-g)(\mathbf w\cdot\mathbf n)\mathbf n]$ dipólprofilra és merev forgásra $\gamma_{\rm rel}^2$ orientációfüggő része $O(w^2\Omega^2)$-ben $-\cos^2\psi\,r^2[\tfrac2{15}(f^2-g^2)+\tfrac13g^2]$.
+
+\textbf{Mi lép be.} $O(\varphi\,w^2\Omega^2)$-ben $\hat\alpha^{(1)}_{2,\rm TAL}$ három tag összege. (a) A kinematikai tag: az anyag a boostolt csillag sztatikus $(f,g)$ éterprofilján forog át:
+\[\hat\alpha^{(1)}_{2,\rm kin}=-\frac{4}{I}\int_0^R4\pi\,e^{(\nu+\lambda)/2}r^2\,(\varepsilon+P)\,\varphi\,e^{-\nu}\frac{\tilde\Omega^2}{\Omega^2}\,r^2\Big[\tfrac2{15}(f^2-g^2)+\tfrac13g^2\Big]dr,\]
+ahol $\tilde\Omega=\Omega$, ha az éter a sztatikus megfigyelőkhöz képest nyugszik, és $\tilde\Omega=\varpi=\Omega-\omega$, ha a zérus impulzusmomentumú megfigyelőkhöz (ZAMO) képest; a két választás közrefogja az éter forgási válaszát. (b) A deformációs tag: $\sqrt{-g}\,\varphi(\varepsilon+P)$ $O(\Omega^2)$ rendű $l=2$ változása $(f^2-g^2)$-tel súlyozva. (c) Az éter-válasz tagjai: az éterprofil $O(w\Omega)$ és $O(w\Omega^2)$ rendű változása a forgó, deformált csillagban. A 2. változat az (a) tagot számolta ki; a 3. változat a (b) és (c) tagot is (\ref{sec:v3r2}.~alszakasz).
+
+\textbf{Számok.} Az (a) tagot Hartle--Thorne $O(\Omega)$ csillagokon (keretelhúzás $\omega$, $I=J/\Omega$) értékeltük ki mindkét benchmark $\varphi=0$ éterprofiljával, hat EOS-ra 1,2, 1,4, 1,6 és 2,0 naptömegnél, 96 esetben (\ref{tab:r2}.~táblázat, \ref{fig:r2}.~ábra). Ellenőrzés: $I$ Breu \& Rezzolla (2016) univerzális illesztésével 5{,}0\,\%, Lattimer \& Schutz (2005) relációjával 5{,}0\,\% pontossággal egyezik; az egzakt $\gamma_{\rm rel}^2$ közvetlen háromdimenziós kvadratúrája (2. módszer) a radiális képlettel (1. módszer) \ensuremath{1{,}8\times10^{-4}} pontossággal egyezik, és a tiszta $\cos^2\psi$ alakot adja; Tolman VII csillagokra az egyenletes éterű gyenge téri $-2\langle\varphi\rangle$ értékhez vett arány 0{,}99673 (0{,}001), 0{,}98694 (0{,}004), 0{,}96752 (0{,}010), 0{,}90417 (0{,}030) (arány, $C$), és $C\to0$-ra 1{,}0000-ra extrapolál; az ÁR-határ ($\varphi\to0$) nullát ad. Eredmény: $\hat\alpha^{(1)}_{2,\rm kin}$ \ensuremath{-1{,}32\times10^{-6}} és \ensuremath{-4{,}01\times10^{-7}} között (régi benchmark), illetve \ensuremath{-9{,}96\times10^{-7}} és \ensuremath{-2{,}74\times10^{-7}} között (javasolt benchmark), azaz a $1{,}6\times10^{-9}$ korlát 171--826-szerese.
+{\footnotesize\begin{longtable}{llrrrrrr}
+\caption{A 2. út kinematikai TAL-tagja. st: az éter a sztatikus megfigyelőkhöz képest nyugszik; Z: a ZAMO-khoz képest; $\bar I=I/M^3$.}\label{tab:r2}\\
+\toprule EOS & $M/M_\odot$ & $C$ & $\bar I$ & régi, st & régi, Z & javasolt, st & javasolt, Z \\ \midrule\endhead
+SLy & 1{,}2 & 0{,}1501 & 14{,}84 & \ensuremath{-9{,}44\times10^{-7}} & \ensuremath{-5{,}72\times10^{-7}} & \ensuremath{-9{,}24\times10^{-7}} & \ensuremath{-5{,}58\times10^{-7}} \\
+SLy & 1{,}4 & 0{,}1766 & 11{,}46 & \ensuremath{-1{,}03\times10^{-6}} & \ensuremath{-5{,}60\times10^{-7}} & \ensuremath{-9{,}70\times10^{-7}} & \ensuremath{-5{,}26\times10^{-7}} \\
+SLy & 1{,}6 & 0{,}2046 & 9{,}11 & \ensuremath{-1{,}11\times10^{-6}} & \ensuremath{-5{,}31\times10^{-7}} & \ensuremath{-9{,}90\times10^{-7}} & \ensuremath{-4{,}71\times10^{-7}} \\
+SLy & 2{,}0 & 0{,}2779 & 5{,}76 & \ensuremath{-1{,}32\times10^{-6}} & \ensuremath{-4{,}01\times10^{-7}} & \ensuremath{-9{,}04\times10^{-7}} & \ensuremath{-2{,}74\times10^{-7}} \\
+APR4 & 1{,}2 & 0{,}1562 & 13{,}98 & \ensuremath{-9{,}66\times10^{-7}} & \ensuremath{-5{,}70\times10^{-7}} & \ensuremath{-9{,}39\times10^{-7}} & \ensuremath{-5{,}53\times10^{-7}} \\
+APR4 & 1{,}4 & 0{,}1826 & 10{,}97 & \ensuremath{-1{,}05\times10^{-6}} & \ensuremath{-5{,}54\times10^{-7}} & \ensuremath{-9{,}80\times10^{-7}} & \ensuremath{-5{,}16\times10^{-7}} \\
+APR4 & 1{,}6 & 0{,}2098 & 8{,}88 & \ensuremath{-1{,}13\times10^{-6}} & \ensuremath{-5{,}24\times10^{-7}} & \ensuremath{-9{,}96\times10^{-7}} & \ensuremath{-4{,}62\times10^{-7}} \\
+APR4 & 2{,}0 & 0{,}2718 & 6{,}09 & \ensuremath{-1{,}30\times10^{-6}} & \ensuremath{-4{,}19\times10^{-7}} & \ensuremath{-9{,}40\times10^{-7}} & \ensuremath{-3{,}02\times10^{-7}} \\
+T1 & 1{,}2 & 0{,}1493 & 14{,}85 & \ensuremath{-9{,}44\times10^{-7}} & \ensuremath{-5{,}72\times10^{-7}} & \ensuremath{-9{,}23\times10^{-7}} & \ensuremath{-5{,}58\times10^{-7}} \\
+T1 & 1{,}4 & 0{,}1759 & 11{,}47 & \ensuremath{-1{,}03\times10^{-6}} & \ensuremath{-5{,}60\times10^{-7}} & \ensuremath{-9{,}69\times10^{-7}} & \ensuremath{-5{,}26\times10^{-7}} \\
+T1 & 1{,}6 & 0{,}2041 & 9{,}10 & \ensuremath{-1{,}11\times10^{-6}} & \ensuremath{-5{,}31\times10^{-7}} & \ensuremath{-9{,}90\times10^{-7}} & \ensuremath{-4{,}71\times10^{-7}} \\
+T1 & 2{,}0 & 0{,}2772 & 5{,}77 & \ensuremath{-1{,}32\times10^{-6}} & \ensuremath{-4{,}02\times10^{-7}} & \ensuremath{-9{,}05\times10^{-7}} & \ensuremath{-2{,}75\times10^{-7}} \\
+T2 & 1{,}2 & 0{,}1396 & 17{,}02 & \ensuremath{-9{,}05\times10^{-7}} & \ensuremath{-5{,}71\times10^{-7}} & \ensuremath{-8{,}98\times10^{-7}} & \ensuremath{-5{,}66\times10^{-7}} \\
+T2 & 1{,}4 & 0{,}1621 & 13{,}47 & \ensuremath{-9{,}81\times10^{-7}} & \ensuremath{-5{,}68\times10^{-7}} & \ensuremath{-9{,}49\times10^{-7}} & \ensuremath{-5{,}48\times10^{-7}} \\
+T2 & 1{,}6 & 0{,}1847 & 10{,}98 & \ensuremath{-1{,}05\times10^{-6}} & \ensuremath{-5{,}53\times10^{-7}} & \ensuremath{-9{,}82\times10^{-7}} & \ensuremath{-5{,}16\times10^{-7}} \\
+T2 & 2{,}0 & 0{,}2319 & 7{,}77 & \ensuremath{-1{,}18\times10^{-6}} & \ensuremath{-4{,}95\times10^{-7}} & \ensuremath{-9{,}95\times10^{-7}} & \ensuremath{-4{,}15\times10^{-7}} \\
+MPA1 & 1{,}2 & 0{,}1432 & 16{,}46 & \ensuremath{-9{,}15\times10^{-7}} & \ensuremath{-5{,}71\times10^{-7}} & \ensuremath{-9{,}06\times10^{-7}} & \ensuremath{-5{,}64\times10^{-7}} \\
+MPA1 & 1{,}4 & 0{,}1663 & 13{,}00 & \ensuremath{-9{,}92\times10^{-7}} & \ensuremath{-5{,}66\times10^{-7}} & \ensuremath{-9{,}55\times10^{-7}} & \ensuremath{-5{,}44\times10^{-7}} \\
+MPA1 & 1{,}6 & 0{,}1895 & 10{,}59 & \ensuremath{-1{,}06\times10^{-6}} & \ensuremath{-5{,}50\times10^{-7}} & \ensuremath{-9{,}86\times10^{-7}} & \ensuremath{-5{,}08\times10^{-7}} \\
+MPA1 & 2{,}0 & 0{,}2383 & 7{,}47 & \ensuremath{-1{,}20\times10^{-6}} & \ensuremath{-4{,}85\times10^{-7}} & \ensuremath{-9{,}91\times10^{-7}} & \ensuremath{-3{,}99\times10^{-7}} \\
+H4 & 1{,}2 & 0{,}1262 & 19{,}72 & \ensuremath{-8{,}55\times10^{-7}} & \ensuremath{-5{,}68\times10^{-7}} & \ensuremath{-8{,}57\times10^{-7}} & \ensuremath{-5{,}68\times10^{-7}} \\
+H4 & 1{,}4 & 0{,}1482 & 15{,}19 & \ensuremath{-9{,}35\times10^{-7}} & \ensuremath{-5{,}73\times10^{-7}} & \ensuremath{-9{,}17\times10^{-7}} & \ensuremath{-5{,}60\times10^{-7}} \\
+H4 & 1{,}6 & 0{,}1719 & 11{,}89 & \ensuremath{-1{,}01\times10^{-6}} & \ensuremath{-5{,}65\times10^{-7}} & \ensuremath{-9{,}60\times10^{-7}} & \ensuremath{-5{,}33\times10^{-7}} \\
+H4 & 2{,}0 & 0{,}2424 & 6{,}72 & \ensuremath{-1{,}22\times10^{-6}} & \ensuremath{-4{,}69\times10^{-7}} & \ensuremath{-9{,}43\times10^{-7}} & \ensuremath{-3{,}62\times10^{-7}} \\
+\bottomrule\end{longtable}}
+\begin{figure}[h]\centering\includegraphics[width=0.78\linewidth]{fig9_route2_tal_HU.png}
+\caption{A 2. út kinematikai TAL-tagja a kompaktság függvényében mindkét benchmarkra (teli: sztatikus megfigyelők, üres: ZAMO-k), a korlát és Foutch éter-része a régi benchmarkon.}\label{fig:r2}\end{figure}
+
+\textbf{Összevetés Foutch $F$-jével.} Az elsőrendű TAL-tag nem tartalmazza az $\eta F$ éter-részt, és éterünkben $c_1\ge3{,}544\times10^{-6}$. Foutch $F$-je khronometrikus (hiperfelületre merőleges éter, nincs $c_1$-szektor), a $c_1\to0$ határ pedig itt nem érhető el, mert sérti a dőlés-sort és a spin-1 sebességfeltételt. Ezért az itt kiszámolt mennyiségekkel az $F$-táblázatával közvetlen összevetés nem végezhető el; a 2. út éter-részét a táblázatából vesszük (\ref{sec:a2}.~szakasz).
+
+\textbf{Ítélet az \texttt{a2hat\_spin\_route2\_TAL} sorra:} a 2. változatban nyitott; a 3. változatban a (b) és (c) taggal kiszámolva a sor \textbf{bukik} (\ref{sec:v3r2}.~alszakasz). Ott a csak-éter 2. utat is kiszámoltuk egész Einstein-éterre, ami megválaszolja a Foutch khronometrikus $F$-jével való összevetést.
+
+\textbf{Újdonság.} Tudomásunk szerint egyetlen publikált munka sem tárgyalja az erős téri spinprecessziós $\hat\alpha_2$-t diszformális éter-metrikához csatolt anyaggal; a \ref{sec:novelty}.~szakasz keresései (a khronometrikus lekérdezéseket is beleértve) ilyet nem találtak.
+\FloatBarrier
+
+\section{Az erős téri $\hat\alpha_1$ sorok}
+A számolt $\sigma$ és $\sigma'$ értékekkel (és az off-shell kapu fehértörpe-érzékenységeivel) $\hat\alpha_1$ a PSR J1738+0333-ra $[\ensuremath{-1{,}64\times10^{-5}},\,\ensuremath{-6{,}76\times10^{-6}}]$ (korlát $[\ensuremath{-3{,}5\times10^{-5}},\,\ensuremath{3{,}3\times10^{-5}}]$), a PSR J1909$-$3744-re $[\ensuremath{-1{,}59\times10^{-5}},\,\ensuremath{-6{,}10\times10^{-6}}]$ (korlát $[\ensuremath{-2{,}1\times10^{-5}},\,\ensuremath{2{,}1\times10^{-5}}]$) mind a hat EOS-ra és mindkét változatra. \textbf{Státusz: megfelel.}
+
+\section{Gravitonhurok-$\beta$ az Einstein-éter EFT levágásával}
+A mikrohatás-csomag $\beta_{\rm grav}=k_{\rm mix}(\Lambda/M_P)^2/(16\pi^2)=\ensuremath{3{,}17\times10^{-3}}$-ot kapott éles levágással a redukált Planck-tömegnél, $M_P=\ensuremath{2{,}43532\times10^{18}}$~GeV ($k_{\rm mix}=0{,}5$); ez a MICROSCOPE $|\beta|\le\ensuremath{9{,}669\times10^{-7}}$ korlátja felett van, $\Lambda<\ensuremath{4{,}26\times10^{16}}$~GeV esetén alatta. Az Einstein-éter elmélet effektív elmélet, erős csatolási skálája jóval $M_P$ alatt van. Khronometrikus nyelven (Jacobson 2010: $\alpha=c_{14}/(1-c_{13})$, $\lambda-1=(c_2+c_{13})/(1-c_{13})$) Blas, Pujol\`as és Sibiryakov (2011) $M_\alpha^2=\alpha M_P^2$, $M_\lambda^2=(\lambda-1)M_P^2$ skálákat definiál (13. egyenlet), és a $\Lambda_p=\min\{M_\alpha^{-1/2}M_\lambda^{3/2},M_\alpha^{3/2}M_\lambda^{-1/2}\}$, $\Lambda_\omega=\min\{(M_\alpha M_\lambda)^{1/2},M_\alpha^{-3/2}M_\lambda^{5/2}\}$ levágásokat kapja (71., 72. egyenlet), mindkettő kb. $M_\alpha$, ha $M_\alpha\simeq M_\lambda$; a vektorszektorra Withers (2009) $c_i=(v/M)^2\tilde c_i$ alakot ír, így $\Lambda_v=\sqrt{c_1}M_P$. A benchmarkra: $M_\alpha=\ensuremath{4{,}87\times10^{15}}$, $M_\lambda=\ensuremath{4{,}87\times10^{15}}$, $\Lambda_p=\ensuremath{4{,}87\times10^{15}}$, $\Lambda_\omega=\ensuremath{4{,}87\times10^{15}}$, $\Lambda_v=\ensuremath{5{,}45\times10^{15}}$~GeV, tehát $\Lambda_{ae}=\ensuremath{4{,}87\times10^{15}}$~GeV és
+\begin{equation}
+\beta_{\rm grav}(\Lambda_{ae})=\frac{k_{\rm mix}\,c_{14}}{16\pi^2}=\ensuremath{1{,}27\times10^{-8}},\qquad \text{tartalék: } 76.
+\end{equation}
+A sor $c_{14}<\ensuremath{3{,}05\times10^{-4}}$ esetén felel meg, tehát a megfigyelésekkel megengedett egész $c_{14}\le\ensuremath{2{,}5\times10^{-5}}$ tartományban (Oost és mtsai 2018); $c_{14}$ és $c_1/c_{14}=1$; 1,5; 5 szerinti pásztázás legfeljebb $\beta=\ensuremath{7{,}92\times10^{-8}}$-et ad (\ref{fig:eft}.~ábra). Az éterhurkok $\Lambda_{ae}$-nél $\beta\approx\ensuremath{2{,}0\times10^{-15}}$-t, a $\varphi$-hurkok $\alpha_Y$-nal még $M_P$-nél is csak $\ensuremath{5{,}9\times10^{-9}}$-t adnak. \textbf{Státusz: megfelel ezen EFT-levágási és UV-feltevések mellett (A10--A12)}: a becsült járulék a MICROSCOPE-korlát alatt van; naiv dimenzióanalízisen alapuló becslés, nem renormált hurokamplitúdó (\ref{sec:v3beta}.~alszakasz) (\ref{sec:ass}.~szakasz); megdöntené egy olyan UV-kiegészítés, amely $\Lambda_{ae}$ felett a $\tilde g$ anyagmetrikát nem tisztelve ad járulékot.
+\begin{figure}[h]\centering\includegraphics[width=0.8\linewidth]{fig4_eft_cutoff_HU.png}
+\caption{$\beta_{\rm grav}$ éles $\Lambda_{ae}$ levágással a megengedett $c_{14}$ tartományban.}\label{fig:eft}\end{figure}
+\FloatBarrier
+
+\section{3. változat: válasz a külső bírálatra, a kiszámolt 2. út és a mentési vizsgálat}\label{sec:v3}
+A 3. változat válaszol a 2. változat külső bírálatára, kiszámolja a 2. út két tagját, amelyet a 2. változat kihagyott, hozzáadja $\sigma'$-hez a skalár boost-választ, lecseréli a javasolt benchmark nem konvergált csak-éter $\sigma$, $\sigma'$ értékeit, és tartalmazza a mentési mechanizmusok vizsgálatát. Az azonos dátumú 1. és 2. változat változatlan. Ahol ez a szakasz egy korábbinak ellentmond, ez a szakasz érvényes (lista: \ref{sec:v3super}.~alszakasz).
+
+\subsection{A bírálat pontjai és a válaszok helye}\label{sec:v3rev}
+\begin{description}\setlength\itemsep{2pt}
+\item[R1, skalár boost-válasz.] Kiszámolva (\ref{sec:v3sc}.~alszakasz). A boost megváltoztatja a TAL-forrást és így $\varphi$-t; ez $\Delta\sigma'$-t ad, \ensuremath{-1{,}02\times10^{-6}} és \ensuremath{-6{,}23\times10^{-7}} között (javasolt benchmark), illetve \ensuremath{-1{,}43\times10^{-6}} és \ensuremath{-9{,}70\times10^{-7}} között (régi benchmark). Az előjel negatív, a nagyság a csatolt $\sigma'$-éval összemérhető. A 2. változat $\sigma'_T=-\sigma_T$ gyenge téri összefüggése egyenletes éterre $\sigma'_T=-3\sigma_T$ lesz.
+\item[R2, a \texttt{stab.py} egységteszt.] A kiváltó ok megvan (\ref{sec:v3stab}.~alszakasz). $c_{14}/c_1=10^{-4}$ mellett a csak-éter energia majdnem kioltás, és a közvetlen FEM lassan konvergál, ezért a tárolt 2. változatbeli értékek nem voltak konvergáltak; ez nem kondicionálási hiba. Helyettük a $c_{14}\to0$ kényszerített áramlás határát és egy jól kondicionált FEM-extrapolációt használjuk. A teszt most azonos mennyiségeket hasonlít össze, $10^{-5}$ tűréssel, amelyet a skálázott kondíciószám indokol, és átmegy.
+\item[R3, az 1. út és A6.] Az 1. utat mostantól modellen belüli feszültségjelzőként közöljük, nem megfigyelési kizárásként (\ref{sec:v3r1}.~alszakasz). Az $1{,}8\times10^{-4}$ pályakorláthoz (Shao és Wex 2012, az arXiv:1209.4503 kivonatában ellenőrizve) a legnagyobb arány 0{,}0232. Az $1{,}6\times10^{-9}$ korláttal (az arXiv:1307.2552 kivonatában ellenőrizve) csak a kiszámolt 2. úti (a)+(b)+(c) összeget vetjük össze. Foutch khronometrikus eredményének átvitelét Einstein-éterre úgy válaszoljuk meg, hogy a csak-éter 2. utat közvetlenül kiszámoljuk, a $c_1$-szektorral együtt.
+\item[R4, stabilitás megfogalmazása.] Most így szól: „sztatikus $\ell=1$ negatív módus külső Dirichlet-feltétellel, feltételes”. Növekedési ráta becslése kiszámolva (\ref{sec:v3grow}.~alszakasz).
+\item[R5, gravitonhurok-sor.] Átfogalmazva (\ref{sec:v3beta}.~alszakasz).
+\item[Az \texttt{a2hat\_spin\_route2\_TAL} sor.] Kiszámolva (\ref{sec:v3r2}.~alszakasz). \textbf{Ítélet: bukik.}
+\end{description}
+
+\subsection{A kiszámolt 2. út: az (a), (b), (c) tag és összegük}\label{sec:v3r2}
+\textbf{Megfigyelhető.} Foutch definícióját használjuk (\ref{sec:route2}.~szakasz): $\hat\alpha_2^{\rm spin}=4[L(\psi=0)-L(\psi=\pi/2)]/(I\Omega^2w^2)$, ahol $L$ a test Lagrange-függvénye (TAL hatássűrűség mínusz $\ell_{ae}/16\pi$, plusz az on-shell skalár rész) egy $\Omega$ szögsebességgel forgó és $w$ sebességgel az éterben mozgó csillagra; $\psi$ a spin és a sebesség szöge.
+
+\textbf{Módszer} (\texttt{route2\_full/r2main.py}, vezérlő: \texttt{r2run.py}). $L$-et háromdimenzióban, pontonként értékeljük ki ($r$: a kéreg felé sűrített Gauss-panelek; $\theta,\phi$: Gauss- és egyenletes csomópontok), a pontos nemlineáris sűrűségekkel (az éterre sympy, a TAL-ra explicit $\gamma_{\rm rel}$). A $w^2\Omega^2$ együttható négypontos Richardson-extrapolációból jön $w^2$-ben és $\Omega^2$-ben. A kétparaméteres $2n+1$ szabály szerint, időtükrözési szimmetriával (a térszerű étersebességnek nincs $w\Omega$-ban páros rendű része), ehhez csak a $(w,\Omega)$ szerinti $(1,0)$, $(0,1)$, $(1,1)$ és $(0,2)$ rendű mezők kellenek:
+\begin{itemize}\setlength\itemsep{0pt}
+\item $(1,0)$: az $f,g$ dipól-éterprofil;
+\item $(0,1)$: a folyadék forgása, az $\omega$ keretelhúzás és az $a=\Omega_{ae}/\Omega$ éterforgás;
+\item $(1,1)$: az $l=1$ skalár, $\varphi_{11}$;
+\item $(0,2)$: az $l=2$ Hartle--Thorne-metrikafüggvények ($h_2,k_2,m_2$), a $p_2$ folyadékperturbáció és a $\varphi_{02}$ skalár.
+\end{itemize}
+A $(0,2)$ rend $l=0$ részei $\psi$-ben izotropok, és kiesnek. A metrika és a folyadék éterre és skalárra adott válasza a kis csatolásokban másodrendben lép be, ezeket elhagyjuk (A20). A Hartle--Thorne $O(\Omega^2)$ egyenleteket az Einstein-tenzorból sympyval vezettük le (\texttt{ht\_sym.py}, \texttt{ht.py}).
+
+\textbf{A tagok.}
+\begin{itemize}\setlength\itemsep{0pt}
+\item (a) A kinematikai TAL-tag a $\varphi=0$ dipólprofilon, mint a 2. változatban, most keretelhúzással.
+\item (b) A változás az $l=2$ deformáció bekapcsolásakor, a TAL- és az étersűrűségben.
+\item (c) Minden egyéb azonos rendben: a csatolt dipólprofil a $\varphi=0$ profil helyett, az éter Lagrange-függvénye $O(w^2\Omega^2)$-ben és a $\varphi_{11}$-tag.
+\end{itemize}
+
+\textbf{Éterforgás.} A fizikai állapot az \emph{önkonzisztens}: $a(r)$-et a csatolt hatásból oldjuk meg, így érvényes a $2n+1$ szabály. A \emph{sztatikus} (az éter a sztatikus megfigyelőkhöz képest nyugszik) és a \emph{ZAMO} (az éter a keretelhúzással együtt forog) változat $a$-t előírja, nem megoldja. Ezek nem stacionárius pontok, ezért értékük a parametrizálástól függ; csak a szórás bemutatására közöljük őket. A megoldott forgás a középpontban $a\approx0{,}184$--$0{,}318$, a felszínen $0{,}065$--$0{,}202$; a keretelhúzás ott $\bar\omega/\Omega=0{,}078$--$0{,}244$.
+
+\textbf{Elsőrend $x$-ben és csatolt eset.} A TAL-csatolásban elsőrendben (\ref{sec:route2}.~szakasz) az eredmény a csak-éter 2. út, plusz a TAL-hatás és az on-shell skalár a $\varphi=0$ étermegoldáson kiértékelve (\texttt{r2first.py}). Mivel a benchmarkokon $x/c_i$ egyrendű, a csatolt (az $x/c_i$-ben nem perturbatív) összeget is megadjuk. Mindkettőt a korláttal vetjük össze.
+
+\textbf{Ellenőrzés.}
+\begin{itemize}\setlength\itemsep{0pt}
+\item HT: Hartle külső megoldásának állandója \ensuremath{2{,}2\times10^{-8}} pontossággal állandó, és $\bar I(\bar Q)$ a Yagi--Yunes (2013) illesztéssel \ensuremath{1{,}0\times10^{-2}} pontossággal egyezik, az illesztés kb. 1\,\%-os közölt pontosságán belül (\ref{tab:v3ht}.~táblázat).
+\item V1: kikapcsolt keretelhúzással a 3D-kód a 2. változat radiális sztatikus eredményét \ensuremath{9{,}4\times10^{-6}} pontossággal adja vissza. A ZAMO-változat eltérése $-16 és -90$\,\%, ahogy egy előírt, nem stacionárius $a$-tól várható.
+\item V2: az $l=2$ TAL-tag a 3D és a radiális kvadratúrával egyezik: \ensuremath{1{,}00390\times10^{-6}}, illetve \ensuremath{1{,}00539\times10^{-6}} (\ensuremath{1{,}5\times10^{-3}}).
+\item V3: a $\varphi_{11}$ forrás analitikus és numerikus alakja \ensuremath{1{,}9\times10^{-7}} pontossággal egyezik.
+\item V4: felezett Richardson-lépések, sűrűbb rácsok és 2,5-szer nagyobb külső sugár az SLy 1,4 összeget ($\ensuremath{9{,}5177\times10^{-7}}$) legfeljebb \ensuremath{2{,}8\times10^{-3}} mértékben változtatják.
+\item V5: gyenge téri határ. $C=0{,}099, 0{,}124, 0{,}177$ kompaktságú SLy csillagokra az összeg osztva $C$-vel \ensuremath{6{,}64\times10^{-6}}, \ensuremath{6{,}21\times10^{-6}}, \ensuremath{5{,}39\times10^{-6}}; $C\to0$ esetén véges határértékhez tart, ahogy az $O(C)$ számolás megkívánja.
+\item ÁR-határ: a TAL-tagok $\varphi\to0$ esetén a konstrukció folytán eltűnnek; a csak-éter részt külön számoljuk.
+\end{itemize}
+
+\textbf{Eredmények} (\ref{tab:v3r2}.~táblázat, \ref{fig:v3r2}.~ábra). A javasolt éter-benchmarkon, önkonzisztens éterforgással:
+\begin{itemize}\setlength\itemsep{0pt}
+\item (a): \ensuremath{-6{,}10\times10^{-7}} és \ensuremath{-4{,}12\times10^{-7}} között;
+\item (b): \ensuremath{1{,}17\times10^{-6}} és \ensuremath{1{,}66\times10^{-6}} között (TAL-rész \ensuremath{8{,}66\times10^{-7}} és \ensuremath{1{,}04\times10^{-6}}, éter-rész \ensuremath{2{,}85\times10^{-7}} és \ensuremath{6{,}76\times10^{-7}} között);
+\item (c): \ensuremath{-1{,}62\times10^{-7}} és \ensuremath{2{,}02\times10^{-7}} között;
+\item összeg: \ensuremath{7{,}76\times10^{-7}} és \ensuremath{1{,}05\times10^{-6}} között, a korlát 485--656-szerese;
+\item $x$-ben elsőrendben: \ensuremath{-1{,}72\times10^{-7}} és \ensuremath{5{,}04\times10^{-8}} között (2--108-szoros).
+\end{itemize}
+A régi benchmarkon:
+\begin{itemize}\setlength\itemsep{0pt}
+\item összeg: \ensuremath{-3{,}15\times10^{-6}} és \ensuremath{-1{,}69\times10^{-6}} között (1055--1971-szoros);
+\item $x$-ben elsőrendben: \ensuremath{-1{,}86\times10^{-6}} és \ensuremath{-1{,}66\times10^{-6}} között (1040--1164-szoros).
+\end{itemize}
+Példa, SLy 1,4 a javasolt benchmarkon: (a) \ensuremath{-5{,}97\times10^{-7}}, (b) \ensuremath{1{,}65\times10^{-6}}, (c) \ensuremath{-1{,}01\times10^{-7}}, összeg \ensuremath{9{,}52\times10^{-7}}, elsőrendben \ensuremath{-1{,}01\times10^{-7}}. A (b) és (c) tag nem oltja ki az (a)-t; a javasolt benchmarkon (b) a legnagyobb tag, az (a)-val ellentétes előjellel. Az előírt változatok összege a javasolt benchmarkon \ensuremath{1{,}36\times10^{-6}} és \ensuremath{1{,}81\times10^{-6}} (sztatikus), illetve \ensuremath{3{,}93\times10^{-7}} és \ensuremath{5{,}75\times10^{-7}} (ZAMO) között van; ezek is messze a korlát felett vannak.
+
+\textbf{Csak-éter 2. út Einstein-éterben (Foutch eredményének átvitele).} Kikapcsolt TAL-lal ugyanez a módszer a csak-éter 2. utat adja, a $c_1$-szektorral:
+\begin{itemize}\setlength\itemsep{0pt}
+\item javasolt benchmark: \ensuremath{1{,}36\times10^{-11}} és \ensuremath{5{,}79\times10^{-10}} között (legfeljebb a korlát 0{,}36-szerese): \textbf{megfelel};
+\item régi benchmark: \ensuremath{-1{,}31\times10^{-6}} és \ensuremath{-9{,}02\times10^{-7}} között (a korlát 820-szerese): \textbf{bukik}.
+\end{itemize}
+A régi benchmarkon ez előjelben és nagyságrendben egyezik Foutch khronometrikus $\eta F$ értékével ($-8{,}4\times10^{-7}$ és $-7{,}7\times10^{-7}$ között). A khronometrikus kép tehát az ítéletek szempontjából átvihető Einstein-éterre; a néhány tíz százalékos eltérés a $c_1$-szektorból és az EOS-ból várható.
+
+\textbf{Ítélet az \texttt{a2hat\_spin\_route2\_TAL} sorra: bukik.} A csatolt számítás az alkalmazható: mindkét benchmarkon $x/c_i$ egyrendű, és a csatolt és az elsőrendű összeg különbsége (legfeljebb \ensuremath{1{,}3\times10^{-6}}) nagyobb magánál az elsőrendű összegnél. Mind a 48 esetben (6 EOS $\times$ 4 tömeg $\times$ 2 benchmark) az önkonzisztens (a)+(b)+(c) összeg az $1{,}6\times10^{-9}$ magányos pulzár korlát 485--1971-szerese, benchmarkonként egyetlen előjellel, tehát nincs olyan tömeg, ahol eltűnne; az előírt sztatikus és ZAMO változat ugyanígy viselkedik. A szigorúan elsőrendű összeg minden rácspontban meghaladja a korlátot (2--1164-szeresen). A javasolt benchmarkon viszont 1,6 és 2,0 naptömeg között előjelet vált 6 EOS-ból 4 esetén (zérushely 1{,}80--1{,}99 naptömegnél), és ott a zérushely körül kb. $\pm0{,}007$ naptömegen belül megfelelne. A korlát mögötti két magányos pulzár tömege nem mért. Ez a keskeny ablak egy olyan közelítéshez tartozik, amely a benchmarkon nem alkalmazható, és ekként rögzítjük. A benchmark $x$ melletti tiszta TAL-csatolást tehát a spinprecessziós próba kizárja, az A16 és A19--A22 feltevések mellett (\ref{sec:ass}.~szakasz). A javasolt benchmarkon az éter-szektor egymagában megfelel.
+{\scriptsize\setlength{\tabcolsep}{2.5pt}\begin{longtable}{llrrrrrrrrr}
+\caption{A 2. út tagjai és összegei ($\hat\alpha_2^{\rm spin}$). Felső blokk: javasolt éter-benchmark; alsó blokk: régi benchmark. (a), (b), (c), összeg: önkonzisztens éterforgás; szt, Z: előírt sztatikus, illetve ZAMO éterforgás (parametrizálásfüggő); 1r: $x$-ben elsőrend; é: csak éter.}\label{tab:v3r2}\\
+\toprule EOS & $M$ & $C$ & (a) & (b) & (c) & összeg & össz.\ szt & össz.\ Z & össz.\ 1r & csak é \\ \midrule\endhead
+APR4 & 1{,}2 & 0{,}156 & \ensuremath{-6{,}08\times10^{-7}} & \ensuremath{1{,}64\times10^{-6}} & \ensuremath{-1{,}32\times10^{-7}} & \ensuremath{8{,}96\times10^{-7}} & \ensuremath{1{,}77\times10^{-6}} & \ensuremath{5{,}65\times10^{-7}} & \ensuremath{-1{,}30\times10^{-7}} & \ensuremath{2{,}7\times10^{-10}}\\
+APR4 & 1{,}4 & 0{,}183 & \ensuremath{-5{,}92\times10^{-7}} & \ensuremath{1{,}66\times10^{-6}} & \ensuremath{-9{,}09\times10^{-8}} & \ensuremath{9{,}76\times10^{-7}} & \ensuremath{1{,}80\times10^{-6}} & \ensuremath{5{,}75\times10^{-7}} & \ensuremath{-8{,}74\times10^{-8}} & \ensuremath{2{,}5\times10^{-10}}\\
+APR4 & 1{,}6 & 0{,}210 & \ensuremath{-5{,}60\times10^{-7}} & \ensuremath{1{,}62\times10^{-6}} & \ensuremath{-3{,}11\times10^{-8}} & \ensuremath{1{,}02\times10^{-6}} & \ensuremath{1{,}77\times10^{-6}} & \ensuremath{5{,}57\times10^{-7}} & \ensuremath{-4{,}56\times10^{-8}} & \ensuremath{2{,}0\times10^{-10}}\\
+APR4 & 2{,}0 & 0{,}272 & \ensuremath{-4{,}40\times10^{-7}} & \ensuremath{1{,}28\times10^{-6}} & \ensuremath{1{,}67\times10^{-7}} & \ensuremath{1{,}01\times10^{-6}} & \ensuremath{1{,}49\times10^{-6}} & \ensuremath{4{,}38\times10^{-7}} & \ensuremath{4{,}36\times10^{-8}} & \ensuremath{4{,}8\times10^{-11}}\\
+H4 & 1{,}2 & 0{,}126 & \ensuremath{-6{,}03\times10^{-7}} & \ensuremath{1{,}54\times10^{-6}} & \ensuremath{-1{,}62\times10^{-7}} & \ensuremath{7{,}76\times10^{-7}} & \ensuremath{1{,}66\times10^{-6}} & \ensuremath{5{,}28\times10^{-7}} & \ensuremath{-1{,}72\times10^{-7}} & \ensuremath{4{,}9\times10^{-10}}\\
+H4 & 1{,}4 & 0{,}148 & \ensuremath{-6{,}10\times10^{-7}} & \ensuremath{1{,}61\times10^{-6}} & \ensuremath{-1{,}42\times10^{-7}} & \ensuremath{8{,}63\times10^{-7}} & \ensuremath{1{,}73\times10^{-6}} & \ensuremath{5{,}57\times10^{-7}} & \ensuremath{-1{,}44\times10^{-7}} & \ensuremath{4{,}8\times10^{-10}}\\
+H4 & 1{,}6 & 0{,}172 & \ensuremath{-6{,}00\times10^{-7}} & \ensuremath{1{,}64\times10^{-6}} & \ensuremath{-1{,}09\times10^{-7}} & \ensuremath{9{,}35\times10^{-7}} & \ensuremath{1{,}75\times10^{-6}} & \ensuremath{5{,}67\times10^{-7}} & \ensuremath{-1{,}10\times10^{-7}} & \ensuremath{4{,}7\times10^{-10}}\\
+H4 & 2{,}0 & 0{,}242 & \ensuremath{-4{,}82\times10^{-7}} & \ensuremath{1{,}38\times10^{-6}} & \ensuremath{8{,}48\times10^{-8}} & \ensuremath{9{,}79\times10^{-7}} & \ensuremath{1{,}47\times10^{-6}} & \ensuremath{4{,}59\times10^{-7}} & \ensuremath{3{,}81\times10^{-9}} & \ensuremath{2{,}0\times10^{-10}}\\
+MPA1 & 1{,}2 & 0{,}143 & \ensuremath{-6{,}10\times10^{-7}} & \ensuremath{1{,}60\times10^{-6}} & \ensuremath{-1{,}50\times10^{-7}} & \ensuremath{8{,}42\times10^{-7}} & \ensuremath{1{,}74\times10^{-6}} & \ensuremath{5{,}50\times10^{-7}} & \ensuremath{-1{,}51\times10^{-7}} & \ensuremath{5{,}4\times10^{-10}}\\
+MPA1 & 1{,}4 & 0{,}166 & \ensuremath{-6{,}06\times10^{-7}} & \ensuremath{1{,}65\times10^{-6}} & \ensuremath{-1{,}22\times10^{-7}} & \ensuremath{9{,}22\times10^{-7}} & \ensuremath{1{,}80\times10^{-6}} & \ensuremath{5{,}69\times10^{-7}} & \ensuremath{-1{,}18\times10^{-7}} & \ensuremath{5{,}2\times10^{-10}}\\
+MPA1 & 1{,}6 & 0{,}190 & \ensuremath{-5{,}88\times10^{-7}} & \ensuremath{1{,}65\times10^{-6}} & \ensuremath{-8{,}23\times10^{-8}} & \ensuremath{9{,}84\times10^{-7}} & \ensuremath{1{,}80\times10^{-6}} & \ensuremath{5{,}71\times10^{-7}} & \ensuremath{-8{,}26\times10^{-8}} & \ensuremath{4{,}8\times10^{-10}}\\
+MPA1 & 2{,}0 & 0{,}238 & \ensuremath{-5{,}17\times10^{-7}} & \ensuremath{1{,}52\times10^{-6}} & \ensuremath{4{,}30\times10^{-8}} & \ensuremath{1{,}05\times10^{-6}} & \ensuremath{1{,}70\times10^{-6}} & \ensuremath{5{,}25\times10^{-7}} & \ensuremath{-3{,}69\times10^{-9}} & \ensuremath{3{,}2\times10^{-10}}\\
+SLy & 1{,}2 & 0{,}150 & \ensuremath{-6{,}10\times10^{-7}} & \ensuremath{1{,}62\times10^{-6}} & \ensuremath{-1{,}40\times10^{-7}} & \ensuremath{8{,}72\times10^{-7}} & \ensuremath{1{,}75\times10^{-6}} & \ensuremath{5{,}58\times10^{-7}} & \ensuremath{-1{,}40\times10^{-7}} & \ensuremath{3{,}8\times10^{-10}}\\
+SLy & 1{,}4 & 0{,}177 & \ensuremath{-5{,}97\times10^{-7}} & \ensuremath{1{,}65\times10^{-6}} & \ensuremath{-1{,}01\times10^{-7}} & \ensuremath{9{,}52\times10^{-7}} & \ensuremath{1{,}78\times10^{-6}} & \ensuremath{5{,}68\times10^{-7}} & \ensuremath{-1{,}01\times10^{-7}} & \ensuremath{3{,}2\times10^{-10}}\\
+SLy & 1{,}6 & 0{,}205 & \ensuremath{-5{,}65\times10^{-7}} & \ensuremath{1{,}62\times10^{-6}} & \ensuremath{-4{,}16\times10^{-8}} & \ensuremath{1{,}01\times10^{-6}} & \ensuremath{1{,}75\times10^{-6}} & \ensuremath{5{,}59\times10^{-7}} & \ensuremath{-5{,}34\times10^{-8}} & \ensuremath{2{,}2\times10^{-10}}\\
+SLy & 2{,}0 & 0{,}278 & \ensuremath{-4{,}12\times10^{-7}} & \ensuremath{1{,}17\times10^{-6}} & \ensuremath{2{,}02\times10^{-7}} & \ensuremath{9{,}59\times10^{-7}} & \ensuremath{1{,}36\times10^{-6}} & \ensuremath{3{,}94\times10^{-7}} & \ensuremath{5{,}04\times10^{-8}} & \ensuremath{1{,}7\times10^{-11}}\\
+T1 & 1{,}2 & 0{,}149 & \ensuremath{-6{,}10\times10^{-7}} & \ensuremath{1{,}62\times10^{-6}} & \ensuremath{-1{,}39\times10^{-7}} & \ensuremath{8{,}73\times10^{-7}} & \ensuremath{1{,}75\times10^{-6}} & \ensuremath{5{,}59\times10^{-7}} & \ensuremath{-1{,}40\times10^{-7}} & \ensuremath{3{,}9\times10^{-10}}\\
+T1 & 1{,}4 & 0{,}176 & \ensuremath{-5{,}97\times10^{-7}} & \ensuremath{1{,}65\times10^{-6}} & \ensuremath{-1{,}01\times10^{-7}} & \ensuremath{9{,}55\times10^{-7}} & \ensuremath{1{,}78\times10^{-6}} & \ensuremath{5{,}71\times10^{-7}} & \ensuremath{-9{,}90\times10^{-8}} & \ensuremath{3{,}2\times10^{-10}}\\
+T1 & 1{,}6 & 0{,}204 & \ensuremath{-5{,}65\times10^{-7}} & \ensuremath{1{,}62\times10^{-6}} & \ensuremath{-4{,}15\times10^{-8}} & \ensuremath{1{,}01\times10^{-6}} & \ensuremath{1{,}75\times10^{-6}} & \ensuremath{5{,}60\times10^{-7}} & \ensuremath{-5{,}21\times10^{-8}} & \ensuremath{2{,}2\times10^{-10}}\\
+T1 & 2{,}0 & 0{,}277 & \ensuremath{-4{,}13\times10^{-7}} & \ensuremath{1{,}17\times10^{-6}} & \ensuremath{2{,}01\times10^{-7}} & \ensuremath{9{,}59\times10^{-7}} & \ensuremath{1{,}36\times10^{-6}} & \ensuremath{3{,}93\times10^{-7}} & \ensuremath{4{,}96\times10^{-8}} & \ensuremath{1{,}4\times10^{-11}}\\
+T2 & 1{,}2 & 0{,}140 & \ensuremath{-6{,}09\times10^{-7}} & \ensuremath{1{,}59\times10^{-6}} & \ensuremath{-1{,}53\times10^{-7}} & \ensuremath{8{,}27\times10^{-7}} & \ensuremath{1{,}73\times10^{-6}} & \ensuremath{5{,}42\times10^{-7}} & \ensuremath{-1{,}58\times10^{-7}} & \ensuremath{5{,}8\times10^{-10}}\\
+T2 & 1{,}4 & 0{,}162 & \ensuremath{-6{,}07\times10^{-7}} & \ensuremath{1{,}64\times10^{-6}} & \ensuremath{-1{,}27\times10^{-7}} & \ensuremath{9{,}09\times10^{-7}} & \ensuremath{1{,}79\times10^{-6}} & \ensuremath{5{,}65\times10^{-7}} & \ensuremath{-1{,}25\times10^{-7}} & \ensuremath{5{,}7\times10^{-10}}\\
+T2 & 1{,}6 & 0{,}185 & \ensuremath{-5{,}92\times10^{-7}} & \ensuremath{1{,}66\times10^{-6}} & \ensuremath{-9{,}03\times10^{-8}} & \ensuremath{9{,}76\times10^{-7}} & \ensuremath{1{,}81\times10^{-6}} & \ensuremath{5{,}73\times10^{-7}} & \ensuremath{-8{,}84\times10^{-8}} & \ensuremath{5{,}4\times10^{-10}}\\
+T2 & 2{,}0 & 0{,}232 & \ensuremath{-5{,}28\times10^{-7}} & \ensuremath{1{,}55\times10^{-6}} & \ensuremath{2{,}39\times10^{-8}} & \ensuremath{1{,}05\times10^{-6}} & \ensuremath{1{,}72\times10^{-6}} & \ensuremath{5{,}35\times10^{-7}} & \ensuremath{-1{,}28\times10^{-8}} & \ensuremath{4{,}1\times10^{-10}}\\
+\midrule
+APR4 & 1{,}2 & 0{,}156 & \ensuremath{-6{,}52\times10^{-7}} & \ensuremath{1{,}18\times10^{-7}} & \ensuremath{-1{,}35\times10^{-6}} & \ensuremath{-1{,}89\times10^{-6}} & \ensuremath{-1{,}38\times10^{-6}} & \ensuremath{-2{,}33\times10^{-6}} & \ensuremath{-1{,}76\times10^{-6}} & \ensuremath{-1{,}0\times10^{-6}}\\
+APR4 & 1{,}4 & 0{,}183 & \ensuremath{-6{,}72\times10^{-7}} & \ensuremath{1{,}48\times10^{-7}} & \ensuremath{-1{,}53\times10^{-6}} & \ensuremath{-2{,}05\times10^{-6}} & \ensuremath{-1{,}64\times10^{-6}} & \ensuremath{-2{,}63\times10^{-6}} & \ensuremath{-1{,}81\times10^{-6}} & \ensuremath{-1{,}1\times10^{-6}}\\
+APR4 & 1{,}6 & 0{,}210 & \ensuremath{-6{,}87\times10^{-7}} & \ensuremath{1{,}68\times10^{-7}} & \ensuremath{-1{,}73\times10^{-6}} & \ensuremath{-2{,}25\times10^{-6}} & \ensuremath{-1{,}97\times10^{-6}} & \ensuremath{-2{,}97\times10^{-6}} & \ensuremath{-1{,}83\times10^{-6}} & \ensuremath{-1{,}1\times10^{-6}}\\
+APR4 & 2{,}0 & 0{,}272 & \ensuremath{-7{,}25\times10^{-7}} & \ensuremath{1{,}59\times10^{-7}} & \ensuremath{-2{,}39\times10^{-6}} & \ensuremath{-2{,}95\times10^{-6}} & \ensuremath{-3{,}23\times10^{-6}} & \ensuremath{-4{,}16\times10^{-6}} & \ensuremath{-1{,}86\times10^{-6}} & \ensuremath{-1{,}3\times10^{-6}}\\
+H4 & 1{,}2 & 0{,}126 & \ensuremath{-6{,}17\times10^{-7}} & \ensuremath{7{,}94\times10^{-8}} & \ensuremath{-1{,}15\times10^{-6}} & \ensuremath{-1{,}69\times10^{-6}} & \ensuremath{-1{,}13\times10^{-6}} & \ensuremath{-2{,}01\times10^{-6}} & \ensuremath{-1{,}66\times10^{-6}} & \ensuremath{-9{,}0\times10^{-7}}\\
+H4 & 1{,}4 & 0{,}148 & \ensuremath{-6{,}44\times10^{-7}} & \ensuremath{1{,}08\times10^{-7}} & \ensuremath{-1{,}29\times10^{-6}} & \ensuremath{-1{,}83\times10^{-6}} & \ensuremath{-1{,}30\times10^{-6}} & \ensuremath{-2{,}24\times10^{-6}} & \ensuremath{-1{,}73\times10^{-6}} & \ensuremath{-9{,}7\times10^{-7}}\\
+H4 & 1{,}6 & 0{,}172 & \ensuremath{-6{,}66\times10^{-7}} & \ensuremath{1{,}34\times10^{-7}} & \ensuremath{-1{,}45\times10^{-6}} & \ensuremath{-1{,}98\times10^{-6}} & \ensuremath{-1{,}53\times10^{-6}} & \ensuremath{-2{,}50\times10^{-6}} & \ensuremath{-1{,}78\times10^{-6}} & \ensuremath{-1{,}0\times10^{-6}}\\
+H4 & 2{,}0 & 0{,}242 & \ensuremath{-7{,}13\times10^{-7}} & \ensuremath{1{,}46\times10^{-7}} & \ensuremath{-2{,}11\times10^{-6}} & \ensuremath{-2{,}67\times10^{-6}} & \ensuremath{-2{,}70\times10^{-6}} & \ensuremath{-3{,}69\times10^{-6}} & \ensuremath{-1{,}82\times10^{-6}} & \ensuremath{-1{,}2\times10^{-6}}\\
+MPA1 & 1{,}2 & 0{,}143 & \ensuremath{-6{,}36\times10^{-7}} & \ensuremath{9{,}95\times10^{-8}} & \ensuremath{-1{,}26\times10^{-6}} & \ensuremath{-1{,}80\times10^{-6}} & \ensuremath{-1{,}25\times10^{-6}} & \ensuremath{-2{,}18\times10^{-6}} & \ensuremath{-1{,}73\times10^{-6}} & \ensuremath{-9{,}7\times10^{-7}}\\
+MPA1 & 1{,}4 & 0{,}166 & \ensuremath{-6{,}58\times10^{-7}} & \ensuremath{1{,}27\times10^{-7}} & \ensuremath{-1{,}41\times10^{-6}} & \ensuremath{-1{,}94\times10^{-6}} & \ensuremath{-1{,}45\times10^{-6}} & \ensuremath{-2{,}42\times10^{-6}} & \ensuremath{-1{,}79\times10^{-6}} & \ensuremath{-1{,}0\times10^{-6}}\\
+MPA1 & 1{,}6 & 0{,}190 & \ensuremath{-6{,}74\times10^{-7}} & \ensuremath{1{,}51\times10^{-7}} & \ensuremath{-1{,}57\times10^{-6}} & \ensuremath{-2{,}09\times10^{-6}} & \ensuremath{-1{,}69\times10^{-6}} & \ensuremath{-2{,}68\times10^{-6}} & \ensuremath{-1{,}82\times10^{-6}} & \ensuremath{-1{,}1\times10^{-6}}\\
+MPA1 & 2{,}0 & 0{,}238 & \ensuremath{-7{,}00\times10^{-7}} & \ensuremath{1{,}78\times10^{-7}} & \ensuremath{-1{,}97\times10^{-6}} & \ensuremath{-2{,}49\times10^{-6}} & \ensuremath{-2{,}38\times10^{-6}} & \ensuremath{-3{,}38\times10^{-6}} & \ensuremath{-1{,}84\times10^{-6}} & \ensuremath{-1{,}2\times10^{-6}}\\
+SLy & 1{,}2 & 0{,}150 & \ensuremath{-6{,}46\times10^{-7}} & \ensuremath{1{,}10\times10^{-7}} & \ensuremath{-1{,}31\times10^{-6}} & \ensuremath{-1{,}84\times10^{-6}} & \ensuremath{-1{,}32\times10^{-6}} & \ensuremath{-2{,}26\times10^{-6}} & \ensuremath{-1{,}74\times10^{-6}} & \ensuremath{-9{,}8\times10^{-7}}\\
+SLy & 1{,}4 & 0{,}177 & \ensuremath{-6{,}69\times10^{-7}} & \ensuremath{1{,}39\times10^{-7}} & \ensuremath{-1{,}48\times10^{-6}} & \ensuremath{-2{,}01\times10^{-6}} & \ensuremath{-1{,}58\times10^{-6}} & \ensuremath{-2{,}56\times10^{-6}} & \ensuremath{-1{,}79\times10^{-6}} & \ensuremath{-1{,}1\times10^{-6}}\\
+SLy & 1{,}6 & 0{,}205 & \ensuremath{-6{,}86\times10^{-7}} & \ensuremath{1{,}63\times10^{-7}} & \ensuremath{-1{,}69\times10^{-6}} & \ensuremath{-2{,}22\times10^{-6}} & \ensuremath{-1{,}91\times10^{-6}} & \ensuremath{-2{,}91\times10^{-6}} & \ensuremath{-1{,}82\times10^{-6}} & \ensuremath{-1{,}1\times10^{-6}}\\
+SLy & 2{,}0 & 0{,}278 & \ensuremath{-7{,}36\times10^{-7}} & \ensuremath{1{,}31\times10^{-7}} & \ensuremath{-2{,}55\times10^{-6}} & \ensuremath{-3{,}15\times10^{-6}} & \ensuremath{-3{,}58\times10^{-6}} & \ensuremath{-4{,}48\times10^{-6}} & \ensuremath{-1{,}86\times10^{-6}} & \ensuremath{-1{,}3\times10^{-6}}\\
+T1 & 1{,}2 & 0{,}149 & \ensuremath{-6{,}46\times10^{-7}} & \ensuremath{1{,}11\times10^{-7}} & \ensuremath{-1{,}31\times10^{-6}} & \ensuremath{-1{,}84\times10^{-6}} & \ensuremath{-1{,}32\times10^{-6}} & \ensuremath{-2{,}26\times10^{-6}} & \ensuremath{-1{,}74\times10^{-6}} & \ensuremath{-9{,}8\times10^{-7}}\\
+T1 & 1{,}4 & 0{,}176 & \ensuremath{-6{,}69\times10^{-7}} & \ensuremath{1{,}40\times10^{-7}} & \ensuremath{-1{,}48\times10^{-6}} & \ensuremath{-2{,}01\times10^{-6}} & \ensuremath{-1{,}57\times10^{-6}} & \ensuremath{-2{,}55\times10^{-6}} & \ensuremath{-1{,}79\times10^{-6}} & \ensuremath{-1{,}1\times10^{-6}}\\
+T1 & 1{,}6 & 0{,}204 & \ensuremath{-6{,}86\times10^{-7}} & \ensuremath{1{,}64\times10^{-7}} & \ensuremath{-1{,}69\times10^{-6}} & \ensuremath{-2{,}22\times10^{-6}} & \ensuremath{-1{,}91\times10^{-6}} & \ensuremath{-2{,}91\times10^{-6}} & \ensuremath{-1{,}82\times10^{-6}} & \ensuremath{-1{,}1\times10^{-6}}\\
+T1 & 2{,}0 & 0{,}277 & \ensuremath{-7{,}36\times10^{-7}} & \ensuremath{1{,}31\times10^{-7}} & \ensuremath{-2{,}54\times10^{-6}} & \ensuremath{-3{,}15\times10^{-6}} & \ensuremath{-3{,}57\times10^{-6}} & \ensuremath{-4{,}47\times10^{-6}} & \ensuremath{-1{,}86\times10^{-6}} & \ensuremath{-1{,}3\times10^{-6}}\\
+T2 & 1{,}2 & 0{,}140 & \ensuremath{-6{,}33\times10^{-7}} & \ensuremath{9{,}49\times10^{-8}} & \ensuremath{-1{,}24\times10^{-6}} & \ensuremath{-1{,}78\times10^{-6}} & \ensuremath{-1{,}23\times10^{-6}} & \ensuremath{-2{,}16\times10^{-6}} & \ensuremath{-1{,}73\times10^{-6}} & \ensuremath{-9{,}6\times10^{-7}}\\
+T2 & 1{,}4 & 0{,}162 & \ensuremath{-6{,}55\times10^{-7}} & \ensuremath{1{,}23\times10^{-7}} & \ensuremath{-1{,}38\times10^{-6}} & \ensuremath{-1{,}92\times10^{-6}} & \ensuremath{-1{,}42\times10^{-6}} & \ensuremath{-2{,}38\times10^{-6}} & \ensuremath{-1{,}78\times10^{-6}} & \ensuremath{-1{,}0\times10^{-6}}\\
+T2 & 1{,}6 & 0{,}185 & \ensuremath{-6{,}72\times10^{-7}} & \ensuremath{1{,}47\times10^{-7}} & \ensuremath{-1{,}54\times10^{-6}} & \ensuremath{-2{,}06\times10^{-6}} & \ensuremath{-1{,}64\times10^{-6}} & \ensuremath{-2{,}63\times10^{-6}} & \ensuremath{-1{,}81\times10^{-6}} & \ensuremath{-1{,}1\times10^{-6}}\\
+T2 & 2{,}0 & 0{,}232 & \ensuremath{-6{,}97\times10^{-7}} & \ensuremath{1{,}78\times10^{-7}} & \ensuremath{-1{,}91\times10^{-6}} & \ensuremath{-2{,}43\times10^{-6}} & \ensuremath{-2{,}28\times10^{-6}} & \ensuremath{-3{,}28\times10^{-6}} & \ensuremath{-1{,}84\times10^{-6}} & \ensuremath{-1{,}2\times10^{-6}}\\
+\bottomrule\end{longtable}}
+{\footnotesize\begin{longtable}{llrrrrrrrr}
+\caption{Hartle--Thorne-ellenőrzések és éterforgás: $\bar I=I/M^3$, $\bar Q$, eltérés a Yagi--Yunes (2013) $\bar I$--$\bar Q$ illesztéstől, Hartle külső állandójának szórása, $\bar\omega/\Omega$ keretelhúzás $R$-nél, és a megoldott $a(R)$ éterforgás mindkét benchmarkon.}\label{tab:v3ht}\\
+\toprule EOS & $M$ & $C$ & $\bar I$ & $\bar Q$ & I--Q elt. & $K$ szórás & $\bar\omega/\Omega$ & $a(R)$ új & $a(R)$ régi \\ \midrule\endhead
+APR4 & 1{,}2 & 0{,}156 & 13{,}979 & 6{,}370 & \ensuremath{2{,}0\times10^{-3}} & \ensuremath{7\times10^{-9}} & 0{,}105 & 0{,}092 & 0{,}084\\
+APR4 & 1{,}4 & 0{,}183 & 10{,}974 & 4{,}751 & \ensuremath{3{,}5\times10^{-3}} & \ensuremath{4\times10^{-9}} & 0{,}132 & 0{,}114 & 0{,}102\\
+APR4 & 1{,}6 & 0{,}210 & 8{,}879 & 3{,}582 & \ensuremath{3{,}7\times10^{-3}} & \ensuremath{4\times10^{-9}} & 0{,}162 & 0{,}137 & 0{,}120\\
+APR4 & 2{,}0 & 0{,}272 & 6{,}090 & 2{,}026 & \ensuremath{3{,}9\times10^{-3}} & \ensuremath{1\times10^{-8}} & 0{,}241 & 0{,}200 & 0{,}164\\
+H4 & 1{,}2 & 0{,}126 & 19{,}725 & 9{,}249 & \ensuremath{-1{,}5\times10^{-3}} & \ensuremath{6\times10^{-9}} & 0{,}078 & 0{,}070 & 0{,}065\\
+H4 & 1{,}4 & 0{,}148 & 15{,}189 & 7{,}014 & \ensuremath{-6{,}7\times10^{-4}} & \ensuremath{3\times10^{-9}} & 0{,}097 & 0{,}086 & 0{,}079\\
+H4 & 1{,}6 & 0{,}172 & 11{,}895 & 5{,}280 & \ensuremath{-6{,}5\times10^{-4}} & \ensuremath{1\times10^{-8}} & 0{,}119 & 0{,}103 & 0{,}093\\
+H4 & 2{,}0 & 0{,}242 & 6{,}723 & 2{,}422 & \ensuremath{-1{,}0\times10^{-2}} & \ensuremath{6\times10^{-9}} & 0{,}189 & 0{,}157 & 0{,}131\\
+MPA1 & 1{,}2 & 0{,}143 & 16{,}458 & 7{,}631 & \ensuremath{2{,}2\times10^{-3}} & \ensuremath{8\times10^{-9}} & 0{,}095 & 0{,}085 & 0{,}078\\
+MPA1 & 1{,}4 & 0{,}166 & 13{,}000 & 5{,}843 & \ensuremath{3{,}9\times10^{-3}} & \ensuremath{6\times10^{-10}} & 0{,}118 & 0{,}103 & 0{,}093\\
+MPA1 & 1{,}6 & 0{,}190 & 10{,}590 & 4{,}533 & \ensuremath{4{,}7\times10^{-3}} & \ensuremath{3\times10^{-9}} & 0{,}142 & 0{,}122 & 0{,}109\\
+MPA1 & 2{,}0 & 0{,}238 & 7{,}473 & 2{,}785 & \ensuremath{4{,}2\times10^{-3}} & \ensuremath{4\times10^{-9}} & 0{,}199 & 0{,}167 & 0{,}143\\
+SLy & 1{,}2 & 0{,}150 & 14{,}838 & 6{,}827 & \ensuremath{3{,}5\times10^{-4}} & \ensuremath{2\times10^{-9}} & 0{,}099 & 0{,}087 & 0{,}080\\
+SLy & 1{,}4 & 0{,}177 & 11{,}464 & 5{,}032 & \ensuremath{1{,}5\times10^{-3}} & \ensuremath{2\times10^{-9}} & 0{,}124 & 0{,}108 & 0{,}097\\
+SLy & 1{,}6 & 0{,}205 & 9{,}107 & 3{,}722 & \ensuremath{1{,}3\times10^{-3}} & \ensuremath{9\times10^{-10}} & 0{,}154 & 0{,}131 & 0{,}115\\
+SLy & 2{,}0 & 0{,}278 & 5{,}764 & 1{,}865 & \ensuremath{5{,}2\times10^{-4}} & \ensuremath{2\times10^{-8}} & 0{,}244 & 0{,}202 & 0{,}162\\
+T1 & 1{,}2 & 0{,}149 & 14{,}847 & 6{,}833 & \ensuremath{4{,}5\times10^{-5}} & \ensuremath{4\times10^{-9}} & 0{,}097 & 0{,}086 & 0{,}078\\
+T1 & 1{,}4 & 0{,}176 & 11{,}467 & 5{,}035 & \ensuremath{1{,}3\times10^{-3}} & \ensuremath{7\times10^{-9}} & 0{,}123 & 0{,}106 & 0{,}095\\
+T1 & 1{,}6 & 0{,}204 & 9{,}098 & 3{,}718 & \ensuremath{1{,}2\times10^{-3}} & \ensuremath{3\times10^{-9}} & 0{,}152 & 0{,}130 & 0{,}114\\
+T1 & 2{,}0 & 0{,}277 & 5{,}771 & 1{,}869 & \ensuremath{5{,}9\times10^{-4}} & \ensuremath{8\times10^{-9}} & 0{,}242 & 0{,}201 & 0{,}161\\
+T2 & 1{,}2 & 0{,}140 & 17{,}023 & 7{,}913 & \ensuremath{2{,}0\times10^{-3}} & \ensuremath{2\times10^{-9}} & 0{,}091 & 0{,}081 & 0{,}075\\
+T2 & 1{,}4 & 0{,}162 & 13{,}465 & 6{,}089 & \ensuremath{3{,}7\times10^{-3}} & \ensuremath{2\times10^{-9}} & 0{,}113 & 0{,}099 & 0{,}090\\
+T2 & 1{,}6 & 0{,}185 & 10{,}983 & 4{,}749 & \ensuremath{4{,}8\times10^{-3}} & \ensuremath{4\times10^{-9}} & 0{,}136 & 0{,}118 & 0{,}105\\
+T2 & 2{,}0 & 0{,}232 & 7{,}770 & 2{,}951 & \ensuremath{4{,}4\times10^{-3}} & \ensuremath{5\times10^{-9}} & 0{,}191 & 0{,}160 & 0{,}138\\
+\bottomrule\end{longtable}}
+\begin{figure}[h]\centering\includegraphics[width=0.95\linewidth]{fig10_route2_terms_HU.png}
+\caption{A 2. út a kompaktság függvényében: $|$(a)$|$, $|$(b)$|$, $|$(c)$|$ és $|$összeg$|$ (önkonzisztens éterforgás), az elsőrendű összeg (keresztek) és a korlát (piros). Bal: javasolt éter-benchmark; jobb: régi benchmark.}\label{fig:v3r2}\end{figure}
+\FloatBarrier
+
+\subsection{$\sigma'$ skalár boost-válasza}\label{sec:v3sc}
+Az 1. és 2. változat a boostolt csillag TAL-energiáját a sztatikus térre rögzített $\varphi$-vel számolta (A4 feltevés). A $J=(\varepsilon+P)\gamma^2-P$ forrás $O(w^2)$-ben változik, így $\varphi$ megkapja a $\varphi_2=\varphi_{2,0}+\varphi_{2,2}P_2(\cos\theta)$ részt. A $2n+1$ szabály szerint a negyedrendű energia változása
+\[\Delta Q_4=-\tfrac12\int 4\pi\,{\rm vol}\,\big[S_0\,\varphi_{2,0}+\tfrac15S_2\,\varphi_{2,2}\big]\,dr,\qquad S_0=\tfrac13(\varepsilon+P)(f^2+2g^2),\quad S_2=\tfrac23(\varepsilon+P)(f^2-g^2),\]
+és $\Delta\sigma'=8\Delta Q_4/M$ (\texttt{route2\_full/scalar\_boost.py}). Ugyanennek a megoldónak a sztatikus $\varphi_0$-ja a tárolt térrel \ensuremath{7{,}7\times10^{-5}} pontossággal egyezik. Egyenletes éterre ($f=g=1$) gyenge térben $\Delta Q_4/Q_{2,T}=1/2$; numerikusan, Tolman VII csillagokra az arány 0{,}5065 (C = 0{,}033); 0{,}5106 (C = 0{,}060); 0{,}5175 (C = 0{,}099), és $1/2$-hez tart. A gyenge téri TAL-összefüggés így $\sigma'_T=-3\sigma_T$ lesz $-\sigma_T$ helyett; a 2. változat szimbolikus összefüggése csak a rögzített $\varphi$-s energiára érvényes. A valódi csillagokon az arány egyenletes $W$-vel 0{,}52--0{,}59, a dipólprofillal 0{,}19--0{,}31.
+
+$\Delta\sigma'$ értéke \ensuremath{-1{,}02\times10^{-6}} és \ensuremath{-6{,}23\times10^{-7}} között (javasolt benchmark), illetve \ensuremath{-1{,}43\times10^{-6}} és \ensuremath{-9{,}70\times10^{-7}} között van (régi benchmark). Negatív, és nagysága a csatolt $\sigma'$-éval összemérhető (\ref{tab:v3cor}.~táblázat, \ref{fig:v3sc}.~ábra). Következmények:
+\begin{itemize}\setlength\itemsep{0pt}
+\item 1. út, csatolt, javasolt benchmark: \ensuremath{1{,}10\times10^{-6}}--\ensuremath{1{,}78\times10^{-6}} helyett \ensuremath{9{,}36\times10^{-8}}--\ensuremath{1{,}02\times10^{-6}}.
+\item 1. út, csatolt, régi benchmark: \ensuremath{-3{,}12\times10^{-6}}--\ensuremath{-2{,}65\times10^{-6}} helyett \ensuremath{-4{,}18\times10^{-6}}--\ensuremath{-4{,}04\times10^{-6}}.
+\item $\hat\alpha_1$ legfeljebb \ensuremath{4{,}4\times10^{-8}} mértékben mozdul; minden $\hat\alpha_1$-sor továbbra is megfelel.
+\item A fenti 2. utat ez nem érinti, mert ott a skalárválasz a $(1,1)$ és $(0,2)$ mezők része.
+\end{itemize}
+A \ref{tab:ns}.~táblázat $\sigma'_{\rm cpl}$ oszlopa az 1. változat definíciója, e tag nélkül.
+{\scriptsize\setlength{\tabcolsep}{3pt}\begin{longtable}{llrrrrrrr}
+\caption{A 3. változat érzékenységei és az 1. úti jelző. Javasolt benchmark: csak-éter $\sigma$ és $\sigma'$ (kényszerített áramlás határa és extrapolált FEM), $\Delta\sigma'$ skalár boost-tag, 1. út csak éterrel és csatoltan. Régi benchmark: $\Delta\sigma'$ és csatolt 1. út.}\label{tab:v3cor}\\
+\toprule EOS & $M$ & $\sigma_{ae}$ új & $\sigma'_{ae}$ új & $\Delta\sigma'$ új & $\hat\alpha_2^{R1}$ é új & $\hat\alpha_2^{R1}$ cs új & $\Delta\sigma'$ régi & $\hat\alpha_2^{R1}$ cs régi \\ \midrule\endhead
+APR4 & 1{,}2 & \ensuremath{1{,}635\times10^{-10}} & \ensuremath{-3{,}641\times10^{-10}} & \ensuremath{-1{,}02\times10^{-6}} & \ensuremath{-4{,}51\times10^{-10}} & \ensuremath{3{,}60\times10^{-7}} & \ensuremath{-1{,}03\times10^{-6}} & \ensuremath{-4{,}15\times10^{-6}}\\
+APR4 & 1{,}4 & \ensuremath{1{,}811\times10^{-10}} & \ensuremath{-3{,}669\times10^{-10}} & \ensuremath{-9{,}89\times10^{-7}} & \ensuremath{-4{,}36\times10^{-10}} & \ensuremath{5{,}79\times10^{-7}} & \ensuremath{-1{,}08\times10^{-6}} & \ensuremath{-4{,}18\times10^{-6}}\\
+APR4 & 1{,}6 & \ensuremath{1{,}974\times10^{-10}} & \ensuremath{-3{,}631\times10^{-10}} & \ensuremath{-9{,}34\times10^{-7}} & \ensuremath{-4{,}16\times10^{-10}} & \ensuremath{7{,}77\times10^{-7}} & \ensuremath{-1{,}15\times10^{-6}} & \ensuremath{-4{,}17\times10^{-6}}\\
+APR4 & 2{,}0 & \ensuremath{2{,}287\times10^{-10}} & \ensuremath{-3{,}389\times10^{-10}} & \ensuremath{-6{,}92\times10^{-7}} & \ensuremath{-3{,}60\times10^{-10}} & \ensuremath{1{,}02\times10^{-6}} & \ensuremath{-1{,}36\times10^{-6}} & \ensuremath{-4{,}09\times10^{-6}}\\
+H4 & 1{,}2 & \ensuremath{1{,}409\times10^{-10}} & \ensuremath{-3{,}501\times10^{-10}} & \ensuremath{-1{,}01\times10^{-6}} & \ensuremath{-4{,}59\times10^{-10}} & \ensuremath{9{,}36\times10^{-8}} & \ensuremath{-9{,}70\times10^{-7}} & \ensuremath{-4{,}04\times10^{-6}}\\
+H4 & 1{,}4 & \ensuremath{1{,}579\times10^{-10}} & \ensuremath{-3{,}615\times10^{-10}} & \ensuremath{-1{,}02\times10^{-6}} & \ensuremath{-4{,}54\times10^{-10}} & \ensuremath{2{,}92\times10^{-7}} & \ensuremath{-1{,}02\times10^{-6}} & \ensuremath{-4{,}13\times10^{-6}}\\
+H4 & 1{,}6 & \ensuremath{1{,}752\times10^{-10}} & \ensuremath{-3{,}663\times10^{-10}} & \ensuremath{-9{,}99\times10^{-7}} & \ensuremath{-4{,}41\times10^{-10}} & \ensuremath{5{,}07\times10^{-7}} & \ensuremath{-1{,}07\times10^{-6}} & \ensuremath{-4{,}17\times10^{-6}}\\
+H4 & 2{,}0 & \ensuremath{2{,}206\times10^{-10}} & \ensuremath{-3{,}465\times10^{-10}} & \ensuremath{-7{,}70\times10^{-7}} & \ensuremath{-3{,}76\times10^{-10}} & \ensuremath{9{,}79\times10^{-7}} & \ensuremath{-1{,}29\times10^{-6}} & \ensuremath{-4{,}11\times10^{-6}}\\
+MPA1 & 1{,}2 & \ensuremath{1{,}524\times10^{-10}} & \ensuremath{-3{,}588\times10^{-10}} & \ensuremath{-1{,}02\times10^{-6}} & \ensuremath{-4{,}56\times10^{-10}} & \ensuremath{2{,}25\times10^{-7}} & \ensuremath{-1{,}00\times10^{-6}} & \ensuremath{-4{,}11\times10^{-6}}\\
+MPA1 & 1{,}4 & \ensuremath{1{,}686\times10^{-10}} & \ensuremath{-3{,}658\times10^{-10}} & \ensuremath{-1{,}01\times10^{-6}} & \ensuremath{-4{,}47\times10^{-10}} & \ensuremath{4{,}23\times10^{-7}} & \ensuremath{-1{,}05\times10^{-6}} & \ensuremath{-4{,}16\times10^{-6}}\\
+MPA1 & 1{,}6 & \ensuremath{1{,}837\times10^{-10}} & \ensuremath{-3{,}666\times10^{-10}} & \ensuremath{-9{,}83\times10^{-7}} & \ensuremath{-4{,}33\times10^{-10}} & \ensuremath{6{,}12\times10^{-7}} & \ensuremath{-1{,}09\times10^{-6}} & \ensuremath{-4{,}18\times10^{-6}}\\
+MPA1 & 2{,}0 & \ensuremath{2{,}114\times10^{-10}} & \ensuremath{-3{,}552\times10^{-10}} & \ensuremath{-8{,}55\times10^{-7}} & \ensuremath{-3{,}94\times10^{-10}} & \ensuremath{9{,}21\times10^{-7}} & \ensuremath{-1{,}22\times10^{-6}} & \ensuremath{-4{,}14\times10^{-6}}\\
+SLy & 1{,}2 & \ensuremath{1{,}594\times10^{-10}} & \ensuremath{-3{,}623\times10^{-10}} & \ensuremath{-1{,}02\times10^{-6}} & \ensuremath{-4{,}53\times10^{-10}} & \ensuremath{3{,}11\times10^{-7}} & \ensuremath{-1{,}02\times10^{-6}} & \ensuremath{-4{,}13\times10^{-6}}\\
+SLy & 1{,}4 & \ensuremath{1{,}778\times10^{-10}} & \ensuremath{-3{,}667\times10^{-10}} & \ensuremath{-9{,}95\times10^{-7}} & \ensuremath{-4{,}39\times10^{-10}} & \ensuremath{5{,}40\times10^{-7}} & \ensuremath{-1{,}07\times10^{-6}} & \ensuremath{-4{,}17\times10^{-6}}\\
+SLy & 1{,}6 & \ensuremath{1{,}955\times10^{-10}} & \ensuremath{-3{,}637\times10^{-10}} & \ensuremath{-9{,}41\times10^{-7}} & \ensuremath{-4{,}18\times10^{-10}} & \ensuremath{7{,}54\times10^{-7}} & \ensuremath{-1{,}14\times10^{-6}} & \ensuremath{-4{,}17\times10^{-6}}\\
+SLy & 2{,}0 & \ensuremath{2{,}336\times10^{-10}} & \ensuremath{-3{,}329\times10^{-10}} & \ensuremath{-6{,}23\times10^{-7}} & \ensuremath{-3{,}49\times10^{-10}} & \ensuremath{1{,}01\times10^{-6}} & \ensuremath{-1{,}43\times10^{-6}} & \ensuremath{-4{,}08\times10^{-6}}\\
+T1 & 1{,}2 & \ensuremath{1{,}594\times10^{-10}} & \ensuremath{-3{,}622\times10^{-10}} & \ensuremath{-1{,}02\times10^{-6}} & \ensuremath{-4{,}53\times10^{-10}} & \ensuremath{3{,}10\times10^{-7}} & \ensuremath{-1{,}02\times10^{-6}} & \ensuremath{-4{,}13\times10^{-6}}\\
+T1 & 1{,}4 & \ensuremath{1{,}778\times10^{-10}} & \ensuremath{-3{,}666\times10^{-10}} & \ensuremath{-9{,}95\times10^{-7}} & \ensuremath{-4{,}39\times10^{-10}} & \ensuremath{5{,}39\times10^{-7}} & \ensuremath{-1{,}07\times10^{-6}} & \ensuremath{-4{,}17\times10^{-6}}\\
+T1 & 1{,}6 & \ensuremath{1{,}956\times10^{-10}} & \ensuremath{-3{,}636\times10^{-10}} & \ensuremath{-9{,}41\times10^{-7}} & \ensuremath{-4{,}18\times10^{-10}} & \ensuremath{7{,}55\times10^{-7}} & \ensuremath{-1{,}14\times10^{-6}} & \ensuremath{-4{,}17\times10^{-6}}\\
+T1 & 2{,}0 & \ensuremath{2{,}334\times10^{-10}} & \ensuremath{-3{,}331\times10^{-10}} & \ensuremath{-6{,}24\times10^{-7}} & \ensuremath{-3{,}50\times10^{-10}} & \ensuremath{1{,}01\times10^{-6}} & \ensuremath{-1{,}42\times10^{-6}} & \ensuremath{-4{,}08\times10^{-6}}\\
+T2 & 1{,}2 & \ensuremath{1{,}502\times10^{-10}} & \ensuremath{-3{,}575\times10^{-10}} & \ensuremath{-1{,}02\times10^{-6}} & \ensuremath{-4{,}57\times10^{-10}} & \ensuremath{1{,}99\times10^{-7}} & \ensuremath{-9{,}96\times10^{-7}} & \ensuremath{-4{,}10\times10^{-6}}\\
+T2 & 1{,}4 & \ensuremath{1{,}661\times10^{-10}} & \ensuremath{-3{,}651\times10^{-10}} & \ensuremath{-1{,}01\times10^{-6}} & \ensuremath{-4{,}49\times10^{-10}} & \ensuremath{3{,}92\times10^{-7}} & \ensuremath{-1{,}04\times10^{-6}} & \ensuremath{-4{,}16\times10^{-6}}\\
+T2 & 1{,}6 & \ensuremath{1{,}810\times10^{-10}} & \ensuremath{-3{,}669\times10^{-10}} & \ensuremath{-9{,}90\times10^{-7}} & \ensuremath{-4{,}36\times10^{-10}} & \ensuremath{5{,}78\times10^{-7}} & \ensuremath{-1{,}08\times10^{-6}} & \ensuremath{-4{,}18\times10^{-6}}\\
+T2 & 2{,}0 & \ensuremath{2{,}082\times10^{-10}} & \ensuremath{-3{,}574\times10^{-10}} & \ensuremath{-8{,}77\times10^{-7}} & \ensuremath{-3{,}99\times10^{-10}} & \ensuremath{8{,}91\times10^{-7}} & \ensuremath{-1{,}20\times10^{-6}} & \ensuremath{-4{,}15\times10^{-6}}\\
+\bottomrule\end{longtable}}
+\begin{figure}[h]\centering\includegraphics[width=0.95\linewidth]{fig11_scalar_boost_HU.png}
+\caption{Bal: a $\Delta\sigma'$ skalár boost-válasz tag a kompaktság függvényében. Jobb: az 1. úti jelző a tag nélkül (üres) és vele (teli), mindkét benchmarkon; piros: $1{,}6\times10^{-9}$.}\label{fig:v3sc}\end{figure}
+\FloatBarrier
+
+\subsection{Javasolt benchmark: csak-éter $\sigma$, $\sigma'$ és a \texttt{stab.py} egységteszt}\label{sec:v3stab}
+\textbf{Ok.} A bírálat szerint a \texttt{stab.py} egységteszt 0,346\,\%-kal és 0,150\,\%-kal bukott. $c_{14}=5\times10^{-10}$, azaz $c_{14}/c_1=10^{-4}$ mellett az $l=1$ energiát, $q_2=c_1Q_{\rm vort}+c_2Q_{\rm div}+c_{14}Q_{\rm acc}$-t, két nagy pozitív tag uralja, amelyet az áramlás majdnem nulláz. A minimalizáló a $Q_{\rm vort}=Q_{\rm div}=0$ kényszerített áramláshoz közelít:
+\[r g'=f e^{\lambda/2}+g(r\nu'/2-1),\qquad 2rf'=4g e^{\lambda/2}-f(r\nu'+4),\]
+amely a középpontban reguláris, $f,g\to1$. A 2. változat itt közvetlen FEM-mel kapta $\sigma$-t. Ennek négyzetes tagjai $N$-ben és $r_{\rm out}$-ban lassan konvergálnak: $N=800$ és $N=3200$ között a FEM-es $\sigma$ a határértéktől $-126$\,\% és $-5$\,\% között tér el (\ref{fig:v3bench}.~ábra). A tárolt értékek, és velük az egységteszt referenciája, tehát nem voltak konvergáltak, és a gépenként eltérő kerekítést $c_1/c_{14}$ felerősítette. A skálázott kondíciószám $c_{14}=5\times10^{-8}$ és $5\times10^{-10}$ mellett azonos ($6{,}5\times10^{7}$), így nem a kondicionálás az ok.
+
+\textbf{Csere} (\texttt{route2\_full/bench\_pf.py}).
+\begin{itemize}\setlength\itemsep{0pt}
+\item $\sigma$: a kényszerített áramlás határa, $O(c_{14}/c_1)=10^{-4}$ relatív korrekcióval. Egy második módszer, $c_{14}/c_1=0{,}1$; 0,03; 0,01 melletti FEM ($N=3200$) 0-ra extrapolálva, \ensuremath{1{,}2\times10^{-3}} pontossággal egyezik.
+\item $\sigma'$: az extrapolált FEM. Az $O(c_{14}/c_1)$ áramláskorrekció a $c_1$-es negyedrendű tagokon át lép be $q_4$-be, ezért a határáramlás egymagában nem elég; a lineáris és a másodfokú illesztés legfeljebb \ensuremath{6{,}3\times10^{-5}} mértékben tér el.
+\item Csatolt értékek (TAL a benchmark $x$-szel): a 2. változat értékei \ensuremath{1{,}0\times10^{-4}} pontossággal megerősítve.
+\end{itemize}
+Új csak-éter értékek: $\sigma_{ae}$ \ensuremath{1{,}41\times10^{-10}} és \ensuremath{2{,}34\times10^{-10}} között (a 2. változathoz képest $18$\,\% és $22$\,\% között), $\sigma'_{ae}$ \ensuremath{-3{,}67\times10^{-10}} és \ensuremath{-3{,}33\times10^{-10}} között ($-6$\,\% és $12$\,\% között).
+
+\textbf{Egységteszt.} A \texttt{stab.py -{}-unit-test} most ezt állítja:
+\begin{enumerate}\setlength\itemsep{0pt}
+\item[(i)] a FEM $c_{14}/c_1=0{,}01$ mellett a tárolt értékekkel, $10^{-5}$ relatív tűréssel. Indoklás: $6{,}5\times10^7\times2{,}2\times10^{-16}\times100\approx1{,}4\times10^{-6}$, 7-szeres tartalék.
+\item[(ii)] a kényszerített áramlásos $\sigma$ a \texttt{bench\_pf.json}-nal, $10^{-6}$ tűréssel.
+\item[(iii)] a közvetlen FEM $c_{14}=5\times10^{-10}$ mellett a határértéktől legfeljebb 25\,\%-ra. Ez az ismert lassú konvergencia dokumentált korlátja, nem pontossági állítás.
+\end{enumerate}
+Minden állítás igaz.
+\begin{figure}[h]\centering\includegraphics[width=0.95\linewidth]{fig12_bench_sigma_HU.png}
+\caption{Bal: közvetlen FEM-es $\sigma$ (SLy 1,4, $c_{14}=5\times10^{-10}$) a rácsméret függvényében, több külső sugárra, és a kényszerített áramlás határa. Jobb: FEM és határáramlás aránya $c_{14}/c_1$ függvényében $\sigma$-ra és $\sigma'$-re, az extrapoláció alapja. $\sigma'$-re az arány kb. 0,67-hez tart, nem 1-hez, mert az $O(c_{14}/c_1)$ áramláskorrekció a $c_1$-es negyedrendű tagokon át lép be $q_4$-be; $\sigma'$-t ezért az extrapolált FEM-ből vesszük.}\label{fig:v3bench}\end{figure}
+\FloatBarrier
+
+\subsection{Az 1. út mint jelző}\label{sec:v3r1}
+Az 1. út $\sigma,\sigma'$-t Gupta és mtsai (A.14) pályakifejezésébe írja $m_2\to\infty$ mellett, és az eredményt a spinprecessziós korláttal veti össze. A két megfigyelhető különbözik: (A.14) kéttest-pályatag, egy nem forgó gömbszimmetrikus csillag $\sigma'$-jének pedig nincs irányfüggése. Az 1. utat ezért csak modellen belüli feszültségjelzőként közöljük (A6). A 3. változatban:
+\begin{itemize}\setlength\itemsep{0pt}
+\item javasolt benchmark, csatolt: \ensuremath{9{,}36\times10^{-8}} és \ensuremath{1{,}02\times10^{-6}} között ($1{,}6\times10^{-9}$ 59--637-szerese);
+\item régi benchmark, csatolt: \ensuremath{-4{,}18\times10^{-6}} és \ensuremath{-4{,}04\times10^{-6}} között (2528--2612-szeres);
+\item javasolt benchmark, csak éter: \ensuremath{-4{,}59\times10^{-10}} és \ensuremath{-3{,}49\times10^{-10}} között (tartalék 3{,}48).
+\end{itemize}
+Az általa valóban támogatott pályaösszevetés, a kettőspulzár-korláttal ($|\hat\alpha_2|<1{,}8\times10^{-4}$, 95\,\%; Shao és Wex 2012), 0{,}0232 legnagyobb aránnyal megfelel. A spinprecessziós korlátra vonatkozó megfigyelési ítélet egyedül a 2. útból jön (\ref{sec:v3r2}.~alszakasz).
+
+\subsection{Stabilitás: megfogalmazás és növekedési ráta becslése}\label{sec:v3grow}
+A \ref{sec:stab}.~szakasz fel nem oldott csatolt pontjainak \emph{sztatikus $\ell=1$ negatív módusa van külső Dirichlet-feltétellel, feltételesen}: ettől a peremfeltételtől, az $l=1$ szektortól és a lineáris rendtől függően. Az időskála becsléséhez az éter $+\frac{c_{14}}{16\pi}\sqrt{-g}\,e^{-\nu}|\dot W|^2$ kinetikus tagja $T=\frac{c_{14}}{12}\int{\rm vol}\,e^{-\nu}(\dot f^2+2\dot g^2)\,dr$-t ad, és $\omega^2$ a Hesse-mátrix és e tömegmátrix általánosított sajátérték-feladatából jön (\texttt{route2\_full/growth.py}). SLy 2,0 csillagra, $c_{14}=10^{-7}$, $c_2=c_{14}/3$, $c_1=5\times10^{-6}$ és a benchmark $x$ mellett 7 negatív módus van. A legnegatívabbé $\omega^2=\ensuremath{-2{,}60\times10^{-1}}$~km$^{-2}$, azaz a növekedési ráta $\Gamma\approx\ensuremath{1{,}53\times10^{5}}$~s$^{-1}$ (e-szeres idő 6{,}5~$\mu$s), $N=800$ és $N=1200$ között \ensuremath{1\times10^{-4}} pontossággal stabil. TAL nélkül ugyanebben a pontban 0 negatív módus van. Ez becslés: az $l=1$ szektor kinetikus normálása és az $r_{\rm out}$-beli peremfeltétel feltevés (A15).
+
+\subsection{Gravitonhurok-sor}\label{sec:v3beta}
+Az A10--A12 EFT-levágási és UV-feltevések mellett a gravitonhurkok becsült járuléka a MICROSCOPE-korlát alatt van (76-szoros tartalék). Ez naiv dimenzióanalízisen alapuló becslés, nem renormált hurokamplitúdó. A sor \emph{megfelel} státusza csak ebben az értelemben érvényes.
+
+\subsection{Mentési mechanizmusok $\hat\alpha_2$-re}\label{sec:v3rescue}
+Annak a döntésnek megfelelően, hogy a TAL-hatás a 2. út eldőltéig változatlan marad, tizenegy mechanizmust vizsgáltunk (\texttt{rescue\_2026-12-14/}, \texttt{rescue.py -{}-check}). A táblázat a vizsgálat ítéleteit tartalmazza (ezek a 2. változat $\sigma'$-jével számolt 1. úti jelzőhöz készültek), és újraértékelésüket a 3. változat eredményeivel.
+{\footnotesize\begin{longtable}{p{0.5cm}p{4.2cm}p{4.6cm}p{5.6cm}}
+\caption{Mentési mechanizmusok: a vizsgálat ítélete és a 3. változat újraértékelése.}\label{tab:v3rescue}\\
+\toprule \# & Mechanizmus & A vizsgálat ítélete (1. úti jelző) & Újraértékelés a 3. változatban \\ \midrule\endhead
+1a & keretcsere / mezőátdefiniálás & bukik (no-go azonosság) & változatlan; $\sigma'$-től független \\
+1b & maga az 1. úti megfeleltetés (A6) & nyitott & \textbf{változott: a 2. út dönti el, bukik} tiszta TAL-ra \\
+1c & konform keverék, $a/b\ge227$ & a jelző megfelel (feltételes, nem elfogadott) & a 2. út skálázási becslése, nem újraszámolva: $a/b=300$: \ensuremath{1{,}8\times10^{-9}}; $a/b=1000$: \ensuremath{9{,}2\times10^{-10}}; $a/b=3000$: \ensuremath{6{,}9\times10^{-10}} \\
+2a & Yukawa-hatótáv & bukik ($\lambda$-ban $4\times10^{11}$-szeres) & változatlan \\
+2b & vékony héj & bukik (a közös ablak 2\,\% széles) & változatlan (a dipól korlátozza) \\
+2c & köbös galileon (Vainshtein) & a jelző megfelel $35{,}2\lesssim\rho_V\lesssim\ensuremath{1{,}02\times10^{5}}$~g\,cm$^{-3}$ mellett (feltételes, nem elfogadott) & a 2. út skálázási becslése, nem újraszámolva: $\rho_V=\ensuremath{1\times10^{2}}$: \ensuremath{6{,}9\times10^{-10}}; $\rho_V=\ensuremath{1\times10^{3}}$: \ensuremath{8{,}2\times10^{-10}}; $\rho_V=\ensuremath{1\times10^{4}}$: \ensuremath{1{,}1\times10^{-9}}; $\rho_V=\ensuremath{1\times10^{5}}$: \ensuremath{1{,}7\times10^{-9}}; $\rho_V=\ensuremath{3\times10^{5}}$: \ensuremath{2{,}2\times10^{-9}}; $\rho_V=\ensuremath{1\times10^{6}}$: \ensuremath{3{,}0\times10^{-9}} \\
+3a & kioltás az éter megválasztásával & bukik (445-szörös) & változatlan; a 2. út mindkét benchmarkon bukik \\
+3b & $c_i(1+b\varphi)$ & bukik (708-szoros) & változatlan \\
+4a & négyzetes csatolás & bukik (57-szeres) & változatlan \\
+4b & telítődő csatolás & bukik (J1738 dipól, 14--23-szoros) & változatlan (a dipól korlátozza) \\
+5 & Shao és mtsai 2013 feltevései & nincs mentés & változatlan \\
+\bottomrule\end{longtable}}
+\textbf{Újraértékelés.} A skalár taggal a csatolt 1. úti legrosszabb érték a javasolt benchmarkon \ensuremath{1{,}78\times10^{-6}}-ről \ensuremath{1{,}02\times10^{-6}}-re csökken. Egy bukó ítélet csak akkor változna, ha a szorzója kb. 2 alatt lenne; a legkisebb ilyen szorzó 14 (4b, a dipólkorlát szabja meg, $\sigma'$-től független). A bukó ítéletek tehát megmaradnak. Az 1b mechanizmus nyitottról bukóra változik, mert a 2. út most ki van számolva. Az 1c és 2c esetén a 2. úti értékek \emph{skálázási becslések}, nem újraszámolások: a 2. úti összeg TAL-hajtotta részét (a javasolt benchmarkon legfeljebb \ensuremath{1{,}0\times10^{-6}}) megszorozzuk a központi skalártér elnyomásával az adott modellben (1c-nél a $b/(2a+b)$ TAL-sűrűségtényezővel is), és hozzáadjuk a csak-éter részt. E becslések szerint mindkét mechanizmus a korlát alá vihetné a 2. utat. Bármelyik elfogadása előtt a 2. utat az adott modellen belül ki kell számolni; egyiket sem fogadjuk el. Az 1c dipól- és SEP-számai (J1738+0333 tartalék 2,0; J0337 $\Delta$ $-5{,}3\times10^{-7}$ és $-6{,}7\times10^{-7}$ között, a $2{,}3\times10^{-6}$ korláthoz) az off-shell kapu csomag konform sorából \emph{skálázottak} $\alpha_{0,\rm eff}^2/x\approx1/2$-del, nem újraszámoltak.
+
+\textbf{Új eredményjelöltek} („tudomásunk szerint” megfogalmazással; a lekérdezések: \texttt{rescue\_2026-12-14/\allowbreak results/\allowbreak novelty\_search.json}). A vizsgálat keresőszkriptjének 1. változata az INSPIRE „a” kódját használta, amelyet az INSPIRE \emph{szerzőként} értelmez. Az INSPIRE-lekérdezéseket kivonatmezőkkel újrafuttattuk; a felülírt számokat külön megőrizzük, de nem használjuk.
+\begin{enumerate}\setlength\itemsep{1pt}
+\item \emph{No-go azonosság.} Az $e^{-2a\varphi}[g+(1-e^{-2b\varphi})u\otimes u]$ metrikán mozgó anyagra egy test sebességfüggő energiája $\mathrm{d}E_w=-[b/(2a+b)](1-\gamma)\,mUw^2$. Egy mért $1-\gamma$ tehát rögzíti a kitüntetett keretes anyagcsatolást; erős térben $\mathrm{d}\hat\alpha_2/x=0{,}295$--$0{,}475$ a 24 csillagra. Találatok (arXiv, majd INSPIRE): 3, 0, 7, 2, 1. Legközelebbi előzmény: a TeVeS kitüntetett keretes paraméterei; ott az anyagmetrika egy vektor mentén diszformális (Sagi, MG12 kiadvány, INSPIRE 1126405). Tudomásunk szerint az azonosság erre az osztályra nem jelent meg.
+\item \emph{TAL Vainshtein-ablak.} Egy köbös galileon-tag $35{,}2\lesssim\rho_V\lesssim\ensuremath{1{,}02\times10^{5}}$~g\,cm$^{-3}$ mellett mind a 24 csillagra $1{,}6\times10^{-9}$ alá nyomja az 1. úti jelzőt, miközben a Nap 1\,\%-on belül lineáris marad, és a pulzártöltések nem változnak. Találatok: 1, 2, 0, 1, 1, 0, 0. Előzmény Vainshtein-típusú árnyékolásra TeVeS-típusú modellekben: Babichev, Deffayet és Esposito-Far\`ese (2011), arXiv:1106.2538. Tudomásunk szerint diszformálisan csatolt éter-skalárra az ablak nem jelent meg. Feltételes, nem elfogadott (a 2. utat a modellen belül nem számoltuk újra).
+\item \emph{A J1738+0333 dipólkorlát kizárja a csak neutroncsillagra ható árnyékolást} (telítődő csatolás: a dipólsugárzás a tiszta TAL-énak 30--48-szorosa; vékony héj: 2\,\% széles közös ablak). Találatok: 1, 0, 0, 0 (kitüntetett keretes árnyékolás), 0, 0, 0, 0 (éter kaméleon/szimmetron). Tudomásunk szerint ez nem jelent meg.
+\end{enumerate}
+\begin{figure}[h]\centering\includegraphics[width=0.85\linewidth]{fig13_rescue_verdicts_HU.png}
+\caption{Mentési mechanizmusok a legjobb megengedett beállításon, 1. úti jelző a 2. változat $\sigma'$-jével (a vizsgálat állapota; másolat a \texttt{rescue\_2026-12-14/figures} mappából). Csillag: a J1738+0333 dipólkorlát kizárja.}\label{fig:v3rescue}\end{figure}
+\begin{figure}[h]\centering\includegraphics[width=0.85\linewidth]{fig14_rescue_scans_HU.png}
+\caption{Négy mechanizmus paraméterpásztázása (1. úti jelző, 2. változatbeli $\sigma'$): konform keverék, köbös galileon, telítődő csatolás, vékony héj.}\label{fig:v3rescue2}\end{figure}
+\FloatBarrier
+\textbf{Nem elfogadva.} A galileon és a konform keverék feltételes lehetőség; a fenti döntés szerint a TAL-hatást nem bővítjük.
+
+\subsection{A 2. úti kiterjesztés újdonsága}\label{sec:v3nov}
+Lekérdezések 2026. december 14-én (\texttt{route2\_full/novelty\_route2.py}, \texttt{novelty\_route2.json}).
+\begin{itemize}\setlength\itemsep{0pt}
+\item arXiv API, kivonatmezők: találatok 0, 0, 0, 0, 0, 1, 0. Az egyetlen találat az arXiv:1212.1334 (Ho\v{r}ava-féle fekete lyukak).
+\item INSPIRE, kivonat- és szövegmezők: találatok 0, 1, 1, 0, 16, 0. Releváns találat a „Precision tests of theories of gravity using pulsars” összefoglaló és az arXiv:2306.11930 (I-Love-Q relációk Einstein-éter elméletben). Ez utóbbi előzmény lassan forgó Einstein-éter neutroncsillagokra, de spinprecessziót és diszformális étermetrikához csatolt anyagot nem tárgyal.
+\item ADS: HTTP 401 (API-token kell), nem kerestük.
+\end{itemize}
+Tudomásunk szerint ez az erős téri spinprecessziós $\hat\alpha_2$ első kiszámítása neutroncsillagokra Einstein-éter elméletben, a $c_1$-szektorral és diszformálisan csatolt skalárral. Az ADS és a közöletlen munka ellenőrizetlen marad.
+
+\subsection{Korábbi változatok felülírt állításai}\label{sec:v3super}
+\begin{itemize}\setlength\itemsep{0pt}
+\item „A 2. út TAL-sora nyitott”: helyette a kiszámolt ítélet (\ref{sec:v3r2}.~alszakasz).
+\item „Az 1. út bukik” mint kizárás: az 1. út jelző (\ref{sec:v3r1}.~alszakasz).
+\item „valódi lineáris instabilitás”: helyette a feltételes megfogalmazás és a növekedési becslés (\ref{sec:v3grow}.~alszakasz).
+\item a javasolt benchmark csak-éter $\sigma,\sigma'$ értékei a \ref{tab:bench}.~táblázatban: helyettük a \ref{tab:v3cor}.~táblázat.
+\item $\sigma'_{\rm cpl}$ a skalár boost-válasz nélkül, és a $\sigma'_T=-\sigma_T$ gyenge téri összefüggés: javítva a \ref{sec:v3sc}.~alszakaszban.
+\item a gravitonhurok-sor puszta „megfelel” státusza: pontosítva (\ref{sec:v3beta}.~alszakasz).
+\end{itemize}
+\FloatBarrier
+
+\section{Frissített tesztlista}
+Minden sor megfelel, bukik, jelző, paraméter vagy nyitott, kimondott okkal; a \emph{jelző} (3. változat) az 1. út sorait jelöli, amelyek modellen belüli feszültségjelzők (A6), nem megfigyelési próbák. A mikrohatás-csomag itt nem érintett sorait átvesszük; a \emph{jóslat} sora (MORE) nyitott, amíg a mérés meg nem jelenik, a \emph{korlátozott} sorai (opcionális csatolások) felső korláttal bíró paraméterek.
+{\small\setlength{\tabcolsep}{3pt}
+\begin{longtable}{P{1.9cm}P{3.4cm}P{1.6cm}P{2.2cm}P{1.6cm}P{5.0cm}}
+\toprule
+kulcs & teszt & érték & korlátok & státusz & megjegyzés\\
+\midrule\endfirsthead
+\toprule
+kulcs & teszt & érték & korlátok & státusz & megjegyzés\\
+\midrule\endhead
+fluid & folyadékhatár = II-Fluid forrás e\textasciicircum{}-phi eps & 0 & -- / -- & \textbf{megfelel} & egzakt azonosság (S1, S2)\\
+tolman & s / s\_BD (Tolman) & \ensuremath{5{,}00\times10^{-1}} & \ensuremath{5{,}0\times10^{-1}} / \ensuremath{5{,}0\times10^{-1}} & \textbf{megfelel} & a TAL-BD különbség megmarad\\
+wep\_\allowbreak{}mic & MICROSCOPE eta(Ti,Pt) & \ensuremath{2{,}88\times10^{-32}} & \ensuremath{-7{,}0\times10^{-15}} / \ensuremath{7{,}0\times10^{-15}} & \textbf{megfelel} & beta = 0\\
+wep\_\allowbreak{}ew & Eöt-Wash eta(Be,Ti) & \ensuremath{1{,}14\times10^{-32}} & \ensuremath{-3{,}9\times10^{-13}} / \ensuremath{3{,}9\times10^{-13}} & \textbf{megfelel} & beta = 0\\
+cassini & Cassini 1 - gamma & \ensuremath{3{,}74\times10^{-6}} & 0 / \ensuremath{2{,}5\times10^{-5}} & \textbf{megfelel} & fotonok g\textasciitilde{}-n\\
+more & MORE 1 - gamma (szigmában) & \ensuremath{3{,}74} & \ensuremath{3{,}0} / -- & \textbf{nyitott} & 3 szigmán kimutatható; nyitott, amíg a BepiColombo/MORE eredmény meg nem jelenik (jóslat 3,74 szigma)\\
+sep & PSR J0337 Delta (SLy) & \ensuremath{-6{,}51\times10^{-7}} & \ensuremath{-2{,}3\times10^{-6}} / \ensuremath{2{,}3\times10^{-6}} & \textbf{megfelel} & F1 töltések a hatásból\\
+cgw & c\_GW - c\_EM (útátlag) & \ensuremath{7{,}08\times10^{-18}} & \ensuremath{-3{,}0\times10^{-15}} / \ensuremath{7{,}0\times10^{-16}} & \textbf{megfelel} & lambda = 100 pc\\
+shapiro & gamma\_GW - gamma\_EM & \ensuremath{-1{,}62\times10^{-9}} & \ensuremath{-2{,}6\times10^{-7}} / \ensuremath{1{,}2\times10^{-6}} & \textbf{megfelel} & lambda = 100 pc\\
+a1hat & alpha1-kalap J1738 (TAL + éter NS-érzékenységgel, SLy) & \ensuremath{-1{,}42\times10^{-5}} & \ensuremath{-3{,}5\times10^{-5}} / \ensuremath{3{,}3\times10^{-5}} & \textbf{megfelel} & újraszámolva az e munkában számolt sigma és sigma' értékekkel (6 EOS-ból 6 átmegy); v3: a skalár boost-válasz alpha1-kalapot legfeljebb 4.45e-08-mal tolja el\\
+a1hat\_\allowbreak{}j1909 & alpha1-kalap J1909 (TAL + éter NS-érzékenységgel, SLy) & \ensuremath{-1{,}37\times10^{-5}} & \ensuremath{-2{,}1\times10^{-5}} / \ensuremath{2{,}1\times10^{-5}} & \textbf{megfelel} & újraszámolva az e munkában számolt sigma és sigma' értékekkel (6 EOS-ból 6 átmegy); v3: a skalár boost-válasz alpha1-kalapot legfeljebb 4.45e-08-mal tolja el\\
+a2hat & alpha2-kalap erős tér (magányos pulzárok) & \ensuremath{-4{,}17\times10^{-6}} & \ensuremath{-1{,}6\times10^{-9}} / \ensuremath{1{,}6\times10^{-9}} & \textbf{jelző} & v3: modellen belüli feszültségjelző (A6), nem megfigyelési kizárás; a skalár boost-válasszal -4.18e-06..-4.04e-06 (6 EOS x 4 tömeg), a spinkorlát 2528-2612-szorosa; a spinpróba a 2. út\\
+a2weak & gyenge tér alpha2 (éter, c2-reláció) & \ensuremath{-5{,}00\times10^{-10}} & \ensuremath{-4{,}0\times10^{-7}} / \ensuremath{4{,}0\times10^{-7}} & \textbf{megfelel} & paraméter-reláció c2 = c14/(1-2c14) + dc2\\
+weak & gyenge tér alpha1 (TAL + éter) & \ensuremath{-3{,}10\times10^{-5}} & \ensuremath{-1{,}0\times10^{-4}} / \ensuremath{1{,}0\times10^{-4}} & \textbf{megfelel} & alpha2 = -5,0e-10\\
+speeds & éter módusok sebesség\textasciicircum{}2 - 1 (min) & \ensuremath{5{,}00\times10^{-16}} & 0 / -- & \textbf{megfelel} & nincs Cserenkov, pozitív energia\\
+bbn & G\_cosmo / G\_N - 1 & \ensuremath{-8{,}00\times10^{-6}} & \ensuremath{-1{,}2\times10^{-1}} / \ensuremath{1{,}2\times10^{-1}} & \textbf{megfelel} & nukleoszintézis\\
+c13 & \textbar{}c13\textbar{} (GW-sebesség) & \ensuremath{5{,}00\times10^{-16}} & 0 / \ensuremath{1{,}0\times10^{-15}} & \textbf{megfelel} & referencia\\
+tilt & éter merevség c1 & \ensuremath{5{,}00\times10^{-6}} & \ensuremath{3{,}5\times10^{-6}} / -- & \textbf{megfelel} & billenési stabilitás (T3)\\
+lpi & óra-vöröseltolódás alpha\_rs; óraarányok & 0 & -- / -- & \textbf{megfelel} & minden óra g\textasciitilde{} sajátidején\\
+lli & anyagszektor Lorentz-invariancia & 0 & -- / -- & \textbf{megfelel} & egyetlen g\textasciitilde{} minden SM-mezőre\\
+em\_\allowbreak{}beta & extra EM \textbar{}beta\textbar{} (MICROSCOPE) & \ensuremath{9{,}67\times10^{-7}} & 0 / -- & \textbf{paraméter} & semmilyen adat nem kívánja; opcionális csatolás, felülről korlátozva (érték = megengedett maximum)\\
+em\_\allowbreak{}clock & extra EM \textbar{}beta\textbar{} (órák) & \ensuremath{9{,}63\times10^{-3}} & 0 / -- & \textbf{paraméter} & gyengébb a MICROSCOPE-nál; opcionális csatolás, felülről korlátozva (érték = megengedett maximum)\\
+em\_\allowbreak{}theta & paritássértő \textbar{}theta\_1\textbar{} (rádiógalaxisok) & \ensuremath{4{,}59\times10^{12}} & 0 / -- & \textbf{paraméter} & gyakorlatilag nem tesztelt; opcionális csatolás, felülről korlátozva (érték = megengedett maximum)\\
+lambda & Yukawa-hatótáv lambda [m] (szabad paraméter) & \ensuremath{1{,}01\times10^{14}} & \ensuremath{1{,}0\times10^{14}} / \ensuremath{3{,}1\times10^{18}} & \textbf{paraméter} & vizsgált tartomány; a hatás nem rögzíti\\
+alphaY & alpha\_Y (szabad paraméter), megengedett maximum & \ensuremath{6{,}60\times10^{-5}} & 0 / \ensuremath{6{,}6\times10^{-5}} & \textbf{paraméter} & J1909 alpha1-kalap korlát; a MORE a cáfolási csatorna\\
+micro & lokális mikroszkopikus hatás, minden SM-mező & 0 & -- / -- & \textbf{megfelel} & jelölt, az előregisztrációk után\\
+radiative\_\allowbreak{}matter & beta anyaghurkokból (g\textasciitilde{}-kovariáns regularizálás) & 0 & -- / -- & \textbf{megfelel} & egzakt: állandó phi a g\textasciitilde{} koordinátacseréje\\
+radiative\_\allowbreak{}mixed & beta gravitonhurkokból, éles levágás M\_Pl-nél & \ensuremath{1{,}27\times10^{-8}} & 0 / \ensuremath{9{,}7\times10^{-7}} & \textbf{megfelel} & ezen EFT-levágási és UV-feltevések mellett (A10-A12) a becsült járulék a MICROSCOPE-korlát alatt van; NDA-becslés, nem renormált hurokamplitúdó; levágás 4.87e+15 GeV, tartalék 76-szoros\\
+theta\_\allowbreak{}gen & keltett \textbar{}theta\_1\textbar{} (felső becslés) & \ensuremath{9{,}75\times10^{-8}} & 0 / \ensuremath{4{,}6\times10^{12}} & \textbf{megfelel} & csavarodásmentes éternél nulla; CP-sértő J-faktor\\
+a2hat\_\allowbreak{}spin & alpha2-kalap magányos pulzárok, spinprecessziós út (éter-rész, Foutch 2026 F(x, C) táblázata) & \ensuremath{-7{,}72\times10^{-7}} & \ensuremath{-1{,}6\times10^{-9}} / \ensuremath{1{,}6\times10^{-9}} & \textbf{bukik} & eta F, eta = c14 = 4.0e-06, F = -0.209..-0.193; 483-523-szorosan meghaladja a korlátot; külső, nem lektorált táblázat, khronometrikus/n = 1 politróp, a TAL-rész nincs benne; v3: az itt egész Einstein-éterre számolt csak-éter 2. út ezen a benchmarkon: lásd a2hat\_spin\_route2\_ae\_old\\
+a2hat\_\allowbreak{}region & alpha2-kalap megfelelő tartomány (c14, c14/c2, c1) felett, magányos pulzár korlát & \ensuremath{1{,}54\times10^{-9}} & -- / -- & \textbf{bukik} & az éter-rész c14 \textless{}= 1.54e-09 (1. út) és c14 \textless{} 7.68e-09 (2. út, L egyenes) esetén felel meg; a fel nem oldott csatolt pontoknak negatív dipólmódusa van (Hesse-tehetetlenség és Jacobi egyezik); a benchmark x-szel egyetlen lineárisan stabil pont sem felel meg az 1. úton (legrosszabb eset minimuma 6.99e-07); v3: az 1. út csak jelző\\
+dipole\_\allowbreak{}stability & csatolt dipól éter-módus, lineáris stabilitás c123 = 4e-6 mellett (k\_T* minimuma 5 csillagon) & \ensuremath{2{,}68} & \ensuremath{1{,}0} / -- & \textbf{megfelel} & sztatikus l = 1 másodrendű energia, külső Dirichlet-feltétel (feltételes); Hesse-tehetetlenség (Ritz-FEM) és Jacobi-konjugált pontok; a kritikus c123 legfeljebb 7.95e-07 (SLy 2,0)\\
+a2hat\_\allowbreak{}spin\_\allowbreak{}aether\_\allowbreak{}new & alpha2-kalap 1. út, csak éter, javasolt éter-benchmark (c14 = 5e-10) & \ensuremath{-4{,}59\times10^{-10}} & \ensuremath{-1{,}6\times10^{-9}} / \ensuremath{1{,}6\times10^{-9}} & \textbf{jelző} & v3: sigma, sigma' a c14 -\textgreater{} 0 kényszerített áramlás határából és az extrapolált FEM-ből (a v2 FEM nem volt konvergált); -4.59e-10..-3.49e-10, 6 EOS x 4 tömeg; a korlát alatt (tartalék 3.48); csak jelző (A6)\\
+a2hat\_\allowbreak{}route1\_\allowbreak{}cpl\_\allowbreak{}new & alpha2-kalap 1. út TAL-lal (benchmark x), javasolt éter-benchmark & \ensuremath{1{,}02\times10^{-6}} & \ensuremath{-1{,}6\times10^{-9}} / \ensuremath{1{,}6\times10^{-9}} & \textbf{jelző} & v3: a skalár boost-válasszal 9.36e-08..1.02e-06 (6 EOS x 4 tömeg; v2 nélküle 1.1e-06..1.8e-06); a korlát 59-637-szorosa; csak jelző (A6)\\
+a2hat\_\allowbreak{}spin\_\allowbreak{}route2\_\allowbreak{}aether\_\allowbreak{}new & alpha2-kalap spinprecesszió, 2. út éter-rész (Foutch F), javasolt éter-benchmark & \ensuremath{1{,}05\times10^{-10}} & \ensuremath{-1{,}6\times10^{-9}} / \ensuremath{1{,}6\times10^{-9}} & \textbf{megfelel} & eta = 5e-10, a korlát 0.065-szorosa; külső khronometrikus táblázat (nincs c1-szektor)\\
+a2hat\_\allowbreak{}spin\_\allowbreak{}route2\_\allowbreak{}TAL & alpha2-kalap spinprecesszió, 2. út összeg (a)+(b)+(c), TAL + éter, javasolt éter-benchmark & \ensuremath{7{,}76\times10^{-7}} & \ensuremath{-1{,}6\times10^{-9}} / \ensuremath{1{,}6\times10^{-9}} & \textbf{bukik} & v3 kiszámolva: önkonzisztens éterforgás (döntő, x/c\_i egyrendű) 7.76e-07..1.05e-06, a korlát 485-656-szorosa, tömegben nem vált előjelet; x-ben elsőrend -1.72e-07..5.04e-08, 1,6 és 2,0 naptömeg között előjelet vált 4 EOS-ra (ablak +-0.007 naptömeg); 6 EOS x 4 tömeg\\
+a2hat\_\allowbreak{}spin\_\allowbreak{}route2\_\allowbreak{}total\_\allowbreak{}old & alpha2-kalap spinprecesszió, 2. út összeg (a)+(b)+(c), TAL + éter, régi benchmark & \ensuremath{-1{,}69\times10^{-6}} & \ensuremath{-1{,}6\times10^{-9}} / \ensuremath{1{,}6\times10^{-9}} & \textbf{bukik} & v3 kiszámolva: önkonzisztens -3.15e-06..-1.69e-06, a korlát 1055-1971-szorosa; x-ben elsőrend -1.86e-06..-1.66e-06; 6 EOS x 4 tömeg\\
+a2hat\_\allowbreak{}spin\_\allowbreak{}route2\_\allowbreak{}ae\_\allowbreak{}new & alpha2-kalap spinprecesszió, 2. út csak éter, egész Einstein-éter (ez a munka), javasolt éter-benchmark & \ensuremath{5{,}79\times10^{-10}} & \ensuremath{-1{,}6\times10^{-9}} / \ensuremath{1{,}6\times10^{-9}} & \textbf{megfelel} & 1.36e-11..5.79e-10, 6 EOS x 4 tömeg, a korláthoz mért arány legfeljebb 0.362; a c1-szektorral (Foutch F-je khronometrikus)\\
+a2hat\_\allowbreak{}spin\_\allowbreak{}route2\_\allowbreak{}ae\_\allowbreak{}old & alpha2-kalap spinprecesszió, 2. út csak éter, egész Einstein-éter (ez a munka), régi benchmark & \ensuremath{-1{,}31\times10^{-6}} & \ensuremath{-1{,}6\times10^{-9}} / \ensuremath{1{,}6\times10^{-9}} & \textbf{bukik} & -1.31e-06..-9.02e-07, 6 EOS x 4 tömeg, a korláthoz mért arány legfeljebb 820; a c1-szektorral (Foutch F-je khronometrikus)\\
+a2hat\_\allowbreak{}orbital & alpha2-kalap (pálya, Gupta A.14) a kettőspulzár-korláttal & \ensuremath{-4{,}18\times10^{-6}} & \ensuremath{-1{,}8\times10^{-4}} / \ensuremath{1{,}8\times10^{-4}} & \textbf{megfelel} & Shao és Wex 2012 (arXiv:1209.4503): \textbar{}alpha2-kalap\textbar{} \textless{} 1,8e-4 (95 \%); v3 értékek a skalár boost-válasszal, mindkét benchmark, legnagyobb arány 0.0232\\
+sigma\_\allowbreak{}prime\_\allowbreak{}ns & NS másodrendű éter-érzékenység sigma' (SLy 1,4, csatolt) & \ensuremath{-3{,}10\times10^{-6}} & -- / -- & \textbf{paraméter} & származtatott mennyiség (ez a munka), három módszer egyezik\\
+\bottomrule
+\end{longtable}}
+
+\section{Feltevések}\label{sec:ass}
+\begin{enumerate}\setlength\itemsep{1pt}
+\item[A1] Lineáris rend a $c_i$ éter-csatolásokban és az $x$ TAL-csatolásban; a szorzataikat elhagyjuk.
+\item[A2] Nem forgó, hideg neutroncsillagok általános relativitáselméleti (TOV) háttéren; hat szakaszonként politróp EOS-illesztés.
+\item[A3] A boostolt csillag energiájának kifejtése $O(p^4)$-ig, éterdőlés az $l=1$ szektorban, $Q_4$ a 2n+1 szabályból (a véges boostos módszer ellenőrzi).
+\item[A4] TAL-csatolás $O(\varphi)$-ben: $\Delta E=-\int(\varepsilon+P)\varphi|w|^2$; a Yukawa-hatótáv jóval nagyobb a csillagnál. A 3. változat hozzáadja $\varphi$ boost-válaszát (\ref{sec:v3sc}.~alszakasz).
+\item[A5] Két éter-benchmark egymás mellett (\ref{sec:bench}.~szakasz): a mikrohatás-csomag régi benchmarkja és a javasolt éter-benchmark; a TAL skalár szektor a mikrohatás-csomagé.
+\item[A6] Az 1. út a magányos pulzár korlátot Gupta és mtsai (A.14) képletére képezi le $m_2\to\infty$ mellett. 3. változat: az 1. út csak modellen belüli feszültségjelző (\ref{sec:v3r1}.~alszakasz).
+\item[A7] A 2. út éter-része Foutch (2026) nem lektorált $F(x,C)$ táblázatát használja: khronometrikus, $O(\eta)$, n = 1 politrópok; a TAL-részt a \ref{sec:route2}.~szakasz tárgyalja.
+\item[A8] $\hat\alpha_1$ sorok: fehértörpe-érzékenységek és a $-4k/(1+k)$ TAL-rész a mikrohatás-csomag szerint.
+\item[A9] Gyenge téri összevetés Tolman VII-tel; Gupta és mtsai 80. egyenletének $C^3$-es tagját $4\alpha_1^2$ előtényezővel és plusz előjellel olvassuk, ezt a 82. egyenlet és az illesztések döntik el (\ref{tab:c3}.~táblázat).
+\item[A10] A gravitonhurkok éles levágása az EFT erős csatolási skálája, $\Lambda_{ae}=\min(\Lambda_p,\Lambda_\omega,\Lambda_v)$, $M_*\lesssim M_\alpha$ mellett (Blas, Pujol\`as és Sibiryakov 2011, 73. egyenlet).
+\item[A11] $\Lambda_{ae}$ felől nincs nagyobb járulék: az UV-kiegészítés tiszteli a $\tilde g$ anyagmetrikát (dimenziós regularizációban $\beta=0$).
+\item[A12] $k_{\rm mix}=0{,}5$ keveredési együttható és a Jacobson (2010) leképezés $c_{13}\simeq0$ mellett.
+\item[A13] $\sigma'$ numerikus bizonytalansága $3\times10^{-4}$ relatív (9. szakasz).
+\item[A14] Tartomány-pásztázás: $c_{13}=0$, $c_3=-c_1$, öt csillag; $c_{14}=10^{-8}$ alatt a Ritz-végeselem-módszert használjuk; a fel nem oldott csatolt pontoknak sztatikus $\ell=1$ negatív módusuk van külső Dirichlet-feltétellel (feltételes) (Hesse-tehetetlenség és Jacobi-konjugált pontok egyeznek); növekedési ráta becslése: \ref{sec:v3grow}.~alszakasz.
+\item[A15] A stabilitást az $l=1$ dipólmódus sztatikus másodrendű energiája dönti el, $r_{\rm out}$-ban Dirichlet-feltétellel; más multipólusokat és időfüggő módusokat nem vizsgáltunk. A \ref{sec:v3grow}.~alszakasz növekedési becslése az $l=1$ szektor éter-kinetikus tagját használja ugyanazzal a peremfeltétellel.
+\item[A16] 2. út, TAL: $\varphi$-ben elsőrend; az anyag ideális folyadék $\tilde g$-n; a megfigyelhető Foutch $\hat\alpha_2^{\rm spin}$-definíciója (Will konvenciója), amelynek viszonyát Shao és mtsai (2013) (5) egyenletéhez Foutch (2026) alapján vesszük.
+\item[A17] Kinematikai tag: merev forgás $O(\Omega)$-ban Hartle-féle keretelhúzással, a boostolt csillag $\varphi=0$ gömbszimmetrikus éterprofilja, az éter nyugalmi rendszere a sztatikus megfigyelők és a ZAMO-k közé fogva. (2. változat; a 3. változat megoldja az éterforgást, \ref{sec:v3r2}.~alszakasz.)
+\item[A18] A 3. változat kiszámolja a 2. út $l=2$ deformációs és éter-válasz tagjait (\ref{sec:v3r2}.~alszakasz).
+\item[A19] 2. út $O(w^2\Omega^2)$-ben, Hartle--Thorne $O(\Omega^2)$ háttéren (egyenletes forgás); a deformáció $l=2$ szektora, az $\bar I$--$\bar Q$ relációval ellenőrizve.
+\item[A20] A metrika és a folyadék éterre és skalárra adott $(1,1)$ és $(2,0)$ rendű válaszát elhagyjuk; ezek a kis csatolásokban másodrendűek ($x^2$, $xc_i$, $c_i^2$).
+\item[A21] A fizikai éterforgás a megoldott (önkonzisztens); a sztatikus és ZAMO változat előírt, parametrizálásfüggő, és csak a szórás bemutatására szerepel.
+\item[A22] A 2. utat $x$-ben elsőrendben (szétcsatolási tétel) és csatoltan ($x/c_i$-ben nem perturbatívan) is kiértékeljük; a csatolt összeg dönt, mert $x/c_i$ egyrendű; az elsőrendű összeg zérushelyeit közöljük.
+\item[A23] Az 1c és 2c mentési mechanizmusnál a 2. úti értékek skálázási becslések, a keverék dipól- és SEP-számai az off-shell kapu csomagból skálázottak; ezek egyikét sem számoltuk újra.
+\end{enumerate}
+
+\section{Összefoglalás}
+$\sigma'$-t tudomásunk szerint elsőként számoltuk ki neutroncsillagokra, három egyező módszerrel, 33 sympy-állítással és zárt alakú gyenge téri határral; a 3. változat hozzáadja a TAL-skalár boost-válaszát, amely negatív és azonos nagyságú. Magányos pulzárokra a döntő megfigyelhető a spinprecessziós $\hat\alpha_2$ (2. út). Ezt itt Einstein-éterre a TAL-csatolással kiszámoltuk, az $l=2$ deformációval és az éter- és skalárválasz tagjaival együtt: mind a 48 esetben az $1{,}6\times10^{-9}$ korlát 485--1971-szerese, a tömegben előjelváltás nélkül; az $x/c_i\sim1$ mellett nem alkalmazható elsőrendű összegnek keskeny, kb. $\pm0{,}007$ naptömeges zérushely-ablakai vannak. A benchmark $x$ melletti tiszta TAL-csatolás ezért a magányos pulzár próbán bukik, az A16 és A19--A22 feltevések mellett. A javasolt éter-benchmarkon az éter-szektor egymagában megfelel. Az 1. út modellen belüli jelző, és a pályakorlátnak megfelel. A gravitonhurok-$\beta$ sor becslésként, az A10--A12 EFT-feltevések mellett megfelel. Mentéshez a TAL-hatás módosítása kellene, például egy köbös galileon-tag vagy konform keverék, amelynek 2. úti értékét a modellen belül ki kell számolni; a \ref{sec:v3rescue}.~alszakaszban rögzített döntés szerint a hatást itt nem bővítjük.
+
+\section*{Hivatkozások}
+{\small
+Foster B.Z.\ 2007, PRD 76, 084033, arXiv:0706.0704 \textperiodcentered{}
+Gupta T.\ és mtsai 2021, CQG 38, 195003, arXiv:2104.04596 \textperiodcentered{}
+Yagi K., Blas D., Barausse E., Yunes N.\ 2014, PRD 89, 084067, arXiv:1311.7144 \textperiodcentered{}
+Shao L.\ és mtsai 2013, CQG 30, 165019, arXiv:1307.2552 \textperiodcentered{}
+Hartle J.\ B.\ 1967, ApJ 150, 1005 \textperiodcentered{}
+Hartle J.\ B.\ \& Thorne K.\ S.\ 1968, ApJ 153, 807 \textperiodcentered{}
+Breu C.\ \& Rezzolla L.\ 2016, MNRAS 459, 646, arXiv:1601.06083 \textperiodcentered{}
+Lattimer J.\ M.\ \& Schutz B.\ F.\ 2005, ApJ 629, 979, arXiv:astro-ph/0411470 \textperiodcentered{}
+Shao L., Wex N.\ 2012, CQG 29, 215018, arXiv:1209.4503 \textperiodcentered{}
+Foutch M.\ 2026, Zenodo 10.5281/zenodo.24121549 (nem lektorált preprint, Draft 6R.20) \textperiodcentered{}
+Yagi K.\ \& Yunes N.\ 2013, Science 341, 365, arXiv:1302.4499 \textperiodcentered{}
+Babichev E., Deffayet C.\ \& Esposito-Far\`ese G.\ 2011, arXiv:1106.2538 \textperiodcentered{}
+arXiv:2306.11930, I-Love-Q relations in Einstein-aether theory \textperiodcentered{}
+Sagi E., Preferred frame parameters in the tensor-vector-scalar theory of gravity, MG12 proceedings, INSPIRE 1126405 \textperiodcentered{}
+Vaglio M.\ és mtsai 2026, arXiv:2605.01436 \textperiodcentered{}
+Barausse E.\ 2019, arXiv:1907.05958 \textperiodcentered{}
+Kidnew M., Kovachik A., Sibiryakov S.\ 2026, arXiv:2610.00503 \textperiodcentered{}
+Kovachik A., Sibiryakov S.\ 2023, arXiv:2311.12936 \textperiodcentered{}
+Will C.M.\ 2018, arXiv:1801.08999 \textperiodcentered{}
+Taherasghari F., Will C.M.\ 2023, 2025, arXiv:2308.13243, arXiv:2506.03843 \textperiodcentered{}
+Freire P.C.C., Wex N.\ 2024, arXiv:2407.16540 \textperiodcentered{}
+Jacobson T.\ 2010, PRD 81, 101502, arXiv:1001.4823 \textperiodcentered{}
+Withers T.\ 2009, CQG 26, 225009, arXiv:0905.2446 \textperiodcentered{}
+Blas D., Pujol\`as O., Sibiryakov S.\ 2011, JHEP 04, 018, arXiv:1007.3503 \textperiodcentered{}
+Oost J., Mukohyama S., Wang A.\ 2018, PRD 97, 124023, arXiv:1802.04303 \textperiodcentered{}
+Liu X.J.\ és mtsai 2020, MNRAS 499, 2276, arXiv:2009.12544 \textperiodcentered{}
+Touboul P.\ és mtsai 2022, PRL 129, 121102 (MICROSCOPE) \textperiodcentered{}
+Read J.S.\ és mtsai 2009, PRD 79, 124032 (szakaszonként politróp EOS-illesztések)
+}
+
+\vspace{6pt}
+\noindent Aláírás: Szabolcsi Dávid (ORCID: 0009-0005-6300-074X)\\
+\noindent{\small © 2026 Szabolcsi Dávid (ORCID: 0009-0005-6300-074X) · Licenc: CC BY-NC 4.0 International — Kereskedelmi hasznosítás kizárólag a szerző engedélyével.}
+\end{document}

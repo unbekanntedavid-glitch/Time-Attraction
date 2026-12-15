@@ -1,0 +1,298 @@
+{
+ "date": "2026-12-14 22:33 CET",
+ "topics": {
+  "T1_disformal_aether_matter_coupling_fixed_by_gamma": {
+   "arxiv": [
+    {
+     "q": "abs:aether AND abs:disformal",
+     "hits": 3,
+     "first": [
+      "2503.11174v1 Connecting Relativistic MOND Theories with Mimetic Gravity",
+      "gr-qc/0606039v2 The Vector-Tensor nature of Bekenstein's relativistic theory of Modified Gravity",
+      "2603.28851v1 A Covariant Phase Space Approach to Einstein-AEther Gravity"
+     ]
+    },
+    {
+     "q": "abs:aether AND abs:\"scalar field\" AND abs:\"matter coupling\"",
+     "hits": 0,
+     "first": []
+    },
+    {
+     "q": "abs:\"Einstein-aether\" AND abs:\"scalar-tensor\"",
+     "hits": 7,
+     "first": [
+      "2212.00065v1 Einstein-aether scalar-tensor anisotropic constant-roll inflationary scenario in noncommutative phase space",
+      "2407.08207v1 Classical and Quantum Cosmology in Einstein-aether Scalar-tensor gravity: Noether Symmetry Analysis",
+      "1406.7139v2 Anisotropic stress as signature of non-standard propagation of gravitational waves",
+      "1604.01396v2 A general theory of linear cosmological perturbations: scalar-tensor and vector-tensor theories",
+      "1710.05901v2 Dark Energy after GW170817: dead ends and the road ahead",
+      "1802.08606v2 Speed of gravitational waves and black hole hair",
+      "1106.2476v3 Modified Gravity and Cosmology"
+     ]
+    }
+   ],
+   "inspire": [
+    {
+     "q": "abstracts.value:aether and abstracts.value:disformal and abstracts.value:matter",
+     "hits": 2,
+     "first": [
+      "2503.11174 Connecting relativistic MOND theories with mimetic gravity",
+      "- Mimetic Gravity: Exploring an Alternative Theory of Gravity"
+     ]
+    },
+    {
+     "q": "abstracts.value:aether and abstracts.value:scalar and abstracts.value:\"preferred frame\" and abstracts.value:\"PPN\"",
+     "hits": 1,
+     "first": [
+      "- Preferred frame parameters in the tensor-vector-scalar theory of gravity"
+     ]
+    }
+   ],
+   "crossref": [
+    {
+     "q": "disformal coupling along the aether Einstein-aether scalar preferred-frame matter coupling PPN gamma",
+     "hits": 349979,
+     "note": "relevance-ranked fuzzy match; the count is not a topical count",
+     "first": [
+      "10.1007/978-3-642-50747-2_1 Aether und Relativitaetstheorie",
+      "10.12681/eadd/49484 \u039a\u03bf\u03c3\u03bc\u03bf\u03bb\u03bf\u03b3\u03af\u03b1 \u03c3\u03c4\u03b7 \u0398\u03b5\u03c9\u03c1\u03af\u03b1 Einstein - Aether",
+      "10.3390/sym14081621 Einstein\u2013Yang\u2013Mills-Aether Theory with Nonlinear Axion Field: Decay of Color Aether and the Axionic Dark Matter Production",
+      "10.1016/b978-0-08-015674-3.50019-1 AETHER AND MATTER",
+      "10.1007/978-3-642-64927-1 Aether und Relativitaetstheorie"
+     ]
+    }
+   ]
+  },
+  "T2_route1_orbital_vs_spin_alpha2hat": {
+   "arxiv": [
+    {
+     "q": "abs:\"spin precession\" AND abs:\"preferred frame\" AND abs:\"strong field\"",
+     "hits": 0,
+     "first": []
+    },
+    {
+     "q": "abs:\"solitary pulsar\" AND abs:aether",
+     "hits": 0,
+     "first": []
+    },
+    {
+     "q": "abs:alpha2 AND abs:\"spin precession\" AND abs:sensitivit*",
+     "hits": 0,
+     "first": []
+    }
+   ],
+   "inspire": [
+    {
+     "q": "abstracts.value:\"spin precession\" and abstracts.value:\"strong-field\" and abstracts.value:\"preferred frame\"",
+     "hits": 0,
+     "first": []
+    },
+    {
+     "q": "fulltext \"solitary pulsar\" and fulltext aether and fulltext \"spin precession\" and fulltext \"second-order sensitivity\"",
+     "hits": 0,
+     "first": []
+    }
+   ],
+   "crossref": [
+    {
+     "q": "solitary pulsar spin precession strong-field alpha2 Einstein-aether second-order sensitivity",
+     "hits": 117144,
+     "note": "relevance-ranked fuzzy match; the count is not a topical count",
+     "first": [
+      "10.1103/physrevd.76.084033 Strong field effects on binary systems in Einstein-aether theory",
+      "10.1103/physrevd.86.064028 Second order spin effects in the spin precession of compact binaries",
+      "10.21236/ada058633 Nonlinear Programming Sensitivity Analysis Results Using Strong Second Order Assumptions.",
+      "10.1103/physrevd.93.045031 Spin precession of slow neutrons in Einstein-Cartan gravity with torsion, chameleon, and magnetic field",
+      "10.1021/acsomega.5c05656.s001 High-Performance Spin Field-Effect Transistors with Multicycle Spin Precession in BLG/WSe2/hBN Heterostructures"
+     ]
+    }
+   ]
+  },
+  "T3_vainshtein_screening_of_preferred_frame_effects": {
+   "arxiv": [
+    {
+     "q": "abs:aether AND abs:Vainshtein",
+     "hits": 1,
+     "first": [
+      "1107.1892v2 Vainshtein mechanism in Gauss-Bonnet gravity and Galileon aether"
+     ]
+    },
+    {
+     "q": "abs:\"preferred frame\" AND abs:Vainshtein",
+     "hits": 2,
+     "first": [
+      "1509.08338v1 The graviton Higgs mechanism",
+      "1106.2538v1 Improving relativistic MOND with Galileon k-mouflage"
+     ]
+    },
+    {
+     "q": "abs:\"Lorentz violation\" AND abs:Vainshtein AND abs:pulsar",
+     "hits": 0,
+     "first": []
+    },
+    {
+     "q": "abs:galileon AND abs:\"preferred frame\" AND abs:pulsar",
+     "hits": 1,
+     "first": [
+      "1106.2538v1 Improving relativistic MOND with Galileon k-mouflage"
+     ]
+    }
+   ],
+   "inspire": [
+    {
+     "q": "t aether and t Vainshtein",
+     "hits": 1,
+     "first": [
+      "1107.1892 Vainshtein mechanism in Gauss-Bonnet gravity and Galileon aether"
+     ]
+    },
+    {
+     "q": "abstracts.value:aether and abstracts.value:Vainshtein and abstracts.value:pulsar",
+     "hits": 0,
+     "first": []
+    },
+    {
+     "q": "abstracts.value:galileon and abstracts.value:\"Lorentz violating\" and abstracts.value:\"neutron star\"",
+     "hits": 0,
+     "first": []
+    }
+   ],
+   "crossref": [
+    {
+     "q": "Vainshtein screening strong-field preferred-frame parameter alpha2 pulsar",
+     "hits": 2149058,
+     "note": "relevance-ranked fuzzy match; the count is not a topical count",
+     "first": [
+      "10.3390/galaxies2040482 Orbital Motions and the Conservation-Law/Preferred-Frame  \u03b13 Parameter",
+      "10.1142/9789812704030_0039 BINARY-PULSAR TESTS OF STRONG-FIELD GRAVITY AND GRAVITATIONAL RADIATION DAMPING",
+      "10.1016/b978-0-08-017190-6.50009-2 Pulsar Emission (Turbulent processes in a relativistic plasma with a strong magnetic field)",
+      "10.2139/ssrn.4288088 The K-Essence Flow Seen from the Preferred Frame $S_{V}$]{ the K-Essence Flow Seen from the Preferred Frame $S_{V}$. A Scalar Field Theory with Landau Superfluid Structure",
+      "10.1142/9789812777386_0375 TESTS OF STRONG-FIELD GRAVITY AND GRAVITATIONAL RADIATION DAMPING IN BINARY-PULSAR SYSTEMS"
+     ]
+    }
+   ]
+  },
+  "T4_saturated_coupling_screening_preferred_frame": {
+   "arxiv": [
+    {
+     "q": "abs:\"preferred-frame\" AND abs:screening",
+     "hits": 1,
+     "first": [
+      "2205.03006v2 Decoherence from Long-Range Forces in Atom Interferometry"
+     ]
+    },
+    {
+     "q": "abs:\"strong-field\" AND abs:\"preferred-frame\" AND abs:screening",
+     "hits": 0,
+     "first": []
+    },
+    {
+     "q": "abs:\"field-dependent coupling\" AND abs:saturat* AND abs:\"neutron star\"",
+     "hits": 0,
+     "first": []
+    }
+   ],
+   "inspire": [
+    {
+     "q": "abstracts.value:\"preferred frame\" and abstracts.value:screening and abstracts.value:pulsar",
+     "hits": 0,
+     "first": []
+    }
+   ],
+   "crossref": [
+    {
+     "q": "screening strong-field preferred-frame effects neutron star field-dependent coupling saturation",
+     "hits": 1320437,
+     "note": "relevance-ranked fuzzy match; the count is not a topical count",
+     "first": [
+      "10.26226/morressier.5fb692d74d4e91fe5c54c292 The Strong Field Dynamics of Binary Neutron Star",
+      "10.5353/th_b3121076 Magnetic field decay of neutron star : effects of interpinning of 3P2 neutron superfluid and 1S0 proton superconducting fluid",
+      "10.7764/tesisuc/fis/51223 Magneto-thermal evolution of neutron star cores in the \u201cstrong-coupling regime\u201d",
+      "10.1103/physrev.153.360 Strong-Field Saturation Effects in Laser Media",
+      "10.1063/1.5064006 Deformation and anisotropic magnetic field effects on neutron star"
+     ]
+    }
+   ]
+  },
+  "T5_chameleon_aether": {
+   "arxiv": [
+    {
+     "q": "abs:aether AND abs:chameleon",
+     "hits": 0,
+     "first": []
+    },
+    {
+     "q": "abs:aether AND abs:symmetron",
+     "hits": 0,
+     "first": []
+    }
+   ],
+   "inspire": [
+    {
+     "q": "abstracts.value:aether and abstracts.value:chameleon",
+     "hits": 0,
+     "first": []
+    },
+    {
+     "q": "abstracts.value:aether and abstracts.value:symmetron",
+     "hits": 0,
+     "first": []
+    }
+   ],
+   "crossref": [
+    {
+     "q": "chameleon screening Einstein-aether neutron star",
+     "hits": 748465,
+     "note": "relevance-ranked fuzzy match; the count is not a topical count",
+     "first": [
+      "10.1007/978-3-642-50747-2_1 Aether und Relativitaetstheorie",
+      "10.1103/physrevd.76.042003 Neutron stars in Einstein-aether theory",
+      "10.12681/eadd/49484 \u039a\u03bf\u03c3\u03bc\u03bf\u03bb\u03bf\u03b3\u03af\u03b1 \u03c3\u03c4\u03b7 \u0398\u03b5\u03c9\u03c1\u03af\u03b1 Einstein - Aether",
+      "10.1007/978-3-642-64927-1 Aether und Relativitaetstheorie",
+      "10.1007/978-3-642-50747-2 Aether und Relativitaetstheorie"
+     ]
+    }
+   ]
+  },
+  "T6_aether_scalar_neutron_star_sensitivity": {
+   "arxiv": [
+    {
+     "q": "abs:aether AND abs:scalar AND abs:\"neutron star\" AND abs:\"preferred frame\"",
+     "hits": 0,
+     "first": []
+    },
+    {
+     "q": "abs:\"second-order sensitivity\" AND abs:aether",
+     "hits": 0,
+     "first": []
+    }
+   ],
+   "inspire": [
+    {
+     "q": "abstracts.value:\"Einstein-aether\" and abstracts.value:scalar and abstracts.value:\"neutron star\" and abstracts.value:sensitivit*",
+     "hits": 0,
+     "first": []
+    },
+    {
+     "q": "abstracts.value:\"second order sensitivity\" and abstracts.value:aether",
+     "hits": 0,
+     "first": []
+    }
+   ],
+   "crossref": [
+    {
+     "q": "second-order sensitivity neutron star Einstein-aether scalar coupling",
+     "hits": 2120524,
+     "note": "relevance-ranked fuzzy match; the count is not a topical count",
+     "first": [
+      "10.1103/physrevd.106.104055 Binary neutron star mergers in Einstein-scalar-Gauss-Bonnet gravity",
+      "10.1002/asna.70173 Equation\u2010of\u2010State Dependence of Neutron\u2010Star Scalar Fields in Einstein\u2013Dilaton\u2013Gauss\u2013Bonnet Gravity",
+      "10.1103/physrevd.92.044050 Neutron stars in general second order scalar-tensor theory: The case of nonminimal derivative coupling",
+      "10.1103/physrevd.110.084065 Black hole-neutron star mergers in Einstein-scalar-Gauss-Bonnet gravity",
+      "10.1103/physrevd.110.084019 Neutron stars in Aether scalar-tensor theory"
+     ]
+    }
+   ]
+  }
+ }
+}
