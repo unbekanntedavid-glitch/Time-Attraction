@@ -1,0 +1,39 @@
+name: stage-ns-sigma-prime-v3
+
+on:
+  push:
+    branches:
+      - cursor/tal-ns-sigma-prime-v3-2026-12-15
+
+permissions:
+  contents: write
+
+jobs:
+  stage:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: cursor/tal-ns-sigma-prime-v3-2026-12-15
+      - name: Fetch the published Zenodo archive and verify it
+        run: |
+          set -euo pipefail
+          F=TAL_NS_sigma_prime_2026-12-14_v3
+          curl -sSL -o /tmp/pkg.zip "https://zenodo.org/api/records/25229897/files/TAL_NS_sigma_prime_2026-12-14_v3_EN_HU.zip/content"
+          echo "ad543a1589a9ed34d8e7e17fddc5c0abf3a75a899b1a6cf8db71ef6912af345e  /tmp/pkg.zip" | sha256sum -c -
+          stat -c %s /tmp/pkg.zip
+          if unzip -Z1 /tmp/pkg.zip | grep -qi metadata; then echo "metadata inside ZIP"; exit 1; fi
+          rm -rf /tmp/unz && mkdir /tmp/unz
+          unzip -q /tmp/pkg.zip -d /tmp/unz
+          mkdir -p "$F/zenodo_deposit"
+          cp -a /tmp/unz/$F/. "$F/"
+          cp /tmp/pkg.zip "$F/zenodo_deposit/${F}_EN_HU.zip"
+          (cd "$F" && sha256sum -c SHA256SUMS --quiet && echo SUMS_OK)
+          sha256sum "$F/zenodo_deposit/${F}_EN_HU.zip"
+          git rm -q .github/workflows/stage-ns-sigma-prime-v3.yml
+          git add -A
+          git status --short
+          git config user.name "Szabolcsi David"
+          git config user.email "unbekanntedavid-glitch@users.noreply.github.com"
+          git commit -m "Add TAL neutron-star sigma' v3 package (DOI 10.5281/zenodo.25229897)" -m "Unpack the published Zenodo archive (concept DOI 10.5281/zenodo.22983681) into TAL_NS_sigma_prime_2026-12-14_v3 and store the unchanged ZIP under zenodo_deposit. Record the DOI, concept DOI, and archive SHA-256 in the repository index and changelog."
+          git push origin HEAD:cursor/tal-ns-sigma-prime-v3-2026-12-15

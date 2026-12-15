@@ -1,5 +1,15 @@
 # Changelog
 
+## TAL neutron-star σ′ and spin-precession route, v3 — 2026-12-14
+
+Second-order aether sensitivity σ′ of neutron stars with the TAL scalar coupling: the spin-precession route computed, scalar boost response, review answers and rescue study (v3). Folder: [`TAL_NS_sigma_prime_2026-12-14_v3/`](TAL_NS_sigma_prime_2026-12-14_v3/). Zenodo DOI: [10.5281/zenodo.25229897](https://doi.org/10.5281/zenodo.25229897). Concept DOI: [10.5281/zenodo.22983681](https://doi.org/10.5281/zenodo.22983681). Author: David Szabolcsi (ORCID [0009-0005-6300-074X](https://orcid.org/0009-0005-6300-074X)). Route 2 spin-precession α̂₂ for Einstein-aether with the TAL coupling: 485–1971 times the bound 1.6×10⁻⁹ over 6 EOS × 4 masses and both aether benchmarks, no sign change in mass, row fails. Scalar boost response: weak-field σ′_T = −3 σ_T. Deposit archive SHA-256: `ad543a1589a9ed34d8e7e17fddc5c0abf3a75a899b1a6cf8db71ef6912af345e` (8059108 bytes). Magyar: a 2. úti spinprecessziós α̂₂ a korlát 485–1971-szerese, előjelváltás nélkül, a sor bukik; a skalár boost-válasszal gyenge térben σ′_T = −3 σ_T. Research computation, not peer reviewed.
+
+© 2026 David Szabolcsi (ORCID: 0009-0005-6300-074X) · License: CC BY-NC 4.0 International — Commercial use only with the author's permission.
+
+© 2026 Szabolcsi Dávid (ORCID: 0009-0005-6300-074X) · Licenc: CC BY-NC 4.0 International — Kereskedelmi hasznosítás kizárólag a szerző engedélyével.
+
+- Added [`TAL_NS_sigma_prime_2026-12-14_v3/`](TAL_NS_sigma_prime_2026-12-14_v3/): unpacked package files (English and Hungarian PDFs) and the Zenodo deposit archive `zenodo_deposit/TAL_NS_sigma_prime_2026-12-14_v3_EN_HU.zip`. `ZENODO_ACADEMIA_METADATA_EN_HU.txt` is not placed in the repository folder.
+
 ## TAL microscopic action — 2026-12-14
 
 A microscopic action for the TAL candidate U2-Y. Folder: [`TAL_mikro_akcio_2026-12-14/`](TAL_mikro_akcio_2026-12-14/). Zenodo DOI: [10.5281/zenodo.25198968](https://doi.org/10.5281/zenodo.25198968). Concept DOI: [10.5281/zenodo.22983681](https://doi.org/10.5281/zenodo.22983681). Author: David Szabolcsi (ORCID [0009-0005-6300-074X](https://orcid.org/0009-0005-6300-074X)). The fluid limit is the II-Fluid source exp(−φ) ε, with s = s_BD/2. Benchmark: 1 − γ = 3.740×10⁻⁶, weak-field α₁ = −1.50×10⁻⁵, J0337 Δ = −6.511×10⁻⁷. Deposit archive SHA-256: `1e6873dcb1105af307d35c0196eba92c89d57444b6ee9bc9c8272dd194091b73` (3617590 bytes). Magyar: a csomag a TAL U2-Y keret jelölt mikroszkopikus hatását rögzíti; a folyadékhatár az II-Fluid forrás, s = s_BD/2. Research computation, not peer reviewed.
