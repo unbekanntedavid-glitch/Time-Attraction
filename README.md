@@ -1,3 +1,4 @@
+[![DOI TAL neutron-star sigma' v3 2026-12-14](https://zenodo.org/badge/DOI/10.5281/zenodo.25229897.svg)](https://doi.org/10.5281/zenodo.25229897)
 [![DOI TAL microscopic action 2026-12-14](https://zenodo.org/badge/DOI/10.5281/zenodo.25198968.svg)](https://doi.org/10.5281/zenodo.25198968)
 [![DOI TAL II-Fluid unified off-shell action gate](https://zenodo.org/badge/DOI/10.5281/zenodo.25165325.svg)](https://doi.org/10.5281/zenodo.25165325)
 [![DOI TAL vs GR vs matched Brans–Dicke separation r2](https://zenodo.org/badge/DOI/10.5281/zenodo.25159054.svg)](https://doi.org/10.5281/zenodo.25159054)
@@ -77,6 +78,23 @@ This record applies published Eöt-Wash Yukawa limits as an external constraint,
 Numerical cross-checks with Academia Co-scientist (AI-assisted); not peer review.
 
 Verification: `cd TimeFieldMass_2026-11-06 && sha256sum -c SHA256SUMS`.
+
+## TAL neutron-star σ′ and spin-precession route, v3 — 2026-12-14
+
+**Second-order aether sensitivity σ′ of neutron stars with the TAL scalar coupling: the spin-precession route computed, scalar boost response, review answers and rescue study (v3)** (2026-12-14)  
+Folder: [`TAL_NS_sigma_prime_2026-12-14_v3/`](TAL_NS_sigma_prime_2026-12-14_v3/) · License: CC BY-NC 4.0 · Zenodo DOI: [10.5281/zenodo.25229897](https://doi.org/10.5281/zenodo.25229897) · Concept DOI: [10.5281/zenodo.22983681](https://doi.org/10.5281/zenodo.22983681).
+
+Route 2, the spin-precession α̂₂ in Foutch's definition, is computed for Einstein-aether with the TAL scalar coupling, with the kinematic term, the l = 2 Hartle–Thorne deformation term and the aether and scalar response terms. For 6 EOS × 4 masses the self-consistent sum is 485–1971 times the solitary-pulsar bound 1.6×10⁻⁹, with no sign change in mass: the row a2hat_spin_route2_TAL fails, so the pure TAL coupling at the benchmarks is excluded by this test under the stated assumptions. With the scalar boost response, the weak-field relation is σ′_T = −3 σ_T. The external review of v2 is answered point by point, and the rescue study is included; its conditional candidates are not adopted into the TAL action. The Zenodo deposit archive is [`zenodo_deposit/TAL_NS_sigma_prime_2026-12-14_v3_EN_HU.zip`](TAL_NS_sigma_prime_2026-12-14_v3/zenodo_deposit/TAL_NS_sigma_prime_2026-12-14_v3_EN_HU.zip) (8059108 bytes, SHA-256 `ad543a1589a9ed34d8e7e17fddc5c0abf3a75a899b1a6cf8db71ef6912af345e`). `ZENODO_ACADEMIA_METADATA_EN_HU.txt` is not in the repository folder. Author: David Szabolcsi (ORCID [0009-0005-6300-074X](https://orcid.org/0009-0005-6300-074X)).
+
+**Magyar:** A 2. út, a spinprecessziós α̂₂ Foutch definíciója szerint, ki van számolva Einstein-éterre a TAL skalárcsatolásával, a kinematikai taggal, az l = 2 Hartle–Thorne-deformációs taggal és az éter- és skalárválasz tagokkal. 6 EOS × 4 tömeg esetén az önkonzisztens összeg a magányos pulzárokra vonatkozó 1,6×10⁻⁹ korlát 485–1971-szerese, és a tömeggel nem vált előjelet: az a2hat_spin_route2_TAL sor bukik, így a tiszta TAL-csatolást a benchmarkokon ez a próba a kimondott feltevések mellett kizárja. A skalár boost-válasszal a gyenge téri összefüggés σ′_T = −3 σ_T. A v2 külső bírálatára pontonként válaszol, és a mentési tanulmány is benne van; feltételes jelöltjeit nem építjük be a TAL-hatásba. Szerző: Szabolcsi Dávid (ORCID [0009-0005-6300-074X](https://orcid.org/0009-0005-6300-074X)).
+
+Research computation, not peer reviewed.
+
+© 2026 David Szabolcsi (ORCID: 0009-0005-6300-074X) · License: CC BY-NC 4.0 International — Commercial use only with the author's permission.
+
+© 2026 Szabolcsi Dávid (ORCID: 0009-0005-6300-074X) · Licenc: CC BY-NC 4.0 International — Kereskedelmi hasznosítás kizárólag a szerző engedélyével.
+
+Verification: `cd TAL_NS_sigma_prime_2026-12-14_v3 && sha256sum -c SHA256SUMS`.
 
 ## TAL microscopic action — 2026-12-14
 
@@ -203,6 +221,7 @@ From V34 on, GitHub version tags follow the Zenodo version number of the record;
 | V35 | [`TimeFieldMass_2026-11-04/`](TimeFieldMass_2026-11-04/) | v35 | [10.5281/zenodo.23964973](https://doi.org/10.5281/zenodo.23964973) |
 | V36 | [`TimeFieldMass_2026-11-06/`](TimeFieldMass_2026-11-06/) | v36 | [10.5281/zenodo.24022021](https://doi.org/10.5281/zenodo.24022021) |
 | V40 | [`YukawaExternalScreen_2026-11-08_phase1_r2/`](YukawaExternalScreen_2026-11-08_phase1_r2/) | index 39 | [10.5281/zenodo.24060636](https://doi.org/10.5281/zenodo.24060636) |
+| TAL neutron-star sigma' v3 2026-12-14 | [`TAL_NS_sigma_prime_2026-12-14_v3/`](TAL_NS_sigma_prime_2026-12-14_v3/) | — | [10.5281/zenodo.25229897](https://doi.org/10.5281/zenodo.25229897) |
 | TAL microscopic action 2026-12-14 | [`TAL_mikro_akcio_2026-12-14/`](TAL_mikro_akcio_2026-12-14/) | — | [10.5281/zenodo.25198968](https://doi.org/10.5281/zenodo.25198968) |
 | TAL II-Fluid off-shell action gate | [`TAL_offshell_akcio_kapu_2026-12-13/`](TAL_offshell_akcio_kapu_2026-12-13/) | — | [10.5281/zenodo.25165325](https://doi.org/10.5281/zenodo.25165325) |
 | TAL vs GR vs matched BD separation r2 | [`TAL_vs_BD_szetvalasztas_2026-12-13_r2/`](TAL_vs_BD_szetvalasztas_2026-12-13_r2/) | — | [10.5281/zenodo.25159054](https://doi.org/10.5281/zenodo.25159054) |
@@ -317,6 +336,7 @@ Previous version: V23 (Zenodo V23, DOI [10.5281/zenodo.23639084](https://doi.org
 | v14 | Previous version | [`10.5281/zenodo.23217189`](https://doi.org/10.5281/zenodo.23217189) |
 | Parent | Parent record of v17 | [`10.5281/zenodo.22983681`](https://doi.org/10.5281/zenodo.22983681) |
 | V40 (external screen phase1 r2; Zenodo version index 39) | [Weak-field forces and external constraints, phase 1 r2](YukawaExternalScreen_2026-11-08_phase1_r2/) | [`10.5281/zenodo.24060636`](https://doi.org/10.5281/zenodo.24060636) |
+| TAL neutron-star sigma' v3 2026-12-14 | [Second-order aether sensitivity σ′ of neutron stars with the TAL scalar coupling, v3](TAL_NS_sigma_prime_2026-12-14_v3/) | [`10.5281/zenodo.25229897`](https://doi.org/10.5281/zenodo.25229897) |
 | TAL microscopic action 2026-12-14 | [A microscopic action for the TAL candidate U2-Y](TAL_mikro_akcio_2026-12-14/) | [`10.5281/zenodo.25198968`](https://doi.org/10.5281/zenodo.25198968) |
 | TAL II-Fluid off-shell action gate | [TAL II-Fluid unified off-shell action gate](TAL_offshell_akcio_kapu_2026-12-13/) | [`10.5281/zenodo.25165325`](https://doi.org/10.5281/zenodo.25165325) |
 | TAL vs GR vs matched BD separation r2 | [TAL vs. GR vs. matched Brans–Dicke separation, revision r2](TAL_vs_BD_szetvalasztas_2026-12-13_r2/) | [`10.5281/zenodo.25159054`](https://doi.org/10.5281/zenodo.25159054) |
