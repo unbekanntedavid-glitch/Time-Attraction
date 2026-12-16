@@ -97,7 +97,7 @@ Research computation, not peer reviewed.
 
 © 2026 Szabolcsi Dávid (ORCID: 0009-0005-6300-074X) · Licenc: CC BY-NC 4.0 International — Kereskedelmi hasznosítás kizárólag a szerző engedélyével.
 
-A later commit in this repository adds `inputs/summary_mine.json` and relative paths in four scripts. The published Zenodo v2 archive lacked that input. The deposit ZIP is unchanged. A corrected scan v3 will follow. Magyar: egy későbbi commit a hiányzó bemenetet és a relatív utakat adja hozzá; a közzétett archívum változatlan; javított scan v3 követi.
+A later commit in this repository adds `inputs/summary_mine.json` and relative paths in four scripts. The published Zenodo v2 archive lacked that input. The deposit ZIP is unchanged. A corrected scan v3 will follow. A further commit adds `inputs/ind_route2_SLy_1.40_new.json` and a relative read in `uncertainty.py`. The published archive lacked that input too. Magyar: egy későbbi commit a hiányzó bemenetet és a relatív utakat adja hozzá; a közzétett archívum változatlan; javított scan v3 követi. Egy újabb commit az `inputs/ind_route2_SLy_1.40_new.json` bemenetet is hozzáadja.
 
 Verification: `cd TAL_aether_scan_2026-12-15 && sha256sum -c SHA256SUMS`.
 

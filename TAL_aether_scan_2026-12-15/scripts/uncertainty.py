@@ -22,8 +22,10 @@ def build():
     mm = json.load(open(os.path.join(RES, "minimax.json"))); P = json.load(open(os.path.join(RES, "pulsar_mc.json")))
     val = None
     fn = os.path.join(VAL, "ind_route2_SLy_1.40_new.json")
-    if os.path.exists(fn):
-        d = json.load(open(fn)); ref = [r for r in rows if r["eos"] == "SLy" and r["M"] == 1.4 and r["bench"] == "new"][0]["self"]["total"]
+    src = Path(__file__).resolve().parent.parent / "inputs" / "ind_route2_SLy_1.40_new.json"
+    if not src.is_file(): src = fn
+    if os.path.exists(src):
+        d = json.load(open(src)); ref = [r for r in rows if r["eos"] == "SLy" and r["M"] == 1.4 and r["bench"] == "new"][0]["self"]["total"]
         val = dict(file=fn, independent=d["rows"]["coupled/self"]["total"], v3=ref, rel=d["rows"]["coupled/self"]["total"] / ref - 1, grid=d.get("grid"), status="in progress by another helper; read-only")
     GMs = 1.32712440018e20; cc = 2.99792458e8; om2 = []
     for r in rows:
