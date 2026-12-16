@@ -1,0 +1,33 @@
+### --mine APR4:1.4:new
+APR4:1.4:new mine r0 0.0001 total 9.718524e-07 b_tal 1.316356e-06 b_ht 1.230935e-06 b_phi02 8.542068e-08 c_aether 6.463878e-07
+
+### --mine APR4:1.4:new --r0 1e-3
+APR4:1.4:new mine r0 0.001 total 9.718524e-07 b_tal 1.316356e-06 b_ht 1.230935e-06 b_phi02 8.542068e-08 c_aether 6.463878e-07
+
+### --case APR4:1.4:new --rstart 1e-3
+APR4:1.4:new rstart 0.001 total 9.731725e-07 b_tal 1.019268e-06 b_ht 9.329205e-07 b_phi02 0.000000e+00 c_aether 5.716671e-07
+
+### --case APR4:1.4:new --rstart 1e-2
+APR4:1.4:new rstart 0.01 total nan b_tal nan b_ht nan b_phi02 0.000000e+00 c_aether 5.720365e-07
+
+### --case APR4:1.4:new --rstart 1e-4
+APR4:1.4:new rstart 0.0001 total 9.717685e-07 b_tal 1.017332e-06 b_ht 9.329162e-07 b_phi02 0.000000e+00 c_aether 5.722626e-07
+
+### --mine MPA1:1.4:new
+MPA1:1.4:new mine r0 0.0001 total 9.203974e-07 b_tal 1.248705e-06 b_ht 1.166718e-06 b_phi02 8.198677e-08 c_aether 5.445003e-07
+
+### --mine T2:1.2:new
+T2:1.2:new mine r0 0.0001 total 8.284486e-07 b_tal 1.121856e-06 b_ht 1.046645e-06 b_phi02 7.521112e-08 c_aether 4.125202e-07
+
+### --case MPA1:1.4:new --rstart 1e-3
+MPA1:1.4:new rstart 0.001 total 9.194314e-07 b_tal 9.836539e-07 b_ht 9.032855e-07 b_phi02 0.000000e+00 c_aether 4.843435e-07
+
+### --mine SLy:1.4:new
+SLy:1.4:new mine r0 0.0001 total 9.535507e-07 b_tal 1.288515e-06 b_ht 1.204591e-06 b_phi02 8.392403e-08 c_aether 6.111941e-07
+
+### --case T2:1.2:new --rstart 1e-3
+T2:1.2:new rstart 0.001 total 8.289768e-07 b_tal 9.143364e-07 b_ht 8.391572e-07 b_phi02 0.000000e+00 c_aether 3.702515e-07
+
+### --case SLy:1.4:new --rstart 1e-3
+SLy:1.4:new rstart 0.001 total 9.535200e-07 b_tal 1.005664e-06 b_ht 9.224256e-07 b_phi02 0.000000e+00 c_aether 5.411633e-07
+

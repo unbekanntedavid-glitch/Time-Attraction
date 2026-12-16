@@ -1,0 +1,25 @@
+{
+ "rows": [
+  {
+   "grid": {
+    "nth": 12,
+    "nph": 1,
+    "rout": 200.0,
+    "npan": 8,
+    "nout": 30
+   },
+   "ratio": 0.997856
+  },
+  {
+   "grid": {
+    "nth": 12,
+    "nph": 1,
+    "rout": 800.0,
+    "npan": 8,
+    "nout": 45
+   },
+   "ratio": 1.000959
+  }
+ ],
+ "note": "values from logs/t14.log (same code path as --rout; printed to 6 digits)"
+}

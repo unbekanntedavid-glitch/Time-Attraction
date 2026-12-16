@@ -1,0 +1,13 @@
+changes: 12
+  {'point': 'admix 227', 'test': 'combined', 'r2': 'fail', 'r3': 'undecided'}
+  {'point': 'admix 500', 'test': 'combined', 'r2': 'fail', 'r3': 'pass'}
+  {'point': 'admix 1000', 'test': 'combined', 'r2': 'fail', 'r3': 'pass'}
+  {'point': 'admix 3000', 'test': 'combined', 'r2': 'fail', 'r3': 'pass'}
+  {'point': 'admix 10000', 'test': 'combined', 'r2': 'fail', 'r3': 'pass'}
+  {'point': 'gal 35', 'test': 'combined', 'r2': 'fail', 'r3': 'pass'}
+  {'point': 'gal 100', 'test': 'combined', 'r2': 'fail', 'r3': 'pass'}
+  {'point': 'gal 1000', 'test': 'combined', 'r2': 'fail', 'r3': 'pass'}
+  {'point': 'gal 10000', 'test': 'combined', 'r2': 'fail', 'r3': 'pass'}
+  {'point': 'gal 20000', 'test': 'combined', 'r2': 'fail', 'r3': 'pass'}
+  {'point': 'gal 30000', 'test': 'combined', 'r2': 'fail', 'r3': 'pass'}
+  {'point': 'gal 100000', 'test': 'combined', 'r2': 'fail', 'r3': 'pass'}

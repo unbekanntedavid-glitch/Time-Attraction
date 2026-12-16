@@ -1,5 +1,35 @@
 # Changelog
 
+## TAL Einstein-aether parameter scan, edition 2 — 2026-12-15
+
+Einstein-aether parameter scan of the strong-field spin-precession parameter alpha2-hat for the TAL U2-Y model, edition 2. Folder: [`TAL_aether_scan_2026-12-15/`](TAL_aether_scan_2026-12-15/). Zenodo DOI: [10.5281/zenodo.25240718](https://doi.org/10.5281/zenodo.25240718). Concept DOI: [10.5281/zenodo.23680546](https://doi.org/10.5281/zenodo.23680546). Author: David Szabolcsi (ORCID [0009-0005-6300-074X](https://orcid.org/0009-0005-6300-074X)). The ZIP inner folder had no earlier copy in the repository, so the tree keeps that name; the deposit file name carries v2. TAL scalar coupling fixed at x = 3.73965680325e-6. Edition 2 reruns the O(Omega^4) numbers with `scripts/o4_route3.py`. Inside the valid slow-rotation range, none of the 97 stable grid points reaches 1.6e-9 at leading order. Deposit archive SHA-256: `ba32658bede7fcb9232fe9ad512a19fda35b3b3ff84b06e64ce959de61a838d1` (3133733 bytes). Magyar: a 2. kiadás az O(Omega^4) számokat a `scripts/o4_route3.py` kóddal futtatja újra; az érvényes tartomány 97 stabil rácspontja vezető rendben nem éri el az 1,6e-9 értéket. Research computation, not peer reviewed.
+
+© 2026 David Szabolcsi (ORCID: 0009-0005-6300-074X) · License: CC BY-NC 4.0 International — Commercial use only with the author's permission.
+
+© 2026 Szabolcsi Dávid (ORCID: 0009-0005-6300-074X) · Licenc: CC BY-NC 4.0 International — Kereskedelmi hasznosítás kizárólag a szerző engedélyével.
+
+- Added [`TAL_aether_scan_2026-12-15/`](TAL_aether_scan_2026-12-15/): unpacked package files (English and Hungarian PDFs) and the Zenodo deposit archive `zenodo_deposit/TAL_aether_scan_2026-12-15_v2_EN_HU.zip`. `ZENODO_ACADEMIA_METADATA_EN_HU.txt` is not placed in the repository folder.
+
+## TAL l=1 stability, v5 — 2026-12-15
+
+Time-domain test of the static l=1 negative mode in the TAL U2-Y neutron-star aether scan, v5. Folder: [`TAL_l1_stability_2026-12-15/`](TAL_l1_stability_2026-12-15/). Zenodo DOI: [10.5281/zenodo.25285887](https://doi.org/10.5281/zenodo.25285887). Concept DOI: [10.5281/zenodo.23680546](https://doi.org/10.5281/zenodo.23680546). Author: David Szabolcsi (ORCID [0009-0005-6300-074X](https://orcid.org/0009-0005-6300-074X)). The ZIP inner folder had no earlier copy in the repository, so the tree keeps that name; the deposit file name carries v5. On the frozen metric, exponential growth tracks the positive Sturm count of H − s M. 3 of 420 scan-stable points are unstable. No stable grid point has |alpha2-hat| <= 1.6e-9 (smallest 1.12e-8). Gate 3 stays open (class B). Deposit archive SHA-256: `6141ec1feca94628d1cb32bb28ad0b89a882e48c304ecc4ab09d56fdfa297261` (5389617 bytes). Magyar: rögzített metrikán a növekedés a pozitív Sturm-számot követi; 420 scan-stabil pontból 3 instabil; a 3. kapu nyitott (B osztály). Research computation, not peer reviewed.
+
+© 2026 David Szabolcsi (ORCID: 0009-0005-6300-074X) · License: CC BY-NC 4.0 International — Commercial use only with the author's permission.
+
+© 2026 Szabolcsi Dávid (ORCID: 0009-0005-6300-074X) · Licenc: CC BY-NC 4.0 International — Kereskedelmi hasznosítás kizárólag a szerző engedélyével.
+
+- Added [`TAL_l1_stability_2026-12-15/`](TAL_l1_stability_2026-12-15/): unpacked package files (English and Hungarian PDFs) and the Zenodo deposit archive `zenodo_deposit/TAL_l1_stability_2026-12-15_v5_EN_HU.zip`. `ZENODO_ACADEMIA_METADATA_EN_HU.txt` is not placed in the repository folder.
+
+## TAL Route 2 validation, revision r3 — 2026-12-15
+
+Computed open items of the TAL Route 2 validation, revision r3. Folder: [`TAL_validation_open_2026-12-15/`](TAL_validation_open_2026-12-15/). Zenodo DOI: [10.5281/zenodo.25286312](https://doi.org/10.5281/zenodo.25286312). Concept DOI: [10.5281/zenodo.23680546](https://doi.org/10.5281/zenodo.23680546). Author: David Szabolcsi (ORCID [0009-0005-6300-074X](https://orcid.org/0009-0005-6300-074X)). The ZIP inner folder had no earlier copy in the repository, so the r3 tree keeps that name; the deposit file name carries r3. Follows the v3 package ([10.5281/zenodo.25229897](https://doi.org/10.5281/zenodo.25229897)). O(Omega^4) uses `o4_route3.py`. Null test: |B4|/c2 <= 8.2e-3 km^5 at c14 = 0. Deposit archive SHA-256: `fd211d04415f82ddbbfd2078bdab4e61bac802000a678daafeae1be3c52b0ba7` (4304287 bytes). Magyar: az r3 az O(Omega^4) szektorban az `o4_route3.py` kódot használja; a nullteszt átmegy. Research computation, not peer reviewed.
+
+© 2026 David Szabolcsi (ORCID: 0009-0005-6300-074X) · License: CC BY-NC 4.0 International — Commercial use only with the author's permission.
+
+© 2026 Szabolcsi Dávid (ORCID: 0009-0005-6300-074X) · Licenc: CC BY-NC 4.0 International — Kereskedelmi hasznosítás kizárólag a szerző engedélyével.
+
+- Added [`TAL_validation_open_2026-12-15/`](TAL_validation_open_2026-12-15/): unpacked package files (English and Hungarian PDFs) and the Zenodo deposit archive `zenodo_deposit/TAL_validation_open_2026-12-15_r3_EN_HU.zip`. `ZENODO_ACADEMIA_METADATA_EN_HU.txt` is not placed in the repository folder.
+
 ## TAL neutron-star σ′ and spin-precession route, v3 — 2026-12-14
 
 Second-order aether sensitivity σ′ of neutron stars with the TAL scalar coupling: the spin-precession route computed, scalar boost response, review answers and rescue study (v3). Folder: [`TAL_NS_sigma_prime_2026-12-14_v3/`](TAL_NS_sigma_prime_2026-12-14_v3/). Zenodo DOI: [10.5281/zenodo.25229897](https://doi.org/10.5281/zenodo.25229897). Concept DOI: [10.5281/zenodo.22983681](https://doi.org/10.5281/zenodo.22983681). Author: David Szabolcsi (ORCID [0009-0005-6300-074X](https://orcid.org/0009-0005-6300-074X)). Route 2 spin-precession α̂₂ for Einstein-aether with the TAL coupling: 485–1971 times the bound 1.6×10⁻⁹ over 6 EOS × 4 masses and both aether benchmarks, no sign change in mass, row fails. Scalar boost response: weak-field σ′_T = −3 σ_T. Deposit archive SHA-256: `ad543a1589a9ed34d8e7e17fddc5c0abf3a75a899b1a6cf8db71ef6912af345e` (8059108 bytes). Magyar: a 2. úti spinprecessziós α̂₂ a korlát 485–1971-szerese, előjelváltás nélkül, a sor bukik; a skalár boost-válasszal gyenge térben σ′_T = −3 σ_T. Research computation, not peer reviewed.

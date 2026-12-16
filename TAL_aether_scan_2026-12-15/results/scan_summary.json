@@ -1,0 +1,2429 @@
+{
+ "n_points": 472,
+ "stars": [
+  "H4 1.4",
+  "SLy 1.4"
+ ],
+ "n_stable": 420,
+ "n_unstable": 52,
+ "axial_definite_all": true,
+ "stable_min_abs": [
+  {
+   "eos": "H4",
+   "M": 1.4,
+   "c1": 0.01,
+   "c14": 4e-06,
+   "c2": 4.105296665093531e-06,
+   "total": -1.1197894769341634e-08,
+   "ratio": 6.9986842308385215
+  },
+  {
+   "eos": "H4",
+   "M": 1.4,
+   "c1": 0.001,
+   "c14": 2e-06,
+   "c2": 2.22223185189358e-06,
+   "total": 1.458483163285126e-08,
+   "ratio": 9.115519770532037
+  },
+  {
+   "eos": "H4",
+   "M": 1.4,
+   "c1": 0.001,
+   "c14": 2e-06,
+   "c2": 2.1111199259627903e-06,
+   "total": 1.773291324553777e-08,
+   "ratio": 11.083070778461106
+  },
+  {
+   "eos": "SLy",
+   "M": 1.4,
+   "c1": 0.0001,
+   "c14": 2e-06,
+   "c2": 2.22223185189358e-06,
+   "total": 2.532911017282588e-08,
+   "ratio": 15.830693858016174
+  },
+  {
+   "eos": "SLy",
+   "M": 1.4,
+   "c1": 0.0001,
+   "c14": 2e-06,
+   "c2": 2.1111199259627903e-06,
+   "total": 3.096636274209319e-08,
+   "ratio": 19.353976713808244
+  },
+  {
+   "eos": "SLy",
+   "M": 1.4,
+   "c1": 0.0001,
+   "c14": 2e-06,
+   "c2": 2.000008000032e-06,
+   "total": 3.730044440065354e-08,
+   "ratio": 23.31277775040846
+  },
+  {
+   "eos": "SLy",
+   "M": 1.4,
+   "c1": 3.6e-06,
+   "c14": 2e-07,
+   "c2": 0.001,
+   "total": 6.587418986125902e-08,
+   "ratio": 41.171368663286884
+  },
+  {
+   "eos": "SLy",
+   "M": 1.4,
+   "c1": 3.6e-06,
+   "c14": 2e-07,
+   "c2": 0.0001,
+   "total": 7.381395489353849e-08,
+   "ratio": 46.13372180846156
+  },
+  {
+   "eos": "SLy",
+   "M": 1.4,
+   "c1": 0.001,
+   "c14": 2e-06,
+   "c2": 2.22223185189358e-06,
+   "total": 7.533156046190593e-08,
+   "ratio": 47.082225288691205
+  },
+  {
+   "eos": "SLy",
+   "M": 1.4,
+   "c1": 0.001,
+   "c14": 2e-06,
+   "c2": 2.1111199259627903e-06,
+   "total": 8.210545434394092e-08,
+   "ratio": 51.31590896496307
+  }
+ ],
+ "grid_pass_1.6e-9": 0,
+ "grid_pass_1.5e-8": 2,
+ "grid_pass_2.5e-8": 3,
+ "aether_only_stable_range": [
+  -1.4043794281329325e-06,
+  2.301009518516549e-06
+ ],
+ "couplings_all_stars_stable": 206,
+ "couplings_all_stars_pass_1.6e-9": 0,
+ "couplings_all_stars_pass_2.5e-8": 0,
+ "sign_changes": [
+  {
+   "axis": "c2",
+   "eos": "H4",
+   "M": 1.4,
+   "frm": {
+    "c1": 3.6e-06,
+    "c14": 1e-10,
+    "c2": 1e-07,
+    "total": -0.0002261118076445668,
+    "polar_morse_kT1": 1
+   },
+   "to": {
+    "c1": 3.6e-06,
+    "c14": 1e-10,
+    "c2": 3e-07,
+    "total": 0.00011410348894170323,
+    "polar_morse_kT1": 0
+   },
+   "kind": "next to a divergence (|alpha2-hat| > 1e-5 at an end point)"
+  },
+  {
+   "axis": "c2",
+   "eos": "H4",
+   "M": 1.4,
+   "frm": {
+    "c1": 1e-05,
+    "c14": 1e-10,
+    "c2": 1e-07,
+    "total": -0.00017980616570437217,
+    "polar_morse_kT1": 1
+   },
+   "to": {
+    "c1": 1e-05,
+    "c14": 1e-10,
+    "c2": 3e-07,
+    "total": 6.378273339262309e-05,
+    "polar_morse_kT1": 0
+   },
+   "kind": "next to a divergence (|alpha2-hat| > 1e-5 at an end point)"
+  },
+  {
+   "axis": "c2",
+   "eos": "H4",
+   "M": 1.4,
+   "frm": {
+    "c1": 0.0001,
+    "c14": 1e-10,
+    "c2": 1e-07,
+    "total": -0.00014391370790465833,
+    "polar_morse_kT1": 1
+   },
+   "to": {
+    "c1": 0.0001,
+    "c14": 1e-10,
+    "c2": 3e-07,
+    "total": 5.062676704618975e-05,
+    "polar_morse_kT1": 0
+   },
+   "kind": "next to a divergence (|alpha2-hat| > 1e-5 at an end point)"
+  },
+  {
+   "axis": "c2",
+   "eos": "H4",
+   "M": 1.4,
+   "frm": {
+    "c1": 0.001,
+    "c14": 1e-10,
+    "c2": 1e-07,
+    "total": -6.633530762248357e-05,
+    "polar_morse_kT1": 1
+   },
+   "to": {
+    "c1": 0.001,
+    "c14": 1e-10,
+    "c2": 3e-07,
+    "total": 4.76106873311927e-05,
+    "polar_morse_kT1": 0
+   },
+   "kind": "next to a divergence (|alpha2-hat| > 1e-5 at an end point)"
+  },
+  {
+   "axis": "c2",
+   "eos": "H4",
+   "M": 1.4,
+   "frm": {
+    "c1": 0.01,
+    "c14": 1e-10,
+    "c2": 1e-07,
+    "total": -1.8753763413536852e-05,
+    "polar_morse_kT1": 1
+   },
+   "to": {
+    "c1": 0.01,
+    "c14": 1e-10,
+    "c2": 3e-07,
+    "total": 3.62055160732652e-05,
+    "polar_morse_kT1": 0
+   },
+   "kind": "next to a divergence (|alpha2-hat| > 1e-5 at an end point)"
+  },
+  {
+   "axis": "c2",
+   "eos": "H4",
+   "M": 1.4,
+   "frm": {
+    "c1": 3.6e-06,
+    "c14": 1e-08,
+    "c2": 1e-07,
+    "total": -0.0002132595896193255,
+    "polar_morse_kT1": 1
+   },
+   "to": {
+    "c1": 3.6e-06,
+    "c14": 1e-08,
+    "c2": 3e-07,
+    "total": 0.00011082787434023562,
+    "polar_morse_kT1": 0
+   },
+   "kind": "next to a divergence (|alpha2-hat| > 1e-5 at an end point)"
+  },
+  {
+   "axis": "c2",
+   "eos": "H4",
+   "M": 1.4,
+   "frm": {
+    "c1": 1e-05,
+    "c14": 1e-08,
+    "c2": 1e-07,
+    "total": -0.00017090434416606423,
+    "polar_morse_kT1": 1
+   },
+   "to": {
+    "c1": 1e-05,
+    "c14": 1e-08,
+    "c2": 3e-07,
+    "total": 6.229787878150323e-05,
+    "polar_morse_kT1": 0
+   },
+   "kind": "next to a divergence (|alpha2-hat| > 1e-5 at an end point)"
+  },
+  {
+   "axis": "c2",
+   "eos": "H4",
+   "M": 1.4,
+   "frm": {
+    "c1": 0.0001,
+    "c14": 1e-08,
+    "c2": 1e-07,
+    "total": -0.00013771664342096204,
+    "polar_morse_kT1": 1
+   },
+   "to": {
+    "c1": 0.0001,
+    "c14": 1e-08,
+    "c2": 3e-07,
+    "total": 4.9540207586062316e-05,
+    "polar_morse_kT1": 0
+   },
+   "kind": "next to a divergence (|alpha2-hat| > 1e-5 at an end point)"
+  },
+  {
+   "axis": "c2",
+   "eos": "H4",
+   "M": 1.4,
+   "frm": {
+    "c1": 0.001,
+    "c14": 1e-08,
+    "c2": 1e-07,
+    "total": -6.46733892328171e-05,
+    "polar_morse_kT1": 1
+   },
+   "to": {
+    "c1": 0.001,
+    "c14": 1e-08,
+    "c2": 3e-07,
+    "total": 4.664047853489836e-05,
+    "polar_morse_kT1": 0
+   },
+   "kind": "next to a divergence (|alpha2-hat| > 1e-5 at an end point)"
+  },
+  {
+   "axis": "c2",
+   "eos": "H4",
+   "M": 1.4,
+   "frm": {
+    "c1": 0.01,
+    "c14": 1e-08,
+    "c2": 1e-07,
+    "total": -1.8635101580283986e-05,
+    "polar_morse_kT1": 1
+   },
+   "to": {
+    "c1": 0.01,
+    "c14": 1e-08,
+    "c2": 3e-07,
+    "total": 3.5675524589250504e-05,
+    "polar_morse_kT1": 0
+   },
+   "kind": "next to a divergence (|alpha2-hat| > 1e-5 at an end point)"
+  },
+  {
+   "axis": "c2",
+   "eos": "H4",
+   "M": 1.4,
+   "frm": {
+    "c1": 3.6e-06,
+    "c14": 1e-07,
+    "c2": 1.00000020000004e-07,
+    "total": -0.00013492677944715984,
+    "polar_morse_kT1": 1
+   },
+   "to": {
+    "c1": 3.6e-06,
+    "c14": 1e-07,
+    "c2": 3e-07,
+    "total": 8.598026996107909e-05,
+    "polar_morse_kT1": 0
+   },
+   "kind": "next to a divergence (|alpha2-hat| > 1e-5 at an end point)"
+  },
+  {
+   "axis": "c2",
+   "eos": "H4",
+   "M": 1.4,
+   "frm": {
+    "c1": 0.0001,
+    "c14": 1e-07,
+    "c2": 1.00000020000004e-07,
+    "total": -9.669437325299567e-05,
+    "polar_morse_kT1": 1
+   },
+   "to": {
+    "c1": 0.0001,
+    "c14": 1e-07,
+    "c2": 3e-07,
+    "total": 4.0863801688697644e-05,
+    "polar_morse_kT1": 0
+   },
+   "kind": "next to a divergence (|alpha2-hat| > 1e-5 at an end point)"
+  },
+  {
+   "axis": "c2",
+   "eos": "H4",
+   "M": 1.4,
+   "frm": {
+    "c1": 0.01,
+    "c14": 1e-07,
+    "c2": 1.00000020000004e-07,
+    "total": -1.7565221333693203e-05,
+    "polar_morse_kT1": 1
+   },
+   "to": {
+    "c1": 0.01,
+    "c14": 1e-07,
+    "c2": 3e-07,
+    "total": 3.125462451986415e-05,
+    "polar_morse_kT1": 0
+   },
+   "kind": "next to a divergence (|alpha2-hat| > 1e-5 at an end point)"
+  },
+  {
+   "axis": "c2",
+   "eos": "SLy",
+   "M": 1.4,
+   "frm": {
+    "c1": 3.6e-06,
+    "c14": 1e-10,
+    "c2": 1e-07,
+    "total": -5.947720687233886e-06,
+    "polar_morse_kT1": 2
+   },
+   "to": {
+    "c1": 3.6e-06,
+    "c14": 1e-10,
+    "c2": 3e-07,
+    "total": 0.00011559435917943877,
+    "polar_morse_kT1": 1
+   },
+   "kind": "next to a divergence (|alpha2-hat| > 1e-5 at an end point)"
+  },
+  {
+   "axis": "c2",
+   "eos": "SLy",
+   "M": 1.4,
+   "frm": {
+    "c1": 1e-05,
+    "c14": 1e-10,
+    "c2": 1e-07,
+    "total": -6.301243309813824e-06,
+    "polar_morse_kT1": 2
+   },
+   "to": {
+    "c1": 1e-05,
+    "c14": 1e-10,
+    "c2": 3e-07,
+    "total": 0.001085819980335807,
+    "polar_morse_kT1": 1
+   },
+   "kind": "next to a divergence (|alpha2-hat| > 1e-5 at an end point)"
+  },
+  {
+   "axis": "c2",
+   "eos": "SLy",
+   "M": 1.4,
+   "frm": {
+    "c1": 0.0001,
+    "c14": 1e-10,
+    "c2": 3e-07,
+    "total": -92.760447843553,
+    "polar_morse_kT1": 0
+   },
+   "to": {
+    "c1": 0.0001,
+    "c14": 1e-10,
+    "c2": 1e-06,
+    "total": 3.877385566004361e-06,
+    "polar_morse_kT1": 0
+   },
+   "kind": "next to a divergence (|alpha2-hat| > 1e-5 at an end point)"
+  },
+  {
+   "axis": "c2",
+   "eos": "SLy",
+   "M": 1.4,
+   "frm": {
+    "c1": 0.001,
+    "c14": 1e-10,
+    "c2": 1.0000000002e-10,
+    "total": 8.242609544663836e-08,
+    "polar_morse_kT1": 4
+   },
+   "to": {
+    "c1": 0.001,
+    "c14": 1e-10,
+    "c2": 1e-07,
+    "total": -8.474274068084586e-06,
+    "polar_morse_kT1": 2
+   },
+   "kind": "Morse index changes (divergence)"
+  },
+  {
+   "axis": "c2",
+   "eos": "SLy",
+   "M": 1.4,
+   "frm": {
+    "c1": 0.001,
+    "c14": 1e-10,
+    "c2": 1e-07,
+    "total": -8.474274068084586e-06,
+    "polar_morse_kT1": 2
+   },
+   "to": {
+    "c1": 0.001,
+    "c14": 1e-10,
+    "c2": 3e-07,
+    "total": 0.012190070674372638,
+    "polar_morse_kT1": 0
+   },
+   "kind": "next to a divergence (|alpha2-hat| > 1e-5 at an end point)"
+  },
+  {
+   "axis": "c2",
+   "eos": "SLy",
+   "M": 1.4,
+   "frm": {
+    "c1": 0.01,
+    "c14": 1e-10,
+    "c2": 1e-07,
+    "total": -2.7597728958432893e-05,
+    "polar_morse_kT1": 1
+   },
+   "to": {
+    "c1": 0.01,
+    "c14": 1e-10,
+    "c2": 3e-07,
+    "total": 0.0002619618984415374,
+    "polar_morse_kT1": 0
+   },
+   "kind": "next to a divergence (|alpha2-hat| > 1e-5 at an end point)"
+  },
+  {
+   "axis": "c2",
+   "eos": "SLy",
+   "M": 1.4,
+   "frm": {
+    "c1": 3.6e-06,
+    "c14": 1e-08,
+    "c2": 1e-07,
+    "total": -6.014811980687054e-06,
+    "polar_morse_kT1": 2
+   },
+   "to": {
+    "c1": 3.6e-06,
+    "c14": 1e-08,
+    "c2": 3e-07,
+    "total": 0.00012065156871508535,
+    "polar_morse_kT1": 1
+   },
+   "kind": "next to a divergence (|alpha2-hat| > 1e-5 at an end point)"
+  },
+  {
+   "axis": "c2",
+   "eos": "SLy",
+   "M": 1.4,
+   "frm": {
+    "c1": 1e-05,
+    "c14": 1e-08,
+    "c2": 1e-07,
+    "total": -6.38190803546027e-06,
+    "polar_morse_kT1": 2
+   },
+   "to": {
+    "c1": 1e-05,
+    "c14": 1e-08,
+    "c2": 3e-07,
+    "total": 0.0012410021236929519,
+    "polar_morse_kT1": 1
+   },
+   "kind": "next to a divergence (|alpha2-hat| > 1e-5 at an end point)"
+  },
+  {
+   "axis": "c2",
+   "eos": "SLy",
+   "M": 1.4,
+   "frm": {
+    "c1": 0.0001,
+    "c14": 1e-08,
+    "c2": 3e-07,
+    "total": -131.31655155182546,
+    "polar_morse_kT1": 0
+   },
+   "to": {
+    "c1": 0.0001,
+    "c14": 1e-08,
+    "c2": 1e-06,
+    "total": 3.8476372493083e-06,
+    "polar_morse_kT1": 0
+   },
+   "kind": "next to a divergence (|alpha2-hat| > 1e-5 at an end point)"
+  },
+  {
+   "axis": "c2",
+   "eos": "SLy",
+   "M": 1.4,
+   "frm": {
+    "c1": 0.001,
+    "c14": 1e-08,
+    "c2": 1e-07,
+    "total": -8.805843123903257e-06,
+    "polar_morse_kT1": 2
+   },
+   "to": {
+    "c1": 0.001,
+    "c14": 1e-08,
+    "c2": 3e-07,
+    "total": 0.015277726883607495,
+    "polar_morse_kT1": 0
+   },
+   "kind": "next to a divergence (|alpha2-hat| > 1e-5 at an end point)"
+  },
+  {
+   "axis": "c2",
+   "eos": "SLy",
+   "M": 1.4,
+   "frm": {
+    "c1": 0.01,
+    "c14": 1e-08,
+    "c2": 1e-07,
+    "total": -2.7310715269038467e-05,
+    "polar_morse_kT1": 1
+   },
+   "to": {
+    "c1": 0.01,
+    "c14": 1e-08,
+    "c2": 3e-07,
+    "total": 0.0002507427934167668,
+    "polar_morse_kT1": 0
+   },
+   "kind": "next to a divergence (|alpha2-hat| > 1e-5 at an end point)"
+  },
+  {
+   "axis": "c2",
+   "eos": "SLy",
+   "M": 1.4,
+   "frm": {
+    "c1": 3.6e-06,
+    "c14": 1e-07,
+    "c2": 1.00000020000004e-07,
+    "total": -6.839068636759661e-06,
+    "polar_morse_kT1": 2
+   },
+   "to": {
+    "c1": 3.6e-06,
+    "c14": 1e-07,
+    "c2": 3e-07,
+    "total": 0.00018424516318905616,
+    "polar_morse_kT1": 1
+   },
+   "kind": "next to a divergence (|alpha2-hat| > 1e-5 at an end point)"
+  },
+  {
+   "axis": "c2",
+   "eos": "SLy",
+   "M": 1.4,
+   "frm": {
+    "c1": 0.0001,
+    "c14": 1e-07,
+    "c2": 1.00000020000004e-07,
+    "total": -7.884700411767194e-06,
+    "polar_morse_kT1": 2
+   },
+   "to": {
+    "c1": 0.0001,
+    "c14": 1e-07,
+    "c2": 3e-07,
+    "total": 0.003521567328932105,
+    "polar_morse_kT1": 0
+   },
+   "kind": "next to a divergence (|alpha2-hat| > 1e-5 at an end point)"
+  },
+  {
+   "axis": "c2",
+   "eos": "SLy",
+   "M": 1.4,
+   "frm": {
+    "c1": 0.01,
+    "c14": 1e-07,
+    "c2": 1.00000020000004e-07,
+    "total": -2.4929669508865775e-05,
+    "polar_morse_kT1": 1
+   },
+   "to": {
+    "c1": 0.01,
+    "c14": 1e-07,
+    "c2": 3e-07,
+    "total": 0.00017597100557649185,
+    "polar_morse_kT1": 0
+   },
+   "kind": "next to a divergence (|alpha2-hat| > 1e-5 at an end point)"
+  },
+  {
+   "axis": "c2",
+   "eos": "SLy",
+   "M": 1.4,
+   "frm": {
+    "c1": 3.6e-06,
+    "c14": 2e-07,
+    "c2": 2.00000080000032e-07,
+    "total": -1.5189307413527066e-05,
+    "polar_morse_kT1": 1
+   },
+   "to": {
+    "c1": 3.6e-06,
+    "c14": 2e-07,
+    "c2": 3e-07,
+    "total": 0.00032795914009109824,
+    "polar_morse_kT1": 1
+   },
+   "kind": "next to a divergence (|alpha2-hat| > 1e-5 at an end point)"
+  },
+  {
+   "axis": "c2",
+   "eos": "SLy",
+   "M": 1.4,
+   "frm": {
+    "c1": 1e-05,
+    "c14": 2e-07,
+    "c2": 2.00000080000032e-07,
+    "total": -1.7433393490980485e-05,
+    "polar_morse_kT1": 1
+   },
+   "to": {
+    "c1": 1e-05,
+    "c14": 2e-07,
+    "c2": 3e-07,
+    "total": 0.01264353545909367,
+    "polar_morse_kT1": 0
+   },
+   "kind": "next to a divergence (|alpha2-hat| > 1e-5 at an end point)"
+  },
+  {
+   "axis": "c2",
+   "eos": "SLy",
+   "M": 1.4,
+   "frm": {
+    "c1": 0.001,
+    "c14": 2e-07,
+    "c2": 2.00000080000032e-07,
+    "total": -1.5648295285664826e-05,
+    "polar_morse_kT1": 1
+   },
+   "to": {
+    "c1": 0.001,
+    "c14": 2e-07,
+    "c2": 3e-07,
+    "total": 0.0004903230074395403,
+    "polar_morse_kT1": 0
+   },
+   "kind": "next to a divergence (|alpha2-hat| > 1e-5 at an end point)"
+  },
+  {
+   "axis": "c1",
+   "eos": "H4",
+   "M": 1.4,
+   "frm": {
+    "c1": 0.0001,
+    "c14": 2e-06,
+    "c2": 2.1111199259627903e-06,
+    "total": -9.853330762745633e-08,
+    "polar_morse_kT1": 0
+   },
+   "to": {
+    "c1": 0.001,
+    "c14": 2e-06,
+    "c2": 2.1111199259627903e-06,
+    "total": 1.773291324553777e-08,
+    "polar_morse_kT1": 0
+   },
+   "kind": "both stable"
+  },
+  {
+   "axis": "c1",
+   "eos": "H4",
+   "M": 1.4,
+   "frm": {
+    "c1": 0.0001,
+    "c14": 2e-06,
+    "c2": 2.22223185189358e-06,
+    "total": -1.0110637506522976e-07,
+    "polar_morse_kT1": 0
+   },
+   "to": {
+    "c1": 0.001,
+    "c14": 2e-06,
+    "c2": 2.22223185189358e-06,
+    "total": 1.458483163285126e-08,
+    "polar_morse_kT1": 0
+   },
+   "kind": "both stable"
+  },
+  {
+   "axis": "c1",
+   "eos": "SLy",
+   "M": 1.4,
+   "frm": {
+    "c1": 0.0001,
+    "c14": 1e-10,
+    "c2": 1.0000000002e-10,
+    "total": -1.071643779058508e-06,
+    "polar_morse_kT1": 12
+   },
+   "to": {
+    "c1": 0.001,
+    "c14": 1e-10,
+    "c2": 1.0000000002e-10,
+    "total": 8.242609544663836e-08,
+    "polar_morse_kT1": 4
+   },
+   "kind": "Morse index changes (divergence)"
+  },
+  {
+   "axis": "c1",
+   "eos": "SLy",
+   "M": 1.4,
+   "frm": {
+    "c1": 1e-05,
+    "c14": 1e-10,
+    "c2": 3e-07,
+    "total": 0.001085819980335807,
+    "polar_morse_kT1": 1
+   },
+   "to": {
+    "c1": 0.0001,
+    "c14": 1e-10,
+    "c2": 3e-07,
+    "total": -92.760447843553,
+    "polar_morse_kT1": 0
+   },
+   "kind": "next to a divergence (|alpha2-hat| > 1e-5 at an end point)"
+  },
+  {
+   "axis": "c1",
+   "eos": "SLy",
+   "M": 1.4,
+   "frm": {
+    "c1": 0.0001,
+    "c14": 1e-10,
+    "c2": 3e-07,
+    "total": -92.760447843553,
+    "polar_morse_kT1": 0
+   },
+   "to": {
+    "c1": 0.001,
+    "c14": 1e-10,
+    "c2": 3e-07,
+    "total": 0.012190070674372638,
+    "polar_morse_kT1": 0
+   },
+   "kind": "next to a divergence (|alpha2-hat| > 1e-5 at an end point)"
+  },
+  {
+   "axis": "c1",
+   "eos": "SLy",
+   "M": 1.4,
+   "frm": {
+    "c1": 1e-05,
+    "c14": 1e-08,
+    "c2": 3e-07,
+    "total": 0.0012410021236929519,
+    "polar_morse_kT1": 1
+   },
+   "to": {
+    "c1": 0.0001,
+    "c14": 1e-08,
+    "c2": 3e-07,
+    "total": -131.31655155182546,
+    "polar_morse_kT1": 0
+   },
+   "kind": "next to a divergence (|alpha2-hat| > 1e-5 at an end point)"
+  },
+  {
+   "axis": "c1",
+   "eos": "SLy",
+   "M": 1.4,
+   "frm": {
+    "c1": 0.0001,
+    "c14": 1e-08,
+    "c2": 3e-07,
+    "total": -131.31655155182546,
+    "polar_morse_kT1": 0
+   },
+   "to": {
+    "c1": 0.001,
+    "c14": 1e-08,
+    "c2": 3e-07,
+    "total": 0.015277726883607495,
+    "polar_morse_kT1": 0
+   },
+   "kind": "next to a divergence (|alpha2-hat| > 1e-5 at an end point)"
+  },
+  {
+   "axis": "c1",
+   "eos": "SLy",
+   "M": 1.4,
+   "frm": {
+    "c1": 0.001,
+    "c14": 2e-07,
+    "c2": 2.00000080000032e-07,
+    "total": -1.5648295285664826e-05,
+    "polar_morse_kT1": 1
+   },
+   "to": {
+    "c1": 0.01,
+    "c14": 2e-07,
+    "c2": 2.00000080000032e-07,
+    "total": 4.3167790759599445e-05,
+    "polar_morse_kT1": 0
+   },
+   "kind": "next to a divergence (|alpha2-hat| > 1e-5 at an end point)"
+  },
+  {
+   "axis": "c1",
+   "eos": "SLy",
+   "M": 1.4,
+   "frm": {
+    "c1": 1e-05,
+    "c14": 2e-06,
+    "c2": 2.000008000032e-06,
+    "total": -2.190475163993398e-07,
+    "polar_morse_kT1": 0
+   },
+   "to": {
+    "c1": 0.0001,
+    "c14": 2e-06,
+    "c2": 2.000008000032e-06,
+    "total": 3.730044440065354e-08,
+    "polar_morse_kT1": 0
+   },
+   "kind": "both stable"
+  },
+  {
+   "axis": "c1",
+   "eos": "SLy",
+   "M": 1.4,
+   "frm": {
+    "c1": 1e-05,
+    "c14": 2e-06,
+    "c2": 2.1111199259627903e-06,
+    "total": -2.2527949484493234e-07,
+    "polar_morse_kT1": 0
+   },
+   "to": {
+    "c1": 0.0001,
+    "c14": 2e-06,
+    "c2": 2.1111199259627903e-06,
+    "total": 3.096636274209319e-08,
+    "polar_morse_kT1": 0
+   },
+   "kind": "both stable"
+  },
+  {
+   "axis": "c1",
+   "eos": "SLy",
+   "M": 1.4,
+   "frm": {
+    "c1": 1e-05,
+    "c14": 2e-06,
+    "c2": 2.22223185189358e-06,
+    "total": -2.3081464326868986e-07,
+    "polar_morse_kT1": 0
+   },
+   "to": {
+    "c1": 0.0001,
+    "c14": 2e-06,
+    "c2": 2.22223185189358e-06,
+    "total": 2.532911017282588e-08,
+    "polar_morse_kT1": 0
+   },
+   "kind": "both stable"
+  },
+  {
+   "axis": "c14",
+   "eos": "H4",
+   "M": 1.4,
+   "frm": {
+    "c1": 3.6e-06,
+    "c14": 1e-07,
+    "c2": 1.00000020000004e-07,
+    "total": -0.00013492677944715984,
+    "polar_morse_kT1": 1
+   },
+   "to": {
+    "c1": 3.6e-06,
+    "c14": 2e-07,
+    "c2": 2.00000080000032e-07,
+    "total": 9.902977701491278e-05,
+    "polar_morse_kT1": 1
+   },
+   "kind": "next to a divergence (|alpha2-hat| > 1e-5 at an end point)"
+  },
+  {
+   "axis": "c14",
+   "eos": "H4",
+   "M": 1.4,
+   "frm": {
+    "c1": 3.6e-06,
+    "c14": 1e-06,
+    "c2": 1.000002000004e-06,
+    "total": 6.353292501407306e-07,
+    "polar_morse_kT1": 0
+   },
+   "to": {
+    "c1": 3.6e-06,
+    "c14": 2e-06,
+    "c2": 2.000008000032e-06,
+    "total": -9.805773341185598e-07,
+    "polar_morse_kT1": 0
+   },
+   "kind": "both stable"
+  },
+  {
+   "axis": "c14",
+   "eos": "H4",
+   "M": 1.4,
+   "frm": {
+    "c1": 3.6e-06,
+    "c14": 1e-10,
+    "c2": 1e-07,
+    "total": -0.0002261118076445668,
+    "polar_morse_kT1": 1
+   },
+   "to": {
+    "c1": 3.6e-06,
+    "c14": 1e-08,
+    "c2": 1e-05,
+    "total": 3.8124799235894686e-07,
+    "polar_morse_kT1": 0
+   },
+   "kind": "next to a divergence (|alpha2-hat| > 1e-5 at an end point)"
+  },
+  {
+   "axis": "c14",
+   "eos": "H4",
+   "M": 1.4,
+   "frm": {
+    "c1": 1e-05,
+    "c14": 1e-10,
+    "c2": 1e-07,
+    "total": -0.00017980616570437217,
+    "polar_morse_kT1": 1
+   },
+   "to": {
+    "c1": 1e-05,
+    "c14": 1e-08,
+    "c2": 1e-05,
+    "total": 7.101294079155406e-07,
+    "polar_morse_kT1": 0
+   },
+   "kind": "next to a divergence (|alpha2-hat| > 1e-5 at an end point)"
+  },
+  {
+   "axis": "c14",
+   "eos": "H4",
+   "M": 1.4,
+   "frm": {
+    "c1": 1e-05,
+    "c14": 1e-10,
+    "c2": 1.0000000002e-10,
+    "total": -3.605123603100116e-08,
+    "polar_morse_kT1": 28
+   },
+   "to": {
+    "c1": 1e-05,
+    "c14": 2e-07,
+    "c2": 2.00000080000032e-07,
+    "total": 0.00033132439013790877,
+    "polar_morse_kT1": 1
+   },
+   "kind": "next to a divergence (|alpha2-hat| > 1e-5 at an end point)"
+  },
+  {
+   "axis": "c14",
+   "eos": "H4",
+   "M": 1.4,
+   "frm": {
+    "c1": 1e-05,
+    "c14": 5e-07,
+    "c2": 5.000005000005e-07,
+    "total": 5.478931943300459e-06,
+    "polar_morse_kT1": 0
+   },
+   "to": {
+    "c1": 1e-05,
+    "c14": 2e-06,
+    "c2": 2.000008000032e-06,
+    "total": -3.3482741261206195e-07,
+    "polar_morse_kT1": 0
+   },
+   "kind": "both stable"
+  },
+  {
+   "axis": "c14",
+   "eos": "H4",
+   "M": 1.4,
+   "frm": {
+    "c1": 0.0001,
+    "c14": 1e-10,
+    "c2": 1e-07,
+    "total": -0.00014391370790465833,
+    "polar_morse_kT1": 1
+   },
+   "to": {
+    "c1": 0.0001,
+    "c14": 1e-08,
+    "c2": 1e-05,
+    "total": 8.471764993355012e-07,
+    "polar_morse_kT1": 0
+   },
+   "kind": "next to a divergence (|alpha2-hat| > 1e-5 at an end point)"
+  },
+  {
+   "axis": "c14",
+   "eos": "H4",
+   "M": 1.4,
+   "frm": {
+    "c1": 0.0001,
+    "c14": 1e-07,
+    "c2": 1.00000020000004e-07,
+    "total": -9.669437325299567e-05,
+    "polar_morse_kT1": 1
+   },
+   "to": {
+    "c1": 0.0001,
+    "c14": 1e-06,
+    "c2": 1.000002000004e-06,
+    "total": 1.1349894777374167e-06,
+    "polar_morse_kT1": 0
+   },
+   "kind": "next to a divergence (|alpha2-hat| > 1e-5 at an end point)"
+  },
+  {
+   "axis": "c14",
+   "eos": "H4",
+   "M": 1.4,
+   "frm": {
+    "c1": 0.0001,
+    "c14": 1e-06,
+    "c2": 1.000002000004e-06,
+    "total": 1.1349894777374167e-06,
+    "polar_morse_kT1": 0
+   },
+   "to": {
+    "c1": 0.0001,
+    "c14": 2e-06,
+    "c2": 2.000008000032e-06,
+    "total": -9.565398808485555e-08,
+    "polar_morse_kT1": 0
+   },
+   "kind": "both stable"
+  },
+  {
+   "axis": "c14",
+   "eos": "H4",
+   "M": 1.4,
+   "frm": {
+    "c1": 0.001,
+    "c14": 1e-08,
+    "c2": 1.0000000200000004e-08,
+    "total": -1.0417275904432744e-05,
+    "polar_morse_kT1": 3
+   },
+   "to": {
+    "c1": 0.001,
+    "c14": 2e-07,
+    "c2": 2.00000080000032e-07,
+    "total": 0.010413200070722446,
+    "polar_morse_kT1": 0
+   },
+   "kind": "next to a divergence (|alpha2-hat| > 1e-5 at an end point)"
+  },
+  {
+   "axis": "c14",
+   "eos": "H4",
+   "M": 1.4,
+   "frm": {
+    "c1": 0.001,
+    "c14": 1e-06,
+    "c2": 1.000002000004e-06,
+    "total": 1.2876243404705276e-06,
+    "polar_morse_kT1": 0
+   },
+   "to": {
+    "c1": 0.001,
+    "c14": 4e-06,
+    "c2": 4.000032000256002e-06,
+    "total": -7.986321413436865e-07,
+    "polar_morse_kT1": 0
+   },
+   "kind": "both stable"
+  },
+  {
+   "axis": "c14",
+   "eos": "H4",
+   "M": 1.4,
+   "frm": {
+    "c1": 0.001,
+    "c14": 1e-10,
+    "c2": 1e-07,
+    "total": -6.633530762248357e-05,
+    "polar_morse_kT1": 1
+   },
+   "to": {
+    "c1": 0.001,
+    "c14": 1e-08,
+    "c2": 1e-05,
+    "total": 9.52320449955766e-07,
+    "polar_morse_kT1": 0
+   },
+   "kind": "next to a divergence (|alpha2-hat| > 1e-5 at an end point)"
+  },
+  {
+   "axis": "c14",
+   "eos": "H4",
+   "M": 1.4,
+   "frm": {
+    "c1": 0.01,
+    "c14": 1e-10,
+    "c2": 1e-07,
+    "total": -1.8753763413536852e-05,
+    "polar_morse_kT1": 1
+   },
+   "to": {
+    "c1": 0.01,
+    "c14": 1e-08,
+    "c2": 1e-05,
+    "total": 1.8969349686504864e-06,
+    "polar_morse_kT1": 0
+   },
+   "kind": "next to a divergence (|alpha2-hat| > 1e-5 at an end point)"
+  },
+  {
+   "axis": "c14",
+   "eos": "H4",
+   "M": 1.4,
+   "frm": {
+    "c1": 3.6e-06,
+    "c14": 1e-08,
+    "c2": 1e-07,
+    "total": -0.0002132595896193255,
+    "polar_morse_kT1": 1
+   },
+   "to": {
+    "c1": 3.6e-06,
+    "c14": 1e-07,
+    "c2": 1e-06,
+    "total": 2.881366999090543e-06,
+    "polar_morse_kT1": 0
+   },
+   "kind": "next to a divergence (|alpha2-hat| > 1e-5 at an end point)"
+  },
+  {
+   "axis": "c14",
+   "eos": "H4",
+   "M": 1.4,
+   "frm": {
+    "c1": 1e-05,
+    "c14": 1e-08,
+    "c2": 1e-07,
+    "total": -0.00017090434416606423,
+    "polar_morse_kT1": 1
+   },
+   "to": {
+    "c1": 1e-05,
+    "c14": 1e-07,
+    "c2": 1e-06,
+    "total": 2.913970372581719e-06,
+    "polar_morse_kT1": 0
+   },
+   "kind": "next to a divergence (|alpha2-hat| > 1e-5 at an end point)"
+  },
+  {
+   "axis": "c14",
+   "eos": "H4",
+   "M": 1.4,
+   "frm": {
+    "c1": 0.0001,
+    "c14": 1e-08,
+    "c2": 1e-07,
+    "total": -0.00013771664342096204,
+    "polar_morse_kT1": 1
+   },
+   "to": {
+    "c1": 0.0001,
+    "c14": 1e-07,
+    "c2": 1e-06,
+    "total": 2.9257054900760983e-06,
+    "polar_morse_kT1": 0
+   },
+   "kind": "next to a divergence (|alpha2-hat| > 1e-5 at an end point)"
+  },
+  {
+   "axis": "c14",
+   "eos": "H4",
+   "M": 1.4,
+   "frm": {
+    "c1": 0.001,
+    "c14": 1e-08,
+    "c2": 1e-07,
+    "total": -6.46733892328171e-05,
+    "polar_morse_kT1": 1
+   },
+   "to": {
+    "c1": 0.001,
+    "c14": 1e-07,
+    "c2": 1e-06,
+    "total": 3.102508849394408e-06,
+    "polar_morse_kT1": 0
+   },
+   "kind": "next to a divergence (|alpha2-hat| > 1e-5 at an end point)"
+  },
+  {
+   "axis": "c14",
+   "eos": "H4",
+   "M": 1.4,
+   "frm": {
+    "c1": 0.01,
+    "c14": 1e-08,
+    "c2": 1e-07,
+    "total": -1.8635101580283986e-05,
+    "polar_morse_kT1": 1
+   },
+   "to": {
+    "c1": 0.01,
+    "c14": 1e-07,
+    "c2": 1e-06,
+    "total": 4.820519395894678e-06,
+    "polar_morse_kT1": 0
+   },
+   "kind": "next to a divergence (|alpha2-hat| > 1e-5 at an end point)"
+  },
+  {
+   "axis": "c14",
+   "eos": "H4",
+   "M": 1.4,
+   "frm": {
+    "c1": 0.01,
+    "c14": 1e-07,
+    "c2": 1.00000020000004e-07,
+    "total": -1.7565221333693203e-05,
+    "polar_morse_kT1": 1
+   },
+   "to": {
+    "c1": 0.01,
+    "c14": 2e-07,
+    "c2": 2.00000080000032e-07,
+    "total": 0.0002487381596626496,
+    "polar_morse_kT1": 0
+   },
+   "kind": "next to a divergence (|alpha2-hat| > 1e-5 at an end point)"
+  },
+  {
+   "axis": "c14",
+   "eos": "H4",
+   "M": 1.4,
+   "frm": {
+    "c1": 0.01,
+    "c14": 2e-07,
+    "c2": 2.00000080000032e-07,
+    "total": 0.0002487381596626496,
+    "polar_morse_kT1": 0
+   },
+   "to": {
+    "c1": 0.01,
+    "c14": 5.5e-06,
+    "c2": 5.500060500665507e-06,
+    "total": -4.818421686383685e-07,
+    "polar_morse_kT1": 0
+   },
+   "kind": "next to a divergence (|alpha2-hat| > 1e-5 at an end point)"
+  },
+  {
+   "axis": "c14",
+   "eos": "SLy",
+   "M": 1.4,
+   "frm": {
+    "c1": 3.6e-06,
+    "c14": 1e-10,
+    "c2": 1e-07,
+    "total": -5.947720687233886e-06,
+    "polar_morse_kT1": 2
+   },
+   "to": {
+    "c1": 3.6e-06,
+    "c14": 1e-08,
+    "c2": 1e-05,
+    "total": 3.8755428512288487e-07,
+    "polar_morse_kT1": 0
+   },
+   "kind": "Morse index changes (divergence)"
+  },
+  {
+   "axis": "c14",
+   "eos": "SLy",
+   "M": 1.4,
+   "frm": {
+    "c1": 3.6e-06,
+    "c14": 2e-07,
+    "c2": 2.00000080000032e-07,
+    "total": -1.5189307413527066e-05,
+    "polar_morse_kT1": 1
+   },
+   "to": {
+    "c1": 3.6e-06,
+    "c14": 5e-07,
+    "c2": 5.000005000005e-07,
+    "total": 1.3594363708954897e-05,
+    "polar_morse_kT1": 0
+   },
+   "kind": "next to a divergence (|alpha2-hat| > 1e-5 at an end point)"
+  },
+  {
+   "axis": "c14",
+   "eos": "SLy",
+   "M": 1.4,
+   "frm": {
+    "c1": 3.6e-06,
+    "c14": 1e-06,
+    "c2": 1.000002000004e-06,
+    "total": 1.1235467360836293e-06,
+    "polar_morse_kT1": 0
+   },
+   "to": {
+    "c1": 3.6e-06,
+    "c14": 2e-06,
+    "c2": 2.000008000032e-06,
+    "total": -1.0538829230139644e-06,
+    "polar_morse_kT1": 0
+   },
+   "kind": "both stable"
+  },
+  {
+   "axis": "c14",
+   "eos": "SLy",
+   "M": 1.4,
+   "frm": {
+    "c1": 1e-05,
+    "c14": 2e-07,
+    "c2": 2.00000080000032e-07,
+    "total": -1.7433393490980485e-05,
+    "polar_morse_kT1": 1
+   },
+   "to": {
+    "c1": 1e-05,
+    "c14": 5e-07,
+    "c2": 5.000005000005e-07,
+    "total": 9.638886228572185e-06,
+    "polar_morse_kT1": 0
+   },
+   "kind": "next to a divergence (|alpha2-hat| > 1e-5 at an end point)"
+  },
+  {
+   "axis": "c14",
+   "eos": "SLy",
+   "M": 1.4,
+   "frm": {
+    "c1": 1e-05,
+    "c14": 5e-07,
+    "c2": 5.000005000005e-07,
+    "total": 9.638886228572185e-06,
+    "polar_morse_kT1": 0
+   },
+   "to": {
+    "c1": 1e-05,
+    "c14": 2e-06,
+    "c2": 2.000008000032e-06,
+    "total": -2.190475163993398e-07,
+    "polar_morse_kT1": 0
+   },
+   "kind": "both stable"
+  },
+  {
+   "axis": "c14",
+   "eos": "SLy",
+   "M": 1.4,
+   "frm": {
+    "c1": 1e-05,
+    "c14": 1e-10,
+    "c2": 1e-07,
+    "total": -6.301243309813824e-06,
+    "polar_morse_kT1": 2
+   },
+   "to": {
+    "c1": 1e-05,
+    "c14": 1e-08,
+    "c2": 1e-05,
+    "total": 7.657897636832305e-07,
+    "polar_morse_kT1": 0
+   },
+   "kind": "Morse index changes (divergence)"
+  },
+  {
+   "axis": "c14",
+   "eos": "SLy",
+   "M": 1.4,
+   "frm": {
+    "c1": 0.0001,
+    "c14": 1e-07,
+    "c2": 1.00000020000004e-07,
+    "total": -7.884700411767194e-06,
+    "polar_morse_kT1": 2
+   },
+   "to": {
+    "c1": 0.0001,
+    "c14": 1e-06,
+    "c2": 1.000002000004e-06,
+    "total": 1.526781199539056e-06,
+    "polar_morse_kT1": 0
+   },
+   "kind": "Morse index changes (divergence)"
+  },
+  {
+   "axis": "c14",
+   "eos": "SLy",
+   "M": 1.4,
+   "frm": {
+    "c1": 0.0001,
+    "c14": 2e-06,
+    "c2": 2.000008000032e-06,
+    "total": 3.730044440065354e-08,
+    "polar_morse_kT1": 0
+   },
+   "to": {
+    "c1": 0.0001,
+    "c14": 4e-06,
+    "c2": 4.000032000256002e-06,
+    "total": -8.392926913802947e-07,
+    "polar_morse_kT1": 0
+   },
+   "kind": "both stable"
+  },
+  {
+   "axis": "c14",
+   "eos": "SLy",
+   "M": 1.4,
+   "frm": {
+    "c1": 0.0001,
+    "c14": 1e-10,
+    "c2": 1e-07,
+    "total": -6.510582991917299e-06,
+    "polar_morse_kT1": 2
+   },
+   "to": {
+    "c1": 0.0001,
+    "c14": 1e-08,
+    "c2": 1e-05,
+    "total": 8.991383138926206e-07,
+    "polar_morse_kT1": 0
+   },
+   "kind": "Morse index changes (divergence)"
+  },
+  {
+   "axis": "c14",
+   "eos": "SLy",
+   "M": 1.4,
+   "frm": {
+    "c1": 0.001,
+    "c14": 1e-10,
+    "c2": 1.0000000002e-10,
+    "total": 8.242609544663836e-08,
+    "polar_morse_kT1": 4
+   },
+   "to": {
+    "c1": 0.001,
+    "c14": 1e-08,
+    "c2": 1.0000000200000004e-08,
+    "total": -5.4037574579827894e-06,
+    "polar_morse_kT1": 4
+   },
+   "kind": "both unstable"
+  },
+  {
+   "axis": "c14",
+   "eos": "SLy",
+   "M": 1.4,
+   "frm": {
+    "c1": 0.001,
+    "c14": 2e-07,
+    "c2": 2.00000080000032e-07,
+    "total": -1.5648295285664826e-05,
+    "polar_morse_kT1": 1
+   },
+   "to": {
+    "c1": 0.001,
+    "c14": 1e-06,
+    "c2": 1.000002000004e-06,
+    "total": 1.6403633883486724e-06,
+    "polar_morse_kT1": 0
+   },
+   "kind": "next to a divergence (|alpha2-hat| > 1e-5 at an end point)"
+  },
+  {
+   "axis": "c14",
+   "eos": "SLy",
+   "M": 1.4,
+   "frm": {
+    "c1": 0.001,
+    "c14": 1e-06,
+    "c2": 1.000002000004e-06,
+    "total": 1.6403633883486724e-06,
+    "polar_morse_kT1": 0
+   },
+   "to": {
+    "c1": 0.001,
+    "c14": 4e-06,
+    "c2": 4.000032000256002e-06,
+    "total": -7.999695537758258e-07,
+    "polar_morse_kT1": 0
+   },
+   "kind": "both stable"
+  },
+  {
+   "axis": "c14",
+   "eos": "SLy",
+   "M": 1.4,
+   "frm": {
+    "c1": 0.001,
+    "c14": 1e-10,
+    "c2": 1e-07,
+    "total": -8.474274068084586e-06,
+    "polar_morse_kT1": 2
+   },
+   "to": {
+    "c1": 0.001,
+    "c14": 1e-08,
+    "c2": 1e-05,
+    "total": 9.304203236618789e-07,
+    "polar_morse_kT1": 0
+   },
+   "kind": "Morse index changes (divergence)"
+  },
+  {
+   "axis": "c14",
+   "eos": "SLy",
+   "M": 1.4,
+   "frm": {
+    "c1": 0.01,
+    "c14": 1e-10,
+    "c2": 1e-07,
+    "total": -2.7597728958432893e-05,
+    "polar_morse_kT1": 1
+   },
+   "to": {
+    "c1": 0.01,
+    "c14": 1e-08,
+    "c2": 1e-05,
+    "total": 1.1506367145736205e-06,
+    "polar_morse_kT1": 0
+   },
+   "kind": "next to a divergence (|alpha2-hat| > 1e-5 at an end point)"
+  },
+  {
+   "axis": "c14",
+   "eos": "SLy",
+   "M": 1.4,
+   "frm": {
+    "c1": 3.6e-06,
+    "c14": 1e-08,
+    "c2": 1e-07,
+    "total": -6.014811980687054e-06,
+    "polar_morse_kT1": 2
+   },
+   "to": {
+    "c1": 3.6e-06,
+    "c14": 1e-07,
+    "c2": 1e-06,
+    "total": 4.00411994598278e-06,
+    "polar_morse_kT1": 0
+   },
+   "kind": "Morse index changes (divergence)"
+  },
+  {
+   "axis": "c14",
+   "eos": "SLy",
+   "M": 1.4,
+   "frm": {
+    "c1": 1e-05,
+    "c14": 1e-08,
+    "c2": 1e-07,
+    "total": -6.38190803546027e-06,
+    "polar_morse_kT1": 2
+   },
+   "to": {
+    "c1": 1e-05,
+    "c14": 1e-07,
+    "c2": 1e-06,
+    "total": 3.7113852764567254e-06,
+    "polar_morse_kT1": 0
+   },
+   "kind": "Morse index changes (divergence)"
+  },
+  {
+   "axis": "c14",
+   "eos": "SLy",
+   "M": 1.4,
+   "frm": {
+    "c1": 0.0001,
+    "c14": 1e-08,
+    "c2": 1e-07,
+    "total": -6.6124549960386954e-06,
+    "polar_morse_kT1": 2
+   },
+   "to": {
+    "c1": 0.0001,
+    "c14": 1e-07,
+    "c2": 1e-06,
+    "total": 3.583954963476386e-06,
+    "polar_morse_kT1": 0
+   },
+   "kind": "Morse index changes (divergence)"
+  },
+  {
+   "axis": "c14",
+   "eos": "SLy",
+   "M": 1.4,
+   "frm": {
+    "c1": 0.0001,
+    "c14": 1e-08,
+    "c2": 3e-07,
+    "total": -131.31655155182546,
+    "polar_morse_kT1": 0
+   },
+   "to": {
+    "c1": 0.0001,
+    "c14": 1e-07,
+    "c2": 3e-06,
+    "total": 1.3429457928066328e-06,
+    "polar_morse_kT1": 0
+   },
+   "kind": "next to a divergence (|alpha2-hat| > 1e-5 at an end point)"
+  },
+  {
+   "axis": "c14",
+   "eos": "SLy",
+   "M": 1.4,
+   "frm": {
+    "c1": 0.001,
+    "c14": 1e-08,
+    "c2": 1e-07,
+    "total": -8.805843123903257e-06,
+    "polar_morse_kT1": 2
+   },
+   "to": {
+    "c1": 0.001,
+    "c14": 1e-07,
+    "c2": 1e-06,
+    "total": 3.729105846512116e-06,
+    "polar_morse_kT1": 0
+   },
+   "kind": "Morse index changes (divergence)"
+  },
+  {
+   "axis": "c14",
+   "eos": "SLy",
+   "M": 1.4,
+   "frm": {
+    "c1": 0.01,
+    "c14": 1e-08,
+    "c2": 1e-07,
+    "total": -2.7310715269038467e-05,
+    "polar_morse_kT1": 1
+   },
+   "to": {
+    "c1": 0.01,
+    "c14": 1e-07,
+    "c2": 1e-06,
+    "total": 5.330068125362344e-06,
+    "polar_morse_kT1": 0
+   },
+   "kind": "next to a divergence (|alpha2-hat| > 1e-5 at an end point)"
+  },
+  {
+   "axis": "c14",
+   "eos": "SLy",
+   "M": 1.4,
+   "frm": {
+    "c1": 0.01,
+    "c14": 1e-07,
+    "c2": 1.00000020000004e-07,
+    "total": -2.4929669508865775e-05,
+    "polar_morse_kT1": 1
+   },
+   "to": {
+    "c1": 0.01,
+    "c14": 2e-07,
+    "c2": 2.00000080000032e-07,
+    "total": 4.3167790759599445e-05,
+    "polar_morse_kT1": 0
+   },
+   "kind": "next to a divergence (|alpha2-hat| > 1e-5 at an end point)"
+  },
+  {
+   "axis": "c14",
+   "eos": "SLy",
+   "M": 1.4,
+   "frm": {
+    "c1": 0.01,
+    "c14": 2e-07,
+    "c2": 2.00000080000032e-07,
+    "total": 4.3167790759599445e-05,
+    "polar_morse_kT1": 0
+   },
+   "to": {
+    "c1": 0.01,
+    "c14": 5.5e-06,
+    "c2": 5.500060500665507e-06,
+    "total": -1.2325034035200581e-06,
+    "polar_morse_kT1": 0
+   },
+   "kind": "next to a divergence (|alpha2-hat| > 1e-5 at an end point)"
+  }
+ ],
+ "fine_c2_row": {
+  "H4 1.4": {
+   "n": 22,
+   "morse_change_brackets": [
+    [
+     2.2795070569547775e-07,
+     2.4415241221959556e-07
+    ]
+   ],
+   "zeros": [
+    {
+     "c2_zero": 1.7366025166093096e-07,
+     "slope": 1159.064724577671,
+     "width_1p6e9": 2.7608466827993454e-12,
+     "morse": 1
+    }
+   ],
+   "stable_from_c2": 2.4415241221959556e-07
+  },
+  "SLy 1.4": {
+   "n": 22,
+   "morse_change_brackets": [
+    [
+     1.2287406758454384e-07,
+     1.3160740129524924e-07
+    ]
+   ],
+   "zeros": [
+    {
+     "c2_zero": 2.484288121040013e-07,
+     "slope": 980.8683710427534,
+     "width_1p6e9": 3.2624153193951044e-12,
+     "morse": 1
+    }
+   ],
+   "stable_from_c2": null
+  },
+  "SLy 2.0": {
+   "n": 17,
+   "morse_change_brackets": [
+    [
+     1.0710754830729145e-07,
+     1.147202690439877e-07
+    ],
+    [
+     1.7320508075688772e-07,
+     1.8551571554236666e-07
+    ]
+   ],
+   "zeros": [],
+   "stable_from_c2": null
+  }
+ },
+ "zero_surface": [
+  {
+   "kind": "root",
+   "eos": "APR4",
+   "M": 1.4,
+   "c1": 3.6e-06,
+   "root_c14": 1.3065155694685131e-06,
+   "c2_at_root": 1.424594322171851e-06,
+   "total_at_root": -2.7041739764000654e-14,
+   "slope_dc14": -2.2633024554377923,
+   "slope_dc2": -0.6194958690977663,
+   "width_c14": {
+    "1.6e-09": 1.4138631769305538e-09,
+    "1.5e-08": 1.325496728372394e-08,
+    "2.5e-08": 2.2091612139539902e-08
+   },
+   "polar_morse_kT1": 0,
+   "polar_kT_crit": 2.887997054825005,
+   "axial_n_neg": 598,
+   "axial_n": 598
+  },
+  {
+   "kind": "root",
+   "eos": "APR4",
+   "M": 1.4,
+   "c1": 1e-05,
+   "root_c14": 1.7651929664548907e-06,
+   "c2_at_root": 1.8779779103870532e-06,
+   "total_at_root": -2.7850629176513758e-14,
+   "slope_dc14": -0.9758189811371851,
+   "slope_dc2": -0.1291797998883368,
+   "width_c14": {
+    "1.6e-09": 3.2792967362356826e-09,
+    "1.5e-08": 3.074340690220952e-08,
+    "2.5e-08": 5.123901150368253e-08
+   },
+   "polar_morse_kT1": 0,
+   "polar_kT_crit": 4.966626890512387,
+   "axial_n_neg": 598,
+   "axial_n": 598
+  },
+  {
+   "kind": "root",
+   "eos": "APR4",
+   "M": 1.4,
+   "c1": 0.0001,
+   "root_c14": 2.0768782765204886e-06,
+   "c2_at_root": 2.1875437365626214e-06,
+   "total_at_root": 1.63481397049656e-14,
+   "slope_dc14": -0.6549307509037198,
+   "slope_dc2": -0.04537239854684164,
+   "width_c14": {
+    "1.6e-09": 4.8860127510953085e-09,
+    "1.5e-08": 4.5806369541518515e-08,
+    "2.5e-08": 7.634394923586418e-08
+   },
+   "polar_morse_kT1": 0,
+   "polar_kT_crit": 7.327143757742007,
+   "axial_n_neg": 598,
+   "axial_n": 598
+  },
+  {
+   "kind": "root",
+   "eos": "APR4",
+   "M": 1.4,
+   "c1": 0.001,
+   "root_c14": 2.1355011862036365e-06,
+   "c2_at_root": 2.2458444090476924e-06,
+   "total_at_root": 5.694715953866034e-15,
+   "slope_dc14": -0.646512675901715,
+   "slope_dc2": -0.04624011605904902,
+   "width_c14": {
+    "1.6e-09": 4.949632264420558e-09,
+    "1.5e-08": 4.640280247894273e-08,
+    "2.5e-08": 7.733800413157122e-08
+   },
+   "polar_morse_kT1": 0,
+   "polar_kT_crit": 7.758803107092962,
+   "axial_n_neg": 598,
+   "axial_n": 598
+  },
+  {
+   "kind": "root",
+   "eos": "APR4",
+   "M": 1.4,
+   "c1": 0.01,
+   "root_c14": 2.4298719945755374e-06,
+   "c2_at_root": 2.538853890259064e-06,
+   "total_at_root": 2.074641337037128e-12,
+   "slope_dc14": -0.761767462751535,
+   "slope_dc2": -0.0983249785923641,
+   "width_c14": {
+    "1.6e-09": 4.200756997997092e-09,
+    "1.5e-08": 3.938209685622274e-08,
+    "2.5e-08": 6.563682809370457e-08
+   },
+   "polar_morse_kT1": 0,
+   "polar_kT_crit": 9.034673662903328,
+   "axial_n_neg": 598,
+   "axial_n": 598
+  },
+  {
+   "kind": "root",
+   "eos": "H4",
+   "M": 1.4,
+   "c1": 3.6e-06,
+   "root_c14": 1.2134002132254327e-06,
+   "c2_at_root": 1.3331392489913035e-06,
+   "total_at_root": 6.6752416641845265e-15,
+   "slope_dc14": -1.8903523615003,
+   "slope_dc2": -0.4699944166635402,
+   "width_c14": {
+    "1.6e-09": 1.6928060953992107e-09,
+    "1.5e-08": 1.5870057144367598e-08,
+    "2.5e-08": 2.6450095240612665e-08
+   },
+   "polar_morse_kT1": 0,
+   "polar_kT_crit": 3.8334943571432682,
+   "axial_n_neg": 598,
+   "axial_n": 598
+  },
+  {
+   "kind": "root",
+   "eos": "H4",
+   "M": 1.4,
+   "c1": 1e-05,
+   "root_c14": 1.585199605675035e-06,
+   "c2_at_root": 1.6996436579880246e-06,
+   "total_at_root": -1.1577709438335688e-14,
+   "slope_dc14": -0.9767851648224574,
+   "slope_dc2": -0.12346761243795457,
+   "width_c14": {
+    "1.6e-09": 3.276053031151061e-09,
+    "1.5e-08": 3.071299716704119e-08,
+    "2.5e-08": 5.118832861173532e-08
+   },
+   "polar_morse_kT1": 0,
+   "polar_kT_crit": 6.3245065009850165,
+   "axial_n_neg": 598,
+   "axial_n": 598
+  },
+  {
+   "kind": "root",
+   "eos": "H4",
+   "M": 1.4,
+   "c1": 0.0001,
+   "root_c14": 1.8493869373905298e-06,
+   "c2_at_root": 1.9615202588431974e-06,
+   "total_at_root": 6.207121213766485e-14,
+   "slope_dc14": -0.6944882844747609,
+   "slope_dc2": -0.046702521242822474,
+   "width_c14": {
+    "1.6e-09": 4.607709116965377e-09,
+    "1.5e-08": 4.319727297155041e-08,
+    "2.5e-08": 7.199545495258401e-08
+   },
+   "polar_morse_kT1": 0,
+   "polar_kT_crit": 9.096491635253614,
+   "axial_n_neg": 598,
+   "axial_n": 598
+  },
+  {
+   "kind": "root",
+   "eos": "H4",
+   "M": 1.4,
+   "c1": 0.001,
+   "root_c14": 2.028383522117869e-06,
+   "c2_at_root": 2.1393311994167565e-06,
+   "total_at_root": 1.8581548481742897e-13,
+   "slope_dc14": -0.6184883142894932,
+   "slope_dc2": -0.026430429712245705,
+   "width_c14": {
+    "1.6e-09": 5.173905352886246e-09,
+    "1.5e-08": 4.850536268330855e-08,
+    "2.5e-08": 8.08422711388476e-08
+   },
+   "polar_morse_kT1": 0,
+   "polar_kT_crit": 10.220202768444356,
+   "axial_n_neg": 598,
+   "axial_n": 598
+  },
+  {
+   "kind": "root",
+   "eos": "H4",
+   "M": 1.4,
+   "c1": 0.01,
+   "root_c14": 3.9686845733396675e-06,
+   "c2_at_root": 4.0740244620104815e-06,
+   "total_at_root": 4.837953468430682e-12,
+   "slope_dc14": -0.35807919918234293,
+   "slope_dc2": 0.0015088831420309548,
+   "width_c14": {
+    "1.6e-09": 8.936570477444794e-09,
+    "1.5e-08": 8.378034822604493e-08,
+    "2.5e-08": 1.396339137100749e-07
+   },
+   "polar_morse_kT1": 0,
+   "polar_kT_crit": 19.839832026147572,
+   "axial_n_neg": 598,
+   "axial_n": 598
+  },
+  {
+   "kind": "root",
+   "eos": "H4",
+   "M": 2.0,
+   "c1": 3.6e-06,
+   "root_c14": 1.3538616150949467e-06,
+   "c2_at_root": 1.4711989793499277e-06,
+   "total_at_root": -2.1608347956063695e-10,
+   "slope_dc14": -3.937921660228827,
+   "slope_dc2": -1.2661577987904868,
+   "width_c14": {
+    "1.6e-09": 8.126113915161158e-10,
+    "1.5e-08": 7.618231795463585e-09,
+    "2.5e-08": 1.269705299243931e-08
+   },
+   "polar_morse_kT1": 0,
+   "polar_kT_crit": 1.6864774928008888,
+   "axial_n_neg": 598,
+   "axial_n": 598
+  },
+  {
+   "kind": "root",
+   "eos": "H4",
+   "M": 2.0,
+   "c1": 1e-05,
+   "root_c14": 1.8959466045870502e-06,
+   "c2_at_root": 2.007747397280356e-06,
+   "total_at_root": 2.74084948657664e-15,
+   "slope_dc14": -0.9742443109805276,
+   "slope_dc2": -0.14176294163853526,
+   "width_c14": {
+    "1.6e-09": 3.2845970604430447e-09,
+    "1.5e-08": 3.079309744165354e-08,
+    "2.5e-08": 5.1321829069422565e-08
+   },
+   "polar_morse_kT1": 0,
+   "polar_kT_crit": 2.9965045323718122,
+   "axial_n_neg": 598,
+   "axial_n": 598
+  },
+  {
+   "kind": "root",
+   "eos": "H4",
+   "M": 2.0,
+   "c1": 0.0001,
+   "root_c14": 2.2240511195125196e-06,
+   "c2_at_root": 2.333943077284814e-06,
+   "total_at_root": -4.1104613694031714e-14,
+   "slope_dc14": -0.5695545506352686,
+   "slope_dc2": -0.04186977465603755,
+   "width_c14": {
+    "1.6e-09": 5.618425831960768e-09,
+    "1.5e-08": 5.267274217463219e-08,
+    "2.5e-08": 8.778790362438699e-08
+   },
+   "polar_morse_kT1": 0,
+   "polar_kT_crit": 4.326413394167939,
+   "axial_n_neg": 598,
+   "axial_n": 598
+  },
+  {
+   "kind": "root",
+   "eos": "H4",
+   "M": 2.0,
+   "c1": 0.001,
+   "root_c14": 2.264792925880167e-06,
+   "c2_at_root": 2.374490291395114e-06,
+   "total_at_root": -1.571857669385991e-13,
+   "slope_dc14": -0.5663011215206801,
+   "slope_dc2": -0.0471119708565932,
+   "width_c14": {
+    "1.6e-09": 5.65070397778321e-09,
+    "1.5e-08": 5.2975349791717585e-08,
+    "2.5e-08": 8.829224965286265e-08
+   },
+   "polar_morse_kT1": 0,
+   "polar_kT_crit": 4.513851549144487,
+   "axial_n_neg": 598,
+   "axial_n": 598
+  },
+  {
+   "kind": "root",
+   "eos": "H4",
+   "M": 2.0,
+   "c1": 0.01,
+   "root_c14": 2.4495331637880093e-06,
+   "c2_at_root": 2.5584368669737974e-06,
+   "total_at_root": 1.1627542213037451e-13,
+   "slope_dc14": -0.7560681435387645,
+   "slope_dc2": -0.1450561801383098,
+   "width_c14": {
+    "1.6e-09": 4.232422735102226e-09,
+    "1.5e-08": 3.967896314158336e-08,
+    "2.5e-08": 6.613160523597227e-08
+   },
+   "polar_morse_kT1": 0,
+   "polar_kT_crit": 5.00600513786943,
+   "axial_n_neg": 598,
+   "axial_n": 598
+  },
+  {
+   "kind": "root",
+   "eos": "MPA1",
+   "M": 1.6,
+   "c1": 3.6e-06,
+   "root_c14": 1.3158180597811545e-06,
+   "c2_at_root": 1.4337461764425202e-06,
+   "total_at_root": 1.1286629318868827e-15,
+   "slope_dc14": -2.319742989962558,
+   "slope_dc2": -0.6410512595369701,
+   "width_c14": {
+    "1.6e-09": 1.3794631620167759e-09,
+    "1.5e-08": 1.2932467143907273e-08,
+    "2.5e-08": 2.155411190651212e-08
+   },
+   "polar_morse_kT1": 0,
+   "polar_kT_crit": 2.802992394453083,
+   "axial_n_neg": 598,
+   "axial_n": 598
+  },
+  {
+   "kind": "root",
+   "eos": "MPA1",
+   "M": 1.6,
+   "c1": 1e-05,
+   "root_c14": 1.7863660270084225e-06,
+   "c2_at_root": 1.8989805821943577e-06,
+   "total_at_root": -2.7723625109342008e-14,
+   "slope_dc14": -0.975174304482685,
+   "slope_dc2": -0.12932189742202793,
+   "width_c14": {
+    "1.6e-09": 3.2814646420544796e-09,
+    "1.5e-08": 3.076373101926074e-08,
+    "2.5e-08": 5.127288503210124e-08
+   },
+   "polar_morse_kT1": 0,
+   "polar_kT_crit": 4.846049580740116,
+   "axial_n_neg": 598,
+   "axial_n": 598
+  },
+  {
+   "kind": "root",
+   "eos": "MPA1",
+   "M": 1.6,
+   "c1": 0.0001,
+   "root_c14": 2.1105339336437113e-06,
+   "c2_at_root": 2.221011972837031e-06,
+   "total_at_root": -1.3210740928579914e-13,
+   "slope_dc14": -0.6465516339088746,
+   "slope_dc2": -0.0439101957796703,
+   "width_c14": {
+    "1.6e-09": 4.9493340240340494e-09,
+    "1.5e-08": 4.640000647531921e-08,
+    "2.5e-08": 7.733334412553202e-08
+   },
+   "polar_morse_kT1": 0,
+   "polar_kT_crit": 7.190434124515235,
+   "axial_n_neg": 598,
+   "axial_n": 598
+  },
+  {
+   "kind": "root",
+   "eos": "MPA1",
+   "M": 1.6,
+   "c1": 0.001,
+   "root_c14": 2.2183059036254995e-06,
+   "c2_at_root": 2.3282259356695954e-06,
+   "total_at_root": 7.384849455565359e-14,
+   "slope_dc14": -0.6152961223561833,
+   "slope_dc2": -0.03788323236257596,
+   "width_c14": {
+    "1.6e-09": 5.200747873635356e-09,
+    "1.5e-08": 4.875701131533146e-08,
+    "2.5e-08": 8.126168552555244e-08
+   },
+   "polar_morse_kT1": 0,
+   "polar_kT_crit": 7.775182459053776,
+   "axial_n_neg": 598,
+   "axial_n": 598
+  },
+  {
+   "kind": "root",
+   "eos": "MPA1",
+   "M": 1.6,
+   "c1": 0.01,
+   "root_c14": 2.956003948649092e-06,
+   "c2_at_root": 3.0632794525264348e-06,
+   "total_at_root": -2.7673235865757634e-13,
+   "slope_dc14": -0.574001922469112,
+   "slope_dc2": -0.03126243615959378,
+   "width_c14": {
+    "1.6e-09": 5.5748942202753644e-09,
+    "1.5e-08": 5.2264633315081536e-08,
+    "2.5e-08": 8.710772219180256e-08
+   },
+   "polar_morse_kT1": 0,
+   "polar_kT_crit": 10.494206506844764,
+   "axial_n_neg": 598,
+   "axial_n": 598
+  },
+  {
+   "kind": "root",
+   "eos": "SLy",
+   "M": 1.4,
+   "c1": 3.6e-06,
+   "root_c14": 1.2968038399810516e-06,
+   "c2_at_root": 1.4150425831971444e-06,
+   "total_at_root": 1.38442177745324e-14,
+   "slope_dc14": -2.197257074701009,
+   "slope_dc2": -0.5944709002012231,
+   "width_c14": {
+    "1.6e-09": 1.4563612227465186e-09,
+    "1.5e-08": 1.3653386463248611e-08,
+    "2.5e-08": 2.2755644105414353e-08
+   },
+   "polar_morse_kT1": 0,
+   "polar_kT_crit": 2.988512585500718,
+   "axial_n_neg": 598,
+   "axial_n": 598
+  },
+  {
+   "kind": "root",
+   "eos": "SLy",
+   "M": 1.4,
+   "c1": 1e-05,
+   "root_c14": 1.741736798579633e-06,
+   "c2_at_root": 1.8547159757222381e-06,
+   "total_at_root": -1.7958765283812686e-14,
+   "slope_dc14": -0.9750121109676532,
+   "slope_dc2": -0.12873298325553129,
+   "width_c14": {
+    "1.6e-09": 3.2820105145403294e-09,
+    "1.5e-08": 3.076884857381558e-08,
+    "2.5e-08": 5.128141428969264e-08
+   },
+   "polar_morse_kT1": 0,
+   "polar_kT_crit": 5.105656099395644,
+   "axial_n_neg": 598,
+   "axial_n": 598
+  },
+  {
+   "kind": "root",
+   "eos": "SLy",
+   "M": 1.4,
+   "c1": 0.0001,
+   "root_c14": 2.046085988055273e-06,
+   "c2_at_root": 2.1569289231394627e-06,
+   "total_at_root": 1.6269104807662755e-14,
+   "slope_dc14": -0.6601279979925534,
+   "slope_dc2": -0.045753489343369196,
+   "width_c14": {
+    "1.6e-09": 4.847544733341393e-09,
+    "1.5e-08": 4.544573187507556e-08,
+    "2.5e-08": 7.574288645845927e-08
+   },
+   "polar_morse_kT1": 0,
+   "polar_kT_crit": 7.500271239507089,
+   "axial_n_neg": 598,
+   "axial_n": 598
+  },
+  {
+   "kind": "root",
+   "eos": "SLy",
+   "M": 1.4,
+   "c1": 0.001,
+   "root_c14": 2.1222093309756205e-06,
+   "c2_at_root": 2.2326238892440914e-06,
+   "total_at_root": 4.700282183840983e-13,
+   "slope_dc14": -0.6413115876322592,
+   "slope_dc2": -0.04328109135150588,
+   "width_c14": {
+    "1.6e-09": 4.98977417796939e-09,
+    "1.5e-08": 4.6779132918463025e-08,
+    "2.5e-08": 7.796522153077171e-08
+   },
+   "polar_morse_kT1": 0,
+   "polar_kT_crit": 8.005631768546772,
+   "axial_n_neg": 598,
+   "axial_n": 598
+  },
+  {
+   "kind": "root",
+   "eos": "SLy",
+   "M": 1.4,
+   "c1": 0.01,
+   "root_c14": 2.573429370705326e-06,
+   "c2_at_root": 2.681870253033741e-06,
+   "total_at_root": -3.0786514890338122e-12,
+   "slope_dc14": -0.6733413812534355,
+   "slope_dc2": -0.06342108337442628,
+   "width_c14": {
+    "1.6e-09": 4.752418444924847e-09,
+    "1.5e-08": 4.455392292117043e-08,
+    "2.5e-08": 7.425653820195073e-08
+   },
+   "polar_morse_kT1": 0,
+   "polar_kT_crit": 9.889724364093185,
+   "axial_n_neg": 598,
+   "axial_n": 598
+  },
+  {
+   "kind": "root",
+   "eos": "SLy",
+   "M": 2.0,
+   "c1": 3.6e-06,
+   "root_c14": 1.3132033624504662e-06,
+   "c2_at_root": 1.4311735646460885e-06,
+   "total_at_root": -1.1189871923173789e-10,
+   "slope_dc14": -6.052702153437886,
+   "slope_dc2": -1.9232060212174695,
+   "width_c14": {
+    "1.6e-09": 5.286894875840579e-10,
+    "1.5e-08": 4.956463946100542e-09,
+    "2.5e-08": 8.260773243500905e-09
+   },
+   "polar_morse_kT1": 0,
+   "polar_kT_crit": 1.4464603152592934,
+   "axial_n_neg": 598,
+   "axial_n": 598
+  },
+  {
+   "kind": "root",
+   "eos": "SLy",
+   "M": 2.0,
+   "c1": 1e-05,
+   "root_c14": 1.8945188243199516e-06,
+   "c2_at_root": 2.0063295421885804e-06,
+   "total_at_root": -4.277277647398033e-14,
+   "slope_dc14": -0.9578260827224073,
+   "slope_dc2": -0.1343134758263711,
+   "width_c14": {
+    "1.6e-09": 3.3408987891671446e-09,
+    "1.5e-08": 3.132092614844198e-08,
+    "2.5e-08": 5.220154358073663e-08
+   },
+   "polar_morse_kT1": 0,
+   "polar_kT_crit": 2.606662424790068,
+   "axial_n_neg": 598,
+   "axial_n": 598
+  },
+  {
+   "kind": "root",
+   "eos": "SLy",
+   "M": 2.0,
+   "c1": 0.0001,
+   "root_c14": 2.209725665122171e-06,
+   "c2_at_root": 2.319687924585796e-06,
+   "total_at_root": -4.745192710855211e-14,
+   "slope_dc14": -0.5297130331117321,
+   "slope_dc2": -0.037242379579461554,
+   "width_c14": {
+    "1.6e-09": 6.041006733781885e-09,
+    "1.5e-08": 5.663443812920516e-08,
+    "2.5e-08": 9.439073021534194e-08
+   },
+   "polar_morse_kT1": 0,
+   "polar_kT_crit": 3.6670281010711365,
+   "axial_n_neg": 598,
+   "axial_n": 598
+  },
+  {
+   "kind": "root",
+   "eos": "SLy",
+   "M": 2.0,
+   "c1": 0.001,
+   "root_c14": 2.178130326140985e-06,
+   "c2_at_root": 2.288251247782726e-06,
+   "total_at_root": 3.667924125612199e-13,
+   "slope_dc14": -0.5646747882089318,
+   "slope_dc2": -0.058591948356754145,
+   "width_c14": {
+    "1.6e-09": 5.6669787049461614e-09,
+    "1.5e-08": 5.3127925358870254e-08,
+    "2.5e-08": 8.854654226478375e-08
+   },
+   "polar_morse_kT1": 0,
+   "polar_kT_crit": 3.6965281127425516,
+   "axial_n_neg": 598,
+   "axial_n": 598
+  },
+  {
+   "kind": "root",
+   "eos": "SLy",
+   "M": 2.0,
+   "c1": 0.01,
+   "root_c14": 2.0501286833800527e-06,
+   "c2_at_root": 2.1609479803019536e-06,
+   "total_at_root": -5.848155090393973e-12,
+   "slope_dc14": -1.1452028904877685,
+   "slope_dc2": -0.3877415411934931,
+   "width_c14": {
+    "1.6e-09": 2.7942646901956785e-09,
+    "1.5e-08": 2.6196231470584486e-08,
+    "2.5e-08": 4.366038578430747e-08
+   },
+   "polar_morse_kT1": 0,
+   "polar_kT_crit": 3.617386285544337,
+   "axial_n_neg": 598,
+   "axial_n": 598
+  }
+ ]
+}

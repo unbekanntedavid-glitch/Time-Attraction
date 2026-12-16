@@ -1,0 +1,11 @@
+--case APR4:1.4:new --rstart 1e-3
+--case APR4:1.4:new --rstart 1e-4
+--case APR4:1.4:new --rstart 1e-2
+--mine APR4:1.4:new
+--mine APR4:1.4:new --r0 1e-3
+--case MPA1:1.4:new --rstart 1e-3
+--mine MPA1:1.4:new
+--case T2:1.2:new --rstart 1e-3
+--mine T2:1.2:new
+--case SLy:1.4:new --rstart 1e-3
+--mine SLy:1.4:new

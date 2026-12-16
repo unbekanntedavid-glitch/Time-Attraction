@@ -1,0 +1,14 @@
+### --eos APR4 --masses 0.095,0.1,0.11,0.12,0.13 --cp 2e-4 --cm 5e-5 --alpha1=-3e-5 --alpha2 4e-6 --tag APR4_generic_low
+fail 0.095 
+fail 0.1 
+APR4 M 0.110 C 0.0043 s  4.68750e-07 s_wf  4.37214e-07 ratio 1.0721 frac 0.0673
+APR4 M 0.120 C 0.0061 s  5.21146e-07 s_wf  4.82513e-07 ratio 1.0801 frac 0.0741
+APR4 M 0.130 C 0.0078 s  5.70276e-07 s_wf  5.24389e-07 ratio 1.0875 frac 0.0805
+
+### --eos APR4 --masses 0.095,0.1,0.11,0.12,0.13 --alpha2 4e-7 --tag APR4_yagi_fig3_low
+fail 0.095 
+fail 0.1 
+APR4 M 0.110 C 0.0043 s -1.35855e-06 s_wf -1.33484e-06 ratio 1.0178 frac 0.0174
+APR4 M 0.120 C 0.0061 s -1.50196e-06 s_wf -1.47314e-06 ratio 1.0196 frac 0.0192
+APR4 M 0.130 C 0.0078 s -1.63504e-06 s_wf -1.60099e-06 ratio 1.0213 frac 0.0208
+

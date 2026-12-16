@@ -1,0 +1,414 @@
+\documentclass[10.5pt,a4paper]{article}
+\usepackage{fontspec}\setmainfont{DejaVu Serif}\setsansfont{DejaVu Sans}\setmonofont{DejaVu Sans Mono}
+\usepackage[margin=2.1cm]{geometry}\usepackage{graphicx,booktabs,longtable,amsmath,array}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\hypersetup{pdftitle={TAL Route 2 validálás: a nyitott tételek számítása (2026-12-15)},pdfauthor={Szabolcsi Dávid},pdfsubject={Einstein-éter + TAL neutroncsillag alpha2-kalap: O(Omega^4) részek, csak-éter előjel, v3 eltérés, irodalmi reprodukció}}
+\begin{document}
+\begin{center}{\Large\bfseries Idővonzás törvény, Route 2 spin-precesszió $\hat\alpha_2$:\\ a 2026-12-15-i független validálás nyitott tételeinek számítása}\\[6pt]
+Szabolcsi Dávid (ORCID: 0009-0005-6300-074X) \quad 2026. december 15.\\[3pt]
+{\small A v3 (DOI 10.5281/zenodo.25229897) független Route 2 validálásának folytatása.}\end{center}
+
+{\small Javított változat (r3, 2026.\ december 16.): az O($\Omega^4$) tagok a kétszer javított kóddal (\texttt{o4\_route3.py}, \ref{sec:openB4}.~alszakasz); az ítéletek változása az r2-höz képest: \ref{sec:vchange}.~alszakasz.}
+
+\section*{Összefoglaló}
+\begin{itemize}
+\item \textbf{1. tétel, O($\Omega^4$): kiszámítva a kétszer javított kóddal (r3).} Megvalósítva és megoldva:
+  \begin{itemize}
+  \item a negyedrendű Hartle--Thorne háttér, ugrási feltételekkel az EOS-határokon;
+  \item $J$ $\Omega^3$-os változása és az $\ell=4$ szektor;
+  \item az éter- és skalárválasz ezen a háttéren.
+  \end{itemize}
+  Eredmény: $\hat\alpha_2(\Omega)=\hat\alpha_2^{(2)}(1+k_4\Omega^2)$. Az új benchmark 24 csillagán $k_4$ -1149 és -259\,km$^2$ között van, a régire 405 és 1272\,km$^2$ között. Durva rács a g3-hoz képest (SLy 1,4): $k_4=-711.9$, illetve $-711.9$\,km$^2$. A külső sugár $400R$-re vitele $k_4$-et legfeljebb +0{,}11\,\% (8 stars)-kal változtatja. A g4 rács a g3-hoz képest: legfeljebb +0{,}02\,\% (8 stars).
+\item \textbf{Hiba megtalálva és javítva (\ref{sec:defect}.~alszakasz).} Az új $(0,3)$ étermező, $a_3$ kvadratikus alakja olyan slot-kiértékelésekből készült, amelyekből nem vontuk le a mezőtől független és a mezőben lineáris részt. A javítás után az $a_3$-megoldás stacionárius. Következmény: a korábban közölt H4-csúcs és az $a_3$-operátor nullátmenetei (,,pólusai'') műtermékek voltak. A \texttt{o4\_route3.py}-val az $a_3$-operátor mind a 24 benchmark-csillagon definit (minden sajátérték azonos előjelű; legkisebb $|\lambda|$ $5{,}5\times10^{-6}$ és $2{,}3\times10^{-5}$ között az ötödfokú bázisban). SLy 1,4: $k_4=-2175$ (első változat) $\to-685.0$ (r2) $\to-711.9$\,km$^2$ (r3). A $b$-megoldást a hiba nem érintette.
+\item \textbf{Második javítás (r3, \ref{sec:openB4}.~alszakasz): a tisztán éter $B_4$.} Az r2 nyitott pontja lezárva. A \texttt{o4\_route3.py} (ötödfokú B-spline-ok, $C^0$ az EOS-határokon és a felszínen; a külön éterscan-vizsgálatban készült, itt változatlanul használjuk) átmegy a nullpróbán ($c_{14}=0$-nál $|B_4|/c_2\le8{,}2\times10^{-3}$\,km$^5$, korábban 130 és 268). A tisztán éter $B_4$ előjelet vált és kb. százszor kisebb lesz: most $-9{,}71\times10^{-6}$ és $-1{,}65\times10^{-6}$\,km$^5$ között, az r2-ben $5{,}97\times10^{-5}$ és $1{,}85\times10^{-3}$ között. Az O($\Omega^2$) rész nem változik (legfeljebb $2{,}3\times10^{-7}$ relatív). Megmaradó hézag: a független kóddal végzett, kikapcsolt TAL melletti keresztellenőrzés két kilógója (SLy 1,4 benchmark $+20{,}9\,\%$, H4 $c_1=10^{-3}$ $+4{,}4\,\%$); a TAL-csatolt $B_4$-nek nincs második kódja.
+\item \textbf{Új benchmark: már O($\Omega^2$)-ben kizárt.} Először minden pulzár a saját korlátjával (J1744 $1{,}64\times10^{-8}$, B1937 $2{,}61\times10^{-8}$):
+  \begin{itemize}
+  \item Csak J1744$-$1134: $\hat\alpha_2^{(2)}=7{,}75\times10^{-7}$ és $1{,}05\times10^{-6}$ között, azaz O($\Omega^2$)-ben a korlátja 47--64-szerese. Az azonos konvenciójú forgási korrekcióval (rögzített megfigyelt tömeg): 45--63$\times$, $|k_4\Omega^2|\le0{,}030$.
+  \item Csak B1937+21: O($\Omega^2$)-ben 30--40$\times$; a forgási korrekcióval 22--36$\times$, $|k_4\Omega^2|\le0{,}208$ (a sorfejtés 24 csillagból 24-en megbízható).
+  \item Kombinálva, külön állításként, a Shao és mtsai 2013 feltevéseitől függően (\ref{sec:verdicts}.~alszakasz): 402--606$\times$.
+  \end{itemize}
+\item \textbf{A rescue rács O($\Omega^4$)-ben: 14 pont 36 csillagon.} Pulzáronként: a 14 pontból 13 mind a 36 csillagon mindkét korlát alatt marad (legfeljebb a J1744-korlát 0{,}23-szerese és a B1937-korlát 0{,}14-szerese); az admixtúra $a/b=10$ már O($\Omega^2$)-ben mindkettőt túllépi (legrosszabb $3{,}82\times10^{-8}$). Kombinálva, a Shao és mtsai 2013 feltevéseitől függően: 11 ponton átmegy, 1 ponton eldöntetlen (admixtúra $a/b=227$), 2 ponton bukik (admixtúra $a/b=10$, admixtúra $a/b=100$). A sorfejtés mindenhol érvényes ($|k_4^{\rm TI}\Omega^2|\le0{,}170$). A rescue vizsgálat O($\Omega^2$)-es átmenő tartományai O($\Omega^4$)-ben is megmaradnak, egyenként és kombinálva is.
+\item \textbf{Ítéletváltozások az r2-höz képest (\ref{sec:vchange}.~alszakasz).} 12 státuszváltozás, mind a kombinált tesztben (admixtúra 227 (bukik $\to$ eldöntetlen), admixtúra 500 (bukik $\to$ átmegy), admixtúra 1000 (bukik $\to$ átmegy), admixtúra 3000 (bukik $\to$ átmegy), admixtúra 10000 (bukik $\to$ átmegy), gal 35 (bukik $\to$ átmegy), gal 100 (bukik $\to$ átmegy), gal 1000 (bukik $\to$ átmegy), gal 10000 (bukik $\to$ átmegy), gal 20000 (bukik $\to$ átmegy), gal 30000 (bukik $\to$ átmegy), gal 100000 (bukik $\to$ átmegy)). Ezek az r2-bukások a régi tisztán éter tag műtermékei voltak: az r2 e tag nélküli oszlopa már az r3 státuszait adta. Egy-pulzáros státusz nem változik.
+\item \textbf{Az r2-ben kimaradt tételek, most lefuttatva (\ref{sec:zsmm}.~alszakasz).} Zérusfelület (24 csillag): a sorfejtés minden csillagon érvénytelen B1937-nél (24) és J1744-nél (24), az O($\Omega^4$) tag egymagában a J1744-korlát 2{,}94-szeresét éri el, ítélet tehát nincs. Minimax pont (24 csillag): B1937-nél nincs ítélet (24 csillagon érvénytelen a sorfejtés). Mind a 17 csillagon, ahol a sorfejtés J1744-nél érvényes, az összeg meghaladja a J1744-korlátot (3{,}79--17{,}92-szoros): ez a pont ott, ahol ítélet adható, már a J1744-teszten egyedül is elbukik. $a_3$-spektrum 22 sorozatcsillagon, T1-gyel együtt: legkisebb $|\lambda|$ $2{,}59\times10^{-6}$ és $2{,}31\times10^{-5}$ között, rezonancia nincs. H4 1,27 a g4 rácson: $k_4=-1146.15$\,km$^2$ ($10^{-8}$-os toleranciával).
+\item \textbf{3. tétel, maradék.} A legbelső csomópont tesztje eldönti. A publikált v3 kód $-0{,}14$ és $+0{,}35\,\%$ között változik, ha csak a TOV-kezdősugarát visszük $10^{-3}$-ról $10^{-4}$\,km-re; e csomag kódja $6\times10^{-9}\,\%$-on belül változatlan. A $\le0{,}2\,\%$-os maradék akkora, mint a v3 saját kezdősugár-érzékenysége.
+\item \textbf{4. tétel, ok.} Nem konvenciókülönbség.
+  \begin{itemize}
+  \item A gyenge-tér sorfejtés paramétere a kötési energia, $|\Omega|/M$, amely a neutroncsillag-sorozaton $\ge0{,}0134$ marad.
+  \item Azonos $|\Omega|/M$ mellett a neutroncsillag és a politróp aránya egyezik.
+  \item Politrópon az arány 1-hez tart. A megmaradó, $\le0{,}4\,\%$-os tengelymetszet a véges külső sugárból ered: 0{,}99786 $200R$-nél és 1{,}00096 $800R$-nél.
+  \end{itemize}
+\end{itemize}
+
+\section{Keret}
+\textbf{Hatás.} $S=\int\!\sqrt{-g}\,[(R+L_{\rm ae})/16\pi-(\nabla\phi)^2/(8\pi x)+\phi J]$, ahol $J=(\varepsilon+P)\gamma^2-P$.
+
+\textbf{Benchmarkok} $(c_1,c_2,c_3,c_4)$:
+\begin{itemize}
+\item új: $(5\times10^{-6},\,4\times10^{-6},\,-5\times10^{-6},\,-4{,}9995\times10^{-6})$;
+\item régi: $(5\times10^{-6},\,4{,}00103200026\times10^{-6},\,-4{,}9999999995\times10^{-6},\,-10^{-6})$.
+\end{itemize}
+
+\textbf{Megfigyelhető.} $\hat\alpha_2=4[L(0)-L(\pi/2)]/(I\Omega^2w^2)$, a csatolásokban első rendben, Hartle--Thorne csillagon, kétparaméteres $2n+1$ szabállyal.
+
+\textbf{Korlát.} Egy-pulzáros korlátok (95\,\%-os konfidencia): $1{,}64\times10^{-8}$ (PSR J1744$-$1134) és $2{,}61\times10^{-8}$ (PSR B1937+21), a Shao és mtsai 2013 Monte Carlo-jának újraimplementálásából az éter-szken csomagban ($4\times10^6$ minta; Shao és mtsai $1{,}5\times10^{-8}$-t és $2{,}5\times10^{-8}$-t közölnek); minden jóslatot először ezekkel vetünk össze. A kombinált $|\hat\alpha_2|<1{,}6\times10^{-9}$ korlát (a v3 és a rescue csomag értéke) külön állítás, saját statisztikai feltevésekkel (\ref{sec:verdicts}.~alszakasz); különböző értékeknél ($a_B=k\,a_J$) a 95\,\%-os korlátot $|a_J|$-re az éter-szken csomag Monte Carlo-jával számoljuk újra (\texttt{pulsar\_mc\_shao.py}, pulzáronként $10^6$ minta; $k=1$ esetén $1{,}61\times10^{-9}$).
+
+\textbf{Mértékegységek és kód.} SI, $G=c=1$ (hossz km-ben). Minden szkriptnek van \texttt{--check} módja; a \texttt{run\_all.py} mind a 21 ellenőrzést lefuttatja, mindegyik sikeres (exit 0).
+
+\section{1. tétel: az O($\Omega^4$) korrekció}
+\subsection{Mi lép be, és a megfigyelhető}
+\textbf{Mezők.} A kétparaméteres $2n+1$ szabály szerint $L$-hez $w^2\Omega^4$-ben ezek a mezők kellenek:
+\begin{itemize}
+\item az éter $(1,0)$-ban (dipól $F,G$), $(0,1)$-ben (forgás $a$), $(1,2)$-ben (új, hétfüggvényes $V=w\Omega^2\sum_k b_k(r)T_k$) és $(0,3)$-ban ($a_3=a_{31}+a_{33}\cos^2\theta$);
+\item a skalár $\phi_0$, $\phi_{11}$ ($\ell=1..3$), $\phi_{02}$ ($\ell=0,2$) és $\phi_{20}$ ($\ell=0,2$, $w$ körül).
+\end{itemize}
+Az új $b_k$ és $a_3$ mezőket a hatás $s^2t^4$ és $t^6$ részének stacionaritásából oldjuk meg. A bázis köbös B-spline, csomópontokkal az EOS-határokon és a felszínen. $b$ és $a_3$ stacionaritását numerikusan ellenőriztük (\ref{sec:defect}.~alszakasz).
+
+\textbf{Háttér.} Hartle--Thorne $\Omega^4$-ig HT-mértékben, a folyadék entalpiája másodrendig kifejtve. Minden EOS-határon $\mathrm{d}\varepsilon/\mathrm{d}p$ ugrik. Ez $\Omega^4$-ben $\delta$-tagot ad, amely az ugrási feltételekben és kifejezetten a megfigyelhetőben is szerepel.
+
+\textbf{Megfigyelhető.} A hatás $w$-ben kvadratikus, így $\Omega$ minden rendjében $L(\psi)=L_0+B(\Omega)\cos^2\psi$; $\cos^4\psi$-tag nincs. Legyen $L(0)-L(\pi/2)=B_2\Omega^2+B_4\Omega^4$ és $J=\Omega(I+J_3\Omega^2)$. Ekkor
+\[\hat\alpha_2(\Omega)=\hat\alpha_2^{(2)}\,[1+k_4\Omega^2],\qquad k_4=B_4/B_2-J_3/I\]
+rögzített centrális entalpiánál. A rögzített megfigyelt gravitációs tömegre való eltolást hozzáadjuk (\ref{sec:mass}. szakasz). $\Omega=2\pi f/c$, így $\Omega^2=1{,}8101\times10^{-4}$\,km$^{-2}$ (B1937+21) és $2{,}6458\times10^{-5}$\,km$^{-2}$ (J1744$-$1134).
+
+\subsection{A megvalósítás ellenőrzései}
+\begin{itemize}
+\item Einstein-motor: Schwarzschild-maradék $10^{-16}$; a lassú forgás külső megoldása, $\omega_1=2J/r^3$, $10^{-17}$-ig.
+\item Az $\Omega^2$ szektor $\sim10^{-9}$-ig visszaadja a független másodrendű kódot, $\delta M=520{,}114$\,km $\Omega^2$-enként (SLy 1,4).
+\item $\Omega^4$-ben a megoldásban nem használt két Einstein-egyenlet medián relatív maradéka $4\times10^{-7}$ és $6\times10^{-6}$ között van.
+\item SLy minden EOS-határán a $tt$ $\delta$-mérleg $\ell=0,2,4$-re $1{,}000000$. Ez függetlenül megerősíti a $\delta$-tagot.
+\item Az \texttt{o4\_route2.py} $s^2t^2$ része egyezik a független O($\Omega^2$) kóddal (SLy 1,4: $9{,}5351\times10^{-7}$, illetve $9{,}5355\times10^{-7}$).
+\item A tiszta éter $B_4$ pontosan lineárisan skálázódik az összes csatoló közös szorzójával: $10^{-3}$ és $10$ szorzóval az eltérés $1\times10^{-7}$ és $2\times10^{-7}$ (durva rács, SLy 1.4). $c_{14}$-gyel viszont nem arányos (\ref{sec:openB4}.~alszakasz).
+\end{itemize}
+
+\subsection{Hiba a kvadratikus alakban, és javítása}\label{sec:defect}
+\textbf{Mi volt a hiba.} Az új $b$ és $a_3$ mezőket (a rescue futásokban a statikus skalár-multipólusokat is) egy kvadratikus hatásból oldjuk meg: $L(y)=L_0+g\cdot y+\tfrac12y^{\rm T}Qy$. $Q$ pontonként slot-kiértékelésekből áll össze, amelyekben csak az új mező szerepel, alacsonyabb rendben. $a_3$-nál a slot-sűrűség ebben a rendben a mezőtől független és a mezőben lineáris részt is tartalmaz (a statikus éter, $\phi_0$ és a forgó háttér keretelhúzási tagjai). A korábbi kód $Q$ átlóját $2v(e_i)$-ből vette, így mindkét rész bekerült $Q$-ba.
+
+\textbf{Javítás.} $Q$ a páros részből származik: $S(y)=v(y)+v(-y)-2v(0)=y^{\rm T}Qy$ (\texttt{o4\_route2.py}, \texttt{quad\_form} és \texttt{scalar\_Q}). A $b$-slotnak egyik része sincs (lineáris része $0{,}0$), így $b$-t a hiba nem érintette.
+
+\textbf{Teszt: stacionaritás a megoldás mentén} ($y\to\lambda y$, $\mathrm{d}L/\mathrm{d}\lambda$ $\lambda=1$-nél; durva rács, SLy 1,4). TAL: előtte $-4{,}9\times10^4$, csak $v(0)$ levonásával $-370$, a javítás után $0{,}0$. Tisztán éter: előtte $5{,}66$, utána $7{,}2\times10^{-11}$ (relatív $1{,}3\times10^{-12}$). $b$: $8{,}3\times10^{-13}$.
+
+\textbf{Következmények.} A csomag első változatának minden O($\Omega^4$) száma megváltozik. SLy 1,4: $k_4=-2175$ (első változat) $\to-685.0$ (r2) $\to-711.9$\,km$^2$ (r3, a \ref{sec:openB4}.~alszakasz második javítása után). H4 1,27: $k_4=-19907\to-1146.13$\,km$^2$ (r3). A radiális g4 rácson ennél a csillagnál a dipólus-peremértékfeladat lazább toleranciát igényel ($10^{-9}$ helyett $10^{-8}$; $10^{-9}$-nél a megoldó $2\times10^6$ ponttal is túllépi a rácspont-korlátját): g4-en $k_4=-1146.15$\,km$^2$, g3-on azonos toleranciával $-1146.13$\,km$^2$ (a rács hatása $1{,}7\times10^{-5}$), g3-on $10^{-9}$-nél $-1146.13$\,km$^2$ (a tolerancia hatása $3{,}7\times10^{-6}$). Tisztán éter, SLy 1,4: $B_4=-0{,}0374\to$ a \ref{sec:openB4}.~alszakasz értékei. Az $a_3$-operátor puha módusa, nullátmenetei ($k_4$ pólusai) és a H4-csúcs a hiba műtermékei voltak: a skálázott $a_3$-merevség legkisebb $|\lambda|$-ja a \texttt{o4\_route3.py} ötödfokú bázisában a 24 benchmark-csillagon $5{,}5\times10^{-6}$ és $2{,}3\times10^{-5}$ között van, az operátor definit (minden sajátérték azonos előjelű), és H4 mentén (1{,}20--2{,}00\,$M_\odot$) $k_4$ sima: 1{,}20: -1131, 1{,}25: -1143, 1{,}27: -1146, 1{,}29: -1149, 1{,}30: -1150, 1{,}35: -1152, 1{,}40: -1149, 1{,}45: -1142, 1{,}50: -1129, 1{,}60: -1085, 2{,}00: -554\,km$^2$. A korábbi csomagfájl (\texttt{TAL\_validation\_open\_2026-12-15\_EN\_HU.zip}) változatlanul megmarad nyilvántartásként; O($\Omega^4$) számait ez a változat felülírja.
+\subsection{Második javítás (o4\_route3): a tisztán éter $B_4$}\label{sec:openB4}
+\textbf{Mi volt a hiba.} Az r2-ben a tisztán éter $B_4$ nem követte $c_{14}$-et, és kb. két nagyságrenddel eltért egy független O($\Omega^4$) kódtól (spektrálelemes Galerkin-éterválasz; független vizsgálat, azonos dátummal). A külön éterscan-vizsgálat szerint a $c_{14}=0$-s nullpróba nem állt meg ($B_4\approx130\,c_2$ SLy 1,4-re és $268\,c_2$ H4 1,4-re, km$^5$-ben), és a maradékot a $c_2$ (tágulási) tagra vezette vissza. Az O($\Omega^4$) étermezők radiális deriváltja az EOS-határokon és a felszínen ugrik, amit a \texttt{o4\_route2.py} köbös, $C^2$ B-spline-jai nem engednek meg.
+
+\textbf{Javítás} (\texttt{o4\_route3.py}, abban a vizsgálatban készült, itt változatlanul használjuk; sha256-előtag e0b4f8c1c455536b; az ottani sorok a d369a639 változatból származnak, az ottani közlés szerint bitre azonos eredménnyel): ötödfokú B-spline-ok $C^0$ csomópontokkal az EOS-határokon és a felszínen; Jacobi-skálázott szimmetrikus megoldás; a $c_{13}=c_{14}=0$ szektorban, ahol a csavarodási vagy tágulási módus határozatlan, kis stabilizáló súlyok választják ki a csavarodás- és tágulásmentes megoldást, a megfigyelhető mennyiséget pedig mindig a valódi csatolásokkal számoljuk.
+
+\textbf{Tesztek.} Nullpróba (az a vizsgálat): $c_{14}=0$-nál $|B_4|/c_2\le8{,}2\times10^{-3}$\,km$^5$, a korábbi 130 és 268 helyett. Saját tesztek itt (g3 rács, SLy 1,4, tisztán éter): $B_4=3{,}013\times10^{-8}$, $-3{,}992\times10^{-6}$, $-1{,}606\times10^{-5}$\,km$^5$ a $c_{14}=0$, $5\times10^{-10}$ (benchmark), $2\times10^{-9}$ értékeknél, miközben $B_2=3{,}23\times10^{-11}$, $-4{,}86\times10^{-9}$, $-1{,}95\times10^{-8}$; a csatolások közös $10^{-3}$-as vagy $10$-es szorzója $B_4$-et $1\times10^{-7}$, illetve $2\times10^{-7}$ pontossággal adja vissza. Keresztellenőrzés kikapcsolt TAL mellett a független kóddal (az a vizsgálat): 10 esetből 8 a tűrésen belül; kilógók: SLy 1,4 a benchmark-csatolásokkal ($+20{,}9\,\%$) és H4 $c_1=10^{-3}$-mal ($+4{,}4\,\%$). Az O($\Omega^2$) rész nem változik: a 24 benchmark-csillag $\hat\alpha_2^{(2)}$-je legfeljebb $2{,}3\times10^{-7}$ relatív mértékben tér el az r2-től.
+
+\textbf{Következmény.} A tisztán éter $B_4$ most $-9{,}71\times10^{-6}$ és $-1{,}65\times10^{-6}$\,km$^5$ között van (37 csillag), szemben az r2 $5{,}97\times10^{-5}$ és $1{,}85\times10^{-3}$ közötti értékeivel: ellentétes előjelű és kb. százszor kisebb. O($\Omega^4$) tagja a 36 rescue-csillagon legfeljebb $9{,}98\times10^{-13}$ J1744-nél és $6{,}83\times10^{-12}$ B1937-nél (r2: $1{,}94\times10^{-9}$ és $1{,}33\times10^{-8}$). Az r2 nyitott pontját ez a javítás lezárja. Ami marad, a keresztellenőrzés $20{,}9\,\%$-os kilógója; ekkora értéknél egyetlen ítéletet sem változtat meg (\ref{sec:rescue4}.~alszakasz). A $B_4$ TAL-csatolt részének nincs második kódja.
+\subsection{GR-validálás egyező konvenciókkal}\label{sec:gr}
+\textbf{Módszer.} A Geroch--Hansen-momentumokat az O($\Omega^4$) külső megoldásból mértékleképezés nélkül nyerjük ki. A lépések a Yagi és mtsai 2014 IV.D szakaszában idézett algoritmust követik:
+\begin{itemize}
+\item a tengelyen $f=-g_{tt}$, $\mathrm{d}z=\sqrt{f g_{rr}}\,\mathrm{d}r$ és $\mathrm{d}\psi/\mathrm{d}z=2\omega$;
+\item $\mathcal E=f+i\psi$ és $\xi=(1-\mathcal E)/(1+\mathcal E)=\sum_j m_j z^{-j-1}$;
+\item $n\le3$-ra $P_n=m_n$, valamint $P_4=m_4-m_0^*(m_2m_0-m_1^2)/7$; az origót a $\mathrm{Re}\,m_1=0$ feltétel rögzíti.
+\end{itemize}
+Ez a Kerr-megoldást, $P_n=M(ia)^n$, $\le6\times10^{-9}$-ig visszaadja.
+
+\textbf{Konvenció-megfeleltetés (minden tételt kifejezetten átszámoltunk).}
+\begin{longtable}{p{2.6cm}p{6.4cm}p{6.6cm}}\toprule
+Mennyiség & Yagi és mtsai 2014 (arXiv:1403.6243) & E munka\\\midrule
+tömeg & $M_0$, a GH-monopólus; lassan forgó csillagok rögzített centrális energiasűrűséggel & a kinyert GH $M_0$, az $\Omega^2$ és $\Omega^4$ tömegtagokkal együtt; HT4 rögzített centrális entalpiával, ami barotróp EOS-nál rögzített centrális energiasűrűség\\
+spin & $\chi=S_1/M_0^2$ & $\chi=S_1/M_0^2$ a kinyert $S_1$-gyel ($S_1=I\Omega$, $2\times10^{-10}$-ig)\\
+multipólusok & GH; Kerr: $M_2=-Ma^2$, $S_3=-Ma^3$, $M_4=+Ma^4$ & GH az Ernst-potenciálból, azonos előjelekkel\\
+normálás & $\bar M_2=-M_2/(\chi^2M_0^3)$, $\bar S_3=-S_3/(\chi^3M_0^4)$, $\bar M_4=M_4/(\chi^4M_0^5)$; I. táblázat illesztései & azonos definíciók, $\chi$-ben vezető rendben\\\bottomrule
+\end{longtable}
+
+\textbf{Eredmény.} Az $(\bar S_3)^{1/3}=-0{,}925+1{,}98\bar M_2^{0{,}273}$ illesztéstől $\bar S_3$ -2{,}8\,\% és +4{,}5\,\% között tér el. Az $(\bar M_4)^{1/4}=-0{,}413+1{,}50\bar M_2^{0{,}466}$ illesztéstől $\bar M_4$ -4{,}2\,\% és +15{,}7\,\% között; a legnagyobb a H4 2,0. A cikk szerint az EOS-univerzalitás kb. 10\,\%, illetve kb. 20\,\%. SLy 1,4-nél $\bar M_4$ finomabb rácson $2{,}0\times10^{-5}$-mal, durvábbon $3{,}6\times10^{-4}$-mal változik.
+\begin{longtable}{lrrrrrr}\toprule
+EOS, $M/M_\odot$ & $\bar I$ & $\bar M_2$ & $\bar S_3$ & eltérés & $\bar M_4$ & eltérés\\\midrule
+APR4 1.2 & 13{,}979 & 6{,}3699 & 12{,}907 & -1{,}5\,\% & 95{,}87 & -1{,}6\,\%\\
+APR4 1.4 & 10{,}974 & 4{,}7512 & 9{,}273 & -0{,}6\,\% & 52{,}02 & -0{,}3\,\%\\
+APR4 1.6 & 8{,}879 & 3{,}5816 & 6{,}667 & +0{,}3\,\% & 28{,}53 & +1{,}0\,\%\\
+APR4 2.0 & 6{,}090 & 2{,}0262 & 3{,}236 & +0{,}6\,\% & 7{,}86 & +0{,}7\,\%\\
+H4 1.2 & 19{,}725 & 9{,}2487 & 19{,}550 & -1{,}7\,\% & 208{,}47 & -1{,}7\,\%\\
+H4 1.4 & 15{,}189 & 7{,}0141 & 14{,}500 & -0{,}8\,\% & 119{,}49 & +0{,}1\,\%\\
+H4 1.6 & 11{,}895 & 5{,}2804 & 10{,}610 & +0{,}5\,\% & 68{,}24 & +4{,}3\,\%\\
+H4 2.0 & 6{,}723 & 2{,}4219 & 4{,}248 & +4{,}5\,\% & 13{,}62 & +15{,}7\,\%\\
+MPA1 1.2 & 16{,}458 & 7{,}6310 & 15{,}641 & -2{,}7\,\% & 136{,}57 & -4{,}0\,\%\\
+MPA1 1.4 & 13{,}000 & 5{,}8428 & 11{,}653 & -1{,}8\,\% & 78{,}95 & -2{,}7\,\%\\
+MPA1 1.6 & 10{,}590 & 4{,}5328 & 8{,}744 & -0{,}9\,\% & 46{,}53 & -1{,}3\,\%\\
+MPA1 2.0 & 7{,}473 & 2{,}7853 & 4{,}875 & +0{,}3\,\% & 16{,}61 & +2{,}8\,\%\\
+SLy 1.2 & 14{,}838 & 6{,}8267 & 14{,}019 & -1{,}1\,\% & 111{,}95 & -0{,}7\,\%\\
+SLy 1.4 & 11{,}464 & 5{,}0321 & 9{,}979 & +0{,}0\,\% & 59{,}83 & +1{,}3\,\%\\
+SLy 1.6 & 9{,}107 & 3{,}7221 & 7{,}042 & +1{,}1\,\% & 31{,}75 & +3{,}3\,\%\\
+SLy 2.0 & 5{,}764 & 1{,}8650 & 2{,}915 & +1{,}3\,\% & 6{,}64 & +3{,}3\,\%\\
+T1 1.2 & 14{,}847 & 6{,}8335 & 14{,}052 & -1{,}0\,\% & 112{,}63 & -0{,}3\,\%\\
+T1 1.4 & 11{,}467 & 5{,}0346 & 9{,}992 & +0{,}1\,\% & 59{,}99 & +1{,}5\,\%\\
+T1 1.6 & 9{,}098 & 3{,}7182 & 7{,}038 & +1{,}2\,\% & 31{,}75 & +3{,}6\,\%\\
+T1 2.0 & 5{,}771 & 1{,}8687 & 2{,}923 & +1{,}3\,\% & 6{,}67 & +3{,}2\,\%\\
+T2 1.2 & 17{,}023 & 7{,}9127 & 16{,}266 & -2{,}8\,\% & 147{,}03 & -4{,}2\,\%\\
+T2 1.4 & 13{,}465 & 6{,}0891 & 12{,}193 & -2{,}0\,\% & 85{,}89 & -3{,}0\,\%\\
+T2 1.6 & 10{,}983 & 4{,}7485 & 9{,}216 & -1{,}1\,\% & 51{,}23 & -1{,}7\,\%\\
+T2 2.0 & 7{,}770 & 2{,}9512 & 5{,}237 & +0{,}2\,\% & 18{,}85 & +2{,}5\,\%\\
+\bottomrule\end{longtable}
+\begin{center}\includegraphics[width=0.6\textwidth]{../figures/hu/fig6_item1_moments.png}\end{center}
+
+\textbf{Ami nem számít.} Eltérő konvenciókkal kapott egyezés nem számít, ezért három összevetés kimarad:
+\begin{itemize}
+\item Berti és mtsai (2005), a lenti $\delta M^*/M$-összevetés: O($\Omega^2$), más EOS-okkal, így csak trendellenőrzés.
+\item Benhar és mtsai (2005): állandó barionikus tömeget és az AU, APR2, L EOS-okat használják, amelyek nincsenek e csomagban.
+\item Yagi és mtsai 2014 (53) képlete: az $\ell=4$ külső megoldásuk normálása kellene hozzá, ami nem olvasható ki megbízhatóan.
+\end{itemize}
+
+\subsection{Tömegeltolás (rögzített megfigyelt tömeg)}\label{sec:mass}
+\textbf{Tömegeltolódás.} A Hartle-féle (1967) $\ell=0$ egyenleteket ($m_0$, $p_0^*$) rögzített centrális nyomásnál integráltuk. Ebből $\delta M=m_0(R)+J^2/R^3$ $\Omega^2$-enként.
+
+\textbf{Numerikus ellenőrzés.} A külső azonosság, $m_0(r)=\delta M-J^2/r^3$, $50R$-ig $\le5\times10^{-11}$ pontossággal fennáll.
+
+\textbf{Irodalmi ellenőrzés.} Berti és mtsai (2005) normálásában ($\delta M^*/M$, $\Omega_*=\sqrt{M/R^3}$):
+\begin{itemize}
+\item e munka: 0,340 (APR4, $C=0{,}156$), 0,324 (SLy, $C=0{,}177$), 0,310 (APR4, $C=0{,}210$), 0,231 (SLy, $C=0{,}278$);
+\item Berti és mtsai, 1--3. táblázat (EOS A, AU, FPS): 0,338 (A, $C\approx0{,}155$), 0,327 (AU, $C\approx0{,}199$), 0,291 (A, $C\approx0{,}216$).
+\end{itemize}
+Hasonló kompaktságnál az értékek nagysága és menete egyezik. Ez nem pontos reprodukció, mert az EOS-ok eltérnek.
+
+\textbf{Kifejtési paraméterek.} B1937+21 (641,93\,Hz): $(\Omega/\Omega_K)^2$ 0,074--0,283, $\chi=I\Omega/M^2$ 0,23--0,47. J1744$-$1134 (245,43\,Hz): 0,011--0,041, illetve 0,088--0,180.
+
+\begin{longtable}{lrrrrrr}\toprule
+EOS, $M/M_\odot$ & $C$ & $(\Omega/\Omega_K)^2_{\rm B1937}$ & $\Delta_M^{\rm új}$ B1937 & $\Delta_M^{\rm régi}$ B1937 & $\Delta_M^{\rm új}$ J1744 & $\Delta_M^{\rm régi}$ J1744\\\midrule
+APR4 1,4 & 0,183 & 0,127 & $-2{,}05\,\%$ & $-2{,}47\,\%$ & $-0{,}30\,\%$ & $-0{,}36\,\%$\\
+APR4 2,0 & 0,272 & 0,079 & $+1{,}24\,\%$ & $-3{,}43\,\%$ & $+0{,}18\,\%$ & $-0{,}50\,\%$\\
+H4 1,2 & 0,126 & 0,283 & $-6{,}52\,\%$ & $-5{,}66\,\%$ & $-0{,}95\,\%$ & $-0{,}83\,\%$\\
+H4 1,4 & 0,148 & 0,238 & $-5{,}51\,\%$ & $-4{,}01\,\%$ & $-0{,}81\,\%$ & $-0{,}59\,\%$\\
+MPA1 1,4 & 0,166 & 0,168 & $-3{,}32\,\%$ & $-3{,}07\,\%$ & $-0{,}48\,\%$ & $-0{,}45\,\%$\\
+SLy 1,4 & 0,177 & 0,140 & $-2{,}50\,\%$ & $-2{,}68\,\%$ & $-0{,}36\,\%$ & $-0{,}39\,\%$\\
+SLy 2,0 & 0,278 & 0,074 & $+1{,}98\,\%$ & $-4{,}05\,\%$ & $+0{,}29\,\%$ & $-0{,}59\,\%$\\
+T1 1,4 & 0,176 & 0,142 & $-2{,}50\,\%$ & $-2{,}69\,\%$ & $-0{,}37\,\%$ & $-0{,}39\,\%$\\
+T2 1,4 & 0,162 & 0,181 & $-3{,}64\,\%$ & $-3{,}21\,\%$ & $-0{,}53\,\%$ & $-0{,}47\,\%$\\\bottomrule
+\end{longtable}
+Mind a 24 csillag: \texttt{results/item1\_rotation\_order4.json}.
+
+\begin{center}\includegraphics[width=0.62\textwidth]{../figures/hu/fig4_item1_mass_term.png}\end{center}
+
+\subsection{Eredmények a benchmarkokra}
+\textbf{Rács.} Durva rács a g3-hoz képest SLy 1,4-nél: $k_4=-711.9$, illetve $-711.9$\,km$^2$ (+0{,}00\,\%). A külső sugár $400R$-re vitele $k_4$-et legfeljebb +0{,}11\,\% (8 stars)-kal változtatja. A g4 rács a g3-hoz képest: legfeljebb +0{,}02\,\% (8 stars).
+
+\textbf{Csillagonként, mindkét rendben azonos konvencióval.} $\hat\alpha_2=\hat\alpha_2^{(2)}+\Delta_{\rm rot}$ rögzített megfigyelt gravitációs tömegnél, minden pulzár saját $\Omega$-jával és azonos multipólus-definíciókkal; $\Delta_{\rm rot}$ az O($\Omega^4$) tag és a \ref{sec:mass}.~szakasz tömegeltolása. Az arányok az egyes pulzárok saját korlátjára vonatkoznak. $^\dagger$: $|k_4\Omega^2|>0{,}3$.
+\begin{longtable}{lrrrrrrrr}\toprule
+ & & & \multicolumn{3}{c}{J1744$-$1134} & \multicolumn{3}{c}{B1937+21}\\
+EOS, $M$ & $k_4$ & $\hat\alpha_2^{(2)}$ & $\Delta_{\rm rot}$ & összesen & $\times$korlát & $\Delta_{\rm rot}$ & összesen & $\times$korlát\\\midrule
+APR4 1.2 & -591 & $8{,}938\times10^{-7}$ & $-1{,}75\times10^{-8}$ & $8{,}764\times10^{-7}$ & 53 & $-1{,}19\times10^{-7}$ & $7{,}744\times10^{-7}$ & 30\\
+APR4 1.4 & -593 & $9{,}718\times10^{-7}$ & $-1{,}81\times10^{-8}$ & $9{,}537\times10^{-7}$ & 58 & $-1{,}24\times10^{-7}$ & $8{,}482\times10^{-7}$ & 32\\
+APR4 1.6 & -558 & $1{,}026\times10^{-6}$ & $-1{,}65\times10^{-8}$ & $1{,}009\times10^{-6}$ & 62 & $-1{,}13\times10^{-7}$ & $9{,}131\times10^{-7}$ & 35\\
+APR4 2.0 & -375 & $1{,}010\times10^{-6}$ & $-9{,}78\times10^{-9}$ & $1{,}000\times10^{-6}$ & 61 & $-6{,}69\times10^{-8}$ & $9{,}431\times10^{-7}$ & 36\\
+H4 1.2 & -1131 & $7{,}752\times10^{-7}$ & $-3{,}07\times10^{-8}$ & $7{,}445\times10^{-7}$ & 45 & $-2{,}10\times10^{-7}$ & $5{,}654\times10^{-7}$ & 22\\
+H4 1.4 & -1149 & $8{,}618\times10^{-7}$ & $-3{,}29\times10^{-8}$ & $8{,}289\times10^{-7}$ & 51 & $-2{,}25\times10^{-7}$ & $6{,}367\times10^{-7}$ & 24\\
+H4 1.6 & -1085 & $9{,}371\times10^{-7}$ & $-3{,}12\times10^{-8}$ & $9{,}058\times10^{-7}$ & 55 & $-2{,}14\times10^{-7}$ & $7{,}235\times10^{-7}$ & 28\\
+H4 2.0 & -554 & $9{,}815\times10^{-7}$ & $-1{,}53\times10^{-8}$ & $9{,}663\times10^{-7}$ & 59 & $-1{,}04\times10^{-7}$ & $8{,}772\times10^{-7}$ & 34\\
+MPA1 1.2 & -1058 & $8{,}395\times10^{-7}$ & $-2{,}85\times10^{-8}$ & $8{,}111\times10^{-7}$ & 49 & $-1{,}95\times10^{-7}$ & $6{,}447\times10^{-7}$ & 25\\
+MPA1 1.4 & -1108 & $9{,}202\times10^{-7}$ & $-3{,}14\times10^{-8}$ & $8{,}887\times10^{-7}$ & 54 & $-2{,}15\times10^{-7}$ & $7{,}053\times10^{-7}$ & 27\\
+MPA1 1.6 & -1104 & $9{,}848\times10^{-7}$ & $-3{,}19\times10^{-8}$ & $9{,}529\times10^{-7}$ & 58 & $-2{,}19\times10^{-7}$ & $7{,}663\times10^{-7}$ & 29\\
+MPA1 2.0 & -940 & $1{,}050\times10^{-6}$ & $-2{,}78\times10^{-8}$ & $1{,}022\times10^{-6}$ & 62 & $-1{,}90\times10^{-7}$ & $8{,}600\times10^{-7}$ & 33\\
+SLy 1.2 & -729 & $8{,}710\times10^{-7}$ & $-2{,}09\times10^{-8}$ & $8{,}501\times10^{-7}$ & 52 & $-1{,}43\times10^{-7}$ & $7{,}279\times10^{-7}$ & 28\\
+SLy 1.4 & -712 & $9{,}535\times10^{-7}$ & $-2{,}12\times10^{-8}$ & $9{,}323\times10^{-7}$ & 57 & $-1{,}45\times10^{-7}$ & $8{,}082\times10^{-7}$ & 31\\
+SLy 1.6 & -645 & $1{,}012\times10^{-6}$ & $-1{,}85\times10^{-8}$ & $9{,}935\times10^{-7}$ & 61 & $-1{,}27\times10^{-7}$ & $8{,}853\times10^{-7}$ & 34\\
+SLy 2.0 & -329 & $9{,}563\times10^{-7}$ & $-7{,}64\times10^{-9}$ & $9{,}486\times10^{-7}$ & 58 & $-5{,}23\times10^{-8}$ & $9{,}040\times10^{-7}$ & 35\\
+T1 1.2 & -554 & $8{,}706\times10^{-7}$ & $-1{,}69\times10^{-8}$ & $8{,}537\times10^{-7}$ & 52 & $-1{,}16\times10^{-7}$ & $7{,}550\times10^{-7}$ & 29\\
+T1 1.4 & -545 & $9{,}533\times10^{-7}$ & $-1{,}70\times10^{-8}$ & $9{,}363\times10^{-7}$ & 57 & $-1{,}17\times10^{-7}$ & $8{,}367\times10^{-7}$ & 32\\
+T1 1.6 & -496 & $1{,}012\times10^{-6}$ & $-1{,}45\times10^{-8}$ & $9{,}974\times10^{-7}$ & 61 & $-9{,}94\times10^{-8}$ & $9{,}125\times10^{-7}$ & 35\\
+T1 2.0 & -259 & $9{,}580\times10^{-7}$ & $-5{,}88\times10^{-9}$ & $9{,}521\times10^{-7}$ & 58 & $-4{,}02\times10^{-8}$ & $9{,}177\times10^{-7}$ & 35\\
+T2 1.2 & -751 & $8{,}282\times10^{-7}$ & $-2{,}18\times10^{-8}$ & $8{,}064\times10^{-7}$ & 49 & $-1{,}49\times10^{-7}$ & $6{,}793\times10^{-7}$ & 26\\
+T2 1.4 & -804 & $9{,}089\times10^{-7}$ & $-2{,}41\times10^{-8}$ & $8{,}848\times10^{-7}$ & 54 & $-1{,}65\times10^{-7}$ & $7{,}438\times10^{-7}$ & 28\\
+T2 1.6 & -817 & $9{,}746\times10^{-7}$ & $-2{,}47\times10^{-8}$ & $9{,}499\times10^{-7}$ & 58 & $-1{,}69\times10^{-7}$ & $8{,}058\times10^{-7}$ & 31\\
+T2 2.0 & -729 & $1{,}049\times10^{-6}$ & $-2{,}23\times10^{-8}$ & $1{,}026\times10^{-6}$ & 63 & $-1{,}53\times10^{-7}$ & $8{,}960\times10^{-7}$ & 34\\
+\bottomrule\end{longtable}
+\begin{center}\includegraphics[width=0.9\textwidth]{../figures/hu/fig5_item1_k4.png}\end{center}
+\begin{center}\includegraphics[width=0.85\textwidth]{../figures/hu/fig7_item1_aether_o4.png}\end{center}
+\subsection{Ítéletek}\label{sec:verdicts}
+\textbf{Mit feltételez a kombinált korlát (Shao és mtsai 2013, arXiv:1307.2552, ehhez a csomaghoz elolvasva).} A két egy-pulzáros korlát ($2{,}5\times10^{-8}$ a B1937+21-re, 13.~egyenlet; $1{,}5\times10^{-8}$ a J1744$-$1134-re, 14.~egyenlet; 95\,\%-os konfidencia) $10^8$ szimulációs Monte Carlo-eloszlásból származik: a spin látóirány körüli ismeretlen $\eta$ azimutja egyenletes $(0^\circ,360^\circ)$-ban, az ismeretlen radiális sebesség Gauss-eloszlású 0 várható értékkel és 100\,km/s szórással, a kitüntetett rendszer a CMB rendszere. A kombinált $1{,}6\times10^{-9}$ korlát (15.~egyenlet) azzal a feltevéssel készül, hogy a B1937+21 és a J1744$-$1134 független, és közelítőleg azonos az $\hat\alpha_2$ értékük; a cikk maga is megjegyzi, hogy egy kritikus tömeghez kötött jelenség ezt a feltevést nem engedné meg. Itt $\hat\alpha_2$ függ a csillag tömegétől, EOS-étől és forgásától, így a két pulzár értéke nem feltétlenül azonos. Ezért ez a csomag (i) minden jóslatot először az egyes pulzárok saját korlátjával vet össze, és (ii) a kombinált tesztet külön állításként adja meg, az azonos érték feltevését ugyanazon csillag jósolt $k=\hat\alpha_2^{\rm B1937}/\hat\alpha_2^{\rm J1744}$ arányával helyettesítve (\texttt{pulsar\_mc\_shao.py}, az éter-szken csomag Monte Carlo-ja). A pulzárok függetlensége, az $\eta$- és radiálissebesség-eloszlás és a CMB rendszer megmarad. Minden kombinált ítélet feltételes: ezeken a feltevéseken és azon múlik, hogy a két pulzár tömege és EOS-e azonos.
+
+\textbf{Új benchmark: mindkét pulzár egyedül is kizárja, már O($\Omega^2$)-ben.}
+\begin{itemize}
+\item Csak J1744$-$1134: O($\Omega^2$)-ben a korlátja 47--64-szerese; $\Delta_{\rm rot}$-tal 45--63$\times$ ($|k_4\Omega^2|\le0{,}030$).
+\item Csak B1937+21: O($\Omega^2$)-ben 30--40$\times$; $\Delta_{\rm rot}$-tal 22--36$\times$ ($|k_4\Omega^2|\le0{,}208$).
+\item Kombinálva, a fenti feltevésektől függően: 402--606$\times$.
+\item Régi benchmark (24 csillag): csak J1744 106--194$\times$, csak B1937 76--128$\times$; kombinálva (feltételes) 1163--2027$\times$.
+\end{itemize}
+A kizárás O($\Omega^2$)-n nyugszik; az O($\Omega^4$) korrekció legfeljebb $|k_4\Omega^2|$ arányban változtat rajta.
+\subsection{Rescue modellek O($\Omega^4$)-ben: átvitt csatolások}\label{sec:rescue4}
+\textbf{Átvitel.} Mindkét rescue kiterjesztés bekerült az O($\Omega^4$) kódba (\texttt{rescue\_cpl.py}, \texttt{o4\_route2.py}; futtatva \texttt{o4\_route3.py}-val, futtató: \texttt{o4\_rescue.py}):
+\begin{itemize}
+\item Admixtúra-metrika $e^{-2a\phi}[g+(1-e^{-2b\phi})uu]$: $\phi$-ben elsőrendben a csatolás $J_{\rm ad}=c_0(\varepsilon-3f_rp)+k_T(\varepsilon+p)(\gamma^2-1)$, kinetikus normálással $x/c_0$, ahol $f_r=\frac{ab}{1+ab}$, $k_T=\frac{1}{1+2ab}$, $c_0=\frac{1+ab}{1+2ab}$ (a rescue kód, \texttt{r2ext.py} csatolásai).
+\item Köbös galileon $\sqrt{-g}\,(X+kX\nabla^\mu\nabla_\mu\phi)/\alpha_Y$, $X=-\frac12(\partial\phi)^2$, $\alpha_Y=4\pi x$, $k=-3/(8\alpha_Y\rho_V)$; a statikus $\phi_0$ a fluxusegyenlet egészséges ágán; $\phi_{11}$, $\phi_{20}$, $\phi_{02}$ köbös B-spline FEM-mel $(f,f',f'')$-ben $\max(10^4R,10^3r_V)$-ig, ahol $r_V$ $1{,}8\times10^4$ és $3{,}0\times10^5$\,km között van. $200R$-en túl a metrika statikus Schwarzschild, az étermezők nullák.
+\item Felbontás csillagonként: $\hat\alpha_2=\hat\alpha_2^{\rm floor}+\hat\alpha_2^{\rm TI}+\Delta^{\rm ae}_4+\Delta^{\rm TI}_4$. Az O($\Omega^2$) alsó szint és a TAL-indukált rész a rescue vizsgálatból jön; $\Delta^{\rm ae}_4$ a tisztán éter tag (g3 rács); $\Delta^{\rm TI}_4=[4(B_4-B_4^{\rm ae})/I-(\hat\alpha_2^{(2)}-\hat\alpha_2^{\rm ae})J_3/I]\,\Omega^2$ a modell- és a tisztán éter futásból, azonos rácson. Forgási korrekció: $\Delta_{\rm rot}=\Delta^{\rm ae}_4+\Delta^{\rm TI}_4$. Sorfejtési teszt: $|k_4^{\rm TI}\Omega^2|\le0{,}3$; ahol nem áll fenn, arra a csillagra nem adunk ítéletet.
+\end{itemize}
+\textbf{Termelési rács és ellenőrzése.} Az 504 csillag/modell futás a durva rácson (\texttt{chk}) készült. A g3-hoz képest SLy 1,4-en és APR4 1,4-en mind a 14 modellre (28 pár) $\Delta^{\rm TI}_4$ legfeljebb $3{,}1\times10^{-4}$ relatív mértékben tér el, azaz J1744-nél $1{,}3\times10^{-13}$-val (a korlát $7{,}6\times10^{-6}$-szorosa), B1937-nél $8{,}6\times10^{-13}$-val; az O($\Omega^2$) TAL-indukált rész $6{,}4\times10^{-5}$-val. Az ítéletekhez ezért a durva rács eredményeit használjuk. A finomabb g4 rácshoz képest (SLy 1,4 és T2 1,6; keverék $a/b=227$, 1000; galileon $\rho_V=10^3$, $3\times10^4$; -- pár) $\Delta^{\rm TI}_4$ eltérése legfeljebb $--$ relatív, azaz a J1744-korlát $--$-szorosa és a B1937-korláté $--$-szorosa.
+
+\textbf{Az átvitel ellenőrzései.} Az átvitt O($\Omega^2$) TAL-indukált rész, $4(B_2-B_2^{\rm ae})/I$, mind a 504 csillag/modell páron visszaadja a rescue értékeket: medián eltérés $1{,}6\times10^{-5}$, legnagyobb $3{,}2\times10^{-3}$. Az admixtúra $a/b=10^{-12}$-nél $B_2$-ben $1{,}1\times10^{-11}$-on, $k_4$-ben $5{,}0\times10^{-12}$-on belül egyezik a TAL-lal (durva rács). A galileon $\rho_V=10^{30}$\,g/cm$^3$-nél $B_2$-ben $7{,}4\times10^{-4}$-on, $k_4$-ben $2{,}6\times10^{-4}$-on belül egyezik a TAL-lal (durva rács; FEM a Green-függvényes megoldással szemben).
+
+\textbf{Eredmény rácspontonként} (mind a 36 csillag: a 24 csillag, valamint 1,46 és 1,492\,$M_\odot$ 6 EOS-szal). A legrosszabb csillag; arányok az egyes pulzárok saját korlátjához; az éter alsó szintjének bizonytalansága az ítéletben benne van. A két kombinált oszlop feltételes (Shao és mtsai 2013 feltevései, \ref{sec:verdicts}.~alszakasz); az utolsó $\Delta^{\rm ae}_4$ nélkül számol (érzékenységi oszlop).
+\begin{longtable}{p{2.6cm}p{1.6cm}p{1.6cm}p{1.7cm}p{1.7cm}p{2.0cm}p{2.0cm}}\toprule
+rácspont & O($\Omega^2$) legrosszabb & $\Delta_{\rm rot}$ J1744-nél & csak J1744 & csak B1937 & kombinált (felt.) & kombinált $\Delta^{\rm ae}_4$ nélkül (felt.)\\\midrule
+admixtúra $a/b=10$ & $3{,}82\times10^{-8}$ & $-5{,}05\times10^{-10}$ & 2{,}29; bukik & 1{,}33; bukik & 11{,}3--22{,}5; bukik & 11{,}33--22{,}49; bukik\\
+admixtúra $a/b=100$ & $3{,}92\times10^{-9}$ & $-6{,}41\times10^{-11}$ & 0{,}23; átmegy & 0{,}14; átmegy & 1{,}0--2{,}3; bukik & 1{,}05--2{,}30; bukik\\
+admixtúra $a/b=227$ & $1{,}68\times10^{-9}$ & $-2{,}87\times10^{-11}$ & 0{,}10; átmegy & 0{,}06; átmegy & 0{,}4--1{,}0; eldöntetlen & 0{,}42--0{,}98; eldöntetlen\\
+admixtúra $a/b=500$ & $7{,}15\times10^{-10}$ & $-1{,}34\times10^{-11}$ & 0{,}04; átmegy & 0{,}02; átmegy & 0{,}1--0{,}4; átmegy & 0{,}15--0{,}42; átmegy\\
+admixtúra $a/b=1000$ & $3{,}15\times10^{-10}$ & $-7{,}06\times10^{-12}$ & 0{,}02; átmegy & 0{,}01; átmegy & 0{,}0--0{,}2; átmegy & 0{,}03--0{,}18; átmegy\\
+admixtúra $a/b=3000$ & $6{,}47\times10^{-11}$ & $-7{,}49\times10^{-13}$ & 0{,}00; átmegy & 0{,}00; átmegy & 0{,}0--0{,}0; átmegy & 0{,}00--0{,}04; átmegy\\
+admixtúra $a/b=10^4$ & $1{,}14\times10^{-10}$ & $-4{,}44\times10^{-13}$ & 0{,}01; átmegy & 0{,}00; átmegy & 0{,}0--0{,}1; átmegy & 0{,}03--0{,}07; átmegy\\
+galileon $\rho_V=35$ & $6{,}70\times10^{-11}$ & $-9{,}14\times10^{-13}$ & 0{,}00; átmegy & 0{,}00; átmegy & 0{,}0--0{,}0; átmegy & 0{,}00--0{,}04; átmegy\\
+galileon $\rho_V=100$ & $9{,}89\times10^{-11}$ & $-5{,}03\times10^{-12}$ & 0{,}01; átmegy & 0{,}00; átmegy & 0{,}0--0{,}0; átmegy & 0{,}00--0{,}05; átmegy\\
+galileon $\rho_V=10^3$ & $3{,}03\times10^{-10}$ & $-9{,}77\times10^{-12}$ & 0{,}02; átmegy & 0{,}01; átmegy & 0{,}0--0{,}2; átmegy & 0{,}03--0{,}17; átmegy\\
+galileon $\rho_V=10^4$ & $7{,}40\times10^{-10}$ & $-1{,}99\times10^{-11}$ & 0{,}04; átmegy & 0{,}02; átmegy & 0{,}2--0{,}4; átmegy & 0{,}16--0{,}41; átmegy\\
+galileon $\rho_V=2\times10^4$ & $9{,}51\times10^{-10}$ & $-2{,}48\times10^{-11}$ & 0{,}06; átmegy & 0{,}03; átmegy & 0{,}2--0{,}5; átmegy & 0{,}23--0{,}53; átmegy\\
+galileon $\rho_V=3\times10^4$ & $1{,}10\times10^{-9}$ & $-2{,}83\times10^{-11}$ & 0{,}07; átmegy & 0{,}03; átmegy & 0{,}3--0{,}6; átmegy & 0{,}27--0{,}62; átmegy\\
+galileon $\rho_V=10^5$ & $1{,}67\times10^{-9}$ & $-4{,}17\times10^{-11}$ & 0{,}10; átmegy & 0{,}05; átmegy & 0{,}4--0{,}9; átmegy & 0{,}45--0{,}94; átmegy\\
+\bottomrule\end{longtable}
+\textbf{Mely O($\Omega^2$)-es átmenő tartományok maradnak meg.} Pulzáronként: a 14 pontból 13 mind a 36 csillagon átmegy mindkét egy-pulzáros teszten (legrosszabb: a J1744-korlát 0{,}23-szerese, a B1937-korlát 0{,}14-szerese); az admixtúra $a/b=10$ már O($\Omega^2$)-ben mindkettőn bukik (J1744 36-ból 36, B1937 36-ból 31 csillagon). Kombinálva, a Shao és mtsai 2013 feltevéseitől függően: 11 ponton átmegy (admixtúra $a/b=500$, admixtúra $a/b=1000$, admixtúra $a/b=3000$, admixtúra $a/b=10^4$, galileon $\rho_V=35$, galileon $\rho_V=100$, galileon $\rho_V=10^3$, galileon $\rho_V=10^4$, galileon $\rho_V=2\times10^4$, galileon $\rho_V=3\times10^4$, galileon $\rho_V=10^5$), 1 ponton eldöntetlen (admixtúra $a/b=227$), 2 ponton bukik (admixtúra $a/b=10$, admixtúra $a/b=100$). A $\Delta^{\rm ae}_4$ nélküli oszlop ugyanezeket a státuszokat adja, így a kombinált ítéletek már nem függenek a tisztán éter tagtól. A rescue vizsgálat O($\Omega^2$)-es átmenő tartományai ($a/b\ge500$; $\rho_V=35$--$2\times10^4$\,g/cm$^3$) tehát O($\Omega^4$)-ben is megmaradnak, egyenként és kombinálva is; ezen felül $\rho_V=3\times10^4$ és $10^5$\,g/cm$^3$ is átmegy.
+
+\textbf{Hol romlik el a sorfejtés.} A rescue rácson sehol: B1937-re minden csillagon $|k_4^{\rm TI}\Omega^2|\le0{,}170$, és $\Delta^{\rm TI}_4$ legfeljebb $9{,}40\times10^{-10}$ J1744-nél és $6{,}43\times10^{-9}$ B1937-nél. A tisztán éter tagot így nem lehet tesztelni: O($\Omega^2$)-es részét $c_{14}$ elnyomja, ezért az O($\Omega^4$) tagja a vezető.
+\begin{center}\includegraphics[width=0.95\textwidth]{../figures/hu/fig9_item1_rescue.png}\end{center}
+\subsection{Zérusfelület, minimax pont és az $a_3$-spektrum}\label{sec:zsmm}
+\textbf{Csatolások.} Az éter-szken stabil zérusfelülete (csillagonkénti $\hat\alpha_2^{(2)}$-gyökök $c_1=3{,}6\times10^{-6}$-nál, 24 csillag) és a $c_{14}=1{,}2999\times10^{-6}$ minimax pont (24 csillag), \texttt{o4\_route3.py}-val, g3 rácson, bekapcsolt TAL-lal.
+
+\textbf{Zérusfelület.} $\hat\alpha_2^{(2)}$ $-2{,}92\times10^{-8}$ és $3{,}21\times10^{-8}$ között; mivel $\hat\alpha_2^{(2)}$ majdnem nullára van hangolva, $|k_4\Omega^2|$ B1937-nél $4{,}0$ és $7{,}1\times10^{2}$, J1744-nél $5{,}8\times10^{-1}$ és $1{,}0\times10^{2}$ között van. A sorfejtés J1744-re 24 csillagból 0-en, B1937-re 0-en megbízható; ahol nem az, ott nincs ítélet. Egyik pulzárnál sincs megbízható csillag, így itt nincs O($\Omega^4$)-ítélet. O($\Omega^2$)-ben 24 csillagból 3 a J1744-korlát fölött van (legnagyobb $|\hat\alpha_2^{(2)}|=3{,}213\times10^{-8}$): a gyököket a szken kódja adta, és ebben a kódban nem adnak pontosan nullát. Az O($\Omega^4$) tag egymagában a J1744-korlát 2{,}94-szeresét és a B1937-korlát 12{,}63-szeresét éri el: az O($\Omega^2$)-kiejtés nem öröklődik O($\Omega^4$)-re, így a zérusfelületről csak a következő renddel vagy sorfejtés nélküli megoldással lehet állítást tenni.
+
+\textbf{Minimax pont.} $\hat\alpha_2^{(2)}$ $-2{,}53\times10^{-7}$ és $2{,}29\times10^{-7}$ között; $|k_4\Omega^2|$ B1937-nél $7{,}2\times10^{-1}$ és $2{,}1\times10^{1}$, J1744-nél $1{,}1\times10^{-1}$ és $3{,}1$ között. J1744-re 24 csillagból 17-en, B1937-re 0-en megbízható. Mind a 17 csillagon, ahol a sorfejtés J1744-nél érvényes, az összeg meghaladja a J1744-korlátot (3{,}79--17{,}92-szoros): ez a pont ott, ahol ítélet adható, már a J1744-teszten egyedül is elbukik. Már O($\Omega^2$)-ben 24 csillagból 20 túllépi a J1744-korlátot; a legnagyobb $|\hat\alpha_2^{(2)}|=2{,}526\times10^{-7}$ egyezik a szken minimax értékével ($2{,}488\times10^{-7}$).
+
+\textbf{Az $a_3$-spektrum az EOS-sorozatok mentén} (\texttt{o4\_resonance.py} \texttt{o4\_route3.py}-val, 22 csillag 6 EOS-on, ebből 4 T1-en): a skálázott $a_3$-operátor legkisebb $|\lambda|$-ja $2{,}59\times10^{-6}$ és $2{,}31\times10^{-5}$ között van. Minden csillagon minden sajátérték azonos előjelű (definit operátor: yes), és a domináns módusnak nincs radiális csomója $a_{31}$-ben és $a_{33}$-ban (yes), így a sorozatok mentén egyik sajátérték sem halad át nullán, rezonancia nincs. Hitelességi megjegyzés: a H4 1.27 csillagon (4 csatolási változat) a legkisebb $|\lambda|=5{,}01\times10^{-7}$, kb. 40-szer kisebb, mint a többi sorozat szomszédos értékei, miközben $k_4$ sima a H4 1.25, 1.27, 1.29 pontokon ($-1142{,}8$, $-1146{,}1$, $-1148{,}8$~km$^2$); a majdnem lágy módus a megfigyelhetőben nem jelenik meg, eredete ebben a körben nincs megmagyarázva.
+\subsection{Az ítéletek változása az r2-höz képest}\label{sec:vchange}
+Az r2 a \texttt{o4\_route2.py}-t és a közölt egy-pulzáros korlátokat használta: $1{,}5\times10^{-8}$ (J1744) és $2{,}5\times10^{-8}$ (B1937); az r3 a \texttt{o4\_route3.py}-t és a Monte Carlo újraimplementálás 95\,\%-os korlátait: $1{,}64\times10^{-8}$ és $2{,}61\times10^{-8}$ (\ref{sec:verdicts}.~alszakasz). Zárójelben: az r3 arány az r2 korláthoz, ez választja szét a kód és a korlát hatását. A 36 csillag legrosszabbika; szkript: \texttt{item1\_verdict\_changes\_r3.py}, fájl: \texttt{results/verdict\_changes\_r3.json}.
+\begin{longtable}{p{2.6cm}p{1.6cm}p{2.3cm}p{1.6cm}p{1.6cm}p{2.4cm}}\toprule
+rácspont & J1744 r2 & J1744 r3 (r2 korláttal) & B1937 r2 & B1937 r3 & kombinált r2 $\to$ r3\\\midrule
+admixtúra $a/b=10$ & 2{,}62; bukik & 2{,}29; bukik (2{,}50) & 1{,}83; bukik & 1{,}33; bukik & bukik $\to$ bukik\\
+admixtúra $a/b=100$ & 0{,}39; átmegy & 0{,}23; átmegy (0{,}26) & 0{,}67; átmegy & 0{,}14; átmegy & bukik $\to$ bukik\\
+admixtúra $a/b=227$ & 0{,}24; átmegy & 0{,}10; átmegy (0{,}11) & 0{,}59; átmegy & 0{,}06; átmegy & bukik $\to$ eldöntetlen\\
+admixtúra $a/b=500$ & 0{,}18; átmegy & 0{,}04; átmegy (0{,}05) & 0{,}56; átmegy & 0{,}02; átmegy & bukik $\to$ átmegy\\
+admixtúra $a/b=1000$ & 0{,}15; átmegy & 0{,}02; átmegy (0{,}02) & 0{,}54; átmegy & 0{,}01; átmegy & bukik $\to$ átmegy\\
+admixtúra $a/b=3000$ & 0{,}13; átmegy & 0{,}00; átmegy (0{,}00) & 0{,}53; átmegy & 0{,}00; átmegy & bukik $\to$ átmegy\\
+admixtúra $a/b=10^4$ & 0{,}13; átmegy & 0{,}01; átmegy (0{,}01) & 0{,}53; átmegy & 0{,}00; átmegy & bukik $\to$ átmegy\\
+galileon $\rho_V=35$ & 0{,}13; átmegy & 0{,}00; átmegy (0{,}00) & 0{,}53; átmegy & 0{,}00; átmegy & bukik $\to$ átmegy\\
+galileon $\rho_V=100$ & 0{,}13; átmegy & 0{,}01; átmegy (0{,}01) & 0{,}53; átmegy & 0{,}00; átmegy & bukik $\to$ átmegy\\
+galileon $\rho_V=10^3$ & 0{,}15; átmegy & 0{,}02; átmegy (0{,}02) & 0{,}54; átmegy & 0{,}01; átmegy & bukik $\to$ átmegy\\
+galileon $\rho_V=10^4$ & 0{,}17; átmegy & 0{,}04; átmegy (0{,}05) & 0{,}55; átmegy & 0{,}02; átmegy & bukik $\to$ átmegy\\
+galileon $\rho_V=2\times10^4$ & 0{,}19; átmegy & 0{,}06; átmegy (0{,}06) & 0{,}56; átmegy & 0{,}03; átmegy & bukik $\to$ átmegy\\
+galileon $\rho_V=3\times10^4$ & 0{,}20; átmegy & 0{,}07; átmegy (0{,}07) & 0{,}57; átmegy & 0{,}03; átmegy & bukik $\to$ átmegy\\
+galileon $\rho_V=10^5$ & 0{,}23; átmegy & 0{,}10; átmegy (0{,}11) & 0{,}58; átmegy & 0{,}05; átmegy & bukik $\to$ átmegy\\
+\bottomrule\end{longtable}
+\textbf{Változások.} 12 státuszváltozás: 0 az egy-pulzáros tesztekben, 12 a kombinált tesztben (admixtúra 227 (bukik $\to$ eldöntetlen), admixtúra 500 (bukik $\to$ átmegy), admixtúra 1000 (bukik $\to$ átmegy), admixtúra 3000 (bukik $\to$ átmegy), admixtúra 10000 (bukik $\to$ átmegy), gal 35 (bukik $\to$ átmegy), gal 100 (bukik $\to$ átmegy), gal 1000 (bukik $\to$ átmegy), gal 10000 (bukik $\to$ átmegy), gal 20000 (bukik $\to$ átmegy), gal 30000 (bukik $\to$ átmegy), gal 100000 (bukik $\to$ átmegy)), 0 a $\Delta^{\rm ae}_4$ nélküli kombinált tesztben. Az egy-pulzáros arányok csökkennek, leginkább B1937-nél, mert ott az r2 tisztán éter tagja uralta $\Delta_{\rm rot}$-ot.
+
+\textbf{Műtermékek voltak-e az r2 kombinált bukásai?} Igen, azokon a pontokon, amelyek most átmennek. Az r2-ben minden pont csak a régi kód tisztán éter O($\Omega^4$) tagja miatt bukott a kombinált teszten; az r2 e tag nélküli oszlopa már az r3 státuszait adta. A javított, kb. százszor kisebb és ellentétes előjelű taggal a kombinált státuszok vele és nélküle azonosak. Az admixtúra $a/b=100$ mindkét változatban bukik; $a/b=227$ az r3-ban eldöntetlen (r2: a régi taggal bukott, nélküle eldöntetlen volt). Mindkettőt az O($\Omega^2$) rész szabja meg, nem a tisztán éter tag.
+
+\textbf{Benchmarkok.} Új benchmark, arány az egyes pulzárok korlátjához: J1744 50--68 (r2) $\to$ 45--63 (r3), B1937 23--38 $\to$ 22--36; kombinálva (feltételes) 408--606 $\to$ 402--606. Mindkét változatban kizárt, már O($\Omega^2$)-ben.
+\section{2. tétel: a csak-éter $\hat\alpha_2$ előjele az új benchmarkon}
+\textbf{Módszer.} A független kódot $c_1=5\times10^{-6}$ és $c_3=-5\times10^{-6}$ ($c_{13}=0$), valamint $c_4=c_{14}-c_1$ mellett futtattuk; a csatolás-szkenben $c_2=4\times10^{-6}$ (SLy $1{,}4\,M_\odot$, alaprács). Eredmények (koordináta-parametrizálás):
+\begin{itemize}
+\item $c_{14}=-5\times10^{-10}$: $+1{,}946\times10^{-10}$
+\item $c_{14}=0$: $+1{,}28\times10^{-12}$
+\item $c_{14}=5\times10^{-10}$: $-1{,}921\times10^{-10}$
+\item $c_{14}=10^{-9}$: $-3{,}854\times10^{-10}$
+\item $c_{14}=2\times10^{-9}$: $-7{,}720\times10^{-10}$
+\end{itemize}
+
+\textbf{Eredmény.} Az illesztés: $a_1=-0{,}38666$, $a_0=1{,}28\times10^{-12}$ (a benchmark-érték 0,7\,\%-a). $c_{14}=0$-nál az érték $+1{,}41\times10^{-12}$ ($c_2=10^{-5}$), $+5{,}0\times10^{-12}$ (H4 1,2) és $+8{,}9\times10^{-13}$ (APR4 2,0). A csak-éter járulék tehát arányos $c_{14}$-gyel, és a benchmarkon negatív.
+
+\textbf{Rácsfinomítás (SLy 1,4).}
+\begin{itemize}
+\item A validálás rácslétráján az érték $-1{,}917$ és $-1{,}929\times10^{-10}$ között maradt.
+\item A finom rácson ($n_\theta=32$, $n_\phi=16$, panelenként 16 radiális csomópont, $r_{\rm out}=400R$) $-1{,}937\times10^{-10}$.
+\item H4 1,2: $-2{,}077\times10^{-10}$.
+\item A v3 kód EOS-hoz illesztett panelekkel is pozitív marad (SLy 1,4: $+3{,}13\times10^{-10}$).
+\end{itemize}
+
+\textbf{Összevetés a rescue vizsgálattal.} Annak padlóvizsgálata ugyanilyen előjelű, a rácslétrán $-1{,}79$-től (g3) $-1{,}14\times10^{-10}$-ig (g7) változik, vagyis nem konvergált.
+
+\begin{center}\includegraphics[width=0.55\textwidth]{../figures/hu/fig2_item2_aether_only.png}\end{center}
+
+\section{3. tétel: a v3 és a független kód közti 0,1--0,4\,\%-os eltérés oka}
+\textbf{Vizsgálat.} A v3 kódot munkamásolatból újrafuttattuk úgy, hogy panelhatárok kerültek azokhoz a sugarakhoz, ahol a nyomás EOS-darabhatárt lép át (ott $\mathrm{d}\varepsilon/\mathrm{d}p$ ugrik).
+
+\textbf{Hatás a 48 esetre.} A független eredményhez képest:
+\begin{itemize}
+\item legnagyobb $|\Delta|$: $0{,}388\,\%\to0{,}196\,\%$;
+\item rms: $0{,}130\,\%\to0{,}074\,\%$;
+\item legnagyobb $|\Delta b_{\rm tal}|$: $0{,}350\,\%\to0{,}171\,\%$;
+\item SLy 1,4 új: $-0{,}187\,\%\to-0{,}003\,\%$;
+\item APR4 1,4 új: $+0{,}388\,\%\to+0{,}136\,\%$.
+\end{itemize}
+
+\textbf{Kizárva (APR4 1,4 új):}
+\begin{itemize}
+\item finomabb v3 kvadratúra: $-0{,}008\,\%$;
+\item felezett Richardson-lépés: $-0{,}0003\,\%$;
+\item a független kód finomítása: radiálisan $+0{,}011\,\%$, szögben $0{,}000\,\%$.
+\end{itemize}
+
+\textbf{Megmaradó eltérés.} A maradék különbség (APR4 1,4: $+0{,}13\,\%$; MPA1 1,4: $-0{,}13\,\%$; T1 1,2: $+0{,}20\,\%$, a finomított független értékhez $+0{,}11\,\%$) determinisztikus. $b_{\rm tal}$-ban ül ($+0{,}100$, $-0{,}171$, $-0{,}068$, $+0{,}060$ és $0{,}000\,\%$ az APR4, MPA1, SLy, H4 1,6 és T2 1,2 esetre) és $c_{\rm aether}$-ben ($+0{,}02$ és $+0{,}08\,\%$ között). Az okát a következő alszakasz mutatja meg.
+
+\begin{center}\includegraphics[width=0.75\textwidth]{../figures/hu/fig1_item3_residual.png}\end{center}
+\subsection{Maradék: a legbelső csomópont tesztje}
+A publikált v3 kódot munkapéldányból újrafuttattuk, a v3 mappában semmi nem változott. TOV-kezdősugara $10^{-3}$\,km (publikált) és $10^{-4}$\,km volt. E csomag kódja $r_0=10^{-4}$ és $10^{-3}$\,km mellett futott. Az összegek:
+\begin{longtable}{lrrrrrr}\toprule
+csillag & v3, $10^{-3}$ & v3, $10^{-4}$ & e kód & v3 változás & e/v3$_{10^{-3}}$ & e/v3$_{10^{-4}}$\\\midrule
+APR4 1.4 & $9{,}73172\times10^{-7}$ & $9{,}71769\times10^{-7}$ & $9{,}71852\times10^{-7}$ & -0{,}144\,\% & -0{,}136\,\% & +0{,}009\,\%\\
+H4 1.6 & $9{,}38207\times10^{-7}$ & $9{,}38535\times10^{-7}$ & $9{,}37143\times10^{-7}$ & +0{,}035\,\% & -0{,}113\,\% & -0{,}148\,\%\\
+MPA1 1.4 & $9{,}19431\times10^{-7}$ & $9{,}22628\times10^{-7}$ & $9{,}20397\times10^{-7}$ & +0{,}348\,\% & +0{,}105\,\% & -0{,}242\,\%\\
+SLy 1.4 & $9{,}53520\times10^{-7}$ & $9{,}54849\times10^{-7}$ & $9{,}53551\times10^{-7}$ & +0{,}139\,\% & +0{,}003\,\% & -0{,}136\,\%\\
+T2 1.2 & $8{,}28977\times10^{-7}$ & $8{,}29806\times10^{-7}$ & $8{,}28449\times10^{-7}$ & +0{,}100\,\% & -0{,}064\,\% & -0{,}164\,\%\\
+\bottomrule\end{longtable}
+E kód nem függ a kezdősugártól (APR4: $-6\times10^{-9}\,\%$). A v3 összegei $-0{,}14$ és $+0{,}35\,\%$ között, nem monoton módon mozognak, ha csak a kezdősugár változik; $10^{-2}$\,km-rel a v3 NaN-t ad. A $\le0{,}2\,\%$-os maradék tehát akkora, mint a v3 saját legbelső-csomópont érzékenysége, nem fizikai különbség. A két kód másképp bontja az eredményt $b_{\rm tal}$-ra és az éter $c$-tagjára, ezért csak az összegeket vetjük össze.
+
+\section{4. tétel: Foster (2007) és Yagi és mtsai (2014) reprodukciója}
+\textbf{Módszer.} Az érzékenység $s=\sigma/(1+\sigma)$, ahol $\sigma=2L_{w^2}/M$ (csillag-rendszer, TAL nélküli dipólprofil, a csatolásokban első rend).
+
+\textbf{Összevetési képlet.} $s_{\rm wf}=(\alpha_1-\tfrac23\alpha_2)\Omega/M$ (Foster (70); Yagi (184)).
+
+\textbf{Yagi 3. ábra beállítás.} $c_\pm=10^{-4}$, $\alpha_1=10^{-4}$, $\alpha_2=4\times10^{-7}$:
+\begin{itemize}
+\item APR4: $s/s_{\rm wf}=1{,}134$--$1{,}210$ ($0{,}13\le C\le0{,}29$);
+\item SLy: 1,128--1,204;
+\item az eltérés 11,8--17,4\,\% ($s$-hez), illetve 13,4--21,0\,\% ($s_{\rm wf}$-hez).
+\end{itemize}
+A cikk szerint \textquotedblleft roughly 15--30\,\%''. Átfedés a tartomány alsó részével; a 30\,\% nem jön ki. Az ábra értékeit nem digitalizáltuk.
+
+\textbf{Gyenge-tér határ: az eltérés oka.} Nem konvenciókülönbség:
+\begin{itemize}
+\item $\Gamma=2$ politrópon ($C\to0$) az $s/s_{\rm wf}$ arány mindhárom csatoláskészletre 1-hez tart. Ez egyszerre teszteli $s$ normálását, a PPN $\alpha_1,\alpha_2$-t és $c_{14}$ használatát.
+\item A sorfejtés paramétere a kötési energia, $|\Omega|/M$, nem $C$. A neutroncsillag-sorozat legkönnyebb csillagainál $C=0{,}0043$ mellett is $|\Omega|/M\ge0{,}0134$, ezért adott a $C$ szerinti extrapoláció 1,0135-öt.
+\item Azonos $|\Omega|/M$ mellett a neutroncsillagok és a politróp egyeznek: általános 1,07213 és 1,07159, Yagi 1,0178 és 1,0149, TAL 0,9616 és 0,9598.
+\item A politróp tengelymetszetei (0,9958, 0,9995, 0,9967) a véges külső sugárból erednek: $C=0{,}0019$-nél az arány 0{,}99786 $r_{\rm out}=200R$-rel és 1{,}00096 $800R$-rel.
+\end{itemize}
+
+\textbf{Nem összevethető.} A 4. ábra ($c_\pm$ 1-ig) kívül esik az elsőrendű közelítésen.
+
+\begin{center}\includegraphics[width=0.58\textwidth]{../figures/hu/fig3_item4_sensitivity.png}\end{center}
+
+\section{Amit nem lehetett kiszámítani, és miért}\label{sec:open}
+\begin{itemize}
+\item \textbf{Tisztán éter $B_4$: a második javítás lezárta (\ref{sec:openB4}.~alszakasz), egy megmaradó hézaggal.} A független kóddal végzett, kikapcsolt TAL melletti keresztellenőrzésnek két kilógója van, SLy 1,4 a benchmark-csatolásokkal ($+20{,}9\,\%$) és H4 $c_1=10^{-3}$-mal ($+4{,}4\,\%$); okukat ebben a körben nem tártuk fel. A tisztán éter tag mostani nagyságánál (J1744-nél legfeljebb $9{,}98\times10^{-13}$) egy $20\,\%$-os változás egyetlen ítéletet sem mozdít el.
+\item \textbf{A TAL-csatolt O($\Omega^4$) válasz független megerősítése.} A független kód a tisztán éter részt fedi le; a TAL-csatolt $B_4$-nek (a $\Delta^{\rm TI}_4$ rescue tag, J1744-nél legfeljebb $9{,}40\times10^{-10}$, B1937-nél $6{,}43\times10^{-9}$) nincs második kódja. Csak belső ellenőrzése van: a stacionaritás, az átviteli és a rácstesztek (\ref{sec:rescue4}.~alszakasz).
+
+\item \textbf{Galileon távoli zóna.} $200R$-en túl a galileon-futásokban a metrika forgási korrekcióit és az étermezőket nullának vesszük; nagyságuk ott $(R/r)^3$ szerint csökken.
+\item \textbf{O($\Omega^6$).} Nincs kiszámítva; a benchmark- és rescue-csillagokon $|k_4\Omega^2|$ kicsi marad, így az egy-pulzáros tesztekhez nem kell.
+\item \textbf{Benhar és mtsai (2005) és Yagi és mtsai (2014) (53) egyenlete.} Lásd a \ref{sec:gr}.~szakaszt.
+\item \textbf{Éter-szken pont, $c_1=10^{-2}$ (H4 1,4).} Itt $\hat\alpha_2^{(2)}=-8{,}780\times10^{-7}$, a szken-kódban $-1{,}120\times10^{-8}$; az O($\Omega^2$)-es eltérést ebben a körben nem tártuk fel. $|k_4\Omega^2|=0{,}27$ B1937-nél és $0{,}039$ J1744-nél.
+\end{itemize}
+
+\section{Hitelesség}
+\textbf{Reprodukálhatóság.} Minden szkriptnek van \texttt{--check} módja, a \texttt{run\_all.py} mind a 21 ellenőrzést lefuttatja; a referenciák ennek a körnek az eredményeiből készültek. A termelési futások a \texttt{run\_all.py --full} listájában vannak, a naplók a \texttt{logs/} mappában.
+
+\textbf{A közelítések kontrollja.}
+\begin{itemize}
+\item Első rend a csatolásokban.
+\item O($\Omega^4$), a $|k_4\Omega^2|\le0{,}3$ megbízhatósági feltétellel; ahol nem áll fenn, nincs ítélet.
+\item A rescue rács a durva rácson, a g3-mal ellenőrizve (\ref{sec:rescue4}.~alszakasz).
+\end{itemize}
+
+\textbf{Feltételes állítások.} A benchmark kizárása O($\Omega^2$)-n nyugszik, és mindkét pulzárra külön is fennáll. Az O($\Omega^4$) számok a \texttt{o4\_route3.py}-ból jönnek, amelynek tisztán éter része átmegy a nullpróbán, és 10 esetből 8-ban egyezik a független kóddal; a TAL-csatolt résznek csak belső ellenőrzése van. Minden kombinált ítélet a Shao és mtsai 2013 feltevéseitől (\ref{sec:verdicts}.~alszakasz) és attól függ, hogy a két pulzár tömege és EOS-a azonos. Az egy-pulzáros korlátok a Monte Carlo újraimplementálás 95\,\%-os korlátai ($1{,}64\times10^{-8}$, $2{,}61\times10^{-8}$); a közölt értékekkel ($1{,}5\times10^{-8}$, $2{,}5\times10^{-8}$) az arányok 9, illetve 4\,\%-kal nagyobbak (\ref{sec:vchange}.~alszakasz).
+
+\section*{Hivatkozások}
+\begin{itemize}
+\item B.\,Z.\ Foster, Strong field effects on binary systems in Einstein--aether theory, Phys.\ Rev.\ D 76, 084033 (2007), arXiv:0706.0704.
+\item K.\ Yagi, D.\ Blas, E.\ Barausse, N.\ Yunes, Constraints on Einstein-Æther theory and Hořava gravity from binary pulsar observations, Phys.\ Rev.\ D 89, 084067 (2014), arXiv:1311.7144.
+\item K.\ Yagi, K.\ Kyutoku, G.\ Pappas, N.\ Yunes, T.\,A.\ Apostolatos, Effective no-hair relations for neutron stars and quark stars: relativistic results, arXiv:1403.6243 (2014).
+\item O.\ Benhar, V.\ Ferrari, L.\ Gualtieri, S.\ Marassi, Perturbative approach to the structure of rapidly rotating neutron stars, arXiv:gr-qc/0504068 (2005).
+\item E.\ Berti, F.\ White, A.\ Maniopoulou, M.\ Bruni, Rotating neutron stars: an invariant comparison of approximate and numerical spacetime models, Mon.\ Not.\ R.\ Astron.\ Soc.\ 358, 923 (2005), arXiv:gr-qc/0405146.
+\item J.\,B.\ Hartle, Slowly rotating relativistic stars I, Astrophys.\ J.\ 150, 1005 (1967).
+\item K.\ Yagi, N.\ Yunes, I-Love-Q, Science 341, 365 (2013), arXiv:1303.1528.
+\item L.\ Shao, R.\,N.\ Caballero, M.\ Kramer, N.\ Wex, D.\,J.\ Champion, A.\ Jessner, A new limit on local Lorentz invariance violation of gravity from solitary pulsars, Class.\ Quantum Grav.\ 30, 165019 (2013), arXiv:1307.2552.
+\item Szabolcsi D., TAL neutroncsillag $\sigma'$ csomag v3, Zenodo, DOI 10.5281/zenodo.25229897.
+\end{itemize}
+\vfill
+{\small © 2026 Szabolcsi Dávid (ORCID: 0009-0005-6300-074X) · Licenc: CC BY-NC 4.0 International — Kereskedelmi hasznosítás kizárólag a szerző engedélyével.}
+\end{document}

@@ -1,0 +1,23 @@
+INPUT SOURCES / BEMENETI FORRÁSOK - read-only copies / csak olvasott másolatok
+
+9901a6dea4a6b2fa898fe59cf817a1364911f9f35f1b850fd0effd66fef349cf  inputs/rescue/floor_refine.json
+    original sha256 9901a6dea4a6b2fa898fe59cf817a1364911f9f35f1b850fd0effd66fef349cf  from /workspace/tal_rescue_route2_2026-12-15/results/floor_refine.json
+610c69fd9606b6ff9a93cdf0cda480841d5598f006bc91abe3f77488f1bb39fe  inputs/rescue/pulsar_mass.json
+    original sha256 610c69fd9606b6ff9a93cdf0cda480841d5598f006bc91abe3f77488f1bb39fe  from /workspace/tal_rescue_route2_2026-12-15/results/pulsar_mass.json
+f56bc8df6b04fa8f4d95bbb47d1f91b5754ab2a60826d14837cabc85647226cf  inputs/rescue/pulsar_mass_rows.jsonl
+    original sha256 f56bc8df6b04fa8f4d95bbb47d1f91b5754ab2a60826d14837cabc85647226cf  from /workspace/tal_rescue_route2_2026-12-15/results/pulsar_mass_rows.jsonl
+834b4875c6ba3f8b04a27a4d249065f3ff7e424dd270364539db02fd872da7ee  inputs/rescue/route2_ext_table.csv
+    original sha256 834b4875c6ba3f8b04a27a4d249065f3ff7e424dd270364539db02fd872da7ee  from /workspace/tal_rescue_route2_2026-12-15/results/route2_ext_table.csv
+776ccdb2f981a0cc85087616de27b8fbf0c5a6917506ce0daf0ebcc21c358b1c  inputs/v3/inputs/code/eosfam.py
+dc80ada22d6b32dafdec0c1ea746cdff7420419f9e6df60e229955dd51adf10a  inputs/v3/inputs/data/raw/eft_band_hebeler2013_from_prior_package.json
+d3ab6db7d77b276685a59d774db3e897a2d45a38087ab6f452305a28d3ecc858  inputs/v3/inputs/results/truth_eos.json
+0daa2201b5e17e6b7aab8ef67c031b7755d5fbc22b239feafc9e4ca8437382d9  inputs/v3/route2_full/r2full.json
+8278270902327c99365f0a4767a4c4ad548d6ddc22f929716b6af2021b69212f  inputs/validation/comparison_48.csv
+    original sha256 8278270902327c99365f0a4767a4c4ad548d6ddc22f929716b6af2021b69212f  from /workspace/tal_route2_validation_2026-12-15/results/comparison_48.csv
+d02be3ed0565fe329c1d2792df4e248e026be9b35f8d469f82555bf67307e78c  inputs/validation/convergence.json
+    original sha256 d02be3ed0565fe329c1d2792df4e248e026be9b35f8d469f82555bf67307e78c  from /workspace/tal_route2_validation_2026-12-15/results/convergence.json
+90f9e70fa415894ed4b0c551409517154115a535f98b34925eb76e4579dbe086  results/ind_route2_check_ref.json
+    original sha256 90f9e70fa415894ed4b0c551409517154115a535f98b34925eb76e4579dbe086  from /workspace/tal_route2_validation_2026-12-15/results/ind_route2_check_ref.json
+
+inputs/v3: EOS input copied from the v3 package (DOI 10.5281/zenodo.25229897) and its r2full.json (comparison only).
+inputs/v3: a v3 csomag EOS bemenete és r2full.json (csak összehasonlításhoz).

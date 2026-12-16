@@ -1,0 +1,18 @@
+verdict_bench_new {'label': 'TAL new benchmark (alpha2-hat_2 7.75e-7..1.05e-6)', 'n': 24, 'O2_max_abs': 1.0500981791100035e-06, 'O2_min_abs': 7.75181150829442e-07, 'B1937_max_abs': 9.430524900362826e-07, 'B1937_min_abs': 5.653760255790073e-07, 'J1744_max_abs': 1.0262940408558504e-06, 'J1744_min_abs': 7.445132116832463e-07, 'B1937_reliable_all': True, 'J1744_reliable_all': True, 'n_unreliable_B1937': 0, 'n_unreliable_J1744': 0, 'J1744_only_ratio_min': 45.39714705385648, 'J1744_only_ratio_max': 62.57890493023477, 'combined_ratio_min': 402.43957388282865, 'combined_ratio_max': 606.1524728858166}
+verdict_mm {'label': 'minimax c14 at c1 = 3.6e-6 (aether scan)', 'n': 24, 'O2_max_abs': 2.525758322422485e-07, 'O2_min_abs': 8.281480492114256e-09, 'B1937_max_abs': 5.350309022006021e-07, 'B1937_min_abs': 1.4900188249326094e-09, 'J1744_max_abs': 2.938632645043414e-07, 'J1744_min_abs': 1.3047050618553308e-08, 'B1937_reliable_all': False, 'J1744_reliable_all': False, 'n_unreliable_B1937': 24, 'n_unreliable_J1744': 7, 'J1744_only_ratio_min': 0.7955518669849577, 'J1744_only_ratio_max': 17.918491738069598, 'combined_ratio_min': 6.987695003216806, 'combined_ratio_max': 246.94391975154204}
+verdict_zs {'label': 'per-star zero-surface roots at c1 = 3.6e-6', 'n': 2, 'O2_max_abs': 5.838640122756003e-09, 'O2_min_abs': 3.957613089355124e-09, 'B1937_max_abs': 1.5965475423976069e-07, 'B1937_min_abs': 1.233046826340081e-07, 'J1744_max_abs': 2.832247230661646e-08, 'J1744_min_abs': 1.4644755828899806e-08, 'B1937_reliable_all': False, 'J1744_reliable_all': False, 'n_unreliable_B1937': 2, 'n_unreliable_J1744': 2, 'J1744_only_ratio_min': 0.8929729163963296, 'J1744_only_ratio_max': 1.7269800186961255, 'combined_ratio_min': 26.6268287798107, 'combined_ratio_max': 42.27234672628871}
+verdict_aeonly {'label': 'pure aether part, new-benchmark couplings', 'n': 24, 'O2_max_abs': 2.1114518261018228e-10, 'O2_min_abs': 1.4834942162527612e-10, 'B1937_max_abs': 2.2177571692127475e-10, 'B1937_min_abs': 1.5254611924707e-10, 'J1744_max_abs': 2.1269908449391835e-10, 'J1744_min_abs': 1.4897377056124962e-10, 'B1937_reliable_all': True, 'J1744_reliable_all': True, 'n_unreliable_B1937': 0, 'n_unreliable_J1744': 0, 'J1744_only_ratio_min': 0.009083766497637171, 'J1744_only_ratio_max': 0.012969456371580385, 'combined_ratio_min': 0.09369419532153735, 'combined_ratio_max': 0.13547712388148292}
+changes: 12
+  {'point': 'admix 227', 'test': 'combined', 'r2': 'fail', 'r3': 'undecided'}
+  {'point': 'admix 500', 'test': 'combined', 'r2': 'fail', 'r3': 'pass'}
+  {'point': 'admix 1000', 'test': 'combined', 'r2': 'fail', 'r3': 'pass'}
+  {'point': 'admix 3000', 'test': 'combined', 'r2': 'fail', 'r3': 'pass'}
+  {'point': 'admix 10000', 'test': 'combined', 'r2': 'fail', 'r3': 'pass'}
+  {'point': 'gal 35', 'test': 'combined', 'r2': 'fail', 'r3': 'pass'}
+  {'point': 'gal 100', 'test': 'combined', 'r2': 'fail', 'r3': 'pass'}
+  {'point': 'gal 1000', 'test': 'combined', 'r2': 'fail', 'r3': 'pass'}
+  {'point': 'gal 10000', 'test': 'combined', 'r2': 'fail', 'r3': 'pass'}
+  {'point': 'gal 20000', 'test': 'combined', 'r2': 'fail', 'r3': 'pass'}
+  {'point': 'gal 30000', 'test': 'combined', 'r2': 'fail', 'r3': 'pass'}
+  {'point': 'gal 100000', 'test': 'combined', 'r2': 'fail', 'r3': 'pass'}
+figures written

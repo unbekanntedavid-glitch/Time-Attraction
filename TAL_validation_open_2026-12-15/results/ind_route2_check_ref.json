@@ -1,0 +1,4 @@
+{
+ "total": 9.535147292632412e-07,
+ "note": "regression reference of the coarse check grid (nth 8, nph 8, rout 100 R, npan 6, nout 12); produced by --make-check-ref"
+}

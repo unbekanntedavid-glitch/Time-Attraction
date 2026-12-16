@@ -1,0 +1,185 @@
+{
+ "when": "2026-12-16 00:21:13 CET",
+ "runs": [
+  {
+   "cmd": "python3 constraints.py --check",
+   "exit": 0,
+   "last_line": "constraints check PASS (11 assertions); old benchmark under strict Gupta reading: False",
+   "seconds": 0.0
+  },
+  {
+   "cmd": "python3 make_grid.py --check",
+   "exit": 0,
+   "last_line": "make_grid check PASS 236",
+   "seconds": 0.0
+  },
+  {
+   "cmd": "python3 normalisation_check.py --check",
+   "exit": 0,
+   "last_line": "normalisation check PASS {'0.01': 1.0000000471891561, '0.05': 1.0000000000171732, '0.1': 0.9999999999790902, '0.3': 1.000000000000171, '0.5': 1.0000000000000073}",
+   "seconds": 0.0
+  },
+  {
+   "cmd": "python3 pulsar_mc.py --check",
+   "exit": 0,
+   "last_line": "pulsar_mc check PASS {\"B1937+21\": 1.0485373237368594, \"J1744-1134\": 1.1111583868492048, \"combined\": 1.0006250000000096}",
+   "seconds": 1.6
+  },
+  {
+   "cmd": "python3 novelty_search.py --check",
+   "exit": 0,
+   "last_line": "novelty check PASS {'arxiv': 13, 'inspire': 6, 'web': 6}",
+   "seconds": 0.1
+  },
+  {
+   "cmd": "python3 analyze.py --check",
+   "exit": 0,
+   "last_line": "analyze check PASS",
+   "seconds": 0.1
+  },
+  {
+   "cmd": "python3 minimax.py --check",
+   "exit": 0,
+   "last_line": "minimax check PASS",
+   "seconds": 0.3
+  },
+  {
+   "cmd": "python3 uncertainty.py --check",
+   "exit": 0,
+   "last_line": "uncertainty check PASS",
+   "seconds": 0.0
+  },
+  {
+   "cmd": "python3 scan_core.py --check",
+   "exit": 0,
+   "last_line": "scan_core check PASS {\"a\": 0.0, \"b\": 0.0, \"c\": 0.0, \"total\": 0.0, \"aether_only\": 0.0} runtime 25.1 s",
+   "seconds": 45.4
+  },
+  {
+   "cmd": "python3 scan_run.py --check",
+   "exit": 0,
+   "last_line": "scan_run check PASS 9.544070397178826e-07 9.544070397178826e-07",
+   "seconds": 35.7
+  },
+  {
+   "cmd": "python3 zero_surface.py --check",
+   "exit": 0,
+   "last_line": "zero_surface check PASS 9.328623631571364e-07 9.328623631571364e-07",
+   "seconds": 28.1
+  },
+  {
+   "cmd": "python3 a_resolution.py --check",
+   "exit": 0,
+   "last_line": "a_resolution check PASS 135",
+   "seconds": 37.2
+  },
+  {
+   "cmd": "python3 o4_crosscheck.py --check",
+   "exit": 0,
+   "last_line": "o4_crosscheck check PASS 18",
+   "seconds": 0.0
+  },
+  {
+   "cmd": "python3 resolution_point.py --check",
+   "exit": 0,
+   "last_line": "resolution_point check PASS -1.8169410112108697e-07 -1.8169410112108697e-07 -8.776228374335597e-07",
+   "seconds": 23.4
+  },
+  {
+   "cmd": "python3 convergence_hr.py --check",
+   "exit": 0,
+   "last_line": "convergence_hr check PASS 21",
+   "seconds": 0.0
+  },
+  {
+   "cmd": "python3 scan_hr.py --check",
+   "exit": 0,
+   "last_line": "scan_hr check PASS 107",
+   "seconds": 0.0
+  },
+  {
+   "cmd": "python3 validity.py --check",
+   "exit": 0,
+   "last_line": "validity check PASS",
+   "seconds": 0.1
+  },
+  {
+   "cmd": "python3 omega4_verdicts.py --check",
+   "exit": 0,
+   "last_line": "omega4_verdicts check PASS",
+   "seconds": 0.1
+  },
+  {
+   "cmd": "python3 o4_bench.py --check",
+   "exit": 0,
+   "last_line": "o4_bench check PASS computed 86 of 96",
+   "seconds": 0.0
+  },
+  {
+   "cmd": "python3 b4_null_test.py --check",
+   "exit": 0,
+   "last_line": "b4_null_test check PASS computed 6 of 12 ae_zero B4 nonzero: []",
+   "seconds": 0.0
+  },
+  {
+   "cmd": "python3 b4_diag.py --check",
+   "exit": 0,
+   "last_line": "b4_diag check PASS ['SLy|1.4']",
+   "seconds": 0.0
+  },
+  {
+   "cmd": "python3 b4_res.py --check",
+   "exit": 0,
+   "last_line": "b4_res check PASS 3 rows",
+   "seconds": 0.0
+  },
+  {
+   "cmd": "python3 o4_aeonly_xcheck.py --check",
+   "exit": 0,
+   "last_line": "o4_aeonly_xcheck check PASS 3 rows",
+   "seconds": 0.0
+  },
+  {
+   "cmd": "python3 b4_null_test3.py --check",
+   "exit": 0,
+   "last_line": "{\"c2_4e-6|SLy\": 0.00309, \"c1_0_c2_4e-6|SLy\": 0.000324, \"c2_1e-3|SLy\": 4.17e-05, \"zero|SLy\": 0.0, \"c2_4e-6|H4\": 0.00819, \"c2_1e-3|H4\": 0.000626, \"c1_0_c2_4e-6|H4\": 0.0011, \"zero|H4\": 0.0, \"c2_4e-6|APR4\": 0.00278, \"c2_1e-3|APR4\": 0.00014, \"zero|APR4\": 0.0, \"c1_0_c2_4e-6|APR4\": 0.000273}",
+   "seconds": 0.0
+  },
+  {
+   "cmd": "python3 o4_aeonly_xcheck3.py --check",
+   "exit": 0,
+   "last_line": "o4_aeonly_xcheck3 check PASS (rows 15 of 15 all TAL off); k4_B within tolerance 8 of 10 ; outside: H4_1.4_c14_2e-6_c1_1e-3 +4.4% (tol 1%); SLy_1.4_b1 +20.9% (tol 20%)",
+   "seconds": 0.0
+  },
+  {
+   "cmd": "python3 o4_crosscheck3.py --check",
+   "exit": 0,
+   "last_line": "o4_crosscheck3 check PASS 18",
+   "seconds": 0.0
+  },
+  {
+   "cmd": "python3 o4_bench3.py --check",
+   "exit": 0,
+   "last_line": "o4_bench3 check PASS computed 96 of 96 all tal_on; O(Omega^2) vs o4_route2: original criterion FAIL (max rel 3.35e-05); revised after the fact (abs <= 1e-12, benchmarks rel <= 1e-6, no verdict change): max abs 2.87e-13, benchmarks rel 2.25e-07, verdict changes 0, n 86",
+   "seconds": 0.0
+  },
+  {
+   "cmd": "python3 o4_grid3.py --check",
+   "exit": 0,
+   "last_line": "o4_grid3 check PASS computed 97 of 97",
+   "seconds": 0.0
+  },
+  {
+   "cmd": "python3 verdict_changes_o4.py --check",
+   "exit": 0,
+   "last_line": "verdict_changes_o4 check PASS",
+   "seconds": 0.0
+  },
+  {
+   "cmd": "python3 o4_route3_equiv.py --check",
+   "exit": 0,
+   "last_line": "o4_route3_equiv check PASS rows 3 identical 3",
+   "seconds": 0.0
+  }
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "SLy_c1=1e-2": {
+  "indicial_exponent_min": -2.0000000073639534,
+  "indicial_exponent_max": -2.0000000044883905,
+  "W_minus_Vh_structure": 4.196848666223352e-09,
+  "power_of_c_W": 0.9999999868154594,
+  "power_of_c_W1": 1.9999999934053276,
+  "power_of_c1_H2": 0.9999999978708141
+ },
+ "H4_c1=1e-3": {
+  "indicial_exponent_min": -2.000000004388231,
+  "indicial_exponent_max": -2.0000000026499656,
+  "W_minus_Vh_structure": 6.218456100323358e-09,
+  "power_of_c_W": 0.9999999805212942,
+  "power_of_c_W1": 1.999999990267944,
+  "power_of_c1_H2": 0.9999999983261029
+ }
+}

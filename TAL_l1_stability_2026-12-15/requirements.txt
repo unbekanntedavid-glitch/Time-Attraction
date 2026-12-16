@@ -1,0 +1,7 @@
+# Python 3.11 or newer (tested with Python 3.13)
+numpy>=2.0
+scipy>=1.11
+sympy>=1.12
+matplotlib>=3.8
+# also needed, read-only: the v3 package at /workspace/tal_ns_sigma_prime_2026-12-14_v3 (DOI 10.5281/zenodo.25229897)
+# and, for threshold.py parts 4 and 5 only, the aether scan scripts at /workspace/tal_aether_scan_2026-12-15/scripts
