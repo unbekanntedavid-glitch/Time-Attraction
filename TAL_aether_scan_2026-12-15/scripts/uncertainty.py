@@ -5,6 +5,7 @@ pulsar Monte Carlo, and the read-only outputs of the independent validation help
 when present.  Output results/uncertainty_budget.json and uncertainty_budget.csv.  Usage: python3 uncertainty.py [--check]
 (c) 2026 David Szabolcsi (ORCID: 0009-0005-6300-074X) - CC BY-NC 4.0 International."""
 import csv, glob, json, os, sys
+from pathlib import Path
 HERE = os.path.dirname(os.path.abspath(__file__)); TOP = os.path.dirname(HERE); RES = os.path.join(TOP, "results")
 V3 = "/workspace/tal_ns_sigma_prime_2026-12-14_v3/route2_full"; VAL = "/workspace/tal_route2_validation_2026-12-15/results"
 def build():
@@ -39,7 +40,7 @@ def build():
     gv = OV["cases"].get("grid_valid_computed", []); bn = OV["cases"].get("benchmark_new", [])
     b_n_grid = len(gv); b_fail_grid = sum(1 for x in gv if not x["B1937+21"]["valid"]); b_fail_bench = sum(1 for x in bn if not x["B1937+21"]["valid"])
     NL = [json.loads(l) for l in open(os.path.join(RES, "b4_null_test3.jsonl"))]; XC = [json.loads(l) for l in open(os.path.join(RES, "o4_aeonly_xcheck3.jsonl"))]
-    IND = {x["tag"]: x for x in json.load(open("/workspace/tal_omega4_independent_2026-12-15/results/summary_mine.json"))}
+    IND = {x["tag"]: x for x in json.load(open(Path(__file__).resolve().parent.parent / "inputs" / "summary_mine.json"))}
     fin = {}
     for x in NL:
         kk = (x["var"], x["eos"])

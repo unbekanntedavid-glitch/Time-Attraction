@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """o4_aeonly_xcheck3.py - aether-only (TAL off) comparison of the fixed O(Omega^4) code o4_route3.py with the independent code
-(/workspace/tal_omega4_independent_2026-12-15/results/summary_mine.json, read only).  Compared quantity: k4_B = B4 / B2 (km^2,
+(inputs/summary_mine.json, read only).  Compared quantity: k4_B = B4 / B2 (km^2,
 convention independent) and B2 (km^3).  Tolerances on k4_B taken from the independent check's own convergence statements
 (progress.md there): bench-1 ('new') SLy +-20 % (spread 507..760), APR4 +-40 %, H4 +-20 % (SLy value used, no own H4 study);
 bench-2 ('old') and the H4 c14 = 2e-6 points +-1 % (convergence < 1e-4 / Nth 20 change 0.05 %, M4bar effect < 1 %);
@@ -10,10 +10,11 @@ tolerance (the agreement itself is reported, not enforced).
 Usage: python3 o4_aeonly_xcheck3.py [--worker i/n] ; python3 o4_aeonly_xcheck3.py --check
 (c) 2026 David Szabolcsi (ORCID: 0009-0005-6300-074X) - CC BY-NC 4.0 International."""
 import json, math, os, sys, time, hashlib
+from pathlib import Path
 sys.dont_write_bytecode = True
 HERE = os.path.dirname(os.path.abspath(__file__)); TOP = os.path.dirname(HERE)
 OUT = os.path.join(TOP, "results", "o4_aeonly_xcheck3.jsonl"); VAL = "/workspace/tal_validation_open_2026-12-15/scripts"
-IND = "/workspace/tal_omega4_independent_2026-12-15/results/summary_mine.json"
+IND = Path(__file__).resolve().parent.parent / "inputs" / "summary_mine.json"
 B1 = (5e-6, 4e-6, -5e-6, -4.9995e-6); B2c = (5e-06, 4.001032e-06, -4.9999999995e-06, -1e-06); C2H = 2.000008000032e-06
 CASES = [("SLy_1.4_b1", "SLy", B1, 0.20), ("H4_1.4_b1", "H4", B1, 0.20), ("APR4_1.4_b1", "APR4", B1, 0.40),
          ("SLy_1.4_b2", "SLy", B2c, 0.01), ("H4_1.4_b2", "H4", B2c, 0.01), ("APR4_1.4_b2", "APR4", B2c, 0.01),

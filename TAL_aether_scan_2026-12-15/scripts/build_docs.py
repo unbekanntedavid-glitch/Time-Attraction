@@ -6,6 +6,7 @@ The .tex sources are kept in docs_src/.  Usage: python3 build_docs.py [--check]
 (c) 2026 David Szabolcsi (ORCID: 0009-0005-6300-074X) - CC BY-NC 4.0 International."""
 import json, os, re, shutil, subprocess, sys
 from collections import defaultdict
+from pathlib import Path
 HERE = os.path.dirname(os.path.abspath(__file__)); TOP = os.path.dirname(HERE); RES = os.path.join(TOP, "results")
 SRC = os.path.join(TOP, "docs_src"); WORK = os.path.join(TOP, "work", "latex")
 V3 = "/workspace/tal_ns_sigma_prime_2026-12-14_v3/route2_full"
@@ -157,7 +158,7 @@ def o4_texts(D, lg):
     hd = (r"star & case ($c_{13}=c_{14}=0$) & $B_4$, refine 1 & $B_4$, finest & refine & $B_4$ at $c_{14}=2\times10^{-9}$\\" if not HU else
           r"csillag & eset ($c_{13}=c_{14}=0$) & $B_4$, finomítás 1 & $B_4$, legfinomabb & finomítás & $B_4$ ha $c_{14}=2\times10^{-9}$\\")
     tabN = r"{\scriptsize\begin{tabular}{llllll}\hline " + hd + r"\hline " + "\n".join(rows) + r"\hline\end{tabular}}"
-    IND = {x["tag"]: x for x in json.load(open("/workspace/tal_omega4_independent_2026-12-15/results/summary_mine.json"))}
+    IND = {x["tag"]: x for x in json.load(open(Path(__file__).resolve().parent.parent / "inputs" / "summary_mine.json"))}
     xf = {}
     for x in D["X3"]:
         if x["tag"] not in xf or x["refine"] > xf[x["tag"]]["refine"]: xf[x["tag"]] = x

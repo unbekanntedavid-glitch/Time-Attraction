@@ -10,6 +10,10 @@ The ZIP inner folder is `TAL_aether_scan_2026-12-15`. No folder of that name was
 
 **Magyar.** A megfigyelésekkel megengedett Einstein-éter együtthatók pásztázása (c13 = 0; szabad c1, c14, c2), rögzített TAL skalárcsatolással, x = 3,73965680325e-6. A lassan forgó neutroncsillagok Route 2 erős terű spinprecessziós paraméterét, alpha2-kalapot számolja, és a Shao et al. 2013 magányos pulzáros korlátokkal veti össze (B1937+21, J1744-1134). A 2. kiadás a javított O(Omega^4) kódot (`scripts/o4_route3.py`) adja hozzá, és az O(Omega^4) számokat ezzel futtatja újra. A v3 kódot (DOI [10.5281/zenodo.25229897](https://doi.org/10.5281/zenodo.25229897)) csak olvassa.
 
+**Repository note.** This commit adds [`inputs/summary_mine.json`](inputs/summary_mine.json) and points `uncertainty.py`, `o4_aeonly_xcheck3.py`, `make_readme.py`, and `build_docs.py` at that file with a path relative to each script. The published Zenodo v2 archive lacked this input, and those scripts used an absolute path. The deposit ZIP is unchanged. `SHA256SUMS` lists the new file and the updated hashes of those four scripts. A corrected scan v3 will follow.
+
+**Tárolói jegyzet.** Ez a commit az [`inputs/summary_mine.json`](inputs/summary_mine.json) bemenetet adja hozzá, és az `uncertainty.py`, `o4_aeonly_xcheck3.py`, `make_readme.py` és `build_docs.py` szkripteket ehhez a fájlhoz köti, a szkripthez képest relatív úttal. A közzétett Zenodo v2 archívumból ez a bemenet hiányzott, és a szkriptek abszolút utat használtak. A letéti ZIP változatlan. A `SHA256SUMS` felsorolja az új fájlt és a négy szkript frissített kivonatát. Javított scan v3 követi.
+
 Verification / Ellenőrzés: `sha256sum -c SHA256SUMS`.
 
 Author / Szerző: David Szabolcsi / Szabolcsi Dávid (ORCID: 0009-0005-6300-074X)

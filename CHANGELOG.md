@@ -9,6 +9,7 @@ Einstein-aether parameter scan of the strong-field spin-precession parameter alp
 © 2026 Szabolcsi Dávid (ORCID: 0009-0005-6300-074X) · Licenc: CC BY-NC 4.0 International — Kereskedelmi hasznosítás kizárólag a szerző engedélyével.
 
 - Added [`TAL_aether_scan_2026-12-15/`](TAL_aether_scan_2026-12-15/): unpacked package files (English and Hungarian PDFs) and the Zenodo deposit archive `zenodo_deposit/TAL_aether_scan_2026-12-15_v2_EN_HU.zip`. `ZENODO_ACADEMIA_METADATA_EN_HU.txt` is not placed in the repository folder.
+- Follow-up: `inputs/summary_mine.json` is added, and `uncertainty.py`, `o4_aeonly_xcheck3.py`, `make_readme.py`, and `build_docs.py` read it through a path relative to each script. The published Zenodo v2 archive lacked this input. The deposit ZIP is unchanged. `SHA256SUMS` lists the new file and the updated hashes of those four scripts. A corrected scan v3 will follow. Magyar: a hiányzó bemenet és a relatív utak ebben a commitban vannak; a közzétett archívum változatlan; javított scan v3 követi.
 
 ## TAL l=1 stability, v5 — 2026-12-15
 

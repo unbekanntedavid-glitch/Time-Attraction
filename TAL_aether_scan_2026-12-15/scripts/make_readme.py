@@ -5,9 +5,10 @@ o4_bench3.jsonl, checks.json), so that no number in them is typed by hand.  Run 
 Usage: python3 make_readme.py [--check]   (--check: regenerates both texts in memory and compares them with the files)
 (c) 2026 David Szabolcsi (ORCID: 0009-0005-6300-074X) - CC BY-NC 4.0 International."""
 import hashlib, json, os, sys
+from pathlib import Path
 sys.dont_write_bytecode = True
 HERE = os.path.dirname(os.path.abspath(__file__)); TOP = os.path.dirname(HERE); RES = os.path.join(TOP, "results")
-IND = "/workspace/tal_omega4_independent_2026-12-15/results/summary_mine.json"
+IND = Path(__file__).resolve().parent.parent / "inputs" / "summary_mine.json"
 O4R2 = "/workspace/tal_validation_open_2026-12-15/scripts/o4_route2.py"
 LIC = {"EN": "\u00a9 2026 David Szabolcsi (ORCID: 0009-0005-6300-074X) \u00b7 License: CC BY-NC 4.0 International \u2014 Commercial use only with the author's permission.",
        "HU": "\u00a9 2026 Szabolcsi D\u00e1vid (ORCID: 0009-0005-6300-074X) \u00b7 Licenc: CC BY-NC 4.0 International \u2014 Kereskedelmi hasznos\u00edt\u00e1s kiz\u00e1r\u00f3lag a szerz\u0151 enged\u00e9ly\u00e9vel."}
