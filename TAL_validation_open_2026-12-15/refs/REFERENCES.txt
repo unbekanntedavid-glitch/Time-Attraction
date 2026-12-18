@@ -1,0 +1,14 @@
+REFERENCES / HIVATKOZÁSOK (only works opened and used in this study / csak a ténylegesen megnyitott és használt művek)
+
+[1] B. Z. Foster, "Strong field effects on binary systems in Einstein-aether theory", Phys. Rev. D 76, 084033 (2007), arXiv:0706.0704. Used: eqs. (6), (25), (26), (70).
+[2] K. Yagi, D. Blas, E. Barausse, N. Yunes, "Constraints on Einstein-Æther theory and Hořava gravity from binary pulsar observations", Phys. Rev. D 89, 084067 (2014), arXiv:1311.7144. Used: eqs. (184), (185), Fig. 3 text ("roughly 15-30 %"), Fig. 4 setup.
+[3] K. Yagi, K. Kyutoku, G. Pappas, N. Yunes, T. A. Apostolatos, "Effective no-hair relations for neutron stars and quark stars: relativistic results", arXiv:1403.6243 (2014). Used: Sec. I conventions (M0, chi = S1/M0^2, GH signs, barred moments), Sec. II slow-rotation ansatz, Sec. IV.D moment extraction (Ernst potential on the axis), eq. (90) and Table I fits.
+[4] O. Benhar, V. Ferrari, L. Gualtieri, S. Marassi, "Perturbative approach to the structure of rapidly rotating neutron stars", arXiv:gr-qc/0504068 (2005). Used only to decide comparability (EOS AU, APR2, L; sequences at constant baryonic mass): no convention-exact comparison possible.
+[5] E. Berti, F. White, A. Maniopoulou, M. Bruni, "Rotating neutron stars: an invariant comparison of approximate and numerical spacetime models", Mon. Not. R. Astron. Soc. 358, 923 (2005), arXiv:gr-qc/0405146. Used: Tables 1-3 (delta M*/M; trend check only, different EOS).
+[6] J. B. Hartle, "Slowly rotating relativistic stars. I. Equations of structure", Astrophys. J. 150, 1005 (1967). Used: l = 0 second-order equations for m0, p0*.
+[7] K. Yagi, N. Yunes, "I-Love-Q", Science 341, 365 (2013), arXiv:1303.1528. Used: I-Q relation (check of the background, via the 2026-12-15 validation).
+[8] L. Shao, R. N. Caballero, M. Kramer, N. Wex, D. J. Champion, A. Jessner, "A new limit on local Lorentz invariance violation of gravity from solitary pulsars", Class. Quantum Grav. 30, 165019 (2013), arXiv:1307.2552. Used: pulsar limits (combined 1.6e-9; single-pulsar values) and the Monte Carlo set-up as re-implemented in the aether-scan package (scripts/pulsar_mc_shao.py).
+[9] D. Szabolcsi, TAL neutron-star sigma' package v3, Zenodo, DOI 10.5281/zenodo.25229897 (compared, not modified).
+
+The arXiv PDFs are not redistributed in this package; they are available at https://arxiv.org/abs/<number>.
+Az arXiv PDF-eket a csomag nem tartalmazza; elérhetők: https://arxiv.org/abs/<szám>.

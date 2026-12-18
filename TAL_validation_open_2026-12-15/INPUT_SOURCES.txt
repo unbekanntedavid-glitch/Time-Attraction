@@ -1,0 +1,39 @@
+INPUT SOURCES / BEMENETI FORRÁSOK - read-only copies / csak olvasott másolatok
+
+9901a6dea4a6b2fa898fe59cf817a1364911f9f35f1b850fd0effd66fef349cf  inputs/rescue/floor_refine.json
+    original sha256 9901a6dea4a6b2fa898fe59cf817a1364911f9f35f1b850fd0effd66fef349cf  from companion rescue study (results/floor_refine.json)
+610c69fd9606b6ff9a93cdf0cda480841d5598f006bc91abe3f77488f1bb39fe  inputs/rescue/pulsar_mass.json
+    original sha256 610c69fd9606b6ff9a93cdf0cda480841d5598f006bc91abe3f77488f1bb39fe  from companion rescue study (results/pulsar_mass.json)
+f56bc8df6b04fa8f4d95bbb47d1f91b5754ab2a60826d14837cabc85647226cf  inputs/rescue/pulsar_mass_rows.jsonl
+    original sha256 f56bc8df6b04fa8f4d95bbb47d1f91b5754ab2a60826d14837cabc85647226cf  from companion rescue study (results/pulsar_mass_rows.jsonl)
+834b4875c6ba3f8b04a27a4d249065f3ff7e424dd270364539db02fd872da7ee  inputs/rescue/route2_ext_table.csv
+    original sha256 834b4875c6ba3f8b04a27a4d249065f3ff7e424dd270364539db02fd872da7ee  from companion rescue study (results/route2_ext_table.csv)
+776ccdb2f981a0cc85087616de27b8fbf0c5a6917506ce0daf0ebcc21c358b1c  inputs/v3/inputs/code/eosfam.py
+dc80ada22d6b32dafdec0c1ea746cdff7420419f9e6df60e229955dd51adf10a  inputs/v3/inputs/data/raw/eft_band_hebeler2013_from_prior_package.json
+d3ab6db7d77b276685a59d774db3e897a2d45a38087ab6f452305a28d3ecc858  inputs/v3/inputs/results/truth_eos.json
+0daa2201b5e17e6b7aab8ef67c031b7755d5fbc22b239feafc9e4ca8437382d9  inputs/v3/route2_full/r2full.json
+8278270902327c99365f0a4767a4c4ad548d6ddc22f929716b6af2021b69212f  inputs/validation/comparison_48.csv
+    original sha256 8278270902327c99365f0a4767a4c4ad548d6ddc22f929716b6af2021b69212f  from companion Route 2 validation study (results/comparison_48.csv)
+d02be3ed0565fe329c1d2792df4e248e026be9b35f8d469f82555bf67307e78c  inputs/validation/convergence.json
+    original sha256 d02be3ed0565fe329c1d2792df4e248e026be9b35f8d469f82555bf67307e78c  from companion Route 2 validation study (results/convergence.json)
+90f9e70fa415894ed4b0c551409517154115a535f98b34925eb76e4579dbe086  results/ind_route2_check_ref.json
+    original sha256 90f9e70fa415894ed4b0c551409517154115a535f98b34925eb76e4579dbe086  from companion Route 2 validation study (results/ind_route2_check_ref.json)
+
+inputs/v3: EOS input copied from the v3 package (DOI 10.5281/zenodo.25229897) and its r2full.json (comparison only).
+inputs/v3: a v3 csomag EOS bemenete és r2full.json (csak összehasonlításhoz).
+
+Bundled v3 read-only modules (r4, from DOI 10.5281/zenodo.25229897):
+ef817854394566570ee4e616f2c232a96baf576ae65da411ca92f6c2a497f4f8  inputs/v3/sigma_prime.py
+f5f9b01f0fcfd9fb47d7e1bb0aa45d179a872e116b50e0882c8e7b692ec9dad7  inputs/v3/sp_core.py
+1f13076493845465eaa32575ec126b5027cf542d507f4bba7cc16284b034b463  inputs/v3/sp_fd.py
+718b664bc6cfac2a8df84d59465a8d52a884231c5e39b0d61f5a3fad338cce00  inputs/v3/sp_weak.py
+c16649288c3f4681301d018397eee7f751f7ac787ae5a6cce0207d20c7da6685  inputs/v3/gaps_2026-12-14/stab.py
+3ca5e79ffe817633a260c59f267d7f4af497b492a4ccdae7c71faaa2cbe23dcd  inputs/v3/route2_full/r2main.py
+363e6d621c8af046012606c81f1a2381e9afcabb73a1976aefc317aeeac094f4  inputs/v3/route2_full/r2run.py
+02725bd3175c98c4fe9d09c312095db9465b3fd319d405bcda4f143e04a61fbe  inputs/v3/route2_full/ht.py
+8b38e24c4d08cc2aa19329d5ae7e9cb2e61499633c14025613a52bb4823b4e81  inputs/v3/route2_full/ht_sym.py
+8c7899595131987a14d9c4f8fbcfd766e7b031e54d774166b8d20550cb18db10  inputs/v3/route2_full/ht_sym.pkl
+74c23f3b863a843129fe4dd9d89fa188391acdb2d65b896b2865638e3cef2e3e  inputs/v3/route2_full/r2f_sym.py
+fe34e857c7f3febf5b292cfc922ba3aab0b30463cff2a96f8ca03e47d155eda0  inputs/v3/route2_full/r2f_sym_cache.pkl
+0232e00f1308a77d6944667a36366d9ee03094cdc2334f18114963cedcfaf072  inputs/v3/route2_full/scalar_boost.py
+b81cfeae5f209a511c268e64b8bf257f1305366eec35efdb0b9e8e0162ea5563  inputs/v3/route2_full/r2checks.json

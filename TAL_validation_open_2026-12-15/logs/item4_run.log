@@ -1,0 +1,45 @@
+### --eos APR4 --masses 0.15,0.2,0.3,0.5,0.7,1.0,1.4,2.0 --cp 2e-4 --cm 5e-5 --alpha1=-3e-5 --alpha2 4e-6 --tag APR4_generic
+APR4 M 0.150 C 0.0112 s  6.64076e-07 s_wf  6.02668e-07 ratio 1.1019 frac 0.0925
+APR4 M 0.200 C 0.0193 s  8.89112e-07 s_wf  7.82720e-07 ratio 1.1359 frac 0.1197
+APR4 M 0.300 C 0.0345 s  1.34144e-06 s_wf  1.11402e-06 ratio 1.2041 frac 0.1695
+APR4 M 0.500 C 0.0633 s  2.34267e-06 s_wf  1.73130e-06 ratio 1.3531 frac 0.2610
+APR4 M 0.700 C 0.0906 s  3.52488e-06 s_wf  2.30965e-06 ratio 1.5262 frac 0.3448
+APR4 M 1.000 C 0.1301 s  5.81922e-06 s_wf  3.13707e-06 ratio 1.8550 frac 0.4609
+APR4 M 1.400 C 0.1826 s  1.07666e-05 s_wf  4.23403e-06 ratio 2.5429 frac 0.6067
+APR4 M 2.000 C 0.2718 s  3.63507e-05 s_wf  6.14715e-06 ratio 5.9134 frac 0.8309
+
+### --eos APR4 --masses 0.15,0.2,0.3,0.5,0.7,1.0,1.4,2.0 --cpl=5e-6,4e-6,-5e-6,-4.9995e-6 --tag APR4_TALnewbench_aether
+APR4 M 0.150 C 0.0112 s  3.25259e-11 s_wf  3.38236e-11 ratio 0.9616 frac 0.0399
+APR4 M 0.200 C 0.0193 s  4.17716e-11 s_wf  4.39287e-11 ratio 0.9509 frac 0.0516
+APR4 M 0.300 C 0.0345 s  5.82275e-11 s_wf  6.25220e-11 ratio 0.9313 frac 0.0738
+APR4 M 0.500 C 0.0633 s  8.70095e-11 s_wf  9.71656e-11 ratio 0.8955 frac 0.1167
+APR4 M 0.700 C 0.0906 s  1.11846e-10 s_wf  1.29625e-10 ratio 0.8628 frac 0.1590
+APR4 M 1.000 C 0.1301 s  1.43893e-10 s_wf  1.76062e-10 ratio 0.8173 frac 0.2236
+APR4 M 1.400 C 0.1826 s  1.80225e-10 s_wf  2.37627e-10 ratio 0.7584 frac 0.3185
+APR4 M 2.000 C 0.2718 s  2.27492e-10 s_wf  3.44997e-10 ratio 0.6594 frac 0.5165
+
+### --eos SLy --masses 0.15,0.2,0.3,0.5,0.7,1.0,1.4,1.8,2.0 --alpha2 4e-7 --tag SLy_yagi_fig3
+SLy M 0.150 C 0.0108 s -1.83863e-06 s_wf -1.79570e-06 ratio 1.0239 frac 0.0233
+SLy M 0.200 C 0.0186 s -2.39371e-06 s_wf -2.32130e-06 ratio 1.0312 frac 0.0303
+SLy M 0.300 C 0.0332 s -3.42667e-06 s_wf -3.27974e-06 ratio 1.0448 frac 0.0429
+SLy M 0.500 C 0.0603 s -5.39815e-06 s_wf -5.04419e-06 ratio 1.0702 frac 0.0656
+SLy M 0.700 C 0.0863 s -7.35595e-06 s_wf -6.72316e-06 ratio 1.0941 frac 0.0860
+SLy M 1.000 C 0.1244 s -1.03837e-05 s_wf -9.20401e-06 ratio 1.1282 frac 0.1136
+SLy M 1.400 C 0.1766 s -1.47728e-05 s_wf -1.26285e-05 ratio 1.1698 frac 0.1452
+SLy M 1.800 C 0.2359 s -1.99898e-05 s_wf -1.66270e-05 ratio 1.2023 frac 0.1682
+SLy M 2.000 C 0.2779 s -2.36784e-05 s_wf -1.96692e-05 ratio 1.2038 frac 0.1693
+
+### --eos APR4 --masses 0.15,0.2,0.3,0.5,0.7,1.0,1.2,1.4,1.6,1.8,2.0,2.1 --alpha2 4e-7 --tag APR4_yagi_fig3
+APR4 M 0.150 C 0.0112 s -1.88500e-06 s_wf -1.83998e-06 ratio 1.0245 frac 0.0239
+APR4 M 0.200 C 0.0193 s -2.46641e-06 s_wf -2.38969e-06 ratio 1.0321 frac 0.0311
+APR4 M 0.300 C 0.0345 s -3.55911e-06 s_wf -3.40116e-06 ratio 1.0464 frac 0.0444
+APR4 M 0.500 C 0.0633 s -5.67402e-06 s_wf -5.28575e-06 ratio 1.0735 frac 0.0684
+APR4 M 0.700 C 0.0906 s -7.74787e-06 s_wf -7.05150e-06 ratio 1.0988 frac 0.0899
+APR4 M 1.000 C 0.1301 s -1.08579e-05 s_wf -9.57766e-06 ratio 1.1337 frac 0.1179
+APR4 M 1.200 C 0.1562 s -1.29832e-05 s_wf -1.12409e-05 ratio 1.1550 frac 0.1342
+APR4 M 1.400 C 0.1826 s -1.51825e-05 s_wf -1.29268e-05 ratio 1.1745 frac 0.1486
+APR4 M 1.600 C 0.2099 s -1.74870e-05 s_wf -1.46756e-05 ratio 1.1916 frac 0.1608
+APR4 M 1.800 C 0.2388 s -1.99526e-05 s_wf -1.65610e-05 ratio 1.2048 frac 0.1700
+APR4 M 2.000 C 0.2718 s -2.27130e-05 s_wf -1.87676e-05 ratio 1.2102 frac 0.1737
+APR4 M 2.100 C 0.2922 s -2.43382e-05 s_wf -2.01924e-05 ratio 1.2053 frac 0.1703
+
