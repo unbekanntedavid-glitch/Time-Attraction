@@ -1,0 +1,231 @@
+{
+ "limits_used": {
+  "J1744-1134": 1.6414215871022088e-08,
+  "B1937+21": 2.6099995965577032e-08
+ },
+ "cases": {
+  "benchmark_new": {
+   "n_new": 24,
+   "n_old": 24,
+   "n_common": 24,
+   "J1744-1134": {
+    "counts_old": {
+     "exceeds own limit": 24
+    },
+    "counts_new": {
+     "exceeds own limit": 24
+    },
+    "changes_on_common_points": {}
+   },
+   "B1937+21": {
+    "counts_old": {
+     "exceeds own limit": 24
+    },
+    "counts_new": {
+     "exceeds own limit": 24
+    },
+    "changes_on_common_points": {}
+   },
+   "combined_conditional_on_Shao2013": {
+    "counts_old": {
+     "exceeds 1.6e-9 (conditional on Shao's combination assumptions)": 24
+    },
+    "counts_new": {
+     "exceeds 1.6e-9 (conditional on Shao's combination assumptions)": 24
+    },
+    "changes_on_common_points": {}
+   }
+  },
+  "benchmark_old": {
+   "n_new": 24,
+   "n_old": 24,
+   "n_common": 24,
+   "J1744-1134": {
+    "counts_old": {
+     "exceeds own limit": 24
+    },
+    "counts_new": {
+     "exceeds own limit": 24
+    },
+    "changes_on_common_points": {}
+   },
+   "B1937+21": {
+    "counts_old": {
+     "exceeds own limit": 24
+    },
+    "counts_new": {
+     "exceeds own limit": 24
+    },
+    "changes_on_common_points": {}
+   },
+   "combined_conditional_on_Shao2013": {
+    "counts_old": {
+     "exceeds 1.6e-9 (conditional on Shao's combination assumptions)": 24
+    },
+    "counts_new": {
+     "exceeds 1.6e-9 (conditional on Shao's combination assumptions)": 24
+    },
+    "changes_on_common_points": {}
+   }
+  },
+  "tuned_minimax_o4": {
+   "n_new": 24,
+   "n_old": 24,
+   "n_common": 24,
+   "J1744-1134": {
+    "counts_old": {
+     "exceeds own limit": 17,
+     "expansion fails: no verdict": 7
+    },
+    "counts_new": {
+     "exceeds own limit": 17,
+     "expansion fails: no verdict": 7
+    },
+    "changes_on_common_points": {}
+   },
+   "B1937+21": {
+    "counts_old": {
+     "expansion fails: no verdict": 24
+    },
+    "counts_new": {
+     "expansion fails: no verdict": 24
+    },
+    "changes_on_common_points": {}
+   },
+   "combined_conditional_on_Shao2013": {
+    "counts_old": {
+     "expansion fails for at least one pulsar: no statement": 24
+    },
+    "counts_new": {
+     "expansion fails for at least one pulsar: no statement": 24
+    },
+    "changes_on_common_points": {}
+   }
+  },
+  "tuned_zero_o4": {
+   "n_new": 24,
+   "n_old": 14,
+   "n_common": 14,
+   "J1744-1134": {
+    "counts_old": {
+     "expansion fails: no verdict": 14
+    },
+    "counts_new": {
+     "expansion fails: no verdict": 24
+    },
+    "changes_on_common_points": {}
+   },
+   "B1937+21": {
+    "counts_old": {
+     "expansion fails: no verdict": 14
+    },
+    "counts_new": {
+     "expansion fails: no verdict": 24
+    },
+    "changes_on_common_points": {}
+   },
+   "combined_conditional_on_Shao2013": {
+    "counts_old": {
+     "expansion fails for at least one pulsar: no statement": 14
+    },
+    "counts_new": {
+     "expansion fails for at least one pulsar: no statement": 24
+    },
+    "changes_on_common_points": {}
+   }
+  },
+  "grid_o4_subsample": {
+   "n_new": 18,
+   "n_old": 18,
+   "n_common": 18,
+   "J1744-1134": {
+    "counts_old": {
+     "exceeds own limit": 12,
+     "expansion fails: no verdict": 6
+    },
+    "counts_new": {
+     "exceeds own limit": 12,
+     "expansion fails: no verdict": 6
+    },
+    "changes_on_common_points": {}
+   },
+   "B1937+21": {
+    "counts_old": {
+     "expansion fails: no verdict": 18
+    },
+    "counts_new": {
+     "expansion fails: no verdict": 18
+    },
+    "changes_on_common_points": {}
+   },
+   "combined_conditional_on_Shao2013": {
+    "counts_old": {
+     "expansion fails for at least one pulsar: no statement": 18
+    },
+    "counts_new": {
+     "expansion fails for at least one pulsar: no statement": 18
+    },
+    "changes_on_common_points": {}
+   }
+  },
+  "grid_valid_computed": {
+   "n_new": 97,
+   "n_old": 72,
+   "n_common": 72,
+   "J1744-1134": {
+    "counts_old": {
+     "exceeds own limit": 72
+    },
+    "counts_new": {
+     "exceeds own limit": 96,
+     "expansion fails: no verdict": 1
+    },
+    "changes_on_common_points": {}
+   },
+   "B1937+21": {
+    "counts_old": {
+     "expansion fails: no verdict": 19,
+     "exceeds own limit": 53
+    },
+    "counts_new": {
+     "expansion fails: no verdict": 28,
+     "exceeds own limit": 69
+    },
+    "changes_on_common_points": {}
+   },
+   "combined_conditional_on_Shao2013": {
+    "counts_old": {
+     "expansion fails for at least one pulsar: no statement": 19,
+     "exceeds 1.6e-9 (conditional on Shao's combination assumptions)": 53
+    },
+    "counts_new": {
+     "expansion fails for at least one pulsar: no statement": 28,
+     "exceeds 1.6e-9 (conditional on Shao's combination assumptions)": 69
+    },
+    "changes_on_common_points": {}
+   }
+  }
+ },
+ "grid_valid_inferred_new": {
+  "n_stable_valid": 97,
+  "n_computed": 97,
+  "n_inferred": 0,
+  "rel_J1744_max_computed": 1.720290014765777,
+  "rel_B1937_min_computed": 0.0132410217461262,
+  "lower_bound_min": null,
+  "lower_bound_min_ratio_J1744": null,
+  "n_exceed_J1744_inferred": 0,
+  "note": "inferred points: lower bound |alpha2-hat_2| (1 - max |rel_J1744| over the computed valid points); assumes k4 there does not exceed that maximum"
+ },
+ "grid_valid_inferred_old": {
+  "n_stable_valid": 97,
+  "n_computed": 72,
+  "n_inferred": 25,
+  "rel_J1744_max_computed": 0.12716000026297397,
+  "rel_B1937_min_computed": 0.013823921608946752,
+  "lower_bound_min": 2.9279754223918884e-06,
+  "lower_bound_min_ratio_J1744": 178.38046272810277,
+  "n_exceed_J1744_inferred": 25,
+  "note": "inferred points: lower bound |alpha2-hat_2| (1 - max |rel_J1744| over the computed valid points); assumes k4 there does not exceed that maximum"
+ }
+}

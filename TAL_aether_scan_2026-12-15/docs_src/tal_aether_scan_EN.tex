@@ -1,0 +1,271 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}\usepackage[T1]{fontenc}\usepackage{lmodern}
+\usepackage[margin=2.1cm]{geometry}\usepackage{amsmath,amssymb,graphicx,longtable,booktabs}
+\usepackage[hidelinks,pdftitle={Einstein-aether parameter scan of the strong-field spin-precession parameter alpha2-hat for the TAL U2-Y model},pdfauthor={David Szabolcsi (ORCID: 0009-0005-6300-074X)},pdfsubject={Route 2 alpha2-hat scan, two solitary pulsars, uncertainty budget, novelty search},pdfkeywords={Einstein-aether; spin precession; solitary pulsars; neutron stars; preferred frame; TAL}]{hyperref}
+\usepackage{fancyhdr}\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[C]{\scriptsize \textcopyright{} 2026 David Szabolcsi (ORCID: 0009-0005-6300-074X) $\cdot$ License: CC BY-NC 4.0 International --- Commercial use only with the author's permission.}\fancyfoot[R]{\small\thepage}
+\graphicspath{{../}}
+\begin{document}
+
+\begin{center}{\Large\bfseries Einstein-aether parameter scan of the strong-field spin-precession parameter $\hat\alpha_2$\\ for the TAL U2-Y model, tested against two solitary pulsars}\\[6pt]
+David Szabolcsi (ORCID: 0009-0005-6300-074X)\\ independent researcher, Unterterzen, Switzerland\\ 15 December 2026 (corrected edition: resolution, validity range, O($\Omega^4$) code)\\[4pt]
+\small Follows: TAL neutron-star $\sigma'$ / Route 2 study v3, DOI \href{https://doi.org/10.5281/zenodo.25229897}{10.5281/zenodo.25229897}\end{center}
+
+\begin{abstract}
+With the TAL scalar coupling fixed at $x=3.73965680325\times10^{-6}$, we scan the observationally allowed Einstein-aether coefficients ($c_{13}=0$; free $c_1$, $c_{14}$, $c_2$) and compute the Route 2 strong-field spin-precession parameter $\hat\alpha_2$ of slowly rotating neutron stars with the v3 machinery, read-only. This edition corrects an error found by an independent code: at the former smallest stable point (H4 1.4 M$_\odot$, $c_1=10^{-2}$) the scan gave $-1.12\times10^{-8}$, the independent code $-8.777\times10^{-7}$. The cause is numerical resolution: when $c_1$ or $c_2$ is much larger than $c_{14}$, $\hat\alpha_2$ is a near-cancellation of terms of order $c_1$, and the scan meshes leave an error of up to $1.1\times10^{-4}$ $\times\max(c_1,c_2)$. With finer meshes the v3 code gives $-8.776\times10^{-7}$ at that point. In addition, the O($\Omega^4$) coefficient computed with the fixed o4 code (\texttt{o4\_route3}) shows that the slow-rotation expansion is usable only for $c_1\le$ $10^{-5}$ and $c_2<10^{-4}$. Inside this valid range (97 stable grid points, two stars) no point reaches the combined limit $1.6\times10^{-9}$ or $2.5\times10^{-8}$; the smallest value is $-2.19\times10^{-7}$ (137 times the limit). A fine-tuned zero-crossing surface exists inside the valid range ($c_{14}^*=$ $1.213\times10^{-6}$ to $1.896\times10^{-6}$); the best single coupling for 24 stars leaves 155 times the limit. These numbers are at leading order in $\Omega^2$. An O($\Omega^4$) null test exposed a defect in the validation folder's o4 code ($B_4\neq0$ where it must vanish, caused by $C^2$ splines across EOS boundaries); the fixed code \texttt{o4\_route3} passes it ($|B_4|/c_2\le$ 0.008 km$^5$, before 130--268) and agrees with an independent aether-only code within its stated tolerance in 8 of 10 cases. Adding its O($\Omega^4$) term in the same convention and comparing first with each pulsar's own limit: proposed benchmark: J1744$-$1134 exceeds its own limit at 24 (46--63 $\times$ the limit) ($|k_4|(\Omega/c)^2$ 0.01--0.03); B1937+21 exceeds its own limit at 24 (24--36 $\times$ the limit) ($|k_4|(\Omega/c)^2$ 0.05--0.21); old benchmark: J1744$-$1134 exceeds its own limit at 24 (106--194 $\times$ the limit) ($|k_4|(\Omega/c)^2$ 0.01--0.03); B1937+21 exceeds its own limit at 24 (80--131 $\times$ the limit) ($|k_4|(\Omega/c)^2$ 0.07--0.23); tuned surface, minimax coupling of the o4 code: J1744$-$1134 exceeds its own limit at 17 (4--17 $\times$ the limit), expansion fails (no verdict) at 7 ($|k_4|(\Omega/c)^2$ 0.11--3.11); B1937+21 expansion fails (no verdict) at 24 ($|k_4|(\Omega/c)^2$ 0.72--21.28); tuned surface, zero-crossing roots: J1744$-$1134 expansion fails (no verdict) at 24 ($|k_4|(\Omega/c)^2$ 0.58--103.58); B1937+21 expansion fails (no verdict) at 24 ($|k_4|(\Omega/c)^2$ 3.98--708.70); valid scan grid, J1744$-$1134: the 97 valid scan points where it was computed exceed it by 13--7941 times; valid scan grid, B1937+21 (computed points): exceeds its own limit at 69 (16--627 $\times$ the limit), expansion fails (no verdict) at 28 ($|k_4|(\Omega/c)^2$ 0.01--11.77). No verdict is given where the expansion fails. The combined limit $1.6\times10^{-9}$ is a separate statement, conditional on Shao et al.'s assumption of independent pulsars with approximately the same $\hat\alpha_2$: where both expansions hold it is exceeded at 24 of 24 stars (proposed benchmark), 24 of 24 (old benchmark) and 69 of 97 computed valid scan points.
+\end{abstract}
+
+\section{Question and scope}
+v3 found that the TAL benchmark gives $\hat\alpha_2\approx$ $7.758\times10^{-7}$ to $1.050\times10^{-6}$ across six EOS and masses 1.2--2.0 M$_\odot$, i.e.\ at least 485 times the combined limit. This package asks whether another allowed choice of aether coefficients changes that, at fixed $x$. Scanned: $c_{13}=0$ exactly ($c_3=-c_1$, $c_4=c_{14}-c_1$); $c_1$ from $3.6\times10^{-6}$ to $10^{-2}$; $c_{14}$ from $10^{-10}$ to $5.5\times10^{-6}$; $c_2$ inside the window allowed by PPN $\alpha_2$, mode speeds and BBN. Valid range after the correction of Sec.~\ref{sec:corr}: $c_1\le$ $10^{-5}$ and $c_2<10^{-4}$. Scan stars SLy 1.4 and H4 1.4 M$_\odot$; zero surface for six stars; minimax over 24 stars (APR4, H4, MPA1, SLy, T1, T2 at 1.2, 1.4, 1.6, 2.0 M$_\odot$). SI units are used; $c_i$, $x$ and $\hat\alpha_2$ are dimensionless.
+
+\section{Model, parametrisation and constraints}
+The action is the TAL U2-Y action of v3: a Yukawa scalar plus Einstein-aether, with matter coupled to $\tilde g=g+(1-e^{-2\varphi})\,uu$. Route 2 defines $\hat\alpha_2=4[L(0)-L(\pi/2)]/(I\Omega^2w^2)$ from the orientation dependence of the Lagrangian of a star rotating with angular velocity $\Omega$ and moving with velocity $w$ through the aether frame. It is the sum of (a) a kinematic term, (b) the Hartle--Thorne $l=2$ term and (c) the response term with the aether rotation solved self-consistently. Terms of second order in the couplings and of order $w^4$, $\Omega^4$ are not included. The table lists the constraints; each source was opened and the equation numbers checked (PDF and text in \texttt{refs/}).
+\begin{center}{\small\begin{longtable}{p{0.2\textwidth}p{0.38\textwidth}p{0.34\textwidth}}\hline \textbf{Constraint} & \textbf{Condition used} & \textbf{Source (checked in refs/)}\\\hline\endhead GW170817 tensor speed & $|c_{13}|<10^{-15}$; here $c_{13}=0$ & Oost, Mukohyama, Wang 2018, arXiv:1802.04303, Eq. (1.4)\\ \hline
+PPN $\alpha_1$ & $\alpha_1=-4c_{14}$, $|\alpha_1|\le10^{-4}$ & Oost et al., Eqs. (3.12), (1.2)\\ \hline
+PPN $\alpha_2$ & $\alpha_2=\frac{c_{14}(c_{14}+2c_2c_{14}-c_2)}{c_2(2-c_{14})}$, $|\alpha_2|\le10^{-7}$ & Oost et al., Eqs. (3.21), (1.2)\\ \hline
+Mode speeds (Cherenkov) & $s^2\ge1-10^{-15}$ for spin 2, 1, 0; spin 0 gives $c_2\ge c_{14}/(1-2c_{14})$ & Jacobson 2008, arXiv:0801.1547, Eqs. (4.1)--(4.3); Elliott, Moore, Stoica, hep-ph/0505211\\ \hline
+Positive energy & mode energies positive & Jacobson 2008; Eling 2006, gr-qc/0507059\\ \hline
+BBN & $|(2-c_{14})/(2+3c_2)-1|<1/8$ & Jacobson 2008; Oost et al.\\ \hline
+Binary pulsars & $\alpha_1>-2.4\times10^{-5}$ (95\,\%), strict reading applied to the TAL weak-field $\alpha_1$ & Gupta et al. 2021, arXiv:2104.04596, Sec. 6.3 (derived for pure aether)\\ \hline
+TAL tilt & $c_1\ge3.544\times10^{-6}$ & TAL micro-action, v3\\ \hline
+TAL $\hat\alpha_1$ room & $c_{14}\le5.547\times10^{-6}$ & TAL micro-action, v3\\ \hline
+Static stability & polar static $l=1$ Morse index $=0$ at $k_T=1$; axial inertia matrix definite & v3 stab.py (outer Dirichlet condition, static only)\\ \hline\end{longtable}}\end{center}
+
+\section{Observable and normalisation}
+Shao et al.\ 2013 constrain the $\hat\alpha_2$ that enters the precession rate $\Omega_{\rm prec}=-(\hat\alpha_2/2)(2\pi/P)(w/c)^2\cos\psi$ (their Eq.\ 12 converts the measured profile change into $\hat\alpha_2$). The v3 definition is the strong-field version of Nordtvedt's $\hat\alpha_2$; two checks show the same normalisation: (i) the torque derivation $\boldsymbol\tau=-\partial L/\partial\theta$ reproduces the precession formula; (ii) in the weak-field limit (Maclaurin spheroid, \texttt{normalisation\_check.py}) $\hat\alpha_2/\alpha_2=1$ to better than $5\times10^{-8}$ for all tested ellipticities. No normalisation mismatch was found.
+
+\section{Method}
+\texttt{scan\_core.py} wraps the v3 \texttt{r2main.Model} read-only for each star and coupling and returns the three terms, the total, the aether-only part and the static stability data: polar static $l=1$ Morse index at $k_T=1$, the critical $k_T^*$ and the axial inertia matrix. The scan used a fast setting (12$\times$12 angles, 64/48 radial quadrature panels, dipole-profile mesh W1 of 1600 nodes, aether-rotation mesh $n=(300,300)$). Sign changes between neighbouring grid points were classified as: both stable, both unstable, a change of Morse index (divergence), or next to a divergence ($|\hat\alpha_2|>10^{-5}$ at an end point). Zeros were located by Brent's method; the minimax picks the $c_{14}$ that minimises the largest $|\hat\alpha_2|$ over a set of stars at $c_1=3.6\times10^{-6}$.
+
+\section{Correction: numerical resolution and validity range}\label{sec:corr}
+\textbf{Finding.} An independent computation (validation folder, codes \texttt{ind\_route2} and \texttt{o4\_route2}) gave $-8.777\times10^{-7}$ and $-8.780\times10^{-7}$ at the former smallest stable point (H4 1.4, $c_1=10^{-2}$, $c_{14}=4\times10^{-6}$), against $-1.12\times10^{-8}$ from the scan; the difference sat in the aether-only part. Caveat: \texttt{o4\_route2} solves its O($\Omega^2$) fields with the \texttt{ind\_route2} field solvers, so these two numbers are not independent of each other; only the comparison with the v3 code is a comparison of two implementations.
+
+\textbf{Tests.} (i) The finite steps in $(w,\Omega)$ of the v3 coefficient extraction do not matter (over a factor 32 in the aether-frame step and 4 in the rotation step the aether-only value moves by at most $2.1\times10^{-8}$, against a discrepancy of $6.7\times10^{-7}$). (ii) Setting the aether rotation to zero changes the aether-only value at that point to $2.40\times10^{-3}$, i.e.\ $\hat\alpha_2$ is a near-cancellation of terms of order $0.2\,c_1$. (iii) Raising the resolution of the v3 code moves the result to the independent value:
+\begin{center}{\small\begin{tabular}{lllll}\hline radial panels & W1 nodes & rotation mesh $n$ & $\hat\alpha_2$ total & aether-only\\\hline 64/48 & 1600 & 300 & $-1.120\times10^{-8}$ & $-1.817\times10^{-7}$\\
+128/96 & 1600 & 2400 & $-1.015\times10^{-6}$ & $-1.105\times10^{-6}$\\
+256/192 & 1600 & 2400 & $-8.725\times10^{-7}$ & $-9.758\times10^{-7}$\\
+256/192 & 3200 & 2400 & $-8.965\times10^{-7}$ & $-9.052\times10^{-7}$\\
+512/384 & 3200 & 2400 & $-8.776\times10^{-7}$ & $-8.885\times10^{-7}$\\
+256/192 & 3200 & 4000 & $-9.058\times10^{-7}$ & $-9.125\times10^{-7}$\\
+\multicolumn{3}{l}{ind\_route2 (independent code)} & $-8.777\times10^{-7}$ & $-8.545\times10^{-7}$\\\hline\end{tabular}}\end{center}
+\textbf{Cause.} Not a truncation in $c_i$, not a convention and not the self-consistent rotation as such, but the resolution of the v3 meshes (radial quadrature panels, dipole-profile mesh, aether-rotation mesh) in a configuration where the result is a small difference of terms of order $c_1$ (or $c_2$). At scan settings the error, measured against \texttt{ind\_route2} at 19 representative points away from divergences, is up to $1.1\times10^{-4}$ $\times\max(c_1,c_2)$ (median $4.2\times10^{-5}$) where $\max(c_1,c_2)\ge10^{-4}$, and at most $3.8\times10^{-9}$ in absolute value below that (the remaining few-percent difference between the two codes).
+
+\textbf{Convergence on a subsample} (scan setting; MID: 256/192 panels, W1 3200, $n=2400$; HIGH: 512/384 panels, W1 3200, $n=2400$):
+\begin{center}{\scriptsize\begin{tabular}{p{0.34\textwidth}llll}\hline point & SCAN & MID & HIGH & $|$MID$-$HIGH$|$\\\hline H4 1.4 $c_1$=0.01 $c_{14}$=4e-06 $c_2$=4.105e-06 & $-1.120\times10^{-8}$ & $-8.965\times10^{-7}$ & $-8.776\times10^{-7}$ & $1.9\times10^{-8}$\\
+SLy 1.4 $c_1$=0.001 $c_{14}$=2e-06 $c_2$=2.222e-06 & $7.533\times10^{-8}$ & $4.280\times10^{-8}$ & $4.783\times10^{-8}$ & $5.0\times10^{-9}$\\
+H4 1.4 $c_1$=0.0001 $c_{14}$=2e-06 $c_2$=2e-06 & $-9.565\times10^{-8}$ & $-1.023\times10^{-7}$ & $-1.025\times10^{-7}$ & $1.8\times10^{-10}$\\
+SLy 1.4 $c_1$=3.6e-06 $c_{14}$=2e-07 $c_2$=0.01 & $1.518\times10^{-7}$ & $1.095\times10^{-7}$ & $1.095\times10^{-7}$ & $5.4\times10^{-12}$\\
+H4 1.4 $c_1$=0.01 $c_{14}$=5.5e-06 $c_2$=5.5e-06 & $-4.818\times10^{-7}$ & $-1.311\times10^{-6}$ & $-1.293\times10^{-6}$ & $1.8\times10^{-8}$\\
+SLy 1.4 $c_1$=3.6e-06 $c_{14}$=2e-07 $c_2$=0.09 & $6.207\times10^{-7}$ & $2.563\times10^{-7}$ & $2.569\times10^{-7}$ & $6.2\times10^{-10}$\\
+H4 1.4 $c_1$=1e-05 $c_{14}$=1e-10 $c_2$=0.09 & $1.533\times10^{-6}$ & $6.400\times10^{-7}$ & $6.394\times10^{-7}$ & $5.1\times10^{-10}$\\\hline\end{tabular}}\end{center}
+MID and HIGH differ by at most $6.2\times10^{-10}$ for $c_1\le10^{-4}$, so MID is used for the recomputation; at $c_1=10^{-2}$ HIGH is needed.
+
+\textbf{Slow-rotation validity.} The O($\Omega^4$) coefficient comes from \texttt{scripts/o4\_route3.py} (Sec.~\ref{sec:o4fix}); $k_4=B_4/B_2-J_3/I$, and $k_4(\Omega/c)^2$ is the relative O($\Omega^4$) correction for a pulsar. We require $|k_4|(\Omega/c)^2\le0.3$ for PSR J1744$-$1134 at representative points:
+\begin{center}{\scriptsize\begin{tabular}{llllllll}\hline star & $c_1$ & $c_{14}$ & $c_2$ & $\hat\alpha_2$ (o4, O($\Omega^2$)) & $k_4$ (km$^2$) & rel.\ J1744 & rel.\ B1937\\\hline H4 1.4 & $3.6\times10^{-6}$ & $2.0\times10^{-6}$ & $2.00\times10^{-6}$ & $-9.78\times10^{-7}$ & $1.9\times10^{3}$ & $5.1\times10^{-2}$ & $3.5\times10^{-1}$\\
+H4 1.4 & $3.6\times10^{-6}$ & $2.0\times10^{-7}$ & $1.00\times10^{-5}$ & $2.52\times10^{-7}$ & $-5.2\times10^{3}$ & $-1.4\times10^{-1}$ & $-9.4\times10^{-1}$\\
+H4 1.4 & $3.6\times10^{-6}$ & $1.0\times10^{-10}$ & $1.00\times10^{-5}$ & $3.89\times10^{-7}$ & $-3.2\times10^{3}$ & $-8.5\times10^{-2}$ & $-5.8\times10^{-1}$\\
+H4 1.4 & $3.6\times10^{-6}$ & $1.0\times10^{-7}$ & $1.00\times10^{-5}$ & $3.21\times10^{-7}$ & $-4.0\times10^{3}$ & $-1.1\times10^{-1}$ & $-7.2\times10^{-1}$\\
+H4 1.4 & $1.0\times10^{-5}$ & $2.0\times10^{-6}$ & $2.00\times10^{-6}$ & $-3.32\times10^{-7}$ & $3.5\times10^{3}$ & $9.4\times10^{-2}$ & $6.4\times10^{-1}$\\
+H4 1.4 & $3.0\times10^{-5}$ & $2.0\times10^{-6}$ & $2.00\times10^{-6}$ & $-1.57\times10^{-7}$ & $6.4\times10^{3}$ & $1.7\times10^{-1}$ & $1.2$\\
+H4 1.4 & $1.0\times10^{-4}$ & $2.0\times10^{-6}$ & $2.00\times10^{-6}$ & $-1.02\times10^{-7}$ & $9.4\times10^{3}$ & $2.5\times10^{-1}$ & $1.7$\\
+H4 1.4 & $3.0\times10^{-4}$ & $2.0\times10^{-6}$ & $2.00\times10^{-6}$ & $-8.70\times10^{-8}$ & $1.1\times10^{4}$ & $2.9\times10^{-1}$ & $2.0$\\
+H4 1.4 & $1.0\times10^{-3}$ & $2.0\times10^{-6}$ & $2.00\times10^{-6}$ & $-8.17\times10^{-8}$ & $1.2\times10^{4}$ & $3.1\times10^{-1}$ & $2.1$\\
+H4 1.4 & $3.0\times10^{-3}$ & $2.0\times10^{-6}$ & $2.00\times10^{-6}$ & $-8.00\times10^{-8}$ & $1.2\times10^{4}$ & $3.1\times10^{-1}$ & $2.1$\\
+H4 1.4 & $1.0\times10^{-2}$ & $2.0\times10^{-6}$ & $2.00\times10^{-6}$ & $-7.86\times10^{-8}$ & $1.2\times10^{4}$ & $3.2\times10^{-1}$ & $2.2$\\
+SLy 1.4 & $3.6\times10^{-6}$ & $2.0\times10^{-7}$ & $1.00\times10^{-5}$ & $2.52\times10^{-7}$ & $-3.6\times10^{3}$ & $-9.5\times10^{-2}$ & $-6.5\times10^{-1}$\\
+SLy 1.4 & $3.6\times10^{-6}$ & $1.0\times10^{-10}$ & $1.00\times10^{-5}$ & $3.94\times10^{-7}$ & $-2.2\times10^{3}$ & $-5.8\times10^{-2}$ & $-4.0\times10^{-1}$\\
+SLy 1.4 & $1.0\times10^{-5}$ & $2.0\times10^{-6}$ & $2.00\times10^{-6}$ & $-2.20\times10^{-7}$ & $3.5\times10^{3}$ & $9.2\times10^{-2}$ & $6.3\times10^{-1}$\\
+SLy 1.4 & $1.0\times10^{-5}$ & $2.0\times10^{-6}$ & $2.22\times10^{-6}$ & $-2.32\times10^{-7}$ & $3.3\times10^{3}$ & $8.9\times10^{-2}$ & $6.1\times10^{-1}$\\
+SLy 1.4 & $1.0\times10^{-4}$ & $2.0\times10^{-6}$ & $2.22\times10^{-6}$ & $2.12\times10^{-8}$ & $-2.9\times10^{4}$ & $-7.7\times10^{-1}$ & $-5.3$\\
+SLy 1.4 & $3.6\times10^{-6}$ & $2.0\times10^{-7}$ & $1.00\times10^{-3}$ & $5.51\times10^{-8}$ & $-1.7\times10^{4}$ & $-4.4\times10^{-1}$ & $-3.0$\\
+SLy 1.4 & $3.6\times10^{-6}$ & $2.0\times10^{-7}$ & $1.00\times10^{-2}$ & $5.35\times10^{-8}$ & $-1.7\times10^{4}$ & $-4.6\times10^{-1}$ & $-3.1$\\\hline\end{tabular}}\end{center}
+The coefficient grows with $c_1$ and with $c_2$. The expansion is usable for $c_1\le$ $10^{-5}$ (J1744$-$1134 up to 0.09 there) and fails from $c_1=$ $10^{-4}$ on and for $c_2\ge10^{-3}$. For B1937+21 the expansion fails at 32 of 101 computed scan-grid points (Sec.~\ref{sec:o4v}), and no B1937+21 or combined-limit verdict is given where it fails. The $B_4$ values pass the null test and agree with an independent aether-only code (Sec.~\ref{sec:o4fix}).
+
+\textbf{Affected points.} Resolution-affected ($\max(c_1,c_2)\ge10^{-4}$): 348 of 472 grid points (323 stable). Classification of the 420 stable points: 97 valid with scan settings adequate; 64 outside validity because $c_2\ge10^{-4}$ (64 of them recomputed at MID for the record; largest shift $1.1\times10^{-6}$); 259 outside validity because $c_1>$ $10^{-5}$ (flagged; 43 of them, at $c_1=10^{-4}$, recomputed at MID for the record). Because the valid range requires $\max(c_1,c_2)<10^{-4}$, no resolution-affected point lies inside it. The earlier cut $c_1\le10^{-2}$, based on the size of dropped orders in $c_i$, is withdrawn and replaced by $c_1\le$ $10^{-5}$, $c_2<10^{-4}$.
+\begin{figure}[htbp]\centering\includegraphics[width=0.9\textwidth]{fig6_validity_EN.png}\caption{Left: difference between the scan (v3 code, scan settings) and ind\_route2 against $\max(c_1,c_2)$; right: relative O($\Omega^4$) correction $|k_4|(\Omega/c)^2$ from the o4 code for the two pulsars against $c_1$; dashed line: threshold 0.3.}\end{figure}
+
+\section{Results}
+\subsection{Grid scan}
+Raw scan (superseded where flagged): 472 points (236 couplings $\times$ 2 stars), 420 statically stable; the axial inertia matrix is definite everywhere. Inside the valid range: 97 stable points; with $|\hat\alpha_2|\le1.6\times10^{-9}$: 0; $\le1.5\times10^{-8}$: 0; $\le2.5\times10^{-8}$: 0. Of the 45 valid couplings stable for both stars none is below $2.5\times10^{-8}$ for both. The smallest valid stable value is $-2.19\times10^{-7}$ (SLy 1.4, $c_1=$ $10^{-5}$, $c_{14}=$ $2\times10^{-6}$, $c_2=$ $2.000008\times10^{-6}$), 137 times the combined limit. The former smallest value ($-1.12\times10^{-8}$ at $c_1=10^{-2}$) was a resolution artefact and lies outside the valid range. Of 83 sign changes in the raw scan, 58 are next to a divergence, 11 coincide with a Morse-index change, 1 lies between unstable points and 13 lie between stable points.
+\begin{figure}[htbp]\centering\includegraphics[width=0.9\textwidth]{fig1_c2_lines_EN.png}\caption{Route 2 $\hat\alpha_2$ along $c_2$ at $c_{14}=10^{-8}$ for several $c_1$ (scan stars SLy 1.4 and H4 1.4); circles stable, crosses unstable (Morse index $>0$). Vertical axis: sign $\times\log_{10}(|\hat\alpha_2|/1.6\times10^{-9})$. Raw scan values: for $\max(c_1,c_2)\ge10^{-4}$ they are resolution-affected and outside the valid range (Sec.~\ref{sec:corr}).}\end{figure}
+\begin{figure}[htbp]\centering\includegraphics[width=0.9\textwidth]{fig3_min_map_EN.png}\caption{Minimum over $c_2$ of $|\hat\alpha_2|/1.6\times10^{-9}$ on stable points inside the valid range, $\log_{10}$, for the two scan stars; hatched cells are outside the valid range.}\end{figure}
+
+\subsection{The $c_1=10^{-5}$ row: pole, not a rescue}
+This row lies in the valid range ($c_2\le3\times10^{-7}$). The sign change between $c_2=10^{-7}$ and $3\times10^{-7}$ ($c_{14}=10^{-8}$) was resolved with fine $c_2$ steps for H4 1.4, SLy 1.4 and SLy 2.0. It is a divergence located where the polar static Morse index changes: H4 1.4 between $2.28\times10^{-7}$ -- $2.44\times10^{-7}$, SLy 1.4 between $1.23\times10^{-7}$ -- $1.32\times10^{-7}$; SLy 2.0 shows two such changes. Between the poles true zeros exist, but only on unstable configurations (Morse index 1): H4 1.4 at $c_2^*=$ $1.7366\times10^{-7}$ (window $2.8\times10^{-12}$ wide for $|\hat\alpha_2|<1.6\times10^{-9}$), SLy 1.4 at $2.4843\times10^{-7}$ (window $3.3\times10^{-12}$); SLy 2.0 has none. The v3 grid confirms the fast grid: $-1.7036\times10^{-5}$ at $c_2=1.5\times10^{-7}$, $6.2584\times10^{-5}$ at $3\times10^{-7}$ and $3.714\times10^{-7}$ at $1.74\times10^{-7}$. This is not a rescue.
+\begin{figure}[htbp]\centering\includegraphics[width=0.9\textwidth]{fig2_fine_c2_EN.png}\caption{$c_1=10^{-5}$, $c_{14}=10^{-8}$: fine $c_2$ steps. Top: $|\hat\alpha_2|$ with the combined limit; bottom: Morse index of the static $l=1$ mode. The sign change is a pole at a Morse-index change.}\end{figure}
+
+\subsection{Zero-crossing surface in the stable region}\label{sec:zs}
+Inside the stable region (Morse index 0) $\hat\alpha_2$ changes sign at large $c_{14}$, with $c_2$ inside the $\alpha_2$ window. In the valid range the roots for six stars (APR4 1.4, H4 1.4, H4 2.0, MPA1 1.6, SLy 1.4, SLy 2.0) are:
+\begin{center}{\small\begin{tabular}{llllll}\hline $c_1$ & stars & $c_{14}^*$ range & slope $\partial\hat\alpha_2/\partial c_{14}$ & window in $c_{14}$ for $1.6\times10^{-9}$ & $k_T^*$ range\\\hline $3.6\times10^{-6}$ & 6 & $1.213\times10^{-6}$ -- $1.354\times10^{-6}$ & -1.89 -- -6.05 & $5.3\times10^{-10}$ -- $1.7\times10^{-9}$ & 1.4 -- 3.8\\
+$1.0\times10^{-5}$ & 6 & $1.585\times10^{-6}$ -- $1.896\times10^{-6}$ & -0.96 -- -0.98 & $3.3\times10^{-9}$ -- $3.3\times10^{-9}$ & 2.6 -- 6.3\\\hline\end{tabular}}\end{center}
+The 18 roots at $c_1\ge10^{-4}$ are outside the valid range and are not used. The window in $c_{14}$ is $10^{-9}$-sized while $c_{14}^*\sim10^{-6}$: a relative tuning of about $10^{-3}$, on a codimension-1 surface. At our roots the o4 code (with its own fields) gives $|\hat\alpha_2|=$ $3.0\times10^{-10}$ to $3.2\times10^{-8}$ at O($\Omega^2$), i.e.\ the roots agree to $\sim10^{-8}$ in $c_{14}$; its O($\Omega^4$) term there is $1.4\times10^{-8}$ to $4.8\times10^{-8}$ for J1744$-$1134 and $9.9\times10^{-8}$ to $3.3\times10^{-7}$ for B1937+21 in absolute value, larger than the single-pulsar limits. An O($\Omega^2$) zero is therefore not a zero of the measured precession; no pass/fail statement is made for it.
+\begin{figure}[htbp]\centering\includegraphics[width=0.9\textwidth]{fig4_zero_surface_EN.png}\caption{Zero-crossing surface $c_{14}^*(c_1)$ for six stars; filled markers inside the valid range, open markers outside it (not used).}\end{figure}
+
+\subsection{Minimax over 24 stars at $c_1=3.6\times10^{-6}$}
+This lies in the valid range ($c_2\approx1.4\times10^{-6}$). The roots span $1.1138\times10^{-6}$ to $1.3648\times10^{-6}$. A pulsar's EOS and mass are not known, so a coupling has to work for every allowed star:
+\begin{center}{\small\begin{tabular}{llll}\hline case & best $c_{14}$ & $\max|\hat\alpha_2|$ & ratio to $1.6\times10^{-9}$\\\hline all 24 stars (6 EOS, 1.2--2.0 M$_\odot$) & $1.2999\times10^{-6}$ & $2.49\times10^{-7}$ & 155\\
+EOS APR4 known, mass unknown & $1.3124\times10^{-6}$ & $1.33\times10^{-7}$ & 83\\
+EOS H4 known, mass unknown & $1.2999\times10^{-6}$ & $2.49\times10^{-7}$ & 155\\
+EOS MPA1 known, mass unknown & $1.3078\times10^{-6}$ & $1.92\times10^{-7}$ & 120\\
+EOS SLy known, mass unknown & $1.3019\times10^{-6}$ & $1.31\times10^{-7}$ & 82\\
+EOS T1 known, mass unknown & $1.2987\times10^{-6}$ & $1.32\times10^{-7}$ & 83\\
+EOS T2 known, mass unknown & $1.3058\times10^{-6}$ & $2.06\times10^{-7}$ & 128\\
+mass 1.2 M$_\odot$ known, EOS unknown & $1.1851\times10^{-6}$ & $9.53\times10^{-8}$ & 60\\
+mass 1.4 M$_\odot$ known, EOS unknown & $1.2669\times10^{-6}$ & $9.54\times10^{-8}$ & 60\\
+mass 1.6 M$_\odot$ known, EOS unknown & $1.3240\times10^{-6}$ & $7.34\times10^{-8}$ & 46\\
+mass 2.0 M$_\odot$ known, EOS unknown & $1.3347\times10^{-6}$ & $1.05\times10^{-7}$ & 66\\
+masses 1.2--1.6 M$_\odot$, all EOS & $1.2750\times10^{-6}$ & $2.15\times10^{-7}$ & 135\\\hline\end{tabular}}\end{center}
+The o4 code at the same coupling gives a largest $|\hat\alpha_2|$ of $2.53\times10^{-7}$ (158 times the limit), within 2\,\% of our value. The roots move with mass by about $2.4\times10^{-7}$ per M$_\odot$; for both pulsars to sit inside the same $1.6\times10^{-9}$ window their masses would have to agree within about $0.006$ M$_\odot$. These are leading-order numbers. With the O($\Omega^4$) term the expansion fails at the tuned couplings (Sec.~\ref{sec:o4v}), so no verdict is given for a tuned point.
+
+\section{Real pulsars}
+\subsection{Reproduction of Shao et al.\ 2013}
+\texttt{pulsar\_mc.py} re-implements their Monte Carlo ($4\times10^6$ draws): CMB-frame velocity $369.0\pm0.9$ km/s towards $(l,b)=(263.99^\circ,48.26^\circ)$, radial velocity $\mathcal N(0,100\ \mathrm{km/s})$, uniform spin azimuth, no mass priors. The combined limit assumes the same $\hat\alpha_2$ for both pulsars.
+\begin{center}{\small\begin{tabular}{lllll}\hline pulsar & published 95\,\% limit & this reproduction & median $|w|$ (km/s) & 5--95\,\% $|w|$ (km/s)\\\hline PSR B1937+21 & $2.5\times10^{-8}$ & $2.61\times10^{-8}$ & 367 & 299 -- 484\\
+PSR J1744$-$1134 & $1.5\times10^{-8}$ & $1.64\times10^{-8}$ & 342 & 333 -- 395\\
+combined (same $\hat\alpha_2$) & $1.6\times10^{-9}$ & $1.605\times10^{-9}$ & -- & --\\\hline\end{tabular}}\end{center}
+If the two values differ by a factor 0.7--1.4 the combined limit moves to $(1.35$--$1.93)\times10^{-9}$; at the TAL benchmark the ratio between EOS/mass extremes is 0.74--1.35.
+
+\subsection{Is the aether frame the CMB frame?}
+Shao et al.\ assume it. Jacobson 2008 states that the aether phenomenology assumes alignment with the CMB frame on large scales and shows that aether spin-0 and spin-1 perturbations decay with cosmic expansion; Gupta et al.\ 2021 call the CMB frame the natural choice. Galactic drag of the aether is of order $\Phi_{\rm gal}/c^2\approx5\times10^{-7}$ of $w$. That TAL cosmology keeps this alignment has not been shown (open item). Even with the aether at rest in the solar-system barycentre frame the combined limit $2.35\times10^{-7}$ is 3.3 times below the smallest benchmark value.
+\begin{center}{\small\begin{tabular}{llll}\hline $|w_{\rm frame}|/|w_{\rm CMB}|$ & B1937+21 & J1744$-$1134 & combined\\\hline 1.00 & $2.6\times10^{-8}$ & $1.7\times10^{-8}$ & $1.6\times10^{-9}$\\
+0.50 & $1.1\times10^{-7}$ & $8.2\times10^{-8}$ & $7.1\times10^{-9}$\\
+0.25 & $4.7\times10^{-7}$ & $5.2\times10^{-7}$ & $3.4\times10^{-8}$\\
+0.10 & $3.6\times10^{-6}$ & $3.3\times10^{-6}$ & $1.9\times10^{-7}$\\
+0.00 & $2.4\times10^{-5}$ & $1.2\times10^{-6}$ & $2.3\times10^{-7}$\\\hline\end{tabular}}\end{center}
+\begin{figure}[htbp]\centering\includegraphics[width=0.9\textwidth]{fig5_frame_EN.png}\caption{Solitary-pulsar 95\,\% limits against the aether-frame velocity in units of the CMB dipole velocity, with the TAL benchmark range (leading order in $\Omega^2$).}\end{figure}
+\subsection{TAL predictions against the two pulsars}
+\begin{center}{\small\begin{tabular}{p{0.46\textwidth}lll}\hline TAL case & $\hat\alpha_2$ (B1937) & $\hat\alpha_2$ (J1744) & P(neither pulsar rejects)\\\hline proposed benchmark, smallest (H4 1.2) & $7.76\times10^{-7}$ & $7.76\times10^{-7}$ & $4.7\times10^{-6}$\\
+proposed benchmark, largest spread (B 7.76e-7, J 1.05e-6) & $7.76\times10^{-7}$ & $1.05\times10^{-6}$ & $3.5\times10^{-6}$\\
+old benchmark, smallest |value| & $-1.69\times10^{-6}$ & $-1.69\times10^{-6}$ & $1.1\times10^{-6}$\\
+tuned surface c1=3.6e-6, best coupling, worst star (24 stars) & $2.49\times10^{-7}$ & $2.49\times10^{-7}$ & $3.5\times10^{-5}$\\
+tuned surface, SLy known, mass 1.2--2.0 unknown & $1.31\times10^{-7}$ & $1.31\times10^{-7}$ & $1.1\times10^{-4}$\\
+tuned surface, mass known, EOS unknown (best mass row 1.6) & $7.34\times10^{-8}$ & $7.34\times10^{-8}$ & $2.9\times10^{-4}$\\
+tuned surface, SLy 1.4 and SLy 1.6 pulsars & $6.00\times10^{-8}$ & $6.00\times10^{-8}$ & $4.1\times10^{-4}$\\\hline\end{tabular}}\end{center}
+These are leading-order ($\Omega^2$) numbers; J1744$-$1134 alone sees the smallest benchmark value at 52 times its own limit. The verdicts with the O($\Omega^4$) term added are in Sec.~\ref{sec:o4v}; for the tuned rows the numbers are shown for orientation only and no verdict is drawn.
+
+
+\section{The O($\Omega^4$) code: null test, defect and fix}\label{sec:o4fix}
+\textbf{Null test.} In the sector $c_{13}=c_1+c_3=0$, $c_{14}=c_1+c_4=0$ the aether Lagrangian reduces to $-2c_1\omega^2-c_2\theta^2$ (twist $\omega$, expansion $\theta$); its solution is twist- and expansion-free, so $L(\psi)$ carries no $\psi$ dependence and $B_2=B_4=0$ for any $c_2$. The validation folder's \texttt{o4\_route2.py} (sha256 \texttt{c7ff8b6b71c13554}, read only) gives $B_2\to0$ there but $B_4=5.19\times10^{-4}$ (SLy 1.4) and $1.07\times10^{-3}$ km$^5$ (H4 1.4), all of it proportional to $c_2$ (130 and 268 km$^5$ per unit $c_2$). \textbf{Cause.} The cubic B-splines with single knots force $C^2$ continuity of the O($\Omega^4$) aether fields $b_k$ and $a_3$ at the EOS boundaries and at the surface, where the field equations (sources with the jump of $d\epsilon/dp$ through the Hartle--Thorne metric) need derivative jumps; the expansion residual sat in the panels next to these radii (117 of 130 in $0.90$--$0.99\,R$ for SLy 1.4). The angular content of $b_k$ ($T_1\ldots T_7$) and $a_3$ ($l=1,3$) is the full set allowed by parity, time reversal and the $\Omega^2$, $\Omega^3$ structure of the background; the solved $a_3$ equals the zero-angular-momentum value $\omega_3(r,\theta)$ of the metric to $10^{-3}$. \textbf{Fix} (\texttt{scripts/o4\_route3.py}, sha256 \texttt{e0b4f8c1c455536b}): knot multiplicity $k$ (continuity $C^0$) at those radii with quintic splines ($k=5$); a Jacobi-scaled symmetric solve with exact null modes removed (the unscaled $a_3$ matrix has condition number $5.3\times10^{17}$, the scaled one about $10^{5}$); gauge fixing in the $c_{13}=c_{14}=0$ sector when $c_1$ or $c_2$ vanishes (stabilising weights only in the field solves, the observable always with the true couplings); an option to split every radial panel for convergence tests. \textbf{Acceptance.} Null test (aether only, TAL off): zero couplings give $B_2=B_4=0$ exactly; $|B_4|/c_2\le$ 0.008 km$^5$ at the finest refinement, falling with refinement:\begin{center}{\scriptsize\begin{tabular}{llllll}\hline star & case ($c_{13}=c_{14}=0$) & $B_4$, refine 1 & $B_4$, finest & refine & $B_4$ at $c_{14}=2\times10^{-9}$\\\hline APR4 1.4 & $c_1=0$, $c_2=4\times10^{-6}$ (gauge-fixed) & $2.0\times10^{-8}$ & $1.1\times10^{-9}$ & 2 & $-1.4\times10^{-5}$\\
+APR4 1.4 & $c_2=10^{-3}$ & $5.6\times10^{-6}$ & $1.4\times10^{-7}$ & 2 & $-1.4\times10^{-5}$\\
+APR4 1.4 & $c_2=4\times10^{-6}$ & $2.9\times10^{-8}$ & $1.1\times10^{-8}$ & 2 & $-1.4\times10^{-5}$\\
+APR4 1.4 & all $c_i=0$ & $0$ & $0$ & 2 & $-1.4\times10^{-5}$\\
+H4 1.4 & $c_1=0$, $c_2=4\times10^{-6}$ (gauge-fixed) & $6.3\times10^{-8}$ & $4.4\times10^{-9}$ & 2 & $-3.9\times10^{-5}$\\
+H4 1.4 & $c_2=10^{-3}$ & $1.6\times10^{-5}$ & $6.3\times10^{-7}$ & 2 & $-3.9\times10^{-5}$\\
+H4 1.4 & $c_2=4\times10^{-6}$ & $1.0\times10^{-7}$ & $3.3\times10^{-8}$ & 2 & $-3.9\times10^{-5}$\\
+H4 1.4 & all $c_i=0$ & $0$ & $0$ & 2 & $-3.9\times10^{-5}$\\
+SLy 1.4 & $c_1=0$, $c_2=4\times10^{-6}$ (gauge-fixed) & $2.1\times10^{-8}$ & $1.3\times10^{-9}$ & 2 & $-1.6\times10^{-5}$\\
+SLy 1.4 & $c_2=10^{-3}$ & $5.8\times10^{-6}$ & $4.2\times10^{-8}$ & 3 & $-1.6\times10^{-5}$\\
+SLy 1.4 & $c_2=4\times10^{-6}$ & $3.0\times10^{-8}$ & $1.2\times10^{-8}$ & 3 & $-1.6\times10^{-5}$\\
+SLy 1.4 & all $c_i=0$ & $0$ & $0$ & 2 & $-1.6\times10^{-5}$\\\hline\end{tabular}}\end{center}Independent aether-only code (\texttt{inputs/independent/summary\_mine.json}, read only), $k_{4,B}=B_4/B_2$ with the tolerances from its own convergence statements: outside the tolerance: H4\_1.4\_c14\_2e-6\_c1\_1e-3 (+4.4\,\% against $\pm$1\,\%); SLy\_1.4\_b1 (+20.9\,\% against $\pm$20\,\%). Bench-1 SLy lies at the edge of the independent code's own $\pm$20\,\% band (its value moves between 507 and 760 km$^2$ with its grid), while ours is converged (821 $\to$ 819 km$^2$ from refine 1 to 2). At H4 $c_1=10^{-3}$ the independent value drops with $c_1$, while ours stays flat, as expected because our $B$ depends only on $c_{13}$ and $c_{14}$. These two differences are open items of the comparison, not of the null test.\begin{center}{\scriptsize\begin{tabular}{lllllll}\hline case & $k_{4,B}$ ours (km$^2$) & independent & difference & tolerance & $B_2$ diff. & refine\\\hline APR4\_1.4\_b1 & 735 & 921 & -20.2\,\% & 40\,\% & -5.2\,\% & 1\\
+APR4\_1.4\_b2 & 1018 & 1017 & +0.1\,\% & 1\,\% & +0.0\,\% & 1\\
+H4\_1.4\_b1 & 1422 & 1333 & +6.7\,\% & 20\,\% & -1.4\,\% & 2\\
+H4\_1.4\_b2 & 1951 & 1950 & +0.1\,\% & 1\,\% & +0.0\,\% & 1\\
+H4\_1.4\_c14\_2e-6\_c1\_1e-3 & 1871 & 1793 & +4.4\,\% & 1\,\% & +0.2\,\% & 2\\
+H4\_1.4\_c14\_2e-6\_c1\_1e-4 & 1873 & 1876 & -0.2\,\% & 1\,\% & -0.0\,\% & 2\\
+H4\_1.4\_c14\_2e-6\_c1\_1e-5 & 1891 & 1890 & +0.1\,\% & 1\,\% & +0.0\,\% & 1\\
+SLy\_1.4\_b1 & 819 & 678 & +20.9\,\% & 20\,\% & +0.5\,\% & 2\\
+SLy\_1.4\_b2 & 1140 & 1139 & +0.1\,\% & 1\,\% & +0.0\,\% & 2\\
+SLy\_1.4\_c14\_2e-9 & 821 & 810 & +1.5\,\% & 20\,\% & +0.0\,\% & 1\\\hline\end{tabular}}\end{center}\textbf{O($\Omega^2$) comparison.} The criterion fixed before the run (relative change of $\hat\alpha_2^{(2)}$ against \texttt{o4\_route2} below $10^{-9}$) fails, a stated deviation: the C$^0$ quintic basis also discretises the O($\Omega^2$) fields. Over 86 rows the change is at most $3.3\times10^{-5}$ relative (at the tuned zero-surface couplings, where $\hat\alpha_2$ nearly cancels), $2.3\times10^{-7}$ relative at the two v3 benchmarks and $2.9\times10^{-13}$ absolute. Effect: the largest change of $|\hat\alpha_2|/L$ is $1.0\times10^{-4}$ for J1744$-$1134 and $3.9\times10^{-4}$ for B1937+21, and 0 per-pulsar verdicts change. Only after this test a revised criterion, set after the fact, is applied (absolute change $\le10^{-12}$, benchmark relative change $\le10^{-6}$, no verdict change); it passes. The rows were computed with \texttt{o4\_route3.py} of sha256 d369a639fb1ad524; the packaged file (sha256 e0b4f8c1c455536b) differs only in one statement (a try block whose cleanup clause restores the radial node function, written as try/except with re-raise followed by the restore, the same operations in the same order); 3 of 3 sample rows rerun with the packaged file give $B_2$ and $B_4$ identical to the last bit (\texttt{o4\_route3\_edit\_equivalence.json}).  Every \texttt{o4\_bench3}, \texttt{o4\_crosscheck3}, \texttt{o4\_grid3} row records \texttt{tal\_on} (all with TAL on).
+
+\section{Verdicts per pulsar with the O($\Omega^4$) term}\label{sec:o4v}
+\textbf{Convention.} The o4 code writes $\hat\alpha_2(\Omega)=\hat\alpha_2^{(2)}[1+k_4(\Omega/c)^2]$ with $k_4=B_4/B_2-J_3/I$ (precession rate $2B(\Omega)\cos\psi/J(\Omega)$, $J=\Omega(I+J_3\Omega^2)$, fixed central enthalpy). We add its O($\Omega^4$) term $\Delta_4=\hat\alpha_2^{(2),\rm o4}k_4(\Omega/c)^2$ to our O($\Omega^2$) value: $\hat\alpha_2^{\rm corr}=\hat\alpha_2^{(2)}+\Delta_4$, with $(\Omega/c)^2=2.646\times10^{-5}$ km$^{-2}$ for J1744$-$1134 and $1.81\times10^{-4}$ km$^{-2}$ for B1937+21. The expansion is accepted for a pulsar only if $|\Delta_4|\le0.3\,|\hat\alpha_2^{(2)}|$ (both codes' values); otherwise no verdict. The O($\Omega^4$) values come from \texttt{o4\_route3} (Sec.~\ref{sec:o4fix}); its O($\Omega^2$) fields come from the \texttt{ind\_route2} solvers, so the O($\Omega^2$) parts of the two codes are not independent (\texttt{omega4\_verdicts.py}).
+
+\textbf{Step 1: each pulsar against its own limit.} Shao et al.\ give at 95\,\% CL $|\hat\alpha_2|<1.5\times10^{-8}$ (J1744$-$1134) and $2.5\times10^{-8}$ (B1937+21), their Eqs.\ (13)--(14); we use the larger of the published and our reproduced value, $1.64\times10^{-8}$ and $2.61\times10^{-8}$. A case "exceeds" if $|\hat\alpha_2^{\rm corr}|\ge2L$; between $L/2$ and $2L$ no verdict is given (the factor 2 covers O($\Omega^6$) $\sim0.3^2$, the 3--7\,\% difference between implementations and the 4--11\,\% reproduction of the Monte Carlo).
+
+\textbf{Step 2, separate: the combined limit.} The combined $|\hat\alpha_2|<1.6\times10^{-9}$ (their Eq.\ 15) is obtained from a combined probability distribution "by assuming that PSRs B1937+21 and J1744$-$1134 are independent and that they have approximately the same $\hat\alpha_2$ value"; the authors add that a compactness-dependent $\hat\alpha_2$ (e.g.\ near a critical mass) may not allow that assumption. It is therefore stated separately and only where the expansion holds for both pulsars and the two corrected values agree within a factor 0.7--1.4 (over which our Monte Carlo moves the combined limit to $(1.35$--$1.93)\times10^{-9}$).
+\begin{center}{\scriptsize\begin{tabular}{p{0.27\textwidth}lllllp{0.1\textwidth}}\hline case & $n$ & J1744: exc./fails/near & ratio & B1937: exc./fails/near & ratio & combined: exc./no st.\\\hline proposed benchmark & 24 & 24/0/0 & 46--63 & 24/0/0 & 24--36 & 24/0\\
+old benchmark & 24 & 24/0/0 & 106--194 & 24/0/0 & 80--131 & 24/0\\
+tuned: minimax coupling of the o4 code ($c_1=3.6\times10^{-6}$) & 24 & 17/7/0 & 4--17 & 0/24/0 & -- & 0/24\\
+tuned: zero-crossing roots of the o4 code & 24 & 0/24/0 & -- & 0/24/0 & -- & 0/24\\
+valid stable grid points, computed & 97 & 96/1/0 & 13--7941 & 69/28/0 & 16--627 & 69/28\\
+representative scan couplings (incl. outside the valid range) & 18 & 12/6/0 & 7--63 & 0/18/0 & -- & 0/18\\\hline\end{tabular}}\end{center}
+(exc.\ = exceeds own limit by $\ge2\times$; fails = expansion fails, no verdict; near = within a factor 2, no verdict; ratio = $|\hat\alpha_2^{\rm corr}|/L$ where a verdict is given.)
+
+\textbf{Results.} Proposed benchmark (24 stars): J1744$-$1134 exceeds its own limit at 24 (46--63 $\times$ the limit) ($|k_4|(\Omega/c)^2$ 0.01--0.03); B1937+21 exceeds its own limit at 24 (24--36 $\times$ the limit) ($|k_4|(\Omega/c)^2$ 0.05--0.21). Old benchmark (24 stars): J1744$-$1134 exceeds its own limit at 24 (106--194 $\times$ the limit) ($|k_4|(\Omega/c)^2$ 0.01--0.03); B1937+21 exceeds its own limit at 24 (80--131 $\times$ the limit) ($|k_4|(\Omega/c)^2$ 0.07--0.23). Tuned surface, minimax coupling of the o4 code (24 stars): J1744$-$1134 exceeds its own limit at 17 (4--17 $\times$ the limit), expansion fails (no verdict) at 7 ($|k_4|(\Omega/c)^2$ 0.11--3.11); B1937+21 expansion fails (no verdict) at 24 ($|k_4|(\Omega/c)^2$ 0.72--21.28). Tuned surface, zero-crossing roots (24 stars): J1744$-$1134 expansion fails (no verdict) at 24 ($|k_4|(\Omega/c)^2$ 0.58--103.58); B1937+21 expansion fails (no verdict) at 24 ($|k_4|(\Omega/c)^2$ 3.98--708.70). Against the superseded \texttt{o4\_route2} rows at the same 176 star/coupling points (\texttt{verdict\_changes\_o4.json}), 0 per-pulsar verdicts and 0 conditional combined statements change. Valid scan range: the O($\Omega^4$) term was computed at 97 of the 97 valid stable grid points; there $|k_4|(\Omega/c)^2\le$ 1.72 for J1744$-$1134, and 96 of 97 exceed the J1744$-$1134 limit by 13--7941 times (1 no verdict). For B1937+21 the expansion fails ($|k_4|(\Omega/c)^2>0.3$) at 32 of the 101 computed scan-grid points (no verdict there); among the computed valid points it holds at 69, which exceed the B1937+21 limit by 16--627 times.
+
+\textbf{Combined limit (conditional on Shao et al.'s assumptions).} Where both expansions hold and the values agree within 0.7--1.4, the combined limit is exceeded: proposed benchmark 24 of 24 stars, old benchmark 24 of 24. On the valid scan grid the combined limit is exceeded at 69 computed points where both expansions hold; elsewhere on the scan grid and on the tuned surface no combined statement is made, because the B1937+21 expansion fails there.
+
+\section{Uncertainty budget}
+One table, assembled by \texttt{uncertainty.py} from stored results (also \texttt{results/uncertainty\_budget.csv}).
+{\scriptsize\begin{longtable}{p{0.2\textwidth}p{0.3\textwidth}p{0.3\textwidth}p{0.12\textwidth}}\hline \textbf{Item} & \textbf{Value} & \textbf{Effect on the statement} & \textbf{Source}\\\hline\endhead EOS and mass spread (6 EOS x 1.2-2.0 Msun), proposed benchmark & 7.758e-07 .. 1.050e-06 (+-15 \% about the mean) & none: smallest value 485 x the bound & v3 r2full.json\\ \hline
+EOS and mass spread, old benchmark & -3.153e-06 .. -1.688e-06 & none: 1055-1971 x & v3 r2full.json\\ \hline
+EOS and mass spread on the tuned zero surface (c1 = 3.6e-6) & roots c14* = 1.1138e-06 .. 1.3648e-06; best single coupling leaves max |alpha2-hat| = 2.49e-07 & dominant: 155 x the bound for an unknown star, 46-66 x with the mass known & minimax.json\\ \hline
+numerical error, v3 grid (step halving, finer grids, outer radius) & max rel. 2.82e-03 (about 2.7e-9 absolute at SLy 1.4) & none at the benchmarks; comparable to the bound itself near a zero crossing & v3 r2checks.json V4\\ \hline
+numerical error, scan grid vs v3 grid & c2 3.000e-07: rel 4.6e-03, abs 2.9e-07; c2 1.740e-07: rel 6.0e-02, abs 2.2e-08; benchmark 2.8e-3 rel & scan accuracy about 0.3 \% (several percent next to a divergence); candidate points re-evaluated & scan\_v3grid\_check.jsonl\\ \hline
+numerical resolution of the v3 machinery when c1 or c2 >> c14 (scan settings) & |scan - ind\_route2| up to 1.1e-04 x max(c1, c2) (median 4.2e-05) where max(c1, c2) >= 1e-4; 3.8e-09 absolute floor below; scan point H4 1.4, c1 = 1e-2: -1.12e-8 at scan settings, -8.776e-7 at npan 512/384, W1 3200, n 2400 (ind\_route2 -8.777e-7) & 348 of 472 points (323 stable) affected; the former smallest stable value was a resolution artefact; corrected on the subsample and in the valid range & a\_resolution.jsonl, resolution\_point.json, convergence\_hr.jsonl, validity.json\\ \hline
+O(Omega\textasciicircum{}4) coefficient from the o4 code (scripts/o4\_route3.py; derived from the validation folder's o4\_route2.py, uses the ind\_route2 field solvers for the O(Omega\textasciicircum{}2) fields) & |k4|(Omega/c)\textasciicircum{}2 for J1744-1134 at representative points: c1 = 3.6e-06: 0.05-0.14; c1 = 1e-05: 0.09-0.09; c1 = 3e-05: 0.17; c1 = 0.0001: 0.25-0.77; c1 = 0.0003: 0.29; c1 = 0.001: 0.31; c1 = 0.003: 0.31; c1 = 0.01: 0.32; c2 = 0.001: 0.44; c2 = 0.01: 0.46 & slow-rotation expansion usable only for c1 <= 1e-05 and c2 < 1e-4; B1937+21: expansion fails at 28 of 97 computed valid grid points and at 0 of 24 proposed-benchmark stars; no B1937+21 or combined-limit verdict where it fails (omega4\_verdicts.json) & o4\_crosscheck3.jsonl, o4\_grid3.jsonl, validity.json, omega4\_verdicts.json\\ \hline
+O(Omega\textasciicircum{}4) null test and independent check (aether only, TAL off) & null test c13 = c14 = 0 (SLy, H4, APR4 1.4): zero couplings give B4 = 0 exactly; |B4|/c2 <= 0.008 km\textasciicircum{}5 (before the fix 130-268); k4\_B = B4/B2 vs independent code: APR4\_1.4\_b1 -20.2 \%; APR4\_1.4\_b2 +0.1 \%; H4\_1.4\_b1 +6.7 \%; H4\_1.4\_b2 +0.1 \%; H4\_1.4\_c14\_2e-6\_c1\_1e-3 +4.4 \%; H4\_1.4\_c14\_2e-6\_c1\_1e-4 -0.2 \%; H4\_1.4\_c14\_2e-6\_c1\_1e-5 +0.1 \%; SLy\_1.4\_b1 +20.9 \%; SLy\_1.4\_b2 +0.1 \%; SLy\_1.4\_c14\_2e-9 +1.5 \% & null residual negligible; agreement with the independent code within its stated uncertainty except where listed & b4\_null\_test3.jsonl, o4\_aeonly\_xcheck3.jsonl\\ \hline
+independent implementation (other helper, unfinished) & SLy 1.4 proposed: 1.0208e-06 vs v3 9.5177e-07 (rel +7.3 \%), grid \{'nr': 400, 'nth': 16, 'nph': 8, 'rout': 20000.0\} & same sign and size at one star; a 3-7 \% shift moves a zero-surface root by about 1e-8 in c14, larger than the 1.6e-9 window & validation helper results (read-only)\\ \hline
+dropped orders (metric responses at (1,1), (2,0); fluid response to the aether) & relative O(x, c\_i): <= 4e-6 at the benchmarks, <= 1e-2 at c1 = 1e-2 (estimate, not computed) & none at the benchmarks; superseded as the limiting factor by the resolution and O(Omega\textasciicircum{}4) rows (valid range c1 <= 1e-05 and c2 < 1e-4) & r2main.py docstring; estimate\\ \hline
+Hartle-Thorne background on the GR + scalar star instead of a coupled rotating aether star & relative O(x, c\_i) (estimate, not computed) & none at the benchmarks & estimate\\ \hline
+O(Omega\textasciicircum{}4) rotational corrections (computed with scripts/o4\_route3.py) & (Omega/Omega\_K)\textasciicircum{}2 with Omega\_K = (GM/R\textasciicircum{}3)\textasciicircum{}(1/2) over the 24 v3 stars: B1937+21 (P = 1.5578 ms) 0.074 .. 0.283; J1744-1134 (P = 4.0748 ms) 0.0107 .. 0.0414 & added to the O(Omega\textasciicircum{}2) value in the same convention in omega4\_verdicts.py; where |k4|(Omega/c)\textasciicircum{}2 > 0.3 no verdict & v3 r2full.json (M, C); estimate of the size only\\ \hline
+I-Q / moment of inertia accuracy (I-bar vs Yagi-Yunes 2013 fit) & max |rel| = 1.02e-02 & enters alpha2-hat through 1/I: <= 1 \% & v3 r2full.json\\ \hline
+bound: reproduction of the Shao et al. Monte Carlo & B1937+21 2.61e-08 (pub. 2.5e-8), J1744-1134 1.64e-08 (1.5e-8), combined 1.60e-09 (1.6e-9) & reproduced within 4-11 \% & pulsar\_mc.json\\ \hline
+bound: radial velocity assumption & <= 15 \% (bound pulsars), <= 40 \% for |v\_r| >= 1000 km/s & none & Shao et al. 2013 Sec. 4\\ \hline
+bound: same alpha2-hat for both pulsars (combination) & ratio 0.7-1.4 gives 1.35e-09 .. 1.93e-09 & none (TAL ratio within 0.74-1.35 at the benchmark) & pulsar\_mc.json\\ \hline
+bound: aether frame = CMB frame & frame velocity x0.5: combined 7.1e-09; x0 (SSB frame): 2.3e-07 & even with the aether at rest in the SSB frame the combined limit (2.3e-07) is 3.3 x below the smallest benchmark value & pulsar\_mc.json frame\_scan\\ \hline\end{longtable}}
+
+\section{Novelty search}
+Queries and hits are recorded in \texttt{results/novelty\_scan.json}: 13 arXiv API queries, 6 INSPIRE queries, 6 general web searches used as a Google Scholar proxy (Google Scholar has no public API). ADS was not queried because its API needs a personal token that was not available. Closest hits: arXiv:2311.11038 (SME limits with pulsars), gr-qc/0603030 (SME post-Newtonian signals), arXiv:2012.01320 (precession of spheroids under Lorentz violation), arXiv:2505.03527 and arXiv:2406.18225 (neutron stars in aether scalar-tensor theory; slow rotation, no $\hat\alpha_2$). An in-house unreviewed draft on khronometric spin-precession constraints (Foutch, Zenodo DOI 10.5281/zenodo.24121549) and v3 itself are prior work. To our knowledge this is the first Route 2 $\hat\alpha_2$ parameter scan for a matter-coupled scalar-aether model, with stability classification, zero-surface mapping and an EOS/mass minimax. The search has limits (no ADS, keyword-based queries), so this claim is narrow.
+
+\section{Credibility gaps and open items}
+\begin{itemize}
+\item O($\Omega^4$) from \texttt{o4\_route3} (this package): null test passed, aether-only agreement with an independent code as listed in Sec.~\ref{sec:o4fix}; the TAL-induced O($\Omega^4$) part has no independent check; the O($\Omega^2$) fields come from the \texttt{ind\_route2} solvers (shared-solver caveat). 97 of 97 valid stable grid points computed. No verdict where the expansion fails.
+\item Valid range $c_1\le$ $10^{-5}$, $c_2<10^{-4}$, set by the O($\Omega^4$) criterion at representative points (H4 1.4, SLy 1.4); the boundary is not mapped point by point.
+\item The two independent numbers at the former smallest point share field solvers (\texttt{o4\_route2} uses \texttt{ind\_route2}); the agreement of v3 at raised resolution with \texttt{ind\_route2} is the comparison of two implementations.
+\item A few-percent difference between v3 and \texttt{ind\_route2} remains at small couplings (at most $3.8\times10^{-9}$ absolute at the tested points).
+\item Points outside the valid range were not recomputed except the subsample; they are flagged in \texttt{results/validity.json}.
+\item Aether alignment with the CMB frame in TAL cosmology is assumed, not derived.
+\item Dropped orders in $c_i$ are estimated, not computed.
+\item Stability is static only and uses an outer Dirichlet condition (v3 \texttt{stab.py}).
+\item The Gupta et al.\ limit was derived for pure aether; applying it to the TAL weak-field $\alpha_1=-1.4959\times10^{-5}-4c_{14}$ is a strict reading.
+\item ADS not queried (no token).
+\end{itemize}
+
+\section{Reproduction}
+Each script has a \texttt{--check} mode; \texttt{run\_checks.py} runs them and writes \texttt{results/checks.json}:
+\begin{center}{\scriptsize\begin{tabular}{p{0.3\textwidth}lp{0.55\textwidth}}\hline script & exit code & last line\\\hline \texttt{python3 constraints.py --check} & 0 & \texttt{constraints check PASS (11 assertions); old benchmark under strict Gup}\\
+\texttt{python3 make\_grid.py --check} & 0 & \texttt{make\_grid check PASS 236}\\
+\texttt{python3 normalisation\_check.py --check} & 0 & \texttt{normalisation check PASS \{'0.01': 1.0000000471891561, '0.05': 1.000000}\\
+\texttt{python3 pulsar\_mc.py --check} & 0 & \texttt{pulsar\_mc check PASS \{"B1937+21": 1.0485373237368594, "J1744-1134": 1.}\\
+\texttt{python3 novelty\_search.py --check} & 0 & \texttt{novelty check PASS \{'arxiv': 13, 'inspire': 6, 'web': 6\}}\\
+\texttt{python3 analyze.py --check} & 0 & \texttt{analyze check PASS}\\
+\texttt{python3 minimax.py --check} & 0 & \texttt{minimax check PASS}\\
+\texttt{python3 uncertainty.py --check} & 0 & \texttt{uncertainty check PASS}\\
+\texttt{python3 scan\_core.py --check} & 0 & \texttt{scan\_core check PASS \{"a": 0.0, "b": 0.0, "c": 0.0, "total": 0.0, "aet}\\
+\texttt{python3 scan\_run.py --check} & 0 & \texttt{scan\_run check PASS 9.544070397178826e-07 9.544070397178826e-07}\\
+\texttt{python3 zero\_surface.py --check} & 0 & \texttt{zero\_surface check PASS 9.328623631571364e-07 9.328623631571364e-07}\\
+\texttt{python3 a\_resolution.py --check} & 0 & \texttt{a\_resolution check PASS 135}\\
+\texttt{python3 o4\_crosscheck.py --check} & 0 & \texttt{o4\_crosscheck check PASS 18}\\
+\texttt{python3 resolution\_point.py --check} & 0 & \texttt{resolution\_point check PASS -1.8169410112108697e-07 -1.816941011210869}\\
+\texttt{python3 convergence\_hr.py --check} & 0 & \texttt{convergence\_hr check PASS 21}\\
+\texttt{python3 scan\_hr.py --check} & 0 & \texttt{scan\_hr check PASS 107}\\
+\texttt{python3 validity.py --check} & 0 & \texttt{validity check PASS}\\
+\texttt{python3 omega4\_verdicts.py --check} & 0 & \texttt{omega4\_verdicts check PASS}\\
+\texttt{python3 o4\_bench.py --check} & 0 & \texttt{o4\_bench check PASS computed 86 of 96}\\
+\texttt{python3 b4\_null\_test.py --check} & 0 & \texttt{b4\_null\_test check PASS computed 6 of 12 ae\_zero B4 nonzero: []}\\
+\texttt{python3 b4\_diag.py --check} & 0 & \texttt{b4\_diag check PASS ['SLy|1.4']}\\
+\texttt{python3 b4\_res.py --check} & 0 & \texttt{b4\_res check PASS 3 rows}\\
+\texttt{python3 o4\_aeonly\_xcheck.py --check} & 0 & \texttt{o4\_aeonly\_xcheck check PASS 3 rows}\\
+\texttt{python3 b4\_null\_test3.py --check} & 0 & \texttt{\{"c2\_4e-6|SLy": 0.00309, "c1\_0\_c2\_4e-6|SLy": 0.000324, "c2\_1e-3|SLy": }\\
+\texttt{python3 o4\_aeonly\_xcheck3.py --check} & 0 & \texttt{o4\_aeonly\_xcheck3 check PASS (rows 15 of 15 all TAL off); k4\_B within }\\
+\texttt{python3 o4\_crosscheck3.py --check} & 0 & \texttt{o4\_crosscheck3 check PASS 18}\\
+\texttt{python3 o4\_bench3.py --check} & 0 & \texttt{o4\_bench3 check PASS computed 96 of 96 all tal\_on; O(Omega\textasciicircum{}2) vs o4\_ro}\\
+\texttt{python3 o4\_grid3.py --check} & 0 & \texttt{o4\_grid3 check PASS computed 97 of 97}\\
+\texttt{python3 verdict\_changes\_o4.py --check} & 0 & \texttt{verdict\_changes\_o4 check PASS}\\
+\texttt{python3 o4\_route3\_equiv.py --check} & 0 & \texttt{o4\_route3\_equiv check PASS rows 3 identical 3}\\\hline\end{tabular}}\end{center}
+
+\section*{References}
+{\small
+[1] L.~Shao, R.~N.~Caballero, M.~Kramer, N.~Wex, D.~J.~Champion, A.~Jessner, Class.\ Quantum Grav.\ 30, 165019 (2013), doi:10.1088/0264-9381/30/16/165019, arXiv:1307.2552.\par
+[2] J.~Oost, S.~Mukohyama, A.~Wang, arXiv:1802.04303 (2018).\par
+[3] T.~Jacobson, arXiv:0801.1547 (2008).\par
+[4] C.~Eling, gr-qc/0507059 (2005).\par
+[5] J.~W.~Elliott, G.~D.~Moore, H.~Stoica, hep-ph/0505211 (2005).\par
+[6] T.~Gupta, M.~Herrero-Valea, D.~Blas, E.~Barausse, N.~Cornish, K.~Yagi, N.~Yunes, arXiv:2104.04596 (2021).\par
+[7] D.~Szabolcsi, TAL neutron-star $\sigma'$ and Route 2 study v3, Zenodo, doi:10.5281/zenodo.25229897.\par
+[8] arXiv identifiers listed in the novelty-search section as returned by the arXiv API (see \texttt{results/novelty\_scan.json}).}
+
+\vspace{6pt}\noindent David Szabolcsi (ORCID: 0009-0005-6300-074X)\\ \small \textcopyright{} 2026 David Szabolcsi (ORCID: 0009-0005-6300-074X) $\cdot$ License: CC BY-NC 4.0 International --- Commercial use only with the author's permission.
+
+\end{document}

@@ -1,0 +1,157 @@
+{
+ "n": 4000000,
+ "seed": 20261215,
+ "shao_published": {
+  "B1937+21": 2.5e-08,
+  "J1744-1134": 1.5e-08,
+  "combined": 1.6e-09
+ },
+ "B1937+21": {
+  "limit95": 2.6099995965577032e-08,
+  "w_kms_median": 367.13245051973144,
+  "w_kms_p05": 298.8078601818912,
+  "w_kms_p95": 484.2980539179343
+ },
+ "J1744-1134": {
+  "limit95": 1.6414215871022088e-08,
+  "w_kms_median": 341.5311600994254,
+  "w_kms_p05": 332.5004129700939,
+  "w_kms_p95": 395.1850969248986
+ },
+ "combined_same_value": 1.6049999999999935e-09,
+ "frame_scan": [
+  {
+   "frame_scale": 1.0,
+   "note": "aether frame velocity relative to the SSB = frame_scale x CMB dipole velocity",
+   "B1937_limit95": 2.618031902043783e-08,
+   "J1744_limit95": 1.651147654351023e-08,
+   "combined": 1.6099999999999727e-09,
+   "w_B_median": 367.2434608194115,
+   "w_J_median": 341.5488783697423
+  },
+  {
+   "frame_scale": 0.5,
+   "note": "aether frame velocity relative to the SSB = frame_scale x CMB dipole velocity",
+   "B1937_limit95": 1.0761340610022134e-07,
+   "J1744_limit95": 8.220274038048111e-08,
+   "combined": 7.089999999999834e-09,
+   "w_B_median": 184.73091436964506,
+   "w_J_median": 166.21489778181314
+  },
+  {
+   "frame_scale": 0.25,
+   "note": "aether frame velocity relative to the SSB = frame_scale x CMB dipole velocity",
+   "B1937_limit95": 4.712361284392174e-07,
+   "J1744_limit95": 5.154617298541413e-07,
+   "combined": 3.372999999999997e-08,
+   "w_B_median": 106.22511139226492,
+   "w_J_median": 92.21764258525944
+  },
+  {
+   "frame_scale": 0.1,
+   "note": "aether frame velocity relative to the SSB = frame_scale x CMB dipole velocity",
+   "B1937_limit95": 3.5557971520218807e-06,
+   "J1744_limit95": 3.2850878244329333e-06,
+   "combined": 1.8602999999999998e-07,
+   "w_B_median": 74.55763178874554,
+   "w_J_median": 71.70843876870535
+  },
+  {
+   "frame_scale": 0.0,
+   "note": "aether frame velocity relative to the SSB = frame_scale x CMB dipole velocity",
+   "B1937_limit95": 2.396000192382654e-05,
+   "J1744_limit95": 1.153807490541458e-06,
+   "combined": 2.3490999999999992e-07,
+   "w_B_median": 67.90163356315662,
+   "w_J_median": 79.28703621702098
+  }
+ ],
+ "combined_ratio_scan": [
+  {
+   "k_B_over_J": 0.7,
+   "limit95_on_J": 1.926999999999988e-09
+  },
+  {
+   "k_B_over_J": 0.8,
+   "limit95_on_J": 1.7990000000000017e-09
+  },
+  {
+   "k_B_over_J": 0.9,
+   "limit95_on_J": 1.693000000000014e-09
+  },
+  {
+   "k_B_over_J": 1.0,
+   "limit95_on_J": 1.6049999999999935e-09
+  },
+  {
+   "k_B_over_J": 1.1,
+   "limit95_on_J": 1.5289999999999868e-09
+  },
+  {
+   "k_B_over_J": 1.25,
+   "limit95_on_J": 1.4329999999999838e-09
+  },
+  {
+   "k_B_over_J": 1.4,
+   "limit95_on_J": 1.352999999999999e-09
+  }
+ ],
+ "tal": {
+  "proposed benchmark, smallest (H4 1.2)": {
+   "aB": 7.758e-07,
+   "aJ": 7.758e-07,
+   "reject_cl_B": 0.9972805,
+   "reject_cl_J": 0.998281,
+   "prob_both_unrejected": 4.6748205000000465e-06,
+   "combined_limit_with_ratio": 1.6049999999999935e-09
+  },
+  "proposed benchmark, largest spread (B 7.76e-7, J 1.05e-6)": {
+   "aB": 7.758e-07,
+   "aJ": 1.05e-06,
+   "reject_cl_B": 0.9972805,
+   "reject_cl_J": 0.9987025,
+   "prob_both_unrejected": 3.5285512499998496e-06,
+   "combined_limit_with_ratio": 1.8749999999999953e-09
+  },
+  "old benchmark, smallest |value|": {
+   "aB": -1.688e-06,
+   "aJ": -1.688e-06,
+   "reject_cl_B": 0.9986455,
+   "reject_cl_J": 0.999161,
+   "prob_both_unrejected": 1.1364255000000767e-06,
+   "combined_limit_with_ratio": 1.6049999999999935e-09
+  },
+  "tuned surface c1=3.6e-6, best coupling, worst star (24 stars)": {
+   "aB": 2.488e-07,
+   "aJ": 2.488e-07,
+   "reject_cl_B": 0.99267525,
+   "reject_cl_J": 0.9951995,
+   "prob_both_unrejected": 3.5162462374999846e-05,
+   "combined_limit_with_ratio": 1.6049999999999935e-09
+  },
+  "tuned surface, SLy known, mass 1.2-2.0 unknown": {
+   "aB": 1.314e-07,
+   "aJ": 1.314e-07,
+   "reject_cl_B": 0.9872345,
+   "reject_cl_J": 0.99163075,
+   "prob_both_unrejected": 0.0001068376608749998,
+   "combined_limit_with_ratio": 1.6049999999999935e-09
+  },
+  "tuned surface, mass known, EOS unknown (best mass row 1.6)": {
+   "aB": 7.34e-08,
+   "aJ": 7.34e-08,
+   "reject_cl_B": 0.979007,
+   "reject_cl_J": 0.98608625,
+   "prob_both_unrejected": 0.0002920913537499994,
+   "combined_limit_with_ratio": 1.6049999999999935e-09
+  },
+  "tuned surface, SLy 1.4 and SLy 1.6 pulsars": {
+   "aB": 6e-08,
+   "aJ": 6e-08,
+   "reject_cl_B": 0.97515175,
+   "reject_cl_J": 0.983426,
+   "prob_both_unrejected": 0.0004118348954999997,
+   "combined_limit_with_ratio": 1.6049999999999935e-09
+  }
+ }
+}

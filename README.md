@@ -1,5 +1,6 @@
 [![DOI TAL Route 2 validation r4 2026-12-18](https://zenodo.org/badge/DOI/10.5281/zenodo.25397339.svg)](https://doi.org/10.5281/zenodo.25397339)
 [![DOI TAL l=1 stability v6 2026-12-18](https://zenodo.org/badge/DOI/10.5281/zenodo.25397294.svg)](https://doi.org/10.5281/zenodo.25397294)
+[![DOI TAL aether scan edition 3 2026-12-18](https://zenodo.org/badge/DOI/10.5281/zenodo.25397166.svg)](https://doi.org/10.5281/zenodo.25397166)
 [![DOI TAL independent O(Omega^4) and coupled O(Omega^2) v2 2026-12-18](https://zenodo.org/badge/DOI/10.5281/zenodo.25393531.svg)](https://doi.org/10.5281/zenodo.25393531)
 [![DOI TAL neutron-star sigma' v3 2026-12-14](https://zenodo.org/badge/DOI/10.5281/zenodo.25229897.svg)](https://doi.org/10.5281/zenodo.25229897)
 [![DOI TAL microscopic action 2026-12-14](https://zenodo.org/badge/DOI/10.5281/zenodo.25198968.svg)](https://doi.org/10.5281/zenodo.25198968)
@@ -98,6 +99,7 @@ Research computation, not peer reviewed.
 © 2026 Szabolcsi Dávid (ORCID: 0009-0005-6300-074X) · Licenc: CC BY-NC 4.0 International — Kereskedelmi hasznosítás kizárólag a szerző engedélyével.
 
 Verification: `cd TAL_validation_open_2026-12-15 && sha256sum -c SHA256SUMS.txt`.
+
 ## TAL l=1 stability, time-domain test, v6 — 2026-12-18
 
 **Time-domain test of the static l=1 negative mode in the TAL U2-Y neutron-star aether scan** (2026-12-18)  
@@ -114,6 +116,23 @@ Research computation, not peer reviewed.
 © 2026 Szabolcsi Dávid (ORCID: 0009-0005-6300-074X) · Licenc: CC BY-NC 4.0 International — Kereskedelmi hasznosítás kizárólag a szerző engedélyével.
 
 Verification: `cd TAL_l1_stability_2026-12-15 && sha256sum -c SHA256SUMS.txt`.
+
+## TAL Einstein-aether parameter scan, edition 3 — 2026-12-18
+
+**Einstein-aether parameter scan of the strong-field spin-precession parameter alpha2-hat for the TAL U2-Y model, tested against two solitary pulsars (EN/HU), edition 3** (2026-12-18)  
+Folder: [`TAL_aether_scan_2026-12-15/`](TAL_aether_scan_2026-12-15/) · License: CC BY-NC 4.0 · Zenodo DOI: [10.5281/zenodo.25397166](https://doi.org/10.5281/zenodo.25397166) · Concept DOI: [10.5281/zenodo.23680546](https://doi.org/10.5281/zenodo.23680546).
+
+The ZIP inner folder is `TAL_aether_scan_2026-12-15`. No folder of that name is in `main`, so the tree stays under that name. The deposit file name carries edition 3 (`v3`). The scan holds the TAL scalar coupling fixed at x = 3.73965680325e-6 and varies the observationally allowed Einstein-aether coefficients (c13 = 0; free c1, c14, c2). It computes the Route 2 strong-field spin-precession parameter alpha2-hat of slowly rotating neutron stars and sets it against the solitary-pulsar limits of Shao et al. 2013 (B1937+21, J1744-1134). The O(Omega^4) numbers use the fixed code `scripts/o4_route3.py`. The v3 code ([10.5281/zenodo.25229897](https://doi.org/10.5281/zenodo.25229897)) is used read-only. Edition 3 revises edition 2 ([10.5281/zenodo.25240718](https://doi.org/10.5281/zenodo.25240718)): all physics numbers and verdicts are unchanged; the read-only inputs are bundled under `inputs/`, the hardcoded workspace paths are removed, and `ENVIRONMENT.txt`, `requirements.txt` and `SHA256SUMS.txt` are added. Inside the valid slow-rotation range (c1 <= 1e-5 and c2 < 1e-4) none of the 97 stable grid points reaches 1.6e-9, 1.5e-8 or 2.5e-8 at leading order. The Zenodo deposit archive is [`zenodo_deposit/TAL_aether_scan_2026-12-15_v3_EN_HU.zip`](TAL_aether_scan_2026-12-15/zenodo_deposit/TAL_aether_scan_2026-12-15_v3_EN_HU.zip) (3389381 bytes, SHA-256 `51c23ba320f204811937cda6dae4b17e0d9d9cb166fed7a4d8fd3024ce7923e4`, MD5 `bc7636f732aaa22a004ae9397f3d0be4`). `ZENODO_ACADEMIA_METADATA_aether_scan_v3_EN_HU.txt` is not in the repository folder. Author: David Szabolcsi (ORCID [0009-0005-6300-074X](https://orcid.org/0009-0005-6300-074X)).
+
+**Magyar:** A ZIP belső mappája `TAL_aether_scan_2026-12-15`. Ilyen nevű mappa nincs a `main` ágon, ezért a fa ezen a néven áll. A letéti fájlnév a 3. kiadást jelöli (`v3`). A scan a TAL skalárcsatolást x = 3,73965680325e-6 értéken tartja, és a megfigyelésekkel megengedett Einstein-éter együtthatókat változtatja (c13 = 0; szabad c1, c14, c2). A lassan forgó neutroncsillagok Route 2 erős terű spinprecessziós paraméterét, alpha2-kalapot számolja, és a Shao et al. 2013 magányos pulzáros korlátokkal veti össze (B1937+21, J1744-1134). Az O(Omega^4) számokat a javított `scripts/o4_route3.py` kód adja. A v3 kódot ([10.5281/zenodo.25229897](https://doi.org/10.5281/zenodo.25229897)) csak olvassa. A 3. kiadás a 2. kiadást ([10.5281/zenodo.25240718](https://doi.org/10.5281/zenodo.25240718)) javítja: minden fizikai szám és ítélet változatlan; a csak olvasható bemenetek az `inputs/` mappába kerültek, a beégetett munkakönyvtár-útvonalak kikerültek, és bekerült az `ENVIRONMENT.txt`, a `requirements.txt` és a `SHA256SUMS.txt`. Az érvényes lassúforgás-tartományban (c1 <= 1e-5 és c2 < 1e-4) a 97 stabil rácspont egyike sem éri el az 1,6e-9, 1,5e-8 vagy 2,5e-8 értéket vezető rendben. A Zenodo-archívum 3389381 bájt, SHA-256 `51c23ba320f204811937cda6dae4b17e0d9d9cb166fed7a4d8fd3024ce7923e4`. Szerző: Szabolcsi Dávid (ORCID [0009-0005-6300-074X](https://orcid.org/0009-0005-6300-074X)).
+
+Research computation, not peer reviewed.
+
+© 2026 David Szabolcsi (ORCID: 0009-0005-6300-074X) · License: CC BY-NC 4.0 International — Commercial use only with the author's permission.
+
+© 2026 Szabolcsi Dávid (ORCID: 0009-0005-6300-074X) · Licenc: CC BY-NC 4.0 International — Kereskedelmi hasznosítás kizárólag a szerző engedélyével.
+
+Verification: `cd TAL_aether_scan_2026-12-15 && sha256sum -c SHA256SUMS.txt`.
 
 ## TAL independent pure-aether O(Ω⁴) and coupled scalar-aether O(Ω²) verification, v2 audit package — 2026-12-18
 
