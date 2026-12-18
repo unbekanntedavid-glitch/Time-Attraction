@@ -1,0 +1,138 @@
+\documentclass[10.5pt,a4paper]{article}
+\usepackage{fontspec}
+\setmainfont{DejaVu Serif}
+\setsansfont{DejaVu Sans}
+\setmonofont{DejaVu Sans Mono}
+\usepackage[margin=2.0cm]{geometry}
+\usepackage{graphicx,booktabs,longtable,amsmath,amssymb,array,xcolor}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+
+\hypersetup{
+  pdftitle={Független TAL-csatolt O(Omega^4) B4 és k4 ellenőrzés (2026-12-18)},
+  pdfauthor={Szabolcsi Dávid (ORCID: 0009-0005-6300-074X)},
+  pdfsubject={A TAL-csatolt O(Omega^4) spin-precessziós válasz független levezetése és Hermite-Simpson BVP keresztellenőrzése}
+}
+
+\begin{document}
+\begin{center}
+{\Large\bfseries Idővonzási Törvény (TAL): A csatolt $O(\Omega^4)$ spin-precessziós $B_4$ és $k_4$ válasz független levezetése és numerikus keresztellenőrzése}\\[6pt]
+Szabolcsi Dávid (ORCID: 0009-0005-6300-074X) \quad 2026. december 18.\\[4pt]
+{\small Lezárja a \texttt{validation r4} (DOI \texttt{10.5281/zenodo.25397339}) és az \texttt{O($\Omega^4$)/O($\Omega^2$) v2} (DOI \texttt{10.5281/zenodo.25393531}) csomagokban nyitva hagyott hitelességi rést.}
+\end{center}
+
+\section*{Összefoglaló}
+A korábbi validációs munka (\texttt{validation r4}, DOI \texttt{10.5281/zenodo.25397339}) elkészítette a tiszta-éter $O(\Omega^4)$ és a TAL-csatolt $O(\Omega^2)$ független kódot (DOI \texttt{10.5281/zenodo.25393531}), ugyanakkor nyíltan jelezte az utolsó nyitott hitelességi rést: a \textbf{TAL-csatolt $O(\Omega^4)$ válasz ($B_4$ és $k_4$)} eddig csak egyetlen numerikus kódra támaszkodott (\texttt{o4\_route3.py}, ötödfokú B-spline Galerkin végeselemes módszer).
+
+Ez a csomag egy \textbf{második, valóban független levezetést és numerikus megoldót} ad a TAL-csatolt és keverési (admixture) csatolt $O(\Omega^4)$ spin-precessziós válaszra:
+\begin{itemize}
+\item \textbf{Független szimbolikus levezetés (\texttt{code/derive\_coupled\_o4.py}, \texttt{code/verify\_coupled\_o4\_symbolic.py}):} Közvetlenül a kovariáns Einstein-éter + skalár TAL/keverési hatásból SymPy-ban levezetve, az \texttt{o4\_route3.py} importálása, becsomagolása vagy átmásolása nélkül. Élő szimbolikus tesztek igazolják: (i)~a kétparaméteres $2n+1$ kioltást ($\chi_{24}, \chi_{22}, \chi_{13}, \chi_{04}$ kiesik $S_\phi^{(2,4)}$-ből, $\chi_{06}, \chi_{04}$ kiesik $S_\phi^{(0,6)}$-ból); (ii)~a keverési csatolás egzakt redukcióját TAL-ra $a/b = 0$-nál; (iii)~$\chi_{11}$ tiszta $\ell = 1, m = 1$ harmonikus szerkezetét $\psi = 90^\circ$-nál ($\psi = 0$-nál $\chi_{11} \equiv 0$); valamint (iv)~a koordináta-keretbeli $m_{4\ell}'$ éter $\delta$-héjak egzakt kioltását ($<10^{-15}$) az ortonormált radiális komponens $\hat{u}^r = \sqrt{g_{rr}}\,u^r$ folytonosságából következő $[u_{(1,4)}^r]$ ugrással szemben.
+\item \textbf{Független numerikus módszer (\texttt{code/coupled\_o4\_solve.py}):} Rögzített rácsú, EOS-töréspontokra illesztett 4. rendű Hermite--Simpson (Lobatto IIIA) ritkamátrixos lineáris BVP-megoldó szegmentált $\ln r$ tartományokon, egzakt Schwarzschild $Q_\ell(r/M-1)$ Robin külső peremfeltételekkel a skalár harmonikusokra és pontos polarizációval a kvadratikus variációs sűrűségekre.
+\item \textbf{Nulltesztek, konvergencia és keresztellenőrzés (24 futás, 6 csillagon):}
+  \begin{itemize}
+  \item \textbf{Nulltesztek:} Tiszta éter $c_{14}=0$ esetben $|B_4| = 9{,}73\times10^{-9}\,$km$^5$ ($|B_4|/c_2 = 2{,}43\times10^{-3}\,$km$^5$, $3{,}4\times$ szigorúbb az \texttt{o4\_route3} $8{,}2\times10^{-3}$ határánál). A TAL-mentes tiszta-éter SLy 1,4 ($b_1$) eset $-0{,}005\%$-ra egyezik a v2 csomaggal $r_{\rm resp}=200\,R$-nél és $+0{,}061\%$-ra $800\,R$-nél. Az izotrop $\ell=0$ kioltás $|\Delta B_4| < 10^{-15}$-ig pontos.
+  \item \textbf{Benchmark csillagok és H4 1,27:} Mind a 7 benchmark csillagon (SLy 1,4; APR4 1,4; H4 1,4; MPA1 1,4; H4 2,0; H4 1,27; SLy 1,4 régi) a $k_4$ eltérés az \texttt{o4\_route3}-tól mindössze \textbf{$+0{,}019\%$ … $+0{,}087\%$} ($<0{,}1\%$). A H4 1,27 csillagon (közel lágy $a_3$ módus, $|\lambda| \approx 5{,}01\times10^{-7}$) $k_4 = -1147{,}14$ vs. $-1146{,}15\,$km$^2$ ($+0{,}087\%$), $q_{\rm err}(a_3) < 10^{-15}$, semmilyen instabilitás nem jelentkezik.
+  \item \textbf{Mentőrács keverési sor (SLy 1,4, $a/b = 10$ – $10^4$):} $k_4$ egyezés $+0{,}08\%$ … $+0{,}56\%$ ($a/b \le 1000$), és $-2{,}17\% / -1{,}23\%$ a $B_2$ zérusátmenet környezetében ($a/b = 3000, 10^4$). Az $a/b = 227$ pontnál $B_{4,\rm sima}$ ($-0{,}365\%$) és $B_{4,\rm delta}$ ($+0{,}030\%$) $98{,}7\%$-ban kioltják egymást, így a majdnem nulla $B_4$-en $-23{,}5\%$ a relatív eltérés, miközben $k_4$ $+0{,}163\%$-on belül egyezik.
+  \item \textbf{Fizikai ítéletek:} A \texttt{validation r4} egyetlen egyes-pulzáros vagy feltételes kombinált ítélete sem változik.
+  \end{itemize}
+\end{itemize}
+
+\section{Kovariáns hatás és $2n+1$ variációs szerkezet}
+Geometriai egységekben ($G = c = 1$, hosszúság km-ben) a kovariáns Einstein-éter + skalár TAL/keverési hatás:
+\[
+S = \int d^4x\,\sqrt{-g}\left[\frac{R + L_{\rm ae}}{16\pi} - \frac{c_0}{8\pi} x\,g^{ab}\partial_a\chi\partial_b\chi + x c_0 \chi\Big((\varepsilon - 3 f_r P) + k_S(\varepsilon + P)(\gamma^2 - 1)\Big)\right],
+\]
+ahol $\phi = x\chi$, $x = 3{,}73965680325\times10^{-6}$, $\gamma = -u_{\rm ae}\cdot u_m$, és $L_{\rm ae} = -[c_1(\nabla u)^2 + c_2(\nabla\cdot u)^2 + c_3\nabla_a u^b\nabla_b u^a - c_4 a^2]$. A keverési anyagmetrikánál ($\tilde{g}_{ab} = e^{-2a\phi}[g_{ab} + (1 - e^{-2b\phi})u_a u_b]$, $a/b$ arány) $c_0 = (1+a/b)/(1+2a/b)$, $f_r = (a/b)/(1+a/b)$, $k_T = 1/(1+2a/b)$, $k_S = 1/(1+a/b) = k_T/c_0$. Tiszta TAL: $a/b = 0$; tiszta éter: $x = 0$.
+
+A GR Hartle--Thorne háttéren $w$-ben és $\Omega$-ban $O(\Omega^4)$-ig sorfejtve az időtükrözési szimmetria minden páratlan $(m+n)$ skalár rendet eltüntet ($\chi_{10}=\chi_{01}=\chi_{21}=\chi_{12}=\chi_{03}=0$). Az alsóbb rendű skalár mozgásegyenletekkel $\chi_{24}, \chi_{22}, \chi_{13}, \chi_{04}$ azonosan kiesik $S_\phi^{(2,4)}$-ből:
+\[
+\frac{S_\phi^{(2,4)}}{x c_0} = \int d^3x\left[\chi_{00} j_{24} + \chi_{20} j_{04} + \chi_{02} j_{22} + \chi_{11} j_{13} - \frac{\mathcal{K}_{04}^{ab}}{4\pi}\partial_a\chi_{00}\partial_b\chi_{20} - \frac{\mathcal{K}_{02}^{ab}}{4\pi}\partial_a\chi_{20}\partial_b\chi_{02} - \frac{\mathcal{K}_{02}^{ab}}{8\pi}\partial_a\chi_{11}\partial_b\chi_{11}\right].
+\]
+Hasonlóképpen $S_\phi^{(0,6)}$-ból $\chi_{06}$ és $\chi_{04}$ kiesik, így a $(0,3)$ étermezőt ($a_3 = (a_{31}, a_{33})$) pontosan a $\chi_{00} j_{06}(a_3) + \chi_{02} j_{04}(a_3)$ tag csatolja a skalár szektorhoz.
+
+\textbf{EOS-törésponti $\delta$-héjak és ortonormált kioltás.} A szakaszonként politróp EOS határokon ($r_k$) $E_1 = d\varepsilon/dH$ ugrik ($\Delta E_{1,k}$), ami $E_2$-ben $(\Delta E_{1,k}/|H_0'(r_k)|)\delta(r - r_k)$ tagot ad; ez lineárisan lép be $j_{\rm stat}^{(0,4)}$-be és $j_{\rm kin}^{(2,4)}$-be, létrehozva a $B_{4,\rm delta}$ skalár $\delta$-héj járulékot. Ezzel szemben a $g_{rr}^{(0,4)}$-beli $[m_{4\ell}]$ ($\ell=0,2,4$) ugrások kizárólag a $\nabla_r u^r = g_{rr}^{-1/2}\partial_r(\sqrt{g_{rr}}\,u^r)$ kombinációban lépnek be $L_{\rm ae}$-be. Az ortonormált radiális komponens $\hat{u}^r = \sqrt{g_{rr}}\,u^r$ folytonosságából következő $[u_{(1,4)}^r]$ ugrás $2n+1$ parciális integrálási határtagja pontosan kioltja a koordináta-keretbeli $m_{4\ell}'$ $\delta$-héjat (szimbolikusan igazolva $<10^{-15}$-ig).
+
+\section{Nulltesztek, konvergencia és keresztellenőrzési eredmények}
+Mind a 24 eset a szegmentált 4. rendű Hermite--Simpson megoldóval (\texttt{coupled\_o4\_solve.py}) futott le ($q_{\rm err} \le 10^{-11}$, ritkamátrixos lineáris reziduum $\le 2\times10^{-14}$, stacionaritás $|dL/d\lambda|_{\lambda=1} \le 10^{-5}$).
+
+\begin{table}[h]
+\centering
+\small
+\caption{Nulltesztek és rács- / külső sugár konvergencia SLy 1,4 csillagon ($b_1$, ha nincs más jelölve).}
+\begin{tabular}{lrrrrr}
+\toprule
+Teszt eset & $r_{\rm resp}/R$ & $N_R$ & $B_2\;[\mathrm{km}^3]$ & $B_4\;[\mathrm{km}^5]$ & $k_4\;[\mathrm{km}^2]$ \\
+\midrule
+$c_{14}=0$ tiszta éter (null) & 200 & 2000 & $-1{,}245\times10^{-12}$ & $+9{,}726\times10^{-9}$ & ($|B_4|/c_2 = 2{,}43\times10^{-3}$) \\
+$c_{14}=0$ TAL bekapcsolva & 200 & 2000 & $+2{,}41638\times10^{-5}$ & $-3{,}71554\times10^{-4}$ & $-711{,}964$ \\
+TAL-mentes tiszta éter ($b_1$) & 200 & 2000 & $-4{,}89775\times10^{-9}$ & $-4{,}01120\times10^{-6}$ & $+122{,}400$ ($-0{,}005\%$ vs v2) \\
+TAL-mentes tiszta éter ($b_1$) & 800 & 2400 & $-4{,}89776\times10^{-9}$ & $-4{,}01970\times10^{-6}$ & $+124{,}134$ ($+0{,}061\%$ vs v2) \\
+Izotrop $\ell=0$ nullázva (\texttt{zero\_l0}) & 200 & 2000 & $+2{,}41525\times10^{-5}$ & $-3{,}81240\times10^{-4}$ & $-712{,}372$ ($|\Delta B_4|<10^{-15}$) \\
+\midrule
+Konvergencia $N_R=1000$ (TAL) & 200 & 1000 & $+2{,}41537\times10^{-5}$ & $-3{,}53976\times10^{-4}$ & $-711{,}243$ \\
+Konvergencia $N_R=2000$ (TAL) & 200 & 2000 & $+2{,}41525\times10^{-5}$ & $-3{,}81240\times10^{-4}$ & $-712{,}372$ \\
+Konvergencia $N_R=3000$ (TAL) & 200 & 3000 & $+2{,}41523\times10^{-5}$ & $-3{,}82159\times10^{-4}$ & $-712{,}410$ ($+0{,}005\%$ vs 2000) \\
+Konvergencia $r_{\rm resp}=400\,R$ & 400 & 2200 & $+2{,}41525\times10^{-5}$ & $-3{,}85737\times10^{-4}$ & $-712{,}558$ \\
+Konvergencia $r_{\rm resp}=800\,R$ & 800 & 2400 & $+2{,}41524\times10^{-5}$ & $-3{,}84584\times10^{-4}$ & $-712{,}511$ ($-0{,}007\%$ vs 400) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\centering
+\scriptsize
+\caption{Keresztellenőrzés: független Hermite--Simpson kód (\texttt{ind}) vs. \texttt{o4\_route3} (\texttt{ref}), $r_{\rm resp}=200\,R$.}
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+Eset & $\Delta B_2\,(\%)$ & $\Delta B_{4,\rm sm}\,(\%)$ & $\Delta B_{4,\rm dl}\,(\%)$ & $B_{4,\rm ind}\;[\mathrm{km}^5]$ & $B_{4,\rm ref}\;[\mathrm{km}^5]$ & $\Delta B_4\,(\%)$ & $k_{4,\rm ind}$ & $k_{4,\rm ref}$ & $\Delta k_4\,(\%)$ \\
+\midrule
+SLy 1,4 új & $+0{,}031$ & $-0{,}123$ & $+0{,}026$ & $-3{,}812\times10^{-4}$ & $-3{,}690\times10^{-4}$ & $+3{,}317$ & $-712{,}37$ & $-711{,}87$ & $+0{,}071$ \\
+APR4 1,4 új & $+0{,}037$ & $-0{,}102$ & $+0{,}026$ & $+9{,}646\times10^{-4}$ & $+9{,}744\times10^{-4}$ & $-1{,}005$ & $-593{,}23$ & $-592{,}80$ & $+0{,}073$ \\
+H4 1,4 új & $+0{,}030$ & $-0{,}084$ & $+0{,}024$ & $+2{,}356\times10^{-3}$ & $+2{,}380\times10^{-3}$ & $-1{,}005$ & $-1150{,}42$ & $-1149{,}56$ & $+0{,}074$ \\
+MPA1 1,4 új & $+0{,}040$ & $-0{,}148$ & $+0{,}027$ & $-5{,}452\times10^{-3}$ & $-5{,}432\times10^{-3}$ & $+0{,}360$ & $-1108{,}68$ & $-1108{,}01$ & $+0{,}060$ \\
+H4 2,0 új & $+0{,}038$ & $+1{,}262$ & $+0{,}036$ & $-6{,}040\times10^{-3}$ & $-6{,}034\times10^{-3}$ & $+0{,}109$ & $-554{,}39$ & $-554{,}28$ & $+0{,}019$ \\
+H4 1,27 új & $+0{,}032$ & $-0{,}069$ & $+0{,}023$ & $+5{,}968\times10^{-3}$ & $+5{,}989\times10^{-3}$ & $-0{,}364$ & $-1147{,}14$ & $-1146{,}15$ & $+0{,}087$ \\
+SLy 1,4 régi & $+0{,}002$ & $-0{,}005$ & $+0{,}027$ & $-7{,}760\times10^{-2}$ & $-7{,}760\times10^{-2}$ & $-0{,}004$ & $+825{,}66$ & $+825{,}74$ & $-0{,}010$ \\
+\midrule
+SLy 1,4 kev.\ $a/b=10$ & $+0{,}018$ & $-0{,}120$ & $+0{,}031$ & $+7{,}543\times10^{-5}$ & $+7{,}589\times10^{-5}$ & $-0{,}595$ & $-615{,}53$ & $-615{,}02$ & $+0{,}082$ \\
+SLy 1,4 kev.\ $a/b=100$ & $-0{,}016$ & $-0{,}190$ & $+0{,}031$ & $+5{,}314\times10^{-6}$ & $+5{,}377\times10^{-6}$ & $-1{,}185$ & $-639{,}07$ & $-638{,}38$ & $+0{,}107$ \\
+SLy 1,4 kev.\ $a/b=227$ & $-0{,}019$ & $-0{,}365$ & $+0{,}030$ & $+1{,}390\times10^{-7}$ & $+1{,}818\times10^{-7}$ & $-23{,}547$ & $-692{,}93$ & $-691{,}81$ & $+0{,}163$ \\
+SLy 1,4 kev.\ $a/b=500$ & $-0{,}208$ & $-0{,}970$ & $+0{,}031$ & $-2{,}119\times10^{-6}$ & $-2{,}090\times10^{-6}$ & $+1{,}348$ & $-841{,}43$ & $-839{,}21$ & $+0{,}265$ \\
+SLy 1,4 kev.\ $a/b=1000$ & $-0{,}295$ & $+4{,}273$ & $+0{,}030$ & $-3{,}063\times10^{-6}$ & $-3{,}036\times10^{-6}$ & $+0{,}890$ & $-1325{,}74$ & $-1318{,}35$ & $+0{,}561$ \\
+SLy 1,4 kev.\ $a/b=3000$ & $+2{,}108$ & $+0{,}715$ & $+0{,}031$ & $-3{,}695\times10^{-6}$ & $-3{,}674\times10^{-6}$ & $+0{,}565$ & $+1554{,}67$ & $+1589{,}22$ & $-2{,}174$ \\
+SLy 1,4 kev.\ $a/b=10^4$ & $+0{,}885$ & $+0{,}537$ & $+0{,}031$ & $-3{,}916\times10^{-6}$ & $-3{,}897\times10^{-6}$ & $+0{,}505$ & $+302{,}27$ & $+306{,}05$ & $-1{,}232$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.88\textwidth]{../figures/hu/fig1_benchmark_crosscheck.png}
+\caption{Benchmark csillagok és H4 1,27 keresztellenőrzése: $k_4$ és relatív eltérések a független Hermite--Simpson megoldó és az \texttt{o4\_route3} között.}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.88\textwidth]{../figures/hu/fig2_rescue_admix.png}
+\caption{SLy 1,4 mentőrács keverési sor ($a/b = 10$ – $10^4$): $B_4$ és relatív eltérések az \texttt{o4\_route3}-hoz képest.}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.88\textwidth]{../figures/hu/fig3_convergence.png}
+\caption{Rácsfinomítási ($N_R$) és külső sugár ($r_{\rm resp}/R$) konvergencia SLy 1,4 csillagon ($b_1$, TAL bekapcsolva).}
+\end{figure}
+
+\section{Megmaradó hitelességi megjegyzések}
+\begin{itemize}
+\item \textbf{Közelítő kioltási pontok:} Az SLy 1,4 új benchmark ($95{,}5\%$-os kioltás $B_{4,\rm sima}$ és $B_{4,\rm delta}$ között) és az SLy 1,4 keverési $a/b=227$ ($98{,}7\%$-os kioltás) pontoknál a $B_{4,\rm sima}$ tizedszázalékos eltérése felnagyítódik a majdnem nulla $B_4$-en ($+3{,}3\%$ és $-23{,}5\%$), miközben $k_4$ $+0{,}071\%$-ra, illetve $+0{,}163\%$-ra egyezik. $r_{\rm resp}=400\,R$-nél az SLy 1,4 $B_4$ eltérése az \texttt{o4\_route3}-tól már csak $+0{,}62\%$.
+\item \textbf{Feltételes kombinált határok:} A kétpulzáros kombinált mentőrács-ítéletek továbbra is a Shao et al.\ (2013) statisztikai feltevéseitől függenek; az egyes-pulzáros ítéletek nem függenek tőlük.
+\item \textbf{Hatály:} A köbös Galileon Vainshtein-árnyékolt mentőpontok ($\rho_V$) és az $O(\Omega^6)$ korrekciók nem részei ennek a kódnak; a jelen TAL- és keverési szektor bezárja a nyitott TAL-csatolt $O(\Omega^4)$ rést.
+\end{itemize}
+
+\vfill
+\hrule
+\vspace{4pt}
+{\footnotesize \textcopyright\ 2026 Szabolcsi Dávid (ORCID: 0009-0005-6300-074X) $\cdot$ Licenc: CC BY-NC 4.0 International --- Kereskedelmi hasznosítás kizárólag a szerző engedélyével.}
+\end{document}

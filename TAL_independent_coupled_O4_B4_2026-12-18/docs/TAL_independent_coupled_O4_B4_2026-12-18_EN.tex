@@ -1,0 +1,138 @@
+\documentclass[10.5pt,a4paper]{article}
+\usepackage{fontspec}
+\setmainfont{DejaVu Serif}
+\setsansfont{DejaVu Sans}
+\setmonofont{DejaVu Sans Mono}
+\usepackage[margin=2.0cm]{geometry}
+\usepackage{graphicx,booktabs,longtable,amsmath,amssymb,array,xcolor}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+
+\hypersetup{
+  pdftitle={Independent TAL-coupled O(Omega^4) B4 and k4 verification (2026-12-18)},
+  pdfauthor={David Szabolcsi (ORCID: 0009-0005-6300-074X)},
+  pdfsubject={Independent derivation and Hermite-Simpson BVP cross-check of TAL-coupled O(Omega^4) spin-precession response}
+}
+
+\begin{document}
+\begin{center}
+{\Large\bfseries Time Attraction Law (TAL): Independent Derivation and Numerical Cross-Check of the Coupled $O(\Omega^4)$ Spin-Precession Response $B_4$ and $k_4$}\\[6pt]
+David Szabolcsi (ORCID: 0009-0005-6300-074X) \quad 18 December 2026\\[4pt]
+{\small Closes the open credibility gap flagged in \texttt{validation r4} (DOI \texttt{10.5281/zenodo.25397339}) and \texttt{O($\Omega^4$)/O($\Omega^2$) v2} (DOI \texttt{10.5281/zenodo.25393531}).}
+\end{center}
+
+\section*{Executive Summary}
+Earlier validation work (\texttt{validation r4}, DOI \texttt{10.5281/zenodo.25397339}) established an independent pure-aether $O(\Omega^4)$ code and an independent TAL-coupled $O(\Omega^2)$ code (DOI \texttt{10.5281/zenodo.25393531}), while flagging one remaining credibility gap: the \textbf{TAL-coupled $O(\Omega^4)$ response $B_4$ (and $k_4$)} had only a single numerical implementation (\texttt{o4\_route3.py}, quintic B-spline Galerkin FEM).
+
+This package supplies a \textbf{second, genuinely independent derivation and numerical implementation} of the TAL-coupled and admixture-coupled $O(\Omega^4)$ spin-precession response:
+\begin{itemize}
+\item \textbf{Independent symbolic derivation (\texttt{code/derive\_coupled\_o4.py}, \texttt{code/verify\_coupled\_o4\_symbolic.py}):} Derived directly from the covariant Einstein-aether + scalar TAL/admixture action in SymPy without importing, wrapping, or reusing \texttt{o4\_route3.py}. Live symbolic checks prove: (i)~the two-parameter $2n+1$ cancellation of $\chi_{24}, \chi_{22}, \chi_{13}, \chi_{04}$ in $S_\phi^{(2,4)}$ and $\chi_{06}, \chi_{04}$ in $S_\phi^{(0,6)}$; (ii)~exact admixture-to-TAL reduction at $a/b = 0$; (iii)~pure $\ell = 1, m = 1$ harmonic structure of $\chi_{11}$ for $\psi = 90^\circ$ ($\chi_{11} \equiv 0$ for $\psi = 0$); and (iv)~exact cancellation ($<10^{-15}$) of coordinate-frame $m_{4\ell}'$ aether $\delta$-shells against the step jump $[u_{(1,4)}^r]$ required by continuity of the orthonormal radial component $\hat{u}^r = \sqrt{g_{rr}}\,u^r$.
+\item \textbf{Independent numerical method (\texttt{code/coupled\_o4\_solve.py}):} Fixed-grid, EOS-kink-aligned 4th-order Hermite--Simpson (Lobatto IIIA) sparse linear BVP solver on segmented $\ln r$ intervals, paired with exact Schwarzschild $Q_\ell(r/M-1)$ Robin exterior boundary conditions for scalar harmonics and exact polarization of the quadratic variational densities.
+\item \textbf{Null tests, convergence, and cross-check (24 cases across 6 stars):}
+  \begin{itemize}
+  \item \textbf{Null tests:} Pure-aether $c_{14}=0$ gives $|B_4| = 9.73\times10^{-9}\,$km$^5$ ($|B_4|/c_2 = 2.43\times10^{-3}\,$km$^5$, $3.4\times$ tighter than \texttt{o4\_route3}'s $8.2\times10^{-3}$). TAL-off pure-aether SLy 1.4 ($b_1$) matches \texttt{o4\_scan\_v2} to $-0.005\%$ at $r_{\rm resp}=200\,R$ and $+0.061\%$ at $800\,R$. Isotropic $\ell=0$ cancellation holds to $|\Delta B_4| < 10^{-15}$.
+  \item \textbf{Benchmark stars and H4 1.27:} Across all 7 benchmark stars (SLy 1.4, APR4 1.4, H4 1.4, MPA1 1.4, H4 2.0, H4 1.27, SLy 1.4 old), $k_4$ agrees with \texttt{o4\_route3} to \textbf{$+0.019\%$ to $+0.087\%$} (less than $0.1\%$). On H4 1.27 (near-soft $a_3$ mode $|\lambda| \approx 5.01\times10^{-7}$), $k_4 = -1147.14$ vs $-1146.15\,$km$^2$ ($+0.087\%$), with stationarity residual $q_{\rm err}(a_3) < 10^{-15}$ and no instability.
+  \item \textbf{Rescue-grid admixture sequence (SLy 1.4, $a/b = 10$ to $10^4$):} $k_4$ agrees to $+0.08\%$ to $+0.56\%$ for $a/b \le 1000$, and $-2.17\% / -1.23\%$ across the $B_2$ zero crossing ($a/b = 3000, 10^4$). At $a/b = 227$, $B_{4,\rm smooth}$ ($-0.365\%$) and $B_{4,\rm delta}$ ($+0.030\%$) cancel by $98.7\%$, magnifying into $-23.5\%$ on the near-zero $B_4$ while $k_4$ agrees to $+0.163\%$.
+  \item \textbf{Physics verdicts:} All single-pulsar and conditional combined verdicts from \texttt{validation r4} remain unchanged.
+  \end{itemize}
+\end{itemize}
+
+\section{Covariant Action and $2n+1$ Variational Structure}
+In geometric units ($G = c = 1$, lengths in km), the covariant Einstein-aether + scalar TAL/admixture action is
+\[
+S = \int d^4x\,\sqrt{-g}\left[\frac{R + L_{\rm ae}}{16\pi} - \frac{c_0}{8\pi} x\,g^{ab}\partial_a\chi\partial_b\chi + x c_0 \chi\Big((\varepsilon - 3 f_r P) + k_S(\varepsilon + P)(\gamma^2 - 1)\Big)\right],
+\]
+with $\phi = x\chi$, $x = 3.73965680325\times10^{-6}$, $\gamma = -u_{\rm ae}\cdot u_m$, and $L_{\rm ae} = -[c_1(\nabla u)^2 + c_2(\nabla\cdot u)^2 + c_3\nabla_a u^b\nabla_b u^a - c_4 a^2]$. For the admixture matter metric $\tilde{g}_{ab} = e^{-2a\phi}[g_{ab} + (1 - e^{-2b\phi})u_a u_b]$ with ratio $a/b$, the couplings are $c_0 = (1+a/b)/(1+2a/b)$, $f_r = (a/b)/(1+a/b)$, $k_T = 1/(1+2a/b)$, $k_S = 1/(1+a/b) = k_T/c_0$. Pure TAL is $a/b = 0$ ($c_0=1, f_r=0, k_S=k_T=1$); pure aether is $x = 0$.
+
+Expanding in boost $w$ and spin $\Omega$ on the GR Hartle--Thorne background to $O(\Omega^4)$, time-reversal symmetry eliminates all odd $(m+n)$ scalar orders ($\chi_{10}=\chi_{01}=\chi_{21}=\chi_{12}=\chi_{03}=0$). Applying the lower-order scalar Euler--Lagrange equations eliminates $\chi_{24}, \chi_{22}, \chi_{13}, \chi_{04}$ identically from $S_\phi^{(2,4)}$, leaving seven explicit terms:
+\[
+\frac{S_\phi^{(2,4)}}{x c_0} = \int d^3x\left[\chi_{00} j_{24} + \chi_{20} j_{04} + \chi_{02} j_{22} + \chi_{11} j_{13} - \frac{\mathcal{K}_{04}^{ab}}{4\pi}\partial_a\chi_{00}\partial_b\chi_{20} - \frac{\mathcal{K}_{02}^{ab}}{4\pi}\partial_a\chi_{20}\partial_b\chi_{02} - \frac{\mathcal{K}_{02}^{ab}}{8\pi}\partial_a\chi_{11}\partial_b\chi_{11}\right],
+\]
+where $\mathcal{K}^{ab} = \sqrt{-g}\,g^{ab}$ and $j = \sqrt{-g}[(\varepsilon - 3f_r P) + k_S(\varepsilon+P)(\gamma^2-1)]$. Likewise, in $S_\phi^{(0,6)}$, $\chi_{06}$ and $\chi_{04}$ cancel identically, leaving $\chi_{00} j_{06}(a_3) + \chi_{02} j_{04}(a_3)$ to couple the $(0,3)$ aether field $a_3 = (a_{31}, a_{33})$ to the scalar sector.
+
+\textbf{EOS kink $\delta$-shells and orthonormal cancellation.} At each piecewise-polytrope EOS boundary $r_k$ ($H_0(r_k)=H_k$), $E_1 = d\varepsilon/dH$ jumps by $\Delta E_{1,k}$, producing a distributional term $E_2 = E_2^{\rm smooth} + \sum_k (\Delta E_{1,k}/|H_0'(r_k)|)\delta(r - r_k)$ that enters $j_{\rm stat}^{(0,4)}$ and $j_{\rm kin}^{(2,4)}$ linearly and yields the explicit scalar $\delta$-shell contribution $B_{4,\rm delta}$. By contrast, the step discontinuities $[m_{4\ell}]$ ($\ell=0,2,4$) in $g_{rr}^{(0,4)}$ enter $L_{\rm ae}$ exclusively through $\nabla_r u^r = g_{rr}^{-1/2}\partial_r(\sqrt{g_{rr}}\,u^r)$. Continuity of the orthonormal radial component $\hat{u}^r = \sqrt{g_{rr}}\,u^r$ requires $[u_{(1,4)}^r] = -([m_{4\ell}]P_\ell/(r-2m))u_{(1,0)}^r$, whose $2n+1$ integration-by-parts boundary term cancels the explicit $m_{4\ell}'$ $\delta$-shell identically (verified symbolically to $<10^{-15}$).
+
+\section{Null Tests, Convergence, and Cross-Check Results}
+All 24 runs were executed with the kink-aligned 4th-order Hermite--Simpson solver (\texttt{coupled\_o4\_solve.py}), with $q_{\rm err} \le 10^{-11}$, linear sparse residuals $\le 2\times10^{-14}$, and variational stationarity $|dL/d\lambda|_{\lambda=1} \le 10^{-5}$.
+
+\begin{table}[h]
+\centering
+\small
+\caption{Null tests and grid / outer-radius convergence on SLy 1.4 ($b_1$ unless noted).}
+\begin{tabular}{lrrrrr}
+\toprule
+Test case & $r_{\rm resp}/R$ & $N_R$ & $B_2\;[\mathrm{km}^3]$ & $B_4\;[\mathrm{km}^5]$ & $k_4\;[\mathrm{km}^2]$ \\
+\midrule
+$c_{14}=0$ pure aether (null) & 200 & 2000 & $-1.245\times10^{-12}$ & $+9.726\times10^{-9}$ & ($|B_4|/c_2 = 2.43\times10^{-3}$) \\
+$c_{14}=0$ TAL-on & 200 & 2000 & $+2.41638\times10^{-5}$ & $-3.71554\times10^{-4}$ & $-711.964$ \\
+TAL-off pure aether ($b_1$) & 200 & 2000 & $-4.89775\times10^{-9}$ & $-4.01120\times10^{-6}$ & $+122.400$ ($-0.005\%$ vs v2) \\
+TAL-off pure aether ($b_1$) & 800 & 2400 & $-4.89776\times10^{-9}$ & $-4.01970\times10^{-6}$ & $+124.134$ ($+0.061\%$ vs v2) \\
+Isotropic $\ell=0$ zeroed (\texttt{zero\_l0}) & 200 & 2000 & $+2.41525\times10^{-5}$ & $-3.81240\times10^{-4}$ & $-712.372$ ($|\Delta B_4|<10^{-15}$) \\
+\midrule
+Convergence $N_R=1000$ (TAL) & 200 & 1000 & $+2.41537\times10^{-5}$ & $-3.53976\times10^{-4}$ & $-711.243$ \\
+Convergence $N_R=2000$ (TAL) & 200 & 2000 & $+2.41525\times10^{-5}$ & $-3.81240\times10^{-4}$ & $-712.372$ \\
+Convergence $N_R=3000$ (TAL) & 200 & 3000 & $+2.41523\times10^{-5}$ & $-3.82159\times10^{-4}$ & $-712.410$ ($+0.005\%$ vs 2000) \\
+Convergence $r_{\rm resp}=400\,R$ & 400 & 2200 & $+2.41525\times10^{-5}$ & $-3.85737\times10^{-4}$ & $-712.558$ \\
+Convergence $r_{\rm resp}=800\,R$ & 800 & 2400 & $+2.41524\times10^{-5}$ & $-3.84584\times10^{-4}$ & $-712.511$ ($-0.007\%$ vs 400) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\centering
+\scriptsize
+\caption{Production cross-check: independent Hermite--Simpson code (\texttt{ind}) vs \texttt{o4\_route3} (\texttt{ref}) at $r_{\rm resp}=200\,R$.}
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+Case & $\Delta B_2\,(\%)$ & $\Delta B_{4,\rm sm}\,(\%)$ & $\Delta B_{4,\rm dl}\,(\%)$ & $B_{4,\rm ind}\;[\mathrm{km}^5]$ & $B_{4,\rm ref}\;[\mathrm{km}^5]$ & $\Delta B_4\,(\%)$ & $k_{4,\rm ind}$ & $k_{4,\rm ref}$ & $\Delta k_4\,(\%)$ \\
+\midrule
+SLy 1.4 new & $+0.031$ & $-0.123$ & $+0.026$ & $-3.812\times10^{-4}$ & $-3.690\times10^{-4}$ & $+3.317$ & $-712.37$ & $-711.87$ & $+0.071$ \\
+APR4 1.4 new & $+0.037$ & $-0.102$ & $+0.026$ & $+9.646\times10^{-4}$ & $+9.744\times10^{-4}$ & $-1.005$ & $-593.23$ & $-592.80$ & $+0.073$ \\
+H4 1.4 new & $+0.030$ & $-0.084$ & $+0.024$ & $+2.356\times10^{-3}$ & $+2.380\times10^{-3}$ & $-1.005$ & $-1150.42$ & $-1149.56$ & $+0.074$ \\
+MPA1 1.4 new & $+0.040$ & $-0.148$ & $+0.027$ & $-5.452\times10^{-3}$ & $-5.432\times10^{-3}$ & $+0.360$ & $-1108.68$ & $-1108.01$ & $+0.060$ \\
+H4 2.0 new & $+0.038$ & $+1.262$ & $+0.036$ & $-6.040\times10^{-3}$ & $-6.034\times10^{-3}$ & $+0.109$ & $-554.39$ & $-554.28$ & $+0.019$ \\
+H4 1.27 new & $+0.032$ & $-0.069$ & $+0.023$ & $+5.968\times10^{-3}$ & $+5.989\times10^{-3}$ & $-0.364$ & $-1147.14$ & $-1146.15$ & $+0.087$ \\
+SLy 1.4 old & $+0.002$ & $-0.005$ & $+0.027$ & $-7.760\times10^{-2}$ & $-7.760\times10^{-2}$ & $-0.004$ & $+825.66$ & $+825.74$ & $-0.010$ \\
+\midrule
+SLy 1.4 admix $a/b=10$ & $+0.018$ & $-0.120$ & $+0.031$ & $+7.543\times10^{-5}$ & $+7.589\times10^{-5}$ & $-0.595$ & $-615.53$ & $-615.02$ & $+0.082$ \\
+SLy 1.4 admix $a/b=100$ & $-0.016$ & $-0.190$ & $+0.031$ & $+5.314\times10^{-6}$ & $+5.377\times10^{-6}$ & $-1.185$ & $-639.07$ & $-638.38$ & $+0.107$ \\
+SLy 1.4 admix $a/b=227$ & $-0.019$ & $-0.365$ & $+0.030$ & $+1.390\times10^{-7}$ & $+1.818\times10^{-7}$ & $-23.547$ & $-692.93$ & $-691.81$ & $+0.163$ \\
+SLy 1.4 admix $a/b=500$ & $-0.208$ & $-0.970$ & $+0.031$ & $-2.119\times10^{-6}$ & $-2.090\times10^{-6}$ & $+1.348$ & $-841.43$ & $-839.21$ & $+0.265$ \\
+SLy 1.4 admix $a/b=1000$ & $-0.295$ & $+4.273$ & $+0.030$ & $-3.063\times10^{-6}$ & $-3.036\times10^{-6}$ & $+0.890$ & $-1325.74$ & $-1318.35$ & $+0.561$ \\
+SLy 1.4 admix $a/b=3000$ & $+2.108$ & $+0.715$ & $+0.031$ & $-3.695\times10^{-6}$ & $-3.674\times10^{-6}$ & $+0.565$ & $+1554.67$ & $+1589.22$ & $-2.174$ \\
+SLy 1.4 admix $a/b=10^4$ & $+0.885$ & $+0.537$ & $+0.031$ & $-3.916\times10^{-6}$ & $-3.897\times10^{-6}$ & $+0.505$ & $+302.27$ & $+306.05$ & $-1.232$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.88\textwidth]{../figures/en/fig1_benchmark_crosscheck.png}
+\caption{Benchmark stars and H4 1.27 cross-check: $k_4$ and relative differences between independent Hermite--Simpson solver and \texttt{o4\_route3}.}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.88\textwidth]{../figures/en/fig2_rescue_admix.png}
+\caption{SLy 1.4 rescue-grid admixture sequence ($a/b = 10$ to $10^4$): $B_4$ and relative differences vs \texttt{o4\_route3}.}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.88\textwidth]{../figures/en/fig3_convergence.png}
+\caption{Grid-resolution ($N_R$) and outer-radius ($r_{\rm resp}/R$) convergence on SLy 1.4 ($b_1$, TAL-on).}
+\end{figure}
+
+\section{Remaining Credibility Notes}
+\begin{itemize}
+\item \textbf{Near-cancellation points:} On SLy 1.4 new ($95.5\%$ cancellation between $B_{4,\rm smooth}$ and $B_{4,\rm delta}$) and SLy 1.4 admix $a/b=227$ ($98.7\%$ cancellation), sub-percent differences in $B_{4,\rm smooth}$ magnify into larger relative shifts in $B_4$ ($+3.3\%$ and $-23.5\%$), while $k_4$ agrees to $+0.071\%$ and $+0.163\%$ respectively. At $r_{\rm resp}=400\,R$, SLy 1.4 $B_4$ agrees with \texttt{o4\_route3} to $+0.62\%$.
+\item \textbf{Conditional combined bounds:} Combined two-pulsar rescue verdicts remain conditional on the statistical assumptions of Shao et al.\ (2013); single-pulsar verdicts do not depend on them.
+\item \textbf{Scope of this cross-check:} Cubic-galileon Vainshtein-screened rescue points ($\rho_V$) and $O(\Omega^6)$ corrections are not re-implemented in this code; the TAL and admixture sectors covered here close the open TAL-coupled $O(\Omega^4)$ gap.
+\end{itemize}
+
+\vfill
+\hrule
+\vspace{4pt}
+{\footnotesize \textcopyright\ 2026 David Szabolcsi (ORCID: 0009-0005-6300-074X) $\cdot$ License: CC BY-NC 4.0 International --- Commercial use only with the author's permission.}
+\end{document}
