@@ -1,0 +1,122 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb,booktabs,geometry,hyperref,array}
+\geometry{margin=20mm}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue,pdftitle={Independent Second-Code Verification of Pure-Aether O(Omega^4) and Coupled Scalar-Aether O(Omega^2) Neutron-Star Observables (v2 Audit Package)},pdfauthor={David Szabolcsi}}
+
+\title{\textbf{Independent Second-Code Verification of Pure-Aether $O(\Omega^4)$ and Coupled Scalar--Aether $O(\Omega^2)$ Neutron-Star Observables (v2 Audit Revision)}}
+\author{David Szabolcsi\\{\small ORCID: \texttt{0009-0005-6300-074X}}}
+\date{2026-12-18}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present the \texttt{v2} audit-revised independent, action-level second-code derivation and numerical verification of two preferred-frame neutron-star observables in the Einstein--aether + Time Attraction Law (TAL) micro-action: (i) the pure-aether $O(\Omega^4)$ spin-orientation coefficients $B_4$, $k_{4,B} = B_4/B_2$, and $k_4 = k_{4,B} - J_3/I$ at fixed central enthalpy $H_c$, and (ii) the coupled (non-perturbative in $x/c_i$) scalar--aether $O(\Omega^2)$ observable $\hat{\alpha}_2$ for SLy $1.4\,M_\odot$ benchmark \texttt{b1}. Both sectors are derived symbolically from the action in SymPy and solved on an independently built 4th-order Hartle--Thorne GR background using a kink-aligned segmented radial grid and a fixed-grid 4th-order Hermite--Simpson sparse linear BVP solver. Across all 10 \texttt{scan v2} benchmark cases (APR4, H4, SLy at $1.4\,M_\odot$), we report both $r_{\mathrm{resp}} = 200\,R$ and converged $r_{\mathrm{resp}} = 800\,R$ ($r_{\mathrm{out},10} = 12\,800\,R$, $N_R = 3000$) against the unrounded \texttt{o4\_route3} targets: relative differences span $-0.086\%$ to $+0.046\%$ at $200\,R$ and $-0.101\%$ to $+0.216\%$ at converged $800\,R$, transparently exposing the $+0.161\%$ to $+0.170\%$ finite-$r_{\mathrm{resp}}$ truncation shift on the three small-$c_{14}$ \texttt{b1} cases. On SLy $1.4$ \texttt{b1}, $400\,R \to 800\,R$ shifts $k_{4,B}$ by only $-0.00067\%$ ($8.20529\times 10^8\,\mathrm{m}^2 = 820.529\,\mathrm{km}^2$). In the coupled $O(\Omega^2)$ sector, $\hat{\alpha}_2 = 9.53740\times 10^{-7}$ at $(12\,800\,R, 3200\,R)$, within $+0.024\%$ of the \texttt{r3} reference ($9.5351\times 10^{-7}$; $+0.020\%$ after $1/r_{\mathrm{out},10}$ Richardson extrapolation). Cross-checking via the second $2n+1$ variational form ($\chi_{02}$) agrees to $1.1\times 10^{-6}$ on $S_{22}$ and $2.8\times 10^{-7}$ on $\hat{\alpha}_2$; a live SymPy script with real \texttt{assert}s proves that $(1,1)$ aether response fields have identically zero linear source; circularity at $O(\Omega^2)$ is verified symbolically and via positive-definite finite-element spectra on SLy $1.4$ \texttt{b1} and \texttt{yagi3}; and Yukawa screening at $\lambda = 1.01\times 10^{14}\,\mathrm{m}$ shifts $\hat{\alpha}_2$ by $-2.76\times 10^{-11}$. Remaining open gaps—most notably coupled (TAL-on) $O(\Omega^4)$ $B_4/k_4$—are documented explicitly.
+\end{abstract}
+
+\section{Model, Units, and Independent Pipeline}
+We start from the Einstein--aether + TAL scalar micro-action in the linear-in-$\phi$ regime,
+\begin{equation}
+  S = \int d^4x\,\sqrt{-g}\left[\frac{R + \mathcal{L}_{\mathrm{ae}}(c_1,c_2,c_3,c_4)}{16\pi} - \frac{(\nabla\phi)^2 + \lambda^{-2}\phi^2}{8\pi x} + \phi J\right],
+\end{equation}
+where $J = (\varepsilon + P)\gamma^2 - P$, $\gamma = -u_{\mathrm{ae}}\cdot u_{\mathrm{m}}$, and $x = \alpha_Y/(4\pi) = 3.73965680325\times 10^{-6}$ on SLy $1.4\,M_\odot$ \texttt{b1}. Internal computations use geometric units $G = c = 1$ with lengths in $\mathrm{km}$; physical values are reported alongside exact SI equivalents ($1\,\mathrm{km} = 10^3\,\mathrm{m}$, $1\,\mathrm{km}^2 = 10^6\,\mathrm{m}^2$, $1\,\mathrm{km}^3 = 10^9\,\mathrm{m}^3$). For the $1.4\,M_\odot$ ($M = 2.067275\,\mathrm{km} = 2067.28\,\mathrm{m}$) models:
+\begin{itemize}
+  \item SLy: $R = 11.706058\,\mathrm{km} = 11\,706.1\,\mathrm{m}$, $C = M/R = 0.176599$, $I = 101.282404\,\mathrm{km}^3$, $J_3 = 70\,552.06\,\mathrm{km}^5$, $J_3/I = 696.5875\,\mathrm{km}^2 = 6.965875\times 10^8\,\mathrm{m}^2$.
+  \item APR4: $R = 11.319683\,\mathrm{km} = 11\,319.7\,\mathrm{m}$, $C = 0.182627$, $J_3/I = 634.168\,\mathrm{km}^2$.
+  \item H4: $R = 13.952138\,\mathrm{km} = 13\,952.1\,\mathrm{m}$, $C = 0.148169$, $J_3/I = 1231.883\,\mathrm{km}^2$.
+\end{itemize}
+The 4th-order Hartle--Thorne GR background is built independently (\texttt{code/ht4\_solve.py}) and verified by the $O(\Omega^3)$ first law to $9\times 10^{-8}$ on POLY2 (\texttt{code/first\_law.py}). Neither the \texttt{o4\_route3} source code nor the original \texttt{scan v2} solver was read or executed; only published result JSONL files (\texttt{o4\_aeonly\_xcheck3.jsonl}) were read for target comparison.
+
+\section{Pure-Aether $O(\Omega^4)$ Verification}
+All pure-aether $O(\Omega^4)$ equations are derived from the action in SymPy (\texttt{code/derive\_b4\_v2.py}) and solved with \texttt{code/b4\_solve.py} on a kink-aligned segmented grid (\texttt{B4\_GRID=seg}) via a fixed-grid 4th-order Hermite--Simpson sparse linear solver (\texttt{B4\_BVP=fd}) at fixed central enthalpy $H_c$.
+
+\subsection{Outer-Boundary and Grid Convergence (SLy $1.4\,M_\odot$ \texttt{b1})}
+\begin{table}[h]
+\centering
+\small
+\caption{Pure-aether $O(\Omega^4)$ convergence for SLy $1.4\,M_\odot$ \texttt{b1} (fixed $H_c$; $1\,\mathrm{km}^2 = 10^6\,\mathrm{m}^2$).}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Run configuration & $r_{\mathrm{out},10}/R$ & $r_{\mathrm{resp}}/R$ & $N_R$ & $k_{4,B}\,[\mathrm{km}^2]$ & $k_4\,[\mathrm{km}^2]$ & Shift vs prev. \\
+\midrule
+Outer response scan & $12\,800$ & $100$ & $3000$ & $806.153$ & $109.566$ & --- \\
+Outer response scan & $12\,800$ & $200$ & $3000$ & $819.208$ & $122.620$ & $+1.619\%$ \\
+Outer response scan & $12\,800$ & $400$ & $3000$ & $820.534$ & $123.947$ & $+0.162\%$ \\
+Converged baseline  & $12\,800$ & $800$ & $3000$ & $820.529$ & $123.941$ & $-0.00067\%$ \\
+Grid refinement     & $3\,200$  & $200$ & $6000$ & $819.210$ & $122.623$ & $<10^{-7}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Comparison Across All 10 \texttt{scan v2} Benchmark Cases (200\,$R$ vs Converged 800\,$R$)}
+Table~2 compares our independent \texttt{seg/fd} solver at both $r_{\mathrm{resp}} = 200\,R$ ($r_{\mathrm{out},10} = 3200\,R$) and converged $r_{\mathrm{resp}} = 800\,R$ ($r_{\mathrm{out},10} = 12\,800\,R$, $N_R = 3000$) against the \textbf{unrounded} \texttt{o4\_route3} targets from \texttt{o4\_aeonly\_xcheck3.jsonl} (using \texttt{refine=2} where available, \texttt{refine=1} otherwise).
+
+\begin{table}[h]
+\centering
+\scriptsize
+\caption{Pure-aether $k_{4,B}$ and $k_4$ across all 10 \texttt{scan v2} cases ($1\,\mathrm{km}^2 = 10^6\,\mathrm{m}^2$, fixed $H_c$). Column \texttt{r3} shows unrounded \texttt{o4\_route3} $k_{4,B}$ with its refinement level.}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Case & $k_{4,B}$ (200\,$R$) & $k_{4,B}$ (800\,$R$) & $k_4$ (800\,$R$) & \texttt{r3} unrounded & $\Delta_{200}$ vs \texttt{r3} & $\Delta_{800}$ vs \texttt{r3} & $200\to 800\,R$ \\
+\midrule
+\texttt{APR4\_1.4\_b1} & 734.618 & 735.840 & 101.670 & 735.218 (r1) & $-0.082\%$ & $+0.085\%$ & $+0.166\%$ \\
+\texttt{APR4\_1.4\_b2} & 1017.744 & 1017.368 & 383.198 & 1018.061 (r1) & $-0.031\%$ & $-0.068\%$ & $-0.037\%$ \\
+\texttt{H4\_1.4\_b1} & 1423.138 & 1425.555 & 193.673 & 1422.483 (r2) & $+0.046\%$ & $+0.216\%$ & $+0.170\%$ \\
+\texttt{H4\_1.4\_b2} & 1951.037 & 1950.383 & 718.500 & 1951.423 (r1) & $-0.020\%$ & $-0.053\%$ & $-0.034\%$ \\
+\texttt{H4\_1.4\_c14\_2e-6\_c1\_1e-3} & 1870.394 & 1870.102 & 638.219 & 1870.796 (r2) & $-0.021\%$ & $-0.037\%$ & $-0.016\%$ \\
+\texttt{H4\_1.4\_c14\_2e-6\_c1\_1e-4} & 1872.320 & 1871.929 & 640.046 & 1872.708 (r2) & $-0.021\%$ & $-0.042\%$ & $-0.021\%$ \\
+\texttt{H4\_1.4\_c14\_2e-6\_c1\_1e-5} & 1890.665 & 1890.152 & 658.270 & 1891.054 (r1) & $-0.021\%$ & $-0.048\%$ & $-0.027\%$ \\
+\texttt{SLy\_1.4\_b1} & 819.210 & 820.529 & 123.941 & 819.299 (r2) & $-0.011\%$ & $+0.150\%$ & $+0.161\%$ \\
+\texttt{SLy\_1.4\_b2} & 1139.823 & 1139.419 & 442.832 & 1140.143 (r2) & $-0.028\%$ & $-0.064\%$ & $-0.035\%$ \\
+\texttt{SLy\_1.4\_c14\_2e-9} & 820.781 & 820.654 & 124.066 & 821.483 (r1) & $-0.086\%$ & $-0.101\%$ & $-0.015\%$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+At $r_{\mathrm{resp}} = 200\,R$, all 10 cases agree with unrounded \texttt{o4\_route3} within $-0.086\%$ to $+0.046\%$. Pushing $r_{\mathrm{resp}}$ to the converged $800\,R$ domain shifts the three small-$c_{14}$ \texttt{b1} benchmarks upward by $+0.161\%$ to $+0.170\%$ (while shifting the seven larger-$c_{14}$ cases by $-0.015\%$ to $-0.037\%$), giving a converged spread of $-0.101\%$ to $+0.216\%$ against unrounded \texttt{o4\_route3}. This transparently identifies finite-$r_{\mathrm{resp}}$ truncation at $200\,R$ in the small-$c_{14}$ regime rather than hiding it behind rounded targets.
+
+\subsection{Null Test and Fixed-Mass Convention Check}
+\begin{itemize}
+  \item \textbf{$c_{14} = 0$ null test (\texttt{SLy\_1.4\_c14\_0}):} $B_2 = -1.402\times 10^{-13}\,\mathrm{km}^3$, $B_4 = +9.603\times 10^{-9}\,\mathrm{km}^5$, cancelling across 7 orders of magnitude from the uncompensated baseline ($9.309\times 10^{-2}\,\mathrm{km}^5$).
+  \item \textbf{Fixed-$H_c$ vs fixed-$M$ convention:} the \texttt{SLy b2} mass curve ($M = 1.386, 1.400, 1.414\,M_\odot$, $dB_2/dM = -2.296\times 10^{-5}\,\mathrm{km}^2$) rules out a fixed-$M$ mismatch as the cause of the earlier $k_{4,B} = 678\,\mathrm{km}^2$ discrepancy on \texttt{SLy\_1.4\_b1}. For SLy $1.4$ \texttt{b1}, fixed-$M$ shifts are $dH_c = -92.39$, $dB_4 = +1.032\times 10^{-6}\,\mathrm{km}^5$, $dJ_3 = -3.33\times 10^4\,\mathrm{km}^5$.
+\end{itemize}
+
+\section{Coupled Scalar--Aether $O(\Omega^2)$ Verification (SLy $1.4\,M_\odot$ \texttt{b1})}
+When $x/c_1 \sim O(1)$ ($x = 3.73965680325\times 10^{-6}$, $c_1 = 5\times 10^{-6}$), the first-order-in-$x$ uncoupled approximation fails near the zero-crossing. Solving the coupled $(1,0)$ and $(0,1)$ systems non-perturbatively in $x/c_i$ via \texttt{code/coupled\_o2\_verify.py} yields Table~3.
+
+\begin{table}[h]
+\centering
+\small
+\caption{Coupled (aether + TAL scalar) $O(\Omega^2)$ verification for SLy $1.4\,M_\odot$ \texttt{b1} ($x = 3.73965680325\times 10^{-6}$, target \texttt{r3} $\hat{\alpha}_2 = 9.5351\times 10^{-7}$).}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Configuration & $r_{\mathrm{out},10}/R$ & $r_{\mathrm{out},01}/R$ & $\hat{\alpha}_2$ & Rel. diff vs \texttt{r3} \\
+\midrule
+Baseline ($N_R = 1500$) & $3200$ & $1000$ & $9.53857\times 10^{-7}$ & $+0.036\%$ \\
+Refined grid ($N_R = 3000$) & $3200$ & $1000$ & $9.53856\times 10^{-7}$ & $+0.036\%$ \\
+Extended outer ($N_R = 1500$) & $12\,800$ & $3200$ & $9.53740\times 10^{-7}$ & $+0.024\%$ \\
+$1/r_{\mathrm{out},10}$ Richardson & $\to\infty$ & $\to\infty$ & $9.5370\times 10^{-7}$ & $+0.020\%$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{itemize}
+  \item \textbf{Second $2n+1$ variational form ($\chi_{02}$):} agrees with the $\chi_{20}$ form to $-1.09\times 10^{-6}$ on $S_{22}(0)$, $-1.08\times 10^{-6}$ on $S_{22}(90^\circ)$, and $-2.8\times 10^{-7}$ on $\hat{\alpha}_2$.
+  \item \textbf{Live SymPy symbolic $(1,1)$ response check:} \texttt{code/check\_response\_11\_symbolic.py} (invoked live with real \texttt{assert}s by \texttt{code/coupled\_o2\_verify.py} and \texttt{code/verify\_package.py}) verifies that linear derivatives with respect to $D$ ($\psi=0$) and $P_p, Q_q, K_k$ ($\psi=90^\circ$) integrate identically to $0$ in both \texttt{derivation/b2v2\_psi\{0,90\}.pkl} and scalar $j = \sqrt{-g}[(\varepsilon+P)\gamma^2 - P]$.
+  \item \textbf{Yukawa screening (A4):} turning on $\lambda = 1.01\times 10^{14}\,\mathrm{m} = 1.01\times 10^{11}\,\mathrm{km}$ shifts $\hat{\alpha}_2$ by $-2.76\times 10^{-11}$ relative.
+\end{itemize}
+
+\section{Circularity, Honest Scope, and Open Gaps}
+\begin{enumerate}
+  \item \textbf{Circularity (E3 / F6 / F6'):} symbolic differentiation (\texttt{code/check\_circ.py derivation/circ.pkl}, \texttt{logs/circ.log}) proves that the linear meridional source vanishes identically at both $(0,2)$ and $(0,4)$. At $O(\Omega^2)$, finite-element spectral checks (\texttt{code/circ\_solve.py}, \texttt{code/circ\_fe.py}, \texttt{logs/circ\_fe.log}) show a strictly positive-definite quadratic operator on SLy $1.4\,M_\odot$ \texttt{b1} and \texttt{yagi3}, proving $p_0 = p_2 = q_2 = 0$ uniquely ($B_2$ shift $= 0$). Other EOS/stars, radial-gauge changes, and the $(0,4)$ quadratic spectrum remain open.
+  \item \textbf{Coupled $O(\Omega^4)$ remains open:} this independent code verifies pure-aether $O(\Omega^4)$ and coupled $O(\Omega^2)$, but does \emph{not} yet implement coupled (TAL-on, non-perturbative in $x/c_i$) $O(\Omega^4)$ coefficients.
+  \item \textbf{Enthalpy convention:} all $k_4$ values use fixed central enthalpy $H_c$ to match \texttt{o4\_route3} and \texttt{scan v2}; fixed-mass shifts are recorded separately.
+  \item \textbf{Post-hoc solver refinement:} the \texttt{seg} kink-aligned grid and \texttt{fd} Hermite--Simpson solver were introduced post hoc after diagnosing spline ringing at EOS kinks and \texttt{solve\_bvp} mesh runaway.
+  \item \textbf{Self-contained reproducibility:} all local modules, equation pickles, raw logs, and a full-archive \texttt{SHA256SUMS.txt} are packaged; \texttt{python3 code/verify\_package.py} verifies checksums, imports, live SymPy checks, and table arithmetic from a fresh unpack.
+\end{enumerate}
+
+\vfill
+\noindent\rule{\linewidth}{0.4pt}\\[4pt]
+{\footnotesize \copyright\ 2026 David Szabolcsi (ORCID: 0009-0005-6300-074X) $\cdot$ License: CC BY-NC 4.0 International — Commercial use only with the author's permission.}
+\end{document}

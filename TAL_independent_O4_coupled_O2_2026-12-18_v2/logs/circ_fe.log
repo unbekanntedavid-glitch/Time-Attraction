@@ -1,0 +1,16 @@
+results/circ_H_SLy_b1_200_599.npz N 599 coupled: smallest |lam| [9.336e-08 7.290e-07 3.943e-04 4.143e-04 5.076e-04] n_neg 1794 n_pos 0
+   block p0 smallest |lam| [9.336e-08 3.943e-04 5.076e-04 5.613e-04] n_neg 598 n_pos 0
+   block p2 smallest |lam| [0.002 0.002 0.002 0.002] n_neg 598 n_pos 0
+   block q2 smallest |lam| [0.001 0.001 0.001 0.001] n_neg 598 n_pos 0
+results/circ_H_SLy_b1_200_1199.npz N 1199 coupled: smallest |lam| [5.794e-09 4.529e-08 9.827e-05 1.033e-04 1.265e-04] n_neg 3594 n_pos 0
+   block p0 smallest |lam| [5.794e-09 9.827e-05 1.265e-04 1.399e-04] n_neg 1198 n_pos 0
+   block p2 smallest |lam| [0.    0.    0.    0.001] n_neg 1198 n_pos 0
+   block q2 smallest |lam| [0. 0. 0. 0.] n_neg 1198 n_pos 0
+results/circ_H_SLy_b1_100_1199.npz N 1199 coupled: smallest |lam| [5.794e-09 4.529e-08 7.682e-05 8.217e-05 1.074e-04] n_neg 3594 n_pos 0
+   block p0 smallest |lam| [5.794e-09 7.682e-05 1.074e-04 1.372e-04] n_neg 1198 n_pos 0
+   block p2 smallest |lam| [0. 0. 0. 0.] n_neg 1198 n_pos 0
+   block q2 smallest |lam| [0. 0. 0. 0.] n_neg 1198 n_pos 0
+results/circ_H_SLy_yagi3_200_1199.npz N 1199 coupled: smallest |lam| [8.852e-05 9.661e-05 1.064e-04 1.191e-04 1.196e-04] n_neg 3594 n_pos 0
+   block p0 smallest |lam| [9.661e-05 1.191e-04 1.344e-04 1.566e-04] n_neg 1198 n_pos 0
+   block p2 smallest |lam| [0.001 0.001 0.001 0.001] n_neg 1198 n_pos 0
+   block q2 smallest |lam| [0. 0. 0. 0.] n_neg 1198 n_pos 0
