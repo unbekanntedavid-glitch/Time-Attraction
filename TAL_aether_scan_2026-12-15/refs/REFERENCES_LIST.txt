@@ -1,0 +1,7 @@
+Constraint and bound sources opened and checked for this package (not redistributed; obtain them from arXiv):
+- J. Oost, S. Mukohyama, A. Wang, Constraints on Einstein-aether theory after GW170817, arXiv:1802.04303 (Eqs. 1.2, 1.4, 3.12, 3.21)
+- T. Jacobson, Einstein-aether gravity: a status report, arXiv:0801.1547 (Eqs. 4.1-4.3, Sec. 5)
+- C. Eling, Energy in the Einstein-Aether Theory, gr-qc/0507059
+- J. W. Elliott, G. D. Moore, H. Stoica, Constraining the New Aether: Gravitational Cherenkov Radiation, hep-ph/0505211
+- T. Gupta, M. Herrero-Valea, D. Blas, E. Barausse, N. Cornish, K. Yagi, N. Yunes, New Binary Pulsar Constraints on Einstein-aether Theory after GW170817, arXiv:2104.04596 (Sec. 6.3)
+- L. Shao, R. N. Caballero, M. Kramer, N. Wex, D. J. Champion, A. Jessner, A new limit on local Lorentz invariance violation of gravity from solitary pulsars, Class. Quantum Grav. 30, 165019 (2013), doi:10.1088/0264-9381/30/16/165019, arXiv:1307.2552 (Eqs. 12-15; single-pulsar limits Eqs. 13-14; combination assumptions in Sec. 4 before Eq. 15 and in Sec. 5)

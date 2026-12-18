@@ -1,0 +1,837 @@
+{
+ "U2Y": {
+  "alpha1_weak": -1.49585712731e-05,
+  "alpha1hat_J1738": {
+   "APR4": -1.22241334912e-05,
+   "H4": -1.28133619128e-05,
+   "MPA1": -1.25726630049e-05,
+   "SLy": -1.23042055946e-05,
+   "T1": -1.23039268211e-05,
+   "T2": -1.26366953765e-05
+  },
+  "alphaY_cap_alpha1hat": 0.000128365693715,
+  "alphaY_cap_cassini": 0.000314167119537,
+  "alphaY_more_lo": 3.76992249408e-05,
+  "c14_room_alpha1hat": 5.54665952179e-06,
+  "c_tilt_min": 3.54412736871e-06,
+  "compare_u_frame": {
+   "alpha1_weak": {
+    "action": -1.49585712731e-05,
+    "rel_diff": 4.4439501933e-13,
+    "u_frame": -1.49585712731e-05
+   },
+   "alpha1hat_APR4": {
+    "action": -1.22241334912e-05,
+    "rel_diff": 1.05392919155e-12,
+    "u_frame": -1.22241334912e-05
+   },
+   "alpha1hat_H4": {
+    "action": -1.28133619128e-05,
+    "rel_diff": 3.58079955902e-12,
+    "u_frame": -1.28133619128e-05
+   },
+   "alpha1hat_MPA1": {
+    "action": -1.25726630049e-05,
+    "rel_diff": 8.70298647818e-13,
+    "u_frame": -1.25726630049e-05
+   },
+   "alpha1hat_SLy": {
+    "action": -1.23042055946e-05,
+    "rel_diff": 3.74563496243e-12,
+    "u_frame": -1.23042055946e-05
+   },
+   "alpha1hat_T1": {
+    "action": -1.23039268211e-05,
+    "rel_diff": 3.59991143656e-12,
+    "u_frame": -1.23039268211e-05
+   },
+   "alpha1hat_T2": {
+    "action": -1.26366953765e-05,
+    "rel_diff": 3.95622250306e-12,
+    "u_frame": -1.26366953765e-05
+   },
+   "alphaY_window_hi": {
+    "action": 9.90019045758e-05,
+    "rel_diff": 0.0,
+    "u_frame": 9.90019045758e-05
+   },
+   "alphaY_window_lo": {
+    "action": 3.76992249408e-05,
+    "rel_diff": 1.26432938828e-12,
+    "u_frame": 3.76992249408e-05
+   },
+   "c14_room_alpha1hat": {
+    "action": 5.54665952179e-06,
+    "rel_diff": 2.65410785815e-13,
+    "u_frame": 5.54665952179e-06
+   },
+   "c_tilt_min": {
+    "action": 3.54412736871e-06,
+    "rel_diff": 1.7888865017e-13,
+    "u_frame": 3.54412736871e-06
+   },
+   "dc_eff_at_lvalid": {
+    "action": 7.0830538863e-18,
+    "rel_diff": 2.15567647009e-13,
+    "u_frame": 7.0830538863e-18
+   },
+   "dgamma_eff_at_lvalid": {
+    "action": -1.61984785471e-09,
+    "rel_diff": 5.20994004161e-13,
+    "u_frame": -1.61984785471e-09
+   },
+   "lambda_min": {
+    "action": 100825222931000.0,
+    "rel_diff": 4.23598121169e-12,
+    "u_frame": 100825222931000.0
+   },
+   "lambda_valid_max": {
+    "action": 3.08567758149e+18,
+    "rel_diff": 4.43193419884e-13,
+    "u_frame": 3.08567758149e+18
+   },
+   "mass_eV_hi": {
+    "action": 1.95711920689e-21,
+    "rel_diff": 1.69462686254e-12,
+    "u_frame": 1.95711920689e-21
+   },
+   "mass_eV_lo": {
+    "action": 6.39493191129e-26,
+    "rel_diff": 4.23101190613e-13,
+    "u_frame": 6.39493191129e-26
+   },
+   "omg_bench": {
+    "action": 3.73964281827e-06,
+    "rel_diff": 8.92640556157e-13,
+    "u_frame": 3.73964281827e-06
+   },
+   "phi_lab": {
+    "action": 3.95160416085e-14,
+    "rel_diff": 1.20992082702e-12,
+    "u_frame": 3.95160416085e-14
+   }
+  },
+  "compare_u_frame_max_rel_diff": 4.23598121169e-12,
+  "dc_eff_at_lvalid": 7.0830538863e-18,
+  "dgamma_eff_at_lvalid": -1.61984785471e-09,
+  "eta_BeTi": 1.13913290405e-32,
+  "eta_TiPt": 2.87593170843e-32,
+  "lambda_min": 100825222931000.0,
+  "lambda_valid_max": 3.08567758149e+18,
+  "mass_eV_range": [
+   6.39493191129e-26,
+   1.95711920689e-21
+  ],
+  "omg_bench": 3.73964281827e-06,
+  "phi_cosmic_tracking_at_lvalid": 8.9312438669e-22,
+  "phi_lab": 3.95160416085e-14,
+  "phi_local_at_lvalid": 2.18138854929e-15,
+  "rho_loc_SI": 6.56486816355e-21,
+  "rho_mean_SI": 2.68784937658e-27,
+  "s_ratio": 0.5,
+  "s_ratio_rows_max_abs_dev": 2.43110087617e-10,
+  "sep_J0337_SLy": -6.51074584341e-07,
+  "sep_J0337_range": [
+   -6.7150182071e-07,
+   -5.26599298458e-07
+  ],
+  "window": [
+   3.76992249408e-05,
+   9.90019045758e-05
+  ],
+  "x_bench": 3.73965680325e-06
+ },
+ "aether": {
+  "GN_over_G": 1.000002,
+  "Gcosmo_over_G": 0.999993998488,
+  "Gcosmo_over_GN": 0.9999919985,
+  "all_ok": true,
+  "alpha1": -1.5999999996e-05,
+  "alpha1_weak_total": -3.09585712691e-05,
+  "alpha1hat_total": {
+   "APR4": -2.82241334872e-05,
+   "H4": -2.88133619088e-05,
+   "MPA1": -2.85726630009e-05,
+   "SLy": -2.83042055906e-05,
+   "T1": -2.83039268171e-05,
+   "T2": -2.86366953726e-05
+  },
+  "alpha2": -4.99868783632e-10,
+  "alpha2_TAL_quadratic_scale": 1.39850330061e-11,
+  "alpha2_total": -4.99868783632e-10,
+  "c1": 5e-06,
+  "c123": 4.00103200076e-06,
+  "c13": 5e-16,
+  "c14": 4e-06,
+  "c2": 4.00103200026e-06,
+  "c2_spin0_luminal": 4.00003200026e-06,
+  "c3": -4.9999999995e-06,
+  "c4": -1e-06,
+  "checks": {
+   "a1hat": true,
+   "a1weak": true,
+   "a2hat": true,
+   "a2weak": true,
+   "bbn": true,
+   "c13": true,
+   "c14_le_c1": true,
+   "c14_oost": true,
+   "c14_room": true,
+   "energies": true,
+   "speeds": true,
+   "tilt": true
+  },
+  "dc2": 1e-09,
+  "dc2_max_alpha2_oost": 2.10529329675e-07,
+  "dc2_max_alpha2_weak": 1.0000155002e-06,
+  "dc2_max_alpha2hat": 3.20260690141e-09,
+  "dc2_rel_window_alpha2hat": 0.000800645320138,
+  "energy_spin0": 7.999984e-06,
+  "energy_spin1": 1e-05,
+  "min_speed2_minus_1": 5e-16,
+  "speed2_spin0": 1.00024999662,
+  "speed2_spin1": 1.25,
+  "speed2_spin2": 1.0,
+  "spin0_speed_minus_1": 0.000249996624633,
+  "spin2_speed_minus_1": 5e-16
+ },
+ "aether_benchmark_input": {
+  "c1": "1/200000",
+  "c13": "1/2000000000000000",
+  "c14": "1/250000",
+  "dc2": "1/1000000000"
+ },
+ "anchors": {
+  "alphaY_bench": 4.69939133602e-05,
+  "cap6_TAL": 9.90019045758e-05,
+  "cassini": 2.5e-05,
+  "gate_window": [
+   1.88495559215e-05,
+   9.90019045758e-05
+  ],
+  "gw_speed": [
+   -3e-15,
+   7e-16
+  ],
+  "lim_EW_BeAl": 3.3e-13,
+  "lim_EW_BeTi": 3.9e-13,
+  "lim_MICROSCOPE": 6.9918120871e-15,
+  "lim_SEP_J0337": 2.3e-06,
+  "lim_clock_alpha": 3.6e-08,
+  "sigma_MORE": 1e-06,
+  "x_bench": 3.73965680325e-06
+ },
+ "bounds_used": {
+  "a1hat": {
+   "hi": 3.3e-05,
+   "lo": -3.5e-05,
+   "ref": "Shao & Wex 2012, arXiv:1209.4503, 95 % C.L. (u-frame package)"
+  },
+  "a2hat": {
+   "b": 1.6e-09,
+   "ref": "Shao et al. 2013, arXiv:1307.2552, 95 % C.L. (u-frame package)"
+  },
+  "clock_alpha": {
+   "adot": 1e-18,
+   "adot_err": 1.1e-18,
+   "amp_E3E2": -1.6e-17,
+   "amp_E3E2_err": 1.3e-17,
+   "c": 1.4e-08,
+   "dPhi": 1.65e-10,
+   "kappa_E3E2": -6.95,
+   "ref": "Lange et al. 2021, PRL 126, 011102, arXiv:2010.06620 (abstract and text): (c^2/alpha) d alpha/d Phi = 14(11) x 10^-9; Delta Phi/c^2 = 1.65 x 10^-10; kappa_alpha(E3/E2) = -6.95; A/R = -16(13) x 10^-18; alpha_dot/alpha = 1.0(1.1) x 10^-18 /yr",
+   "stat": 1.1e-08,
+   "syst": 0.0
+  },
+  "cmb_dp": {
+   "c": 0.3,
+   "err": 0.11,
+   "ref": "Diego-Palazuelos et al. 2022, PRL 128, 091302, arXiv:2201.07682 (abstract): beta = 0.30 +- 0.11 deg; rotation beta = -(1/2) g int dt d phi/dt"
+  },
+  "cmb_ek": {
+   "c": 0.342,
+   "hi": 0.094,
+   "lo": 0.091,
+   "ref": "Eskilt & Komatsu 2022, PRD 106, 063503, arXiv:2205.13962 (abstract): beta = 0.342 +0.094/-0.091 deg (68 % C.L.)"
+  },
+  "cmb_mk": {
+   "c": 0.35,
+   "err": 0.14,
+   "ref": "Minami & Komatsu 2020, PRL 125, 221301, arXiv:2011.11254 (abstract): beta = 0.35 +- 0.14 deg (68 % C.L.)"
+  },
+  "dd": {
+   "ref": "Damour & Donoghue 2010, arXiv:1007.2790 (PRL 2010), Eq. (21) Q_e = F_A[-1.4 + 8.2 Z/A + 7.7 Z(Z-1)/A^(4/3)] x 10^-4, Eq. (25) Q'_e = 7.7 x 10^-4 Z(Z-1)/A^(4/3), Table I",
+   "table": {
+    "Al": 0.00148,
+    "Be": 0.000494,
+    "Pt": 0.00409,
+    "Ti": 0.00204
+   }
+  },
+  "ew_beal": {
+   "c": -7e-14,
+   "pair": [
+    "Be",
+    "Al"
+   ],
+   "ref": "Wagner et al., Class. Quantum Grav. 29, 184002 (2012), arXiv:1207.2442: eta_Earth(Be,Al) = (-0.7 +- 1.3) x 10^-13",
+   "stat": 1.3e-13,
+   "syst": 0.0
+  },
+  "ew_beti": {
+   "c": 3e-14,
+   "pair": [
+    "Be",
+    "Ti"
+   ],
+   "ref": "Schlamminger et al., Phys. Rev. Lett. 100, 041101 (2008), arXiv:0712.0607; Wagner et al., Class. Quantum Grav. 29, 184002 (2012), arXiv:1207.2442: eta_Earth(Be,Ti) = (0.3 +- 1.8) x 10^-13",
+   "stat": 1.8e-13,
+   "syst": 0.0
+  },
+  "fj": {
+   "ref": "Foster & Jacobson 2006, PRD 73, 064015, arXiv:gr-qc/0509083: Eqs. (3), (10), (11), (14), (15), (17)"
+  },
+  "microscope": {
+   "c": -1.5e-15,
+   "pair": [
+    "TiAlV",
+    "PtRh"
+   ],
+   "ref": "Touboul et al. 2022, PRL 129, 121102, arXiv:2209.15487 (abstract): eta(Ti,Pt) = [-1.5 +- 2.3(stat) +- 1.5(syst)] x 10^-15",
+   "stat": 2.3e-15,
+   "syst": 1.5e-15
+  },
+  "oost": {
+   "a2_oost": 1e-07,
+   "c13": 1e-15,
+   "c14_max": 2.5e-05,
+   "ref": "Oost, Mukohyama & Wang 2018, PRD 97, 124023, arXiv:1802.04303: Eqs. (1.4), (3.13), (3.21), (3.23)"
+  },
+  "rg_uv": {
+   "c": -0.8,
+   "err": 2.2,
+   "ref": "di Serego Alighieri, Ni & Pan 2010, ApJ 715, 33, arXiv:1003.4823 (abstract): theta = -0.8 +- 2.2 deg, 8 radio galaxies at z > 2"
+  },
+  "shapiro": {
+   "hi": 1.2e-06,
+   "lo": -2.6e-07,
+   "ref": "Abbott et al. 2017, ApJL 848, L13 (u-frame package)"
+  },
+  "th229": {
+   "K": 5900.0,
+   "K_err": 2300.0,
+   "ref": "Beeks et al. 2024, arXiv:2407.17300 (abstract): K = 5900(2300)"
+  },
+  "weak": {
+   "a1": 0.0001,
+   "a2": 4e-07,
+   "ref": "weak-field |alpha_1| < 1e-4, |alpha_2| < 4e-7 as quoted by Foster & Jacobson 2006"
+  },
+  "z_dec": 1090.0
+ },
+ "em": {
+  "Q": {
+   "Al": 0.00173804439166,
+   "Be": 0.000716663304957,
+   "Earth": 0.0019314894829,
+   "Pt": 0.004272734319,
+   "PtRh": 0.00418318843196,
+   "Ti": 0.00228177148082,
+   "TiAlV": 0.00224953001556
+  },
+  "adot_over_alpha_per_yr_at_beta_best": 1.78577355089e-37,
+  "amp_Th229_at_beta_best": 3.52003976009e-18,
+  "amp_Th229_over_meas_sigma": 0.270772289238,
+  "amp_YbE3E2_at_beta_best": 4.146487514e-21,
+  "amp_YbE3E2_over_meas_sigma": 0.000318960578,
+  "beta_best": 9.66896226495e-07,
+  "beta_best_test": "MICROSCOPE",
+  "beta_sign_note": "f(phi) = exp(+beta phi) multiplies F^2, so alpha ~ 1/f and Delta alpha/alpha = -beta Delta phi; with exp(-beta phi) the sign of beta flips",
+  "bounds": {
+   "CLOCK_alpha": {
+    "beta_hi_2sigma": 0.00962655181852,
+    "beta_lo_2sigma": -0.00213923373745,
+    "beta_max": 0.00962655181852,
+    "coefficient": 3.73965680325e-06,
+    "dQ": "nan",
+    "d_e_max": 1.86160109977e-05,
+    "label": "Yb+ E3/E2 annual (Lange 2021)",
+    "limit": 3.6e-08,
+    "measured": 1.4e-08,
+    "sigma": 1.1e-08,
+    "solve_resid": 0.0,
+    "test": "CLOCK_alpha"
+   },
+   "EW_BeAl": {
+    "beta_hi_2sigma": 8.639645681e-05,
+    "beta_lo_2sigma": -4.97434276071e-05,
+    "beta_max": 8.639645681e-05,
+    "coefficient": -3.81960044563e-09,
+    "dQ": -0.00102138108671,
+    "d_e_max": 1.67075129336e-07,
+    "label": "Eot-Wash Be-Al",
+    "limit": 3.3e-13,
+    "measured": -7e-14,
+    "sigma": 1.3e-13,
+    "solve_resid": 0.0,
+    "test": "EW_BeAl"
+   },
+   "EW_BeTi": {
+    "beta_hi_2sigma": 5.63818612801e-05,
+    "beta_lo_2sigma": -6.66331246176e-05,
+    "beta_max": 6.66331074662e-05,
+    "coefficient": -5.8529455497e-09,
+    "dQ": -0.00156510817587,
+    "d_e_max": 1.28856384382e-07,
+    "label": "Eot-Wash Be-Ti",
+    "limit": 3.9e-13,
+    "measured": 3e-14,
+    "sigma": 1.8e-13,
+    "solve_resid": 0.0,
+    "test": "EW_BeTi"
+   },
+   "MICROSCOPE": {
+    "beta_hi_2sigma": 9.66896226495e-07,
+    "beta_lo_2sigma": -5.52026857578e-07,
+    "beta_max": 9.66896226495e-07,
+    "coefficient": -7.23119180989e-09,
+    "dQ": -0.0019336584164,
+    "d_e_max": 1.86980251344e-09,
+    "label": "MICROSCOPE Ti-Pt (TiAlV/PtRh)",
+    "limit": 6.9918120871e-15,
+    "measured": -1.5e-15,
+    "sigma": 2.74590604355e-15,
+    "solve_resid": 0.0,
+    "test": "MICROSCOPE"
+   }
+  },
+  "chi_at_theta1_unity_cmb_lvalid_rad": 5.78813438741e-13,
+  "chi_max_cmb_rad": 0.00925024503557,
+  "chi_max_rg_rad": 0.0907571211037,
+  "clock_over_microscope": 9956.13754065,
+  "dalpha_dec_at_beta_best": 1.12141423588e-18,
+  "dalpha_over_alpha_annual_at_beta_best": 5.9661690849e-22,
+  "dphi_cmb_at_lmin": 1.23596420427e-21,
+  "dphi_cmb_at_lvalid": 1.15762687748e-12,
+  "dphi_rg": 3.95160416085e-14,
+  "eta_TiPt_pure_dQ": -0.00199096283818,
+  "eta_pairs": {
+   "Al-Pt": {
+    "dQ": -0.00253468992734,
+    "eta_at_beta_best": -9.16504979406e-15,
+    "eta_per_beta": -9.47883498332e-09
+   },
+   "Be-Al": {
+    "dQ": -0.00102138108671,
+    "eta_at_beta_best": -3.69315726449e-15,
+    "eta_per_beta": -3.81960044563e-09
+   },
+   "Be-Ti": {
+    "dQ": -0.00156510817587,
+    "eta_at_beta_best": -5.65919097645e-15,
+    "eta_per_beta": -5.8529455497e-09
+   },
+   "Ti-Pt": {
+    "dQ": -0.00199096283818,
+    "eta_at_beta_best": -7.19901608209e-15,
+    "eta_per_beta": -7.44548987924e-09
+   },
+   "TiAlV-PtRh": {
+    "dQ": -0.0019336584164,
+    "eta_at_beta_best": -6.9918120871e-15,
+    "eta_per_beta": -7.23119180989e-09
+   }
+  },
+  "lambda_cross_cmb_rg": 1.82007474889e+17,
+  "phi_dec_at_lvalid": 1.15980826603e-12,
+  "source_shift_xbetaQ_max": 1.54496093346e-14,
+  "theta1_for_cmb_central_at_lvalid": 10312521517.8,
+  "theta1_max_cmb_at_lmin": 1.49684675391e+19,
+  "theta1_max_cmb_at_lvalid": 15981392995.4,
+  "theta1_max_rg": 4593431801840.0,
+  "yukawa_factor_1AU_at_lmin": 0.999998900354
+ },
+ "meta": {
+  "author": "David Szabolcsi (ORCID: 0009-0005-6300-074X)",
+  "date": "2026-12-14",
+  "inputs": {
+   "inputs/gate/ns_charges.csv": "aa9c8d4a23921ce282f4089762ddde7656078840e209d4ee3aa654a467c92955",
+   "inputs/gate/offshell_gate_numbers.json": "acba802926f8b58b9566784f4f0a9cbde584f3fc6a20901de79751fbae59e6e9",
+   "inputs/nist_isotopes.json": "dd99d077b7b9afbc938c2006975a4077a64d9343da4f16c7ff1df75b5306acfc",
+   "inputs/u_frame/u_frame_numbers.json": "deaf5f45fe2dfa505dde9e5744a70a9087ceaf39774235c66d3abc0df505bea8"
+  },
+  "licence": "CC BY-NC 4.0 International",
+  "title": "A microscopic action for the TAL candidate U2-Y"
+ },
+ "status_count": {
+  "conditional": 0,
+  "constrained": 3,
+  "open": 2,
+  "parameter": 2,
+  "pass": 21,
+  "prediction": 1
+ },
+ "symbolic": {
+  "S10_yukawa_solution": true,
+  "S11a_aether_alpha1_minus_4c14": true,
+  "S11b_aether_alpha2_from_spin0_speed": true,
+  "S11c_matches_Oost_3.21": true,
+  "S11d_spin1_speed_c1_over_c14": true,
+  "S12a_EM_speed_sqrtX_independent_of_f": true,
+  "S12b_maxwell_conformally_invariant": true,
+  "S13_dln_alpha_dphi_minus_beta": true,
+  "S14_body_scalar_charge_1_plus_beta_Q": true,
+  "S15_eta_leading_x_beta_dQ_over_1_plus_x": true,
+  "S16a_clock_coefficient_beta_x": true,
+  "S16b_ratio_modulation_dkappa_beta_x": true,
+  "S17a_two_helicity_branches": true,
+  "S17b_rotation_rate_thetadot_over_2": true,
+  "S18_FFdual_metric_independent": true,
+  "S1a_det_gtilde_equals_X_det_g": true,
+  "S1b_inverse_gtilde_equals_ginv_plus_(1-1/X)uu": true,
+  "S1c_comoving_density_unchanged": true,
+  "S1d_tetrad_e0_X^-1/2_u_spatial_unchanged": true,
+  "S2a_boosted_inverse": true,
+  "S2b_sqrt_gtilde_equals_e^-phi": true,
+  "S2c_source_sigma_equals_e^-phi_eps": "epsilon*exp(-phi)",
+  "S2d_fluid_velocity_unit_on_gtilde": true,
+  "S3a_no_transverse_force_comoving": true,
+  "S3b_transverse_force_linear_in_tilt": "(-epsilon - p)*exp(2*phi)",
+  "S4a_rest_energy_m_c2_e^-phi": true,
+  "S4b_inertial_mass_m_e^phi": true,
+  "S5a_clock_rate_1_minus_(1+x)U": true,
+  "S5b_test_body_coupling_(1+x)": true,
+  "S5c_redshift_alpha_rs_zero": true,
+  "S6a_one_minus_gamma_x_over_1_plus_x": "x/(x + 1)",
+  "S6b_gamma_GW_minus_gamma_EM": true,
+  "S7a_light_cone_speed_e^-phi": true,
+  "S7b_redefined_spin2_speed_e^{2phi}": "1/X",
+  "S8_tolman_s_over_sBD_one_half": true,
+  "S9_alpha1_minus_4kappa_alpha2_zero": [
+   "-4*kappa",
+   "0"
+  ],
+  "n_assertions": 36
+ },
+ "tests": [
+  {
+   "bound_hi": "nan",
+   "bound_lo": "nan",
+   "key": "fluid",
+   "note_en": "exact identity (S1, S2)",
+   "note_hu": "egzakt azonosság (S1, S2)",
+   "status": "pass",
+   "test_en": "fluid limit = II-Fluid source e^-phi eps",
+   "test_hu": "folyadékhatár = II-Fluid forrás e^-phi eps",
+   "value": 0.0
+  },
+  {
+   "bound_hi": 0.5,
+   "bound_lo": 0.5,
+   "key": "tolman",
+   "note_en": "TAL-BD difference kept",
+   "note_hu": "a TAL-BD különbség megmarad",
+   "status": "pass",
+   "test_en": "s / s_BD (Tolman)",
+   "test_hu": "s / s_BD (Tolman)",
+   "value": 0.5
+  },
+  {
+   "bound_hi": 6.9918120871e-15,
+   "bound_lo": -6.9918120871e-15,
+   "key": "wep_mic",
+   "note_en": "beta = 0",
+   "note_hu": "beta = 0",
+   "status": "pass",
+   "test_en": "MICROSCOPE eta(Ti,Pt)",
+   "test_hu": "MICROSCOPE eta(Ti,Pt)",
+   "value": 2.87593170843e-32
+  },
+  {
+   "bound_hi": 3.9e-13,
+   "bound_lo": -3.9e-13,
+   "key": "wep_ew",
+   "note_en": "beta = 0",
+   "note_hu": "beta = 0",
+   "status": "pass",
+   "test_en": "Eot-Wash eta(Be,Ti)",
+   "test_hu": "Eöt-Wash eta(Be,Ti)",
+   "value": 1.13913290405e-32
+  },
+  {
+   "bound_hi": 2.5e-05,
+   "bound_lo": 0.0,
+   "key": "cassini",
+   "note_en": "photons on g~",
+   "note_hu": "fotonok g~-n",
+   "status": "pass",
+   "test_en": "Cassini 1 - gamma",
+   "test_hu": "Cassini 1 - gamma",
+   "value": 3.73964281827e-06
+  },
+  {
+   "bound_hi": "nan",
+   "bound_lo": 3.0,
+   "key": "more",
+   "note_en": "detectable at 3 sigma",
+   "note_hu": "3 szigmán kimutatható",
+   "status": "prediction",
+   "test_en": "MORE 1 - gamma (sigma units)",
+   "test_hu": "MORE 1 - gamma (szigmában)",
+   "value": 3.73964281827
+  },
+  {
+   "bound_hi": 2.3e-06,
+   "bound_lo": -2.3e-06,
+   "key": "sep",
+   "note_en": "F1 charges from the action",
+   "note_hu": "F1 töltések a hatásból",
+   "status": "pass",
+   "test_en": "PSR J0337 Delta (SLy)",
+   "test_hu": "PSR J0337 Delta (SLy)",
+   "value": -6.51074584341e-07
+  },
+  {
+   "bound_hi": 7e-16,
+   "bound_lo": -3e-15,
+   "key": "cgw",
+   "note_en": "lambda = 100 pc",
+   "note_hu": "lambda = 100 pc",
+   "status": "pass",
+   "test_en": "c_GW - c_EM (path mean)",
+   "test_hu": "c_GW - c_EM (útátlag)",
+   "value": 7.0830538863e-18
+  },
+  {
+   "bound_hi": 1.2e-06,
+   "bound_lo": -2.6e-07,
+   "key": "shapiro",
+   "note_en": "lambda = 100 pc",
+   "note_hu": "lambda = 100 pc",
+   "status": "pass",
+   "test_en": "gamma_GW - gamma_EM",
+   "test_hu": "gamma_GW - gamma_EM",
+   "value": -1.61984785471e-09
+  },
+  {
+   "bound_hi": 3.3e-05,
+   "bound_lo": -3.5e-05,
+   "key": "a1hat",
+   "note_en": "Gupta et al. 2021 Eq. (80), (A.14); all six EOS pass",
+   "note_hu": "Gupta és mtsai 2021, (80), (A.14); mind a hat EOS megfelel",
+   "status": "pass",
+   "test_en": "alpha1-hat J1738 (TAL + aether with NS sensitivities, SLy)",
+   "test_hu": "alpha1-kalap J1738 (TAL + éter NS-érzékenységgel, SLy)",
+   "value": -1.1025119362e-05
+  },
+  {
+   "bound_hi": 2.1e-05,
+   "bound_lo": -2.1e-05,
+   "key": "a1hat_j1909",
+   "note_en": "Liu et al. 2020 bound; all six EOS pass",
+   "note_hu": "Liu és mtsai 2020 korlát; mind a hat EOS megfelel",
+   "status": "pass",
+   "test_en": "alpha1-hat J1909 (TAL + aether with NS sensitivities, SLy)",
+   "test_hu": "alpha1-kalap J1909 (TAL + éter NS-érzékenységgel, SLy)",
+   "value": -1.01777900127e-05
+  },
+  {
+   "bound_hi": 1.6e-09,
+   "bound_lo": -1.6e-09,
+   "key": "a2hat",
+   "note_en": "needs |sigma'| < 1.6e-09; sigma' not computed in the literature",
+   "note_hu": "|sigma'| < 1,6e-09 kell; sigma' az irodalomban nincs kiszámolva",
+   "status": "open",
+   "test_en": "alpha2-hat strong field (solitary pulsars)",
+   "test_hu": "alpha2-kalap erős tér (magányos pulzárok)",
+   "value": -3.76074468642e-11
+  },
+  {
+   "bound_hi": 4e-07,
+   "bound_lo": -4e-07,
+   "key": "a2weak",
+   "note_en": "parameter relation c2 = c14/(1-2c14) + dc2",
+   "note_hu": "paraméter-reláció c2 = c14/(1-2c14) + dc2",
+   "status": "pass",
+   "test_en": "weak-field alpha2 (aether, c2 relation)",
+   "test_hu": "gyenge tér alpha2 (éter, c2-reláció)",
+   "value": -4.99868783632e-10
+  },
+  {
+   "bound_hi": 0.0001,
+   "bound_lo": -0.0001,
+   "key": "weak",
+   "note_en": "alpha2 = -5.0e-10",
+   "note_hu": "alpha2 = -5,0e-10",
+   "status": "pass",
+   "test_en": "weak-field alpha1 (TAL + aether)",
+   "test_hu": "gyenge tér alpha1 (TAL + éter)",
+   "value": -3.09585712691e-05
+  },
+  {
+   "bound_hi": "nan",
+   "bound_lo": 0.0,
+   "key": "speeds",
+   "note_en": "no Cherenkov, positive energy",
+   "note_hu": "nincs Cserenkov, pozitív energia",
+   "status": "pass",
+   "test_en": "aether mode speeds^2 - 1 (min)",
+   "test_hu": "éter módusok sebesség^2 - 1 (min)",
+   "value": 5e-16
+  },
+  {
+   "bound_hi": 0.125,
+   "bound_lo": -0.125,
+   "key": "bbn",
+   "note_en": "nucleosynthesis",
+   "note_hu": "nukleoszintézis",
+   "status": "pass",
+   "test_en": "G_cosmo / G_N - 1",
+   "test_hu": "G_cosmo / G_N - 1",
+   "value": -8.00149997926e-06
+  },
+  {
+   "bound_hi": 1e-15,
+   "bound_lo": 0.0,
+   "key": "c13",
+   "note_en": "benchmark",
+   "note_hu": "referencia",
+   "status": "pass",
+   "test_en": "|c13| (GW speed)",
+   "test_hu": "|c13| (GW-sebesség)",
+   "value": 5e-16
+  },
+  {
+   "bound_hi": "nan",
+   "bound_lo": 3.54412736871e-06,
+   "key": "tilt",
+   "note_en": "tilt stability (T3)",
+   "note_hu": "billenési stabilitás (T3)",
+   "status": "pass",
+   "test_en": "aether stiffness c1",
+   "test_hu": "éter merevség c1",
+   "value": 5e-06
+  },
+  {
+   "bound_hi": "nan",
+   "bound_lo": "nan",
+   "key": "lpi",
+   "note_en": "all clocks on g~ proper time",
+   "note_hu": "minden óra g~ sajátidején",
+   "status": "pass",
+   "test_en": "clock redshift alpha_rs; clock ratios",
+   "test_hu": "óra-vöröseltolódás alpha_rs; óraarányok",
+   "value": 0.0
+  },
+  {
+   "bound_hi": "nan",
+   "bound_lo": "nan",
+   "key": "lli",
+   "note_en": "one metric g~ for all SM fields",
+   "note_hu": "egyetlen g~ minden SM-mezőre",
+   "status": "pass",
+   "test_en": "matter-sector Lorentz invariance",
+   "test_hu": "anyagszektor Lorentz-invariancia",
+   "value": 0.0
+  },
+  {
+   "bound_hi": "nan",
+   "bound_lo": 0.0,
+   "key": "em_beta",
+   "note_en": "not required by any data",
+   "note_hu": "semmilyen adat nem kívánja",
+   "status": "constrained",
+   "test_en": "extra EM |beta| (MICROSCOPE)",
+   "test_hu": "extra EM |beta| (MICROSCOPE)",
+   "value": 9.66896226495e-07
+  },
+  {
+   "bound_hi": "nan",
+   "bound_lo": 0.0,
+   "key": "em_clock",
+   "note_en": "weaker than MICROSCOPE",
+   "note_hu": "gyengébb a MICROSCOPE-nál",
+   "status": "constrained",
+   "test_en": "extra EM |beta| (clocks)",
+   "test_hu": "extra EM |beta| (órák)",
+   "value": 0.00962655181852
+  },
+  {
+   "bound_hi": "nan",
+   "bound_lo": 0.0,
+   "key": "em_theta",
+   "note_en": "effectively untested",
+   "note_hu": "gyakorlatilag nem tesztelt",
+   "status": "constrained",
+   "test_en": "parity-odd |theta_1| (radio galaxies)",
+   "test_hu": "paritássértő |theta_1| (rádiógalaxisok)",
+   "value": 4593431801840.0
+  },
+  {
+   "bound_hi": 3.08567758149e+18,
+   "bound_lo": 100825222931000.0,
+   "key": "lambda",
+   "note_en": "analysed range; not fixed by the action",
+   "note_hu": "vizsgált tartomány; a hatás nem rögzíti",
+   "status": "parameter",
+   "test_en": "Yukawa range lambda [m] (free parameter)",
+   "test_hu": "Yukawa-hatótáv lambda [m] (szabad paraméter)",
+   "value": 100825222931000.0
+  },
+  {
+   "bound_hi": 6.59622923181e-05,
+   "bound_lo": 0.0,
+   "key": "alphaY",
+   "note_en": "J1909 alpha1-hat cap; MORE is the falsification channel",
+   "note_hu": "J1909 alpha1-kalap korlát; a MORE a cáfolási csatorna",
+   "status": "parameter",
+   "test_en": "alpha_Y (free parameter), allowed maximum",
+   "test_hu": "alpha_Y (szabad paraméter), megengedett maximum",
+   "value": 6.59622923181e-05
+  },
+  {
+   "bound_hi": "nan",
+   "bound_lo": "nan",
+   "key": "micro",
+   "note_en": "candidate, after the pre-registrations",
+   "note_hu": "jelölt, az előregisztrációk után",
+   "status": "pass",
+   "test_en": "local microscopic action, all SM fields",
+   "test_hu": "lokális mikroszkopikus hatás, minden SM-mező",
+   "value": 0.0
+  },
+  {
+   "bound_hi": "nan",
+   "bound_lo": "nan",
+   "key": "radiative_matter",
+   "note_en": "exact: constant phi is a coordinate change of g~",
+   "note_hu": "egzakt: állandó phi a g~ koordinátacseréje",
+   "status": "pass",
+   "test_en": "beta from matter loops (g~-covariant regulator)",
+   "test_hu": "beta anyaghurkokból (g~-kovariáns regularizálás)",
+   "value": 0.0
+  },
+  {
+   "bound_hi": 9.66896226495e-07,
+   "bound_lo": 0.0,
+   "key": "radiative_mixed",
+   "note_en": "below the bound for Lambda < 4.3e+16 GeV or dim. reg.",
+   "note_hu": "a korlát alatt, ha Lambda < 4,3e+16 GeV vagy dim, reg,",
+   "status": "open",
+   "test_en": "beta from graviton loops, hard cutoff at M_Pl",
+   "test_hu": "beta gravitonhurkokból, éles levágás M_Pl-nél",
+   "value": 0.00316628698882
+  },
+  {
+   "bound_hi": 4593431801840.0,
+   "bound_lo": 0.0,
+   "key": "theta_gen",
+   "note_en": "zero for a twist-free aether; CP-odd factor J",
+   "note_hu": "csavarodásmentes éternél nulla; CP-sértő J-faktor",
+   "status": "pass",
+   "test_en": "generated |theta_1| (upper estimate)",
+   "test_hu": "keltett |theta_1| (felső becslés)",
+   "value": 9.75216392558e-08
+  }
+ ]
+}

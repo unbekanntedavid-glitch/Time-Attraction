@@ -1,0 +1,578 @@
+{
+ "arxiv": [
+  {
+   "query": "abs:\"spin precession\" AND abs:aether",
+   "url": "https://export.arxiv.org/api/query?search_query=abs%3A%22spin+precession%22+AND+abs%3Aaether&start=0&max_results=50",
+   "when": "2026-12-15T12:09:59+0100",
+   "n_total": 0,
+   "hits": []
+  },
+  {
+   "query": "abs:\"spin precession\" AND abs:\"Lorentz violation\" AND abs:pulsar",
+   "url": "https://export.arxiv.org/api/query?search_query=abs%3A%22spin+precession%22+AND+abs%3A%22Lorentz+violation%22+AND+abs%3Apulsar&start=0&max_results=50",
+   "when": "2026-12-15T12:10:03+0100",
+   "n_total": 2,
+   "hits": [
+    {
+     "id": "2311.11038v2",
+     "title": "New limits on the local Lorentz invariance violation of gravity in the Standard-Model Extension with pulsars",
+     "published": "2023-11-18"
+    },
+    {
+     "id": "gr-qc/0603030v2",
+     "title": "Signals for Lorentz Violation in Post-Newtonian Gravity",
+     "published": "2006-03-09"
+    }
+   ]
+  },
+  {
+   "query": "abs:\"alpha_2\" AND abs:aether AND abs:pulsar",
+   "url": "https://export.arxiv.org/api/query?search_query=abs%3A%22alpha_2%22+AND+abs%3Aaether+AND+abs%3Apulsar&start=0&max_results=50",
+   "when": "2026-12-15T12:10:07+0100",
+   "n_total": 0,
+   "hits": []
+  },
+  {
+   "query": "abs:\"preferred frame\" AND abs:\"spin precession\" AND abs:\"neutron star\"",
+   "url": "https://export.arxiv.org/api/query?search_query=abs%3A%22preferred+frame%22+AND+abs%3A%22spin+precession%22+AND+abs%3A%22neutron+star%22&start=0&max_results=50",
+   "when": "2026-12-15T12:10:11+0100",
+   "n_total": 0,
+   "hits": []
+  },
+  {
+   "query": "abs:\"solitary pulsar\" AND abs:aether",
+   "url": "https://export.arxiv.org/api/query?search_query=abs%3A%22solitary+pulsar%22+AND+abs%3Aaether&start=0&max_results=50",
+   "when": "2026-12-15T12:10:15+0100",
+   "n_total": 0,
+   "hits": []
+  },
+  {
+   "query": "abs:khronometric AND abs:\"spin precession\"",
+   "url": "https://export.arxiv.org/api/query?search_query=abs%3Akhronometric+AND+abs%3A%22spin+precession%22&start=0&max_results=50",
+   "when": "2026-12-15T12:10:20+0100",
+   "n_total": 0,
+   "hits": []
+  },
+  {
+   "query": "abs:\"scalar-tensor\" AND abs:aether AND abs:\"neutron star\"",
+   "url": "https://export.arxiv.org/api/query?search_query=abs%3A%22scalar-tensor%22+AND+abs%3Aaether+AND+abs%3A%22neutron+star%22&start=0&max_results=50",
+   "when": "2026-12-15T12:10:24+0100",
+   "n_total": 3,
+   "hits": [
+    {
+     "id": "2505.03527v1",
+     "title": "Slowly Rotating Neutron Stars in Aether Scalar-Tensor Theory",
+     "published": "2025-05-06"
+    },
+    {
+     "id": "2406.18225v2",
+     "title": "Neutron Stars in Aether Scalar-Tensor Theory",
+     "published": "2024-06-26"
+    },
+    {
+     "id": "1710.05901v2",
+     "title": "Dark Energy after GW170817: dead ends and the road ahead",
+     "published": "2017-10-16"
+    }
+   ]
+  },
+  {
+   "query": "abs:\"Einstein-aether\" AND abs:\"parameter space\" AND abs:\"neutron star\" AND abs:sensitivit*",
+   "url": "https://export.arxiv.org/api/query?search_query=abs%3A%22Einstein-aether%22+AND+abs%3A%22parameter+space%22+AND+abs%3A%22neutron+star%22+AND+abs%3Asensitivit%2A&start=0&max_results=50",
+   "when": "2026-12-15T12:10:28+0100",
+   "n_total": 0,
+   "hits": []
+  },
+  {
+   "query": "abs:\"Nordtvedt\" AND abs:\"spin precession\"",
+   "url": "https://export.arxiv.org/api/query?search_query=abs%3A%22Nordtvedt%22+AND+abs%3A%22spin+precession%22&start=0&max_results=50",
+   "when": "2026-12-15T12:10:32+0100",
+   "n_total": 0,
+   "hits": []
+  },
+  {
+   "query": "all:aether AND all:\"spin precession\" AND all:pulsar",
+   "url": "https://export.arxiv.org/api/query?search_query=all%3Aaether+AND+all%3A%22spin+precession%22+AND+all%3Apulsar&start=0&max_results=50",
+   "when": "2026-12-15T12:10:36+0100",
+   "n_total": 0,
+   "hits": []
+  },
+  {
+   "query": "all:aether AND all:\"solitary pulsars\"",
+   "url": "https://export.arxiv.org/api/query?search_query=all%3Aaether+AND+all%3A%22solitary+pulsars%22&start=0&max_results=50",
+   "when": "2026-12-15T12:10:40+0100",
+   "n_total": 0,
+   "hits": []
+  },
+  {
+   "query": "abs:\"Einstein-aether\" AND abs:\"zero crossing\"",
+   "url": "https://export.arxiv.org/api/query?search_query=abs%3A%22Einstein-aether%22+AND+abs%3A%22zero+crossing%22&start=0&max_results=50",
+   "when": "2026-12-15T12:10:44+0100",
+   "n_total": 0,
+   "hits": []
+  },
+  {
+   "query": "abs:\"preferred frame\" AND abs:\"solitary\" AND abs:\"millisecond pulsars\"",
+   "url": "https://export.arxiv.org/api/query?search_query=abs%3A%22preferred+frame%22+AND+abs%3A%22solitary%22+AND+abs%3A%22millisecond+pulsars%22&start=0&max_results=50",
+   "when": "2026-12-15T12:10:48+0100",
+   "n_total": 1,
+   "hits": [
+    {
+     "id": "1307.2552v1",
+     "title": "A new limit on local Lorentz invariance violation of gravity from solitary pulsars",
+     "published": "2013-07-09"
+    }
+   ]
+  }
+ ],
+ "inspire": [
+  {
+   "query": "t \"spin precession\" and t aether",
+   "url": "https://inspirehep.net/api/literature?q=t+%22spin+precession%22+and+t+aether&size=50&fields=titles%2Carxiv_eprints%2Cdois%2Cpublication_info",
+   "when": "2026-12-15T12:10:52+0100",
+   "n_total": 0,
+   "hits": []
+  },
+  {
+   "query": "a \"spin precession\" and k \"Einstein-aether\"",
+   "url": "https://inspirehep.net/api/literature?q=a+%22spin+precession%22+and+k+%22Einstein-aether%22&size=50&fields=titles%2Carxiv_eprints%2Cdois%2Cpublication_info",
+   "when": "2026-12-15T12:10:54+0100",
+   "n_total": 0,
+   "hits": []
+  },
+  {
+   "query": "t \"solitary pulsars\" and t \"Lorentz\"",
+   "url": "https://inspirehep.net/api/literature?q=t+%22solitary+pulsars%22+and+t+%22Lorentz%22&size=50&fields=titles%2Carxiv_eprints%2Cdois%2Cpublication_info",
+   "when": "2026-12-15T12:10:55+0100",
+   "n_total": 1,
+   "hits": [
+    {
+     "title": "A new limit on local Lorentz invariance violation of gravity from solitary pulsars",
+     "arxiv": "1307.2552",
+     "doi": "10.1088/0264-9381/30/16/165019"
+    }
+   ]
+  },
+  {
+   "query": "k \"Einstein-aether\" and t \"neutron star\" and t \"rotating\"",
+   "url": "https://inspirehep.net/api/literature?q=k+%22Einstein-aether%22+and+t+%22neutron+star%22+and+t+%22rotating%22&size=50&fields=titles%2Carxiv_eprints%2Cdois%2Cpublication_info",
+   "when": "2026-12-15T12:10:56+0100",
+   "n_total": 0,
+   "hits": []
+  },
+  {
+   "query": "t khronometric and t \"spin\"",
+   "url": "https://inspirehep.net/api/literature?q=t+khronometric+and+t+%22spin%22&size=50&fields=titles%2Carxiv_eprints%2Cdois%2Cpublication_info",
+   "when": "2026-12-15T12:10:58+0100",
+   "n_total": 0,
+   "hits": []
+  },
+  {
+   "query": "refersto:arxiv:1307.2552 and t aether",
+   "url": "https://inspirehep.net/api/literature?q=refersto%3Aarxiv%3A1307.2552+and+t+aether&size=50&fields=titles%2Carxiv_eprints%2Cdois%2Cpublication_info",
+   "when": "2026-12-15T12:11:00+0100",
+   "n_total": 349,
+   "hits": [
+    {
+     "title": "Einstein-Aether waves",
+     "arxiv": "gr-qc/0402005",
+     "doi": "10.1103/PhysRevD.70.024003"
+    },
+    {
+     "title": "Supersymmetric Aether",
+     "arxiv": "1109.4495",
+     "doi": "10.1007/JHEP01(2012)062"
+    },
+    {
+     "title": "Aether Unleashed",
+     "arxiv": "0904.0809",
+     "doi": "10.1088/1475-7516/2009/12/018"
+    },
+    {
+     "title": "Aether Compactification",
+     "arxiv": "0802.0521",
+     "doi": "10.1103/PhysRevD.78.044047"
+    },
+    {
+     "title": "Einstein-Aether theory",
+     "arxiv": "gr-qc/0410001",
+     "doi": null
+    },
+    {
+     "title": "$D$-dimensional aether charged black hole and aether waves in M-subclass of Einstein-aether theory",
+     "arxiv": "2512.08184",
+     "doi": "10.1088/1572-9494/aeaad8"
+    },
+    {
+     "title": "Spherical solutions in Einstein-aether theory: Static aether and stars",
+     "arxiv": "gr-qc/0603058",
+     "doi": "10.1088/0264-9381/23/18/008"
+    },
+    {
+     "title": "Sigma-Model Aether",
+     "arxiv": "0812.1050",
+     "doi": "10.1103/PhysRevD.79.065012"
+    },
+    {
+     "title": "Energy in the Einstein-aether theory",
+     "arxiv": "gr-qc/0507059",
+     "doi": "10.1103/PhysRevD.80.129905"
+    },
+    {
+     "title": "Black Holes in Einstein-Aether Theory",
+     "arxiv": "gr-qc/0604088",
+     "doi": "10.1088/0264-9381/23/18/009"
+    },
+    {
+     "title": "$CP^{(N-1)}$ model in aether-superspace",
+     "arxiv": "1712.02650",
+     "doi": "10.1209/0295-5075/122/31001"
+    },
+    {
+     "title": "Neutron stars in Einstein-aether theory",
+     "arxiv": "0705.1565",
+     "doi": "10.1103/PhysRevD.76.042003"
+    },
+    {
+     "title": "Radiation damping in Einstein-aether theory",
+     "arxiv": "gr-qc/0602004",
+     "doi": "10.1103/PhysRevD.75.129904"
+    },
+    {
+     "title": "Stability of the aether",
+     "arxiv": "1008.4351",
+     "doi": "10.1103/PhysRevD.82.081501"
+    },
+    {
+     "title": "Minimal Einstein-Aether theory",
+     "arxiv": "2402.07068",
+     "doi": "10.1140/epjc/s10052-024-13328-x"
+    },
+    {
+     "title": "The scalar Einstein-aether theory",
+     "arxiv": "1404.7689",
+     "doi": null
+    },
+    {
+     "title": "Instabilities in the Aether",
+     "arxiv": "0812.1049",
+     "doi": "10.1103/PhysRevD.79.065011"
+    },
+    {
+     "title": "Aether SUSY breaking: can aether be alternative to F-term SUSY breaking?",
+     "arxiv": "2106.07934",
+     "doi": "10.1007/JHEP08(2021)048"
+    },
+    {
+     "title": "Metric redefinitions in Einstein-Aether theory",
+     "arxiv": "gr-qc/0502066",
+     "doi": "10.1103/PhysRevD.72.044017"
+    },
+    {
+     "title": "Aether-quasi-dilaton massive gravity",
+     "arxiv": "2207.13936",
+     "doi": "10.1103/PhysRevD.106.103502"
+    },
+    {
+     "title": "Ponderable aether",
+     "arxiv": "1504.03305",
+     "doi": "10.1088/1475-7516/2015/08/016"
+    },
+    {
+     "title": "Aether Integration",
+     "arxiv": null,
+     "doi": "10.20944/preprints202105.0491.v1"
+    },
+    {
+     "title": "Cosmic alignment of the aether",
+     "arxiv": "1011.6466",
+     "doi": "10.1103/PhysRevD.83.024034"
+    },
+    {
+     "title": "Some Inflationary Einstein-Aether Cosmologies",
+     "arxiv": "1201.2882",
+     "doi": "10.1103/PhysRevD.85.047503"
+    },
+    {
+     "title": "Einstein-æther scalar–tensor cosmology",
+     "arxiv": "2107.12546",
+     "doi": "10.1140/epjp/s13360-021-02125-0"
+    },
+    {
+     "title": "Generalized Einstein-Aether theories and the Solar System",
+     "arxiv": "0707.3519",
+     "doi": "10.1103/PhysRevD.77.024037"
+    },
+    {
+     "title": "White holes in Einstein-aether theory",
+     "arxiv": "1608.06970",
+     "doi": "10.1088/1361-6382/aaa01a"
+    },
+    {
+     "title": "General Relativity As an Aether Theory",
+     "arxiv": "1007.4572",
+     "doi": "10.1142/S0218271812500113"
+    },
+    {
+     "title": "Thermodynamics of Einstein-Aether black holes",
+     "arxiv": "2112.14978",
+     "doi": "10.1140/epjc/s10052-022-10912-x"
+    },
+    {
+     "title": "Reviving Gravity's Aether in Einstein's Universe",
+     "arxiv": "1004.2901",
+     "doi": null
+    },
+    {
+     "title": "Stability of Einstein-Aether Cosmological Models",
+     "arxiv": "1211.4402",
+     "doi": "10.1103/PhysRevD.87.044031"
+    },
+    {
+     "title": "Remarks on photons and the aether",
+     "arxiv": "physics/0507027",
+     "doi": null
+    },
+    {
+     "title": "Einstein-aether gravity: A Status report",
+     "arxiv": "0801.1547",
+     "doi": "10.22323/1.043.0020"
+    },
+    {
+     "title": "Aether scalar-tensor theory: Hamiltonian formalism",
+     "arxiv": "2307.15126",
+     "doi": "10.1103/PhysRevD.110.044015"
+    },
+    {
+     "title": "Constraining the new Aether: Gravitational Cerenkov radiation",
+     "arxiv": "hep-ph/0505211",
+     "doi": "10.1088/1126-6708/2005/08/066"
+    },
+    {
+     "title": "Vacuum solutions in the Einstein-Aether Theory",
+     "arxiv": "1807.07553",
+     "doi": "10.1139/cjp-2019-0321"
+    },
+    {
+     "title": "The extended Einstein–Maxwell-aether-axion model: Exact solutions for axionically controlled pp-wave aether modes",
+     "arxiv": "1708.00204",
+     "doi": "10.1142/S0217732318500505"
+    },
+    {
+     "title": "Shadow of the wormholelike static aether solution",
+     "arxiv": "2109.08463",
+     "doi": "10.1103/PhysRevD.104.104052"
+    },
+    {
+     "title": "Numerical simulations of gravitational collapse in Einstein-aether theory",
+     "arxiv": "gr-qc/0703093",
+     "doi": "10.1103/PhysRevD.76.024003"
+    },
+    {
+     "title": "Kerr black hole in Einstein–æther gravity",
+     "arxiv": "2312.06891",
+     "doi": "10.1103/PhysRevD.109.084028"
+    },
+    {
+     "title": "Strong field effects on binary systems in Einstein-aether theory",
+     "arxiv": "0706.0704",
+     "doi": "10.1103/PhysRevD.76.084033"
+    },
+    {
+     "title": "Noether charges and black hole mechanics in Einstein-aether theory",
+     "arxiv": "gr-qc/0509121",
+     "doi": "10.1103/PhysRevD.73.024005"
+    },
+    {
+     "title": "CMB Polarization in Einstein-Aether Theory",
+     "arxiv": "1012.5348",
+     "doi": null
+    },
+    {
+     "title": "Aether, dark energy and string compactifications",
+     "arxiv": "2108.07536",
+     "doi": "10.1098/rsta.2021.0185"
+    },
+    {
+     "title": "Dynamics of Einstein–Aether scalar field cosmology",
+     "arxiv": "1906.03872",
+     "doi": "10.1140/epjc/s10052-019-7229-y"
+    },
+    {
+     "title": "Godel Type Metrics in Einstein-Aether Theory",
+     "arxiv": "0801.0516",
+     "doi": null
+    },
+    {
+     "title": "Ether and Relativity",
+     "arxiv": null,
+     "doi": "10.1071/PH580279"
+    },
+    {
+     "title": "From aether theory to Special Relativity",
+     "arxiv": "1302.6965",
+     "doi": "10.1007/978-3-642-41992-8_1"
+    },
+    {
+     "title": "Is there an Æther?",
+     "arxiv": null,
+     "doi": "10.1038/168906a0"
+    },
+    {
+     "title": "Aether-electromagnetic theory and the Casimir effect",
+     "arxiv": "2312.02084",
+     "doi": "10.1103/PhysRevD.109.125010"
+    }
+   ]
+  }
+ ],
+ "web": [
+  {
+   "query": "Einstein-aether spin precession alpha2 hat solitary pulsar neutron star parameter space",
+   "engine": "general web search used as the Google Scholar proxy (Google Scholar has no public API)",
+   "when": "2026-12-15T09:46:58.875Z",
+   "n_total": 5,
+   "hits": [
+    {
+     "title": "A new limit on local Lorentz invariance violation of gravity from solitary pulsars",
+     "url": "https://doi.org/10.1088/0264-9381/30/16/165019"
+    },
+    {
+     "title": "Constraints on Einstein-\\AE ther theory and Horava gravity from binary pulsar observations",
+     "url": "https://doi.org/10.1103/physrevd.89.084067"
+    },
+    {
+     "title": "Precession of spheroids under Lorentz violation and observational consequences for neutron stars",
+     "url": "https://arxiv.org/html/2012.01320v3"
+    },
+    {
+     "title": "Neutron stars in Einstein-aether theory",
+     "url": "https://arxiv.org/pdf/0705.1565"
+    },
+    {
+     "title": "New limits on the violation of local position invariance of gravity",
+     "url": "https://arxiv.org/pdf/1307.2637"
+    }
+   ]
+  },
+  {
+   "query": "scholar.google.com aether \"spin precession\" \"strong-field\" alpha_2 neutron star",
+   "engine": "general web search used as the Google Scholar proxy (Google Scholar has no public API)",
+   "when": "2026-12-15T09:46:59.382Z",
+   "n_total": 3,
+   "hits": [
+    {
+     "title": "Neutron stars in Aether scalar-tensor theory  |  Phys. Rev. D",
+     "url": "https://link.aps.org/doi/10.1103/PhysRevD.110.084019"
+    },
+    {
+     "title": "Effect of rotation and magnetic field in the gyroscopic precession around a neutron star",
+     "url": "https://scirate.com/arxiv/1908.03889"
+    },
+    {
+     "title": "Lense-Thirring precession of neutron-star accretion flows: Relativistic versus classical precession | Astronomy & Astrophysics (A&A)",
+     "url": "https://www.aanda.org/articles/aa/abs/2025/11/aa54318-25/aa54318-25.html"
+    }
+   ]
+  },
+  {
+   "query": "khronometric gravity pulsar spin precession preferred frame alpha2 bound neutron star sensitivities",
+   "engine": "general web search used as the Google Scholar proxy (Google Scholar has no public API)",
+   "when": "2026-12-15T09:47:00.095Z",
+   "n_total": 4,
+   "hits": [
+    {
+     "title": "https://arxiv.org/pdf/0706.2382",
+     "url": "https://arxiv.org/pdf/0706.2382"
+    },
+    {
+     "title": "Measuring the Lense–Thirring Orbital Precession and the Neutron Star Moment of Inertia with Pulsars",
+     "url": "https://www.mdpi.com/2218-1997/10/4/160"
+    },
+    {
+     "title": "https://arxiv.org/pdf/1801.08999v1",
+     "url": "https://arxiv.org/pdf/1801.08999v1"
+    },
+    {
+     "title": "Gravity Tests with Radio Pulsars",
+     "url": "https://dx.doi.org/10.3390/universe6090156"
+    }
+   ]
+  },
+  {
+   "query": "scalar-aether theory neutron star preferred-frame spin precession constraint",
+   "engine": "general web search used as the Google Scholar proxy (Google Scholar has no public API)",
+   "when": "2026-12-15T09:47:01.401Z",
+   "n_total": 4,
+   "hits": [
+    {
+     "title": "Neutron stars in Aether scalar-tensor theory  |  Phys. Rev. D",
+     "url": "https://link.aps.org/doi/10.1103/PhysRevD.110.084019"
+    },
+    {
+     "title": "Slowly rotating neutron stars in aether scalar-tensor theory  |  Phys. Rev. D",
+     "url": "https://link.aps.org/doi/10.1103/9vn7-z6qy"
+    },
+    {
+     "title": "Neutron Stars in Aether Scalar-Tensor Theory",
+     "url": "https://arxiv.org/html/2406.18225"
+    },
+    {
+     "title": "Neutron stars in Aether scalar-tensor theory - INSPIRE",
+     "url": "https://inspirehep.net/arxiv/2406.18225"
+    }
+   ]
+  },
+  {
+   "query": "Nordtvedt spin precession Einstein-aether rotating neutron star computation",
+   "engine": "general web search used as the Google Scholar proxy (Google Scholar has no public API)",
+   "when": "2026-12-15T09:47:02.041Z",
+   "n_total": 4,
+   "hits": [
+    {
+     "title": "I-Love-Q in Einstein-aether Theory",
+     "url": "https://arxiv.org/html/2306.11930"
+    },
+    {
+     "title": "SPIN-PRECESSION: BREAKING THE BLACK HOLE–NEUTRON STAR DEGENERACY - IOPscience",
+     "url": "https://iopscience.iop.org/article/10.1088/2041-8205/798/1/L17"
+    },
+    {
+     "title": "Spin precession of slow neutrons in Einstein-Cartan gravity with torsion, chameleon, and magnetic field  |  Phys. Rev. D",
+     "url": "https://link.aps.org/doi/10.1103/PhysRevD.93.045031"
+    },
+    {
+     "title": "Precession of spheroids under Lorentz violation and observational consequences for neutron stars  |  Phys. Rev. D",
+     "url": "https://link.aps.org/doi/10.1103/PhysRevD.103.084028"
+    }
+   ]
+  },
+  {
+   "query": "Foutch strong-field spin-precession bound khronometric extension of general relativity",
+   "engine": "general web search used as the Google Scholar proxy (Google Scholar has no public API)",
+   "when": "2026-12-15T09:47:03.616Z",
+   "n_total": 4,
+   "hits": [
+    {
+     "title": "https://link.springer.com/content/pdf/10.1140/epjc/s10052-025-13894-8.pdf",
+     "url": "https://link.springer.com/content/pdf/10.1140/epjc/s10052-025-13894-8.pdf"
+    },
+    {
+     "title": "Semiclassical limit for Dirac particles interacting with a gravitational field",
+     "url": "https://arxiv.org/html/gr-qc/0407015v3"
+    },
+    {
+     "title": "Self-force correction to geodetic spin precession in Kerr spacetime  |  Phys. Rev. D",
+     "url": "https://link.aps.org/doi/10.1103/PhysRevD.96.044024"
+    },
+    {
+     "title": "Analytic determination of high-order post-Newtonian self-force contributions to gravitational spin precession  |  Phys. Rev. D",
+     "url": "https://link.aps.org/doi/10.1103/PhysRevD.91.064064"
+    }
+   ]
+  }
+ ],
+ "ads": {
+  "status": "not queried: the ADS API needs a personal token, which this session does not have"
+ }
+}
