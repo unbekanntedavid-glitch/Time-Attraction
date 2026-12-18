@@ -1,0 +1,135 @@
+{
+ "validate_H4_c1=1e-3": {
+  "point": [
+   "H4",
+   1.4,
+   0.001,
+   2e-07,
+   2e-07
+  ],
+  "runs": {
+   "20000": {
+    "nsteps": 20000,
+    "count_at_0": 1,
+    "omega2": -0.00014514756437685911,
+    "bracket": [
+     -0.0002175,
+     -7.25e-05
+    ],
+    "max_balanced_norm": 27.576652312077172,
+    "runtime_s": 112.1
+   },
+   "40000": {
+    "nsteps": 40000,
+    "count_at_0": 1,
+    "omega2": -0.00014514835928123232,
+    "bracket": [
+     -0.0002175,
+     -7.25e-05
+    ],
+    "max_balanced_norm": 14.238607025570426,
+    "runtime_s": 382.8
+   },
+   "80000": {
+    "nsteps": 80000,
+    "count_at_0": 1,
+    "omega2": -0.00014514835946760366,
+    "bracket": [
+     -0.0002175,
+     -7.25e-05
+    ],
+    "max_balanced_norm": 7.12136554614791,
+    "runtime_s": 283.5
+   }
+  }
+ },
+ "SLy_c1=1e-2": {
+  "point": [
+   "SLy",
+   1.4,
+   0.01,
+   2e-07,
+   2e-07
+  ],
+  "runs": {
+   "20000": {
+    "nsteps": 20000,
+    "error": "ValueError('The function value at x=-1927.0981452904846 is NaN; solver cannot continue.')",
+    "runtime_s": 51.5
+   },
+   "40000": {
+    "nsteps": 40000,
+    "error": "ValueError('The function value at x=-1927.0981452904846 is NaN; solver cannot continue.')",
+    "runtime_s": 118.1
+   }
+  }
+ },
+ "SLy_c1=1e-2_rout1e4": {
+  "point": [
+   "SLy",
+   1.4,
+   0.01,
+   2e-07,
+   2e-07
+  ],
+  "runs": {
+   "20000": {
+    "nsteps": 20000,
+    "count_at_0": 1,
+    "omega2": -0.007873149088659775,
+    "bracket": [
+     -0.011699999999999999,
+     -0.0039
+    ],
+    "max_balanced_norm": 14.118598309465476,
+    "runtime_s": 76.2
+   },
+   "40000": {
+    "nsteps": 40000,
+    "count_at_0": 1,
+    "omega2": -0.007873145870715068,
+    "bracket": [
+     -0.011699999999999999,
+     -0.0039
+    ],
+    "max_balanced_norm": 7.062087803588969,
+    "runtime_s": 136.4
+   },
+   "80000": {
+    "nsteps": 80000,
+    "count_at_0": 1,
+    "omega2": -0.00787314672507813,
+    "bracket": [
+     -0.011699999999999999,
+     -0.0039
+    ],
+    "max_balanced_norm": 3.5317486062859045,
+    "runtime_s": 556.5
+   }
+  },
+  "rout_fac": 10000.0
+ },
+ "SLy_c1=1e-2_rout1e3": {
+  "point": [
+   "SLy",
+   1.4,
+   0.01,
+   2e-07,
+   2e-07
+  ],
+  "runs": {
+   "20000": {
+    "nsteps": 20000,
+    "count_at_0": 1,
+    "omega2": -0.007873144165584623,
+    "bracket": [
+     -0.011699999999999999,
+     -0.0039
+    ],
+    "max_balanced_norm": 1.2840968971509,
+    "runtime_s": 105.7
+   }
+  },
+  "rout_fac": 1000.0
+ }
+}

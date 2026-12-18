@@ -1,0 +1,8 @@
+ENVIRONMENT / KÖRNYEZET (tested 2026-12-18)
+OS: Linux x86_64
+Python: 3.13.5
+numpy: 2.5.4
+scipy: 1.18.1
+sympy: 1.14.0
+matplotlib: 3.11.2
+LaTeX: pdfTeX 3.141592653-2.6-1.40.29 (TeX Live 2026)

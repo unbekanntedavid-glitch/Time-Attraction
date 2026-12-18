@@ -1,0 +1,414 @@
+{
+ "sigma_reference_per_km": {
+  "H4_c1=1e-3": 0.01205,
+  "SLy_c1=1e-2": 0.0887
+ },
+ "attempts_no_aether": [
+  {
+   "star": "H4_c1=1e-3",
+   "scheme": "LS-BDF2, six Einstein equations",
+   "N": 1200,
+   "dt_km": 5.0,
+   "growth_H0_per_km": 0.05686523043469463,
+   "growth_q_per_km": 0.05709219523836745,
+   "constraint_violation_last": 0.0013096480756113788
+  },
+  {
+   "star": "H4_c1=1e-3",
+   "scheme": "LS-BDF2, six Einstein equations + fluid Euler",
+   "N": 1200,
+   "dt_km": 5.0,
+   "growth_H0_per_km": 0.0034444375444486427,
+   "growth_q_per_km": 0.003440474210748284,
+   "constraint_violation_last": 0.002234656917130635
+  },
+  {
+   "star": "H4_c1=1e-3",
+   "scheme": "LS-BDF2, fluid frozen (W = Vh = 0)",
+   "N": 1200,
+   "dt_km": 5.0,
+   "growth_H0_per_km": -0.001750512017595138,
+   "growth_q_per_km": -0.004072024878958756,
+   "constraint_violation_last": 0.039278816875609066
+  },
+  {
+   "star": "H4_c1=1e-3",
+   "scheme": "square BDF2: fluid Euler + E_H0, E_H2, E_h1",
+   "N": 1200,
+   "dt_km": 2.0,
+   "growth_H0_per_km": -0.003017388325508678,
+   "growth_q_per_km": 0.0018709784656171825,
+   "constraint_violation_last": 0.003113396531249929
+  },
+  {
+   "star": "H4_c1=1e-3",
+   "scheme": "square BDF2: fluid Euler + E_H0, E_H2, E_h1",
+   "N": 1200,
+   "dt_km": 5.0,
+   "growth_H0_per_km": 0.027787190553246063,
+   "growth_q_per_km": 0.02090069994413488,
+   "constraint_violation_last": 0.02711548285055168
+  },
+  {
+   "star": "H4_c1=1e-3",
+   "scheme": "square BDF2: fluid Euler + E_H0, E_H1, E_h1",
+   "N": 1200,
+   "dt_km": 2.0,
+   "growth_H0_per_km": 0.011232744768291008,
+   "growth_q_per_km": -0.005627513140620852,
+   "constraint_violation_last": 0.020407934015233792
+  },
+  {
+   "star": "H4_c1=1e-3",
+   "scheme": "square BDF2: fluid Euler + E_H0, E_H1, E_h1",
+   "N": 1200,
+   "dt_km": 5.0,
+   "growth_H0_per_km": 0.025310296423958788,
+   "growth_q_per_km": 0.0279581855716762,
+   "constraint_violation_last": 0.016155016679021836
+  },
+  {
+   "star": "H4_c1=1e-3",
+   "scheme": "LS-BDF2, six Einstein equations",
+   "N": 2400,
+   "dt_km": 5.0,
+   "growth_H0_per_km": 0.07810129371144825,
+   "growth_q_per_km": 0.07826597302525139,
+   "constraint_violation_last": 0.0008088212589883537
+  },
+  {
+   "star": "H4_c1=1e-3",
+   "scheme": "LS-BDF2, six Einstein equations + fluid Euler",
+   "N": 2400,
+   "dt_km": 5.0,
+   "growth_H0_per_km": 0.001889334216642547,
+   "growth_q_per_km": 0.004894720248428523,
+   "constraint_violation_last": 0.38785076560180476
+  },
+  {
+   "star": "H4_c1=1e-3",
+   "scheme": "LS-BDF2, fluid frozen (W = Vh = 0)",
+   "N": 2400,
+   "dt_km": 5.0,
+   "growth_H0_per_km": -0.001168065948003927,
+   "growth_q_per_km": -0.005302916998946536,
+   "constraint_violation_last": 0.05342902116226786
+  },
+  {
+   "star": "H4_c1=1e-3",
+   "scheme": "square BDF2: fluid Euler + E_H0, E_H2, E_h1",
+   "N": 2400,
+   "dt_km": 2.0,
+   "growth_H0_per_km": -0.003971091588687288,
+   "growth_q_per_km": 0.009437804629368725,
+   "constraint_violation_last": 0.0026391757073169144
+  },
+  {
+   "star": "H4_c1=1e-3",
+   "scheme": "square BDF2: fluid Euler + E_H0, E_H2, E_h1",
+   "N": 2400,
+   "dt_km": 5.0,
+   "growth_H0_per_km": 0.027826968807209546,
+   "growth_q_per_km": 0.008684696788293719,
+   "constraint_violation_last": 0.02605003627829946
+  },
+  {
+   "star": "H4_c1=1e-3",
+   "scheme": "square BDF2: fluid Euler + E_H0, E_H1, E_h1",
+   "N": 2400,
+   "dt_km": 2.0,
+   "growth_H0_per_km": 0.004249054691786888,
+   "growth_q_per_km": 0.005386144483633184,
+   "constraint_violation_last": 0.003357223803184887
+  },
+  {
+   "star": "H4_c1=1e-3",
+   "scheme": "square BDF2: fluid Euler + E_H0, E_H1, E_h1",
+   "N": 2400,
+   "dt_km": 5.0,
+   "growth_H0_per_km": 0.018224153330003493,
+   "growth_q_per_km": 0.021841466247840315,
+   "constraint_violation_last": 0.015666405811942764
+  },
+  {
+   "star": "H4_c1=1e-3",
+   "scheme": "LS-BDF2, six Einstein equations",
+   "N": 4800,
+   "dt_km": 5.0,
+   "growth_H0_per_km": 0.09230336814344933,
+   "growth_q_per_km": 0.09309596926641835,
+   "constraint_violation_last": 0.0004876492058402752
+  },
+  {
+   "star": "H4_c1=1e-3",
+   "scheme": "LS-BDF2, six Einstein equations + fluid Euler",
+   "N": 4800,
+   "dt_km": 5.0,
+   "growth_H0_per_km": 0.003100754461587053,
+   "growth_q_per_km": 0.0039550832847694666,
+   "constraint_violation_last": 0.035218654754179346
+  },
+  {
+   "star": "H4_c1=1e-3",
+   "scheme": "square BDF2: fluid Euler + E_H0, E_H2, E_h1",
+   "N": 4800,
+   "dt_km": 2.0,
+   "growth_H0_per_km": -0.0016651020615809646,
+   "growth_q_per_km": 0.011390129207134999,
+   "constraint_violation_last": 0.0025855402219406554
+  },
+  {
+   "star": "H4_c1=1e-3",
+   "scheme": "square BDF2: fluid Euler + E_H0, E_H2, E_h1",
+   "N": 4800,
+   "dt_km": 5.0,
+   "growth_H0_per_km": 0.027886203512669454,
+   "growth_q_per_km": 0.01211164987014204,
+   "constraint_violation_last": 0.012994289285901238
+  },
+  {
+   "star": "H4_c1=1e-3",
+   "scheme": "square BDF2: fluid Euler + E_H0, E_H1, E_h1",
+   "N": 4800,
+   "dt_km": 2.0,
+   "growth_H0_per_km": -0.006383084384789682,
+   "growth_q_per_km": 0.003786912347862241,
+   "constraint_violation_last": 0.005086324897630822
+  },
+  {
+   "star": "H4_c1=1e-3",
+   "scheme": "square BDF2: fluid Euler + E_H0, E_H1, E_h1",
+   "N": 4800,
+   "dt_km": 5.0,
+   "growth_H0_per_km": 0.027280656450386315,
+   "growth_q_per_km": 0.029897351641383435,
+   "constraint_violation_last": 0.008497285795675899
+  },
+  {
+   "star": "SLy_c1=1e-2",
+   "scheme": "square BDF2: fluid Euler + E_H0, E_H2, E_h1",
+   "N": 2400,
+   "dt_km": 0.6,
+   "growth_H0_per_km": -0.00864170105367966,
+   "growth_q_per_km": 0.06416998828413469,
+   "constraint_violation_last": 0.001063078640033092
+  },
+  {
+   "star": "SLy_c1=1e-2",
+   "scheme": "square BDF2: fluid Euler + E_H0, E_H2, E_h1",
+   "N": 2400,
+   "dt_km": 2.0,
+   "growth_H0_per_km": 0.06485194010079384,
+   "growth_q_per_km": 0.06485593035403826,
+   "constraint_violation_last": 0.0034209880492312127
+  },
+  {
+   "star": "SLy_c1=1e-2",
+   "scheme": "square BDF2: fluid Euler + E_H0, E_H1, E_h1",
+   "N": 2400,
+   "dt_km": 0.6,
+   "growth_H0_per_km": 0.004375098109095444,
+   "growth_q_per_km": 0.021535872413847846,
+   "constraint_violation_last": 0.03361417874452444
+  },
+  {
+   "star": "SLy_c1=1e-2",
+   "scheme": "square BDF2: fluid Euler + E_H0, E_H1, E_h1",
+   "N": 2400,
+   "dt_km": 2.0,
+   "growth_H0_per_km": 0.04157642560658257,
+   "growth_q_per_km": 0.06484616303494409,
+   "constraint_violation_last": 0.004486162729251477
+  },
+  {
+   "star": "SLy_c1=1e-2",
+   "scheme": "square BDF2: fluid Euler + E_H0, E_H2, E_h1",
+   "N": 4800,
+   "dt_km": 0.6,
+   "growth_H0_per_km": -0.012161448052799149,
+   "growth_q_per_km": 0.08187000259823503,
+   "constraint_violation_last": 0.0010418688617086654
+  },
+  {
+   "star": "SLy_c1=1e-2",
+   "scheme": "square BDF2: fluid Euler + E_H0, E_H2, E_h1",
+   "N": 4800,
+   "dt_km": 2.0,
+   "growth_H0_per_km": 0.08260621342550037,
+   "growth_q_per_km": 0.08260614883617885,
+   "constraint_violation_last": 0.0003570695559040176
+  },
+  {
+   "star": "SLy_c1=1e-2",
+   "scheme": "square BDF2: fluid Euler + E_H0, E_H1, E_h1",
+   "N": 4800,
+   "dt_km": 0.6,
+   "growth_H0_per_km": 0.005965873558250908,
+   "growth_q_per_km": 0.046135725464947486,
+   "constraint_violation_last": 0.09925826713552387
+  },
+  {
+   "star": "SLy_c1=1e-2",
+   "scheme": "square BDF2: fluid Euler + E_H0, E_H1, E_h1",
+   "N": 4800,
+   "dt_km": 2.0,
+   "growth_H0_per_km": 0.08621342553356068,
+   "growth_q_per_km": 0.08260649602597252,
+   "constraint_violation_last": 0.004708368431198416
+  }
+ ],
+ "coupled_H4_N2400_square": {
+  "star": "H4_c1=1e-3",
+  "N": 2400,
+  "sigma_frozen": 0.009441346569115768,
+  "sigma_coupled_laplace": 0.00941759575128644,
+  "dt": 5.30921068608939,
+  "fits": {
+   "aether_energy_norm": {
+    "transient_end": 1306.06582877799,
+    "transient_end_frac": 0.5578231292517007,
+    "fits": [
+     {
+      "window": [
+       1306.06582877799,
+       1608.690837885085
+      ],
+      "rate": 0.02777103836263724,
+      "rel_to_s_coupled": 1.9488458727742404
+     },
+     {
+      "window": [
+       1486.578992105029,
+       1789.2040012121245
+      ],
+      "rate": 0.027758526844917406,
+      "rel_to_s_coupled": 1.9475173471026936
+     },
+     {
+      "window": [
+       1672.4013661181577,
+       1975.026375225253
+      ],
+      "rate": 0.02775808600976263,
+      "rel_to_s_coupled": 1.9474705373684027
+     },
+     {
+      "window": [
+       1852.914529445197,
+       2155.5395385522925
+      ],
+      "rate": 0.02775807201049304,
+      "rel_to_s_coupled": 1.9474690508669683
+     },
+     {
+      "window": [
+       2038.7369034583257,
+       2341.361912565421
+      ],
+      "rate": 0.02775807151831394,
+      "rel_to_s_coupled": 1.9474689986053177
+     }
+    ],
+    "window_spread_rel": 0.0013768741689226417,
+    "max_abs_rel_to_s_coupled": 1.9488458727742404
+   },
+   "q_rel_velocity_R/2": {
+    "transient_end": 1295.4474074058112,
+    "transient_end_frac": 0.5532879818594104,
+    "fits": [
+     {
+      "window": [
+       1295.4474074058112,
+       1603.3816271989958
+      ],
+      "rate": 0.027770546028438328,
+      "rel_to_s_coupled": 1.9487935946544406
+     },
+     {
+      "window": [
+       1475.9605707328503,
+       1783.894790526035
+      ],
+      "rate": 0.027758509373224226,
+      "rel_to_s_coupled": 1.9475154918846909
+     },
+     {
+      "window": [
+       1661.782944745979,
+       1969.7171645391636
+      ],
+      "rate": 0.027758085452659172,
+      "rel_to_s_coupled": 1.9474704782128103
+     },
+     {
+      "window": [
+       1847.6053187591076,
+       2155.5395385522925
+      ],
+      "rate": 0.027758071944668564,
+      "rel_to_s_coupled": 1.9474690438774482
+     },
+     {
+      "window": [
+       2033.4276927722362,
+       2341.361912565421
+      ],
+      "rate": 0.027758071515530683,
+      "rel_to_s_coupled": 1.94746899830978
+     }
+    ],
+    "window_spread_rel": 0.0013245963446606134,
+    "max_abs_rel_to_s_coupled": 1.9487935946544406
+   },
+   "H0_at_R": {
+    "transient_end": 1045.91450515961,
+    "transient_end_frac": 0.44671201814058964,
+    "fits": [
+     {
+      "window": [
+       1045.91450515961,
+       1428.177674558046
+      ],
+      "rate": 0.027748641938295557,
+      "rel_to_s_coupled": 1.9464677260653391
+     },
+     {
+      "window": [
+       1274.2105646614536,
+       1656.4737340598897
+      ],
+      "rate": 0.027757936366362743,
+      "rel_to_s_coupled": 1.947454647601647
+     },
+     {
+      "window": [
+       1502.5066241632974,
+       1884.7697935617334
+      ],
+      "rate": 0.027758069550785483,
+      "rel_to_s_coupled": 1.9474687896848555
+     },
+     {
+      "window": [
+       1730.802683665141,
+       2113.0658530635774
+      ],
+      "rate": 0.0277580714719739,
+      "rel_to_s_coupled": 1.947468993684737
+     },
+     {
+      "window": [
+       1959.0987431669848,
+       2341.361912565421
+      ],
+      "rate": 0.02775807149967679,
+      "rel_to_s_coupled": 1.9474689966263465
+     }
+    ],
+    "window_spread_rel": 0.0010012705610073984,
+    "max_abs_rel_to_s_coupled": 1.9474689966263465
+   }
+  },
+  "constraint_violation_max_after_half": 1.3518426388713105e-05
+ }
+}
