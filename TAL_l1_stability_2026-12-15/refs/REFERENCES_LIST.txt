@@ -1,0 +1,9 @@
+References used in this package (each identifier was looked up on 2026-12-15; the documents themselves are not redistributed)
+- D. Szabolcsi, TAL neutron-star sigma' / Route 2 study, version 3, Zenodo, DOI 10.5281/zenodo.25229897 (code imported read-only: sp_core.py, sigma_prime.py, gaps_2026-12-14/stab.py, route2_full/growth.py for comparison)
+- D. Szabolcsi, TAL Einstein-aether parameter scan of alpha2-hat, package of 2026-12-15 (not yet published; scan results and scan_core.py read-only)
+- T. Jacobson, D. Mattingly, Einstein-aether waves, Phys. Rev. D 70, 024003 (2004), arXiv:gr-qc/0402005 (wave modes and speeds of the aether)
+- T. Jacobson, Einstein-aether gravity: a status report, arXiv:0801.1547 (conventions, mode speeds, positive-energy conditions)
+- L. Shao, R. N. Caballero, M. Kramer, N. Wex, D. J. Champion, A. Jessner, A new limit on local Lorentz invariance violation of gravity from solitary pulsars, Class. Quantum Grav. 30, 165019 (2013), doi:10.1088/0264-9381/30/16/165019, arXiv:1307.2552
+- N. M. Newmark, A method of computation for structural dynamics, J. Eng. Mech. Div. (ASCE) 85(3), 67-94 (1959), doi:10.1061/JMCEA3.0000098 (average-acceleration time integration)
+- S. Blanes, F. Casas, J. A. Oteo, J. Ros, The Magnus expansion and some of its applications, Phys. Rep. 470, 151-238 (2009), arXiv:0810.5488 (fourth-order Magnus integrator)
+- O. N. Kirillov, Nonconservative Stability Problems of Modern Physics, De Gruyter (2013), doi:10.1515/9783110270433 (Kelvin-Tait-Chetaev theorems on gyroscopic stabilisation)
