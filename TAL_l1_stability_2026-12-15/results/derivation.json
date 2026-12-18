@@ -1,0 +1,17 @@
+{
+ "D1_time_derivative_monomials": {
+  "(2, 0)": "2*(-c1 - c4)*exp(-nu)/3",
+  "(0, 2)": "4*(-c1 - c4)*exp(-nu)/3"
+ },
+ "D1_kinetic_part_of_K": "-c14 e^{-nu} (2/3 f_t^2 + 4/3 g_t^2)  (angle-integrated over x = cos th in [-1, 1])",
+ "D2_static_part_equals_v3_q2": true,
+ "D3_O_phi_quadratic_energy": "-m*(dphi**2 + v_x**2 - 4*v_x*w_x + v_y**2 - 4*v_y*w_y + 2*w_x**2 + 2*w_y**2)/2",
+ "D3_residual_after_subtracting_expected_form": "0",
+ "D4_dphi_times_w_coefficients": [
+  "0",
+  "0"
+ ],
+ "D4_dphi_terms_at_s2": "0",
+ "runtime_s": 31.4,
+ "D3_pass": true
+}

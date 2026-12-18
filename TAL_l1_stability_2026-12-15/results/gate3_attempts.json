@@ -1,0 +1,16 @@
+{
+ "H4_c1=1e-3/N=1200": {
+  "sbp_staggered": {
+   "rel_asymmetry": 4.371007622970229e-12,
+   "sym_part_eig_min": -2.624822244207857e-18,
+   "sym_part_eig_max": 0.1331185832575224,
+   "rows": 1438
+  },
+  "colocated_attempt2": {
+   "rel_asymmetry": 0.17969962150400723,
+   "sym_part_eig_min": -0.8125706348654441,
+   "sym_part_eig_max": 19281.12720931496,
+   "rows": 1435
+  }
+ }
+}

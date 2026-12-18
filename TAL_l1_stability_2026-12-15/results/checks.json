@@ -1,0 +1,179 @@
+{
+ "checks": [
+  {
+   "script": "derive_l1_dynamics.py",
+   "exit_code": 0,
+   "line": "derive_l1_dynamics check PASS",
+   "seconds": 33.4
+  },
+  {
+   "script": "stability_all.py",
+   "exit_code": 0,
+   "line": "stability_all check PASS",
+   "seconds": 43.2
+  },
+  {
+   "script": "time_domain.py",
+   "exit_code": 0,
+   "line": "time_domain check PASS 0.08236297633854096 0.08236297633854096",
+   "seconds": 21.3
+  },
+  {
+   "script": "threshold.py",
+   "exit_code": 0,
+   "line": "threshold check PASS 2.294047682896935e-07 2.294047682896935e-07",
+   "seconds": 25.8
+  },
+  {
+   "script": "shooting.py",
+   "exit_code": 0,
+   "line": "shooting check PASS",
+   "seconds": 18.0
+  },
+  {
+   "script": "convergence.py",
+   "exit_code": 0,
+   "line": "convergence check PASS",
+   "seconds": 16.3
+  },
+  {
+   "script": "rout_study.py",
+   "exit_code": 0,
+   "line": "rout_study check PASS",
+   "seconds": 18.4
+  },
+  {
+   "script": "mode_profiles.py",
+   "exit_code": 0,
+   "line": "mode_profiles check PASS",
+   "seconds": 23.2
+  },
+  {
+   "script": "coupled_matter.py",
+   "exit_code": 0,
+   "line": "coupled_matter check PASS -1.86043490438092e-06 -1.86043490438092e-06",
+   "seconds": 18.3
+  },
+  {
+   "script": "constraints.py",
+   "exit_code": 0,
+   "line": "constraints check PASS",
+   "seconds": 23.2
+  },
+  {
+   "script": "derive_l1_metric.py",
+   "exit_code": 0,
+   "line": "derive_l1_metric check PASS",
+   "seconds": 10.5
+  },
+  {
+   "script": "l1sparse.py",
+   "exit_code": 0,
+   "line": "l1sparse check PASS",
+   "seconds": 26.1
+  },
+  {
+   "script": "l1metric.py",
+   "exit_code": 0,
+   "line": "l1metric check PASS",
+   "seconds": 31.3
+  },
+  {
+   "script": "shooting_scaled.py",
+   "exit_code": 0,
+   "line": "shooting_scaled check PASS",
+   "seconds": 18.8
+  },
+  {
+   "script": "extra_checks.py",
+   "exit_code": 0,
+   "line": "extra_checks check PASS",
+   "seconds": 1.5
+  },
+  {
+   "script": "gate2_residual.py",
+   "exit_code": 0,
+   "line": "gate2_residual check PASS",
+   "seconds": 34.2
+  },
+  {
+   "script": "derive_fluid_euler.py",
+   "exit_code": 0,
+   "line": "derive_fluid_euler check PASS",
+   "seconds": 1.5
+  },
+  {
+   "script": "euler_shift.py",
+   "exit_code": 0,
+   "line": "euler_shift check H4_c1=1e-3/N=2400 PASS",
+   "seconds": 37.7
+  },
+  {
+   "script": "coupled_td.py",
+   "exit_code": 0,
+   "line": "coupled_td check PASS 0.027787190553246063 0.027787190553246063",
+   "seconds": 33.3
+  },
+  {
+   "script": "coupled_mol.py",
+   "exit_code": 0,
+   "line": "coupled_mol check PASS control 0.00031754947935126455 0.00031754947935126455",
+   "seconds": 55.2
+  },
+  {
+   "script": "gate3_attempts.py",
+   "exit_code": 0,
+   "line": "gate3_attempts check PASS",
+   "seconds": 50.2
+  },
+  {
+   "script": "gate3_frobenius.py",
+   "exit_code": 0,
+   "line": "gate3_frobenius check PASS",
+   "seconds": 46.3
+  },
+  {
+   "script": "gate3_core_sensitivity.py",
+   "exit_code": 0,
+   "line": "gate3_core_sensitivity check PASS physical_unchanged True min_core_nodes 272",
+   "seconds": 1360.0
+  },
+  {
+   "script": "gate3_cm.py",
+   "exit_code": 0,
+   "line": "gate3_cm check PASS (largest no-aether eigenvalue and its overlap: see gate3_topeigs)",
+   "seconds": 88.1
+  },
+  {
+   "script": "gate3_topeigs.py",
+   "exit_code": 0,
+   "line": "gate3_topeigs check PASS 0.0006945274429851773 0.0006945274429851773",
+   "seconds": 124.1
+  },
+  {
+   "script": "scoupled_convergence.py",
+   "exit_code": 0,
+   "line": "scoupled_convergence check PASS 0.00941759575128644 0.00941759575128644",
+   "seconds": 35.1
+  },
+  {
+   "script": "gate3_classify.py",
+   "exit_code": 0,
+   "line": "gate3_classify check PASS class B",
+   "seconds": 0.0
+  },
+  {
+   "script": "make_figures.py",
+   "exit_code": 0,
+   "line": "make_figures check PASS",
+   "seconds": 0.4
+  },
+  {
+   "script": "build_docs.py",
+   "exit_code": 0,
+   "line": "build_docs check PASS",
+   "seconds": 0.1
+  }
+ ],
+ "all_pass": true
+}
