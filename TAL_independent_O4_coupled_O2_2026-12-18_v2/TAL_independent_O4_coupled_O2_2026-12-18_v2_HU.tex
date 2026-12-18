@@ -1,0 +1,122 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb,booktabs,geometry,hyperref,array}
+\geometry{margin=20mm}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue,pdftitle={Tisztán éter O(Omega^4) és csatolt skalár-éter O(Omega^2) neutroncsillag-megfigyelhetők független verifikációja (v2 audit-csomag)},pdfauthor={David Szabolcsi}}
+
+\title{\textbf{Tisztán éter $O(\Omega^4)$ és csatolt skalár--éter $O(\Omega^2)$ neutroncsillag-megfigyelhetők független, második kóddal elvégzett verifikációja (v2 audit-revízió)}}
+\author{David Szabolcsi\\{\small ORCID: \texttt{0009-0005-6300-074X}}}
+\date{2026-12-18}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Jelen \texttt{v2} audit-javított jelentés két, az Einstein--éter + Idővonzás Törvénye (TAL) mikro-hatáselvből származó neutroncsillag-megfigyelhető független, második kóddal elvégzett szimbolikus levezetését és numerikus verifikációját foglalja össze: (i) a tisztán éter $O(\Omega^4)$ spin-irányfüggési együtthatókat ($B_4$, $k_{4,B} = B_4/B_2$, $k_4 = k_{4,B} - J_3/I$) rögzített központi entalpia ($H_c$) mellett, valamint (ii) a csatolt ($x/c_i$-ben nem-perturbatív) skalár--éter $O(\Omega^2)$ megfigyelhetőt ($\hat{\alpha}_2$) SLy $1{,}4\,M_\odot$ \texttt{b1} eseten. Mindkét szektor közvetlenül a hatáselvből, SymPy-ban lett levezetve, független negyedrendű Hartle--Thorne GR-háttéren, töréspont-illesztett szegmentált radiális rácson és fix rácsú negyedrendű Hermite--Simpson ritkamátrixos lineáris BVP-megoldóval. Mind a 10 \texttt{scan v2} csomagesetre (APR4, H4, SLy; $1{,}4\,M_\odot$) közöljük az $r_{\mathrm{resp}} = 200\,R$ és a konvergált $r_{\mathrm{resp}} = 800\,R$ ($r_{\mathrm{out},10} = 12\,800\,R$, $N_R = 3000$) eredményeket a kerekítetlen \texttt{o4\_route3} célértékekkel összevetve: a relatív eltérés $200\,R$-en $-0{,}086\%$ és $+0{,}046\%$, konvergált $800\,R$-en $-0{,}101\%$ és $+0{,}216\%$ között alakul, átláthatóan megmutatva a három kis $c_{14}$-es \texttt{b1} eset $+0{,}161\%\dots+0{,}170\%$-os véges $r_{\mathrm{resp}}$ csonkolási eltolódását. SLy $1{,}4$ \texttt{b1}-en a $400\,R \to 800\,R$ lépés mindössze $-0{,}00067\%$ ($8{,}20529\times 10^8\,\mathrm{m}^2 = 820{,}529\,\mathrm{km}^2$). A csatolt $O(\Omega^2)$ szektorban $\hat{\alpha}_2 = 9{,}53740\times 10^{-7}$ $(12\,800\,R, 3200\,R)$-en, $+0{,}024\%$-ra az \texttt{r3} referenciától ($9{,}5351\times 10^{-7}$; $1/r_{\mathrm{out},10}$ Richardson-extrapoláció: $+0{,}020\%$). A második $2n+1$ alak ($\chi_{02}$) $1{,}1\times 10^{-6}$-ra egyezik $S_{22}$-n és $2{,}8\times 10^{-7}$-re $\hat{\alpha}_2$-n; élő SymPy-szkript valódi \texttt{assert} állításokkal igazolja, hogy a $(1,1)$ éter válaszmezők lineáris forrása azonosan nulla; a körkörösség $O(\Omega^2)$-ben szimbolikusan és pozitív definit végeselemes spektrummal igazolt SLy $1{,}4$ \texttt{b1}-en és \texttt{yagi3}-on; a $\lambda = 1{,}01\times 10^{14}\,\mathrm{m}$ Yukawa-árnyékolás eltolódása $-2{,}76\times 10^{-11}$. A fennmaradó nyitott pontok—elsősorban a csatolt (bekapcsolt TAL) $O(\Omega^4)$ $B_4/k_4$—kifejezetten dokumentáltak.
+\end{abstract}
+
+\section{Modell, mértékegységek és független számítási lánc}
+Az Einstein--éter + TAL skalár mikro-hatáselv a $\phi$-ben lineáris tartományban:
+\begin{equation}
+  S = \int d^4x\,\sqrt{-g}\left[\frac{R + \mathcal{L}_{\mathrm{ae}}(c_1,c_2,c_3,c_4)}{16\pi} - \frac{(\nabla\phi)^2 + \lambda^{-2}\phi^2}{8\pi x} + \phi J\right],
+\end{equation}
+ahol $J = (\varepsilon + P)\gamma^2 - P$, $\gamma = -u_{\mathrm{ae}}\cdot u_{\mathrm{m}}$ és $x = \alpha_Y/(4\pi) = 3{,}73965680325\times 10^{-6}$ az SLy $1{,}4\,M_\odot$ \texttt{b1} eseten. A belső számítások $G = c = 1$ geometriai egységekben ($\mathrm{km}$) futnak; a fizikai eredményeket a pontos SI-átváltással együtt adjuk meg ($1\,\mathrm{km} = 10^3\,\mathrm{m}$, $1\,\mathrm{km}^2 = 10^6\,\mathrm{m}^2$, $1\,\mathrm{km}^3 = 10^9\,\mathrm{m}^3$). Az $1{,}4\,M_\odot$ ($M = 2{,}067275\,\mathrm{km} = 2067{,}28\,\mathrm{m}$) modellek paraméterei:
+\begin{itemize}
+  \item SLy: $R = 11{,}706058\,\mathrm{km} = 11\,706{,}1\,\mathrm{m}$, $C = M/R = 0{,}176599$, $I = 101{,}282404\,\mathrm{km}^3$, $J_3 = 70\,552{,}06\,\mathrm{km}^5$, $J_3/I = 696{,}5875\,\mathrm{km}^2 = 6{,}965875\times 10^8\,\mathrm{m}^2$.
+  \item APR4: $R = 11{,}319683\,\mathrm{km} = 11\,319{,}7\,\mathrm{m}$, $C = 0{,}182627$, $J_3/I = 634{,}168\,\mathrm{km}^2$.
+  \item H4: $R = 13{,}952138\,\mathrm{km} = 13\,952{,}1\,\mathrm{m}$, $C = 0{,}148169$, $J_3/I = 1231{,}883\,\mathrm{km}^2$.
+\end{itemize}
+A negyedrendű Hartle--Thorne GR-háttér függetlenül készült (\texttt{code/ht4\_solve.py}), és POLY2-n az $O(\Omega^3)$ első főtétel $9\times 10^{-8}$-ra ellenőrzi (\texttt{code/first\_law.py}). Az \texttt{o4\_route3} forráskódját nem olvastuk és nem futtattuk; kizárólag a publikált \texttt{scan v2} eredményfájlból (\texttt{o4\_aeonly\_xcheck3.jsonl}) olvastuk ki a célértékeket.
+
+\section{Tisztán éter $O(\Omega^4)$ verifikáció}
+A tisztán éter $O(\Omega^4)$ egyenletek SymPy-ban, közvetlenül a hatáselvből származnak (\texttt{code/derive\_b4\_v2.py}), megoldásuk pedig a \texttt{code/b4\_solve.py} töréspont-illesztett szegmentált rácsán (\texttt{B4\_GRID=seg}), fix rácsú negyedrendű Hermite--Simpson ritkamátrixos lineáris megoldóval (\texttt{B4\_BVP=fd}), rögzített központi entalpia ($H_c$) mellett történik.
+
+\subsection{Külső határfelületi és rácskonvergencia (SLy $1{,}4\,M_\odot$ \texttt{b1})}
+\begin{table}[h]
+\centering
+\small
+\caption{Tisztán éter $O(\Omega^4)$ konvergencia SLy $1{,}4\,M_\odot$ \texttt{b1} eseten (rögzített $H_c$; $1\,\mathrm{km}^2 = 10^6\,\mathrm{m}^2$).}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Futási konfiguráció & $r_{\mathrm{out},10}/R$ & $r_{\mathrm{resp}}/R$ & $N_R$ & $k_{4,B}\,[\mathrm{km}^2]$ & $k_4\,[\mathrm{km}^2]$ & Eltolódás \\
+\midrule
+Külső válaszhatár-teszt & $12\,800$ & $100$ & $3000$ & $806{,}153$ & $109{,}566$ & --- \\
+Külső válaszhatár-teszt & $12\,800$ & $200$ & $3000$ & $819{,}208$ & $122{,}620$ & $+1{,}619\%$ \\
+Külső válaszhatár-teszt & $12\,800$ & $400$ & $3000$ & $820{,}534$ & $123{,}947$ & $+0{,}162\%$ \\
+Konvergált alapfutás    & $12\,800$ & $800$ & $3000$ & $820{,}529$ & $123{,}941$ & $-0{,}00067\%$ \\
+Rácsfinomítás           & $3\,200$  & $200$ & $6000$ & $819{,}210$ & $122{,}623$ & $<10^{-7}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Mind a 10 \texttt{scan v2} csomageset összevetése (200\,$R$ vs konvergált 800\,$R$)}
+A 2.~táblázat a független \texttt{seg/fd} megoldó eredményeit mutatja $r_{\mathrm{resp}} = 200\,R$ ($r_{\mathrm{out},10} = 3200\,R$) és konvergált $r_{\mathrm{resp}} = 800\,R$ ($r_{\mathrm{out},10} = 12\,800\,R$, $N_R = 3000$) tartományon, a \textbf{kerekítetlen} \texttt{o4\_route3} célértékekkel összevetve (\texttt{o4\_aeonly\_xcheck3.jsonl}, elérhető legmagasabb \texttt{refine} szint).
+
+\begin{table}[h]
+\centering
+\scriptsize
+\caption{Tisztán éter $k_{4,B}$ és $k_4$ értékek mind a 10 \texttt{scan v2} csomageseten ($1\,\mathrm{km}^2 = 10^6\,\mathrm{m}^2$, rögzített $H_c$). Az \texttt{r3} oszlop a kerekítetlen \texttt{o4\_route3} $k_{4,B}$ értéket és a finomítási szintet mutatja.}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Eset & $k_{4,B}$ (200\,$R$) & $k_{4,B}$ (800\,$R$) & $k_4$ (800\,$R$) & \texttt{r3} kerekítetlen & $\Delta_{200}$ vs \texttt{r3} & $\Delta_{800}$ vs \texttt{r3} & $200\to 800\,R$ \\
+\midrule
+\texttt{APR4\_1.4\_b1} & 734{,}618 & 735{,}840 & 101{,}670 & 735{,}218 (r1) & $-0{,}082\%$ & $+0{,}085\%$ & $+0{,}166\%$ \\
+\texttt{APR4\_1.4\_b2} & 1017{,}744 & 1017{,}368 & 383{,}198 & 1018{,}061 (r1) & $-0{,}031\%$ & $-0{,}068\%$ & $-0{,}037\%$ \\
+\texttt{H4\_1.4\_b1} & 1423{,}138 & 1425{,}555 & 193{,}673 & 1422{,}483 (r2) & $+0{,}046\%$ & $+0{,}216\%$ & $+0{,}170\%$ \\
+\texttt{H4\_1.4\_b2} & 1951{,}037 & 1950{,}383 & 718{,}500 & 1951{,}423 (r1) & $-0{,}020\%$ & $-0{,}053\%$ & $-0{,}034\%$ \\
+\texttt{H4\_1.4\_c14\_2e-6\_c1\_1e-3} & 1870{,}394 & 1870{,}102 & 638{,}219 & 1870{,}796 (r2) & $-0{,}021\%$ & $-0{,}037\%$ & $-0{,}016\%$ \\
+\texttt{H4\_1.4\_c14\_2e-6\_c1\_1e-4} & 1872{,}320 & 1871{,}929 & 640{,}046 & 1872{,}708 (r2) & $-0{,}021\%$ & $-0{,}042\%$ & $-0{,}021\%$ \\
+\texttt{H4\_1.4\_c14\_2e-6\_c1\_1e-5} & 1890{,}665 & 1890{,}152 & 658{,}270 & 1891{,}054 (r1) & $-0{,}021\%$ & $-0{,}048\%$ & $-0{,}027\%$ \\
+\texttt{SLy\_1.4\_b1} & 819{,}210 & 820{,}529 & 123{,}941 & 819{,}299 (r2) & $-0{,}011\%$ & $+0{,}150\%$ & $+0{,}161\%$ \\
+\texttt{SLy\_1.4\_b2} & 1139{,}823 & 1139{,}419 & 442{,}832 & 1140{,}143 (r2) & $-0{,}028\%$ & $-0{,}064\%$ & $-0{,}035\%$ \\
+\texttt{SLy\_1.4\_c14\_2e-9} & 820{,}781 & 820{,}654 & 124{,}066 & 821{,}483 (r1) & $-0{,}086\%$ & $-0{,}101\%$ & $-0{,}015\%$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+$r_{\mathrm{resp}} = 200\,R$-en mind a 10 eset $-0{,}086\%$ és $+0{,}046\%$ között egyezik a kerekítetlen \texttt{o4\_route3} célértékkel. A konvergált $800\,R$ tartományra növelve a három kis $c_{14}$-es \texttt{b1} eset $+0{,}161\%\dots+0{,}170\%$-kal felfelé tolódik (míg a hét nagyobb $c_{14}$-es eset $-0{,}015\%\dots-0{,}037\%$-kal változik), így a konvergált szórás $-0{,}101\%$ és $+0{,}216\%$ közötti. Ez őszintén láthatóvá teszi a kis $c_{14}$ tartomány $200\,R$-es véges határfelületi csonkolását.
+
+\subsection{Nullpróba és rögzített tömegű konvenció-ellenőrzés}
+\begin{itemize}
+  \item \textbf{$c_{14} = 0$ nullpróba (\texttt{SLy\_1.4\_c14\_0}):} $B_2 = -1{,}402\times 10^{-13}\,\mathrm{km}^3$, $B_4 = +9{,}603\times 10^{-9}\,\mathrm{km}^5$, 7 nagyságrendnyi kioltódással az alapszinthez ($9{,}309\times 10^{-2}\,\mathrm{km}^5$) képest.
+  \item \textbf{Rögzített $H_c$ vs rögzített $M$ konvenció:} az \texttt{SLy b2} tömeggörbe ($M = 1{,}386; 1{,}400; 1{,}414\,M_\odot$, $dB_2/dM = -2{,}296\times 10^{-5}\,\mathrm{km}^2$) kizárja, hogy rögzített $M$ konvencióeltérés okozta volna a korábbi $k_{4,B} = 678\,\mathrm{km}^2$ eltérést \texttt{SLy\_1.4\_b1}-en. SLy $1{,}4$ \texttt{b1}-en a rögzített $M$ eltolódások: $dH_c = -92{,}39$, $dB_4 = +1{,}032\times 10^{-6}\,\mathrm{km}^5$, $dJ_3 = -3{,}33\times 10^4\,\mathrm{km}^5$.
+\end{itemize}
+
+\section{Csatolt skalár--éter $O(\Omega^2)$ verifikáció (SLy $1{,}4\,M_\odot$ \texttt{b1})}
+Mivel $x/c_1 \sim O(1)$ ($x = 3{,}73965680325\times 10^{-6}$, $c_1 = 5\times 10^{-6}$), az $x$-ben elsőrendű csatolatlan közelítés a nullátmenet közelében alkalmazhatatlan. A csatolt $(1,0)$ és $(0,1)$ rendszerek $x/c_i$-ben nem-perturbatív megoldása (\texttt{code/coupled\_o2\_verify.py}) a 3.~táblázatban látható.
+
+\begin{table}[h]
+\centering
+\small
+\caption{Csatolt (éter + TAL skalár) $O(\Omega^2)$ verifikáció SLy $1{,}4\,M_\odot$ \texttt{b1} eseten ($x = 3{,}73965680325\times 10^{-6}$, \texttt{r3} célérték: $\hat{\alpha}_2 = 9{,}5351\times 10^{-7}$).}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Konfiguráció & $r_{\mathrm{out},10}/R$ & $r_{\mathrm{out},01}/R$ & $\hat{\alpha}_2$ & Rel. eltérés vs \texttt{r3} \\
+\midrule
+Alapfutás ($N_R = 1500$) & $3200$ & $1000$ & $9{,}53857\times 10^{-7}$ & $+0{,}036\%$ \\
+Finomított rács ($N_R = 3000$) & $3200$ & $1000$ & $9{,}53856\times 10^{-7}$ & $+0{,}036\%$ \\
+Kiterjesztett külső ($N_R = 1500$) & $12\,800$ & $3200$ & $9{,}53740\times 10^{-7}$ & $+0{,}024\%$ \\
+$1/r_{\mathrm{out},10}$ Richardson & $\to\infty$ & $\to\infty$ & $9{,}5370\times 10^{-7}$ & $+0{,}020\%$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{itemize}
+  \item \textbf{Második $2n+1$ variációs alak ($\chi_{02}$):} a $\chi_{20}$ alakkal $S_{22}(0)$-n $-1{,}09\times 10^{-6}$, $S_{22}(90^\circ)$-on $-1{,}08\times 10^{-6}$, $\hat{\alpha}_2$-n $-2{,}8\times 10^{-7}$ a relatív eltérés.
+  \item \textbf{Élő SymPy szimbolikus $(1,1)$ válaszmező-ellenőrzés:} a \texttt{code/check\_response\_11\_symbolic.py} (valódi \texttt{assert} állításokkal, élőben futtatva a \texttt{code/coupled\_o2\_verify.py} és a \texttt{code/verify\_package.py} által) igazolja, hogy a $D$ ($\psi=0$) és $P_p, Q_q, K_k$ ($\psi=90^\circ$) mezők szerinti lineáris deriváltak integrálja azonosan $0$ mind \texttt{derivation/b2v2\_psi\{0,90\}.pkl}-ben, mind a skalár $j = \sqrt{-g}[(\varepsilon+P)\gamma^2 - P]$ tagban.
+  \item \textbf{Yukawa-árnyékolás (A4):} a $\lambda = 1{,}01\times 10^{14}\,\mathrm{m} = 1{,}01\times 10^{11}\,\mathrm{km}$ hatótávolság bekapcsolása $-2{,}76\times 10^{-11}$ relatív eltolódást okoz $\hat{\alpha}_2$-ben.
+\end{itemize}
+
+\section{Körkörösség, őszinte hatály és nyitott pontok}
+\begin{enumerate}
+  \item \textbf{Körkörösség (E3 / F6 / F6'):} szimbolikus differenciálás (\texttt{code/check\_circ.py derivation/circ.pkl}, \texttt{logs/circ.log}) igazolja, hogy a lineáris meridionális forrás mind $(0,2)$, mind $(0,4)$ rendben azonosan nulla. $O(\Omega^2)$ rendben végeselemes spektrum-ellenőrzés (\texttt{code/circ\_solve.py}, \texttt{code/circ\_fe.py}, \texttt{logs/circ\_fe.log}) szigorúan pozitív definit kvadratikus operátort mutat SLy $1{,}4\,M_\odot$ \texttt{b1} és \texttt{yagi3} eseteken, így $p_0 = p_2 = q_2 = 0$ egyértelmű ($B_2$ eltolódás $= 0$). Más EOS/csillagok, radiális mértékváltás és a $(0,4)$ kvadratikus spektrum nyitott marad.
+  \item \textbf{A csatolt $O(\Omega^4)$ számítás nyitott:} ez a független kód a tisztán éter $O(\Omega^4)$ és a csatolt $O(\Omega^2)$ szektort ellenőrzi; a csatolt (bekapcsolt TAL, $x/c_i$-ben nem-perturbatív) $O(\Omega^4)$ együtthatók még nincsenek implementálva.
+  \item \textbf{Entalpia-konvenció:} minden $k_4$ érték rögzített központi entalpia ($H_c$) mellett értendő az \texttt{o4\_route3} és \texttt{scan v2} egyezményével összhangban; a rögzített tömegű eltolódások külön dokumentáltak.
+  \item \textbf{Post-hoc megoldó-finomítás:} a \texttt{seg} töréspont-illesztett rács és az \texttt{fd} Hermite--Simpson megoldó az EOS-töréspontoknál fellépő spline-oszcilláció és a \texttt{solve\_bvp} háló-szétfutás feltárása után került bevezetésre.
+  \item \textbf{Önálló reprodukálhatóság:} minden helyi modul, szimbolikus egyenlet-fájl, nyers napló és az archívum minden fájlját fedő \texttt{SHA256SUMS.txt} a csomag része; tiszta kicsomagolásból a \texttt{python3 code/verify\_package.py} ellenőrzi az ellenőrzőösszegeket, importokat, élő SymPy-próbákat és táblázat-aritmetikát.
+\end{enumerate}
+
+\vfill
+\noindent\rule{\linewidth}{0.4pt}\\[4pt]
+{\footnotesize \copyright\ 2026 Szabolcsi Dávid (ORCID: 0009-0005-6300-074X) $\cdot$ Licenc: CC BY-NC 4.0 International — Kereskedelmi hasznosítás kizárólag a szerző engedélyével.}
+\end{document}

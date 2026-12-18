@@ -1,0 +1,7 @@
+/workspace/tal_omega4_coupled_independent_2026-12-16/code/eos_read2009.py:67: RuntimeWarning: divide by zero encountered in scalar power
+  drho_dH = hh/(Gm*K*rho**(Gm-2))
+background 444.5s
+lower fields 624.3s
+a3 field 0 fd hermite-simpson, lin res 3.4e-18 qerr 4.0e-16 a31(R0) 2.3739e+02 a33(R) -9.2975e+01 639.2s
+response 0 fd hermite-simpson, lin res 1.5e-14 qerr 5.3e-16 663.8s
+{"grid": "seg", "eos": "SLy", "M": "1.4", "Mstar": 2.067275053270176, "R": 11.706057532053954, "I": 101.28240351378032, "set": "c14_2e-9", "psi": "0", "rout10": 12800.0, "rresp": 800.0, "r0": 0.002, "NR": 3000, "zero_l0": 0, "L24": 0.00011726339560308647, "L24_noresp": -0.25585875354870286, "L24_noresp_noa3": -0.2988667909649168, "shell": -4.861676768901467e-06, "dlam": -3.6598706920978885e-09, "qerr": 5.275842536387855e-16, "qerr_a3": 4.0350939287859987e-16, "ok": true, "ok_a3": true, "bvp": "fd", "nodes_a3": 3019, "nodes_b": 3019, "L22_check": 2.6096353598259574e-07, "d22_b": -6.919056876282453e-13, "a31_0": 237.39083337977561, "J3": 70552.05723565366, "secs": 666.2503502368927}
