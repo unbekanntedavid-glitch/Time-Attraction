@@ -1,0 +1,2 @@
+--eos APR4 --masses 0.095,0.1,0.11,0.12,0.13 --cp 2e-4 --cm 5e-5 --alpha1=-3e-5 --alpha2 4e-6 --tag APR4_generic_low
+--eos APR4 --masses 0.095,0.1,0.11,0.12,0.13 --alpha2 4e-7 --tag APR4_yagi_fig3_low

@@ -1,0 +1,47 @@
+### --eos APR4 --masses 0.1,0.15,0.2,0.3,0.5,1.0,1.4,2.0 --cpl=5e-6,4e-6,-5e-6,-4.9995e-6 --tag APR4_TALnewbench_aether
+fail 0.1 
+fail 0.15 
+fail 0.2 
+fail 0.3 
+fail 0.5 
+APR4 M 1.000 C 0.1301 s  1.43893e-10 s_wf  1.76062e-10 ratio 0.8173 frac 0.2236
+APR4 M 1.400 C 0.1826 s  1.80225e-10 s_wf  2.37627e-10 ratio 0.7584 frac 0.3185
+APR4 M 2.000 C 0.2718 s  2.27492e-10 s_wf  3.44997e-10 ratio 0.6594 frac 0.5165
+
+### --eos APR4 --masses 0.1,0.15,0.2,0.3,0.5,1.0,1.4,2.0 --cp 2e-4 --cm 5e-5 --alpha1=-3e-5 --alpha2 4e-6 --tag APR4_generic
+fail 0.1 
+fail 0.15 
+fail 0.2 
+fail 0.3 
+fail 0.5 
+APR4 M 1.000 C 0.1301 s  5.81922e-06 s_wf  3.13707e-06 ratio 1.8550 frac 0.4609
+APR4 M 1.400 C 0.1826 s  1.07666e-05 s_wf  4.23403e-06 ratio 2.5429 frac 0.6067
+APR4 M 2.000 C 0.2718 s  3.63507e-05 s_wf  6.14715e-06 ratio 5.9134 frac 0.8309
+
+### --eos SLy --masses 0.1,0.15,0.2,0.3,0.5,0.7,1.0,1.4,1.8,2.0
+fail 0.1 
+fail 0.15 
+fail 0.2 
+fail 0.3 
+fail 0.5 
+SLy M 0.700 C 0.0863 s -7.36882e-06 s_wf -6.73664e-06 ratio 1.0938 frac 0.0858
+SLy M 1.000 C 0.1244 s -1.04007e-05 s_wf -9.22247e-06 ratio 1.1278 frac 0.1133
+SLy M 1.400 C 0.1766 s -1.47947e-05 s_wf -1.26539e-05 ratio 1.1692 frac 0.1447
+SLy M 1.800 C 0.2359 s -2.00156e-05 s_wf -1.66603e-05 ratio 1.2014 frac 0.1676
+SLy M 2.000 C 0.2779 s -2.37060e-05 s_wf -1.97087e-05 ratio 1.2028 frac 0.1686
+
+### --eos APR4 --masses 0.1,0.15,0.2,0.3,0.5,0.7,1.0,1.2,1.4,1.6,1.8,2.0,2.1
+fail 0.1 
+fail 0.15 
+fail 0.2 
+fail 0.3 
+fail 0.5 
+APR4 M 0.700 C 0.0906 s -7.76132e-06 s_wf -7.06564e-06 ratio 1.0985 frac 0.0896
+APR4 M 1.000 C 0.1301 s -1.08755e-05 s_wf -9.59687e-06 ratio 1.1332 frac 0.1176
+APR4 M 1.200 C 0.1562 s -1.30033e-05 s_wf -1.12634e-05 ratio 1.1545 frac 0.1338
+APR4 M 1.400 C 0.1826 s -1.52048e-05 s_wf -1.29527e-05 ratio 1.1739 frac 0.1481
+APR4 M 1.600 C 0.2099 s -1.75111e-05 s_wf -1.47050e-05 ratio 1.1908 frac 0.1602
+APR4 M 1.800 C 0.2388 s -1.99784e-05 s_wf -1.65942e-05 ratio 1.2039 frac 0.1694
+APR4 M 2.000 C 0.2718 s -2.27402e-05 s_wf -1.88053e-05 ratio 1.2092 frac 0.1730
+APR4 M 2.100 C 0.2922 s -2.43662e-05 s_wf -2.02329e-05 ratio 1.2043 frac 0.1696
+

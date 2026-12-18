@@ -1,0 +1,4 @@
+--eos APR4 --masses 0.1,0.15,0.2,0.3,0.5,0.7,1.0,1.2,1.4,1.6,1.8,2.0,2.1
+--eos SLy --masses 0.1,0.15,0.2,0.3,0.5,0.7,1.0,1.4,1.8,2.0
+--eos APR4 --masses 0.1,0.15,0.2,0.3,0.5,1.0,1.4,2.0 --cp 2e-4 --cm 5e-5 --alpha1=-3e-5 --alpha2 4e-6 --tag APR4_generic
+--eos APR4 --masses 0.1,0.15,0.2,0.3,0.5,1.0,1.4,2.0 --cpl=5e-6,4e-6,-5e-6,-4.9995e-6 --tag APR4_TALnewbench_aether
