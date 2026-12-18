@@ -1,0 +1,14 @@
+Independent Second-Code Verification Package v2 (2026-12-18)
+Author: David Szabolcsi (ORCID: 0009-0005-6300-074X)
+License: CC BY-NC 4.0 International — Commercial use only with the author's permission.
+
+Verified reference environment:
+  Python:   3.13.5 (GCC 14.2.0)
+  Platform: Linux-6.12.115+-x86_64-with-glibc2.41
+  numpy:    2.5.4
+  scipy:    1.18.1
+  sympy:    1.14.0
+  mpmath:   1.3.0
+
+No non-standard external packages are required beyond numpy, scipy, sympy, and mpmath.
+All local modules are included under code/ and all symbolic equation pickles under derivation/.

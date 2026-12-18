@@ -1,0 +1,11 @@
+POLY2 Hc=0.0005 gen13 sc=1 C=0.00050 Om/M=-3.74587e-04 | rout800:7.16190939e-08 s/s_wf(finite rout)=0.99753
+POLY2 Hc=0.0005 yagi3 sc=1 C=0.00050 Om/M=-3.74587e-04 | rout800:-3.73839453e-08 s/s_wf(finite rout)=1.00068
+POLY2 Hc=0.002 gen13 sc=1 C=0.00199 Om/M=-1.49341e-03 | rout200:2.83433391e-07 rout800:2.84787714e-07 rout3200:2.85126287e-07 | sigma_inf=2.852391e-07 (last-step change 4.0e-04 rel) prev-pair 2.852392e-07 (spread 3.4e-08 rel) s/s_wf=0.99651
+POLY2 Hc=0.002 gen13 sc=10 C=0.00199 Om/M=-1.49341e-03 | rout800:2.84787713e-06 s/s_wf(finite rout)=0.99486
+POLY2 Hc=0.002 yagi3 sc=1 C=0.00199 Om/M=-1.49341e-03 | rout200:-1.49363426e-07 rout800:-1.49279750e-07 | sigma_inf=-1.492519e-07 (last-step change 1.9e-04 rel) s/s_wf=1.00208
+POLY2 Hc=0.005 gen13 sc=1 C=0.00494 Om/M=-3.70904e-03 | rout200:7.00334052e-07 s/s_wf(finite rout)=0.98513
+POLY2 Hc=0.005 yagi3 sc=1 C=0.00494 Om/M=-3.70904e-03 | rout200:-3.72122390e-07 s/s_wf(finite rout)=1.00597
+POLY2 Hc=0.02 yagi3 sc=1 C=0.01911 Om/M=-1.43639e-02 | rout200:-1.46276487e-06 s/s_wf(finite rout)=1.02109
+SLy 1.4 b1 sc=1 C=0.17660 Om/M=-1.26623e-01 | rout200:-4.55901436e-09 rout800:-1.00510683e-09 rout3200:-1.17807417e-10 rout12800:1.03943725e-10 rout51200:1.59376901e-10 | sigma_inf=1.778546e-10 (last-step change 1.0e-01 rel) prev-pair 1.778608e-10 (spread 3.5e-05 rel) s/s_wf=0.76614
+SLy 1.4 b2 sc=1 C=0.17660 Om/M=-1.26623e-01 | rout3200:1.52901546e-06 s/s_wf(finite rout)=0.75472
+SLy 1.4 yagi3 sc=1 C=0.17660 Om/M=-1.26623e-01 | rout200:-1.48303771e-05 rout800:-1.48290066e-05 rout3200:-1.48286813e-05 | sigma_inf=-1.482857e-05 (last-step change 7.3e-06 rel) prev-pair -1.482855e-05 (spread 1.6e-06 rel) s/s_wf=1.17423
