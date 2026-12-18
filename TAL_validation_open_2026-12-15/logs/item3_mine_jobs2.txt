@@ -1,0 +1,2 @@
+--eos T1 --M 1.2 --npan 16 --nout 45 --tag e16
+--eos T1 --M 1.2

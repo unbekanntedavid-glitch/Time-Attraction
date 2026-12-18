@@ -1,0 +1,2 @@
+--eos SLy --M 1.4 --nseg 300 --next 1200 --rfar 4000
+--eos SLy --M 1.4 --nseg 140 --next 600 --rfar 1000

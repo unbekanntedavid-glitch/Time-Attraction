@@ -1,3 +1,4 @@
+[![DOI TAL Route 2 validation r4 2026-12-18](https://zenodo.org/badge/DOI/10.5281/zenodo.25397339.svg)](https://doi.org/10.5281/zenodo.25397339)
 [![DOI TAL neutron-star sigma' v3 2026-12-14](https://zenodo.org/badge/DOI/10.5281/zenodo.25229897.svg)](https://doi.org/10.5281/zenodo.25229897)
 [![DOI TAL microscopic action 2026-12-14](https://zenodo.org/badge/DOI/10.5281/zenodo.25198968.svg)](https://doi.org/10.5281/zenodo.25198968)
 [![DOI TAL II-Fluid unified off-shell action gate](https://zenodo.org/badge/DOI/10.5281/zenodo.25165325.svg)](https://doi.org/10.5281/zenodo.25165325)
@@ -78,6 +79,23 @@ This record applies published Eöt-Wash Yukawa limits as an external constraint,
 Numerical cross-checks with Academia Co-scientist (AI-assisted); not peer review.
 
 Verification: `cd TimeFieldMass_2026-11-06 && sha256sum -c SHA256SUMS`.
+
+## TAL Route 2 validation, computed open items, revision r4 — 2026-12-18
+
+**Time Attraction Law, Route 2 spin-precession alpha2-hat: computed open items of the 2026-12-15 independent validation, revision r4 (O(Omega^4) with the twice corrected code o4_route3, rescue grid, per-pulsar verdicts, verdict changes against r2)** (2026-12-18)  
+Folder: [`TAL_validation_open_2026-12-15/`](TAL_validation_open_2026-12-15/) · License: CC BY-NC 4.0 · Zenodo DOI: [10.5281/zenodo.25397339](https://doi.org/10.5281/zenodo.25397339) · Concept DOI: [10.5281/zenodo.23680546](https://doi.org/10.5281/zenodo.23680546).
+
+The ZIP inner folder is `TAL_validation_open_2026-12-15`. No folder of that name is in `main`, so the tree stays under that name. The deposit file name carries revision r4. The package is a follow-up to the independent Route 2 validation of the v3 package ([10.5281/zenodo.25229897](https://doi.org/10.5281/zenodo.25229897)) and reports the computed open items of the 2026-12-15 validation: the O(Omega^4) correction from the twice corrected code `scripts/o4_route3.py`, the rescue grid, per-pulsar verdicts against the solitary-pulsar limits of Shao et al. 2013 (B1937+21, J1744-1134), and the verdict changes against r2. Revision r4 is a reproducibility update to r3 ([10.5281/zenodo.25286312](https://doi.org/10.5281/zenodo.25286312)): all physics numbers and verdicts are unchanged; the read-only v3 subset is bundled under `inputs/v3/`, the hardcoded workspace paths are removed, so all 21/21 checks in `run_all.py` run and pass standalone (0 skipped), and `ENVIRONMENT.txt` and the archive-wide `SHA256SUMS.txt` are added. At the new benchmark the single-pulsar limits are exceeded; on the rescue grid 13 of 14 points stay below both single-pulsar limits, while the combined limit 1.6e-9 is a separate statement conditional on the Shao et al. 2013 assumptions. The Zenodo deposit archive is [`zenodo_deposit/TAL_validation_open_2026-12-15_r4_EN_HU.zip`](TAL_validation_open_2026-12-15/zenodo_deposit/TAL_validation_open_2026-12-15_r4_EN_HU.zip) (4436354 bytes, SHA-256 `fcfcdaa5c2b3410df6d32361bfbf549af52fb2e295f33ed4e2d75c5b435f9a66`, MD5 `64a5f2a643f6e97d8621c32e772230fe`). `ZENODO_ACADEMIA_METADATA_validation_r4_EN_HU.txt` is not in the repository folder. Author: David Szabolcsi (ORCID [0009-0005-6300-074X](https://orcid.org/0009-0005-6300-074X)).
+
+**Magyar:** A ZIP belső mappája `TAL_validation_open_2026-12-15`. Ilyen nevű mappa nincs a `main` ágon, ezért a fa ezen a néven áll. A letéti fájlnév az r4 változatot jelöli. A csomag a v3 csomag ([10.5281/zenodo.25229897](https://doi.org/10.5281/zenodo.25229897)) független Route 2 validálásának folytatása, és a 2026-12-15-i validálás kiszámított nyitott tételeit közli: a kétszer javított `scripts/o4_route3.py` kód O(Omega^4) korrekcióját, a rescue rácsot, a Shao et al. 2013 magányos pulzáros korlátokhoz (B1937+21, J1744-1134) viszonyított pulzáronkénti ítéleteket és az r2-höz képesti ítéletváltozásokat. Az r4 változat az r3 ([10.5281/zenodo.25286312](https://doi.org/10.5281/zenodo.25286312)) újrafuttathatósági javítása: minden fizikai szám és ítélet változatlan; a csak olvasható v3 részhalmaz az `inputs/v3/` mappába került, a beégetett munkakönyvtár-útvonalak kikerültek, így a `run_all.py` mind a 21/21 ellenőrzése önállóan lefut és sikeres (0 kihagyva), és bekerült az `ENVIRONMENT.txt` és az archívum minden fájlját lefedő `SHA256SUMS.txt`. Az új benchmarkon az egy-pulzáros korlátok túllépésre kerülnek; a rescue rács 14 pontjából 13 mindkét egy-pulzáros korlát alatt marad, a kombinált 1,6e-9 korlát pedig külön állítás, a Shao et al. 2013 feltevéseitől függően. A Zenodo-archívum 4436354 bájt, SHA-256 `fcfcdaa5c2b3410df6d32361bfbf549af52fb2e295f33ed4e2d75c5b435f9a66`. Szerző: Szabolcsi Dávid (ORCID [0009-0005-6300-074X](https://orcid.org/0009-0005-6300-074X)).
+
+Research computation, not peer reviewed.
+
+© 2026 David Szabolcsi (ORCID: 0009-0005-6300-074X) · License: CC BY-NC 4.0 International — Commercial use only with the author's permission.
+
+© 2026 Szabolcsi Dávid (ORCID: 0009-0005-6300-074X) · Licenc: CC BY-NC 4.0 International — Kereskedelmi hasznosítás kizárólag a szerző engedélyével.
+
+Verification: `cd TAL_validation_open_2026-12-15 && sha256sum -c SHA256SUMS.txt`.
 
 ## TAL neutron-star σ′ and spin-precession route, v3 — 2026-12-14
 

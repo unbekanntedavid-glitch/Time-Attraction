@@ -1,0 +1,48 @@
+{
+ "runs": [
+  {
+   "tag": "e8",
+   "grid": "npan 8, nout 30, nth 16, nph 8, rout 200 R (production)",
+   "total_coord": 9.535506985552412e-07,
+   "total_v3param": 9.5357857415492e-07,
+   "rel_to_e16": -5.4922566085080504e-05
+  },
+  {
+   "tag": "e12",
+   "grid": "npan 12",
+   "total_coord": 9.535975029918115e-07,
+   "total_v3param": 9.536391449517777e-07,
+   "rel_to_e16": -5.840890594188686e-06
+  },
+  {
+   "tag": "e16",
+   "grid": "npan 16, nout 45",
+   "total_coord": 9.536030728830306e-07,
+   "total_v3param": 9.536618082922368e-07,
+   "rel_to_e16": 0.0
+  },
+  {
+   "tag": "e_ang",
+   "grid": "nth 24, nph 12",
+   "total_coord": 9.535506985564584e-07,
+   "total_v3param": 9.535785741559878e-07,
+   "rel_to_e16": -5.4922564808768115e-05
+  },
+  {
+   "tag": "e_r100",
+   "grid": "rout 100 R",
+   "total_coord": 9.535443769977227e-07,
+   "total_v3param": 9.535857580262748e-07,
+   "rel_to_e16": -6.155169480559497e-05
+  },
+  {
+   "tag": "e_r400",
+   "grid": "rout 400 R, nout 40",
+   "total_coord": 9.533626006297979e-07,
+   "total_v3param": 9.535767819546724e-07,
+   "rel_to_e16": -0.0002521722717457875
+  }
+ ],
+ "max_rel_spread": 0.0002521722717457875,
+ "v3_total": 9.51767083788458e-07
+}

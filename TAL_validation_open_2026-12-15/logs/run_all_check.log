@@ -1,0 +1,22 @@
+ind_jets.py                  exit 0      0 s  ind_jets check: PASS
+ind_route2.py                exit 0     10 s  ind_route2 check PASS 9.535147292632412e-07 9.535147292632412e-07
+item1_rotation_order4.py     exit 0      3 s  item1 check: PASS
+item2_aether_only.py         exit 0     11 s  item2 check: PASS -1.8970244015552054e-10
+item2_summary.py             exit 0      0 s  item2_summary check: PASS
+item3_analyse.py             exit 0      0 s  item3_analyse check: PASS
+item3_v3_panels.py           exit 0      0 s  item3 check: PASS reproduced v3 cases: 2
+item4_sensitivity.py         exit 0      4 s  item4 check: PASS alpha1 1.000e-04 alpha2 1.000e-07 s -1.520473e-05
+make_figures.py              exit 0      0 s  make_figures check: PASS 8
+ht4_moments.py               exit 0     22 s  ht4_moments check: PASS
+o4_route3.py                 exit 0     33 s  o4_route2 check: PASS
+item1_o4_summary.py          exit 0      0 s  item1_o4_summary check: PASS
+item3_remainder_summary.py   exit 0      0 s  item3_remainder_summary check: PASS
+item4_weakfield.py           exit 0     34 s  item4_weakfield check: PASS
+item4_weakfield_summary.py   exit 0      0 s  item4_weakfield_summary check: PASS
+make_figures_o4.py           exit 0      0 s  make_figures_o4 check: PASS
+o4_resonance.py              exit 0     22 s  o4_resonance check: PASS 36.644224323705195 36.644224323705195
+o4_rescue.py                 exit 0     83 s  o4_rescue check: PASS
+item1_rescue_summary.py      exit 0    128 s  item1_rescue_summary check: PASS (port O(Omega^2) max rel. dev. 3.20e-03 over 504 points)
+o4_h4_g4.py                  exit 0      0 s  o4_h4_g4 check: PASS k4 g4 -1146.1465 g3 -1146.1342
+item1_verdict_changes_r3.py  exit 0      0 s  item1_verdict_changes_r3 check: PASS
+ALL CHECKS PASS

@@ -1,0 +1,18 @@
+SLy_1.40_c14_0_c2_4e-06_base aether-only coord 1.27614e-12 v3param 1.49756e-12 total 9.53994e-07
+SLy_1.40_c14_1e-09_c2_4e-06_base aether-only coord -3.85405e-10 v3param -3.85171e-10 total 9.53107e-07
+usage: item2_aether_only.py [-h] [--eos EOS] [--M M] [--c14 C14] [--c2 C2]
+                            [--grid GRID] [--check]
+item2_aether_only.py: error: argument --c14: expected one argument
+SLy_1.40_c14_2e-09_c2_4e-06_base aether-only coord -7.72021e-10 v3param -7.71774e-10 total 9.52220e-07
+SLy_1.40_c14_5e-10_c2_4e-06_base aether-only coord -1.92073e-10 v3param -1.91845e-10 total 9.53551e-07
+H4_1.20_c14_0_c2_4e-06_base aether-only coord 5.04770e-12 v3param 2.21777e-12 total 7.75709e-07
+SLy_1.40_c14_0_c2_1e-05_base aether-only coord 1.40671e-12 v3param 1.58608e-12 total 5.81962e-07
+APR4_2.00_c14_0_c2_4e-06_base aether-only coord 8.88592e-13 v3param 7.27846e-13 total 1.01039e-06
+SLy_1.40_c14_5e-10_c2_4e-06_fine aether-only coord -1.93714e-10 v3param -1.93233e-10 total 9.54078e-07
+4_1.20_c14_5e-10_c2_4e-06_base aether-only coord -2.07723e-10 v3param -2.10550e-10 total 7.75281e-07
+### --c14=-5e-10
+SLy_1.40_c14_-5e-10_c2_4e-06_base aether-only coord 1.94641e-10 v3param 1.94856e-10 total 9.54438e-07
+
+### --eos H4 --M 1.2 --c14 5e-10
+H4_1.20_c14_5e-10_c2_4e-06_base aether-only coord -2.07723e-10 v3param -2.10550e-10 total 7.75281e-07
+
