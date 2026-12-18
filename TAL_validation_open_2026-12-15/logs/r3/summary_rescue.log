@@ -1,0 +1,30 @@
+missing 0 port n 504 median -1.61e-05 max 3.20e-03
+admix 10       stars24       n24 O2 3.82e-08 (fail) | J  1.14..  2.29 fail nover 24 | B  0.68..  1.33 fail nover 19 unrel 0 | comb 11.3..22.5 fail | surv False
+admix 10       pulsar_masses n12 O2 3.79e-08 (fail) | J  2.14..  2.27 fail nover 12 | B  1.19..  1.27 fail nover 12 unrel 0 | comb 20.8..22.0 fail | surv False
+admix 100      stars24       n24 O2 3.92e-09 (fail) | J  0.11..  0.23 pass nover 0 | B  0.06..  0.14 pass nover 0 unrel 0 | comb 1.0..2.3 fail | surv False
+admix 100      pulsar_masses n12 O2 3.85e-09 (fail) | J  0.22..  0.23 pass nover 0 | B  0.12..  0.13 pass nover 0 unrel 0 | comb 2.1..2.2 fail | surv False
+admix 227      stars24       n24 O2 1.68e-09 (conditional) | J  0.04..  0.10 pass nover 0 | B  0.02..  0.06 pass nover 0 unrel 0 | comb 0.4..1.0 undecided | surv False
+admix 227      pulsar_masses n12 O2 1.64e-09 (conditional) | J  0.09..  0.10 pass nover 0 | B  0.05..  0.05 pass nover 0 unrel 0 | comb 0.9..0.9 pass | surv True
+admix 500      stars24       n24 O2 7.15e-10 (pass) | J  0.01..  0.04 pass nover 0 | B  0.01..  0.02 pass nover 0 unrel 0 | comb 0.1..0.4 pass | surv True
+admix 500      pulsar_masses n12 O2 6.89e-10 (pass) | J  0.04..  0.04 pass nover 0 | B  0.02..  0.02 pass nover 0 unrel 0 | comb 0.4..0.4 pass | surv True
+admix 1000     stars24       n24 O2 3.15e-10 (pass) | J  0.00..  0.02 pass nover 0 | B  0.00..  0.01 pass nover 0 unrel 0 | comb 0.0..0.2 pass | surv True
+admix 1000     pulsar_masses n12 O2 2.93e-10 (pass) | J  0.01..  0.02 pass nover 0 | B  0.01..  0.01 pass nover 0 unrel 0 | comb 0.1..0.2 pass | surv True
+admix 3000     stars24       n24 O2 6.47e-11 (pass) | J  0.00..  0.00 pass nover 0 | B  0.00..  0.00 pass nover 0 unrel 0 | comb 0.0..0.0 pass | surv True
+admix 3000     pulsar_masses n12 O2 2.95e-11 (pass) | J  0.00..  0.00 pass nover 0 | B  0.00..  0.00 pass nover 0 unrel 0 | comb 0.0..0.0 pass | surv True
+admix 10000    stars24       n24 O2 1.14e-10 (pass) | J  0.00..  0.01 pass nover 0 | B  0.00..  0.00 pass nover 0 unrel 0 | comb 0.0..0.1 pass | surv True
+admix 10000    pulsar_masses n12 O2 8.94e-11 (pass) | J  0.00..  0.01 pass nover 0 | B  0.00..  0.00 pass nover 0 unrel 0 | comb 0.0..0.1 pass | surv True
+gal 35         stars24       n24 O2 6.70e-11 (pass) | J  0.00..  0.00 pass nover 0 | B  0.00..  0.00 pass nover 0 unrel 0 | comb 0.0..0.0 pass | surv True
+gal 35         pulsar_masses n12 O2 2.62e-11 (pass) | J  0.00..  0.00 pass nover 0 | B  0.00..  0.00 pass nover 0 unrel 0 | comb 0.0..0.0 pass | surv True
+gal 100        stars24       n24 O2 9.89e-11 (pass) | J  0.00..  0.01 pass nover 0 | B  0.00..  0.00 pass nover 0 unrel 0 | comb 0.0..0.0 pass | surv True
+gal 100        pulsar_masses n12 O2 7.11e-11 (pass) | J  0.00..  0.00 pass nover 0 | B  0.00..  0.00 pass nover 0 unrel 0 | comb 0.0..0.0 pass | surv True
+gal 1000       stars24       n24 O2 3.03e-10 (pass) | J  0.00..  0.02 pass nover 0 | B  0.00..  0.01 pass nover 0 unrel 0 | comb 0.0..0.2 pass | surv True
+gal 1000       pulsar_masses n12 O2 2.71e-10 (pass) | J  0.01..  0.02 pass nover 0 | B  0.01..  0.01 pass nover 0 unrel 0 | comb 0.1..0.1 pass | surv True
+gal 10000      stars24       n24 O2 7.40e-10 (pass) | J  0.02..  0.04 pass nover 0 | B  0.01..  0.02 pass nover 0 unrel 0 | comb 0.2..0.4 pass | surv True
+gal 10000      pulsar_masses n12 O2 6.98e-10 (pass) | J  0.03..  0.04 pass nover 0 | B  0.02..  0.02 pass nover 0 unrel 0 | comb 0.3..0.4 pass | surv True
+gal 20000      stars24       n24 O2 9.51e-10 (pass) | J  0.02..  0.06 pass nover 0 | B  0.01..  0.03 pass nover 0 unrel 0 | comb 0.2..0.5 pass | surv True
+gal 20000      pulsar_masses n12 O2 9.05e-10 (pass) | J  0.04..  0.05 pass nover 0 | B  0.02..  0.03 pass nover 0 unrel 0 | comb 0.4..0.5 pass | surv True
+gal 30000      stars24       n24 O2 1.10e-09 (conditional) | J  0.03..  0.07 pass nover 0 | B  0.02..  0.03 pass nover 0 unrel 0 | comb 0.3..0.6 pass | surv True
+gal 30000      pulsar_masses n12 O2 1.05e-09 (conditional) | J  0.05..  0.06 pass nover 0 | B  0.03..  0.03 pass nover 0 unrel 0 | comb 0.5..0.6 pass | surv True
+gal 100000     stars24       n24 O2 1.67e-09 (conditional) | J  0.04..  0.10 pass nover 0 | B  0.03..  0.05 pass nover 0 unrel 0 | comb 0.4..0.9 pass | surv True
+gal 100000     pulsar_masses n12 O2 1.61e-09 (conditional) | J  0.08..  0.10 pass nover 0 | B  0.04..  0.05 pass nover 0 unrel 0 | comb 0.7..0.9 pass | surv True
+{"admix": {"rescue_O2_pass": [500.0, 1000.0, 3000.0, 10000.0], "O4_survive_stars24": [500.0, 1000.0, 3000.0, 10000.0], "O4_survive_single_all36": [100.0, 227.0, 500.0, 1000.0, 3000.0, 10000.0], "O4_survive_J1744_all36": [100.0, 227.0, 500.0, 1000.0, 3000.0, 10000.0], "O4_survive_combined_conditional_all36": [500.0, 1000.0, 3000.0, 10000.0], "O4_survive_pulsar_masses": [227.0, 500.0, 1000.0, 3000.0, 10000.0]}, "gal": {"rescue_O2_pass": [35.0, 100.0, 1000.0, 10000.0, 20000.0], "O4_survive_stars24": [35.0, 100.0, 1000.0, 10000.0, 20000.0, 30000.0, 100000.0], "O4_survive_single_all36": [35.0, 100.0, 1000.0, 10000.0, 20000.0, 30000.0, 100000.0], "O4_survive_J1744_all36": [35.0, 100.0, 1000.0, 10000.0, 20000.0, 30000.0, 100000.0], "O4_survive_combined_conditional_all36": [35.0, 100.0, 1000.0, 10000.0, 20000.0, 30000.0, 100000.0], "O4_survive_pulsar_masses": [35.0, 100.0, 1000.0, 10000.0, 20000.0, 30000.0, 100000.0]}}

@@ -1,3 +1,4 @@
+[![DOI TAL Route 2 validation r4 2026-12-18](https://zenodo.org/badge/DOI/10.5281/zenodo.25397339.svg)](https://doi.org/10.5281/zenodo.25397339)
 [![DOI TAL l=1 stability v6 2026-12-18](https://zenodo.org/badge/DOI/10.5281/zenodo.25397294.svg)](https://doi.org/10.5281/zenodo.25397294)
 [![DOI TAL independent O(Omega^4) and coupled O(Omega^2) v2 2026-12-18](https://zenodo.org/badge/DOI/10.5281/zenodo.25393531.svg)](https://doi.org/10.5281/zenodo.25393531)
 [![DOI TAL neutron-star sigma' v3 2026-12-14](https://zenodo.org/badge/DOI/10.5281/zenodo.25229897.svg)](https://doi.org/10.5281/zenodo.25229897)

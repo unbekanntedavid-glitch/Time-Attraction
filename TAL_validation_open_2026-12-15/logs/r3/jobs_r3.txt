@@ -1,0 +1,276 @@
+o4_route3.py --eos APR4 --M 1.2 --bench new --nth 16 --nph 8 --npan 8 --nout 30 --nseg 200 --tag aeonly --aether_only
+o4_route3.py --eos APR4 --M 1.4 --bench new --nth 16 --nph 8 --npan 8 --nout 30 --nseg 200 --tag aeonly --aether_only
+o4_route3.py --eos APR4 --M 1.6 --bench new --nth 16 --nph 8 --npan 8 --nout 30 --nseg 200 --tag aeonly --aether_only
+o4_route3.py --eos APR4 --M 2.0 --bench new --nth 16 --nph 8 --npan 8 --nout 30 --nseg 200 --tag aeonly --aether_only
+o4_route3.py --eos H4 --M 1.2 --bench new --nth 16 --nph 8 --npan 8 --nout 30 --nseg 200 --tag aeonly --aether_only
+o4_route3.py --eos H4 --M 1.4 --bench new --nth 16 --nph 8 --npan 8 --nout 30 --nseg 200 --tag aeonly --aether_only
+o4_route3.py --eos H4 --M 1.6 --bench new --nth 16 --nph 8 --npan 8 --nout 30 --nseg 200 --tag aeonly --aether_only
+o4_route3.py --eos H4 --M 2.0 --bench new --nth 16 --nph 8 --npan 8 --nout 30 --nseg 200 --tag aeonly --aether_only
+o4_route3.py --eos MPA1 --M 1.2 --bench new --nth 16 --nph 8 --npan 8 --nout 30 --nseg 200 --tag aeonly --aether_only
+o4_route3.py --eos MPA1 --M 1.4 --bench new --nth 16 --nph 8 --npan 8 --nout 30 --nseg 200 --tag aeonly --aether_only
+o4_route3.py --eos MPA1 --M 1.6 --bench new --nth 16 --nph 8 --npan 8 --nout 30 --nseg 200 --tag aeonly --aether_only
+o4_route3.py --eos MPA1 --M 2.0 --bench new --nth 16 --nph 8 --npan 8 --nout 30 --nseg 200 --tag aeonly --aether_only
+o4_route3.py --eos SLy --M 1.2 --bench new --nth 16 --nph 8 --npan 8 --nout 30 --nseg 200 --tag aeonly --aether_only
+o4_route3.py --eos SLy --M 1.4 --bench new --nth 16 --nph 8 --npan 8 --nout 30 --nseg 200 --tag aeonly --aether_only
+o4_route3.py --eos SLy --M 1.6 --bench new --nth 16 --nph 8 --npan 8 --nout 30 --nseg 200 --tag aeonly --aether_only
+o4_route3.py --eos SLy --M 2.0 --bench new --nth 16 --nph 8 --npan 8 --nout 30 --nseg 200 --tag aeonly --aether_only
+o4_route3.py --eos T1 --M 1.2 --bench new --nth 16 --nph 8 --npan 8 --nout 30 --nseg 200 --tag aeonly --aether_only
+o4_route3.py --eos T1 --M 1.4 --bench new --nth 16 --nph 8 --npan 8 --nout 30 --nseg 200 --tag aeonly --aether_only
+o4_route3.py --eos T1 --M 1.6 --bench new --nth 16 --nph 8 --npan 8 --nout 30 --nseg 200 --tag aeonly --aether_only
+o4_route3.py --eos T1 --M 2.0 --bench new --nth 16 --nph 8 --npan 8 --nout 30 --nseg 200 --tag aeonly --aether_only
+o4_route3.py --eos T2 --M 1.2 --bench new --nth 16 --nph 8 --npan 8 --nout 30 --nseg 200 --tag aeonly --aether_only
+o4_route3.py --eos T2 --M 1.4 --bench new --nth 16 --nph 8 --npan 8 --nout 30 --nseg 200 --tag aeonly --aether_only
+o4_route3.py --eos T2 --M 1.6 --bench new --nth 16 --nph 8 --npan 8 --nout 30 --nseg 200 --tag aeonly --aether_only
+o4_route3.py --eos T2 --M 2.0 --bench new --nth 16 --nph 8 --npan 8 --nout 30 --nseg 200 --tag aeonly --aether_only
+o4_route3.py --eos H4 --M 1.3 --bench new --nth 16 --nph 8 --npan 8 --nout 30 --nseg 200 --tag aeonly --aether_only
+o4_route3.py --eos SLy --M 1.46 --tag aeonly --aether_only
+o4_route3.py --eos APR4 --M 1.46 --tag aeonly --aether_only
+o4_route3.py --eos T1 --M 1.46 --tag aeonly --aether_only
+o4_route3.py --eos T2 --M 1.46 --tag aeonly --aether_only
+o4_route3.py --eos MPA1 --M 1.46 --tag aeonly --aether_only
+o4_route3.py --eos H4 --M 1.46 --tag aeonly --aether_only
+o4_route3.py --eos SLy --M 1.492 --tag aeonly --aether_only
+o4_route3.py --eos APR4 --M 1.492 --tag aeonly --aether_only
+o4_route3.py --eos T1 --M 1.492 --tag aeonly --aether_only
+o4_route3.py --eos T2 --M 1.492 --tag aeonly --aether_only
+o4_route3.py --eos MPA1 --M 1.492 --tag aeonly --aether_only
+o4_route3.py --eos H4 --M 1.492 --tag aeonly --aether_only
+o4_route3.py --eos SLy --M 1.4 --bench new --nth 16 --nph 8 --npan 8 --nout 30 --nseg 200 --tag aec14_0 --aether_only --cpl 5e-06,4e-06,-5e-06,-5e-06
+o4_route3.py --eos SLy --M 1.4 --bench new --nth 16 --nph 8 --npan 8 --nout 30 --nseg 200 --tag aec14_2e-9 --aether_only --cpl 5e-06,4e-06,-5e-06,-4.998e-06
+o4_route3.py --eos SLy --M 1.4 --bench new --nth 16 --nph 8 --npan 8 --nout 30 --nseg 200 --tag aesc1e-3 --aether_only --cpl 5e-09,4e-09,-5e-09,-4.9995e-09
+o4_route3.py --eos SLy --M 1.4 --bench new --nth 16 --nph 8 --npan 8 --nout 30 --nseg 200 --tag aesc1e1 --aether_only --cpl 5e-05,4e-05,-5e-05,-4.9995e-05
+o4_route3.py --eos SLy --M 1.2 --bench new --nth 8 --nph 8 --npan 4 --nout 12 --nseg 120 --tag aeonly_c --aether_only
+o4_route3.py --eos SLy --M 1.4 --bench new --nth 8 --nph 8 --npan 4 --nout 12 --nseg 120 --tag aeonly_c --aether_only
+o4_route3.py --eos SLy --M 1.6 --bench new --nth 8 --nph 8 --npan 4 --nout 12 --nseg 120 --tag aeonly_c --aether_only
+o4_route3.py --eos SLy --M 2.0 --bench new --nth 8 --nph 8 --npan 4 --nout 12 --nseg 120 --tag aeonly_c --aether_only
+o4_route3.py --eos SLy --M 1.46 --bench new --nth 8 --nph 8 --npan 4 --nout 12 --nseg 120 --tag aeonly_c --aether_only
+o4_route3.py --eos SLy --M 1.492 --bench new --nth 8 --nph 8 --npan 4 --nout 12 --nseg 120 --tag aeonly_c --aether_only
+o4_route3.py --eos APR4 --M 1.2 --bench new --nth 8 --nph 8 --npan 4 --nout 12 --nseg 120 --tag aeonly_c --aether_only
+o4_route3.py --eos APR4 --M 1.4 --bench new --nth 8 --nph 8 --npan 4 --nout 12 --nseg 120 --tag aeonly_c --aether_only
+o4_route3.py --eos APR4 --M 1.6 --bench new --nth 8 --nph 8 --npan 4 --nout 12 --nseg 120 --tag aeonly_c --aether_only
+o4_route3.py --eos APR4 --M 2.0 --bench new --nth 8 --nph 8 --npan 4 --nout 12 --nseg 120 --tag aeonly_c --aether_only
+o4_route3.py --eos APR4 --M 1.46 --bench new --nth 8 --nph 8 --npan 4 --nout 12 --nseg 120 --tag aeonly_c --aether_only
+o4_route3.py --eos APR4 --M 1.492 --bench new --nth 8 --nph 8 --npan 4 --nout 12 --nseg 120 --tag aeonly_c --aether_only
+o4_route3.py --eos T1 --M 1.2 --bench new --nth 8 --nph 8 --npan 4 --nout 12 --nseg 120 --tag aeonly_c --aether_only
+o4_route3.py --eos T1 --M 1.4 --bench new --nth 8 --nph 8 --npan 4 --nout 12 --nseg 120 --tag aeonly_c --aether_only
+o4_route3.py --eos T1 --M 1.6 --bench new --nth 8 --nph 8 --npan 4 --nout 12 --nseg 120 --tag aeonly_c --aether_only
+o4_route3.py --eos T1 --M 2.0 --bench new --nth 8 --nph 8 --npan 4 --nout 12 --nseg 120 --tag aeonly_c --aether_only
+o4_route3.py --eos T1 --M 1.46 --bench new --nth 8 --nph 8 --npan 4 --nout 12 --nseg 120 --tag aeonly_c --aether_only
+o4_route3.py --eos T1 --M 1.492 --bench new --nth 8 --nph 8 --npan 4 --nout 12 --nseg 120 --tag aeonly_c --aether_only
+o4_route3.py --eos T2 --M 1.2 --bench new --nth 8 --nph 8 --npan 4 --nout 12 --nseg 120 --tag aeonly_c --aether_only
+o4_route3.py --eos T2 --M 1.4 --bench new --nth 8 --nph 8 --npan 4 --nout 12 --nseg 120 --tag aeonly_c --aether_only
+o4_route3.py --eos T2 --M 1.6 --bench new --nth 8 --nph 8 --npan 4 --nout 12 --nseg 120 --tag aeonly_c --aether_only
+o4_route3.py --eos T2 --M 2.0 --bench new --nth 8 --nph 8 --npan 4 --nout 12 --nseg 120 --tag aeonly_c --aether_only
+o4_route3.py --eos T2 --M 1.46 --bench new --nth 8 --nph 8 --npan 4 --nout 12 --nseg 120 --tag aeonly_c --aether_only
+o4_route3.py --eos T2 --M 1.492 --bench new --nth 8 --nph 8 --npan 4 --nout 12 --nseg 120 --tag aeonly_c --aether_only
+o4_route3.py --eos MPA1 --M 1.2 --bench new --nth 8 --nph 8 --npan 4 --nout 12 --nseg 120 --tag aeonly_c --aether_only
+o4_route3.py --eos MPA1 --M 1.4 --bench new --nth 8 --nph 8 --npan 4 --nout 12 --nseg 120 --tag aeonly_c --aether_only
+o4_route3.py --eos MPA1 --M 1.6 --bench new --nth 8 --nph 8 --npan 4 --nout 12 --nseg 120 --tag aeonly_c --aether_only
+o4_route3.py --eos MPA1 --M 2.0 --bench new --nth 8 --nph 8 --npan 4 --nout 12 --nseg 120 --tag aeonly_c --aether_only
+o4_route3.py --eos MPA1 --M 1.46 --bench new --nth 8 --nph 8 --npan 4 --nout 12 --nseg 120 --tag aeonly_c --aether_only
+o4_route3.py --eos MPA1 --M 1.492 --bench new --nth 8 --nph 8 --npan 4 --nout 12 --nseg 120 --tag aeonly_c --aether_only
+o4_route3.py --eos H4 --M 1.2 --bench new --nth 8 --nph 8 --npan 4 --nout 12 --nseg 120 --tag aeonly_c --aether_only
+o4_route3.py --eos H4 --M 1.4 --bench new --nth 8 --nph 8 --npan 4 --nout 12 --nseg 120 --tag aeonly_c --aether_only
+o4_route3.py --eos H4 --M 1.6 --bench new --nth 8 --nph 8 --npan 4 --nout 12 --nseg 120 --tag aeonly_c --aether_only
+o4_route3.py --eos H4 --M 2.0 --bench new --nth 8 --nph 8 --npan 4 --nout 12 --nseg 120 --tag aeonly_c --aether_only
+o4_route3.py --eos H4 --M 1.46 --bench new --nth 8 --nph 8 --npan 4 --nout 12 --nseg 120 --tag aeonly_c --aether_only
+o4_route3.py --eos H4 --M 1.492 --bench new --nth 8 --nph 8 --npan 4 --nout 12 --nseg 120 --tag aeonly_c --aether_only
+o4_rescue.py --eos SLy --M 1.4 --models admix:10,admix:100,admix:227,admix:500,admix:1000,admix:3000,admix:10000,gal:35,gal:100,gal:1000,gal:10000,gal:20000,gal:30000,gal:100000 --grid chk --tag c
+o4_rescue.py --eos APR4 --M 1.4 --models admix:10,admix:100,admix:227,admix:500,admix:1000,admix:3000,admix:10000,gal:35,gal:100,gal:1000,gal:10000,gal:20000,gal:30000,gal:100000 --grid chk --tag c
+o4_rescue.py --eos T1 --M 1.4 --models admix:10,admix:100,admix:227,admix:500,admix:1000,admix:3000,admix:10000,gal:35,gal:100,gal:1000,gal:10000,gal:20000,gal:30000,gal:100000 --grid chk --tag c
+o4_rescue.py --eos T2 --M 1.4 --models admix:10,admix:100,admix:227,admix:500,admix:1000,admix:3000,admix:10000,gal:35,gal:100,gal:1000,gal:10000,gal:20000,gal:30000,gal:100000 --grid chk --tag c
+o4_rescue.py --eos MPA1 --M 1.4 --models admix:10,admix:100,admix:227,admix:500,admix:1000,admix:3000,admix:10000,gal:35,gal:100,gal:1000,gal:10000,gal:20000,gal:30000,gal:100000 --grid chk --tag c
+o4_rescue.py --eos H4 --M 1.4 --models admix:10,admix:100,admix:227,admix:500,admix:1000,admix:3000,admix:10000,gal:35,gal:100,gal:1000,gal:10000,gal:20000,gal:30000,gal:100000 --grid chk --tag c
+o4_rescue.py --eos SLy --M 1.2 --models admix:10,admix:100,admix:227,admix:500,admix:1000,admix:3000,admix:10000,gal:35,gal:100,gal:1000,gal:10000,gal:20000,gal:30000,gal:100000 --grid chk --tag c
+o4_rescue.py --eos APR4 --M 1.2 --models admix:10,admix:100,admix:227,admix:500,admix:1000,admix:3000,admix:10000,gal:35,gal:100,gal:1000,gal:10000,gal:20000,gal:30000,gal:100000 --grid chk --tag c
+o4_rescue.py --eos T1 --M 1.2 --models admix:10,admix:100,admix:227,admix:500,admix:1000,admix:3000,admix:10000,gal:35,gal:100,gal:1000,gal:10000,gal:20000,gal:30000,gal:100000 --grid chk --tag c
+o4_rescue.py --eos T2 --M 1.2 --models admix:10,admix:100,admix:227,admix:500,admix:1000,admix:3000,admix:10000,gal:35,gal:100,gal:1000,gal:10000,gal:20000,gal:30000,gal:100000 --grid chk --tag c
+o4_rescue.py --eos MPA1 --M 1.2 --models admix:10,admix:100,admix:227,admix:500,admix:1000,admix:3000,admix:10000,gal:35,gal:100,gal:1000,gal:10000,gal:20000,gal:30000,gal:100000 --grid chk --tag c
+o4_rescue.py --eos H4 --M 1.2 --models admix:10,admix:100,admix:227,admix:500,admix:1000,admix:3000,admix:10000,gal:35,gal:100,gal:1000,gal:10000,gal:20000,gal:30000,gal:100000 --grid chk --tag c
+o4_rescue.py --eos SLy --M 1.6 --models admix:10,admix:100,admix:227,admix:500,admix:1000,admix:3000,admix:10000,gal:35,gal:100,gal:1000,gal:10000,gal:20000,gal:30000,gal:100000 --grid chk --tag c
+o4_rescue.py --eos APR4 --M 1.6 --models admix:10,admix:100,admix:227,admix:500,admix:1000,admix:3000,admix:10000,gal:35,gal:100,gal:1000,gal:10000,gal:20000,gal:30000,gal:100000 --grid chk --tag c
+o4_rescue.py --eos T1 --M 1.6 --models admix:10,admix:100,admix:227,admix:500,admix:1000,admix:3000,admix:10000,gal:35,gal:100,gal:1000,gal:10000,gal:20000,gal:30000,gal:100000 --grid chk --tag c
+o4_rescue.py --eos T2 --M 1.6 --models admix:10,admix:100,admix:227,admix:500,admix:1000,admix:3000,admix:10000,gal:35,gal:100,gal:1000,gal:10000,gal:20000,gal:30000,gal:100000 --grid chk --tag c
+o4_rescue.py --eos MPA1 --M 1.6 --models admix:10,admix:100,admix:227,admix:500,admix:1000,admix:3000,admix:10000,gal:35,gal:100,gal:1000,gal:10000,gal:20000,gal:30000,gal:100000 --grid chk --tag c
+o4_rescue.py --eos H4 --M 1.6 --models admix:10,admix:100,admix:227,admix:500,admix:1000,admix:3000,admix:10000,gal:35,gal:100,gal:1000,gal:10000,gal:20000,gal:30000,gal:100000 --grid chk --tag c
+o4_rescue.py --eos SLy --M 2.0 --models admix:10,admix:100,admix:227,admix:500,admix:1000,admix:3000,admix:10000,gal:35,gal:100,gal:1000,gal:10000,gal:20000,gal:30000,gal:100000 --grid chk --tag c
+o4_rescue.py --eos APR4 --M 2.0 --models admix:10,admix:100,admix:227,admix:500,admix:1000,admix:3000,admix:10000,gal:35,gal:100,gal:1000,gal:10000,gal:20000,gal:30000,gal:100000 --grid chk --tag c
+o4_rescue.py --eos T1 --M 2.0 --models admix:10,admix:100,admix:227,admix:500,admix:1000,admix:3000,admix:10000,gal:35,gal:100,gal:1000,gal:10000,gal:20000,gal:30000,gal:100000 --grid chk --tag c
+o4_rescue.py --eos T2 --M 2.0 --models admix:10,admix:100,admix:227,admix:500,admix:1000,admix:3000,admix:10000,gal:35,gal:100,gal:1000,gal:10000,gal:20000,gal:30000,gal:100000 --grid chk --tag c
+o4_rescue.py --eos MPA1 --M 2.0 --models admix:10,admix:100,admix:227,admix:500,admix:1000,admix:3000,admix:10000,gal:35,gal:100,gal:1000,gal:10000,gal:20000,gal:30000,gal:100000 --grid chk --tag c
+o4_rescue.py --eos H4 --M 2.0 --models admix:10,admix:100,admix:227,admix:500,admix:1000,admix:3000,admix:10000,gal:35,gal:100,gal:1000,gal:10000,gal:20000,gal:30000,gal:100000 --grid chk --tag c
+o4_rescue.py --eos SLy --M 1.46 --models admix:10,admix:100,admix:227,admix:500,admix:1000,admix:3000,admix:10000,gal:35,gal:100,gal:1000,gal:10000,gal:20000,gal:30000,gal:100000 --grid chk --tag c
+o4_rescue.py --eos APR4 --M 1.46 --models admix:10,admix:100,admix:227,admix:500,admix:1000,admix:3000,admix:10000,gal:35,gal:100,gal:1000,gal:10000,gal:20000,gal:30000,gal:100000 --grid chk --tag c
+o4_rescue.py --eos T1 --M 1.46 --models admix:10,admix:100,admix:227,admix:500,admix:1000,admix:3000,admix:10000,gal:35,gal:100,gal:1000,gal:10000,gal:20000,gal:30000,gal:100000 --grid chk --tag c
+o4_rescue.py --eos T2 --M 1.46 --models admix:10,admix:100,admix:227,admix:500,admix:1000,admix:3000,admix:10000,gal:35,gal:100,gal:1000,gal:10000,gal:20000,gal:30000,gal:100000 --grid chk --tag c
+o4_rescue.py --eos MPA1 --M 1.46 --models admix:10,admix:100,admix:227,admix:500,admix:1000,admix:3000,admix:10000,gal:35,gal:100,gal:1000,gal:10000,gal:20000,gal:30000,gal:100000 --grid chk --tag c
+o4_rescue.py --eos H4 --M 1.46 --models admix:10,admix:100,admix:227,admix:500,admix:1000,admix:3000,admix:10000,gal:35,gal:100,gal:1000,gal:10000,gal:20000,gal:30000,gal:100000 --grid chk --tag c
+o4_rescue.py --eos SLy --M 1.492 --models admix:10,admix:100,admix:227,admix:500,admix:1000,admix:3000,admix:10000,gal:35,gal:100,gal:1000,gal:10000,gal:20000,gal:30000,gal:100000 --grid chk --tag c
+o4_rescue.py --eos APR4 --M 1.492 --models admix:10,admix:100,admix:227,admix:500,admix:1000,admix:3000,admix:10000,gal:35,gal:100,gal:1000,gal:10000,gal:20000,gal:30000,gal:100000 --grid chk --tag c
+o4_rescue.py --eos T1 --M 1.492 --models admix:10,admix:100,admix:227,admix:500,admix:1000,admix:3000,admix:10000,gal:35,gal:100,gal:1000,gal:10000,gal:20000,gal:30000,gal:100000 --grid chk --tag c
+o4_rescue.py --eos T2 --M 1.492 --models admix:10,admix:100,admix:227,admix:500,admix:1000,admix:3000,admix:10000,gal:35,gal:100,gal:1000,gal:10000,gal:20000,gal:30000,gal:100000 --grid chk --tag c
+o4_rescue.py --eos MPA1 --M 1.492 --models admix:10,admix:100,admix:227,admix:500,admix:1000,admix:3000,admix:10000,gal:35,gal:100,gal:1000,gal:10000,gal:20000,gal:30000,gal:100000 --grid chk --tag c
+o4_rescue.py --eos H4 --M 1.492 --models admix:10,admix:100,admix:227,admix:500,admix:1000,admix:3000,admix:10000,gal:35,gal:100,gal:1000,gal:10000,gal:20000,gal:30000,gal:100000 --grid chk --tag c
+o4_rescue.py --eos SLy --M 1.4 --models admix:10,admix:100,admix:227,admix:500,admix:1000,admix:3000,admix:10000
+o4_rescue.py --eos SLy --M 1.4 --models gal:35,gal:100,gal:1000,gal:10000,gal:20000,gal:30000,gal:100000
+o4_rescue.py --eos APR4 --M 1.4 --models admix:10,admix:100,admix:227,admix:500,admix:1000,admix:3000,admix:10000
+o4_rescue.py --eos APR4 --M 1.4 --models gal:35,gal:100,gal:1000,gal:10000,gal:20000,gal:30000,gal:100000
+o4_route3.py --eos H4 --M 1.4 --bench new --nth 16 --nph 8 --npan 8 --nout 30 --nseg 200 --tag g3
+o4_route3.py --eos MPA1 --M 1.4 --bench new --nth 16 --nph 8 --npan 8 --nout 30 --nseg 200 --tag g3
+o4_route3.py --eos SLy --M 1.4 --bench new --nth 16 --nph 8 --npan 8 --nout 30 --nseg 200 --tag g3
+o4_route3.py --eos T1 --M 1.4 --bench new --nth 16 --nph 8 --npan 8 --nout 30 --nseg 200 --tag g3
+o4_route3.py --eos T2 --M 1.4 --bench new --nth 16 --nph 8 --npan 8 --nout 30 --nseg 200 --tag g3
+o4_route3.py --eos SLy --M 1.4 --bench new --nth 16 --nph 8 --npan 8 --nout 40 --nseg 200 --rout 400 --tag g3r400
+o4_route3.py --eos H4 --M 1.4 --bench new --nth 16 --nph 8 --npan 8 --nout 40 --nseg 200 --rout 400 --tag g3r400
+o4_route3.py --eos H4 --M 1.45 --bench new --nth 16 --nph 8 --npan 8 --nout 30 --nseg 200 --tag g3
+o4_route3.py --eos APR4 --M 1.2 --bench new --nth 16 --nph 8 --npan 8 --nout 30 --nseg 200 --tag g3
+o4_route3.py --eos APR4 --M 1.4 --bench new --nth 16 --nph 8 --npan 8 --nout 30 --nseg 200 --tag g3
+o4_route3.py --eos APR4 --M 1.6 --bench new --nth 16 --nph 8 --npan 8 --nout 30 --nseg 200 --tag g3
+o4_route3.py --eos APR4 --M 2.0 --bench new --nth 16 --nph 8 --npan 8 --nout 30 --nseg 200 --tag g3
+o4_route3.py --eos H4 --M 1.2 --bench new --nth 16 --nph 8 --npan 8 --nout 30 --nseg 200 --tag g3
+o4_route3.py --eos H4 --M 1.6 --bench new --nth 16 --nph 8 --npan 8 --nout 30 --nseg 200 --tag g3
+o4_route3.py --eos H4 --M 2.0 --bench new --nth 16 --nph 8 --npan 8 --nout 30 --nseg 200 --tag g3
+o4_route3.py --eos MPA1 --M 1.2 --bench new --nth 16 --nph 8 --npan 8 --nout 30 --nseg 200 --tag g3
+o4_route3.py --eos MPA1 --M 1.6 --bench new --nth 16 --nph 8 --npan 8 --nout 30 --nseg 200 --tag g3
+o4_route3.py --eos MPA1 --M 2.0 --bench new --nth 16 --nph 8 --npan 8 --nout 30 --nseg 200 --tag g3
+o4_route3.py --eos SLy --M 1.2 --bench new --nth 16 --nph 8 --npan 8 --nout 30 --nseg 200 --tag g3
+o4_route3.py --eos SLy --M 1.6 --bench new --nth 16 --nph 8 --npan 8 --nout 30 --nseg 200 --tag g3
+o4_route3.py --eos SLy --M 2.0 --bench new --nth 16 --nph 8 --npan 8 --nout 30 --nseg 200 --tag g3
+o4_route3.py --eos T1 --M 1.2 --bench new --nth 16 --nph 8 --npan 8 --nout 30 --nseg 200 --tag g3
+o4_route3.py --eos T1 --M 1.6 --bench new --nth 16 --nph 8 --npan 8 --nout 30 --nseg 200 --tag g3
+o4_route3.py --eos T1 --M 2.0 --bench new --nth 16 --nph 8 --npan 8 --nout 30 --nseg 200 --tag g3
+o4_route3.py --eos T2 --M 1.2 --bench new --nth 16 --nph 8 --npan 8 --nout 30 --nseg 200 --tag g3
+o4_route3.py --eos T2 --M 1.6 --bench new --nth 16 --nph 8 --npan 8 --nout 30 --nseg 200 --tag g3
+o4_route3.py --eos T2 --M 2.0 --bench new --nth 16 --nph 8 --npan 8 --nout 30 --nseg 200 --tag g3
+o4_route3.py --eos H4 --M 2.0 --bench new --nth 16 --nph 8 --npan 8 --nout 40 --nseg 200 --rout 400 --tag g3r400
+o4_route3.py --eos T1 --M 1.2 --bench new --nth 16 --nph 8 --npan 8 --nout 40 --nseg 200 --rout 400 --tag g3r400
+o4_route3.py --eos MPA1 --M 2.0 --bench new --nth 16 --nph 8 --npan 8 --nout 40 --nseg 200 --rout 400 --tag g3r400
+o4_route3.py --eos T2 --M 1.6 --bench new --nth 16 --nph 8 --npan 8 --nout 40 --nseg 200 --rout 400 --tag g3r400
+o4_route3.py --eos APR4 --M 1.4 --bench new --nth 16 --nph 8 --npan 8 --nout 40 --nseg 200 --rout 400 --tag g3r400
+o4_route3.py --eos H4 --M 1.2 --bench new --nth 16 --nph 8 --npan 8 --nout 40 --nseg 200 --rout 400 --tag g3r400
+o4_route3.py --eos H4 --M 1.3 --bench new --nth 16 --nph 8 --npan 8 --nout 30 --nseg 200 --tag g3
+o4_route3.py --eos H4 --M 1.35 --bench new --nth 16 --nph 8 --npan 8 --nout 30 --nseg 200 --tag g3
+o4_route3.py --eos H4 --M 1.5 --bench new --nth 16 --nph 8 --npan 8 --nout 30 --nseg 200 --tag g3
+o4_route3.py --eos H4 --M 1.25 --bench new --nth 16 --nph 8 --npan 8 --nout 30 --nseg 200 --tag g3
+o4_route3.py --eos H4 --M 1.27 --bench new --nth 16 --nph 8 --npan 8 --nout 30 --nseg 200 --tag g3
+o4_route3.py --eos H4 --M 1.29 --bench new --nth 16 --nph 8 --npan 8 --nout 30 --nseg 200 --tag g3
+o4_route3.py --eos APR4 --M 1.41 --bench new --tag g3
+o4_route3.py --eos APR4 --M 1.415 --bench new --tag g3
+o4_route3.py --eos APR4 --M 1.42 --bench new --tag g3
+o4_route3.py --eos APR4 --M 1.43 --bench new --tag g3
+o4_route3.py --eos APR4 --M 1.2 --bench new --nth 16 --nph 8 --npan 8 --nout 30 --nseg 200 --tag mm --cpl 3.6e-06,1.4180979783039386e-06,-3.6e-06,-2.3000892747593223e-06
+o4_route3.py --eos APR4 --M 1.4 --bench new --nth 16 --nph 8 --npan 8 --nout 30 --nseg 200 --tag mm --cpl 3.6e-06,1.4180979783039386e-06,-3.6e-06,-2.3000892747593223e-06
+o4_route3.py --eos APR4 --M 1.6 --bench new --nth 16 --nph 8 --npan 8 --nout 30 --nseg 200 --tag mm --cpl 3.6e-06,1.4180979783039386e-06,-3.6e-06,-2.3000892747593223e-06
+o4_route3.py --eos APR4 --M 2.0 --bench new --nth 16 --nph 8 --npan 8 --nout 30 --nseg 200 --tag mm --cpl 3.6e-06,1.4180979783039386e-06,-3.6e-06,-2.3000892747593223e-06
+o4_route3.py --eos H4 --M 1.2 --bench new --nth 16 --nph 8 --npan 8 --nout 30 --nseg 200 --tag mm --cpl 3.6e-06,1.4180979783039386e-06,-3.6e-06,-2.3000892747593223e-06
+o4_route3.py --eos H4 --M 1.4 --bench new --nth 16 --nph 8 --npan 8 --nout 30 --nseg 200 --tag mm --cpl 3.6e-06,1.4180979783039386e-06,-3.6e-06,-2.3000892747593223e-06
+o4_route3.py --eos H4 --M 1.6 --bench new --nth 16 --nph 8 --npan 8 --nout 30 --nseg 200 --tag mm --cpl 3.6e-06,1.4180979783039386e-06,-3.6e-06,-2.3000892747593223e-06
+o4_route3.py --eos H4 --M 2.0 --bench new --nth 16 --nph 8 --npan 8 --nout 30 --nseg 200 --tag mm --cpl 3.6e-06,1.4180979783039386e-06,-3.6e-06,-2.3000892747593223e-06
+o4_route3.py --eos MPA1 --M 1.2 --bench new --nth 16 --nph 8 --npan 8 --nout 30 --nseg 200 --tag mm --cpl 3.6e-06,1.4180979783039386e-06,-3.6e-06,-2.3000892747593223e-06
+o4_route3.py --eos MPA1 --M 1.4 --bench new --nth 16 --nph 8 --npan 8 --nout 30 --nseg 200 --tag mm --cpl 3.6e-06,1.4180979783039386e-06,-3.6e-06,-2.3000892747593223e-06
+o4_route3.py --eos MPA1 --M 1.6 --bench new --nth 16 --nph 8 --npan 8 --nout 30 --nseg 200 --tag mm --cpl 3.6e-06,1.4180979783039386e-06,-3.6e-06,-2.3000892747593223e-06
+o4_route3.py --eos MPA1 --M 2.0 --bench new --nth 16 --nph 8 --npan 8 --nout 30 --nseg 200 --tag mm --cpl 3.6e-06,1.4180979783039386e-06,-3.6e-06,-2.3000892747593223e-06
+o4_route3.py --eos SLy --M 1.2 --bench new --nth 16 --nph 8 --npan 8 --nout 30 --nseg 200 --tag mm --cpl 3.6e-06,1.4180979783039386e-06,-3.6e-06,-2.3000892747593223e-06
+o4_route3.py --eos SLy --M 1.4 --bench new --nth 16 --nph 8 --npan 8 --nout 30 --nseg 200 --tag mm --cpl 3.6e-06,1.4180979783039386e-06,-3.6e-06,-2.3000892747593223e-06
+o4_route3.py --eos SLy --M 1.6 --bench new --nth 16 --nph 8 --npan 8 --nout 30 --nseg 200 --tag mm --cpl 3.6e-06,1.4180979783039386e-06,-3.6e-06,-2.3000892747593223e-06
+o4_route3.py --eos SLy --M 2.0 --bench new --nth 16 --nph 8 --npan 8 --nout 30 --nseg 200 --tag mm --cpl 3.6e-06,1.4180979783039386e-06,-3.6e-06,-2.3000892747593223e-06
+o4_route3.py --eos T1 --M 1.2 --bench new --nth 16 --nph 8 --npan 8 --nout 30 --nseg 200 --tag mm --cpl 3.6e-06,1.4180979783039386e-06,-3.6e-06,-2.3000892747593223e-06
+o4_route3.py --eos T1 --M 1.4 --bench new --nth 16 --nph 8 --npan 8 --nout 30 --nseg 200 --tag mm --cpl 3.6e-06,1.4180979783039386e-06,-3.6e-06,-2.3000892747593223e-06
+o4_route3.py --eos T1 --M 1.6 --bench new --nth 16 --nph 8 --npan 8 --nout 30 --nseg 200 --tag mm --cpl 3.6e-06,1.4180979783039386e-06,-3.6e-06,-2.3000892747593223e-06
+o4_route3.py --eos T1 --M 2.0 --bench new --nth 16 --nph 8 --npan 8 --nout 30 --nseg 200 --tag mm --cpl 3.6e-06,1.4180979783039386e-06,-3.6e-06,-2.3000892747593223e-06
+o4_route3.py --eos T2 --M 1.2 --bench new --nth 16 --nph 8 --npan 8 --nout 30 --nseg 200 --tag mm --cpl 3.6e-06,1.4180979783039386e-06,-3.6e-06,-2.3000892747593223e-06
+o4_route3.py --eos T2 --M 1.4 --bench new --nth 16 --nph 8 --npan 8 --nout 30 --nseg 200 --tag mm --cpl 3.6e-06,1.4180979783039386e-06,-3.6e-06,-2.3000892747593223e-06
+o4_route3.py --eos T2 --M 1.6 --bench new --nth 16 --nph 8 --npan 8 --nout 30 --nseg 200 --tag mm --cpl 3.6e-06,1.4180979783039386e-06,-3.6e-06,-2.3000892747593223e-06
+o4_route3.py --eos T2 --M 2.0 --bench new --nth 16 --nph 8 --npan 8 --nout 30 --nseg 200 --tag mm --cpl 3.6e-06,1.4180979783039386e-06,-3.6e-06,-2.3000892747593223e-06
+o4_route3.py --eos APR4 --M 1.2 --bench new --nth 16 --nph 8 --npan 8 --nout 30 --nseg 200 --tag zs --cpl 3.6e-06,1.3575577209440024e-06,-3.6e-06,-2.361708315227848e-06
+o4_route3.py --eos APR4 --M 1.4 --bench new --nth 16 --nph 8 --npan 8 --nout 30 --nseg 200 --tag zs --cpl 3.6e-06,1.4269151666624503e-06,-3.6e-06,-2.2911251425534716e-06
+o4_route3.py --eos APR4 --M 1.6 --bench new --nth 16 --nph 8 --npan 8 --nout 30 --nseg 200 --tag zs --cpl 3.6e-06,1.4667673113278593e-06,-3.6e-06,-2.2506378823628055e-06
+o4_route3.py --eos APR4 --M 2.0 --bench new --nth 16 --nph 8 --npan 8 --nout 30 --nseg 200 --tag zs --cpl 3.6e-06,1.4549490011585083e-06,-3.6e-06,-2.2626397456888455e-06
+o4_route3.py --eos H4 --M 1.2 --bench new --nth 16 --nph 8 --npan 8 --nout 30 --nseg 200 --tag zs --cpl 3.6e-06,1.2356917082795906e-06,-3.6e-06,-2.4861978687841047e-06
+o4_route3.py --eos H4 --M 1.4 --bench new --nth 16 --nph 8 --npan 8 --nout 30 --nseg 200 --tag zs --cpl 3.6e-06,1.3292301293366543e-06,-3.6e-06,-2.3905868386621133e-06
+o4_route3.py --eos H4 --M 1.6 --bench new --nth 16 --nph 8 --npan 8 --nout 30 --nseg 200 --tag zs --cpl 3.6e-06,1.4073471040395889e-06,-3.6e-06,-2.311022649823569e-06
+o4_route3.py --eos H4 --M 2.0 --bench new --nth 16 --nph 8 --npan 8 --nout 30 --nseg 200 --tag zs --cpl 3.6e-06,1.4717020759967001e-06,-3.6e-06,-2.245627621999384e-06
+o4_route3.py --eos MPA1 --M 1.2 --bench new --nth 16 --nph 8 --npan 8 --nout 30 --nseg 200 --tag zs --cpl 3.6e-06,1.3051434730953205e-06,-3.6e-06,-2.415167907216045e-06
+o4_route3.py --eos MPA1 --M 1.4 --bench new --nth 16 --nph 8 --npan 8 --nout 30 --nseg 200 --tag zs --cpl 3.6e-06,1.3805784139979479e-06,-3.6e-06,-2.3382623828214867e-06
+o4_route3.py --eos MPA1 --M 1.6 --bench new --nth 16 --nph 8 --npan 8 --nout 30 --nseg 200 --tag zs --cpl 3.6e-06,1.4359966618878897e-06,-3.6e-06,-2.281894803037739e-06
+o4_route3.py --eos MPA1 --M 2.0 --bench new --nth 16 --nph 8 --npan 8 --nout 30 --nseg 200 --tag zs --cpl 3.6e-06,1.4773180519122625e-06,-3.6e-06,-2.2399265344721233e-06
+o4_route3.py --eos SLy --M 1.2 --bench new --nth 16 --nph 8 --npan 8 --nout 30 --nseg 200 --tag zs --cpl 3.6e-06,1.3445164937358637e-06,-3.6e-06,-2.3749992435067066e-06
+o4_route3.py --eos SLy --M 1.4 --bench new --nth 16 --nph 8 --npan 8 --nout 30 --nseg 200 --tag zs --cpl 3.6e-06,1.4172941208838806e-06,-3.6e-06,-2.3009066502444643e-06
+o4_route3.py --eos SLy --M 1.6 --bench new --nth 16 --nph 8 --npan 8 --nout 30 --nseg 200 --tag zs --cpl 3.6e-06,1.465361949642556e-06,-3.6e-06,-2.25206486680175e-06
+o4_route3.py --eos SLy --M 2.0 --bench new --nth 16 --nph 8 --npan 8 --nout 30 --nseg 200 --tag zs --cpl 3.6e-06,1.4356828213323862e-06,-3.6e-06,-2.2822137456958453e-06
+o4_route3.py --eos T1 --M 1.2 --bench new --nth 16 --nph 8 --npan 8 --nout 30 --nseg 200 --tag zs --cpl 3.6e-06,1.3404101870965293e-06,-3.6e-06,-2.3791855466818843e-06
+o4_route3.py --eos T1 --M 1.4 --bench new --nth 16 --nph 8 --npan 8 --nout 30 --nseg 200 --tag zs --cpl 3.6e-06,1.417306193323997e-06,-3.6e-06,-2.300894374636923e-06
+o4_route3.py --eos T1 --M 1.6 --bench new --nth 16 --nph 8 --npan 8 --nout 30 --nseg 200 --tag zs --cpl 3.6e-06,1.46311198451558e-06,-3.6e-06,-2.2543495636123507e-06
+o4_route3.py --eos T1 --M 2.0 --bench new --nth 16 --nph 8 --npan 8 --nout 30 --nseg 200 --tag zs --cpl 3.6e-06,1.4356313674979519e-06,-3.6e-06,-2.282266036297203e-06
+o4_route3.py --eos T2 --M 1.2 --bench new --nth 16 --nph 8 --npan 8 --nout 30 --nseg 200 --tag zs --cpl 3.6e-06,1.2906309170671718e-06,-3.6e-06,-2.429990717764547e-06
+o4_route3.py --eos T2 --M 1.4 --bench new --nth 16 --nph 8 --npan 8 --nout 30 --nseg 200 --tag zs --cpl 3.6e-06,1.3690564913048215e-06,-3.6e-06,-2.3499947203558524e-06
+o4_route3.py --eos T2 --M 1.6 --bench new --nth 16 --nph 8 --npan 8 --nout 30 --nseg 200 --tag zs --cpl 3.6e-06,1.4239133480675746e-06,-3.6e-06,-2.294176716249679e-06
+o4_route3.py --eos T2 --M 2.0 --bench new --nth 16 --nph 8 --npan 8 --nout 30 --nseg 200 --tag zs --cpl 3.6e-06,1.481972487330254e-06,-3.6e-06,-2.2352022010294395e-06
+o4_resonance.py --eos APR4 --M 1.2 --grid g3
+o4_resonance.py --eos APR4 --M 1.6 --grid g3
+o4_resonance.py --eos APR4 --M 2.0 --grid g3
+o4_resonance.py --eos H4 --M 2.0 --grid g3
+o4_resonance.py --eos MPA1 --M 1.2 --grid g3
+o4_resonance.py --eos MPA1 --M 1.4 --grid g3
+o4_resonance.py --eos MPA1 --M 1.6 --grid g3
+o4_resonance.py --eos MPA1 --M 2.0 --grid g3
+o4_resonance.py --eos SLy --M 1.2 --grid g3
+o4_resonance.py --eos SLy --M 1.6 --grid g3
+o4_resonance.py --eos SLy --M 2.0 --grid g3
+o4_resonance.py --eos T1 --M 1.2 --grid g3
+o4_resonance.py --eos T1 --M 1.4 --grid g3
+o4_resonance.py --eos T1 --M 1.6 --grid g3
+o4_resonance.py --eos T1 --M 2.0 --grid g3
+o4_resonance.py --eos T2 --M 1.2 --grid g3
+o4_resonance.py --eos T2 --M 1.4 --grid g3
+o4_resonance.py --eos T2 --M 2.0 --grid g3
+o4_resonance.py --eos APR4 --M 1.3 --grid g3
+o4_resonance.py --eos APR4 --M 1.5 --grid g3
+o4_resonance.py --eos T2 --M 1.5 --grid g3
+o4_resonance.py --eos T2 --M 1.8 --grid g3
+o4_resonance.py --eos H4 --M 1.27 --grid g3 --cpl 5e-6,4e-6,-5e-6,-5e-6 --tag c14_0
+o4_resonance.py --eos H4 --M 1.27 --grid g3 --cpl 5e-6,4e-6,-5e-6,-4.998e-6 --tag c14_2e-9
+o4_resonance.py --eos H4 --M 1.27 --grid g3 --cpl 5e-6,8e-6,-5e-6,-4.9995e-6 --tag c2x2
+o4_resonance.py --eos H4 --M 1.27 --grid g3 --cpl 5e-5,4e-5,-5e-5,-4.9995e-5 --tag scale10
+o4_route3.py --eos H4 --M 1.4 --bench new --nth 16 --nph 8 --npan 8 --nout 30 --nseg 200 --tag scanH4 --cpl 0.01,4.105296665093531e-06,-0.01,-0.009996
+o4_route3.py --eos APR4 --M 1.2 --bench old --nth 16 --nph 8 --npan 8 --nout 30 --nseg 200 --tag g3
+o4_route3.py --eos APR4 --M 1.4 --bench old --nth 16 --nph 8 --npan 8 --nout 30 --nseg 200 --tag g3
+o4_route3.py --eos APR4 --M 1.6 --bench old --nth 16 --nph 8 --npan 8 --nout 30 --nseg 200 --tag g3
+o4_route3.py --eos APR4 --M 2.0 --bench old --nth 16 --nph 8 --npan 8 --nout 30 --nseg 200 --tag g3
+o4_route3.py --eos H4 --M 1.2 --bench old --nth 16 --nph 8 --npan 8 --nout 30 --nseg 200 --tag g3
+o4_route3.py --eos H4 --M 1.4 --bench old --nth 16 --nph 8 --npan 8 --nout 30 --nseg 200 --tag g3
+o4_route3.py --eos H4 --M 1.6 --bench old --nth 16 --nph 8 --npan 8 --nout 30 --nseg 200 --tag g3
+o4_route3.py --eos H4 --M 2.0 --bench old --nth 16 --nph 8 --npan 8 --nout 30 --nseg 200 --tag g3
+o4_route3.py --eos MPA1 --M 1.2 --bench old --nth 16 --nph 8 --npan 8 --nout 30 --nseg 200 --tag g3
+o4_route3.py --eos MPA1 --M 1.4 --bench old --nth 16 --nph 8 --npan 8 --nout 30 --nseg 200 --tag g3
+o4_route3.py --eos MPA1 --M 1.6 --bench old --nth 16 --nph 8 --npan 8 --nout 30 --nseg 200 --tag g3
+o4_route3.py --eos MPA1 --M 2.0 --bench old --nth 16 --nph 8 --npan 8 --nout 30 --nseg 200 --tag g3
+o4_route3.py --eos SLy --M 1.2 --bench old --nth 16 --nph 8 --npan 8 --nout 30 --nseg 200 --tag g3
+o4_route3.py --eos SLy --M 1.4 --bench old --nth 16 --nph 8 --npan 8 --nout 30 --nseg 200 --tag g3
+o4_route3.py --eos SLy --M 1.6 --bench old --nth 16 --nph 8 --npan 8 --nout 30 --nseg 200 --tag g3
+o4_route3.py --eos SLy --M 2.0 --bench old --nth 16 --nph 8 --npan 8 --nout 30 --nseg 200 --tag g3
+o4_route3.py --eos T1 --M 1.2 --bench old --nth 16 --nph 8 --npan 8 --nout 30 --nseg 200 --tag g3
+o4_route3.py --eos T1 --M 1.4 --bench old --nth 16 --nph 8 --npan 8 --nout 30 --nseg 200 --tag g3
+o4_route3.py --eos T1 --M 1.6 --bench old --nth 16 --nph 8 --npan 8 --nout 30 --nseg 200 --tag g3
+o4_route3.py --eos T1 --M 2.0 --bench old --nth 16 --nph 8 --npan 8 --nout 30 --nseg 200 --tag g3
+o4_route3.py --eos T2 --M 1.2 --bench old --nth 16 --nph 8 --npan 8 --nout 30 --nseg 200 --tag g3
+o4_route3.py --eos T2 --M 1.4 --bench old --nth 16 --nph 8 --npan 8 --nout 30 --nseg 200 --tag g3
+o4_route3.py --eos T2 --M 1.6 --bench old --nth 16 --nph 8 --npan 8 --nout 30 --nseg 200 --tag g3
+o4_route3.py --eos T2 --M 2.0 --bench old --nth 16 --nph 8 --npan 8 --nout 30 --nseg 200 --tag g3
+o4_rescue.py --eos SLy --M 1.4 --grid g4 --tag g4 --models admix:227,admix:1000,gal:1000,gal:30000
+o4_rescue.py --eos T2 --M 1.6 --grid g4 --tag g4 --models admix:227,admix:1000,gal:1000,gal:30000
+o4_route3.py --eos SLy --M 1.4 --bench new --nth 12 --nph 8 --npan 6 --nout 20 --nseg 160 --tag g2
+o4_route3.py --eos SLy --M 1.4 --bench new --nth 20 --nph 12 --npan 10 --nout 40 --nseg 260 --tag g4
+o4_route3.py --eos H4 --M 2.0 --bench new --nth 12 --nph 8 --npan 6 --nout 20 --nseg 160 --tag g2
+o4_route3.py --eos H4 --M 2.0 --bench new --nth 20 --nph 12 --npan 10 --nout 40 --nseg 260 --tag g4
+o4_route3.py --eos T1 --M 1.2 --bench new --nth 12 --nph 8 --npan 6 --nout 20 --nseg 160 --tag g2
+o4_route3.py --eos T1 --M 1.2 --bench new --nth 20 --nph 12 --npan 10 --nout 40 --nseg 260 --tag g4
+o4_route3.py --eos MPA1 --M 2.0 --bench new --nth 12 --nph 8 --npan 6 --nout 20 --nseg 160 --tag g2
+o4_route3.py --eos MPA1 --M 2.0 --bench new --nth 20 --nph 12 --npan 10 --nout 40 --nseg 260 --tag g4
+o4_route3.py --eos SLy --M 1.4 --bench new --nth 8 --nph 8 --npan 4 --nout 12 --nseg 120 --tag g1
+o4_route3.py --eos H4 --M 1.4 --bench new --nth 20 --nph 12 --npan 10 --nout 40 --nseg 260 --tag g4
+o4_route3.py --eos T2 --M 1.6 --bench new --nth 20 --nph 12 --npan 10 --nout 40 --nseg 260 --tag g4
+o4_route3.py --eos APR4 --M 1.4 --bench new --nth 20 --nph 12 --npan 10 --nout 40 --nseg 260 --tag g4
+o4_route3.py --eos H4 --M 1.2 --bench new --nth 20 --nph 12 --npan 10 --nout 40 --nseg 260 --tag g4
+o4_route3.py --eos H4 --M 1.4 --bench new --nth 12 --nph 8 --npan 6 --nout 20 --nseg 160 --tag g2
+o4_route3.py --eos T2 --M 1.6 --bench new --nth 12 --nph 8 --npan 6 --nout 20 --nseg 160 --tag g2

@@ -1,0 +1,6 @@
+--case MPA1:1.4:new --rstart 1e-4
+--case SLy:1.4:new --rstart 1e-4
+--case T2:1.2:new --rstart 1e-4
+--case H4:1.6:new --rstart 1e-4
+--case H4:1.6:new --rstart 1e-3
+--mine H4:1.6:new
