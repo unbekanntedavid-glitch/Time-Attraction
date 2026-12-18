@@ -1,0 +1,7 @@
+lambdify 4.1s
+/workspace/tal_omega4_coupled_independent_2026-12-16/code/eos_read2009.py:67: RuntimeWarning: divide by zero encountered in scalar power
+  drho_dH = hh/(Gm*K*rho**(Gm-2))
+max|linear source| = 0.000e+00, max|H| = 9.997e+06, ratio 0.00e+00
+physical problem: status 0 The algorithm converged to the desired accuracy. max|p0|,|p2|,|q2| = 0.000e+00 0.000e+00 0.000e+00
+test sources (status, max|field|): [(0, 0.7580767310139745), (0, 0.8648550413981938), (1, 124903.55235136703)]
+{"eos": "SLy", "M": "1.4", "set": "b1", "rresp": 200.0, "src_rel": 0.0, "max_lin": 0.0, "maxH": 9997092.446728824, "sol_max": [0.0, 0.0, 0.0], "status": 0, "test": [[0, 0.7580767310139745], [0, 0.8648550413981938], [1, 124903.55235136703]], "A_max": 0.7121455257148339, "secs": 509.3745777606964}

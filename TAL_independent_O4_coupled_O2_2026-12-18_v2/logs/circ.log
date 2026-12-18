@@ -1,0 +1,13 @@
+metric 0.1
+ut 0.1
+Du 0.4
+density 0.4
+saved 0.4 {(0, 4): True, (0, 2): True}
+(0, 2) linear-in-meridional coefficient at 3 angles: ['0.000e+00', '0.000e+00', '0.000e+00']
+(0, 2) linear-in-meridional coefficient at 3 angles: ['0.000e+00', '0.000e+00', '0.000e+00']
+(0, 2) linear-in-meridional coefficient at 3 angles: ['0.000e+00', '0.000e+00', '0.000e+00']
+(0, 2) quadratic part nonzero: False
+(0, 4) linear-in-meridional coefficient at 3 angles: ['0.000e+00', '0.000e+00', '0.000e+00']
+(0, 4) linear-in-meridional coefficient at 3 angles: ['0.000e+00', '0.000e+00', '0.000e+00']
+(0, 4) linear-in-meridional coefficient at 3 angles: ['0.000e+00', '0.000e+00', '0.000e+00']
+(0, 4) quadratic part nonzero: True
