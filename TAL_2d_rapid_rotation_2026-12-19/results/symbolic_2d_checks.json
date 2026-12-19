@@ -1,0 +1,13 @@
+{
+  "ae01_flat_reduction_exact": true,
+  "psi0_V1V2_decouples_from_V3P0": true,
+  "ae10_flat_reduction_exact": true,
+  "ae10_c14_curved_reduction_exact": true,
+  "psi90_opposite_parity_decouples_exact": true,
+  "omega0_isotropy_B0_zero_exact": true,
+  "n_fields_sector0": 2,
+  "n_fields_psi0": 2,
+  "n_fields_psi90": 4,
+  "approximation_level": "Exact non-perturbative in spin Omega (all orders in rotation, 2D stellar oblateness, frame-dragging, aether unit-norm nonlinearity u^0 = sqrt(1 + u^2), c4 acceleration nonlinearity, and TAL fluid-aether Lorentz-factor coupling gamma^2 - 1) on the exact 2D rotating GR background metric, in the small-coupling (c_i, x << 1) test-field regime; boost velocity w expanded to exact quadratic order O(w^2) as required by the definition of the preferred-frame anisotropy observable B(Omega) = L^(2)(0; Omega) - L^(2)(pi/2; Omega).",
+  "elapsed_s": 1728.3561894893646
+}

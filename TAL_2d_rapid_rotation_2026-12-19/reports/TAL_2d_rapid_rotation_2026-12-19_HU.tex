@@ -1,0 +1,141 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[magyar]{babel}
+\usepackage{lmodern}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,xcolor,hyperref,float}
+\hypersetup{colorlinks=true, linkcolor=blue!60!black, urlcolor=blue!60!black, citecolor=blue!60!black}
+
+\title{\textbf{Nem-perturbat\'iv 2D gyorsan forg\'o neutroncsillagok az Id\H{o}vonz\'as T\"orv\'eny\'eben (TAL):}\\[4pt]
+\large Egzakt csatolt skal\'ar--\'eter megold\'asok milliszekundumos pulz\'arfrekvenci\'akig \'es a kepleri hat\'ar k\"ozel\'eig}
+\author{Szabolcsi D\'avid}
+\date{2026.\ december 19.}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Egzakt k\'etdimenzi\'os (2D), tengelyszimmetrikus, forg\'asban nem-perturbat\'iv numerikus megold\'ot mutatunk be az Id\H{o}vonz\'as T\"orv\'enye (TAL) csatolt skal\'ar--Einstein-\'eter prefer\'alt-vonatkoztat\'asi-rendszer szektor\'ahoz, realisztikus nukle\'aris \'allapotegyenletekkel (SLy4, BSk24, DD2) le\'irt relativisztikus forg\'o neutroncsillag-h\'attere\-ken. Els\H{o} l\'ep\'esben kv\'azi-izotrop koordin\'at\'akban megoldjuk a relativisztikus 2D Komatsu--Eriguchi--Hachisu (KEH/CST) egyens\'ulyi egyenleteket, a $\zeta = \alpha + \nu$ metrikapotenci\'alra egzakt 2D Poisson Green-f\"uggv\'enyt alkalmazva; az 1D TOV/Hartle--Thorne referenci\'akkal val\'o egyez\'es $I_0$-ra $0{,}004\%$--$0{,}03\%$, $J_3$-ra $0{,}8\%$--$1{,}1\%$, a relativisztikus viri\'almarad\'ekok pedig $|\mathrm{GRV2}|,|\mathrm{GRV3}| \lesssim 10^{-4}$--$10^{-3}$. M\'asodik l\'ep\'esben az egzakt kovari\'ans TAL hat\'asb\'ol ortonorm\'alt ZAMO tetr\'adban levezetj\"uk a nemline\'aris tengelyszimmetrikus $(U,\chi_0)$ h\'atterszektort, valamint a k\'et sz\'etcsatol\'od\'o $O(w^2)$ boost-szektort: $\psi = 0$ (2 mez\H{o}: $V_1, V_2$) \'es $\psi = \pi/2$ (4 mez\H{o}: $W_1, W_2, W_3, P_1$), meg\H{o}rizve $\Omega$ \"osszes rendj\'et, a 2D lapults\'agot, a frame-dragging hat\'ast, az \'eter egys\'egnorma-nemlinearit\'as\'at \'es a TAL $\gamma^2 - 1$ csatol\'as\'at. Tenzorszorzat Gauss--Lobatto--Legendre spektr\'alelem-m\'odszerrel (mind g\"ombi, mind LORENE-t\'ipus\'u felsz\'inhez illesztett koordin\'at\'akban) ki\'ert\'ekelj\"uk a $B(\Omega) = L^{(2)}(0;\Omega) - L^{(2)}(\pi/2;\Omega)$ \'es $\hat{\alpha}_2(\Omega) = 4B(\Omega)/(J(\Omega)\Omega)$ megfigyelhet\H{o}ket $M = 1{,}4\,M_\odot$ mellett $50\,\mathrm{Hz}$-t\H{o}l $190\,\mathrm{Hz}$-en (PSR J1738+0333), $642\,\mathrm{Hz}$-en (PSR B1937+21) \'es $716\,\mathrm{Hz}$-en (PSR J1748-2446ad) \'at eg\'eszen $\sim 0{,}95\,f_K$-ig ($R_p/R_{\mathrm{eq}} = 0{,}72$--$0{,}75$). Mindh\'arom nukle\'aris EOS eset\'en \'alland\'o $M$ ment\'en $B(\Omega)$ szigor\'uan pozit\'iv \'es sima marad $\sim 0{,}95\,f_K$-ig, a centrifug\'alis t\'agul\'as pedig nagyr\'eszt kiejti mag\'at $B(\Omega)/\Omega^2$ \'es $I(\Omega)$ h\'anyados\'aban, \'igy $|\hat{\alpha}_2(\Omega)|$ $642$--$950\,\mathrm{Hz}$ k\"oz\"ott $+1{,}1\%$--$+2{,}2\%$-on bel\"ul marad az $O(\Omega^2)$ hat\'ar\'ert\'ekhez k\'epest: $642\,\mathrm{Hz}$-en $(9{,}65; 9{,}21; 8{,}99)\times 10^{-7}$, $716\,\mathrm{Hz}$-en $(9{,}67; 9{,}25; 9{,}01)\times 10^{-7}$ (SLy4, BSk24, DD2), ami $\sim 560$--$610$-szerese a Shao et al.\ (2013) $1{,}6\times 10^{-9}$ korl\'at\'anak. A $642\,\mathrm{Hz}$-es v\'eges forg\'as\'u admix vizsg\'alat $a/b \approx 220{,}1$ (SLy4), $227{,}3$ (BSk24) \'es $229{,}4$ (DD2) \'ert\'ekn\'el keresztezi az $1{,}6\times 10^{-9}$ k\"usz\"ob\"ot. Minden meg\'allap\'it\'as szigor\'uan a statikus orient\'aci\'oj\'u, kis csatol\'as\'u ($c_i, x \ll 1$) tesztmez\H{o}-keretre \'erv\'enyes; nem jelent \'altal\'anos fizikai TAL-kiz\'ar\'ast, nem \'all\'it frekvenciaf\"uggetlen $O(\Omega^4)$ \"osszeoml\'ast, \'es nem z\'arja le automatikusan a k\"ul\"on\'all\'o, nyitott $\ell=1$ csatolt dinamikai probl\'em\'at.
+\end{abstract}
+
+\section{Hat\'ok\"or, kovari\'ans hat\'as \'es frekvenciaf\"ugg\H{o} sk\'al\'az\'as}
+\label{sec:intro_hu}
+A kor\'abbi 1D Hartle--Thorne TAL-vizsg\'alatok (DOI-k: \texttt{10.5281/zenodo.25411391}, \texttt{10.5281/zenodo.25399912}, \texttt{10.5281/zenodo.25397166}, \texttt{10.5281/zenodo.25397294}, \texttt{10.5281/zenodo.23680546}) r\"ogz\'itett centr\'alis entalpia ($H_c$) ment\'en $O(\Omega^4)$ rendig fejtett\'ek ki a $B(\Omega)$ orient\'aci\'os anizotr\'opi\'at. Milliszekundumos pulz\'arokn\'al ($642\,\mathrm{Hz}$, $716\,\mathrm{Hz}$) k\"ozvetlen 2D nem-perturbat\'iv sz\'am\'it\'as sz\"uks\'eges annak eld\"ont\'es\'ehez, hogy a 2D lapults\'ag, a frame-dragging \'es a nemline\'aris csatol\'asok m\'odos\'itj\'ak vagy kiejtik-e $|\hat{\alpha}_2(\Omega)|$-t.
+
+A kiindul\'o egzakt kovari\'ans csatolt skal\'ar--\'eter hat\'as:
+\begin{equation}
+S = \int d^4x\,\sqrt{-g}\left[ -\frac{1}{16\pi} K^{ab}{}_{mn}\nabla_a u^m \nabla_b u^n - \frac{c_0 x}{8\pi} g^{ab}\partial_a\chi\,\partial_b\chi + x c_0 \chi \left((\varepsilon - 3 f_r P) + k_S(\varepsilon + P)(\gamma^2 - 1)\right) \right],
+\label{eq:action_hu}
+\end{equation}
+ahol $K^{ab}{}_{mn} = c_1 g^{ab}g_{mn} + c_2 \delta^a_m\delta^b_n + c_3 \delta^a_n\delta^b_m - c_4 u^a u^b g_{mn}$, $g_{ab}u^a u^b = -1$, $\gamma = -u\cdot u_m$, $x = 3{,}73965680325\times 10^{-6}$, a referencia \'eterparam\'eter-k\'eszlet \texttt{b1} $= (5\times 10^{-6}, 4\times 10^{-6}, -5\times 10^{-6}, -4{,}9995\times 10^{-6})$, a $c_{14} = 0$ pr\'obak\'eszlet pedig \texttt{c14\_0} $= (5\times 10^{-6}, 4\times 10^{-6}, -5\times 10^{-6}, -5\times 10^{-6})$. Tiszta TAL (\texttt{mode='tal'}) eset\'en $c_0 = 1, f_r = 0, k_S = 1$; az admix csal\'adban (\texttt{mode='admix'}, $a/b$ param\'eter) $c_0 = (1+a/b)/(1+2a/b)$, $f_r = (a/b)/(1+a/b)$, $k_S = 1/(1+a/b)$; tiszta Einstein-\'etern\'el (\texttt{mode='aether'}) $x = 0$.
+
+A prefer\'alt-rendszer megfigyelhet\H{o}k $B(\Omega) = L^{(2)}(\psi=0;\Omega) - L^{(2)}(\psi=\pi/2;\Omega)$ \'es $\hat{\alpha}_2(\Omega) = 4B(\Omega)/(J(\Omega)\Omega) = 4B(\Omega)/(I(\Omega)\Omega^2)$. A lass\'u forg\'as\'u 1D sorfejt\'esben $k_{4,B} = B_4/B_2$ \'es $k_4 = B_4/B_2 - J_3/I_0$ \emph{dimenzi\'os} mennyis\'egek ($\mathrm{km}^2$ egys\'egben, azaz $\Omega^{-2}$ dimenzi\'oj\'uak, ahol $\Omega = 2\pi f/c$ egys\'ege $\mathrm{km}^{-1}$). A fizikailag \'ertelmezhet\H{o} perturbat\'iv h\'anyadosok a \emph{dimenzi\'otlan, frekvenciaf\"ugg\H{o}} $|B_4\Omega^4|/|B_2\Omega^2| = |k_{4,B}|\Omega^2$ \'es $|k_4|\Omega^2$ ar\'anyok, egys\'egnyi \'atbillen\'esi frekvenci\'ajuk $f_{\mathrm{break},B} = c/(2\pi\sqrt{|k_{4,B}|})$. Az \ref{tab:freqscale_hu}.~t\'abl\'azat mutatja, hogy $1{,}4\,M_\odot$ mellett $f_{\mathrm{break},B} = 1601{,}5\,\mathrm{Hz}$ (SLy4), $1376{,}0\,\mathrm{Hz}$ (BSk24) \'es $1269{,}6\,\mathrm{Hz}$ (DD2), teh\'at minden esetben j\'oval a kepleri t\"omegveszt\'esi hat\'ar ($f_K$) felett van ($f_{\mathrm{break},B}/f_K = 1{,}52$--$1{,}62$). $642\,\mathrm{Hz}$-en \'es $716\,\mathrm{Hz}$-en $|B_4\Omega^4|/|B_2\Omega^2|$ csup\'an $0{,}16$--$0{,}32$, $|k_4|\Omega^2$ pedig $0{,}034$--$0{,}071$: m\'ers\'ekelt $O(\Omega^4)$ korrekci\'o, nem pedig sorfejt\'esi \"osszeoml\'as.
+
+\begin{table}[H]
+\centering
+\caption{Dimenzi\'os 1D r\"ogz\'itett-$H_c$ egy\"utthat\'ok ($k_{4,B}, k_4$ [$\mathrm{km}^2$]) \'es dimenzi\'otlan, frekvenciaf\"ugg\H{o} $|B_4\Omega^4|/|B_2\Omega^2|$ \'es $|k_4|\Omega^2$ ar\'anyok konkr\'et frekvenci\'akon $M = 1{,}4\,M_\odot$ mellett (\texttt{b1}, tiszta TAL).}
+\label{tab:freqscale_hu}
+\small
+\begin{tabular}{lccccccc}
+\toprule
+EOS & $k_{4,B}$ [$\mathrm{km}^2$] & $k_4$ [$\mathrm{km}^2$] & $f_{\mathrm{break},B}$ [Hz] & $f_K$ [Hz] & $|B_4\Omega^4/B_2\Omega^2|$ (190 / 642 / 716 / $f_K$) & $|k_4\Omega^2|$ (642 / 716 / $f_K$) \\
+\midrule
+SLy4  & 887{,}65  & 189{,}34 & 1601{,}5 & 986 & 0{,}0141 / 0{,}1607 / 0{,}1999 / 0{,}3791 & 0{,}0343 / 0{,}0426 / 0{,}0809 \\
+BSk24 & 1202{,}43 & 259{,}60 & 1376{,}0 & 875 & 0{,}0191 / 0{,}2177 / 0{,}2708 / 0{,}4044 & 0{,}0470 / 0{,}0585 / 0{,}0873 \\
+DD2   & 1412{,}31 & 316{,}35 & 1269{,}6 & 835 & 0{,}0224 / 0{,}2557 / 0{,}3180 / 0{,}4325 & 0{,}0573 / 0{,}0712 / 0{,}0969 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Numerikus m\'odszertan \'es f\"uggetlen ellen\H{o}rz\'esek}
+\label{sec:method_hu}
+\textbf{1.\ szakasz (2D relativisztikus forg\'o h\'atterek).} A stacion\'arius, tengelyszimmetrikus Einstein--Euler-egyenleteket kv\'azi-izotrop $(s = r/(r+r_e), \mu = \cos\theta)$ koordin\'at\'akban a KEH/CST \"onkonzisztens mez\H{o} m\'odszerrel (\texttt{code/rotstar\_2d.py}) oldjuk meg, szigor\'uan bels\H{o} multip\'olus Green-f\"uggv\'enyekkel ($\rho, B=e^\gamma, \omega$) \'es egzakt 2D Poisson Green-f\"uggv\'ennyel $\zeta = \alpha + \nu$-re ($\max|\alpha - \beta| = 5{,}0\times 10^{-16}$ $\Omega = 0$-n\'al). $N_s = 201, N_\mu = 25, N_\ell = 14$ r\'acson el\H{o}\'all\'itjuk az \'alland\'o $M = 1{,}4\,M_\odot$ \'es az \'alland\'o bariont\"omeg\H{u} ($M_0$) sorozatokat SLy4, BSk24 \'es DD2 EOS-okra $\sim 0{,}95\,f_K$-ig (\ref{fig:bg_hu}.~\'abra).
+
+\textbf{2A.\ szakasz (Egzakt ZAMO szimbolikus levezet\'es).} A \texttt{code/derive\_2d\_tal\_aether.py} szkript az \eqref{eq:action_hu} hat\'ast a 2D forg\'o metrika ortonorm\'alt ZAMO tetr\'adj\'aban fejti ki $\Omega$ minden rendj\'eben, a boost-sebess\'eget pedig egzakt $O(w^2)$ rendig. Mind az \"ot szimbolikus ellen\H{o}rz\'es (\texttt{results/symbolic\_2d\_checks.json}) pontos algebrai null\'aval z\'arult: (i) s\'ikt\'erbeli 0.\ szektor redukci\'o, (ii) $(V_1, V_2)$ \'es $(V_3, P_0)$ egzakt parit\'asos sz\'etcsatol\'od\'asa $\psi = 0$-n\'al, (iii) s\'ik- \'es g\"orb\"ult statikus $(c_1,c_2,c_3,c_4)$ redukci\'o $\psi = 0$-n\'al, (iv) ellent\'etes parit\'as\'u sz\'etcsatol\'od\'as $\psi = \pi/2$-n\'el (4 mez\H{o}: $W_1, W_2, W_3, P_1$), valamint (v) egzakt $\Omega = 0$ izotr\'opia $B(0) = 0$.
+
+\textbf{2B.\ szakasz (2D spektr\'alelem-megold\'o).} A \texttt{code/tal\_aether\_2d\_solve.py} modul tenzorszorzat Gauss--Lobatto--Legendre radi\'alis h\'al\'on ($r \in [2\times 10^{-3} r_e, 10^3 r_e]$) \'es pozit\'iv f\'eltartom\'any\'u Gauss--Legendre sz\"ogcsom\'opontokon ($N_\theta = 10$) diszkretiz\'alja a vari\'aci\'os hat\'ast, parit\'asillesztett Legendre deriv\'al\'om\'atrixokkal. A 0.\ szektor $(U, \chi_0)$ egzakt Newton--Raphson iter\'aci\'oval (marad\'ek $< 10^{-15}$), a $\psi = 0$ \'es $\psi = \pi/2$ line\'aris szektorok ritka LU-felbont\'assal old\'odnak meg. Mind g\"ombi ($r = \xi r_e$), mind LORENE-t\'ipus\'u $C^2$ felsz\'inhez illesztett ($r = \xi R_s(\theta)$ a $\xi \le 1$ bels\H{o} tartom\'anyban) koordin\'at\'ak rendelkez\'esre \'allnak f\"uggetlen keresztellen\H{o}rz\'eshez.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\textwidth]{../figures/fig1_rotstar_2d.pdf}
+\caption{2D relativisztikus forg\'o neutroncsillag-h\'atterek $M = 1{,}4\,M_\odot$ mellett (SLy4, BSk24, DD2): (a) $R_p/R_{\mathrm{eq}}(f)$ tengelyar\'any, (b) $I(f)$ tehetetlens\'egi nyomat\'ek \'alland\'o $M$ \'es \'alland\'o $M_0$ sorozatokon, (c) $|\mathrm{GRV2}|$ \'es $|\mathrm{GRV3}|$ relativisztikus viri\'almarad\'ekok.}
+\label{fig:bg_hu}
+\end{figure}
+
+\section{Nem-perturbat\'iv 2D eredm\'enyek}
+\label{sec:results_hu}
+A \ref{tab:main_hu}.~t\'abl\'azat \'es a \ref{fig:bench_hu}--\ref{fig:spin_hu}.~\'abr\'ak foglalj\'ak \"ossze az egzakt 2D nem-perturbat\'iv eredm\'enyeket.
+
+\begin{enumerate}
+\item \textbf{Alacsony forg\'as\'u 1D--2D egyez\'es:} R\"ogz\'itett $H_c$ mellett ($r_{\mathrm{ratio}} = 0{,}999$, $f \approx 55$--$65\,\mathrm{Hz}$) a 2D $B/\Omega^2$ \'ert\'ek $-0{,}35\%$ (SLy4), $+2{,}20\%$ (BSk24) \'es $+2{,}16\%$ (DD2) elt\'er\'essel egyezik az 1D $B_2$-vel, m\'ig $I_0$ elt\'er\'ese $0{,}004\%$--$0{,}03\%$.
+\item \textbf{$B(\Omega)/\Omega^2$ sima nem-perturbat\'iv n\"oveked\'ese:} $f \ge 300\,\mathrm{Hz}$ tartom\'anyban mindh\'arom EOS eset\'en (SLy4-n\'el minden $f > 0$-ra) $B(\Omega)/\Omega^2$ monoton n\H{o} $\sim 0{,}95\,f_K$-ig ($R_p/R_{\mathrm{eq}} = 0{,}72$--$0{,}75$), el\H{o}jelv\'alt\'as \'es kiolt\'od\'as n\'elk\"ul (\ref{fig:bench_hu}a). Mivel az \'alland\'o $M$ sorozaton a centr\'alis s\H{u}r\H{u}s\'eg cs\"okken a forg\'assal (szemben a r\"ogz\'itett $H_c$-j\'u 1D sorozattal, ahol $M$ n\H{o}), a 2D $B(\Omega)/\Omega^2$ m\'ers\'ekeltebben emelkedik az 1D $O(\Omega^4)$ g\"orb\'en\'el.
+\item \textbf{Centrifug\'alis kiejt\H{o}d\'es $|\hat{\alpha}_2(\Omega)|$-ben:} Mivel $B(\Omega)/\Omega^2$ \'es $I(\Omega)$ k\"ozel azonos ar\'anyban n\H{o} a centrifug\'alis lapul\'assal, h\'anyadosuk ($\hat{\alpha}_2 = 4B/(I\Omega^2)$) szembet\H{u}n\H{o}en lapos marad (\ref{fig:spin_hu}a). $642$--$950\,\mathrm{Hz}$ k\"oz\"ott $|\hat{\alpha}_2(\Omega)|$ mind\"ossze $+1{,}1\%$--$+2{,}2\%$-kal haladja meg az 1D $O(\Omega^2)$ alapszintet, \'es $-2{,}2\%$--$-6{,}6\%$-kal marad a r\"ogz\'itett-$H_c$ $O(\Omega^4)$ g\"orbe alatt. $f \ge 642\,\mathrm{Hz}$-t\H{o}l mindh\'arom EOS-on monoton n\H{o} (SLy4 \'es DD2 eset\'en m\'ar $f \ge 300\,\mathrm{Hz}$-t\H{o}l; $300\,\mathrm{Hz}$ alatt BSk24 \'es DD2 mutat $\sim 1$--$2\%$ kisk\"ul\"onbs\'egi numerikus ingadoz\'ast).
+\item \textbf{\'Alland\'o $M_0$ vs.\ \'alland\'o $M$ sorozat:} A bariont\"omeg r\"ogz\'it\'ese csup\'an $+0{,}42\%$--$+0{,}58\%$-kal ($642\,\mathrm{Hz}$) \'es $+0{,}56\%$--$+0{,}78\%$-kal ($716\,\mathrm{Hz}$) tolja felfel\'e $|\hat{\alpha}_2|$-t ($M$ \'ert\'eke $1{,}411$--$1{,}417\,M_\odot$-ra n\H{o}).
+\item \textbf{Tiszta TAL vs.\ tiszta Einstein-\'eter:} $642$--$716\,\mathrm{Hz}$-en a tiszta TAL (\texttt{b1}) $|\hat{\alpha}_2| \in [8{,}99; 9{,}67]\times 10^{-7}$ \'ert\'eket ad ($562$--$604$-szerese a Shao et al.\ 2013 $1{,}6\times 10^{-9}$ korl\'at\'anak), m\'ig a tiszta Einstein-\'eter ($x = 0$, \texttt{b1}) csup\'an $(1{,}7$--$2{,}1)\times 10^{-10}$, mintegy $5000$-szer kisebb (\ref{fig:spin_hu}b). A $c_{14} = 0$ pr\'oba SLy4 $642\,\mathrm{Hz}$-en a tiszta \'etert $8{,}62\times 10^{-12}$-re nyomja le, m\'ig a tiszta TAL $9{,}65\times 10^{-7}$ marad ($+0{,}05\%$ elt\'er\'es), igazolva a skal\'arvez\'erelt eredetet.
+\end{enumerate}
+
+\begin{table}[H]
+\centering
+\caption{Egzakt 2D nem-perturbat\'iv megfigyelhet\H{o}k \'alland\'o $M = 1{,}4\,M_\odot$ sorozatokon (tiszta TAL, \texttt{b1}) kulcs pulz\'arfrekvenci\'akon \'es $\sim 0{,}95\,f_K$ k\"ozel\'eben, \"osszevetve az 1D $O(\Omega^2)$, 1D $O(\Omega^4)$, \'alland\'o $M_0$ \'es a Shao et al.\ (2013) $1{,}6\times 10^{-9}$ korl\'attal.}
+\label{tab:main_hu}
+\scriptsize
+\begin{tabular}{llcccccccc}
+\toprule
+EOS & $f$ [Hz] & $R_p/R_{\mathrm{eq}}$ & $I$ [$\mathrm{km}^3$] & $B/\Omega^2$ [$10^{-5}$] & $|\hat{\alpha}_2|$ (2D, $M$) & vs $O(\Omega^2)$ & vs $O(\Omega^4)$ & $|\hat{\alpha}_2|/1{,}6\text{e-}9$ & $|\hat{\alpha}_2|$ (\'all.\ $M_0$) \\
+\midrule
+SLy4  & 190 & 0{,}9924 & 102{,}01 & 2{,}4180 & $9{,}481\times 10^{-7}$ & $-0{,}59\%$ & $-0{,}89\%$ & 592{,}6 & $9{,}483\times 10^{-7}$ \\
+SLy4  & 642 & 0{,}9046 & 109{,}55 & 2{,}6422 & $9{,}647\times 10^{-7}$ & $+1{,}16\%$ & $-2{,}20\%$ & 602{,}9 & $9{,}688\times 10^{-7}$ \\
+SLy4  & 716 & 0{,}8775 & 112{,}13 & 2{,}7093 & $9{,}665\times 10^{-7}$ & $+1{,}34\%$ & $-2{,}80\%$ & 604{,}1 & $9{,}719\times 10^{-7}$ \\
+SLy4  & 950 & 0{,}7367 & 126{,}93 & 3{,}0940 & $9{,}750\times 10^{-7}$ & $+2{,}24\%$ & $-4{,}90\%$ & 609{,}4 & --- \\
+\midrule
+BSk24 & 190 & 0{,}9901 & 118{,}24 & 2{,}6300 & $8{,}897\times 10^{-7}$ & $-2{,}40\%$ & $-2{,}80\%$ & 556{,}1 & $8{,}902\times 10^{-7}$ \\
+BSk24 & 642 & 0{,}8735 & 129{,}55 & 2{,}9840 & $9{,}214\times 10^{-7}$ & $+1{,}08\%$ & $-3{,}46\%$ & 575{,}8 & $9{,}261\times 10^{-7}$ \\
+BSk24 & 716 & 0{,}8363 & 133{,}63 & 3{,}0911 & $9{,}253\times 10^{-7}$ & $+1{,}50\%$ & $-4{,}10\%$ & 578{,}3 & $9{,}312\times 10^{-7}$ \\
+BSk24 & 840 & 0{,}7481 & 144{,}01 & 3{,}3542 & $9{,}317\times 10^{-7}$ & $+2{,}21\%$ & $-5{,}40\%$ & 582{,}3 & --- \\
+\midrule
+DD2   & 190 & 0{,}9886 & 127{,}51 & 2{,}8343 & $8{,}891\times 10^{-7}$ & $+0{,}20\%$ & $-0{,}30\%$ & 555{,}7 & $8{,}895\times 10^{-7}$ \\
+DD2   & 642 & 0{,}8511 & 141{,}71 & 3{,}1851 & $8{,}991\times 10^{-7}$ & $+1{,}32\%$ & $-4{,}16\%$ & 561{,}9 & $9{,}043\times 10^{-7}$ \\
+DD2   & 716 & 0{,}8049 & 147{,}17 & 3{,}3162 & $9{,}013\times 10^{-7}$ & $+1{,}58\%$ & $-5{,}18\%$ & 563{,}3 & $9{,}083\times 10^{-7}$ \\
+DD2   & 810 & 0{,}7204 & 157{,}60 & 3{,}5635 & $9{,}045\times 10^{-7}$ & $+1{,}93\%$ & $-6{,}59\%$ & 565{,}3 & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\textwidth]{../figures/fig2_1d_2d_benchmark.pdf}
+\caption{(a) Egzakt 2D \'alland\'o-$M$ $B(\Omega)/\Omega^2$ az 1D $O(\Omega^2)$ \'es r\"ogz\'itett-$H_c$ $O(\Omega^4)$ sorfejt\'esekhez viszony\'itva. (b) Dimenzi\'otlan, frekvenciaf\"ugg\H{o} $|B_4\Omega^4/B_2\Omega^2|$ \'es $|k_4\Omega^2|$ ar\'anyok; a csillagok jel\"olik az $f_{\mathrm{break},B} > f_K$ pontokat.}
+\label{fig:bench_hu}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\textwidth]{../figures/fig3_nonperturbative_spin.pdf}
+\caption{(a) $|\hat{\alpha}_2(\Omega)|$ line\'aris nagy\'it\'asa, amely a centrifug\'alis kiejt\H{o}d\'est mutatja \'alland\'o $M$ \'es \'alland\'o $M_0$ 2D sorozatokon $\sim 0{,}95\,f_K$-ig. (b) Logaritmikus \"osszevet\'es a tiszta TAL (\texttt{b1}), a tiszta Einstein-\'eter ($x=0$) \'es a Shao et al.\ (2013) $1{,}6\times 10^{-9}$ korl\'at k\"oz\"ott.}
+\label{fig:spin_hu}
+\end{figure}
+
+\section{642 Hz-es admix vizsg\'alat \'es numerikus valid\'aci\'o}
+\label{sec:admix_hu}
+Az $a/b \in [0, 10^4]$ kevered\'esi param\'eter $642\,\mathrm{Hz}$-es ($1{,}4\,M_\odot$, \texttt{b1}) 2D v\'egigp\'aszt\'az\'asa azt mutatja, hogy $|\hat{\alpha}_2(642\,\mathrm{Hz}; a/b)|$ sim\'an cs\"okken, \'es $a/b_\times \approx 220{,}1$ (SLy4), $227{,}3$ (BSk24) \'es $229{,}4$ (DD2) \'ert\'ekn\'el l\'epi \'at a Shao et al.\ (2013) $1{,}6\times 10^{-9}$ hat\'art, majd $a/b = 10^4$-n\'el a tiszta \'eter $\sim 1{,}7\times 10^{-10}$ szintj\'en tel\'it\H{o}dik (\ref{fig:admix_hu}a).
+
+Minden f\"uggetlen valid\'aci\'os pr\'oba sikeres (\ref{fig:admix_hu}b, \texttt{results/tal\_2d\_validation.json}):
+\begin{itemize}
+\item \textbf{Egzakt $f=0$ izotr\'opia:} $|B(0)| = 6{,}39\times 10^{-18}$ (SLy4), $3{,}28\times 10^{-17}$ (BSk24) \'es $1{,}14\times 10^{-16}$ (DD2).
+\item \textbf{F\"uggetlen koordin\'atarendszer-keresztellen\H{o}rz\'es:} A g\"ombi \'es a LORENE-t\'ipus\'u felsz\'inhez illesztett megold\'asok $|\hat{\alpha}_2|$-re $0{,}065\%$ (SLy4, 642 Hz), $0{,}013\%$ (SLy4, 716 Hz), $0{,}102\%$ (BSk24, 642 Hz), $0{,}084\%$ (BSk24, 716 Hz), $0{,}028\%$ (DD2, 642 Hz) \'es $0{,}0015\%$ (DD2, 716 Hz) pontoss\'aggal egyeznek.
+\item \textbf{H\'al\'o- \'es h\'att\'err\'acs-konvergencia (SLy4, 642 Hz):} A 2D spektr\'alelem-h\'al\'o finom\'it\'asa $(20,12,p=5,N_\theta=10)$-r\H{o}l $(26,14,p=6,N_\theta=12)$-re $0{,}067\%$-kal mozd\'itja $|\hat{\alpha}_2|$-t ($9{,}647\times 10^{-7} \to 9{,}641\times 10^{-7}$); a KEH h\'att\'err\'acs $N_s = 161 \to 201 \to 241$ v\'altoztat\'asa $0{,}14\%$-on bel\"ul tartja az eredm\'enyt.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\textwidth]{../figures/fig4_admix_and_validation.pdf}
+\caption{(a) V\'eges forg\'as\'u admix vizsg\'alat $642\,\mathrm{Hz}$-en ($a/b_\times \approx 220$--$229$ \'atbillen\'essel). (b) A 2D megold\'o valid\'aci\'os marad\'ekainak \'es konvergenciatesztjeinek \"osszes\'it\'ese.}
+\label{fig:admix_hu}
+\end{figure}
+
+\section{Felt\'eteles k\"ovetkeztet\'esek \'es nyitott k\'erd\'esek}
+A statikus orient\'aci\'oj\'u, kis csatol\'as\'u ($c_i, x \ll 1$) tesztmez\H{o}-keretben az egzakt 2D nem-perturbat\'iv forg\'as \emph{nem} t\"orli el, nem ford\'itja meg \'es nem teszi instabill\'a a $|\hat{\alpha}_2(\Omega)|$ megfigyelhet\H{o}t $\sim 0{,}95\,f_K$-ig SLy4, BSk24 \'es DD2 EOS-okon. A tiszta TAL (\texttt{b1}) $642$--$950\,\mathrm{Hz}$ k\"oz\"ott $(8{,}99$--$9{,}75)\times 10^{-7}$ s\'avban marad, m\'ig az $a/b \gtrsim 230$ admix modellek $642\,\mathrm{Hz}$-en az $1{,}6\times 10^{-9}$ hat\'ar al\'a ker\"ulnek. Eredm\'enyeink szigor\'uan erre a tesztmez\H{o}-szektorra felt\'etelesek; nem jelentenek \'altal\'anos fizikai TAL-kiz\'ar\'ast, nem \'all\'itanak frekvenciaf\"uggetlen $\Omega^4$-es \"osszeoml\'ast, \'es nyitva hagyj\'ak a k\"ul\"on\'all\'o $\ell = 1$ csatolt dinamikai k\'erd\'est.
+
+\medskip\noindent\textbf{Licenc:} Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0).
+\end{document}

@@ -1,0 +1,144 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,xcolor,hyperref,float}
+\hypersetup{colorlinks=true, linkcolor=blue!60!black, urlcolor=blue!60!black, citecolor=blue!60!black}
+
+\title{\textbf{Non-Perturbative 2D Rapidly Rotating Neutron Stars in Time Attraction Law (TAL):}\\[4pt]
+\large Exact Coupled Scalar--Aether Solutions up to Millisecond-Pulsar Frequencies and Near Keplerian Breakup}
+\author{D\'avid Szabolcsi}
+\date{December 19, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present an exact two-dimensional (2D), axisymmetric, non-perturbative-in-spin solver for the coupled scalar--Einstein-aether preferred-frame sector of Time Attraction Law (TAL) on relativistic rotating neutron-star backgrounds with realistic nuclear equations of state (SLy4, BSk24, DD2). First, we solve the relativistic 2D Komatsu--Eriguchi--Hachisu (KEH/CST) equilibrium equations in quasi-isotropic coordinates with an exact 2D Poisson Green's function for the metric potential $\zeta = \alpha + \nu$, validating stellar structure against 1D TOV/Hartle--Thorne baselines ($I_0$ within $0.004\%$--$0.03\%$, $J_3$ within $0.8\%$--$1.1\%$, relativistic virial residuals $|\mathrm{GRV2}|,|\mathrm{GRV3}| \lesssim 10^{-4}$--$10^{-3}$). Second, we derive from the exact covariant TAL action in an orthonormal ZAMO tetrad the nonlinear axisymmetric background sector $(U,\chi_0)$ and the two decoupled $O(w^2)$ preferred-frame boost sectors, $\psi = 0$ (2 fields: $V_1, V_2$) and $\psi = \pi/2$ (4 fields: $W_1, W_2, W_3, P_1$), retaining all orders in spin $\Omega$, 2D oblateness, frame-dragging, unit-norm aether nonlinearity, and the TAL fluid--aether coupling $\gamma^2 - 1$. Using a tensor-product Gauss--Lobatto--Legendre spectral-element discretization (both spherical and LORENE-style surface-fitted coordinates), we evaluate $B(\Omega) = L^{(2)}(0;\Omega) - L^{(2)}(\pi/2;\Omega)$ and $\hat{\alpha}_2(\Omega) = 4B(\Omega)/(J(\Omega)\Omega)$ at $M = 1.4\,M_\odot$ from $50\,\mathrm{Hz}$ through $190\,\mathrm{Hz}$ (PSR J1738+0333), $642\,\mathrm{Hz}$ (PSR B1937+21), $716\,\mathrm{Hz}$ (PSR J1748-2446ad), and up to $\sim 0.95\,f_K$ ($R_p/R_{\mathrm{eq}} = 0.72$--$0.75$). Across all three nuclear EOSs on constant-$M$ sequences, $B(\Omega)$ remains strictly positive and smooth up to $\sim 0.95\,f_K$, and centrifugal expansion largely cancels between $B(\Omega)/\Omega^2$ and $I(\Omega)$, keeping $|\hat{\alpha}_2(\Omega)|$ within $+1.1\%$--$+2.2\%$ of its $O(\Omega^2)$ limit at $642$--$950\,\mathrm{Hz}$: $(9.65, 9.21, 8.99)\times 10^{-7}$ at $642\,\mathrm{Hz}$ and $(9.67, 9.25, 9.01)\times 10^{-7}$ at $716\,\mathrm{Hz}$ for (SLy4, BSk24, DD2), roughly $560$--$610\times$ above the Shao et al.\ (2013) bound $1.6\times 10^{-9}$. A finite-spin admixture scan at $642\,\mathrm{Hz}$ crosses $1.6\times 10^{-9}$ at $a/b \approx 220.1$ (SLy4), $227.3$ (BSk24), and $229.4$ (DD2). All conclusions are strictly conditional on the static-orientation, small-coupling ($c_i, x \ll 1$) test-field regime; they do not establish a general physical exclusion of TAL, do not claim a frequency-independent $O(\Omega^4)$ breakdown, and do not resolve the separate open coupled $\ell=1$ dynamical problem.
+\end{abstract}
+
+\section{Scope, Action, and Perturbative Frequency Scaling}
+\label{sec:intro}
+Prior 1D Hartle--Thorne studies of TAL preferred-frame observables (DOIs \texttt{10.5281/zenodo.25411391}, \texttt{10.5281/zenodo.25399912}, \texttt{10.5281/zenodo.25397166}, \texttt{10.5281/zenodo.25397294}, \texttt{10.5281/zenodo.23680546}) expanded the boost-orientation anisotropy $B(\Omega)$ through $O(\Omega^4)$ along fixed central enthalpy ($H_c$) sequences. At millisecond-pulsar spin frequencies ($f = 642\,\mathrm{Hz}$ for PSR B1937+21; $f = 716\,\mathrm{Hz}$ for PSR J1748-2446ad), a perturbative series requires direct non-perturbative 2D verification to determine whether 2D oblateness, frame-dragging, and nonlinear aether--fluid couplings modify or cancel $|\hat{\alpha}_2(\Omega)|$.
+
+We work from the exact covariant coupled scalar--aether matter-sector action:
+\begin{equation}
+S = \int d^4x\,\sqrt{-g}\left[ -\frac{1}{16\pi} K^{ab}{}_{mn}\nabla_a u^m \nabla_b u^n - \frac{c_0 x}{8\pi} g^{ab}\partial_a\chi\,\partial_b\chi + x c_0 \chi \left((\varepsilon - 3 f_r P) + k_S(\varepsilon + P)(\gamma^2 - 1)\right) \right],
+\label{eq:action}
+\end{equation}
+with $K^{ab}{}_{mn} = c_1 g^{ab}g_{mn} + c_2 \delta^a_m\delta^b_n + c_3 \delta^a_n\delta^b_m - c_4 u^a u^b g_{mn}$, $g_{ab}u^a u^b = -1$, $\gamma = -u\cdot u_m$, $x = 3.73965680325\times 10^{-6}$, benchmark aether set \texttt{b1} $= (5\times 10^{-6}, 4\times 10^{-6}, -5\times 10^{-6}, -4.9995\times 10^{-6})$, and null-$c_{14}$ set \texttt{c14\_0} $= (5\times 10^{-6}, 4\times 10^{-6}, -5\times 10^{-6}, -5\times 10^{-6})$. Pure TAL (\texttt{mode='tal'}) has $c_0 = 1$, $f_r = 0$, $k_S = 1$; the admixture family (\texttt{mode='admix'}, parameter $a/b$) has $c_0 = (1+a/b)/(1+2a/b)$, $f_r = (a/b)/(1+a/b)$, $k_S = 1/(1+a/b)$; pure Einstein-aether (\texttt{mode='aether'}) sets $x = 0$.
+
+The preferred-frame observables are $B(\Omega) = L^{(2)}(\psi=0;\Omega) - L^{(2)}(\psi=\pi/2;\Omega)$ and
+\begin{equation}
+\hat{\alpha}_2(\Omega) = \frac{4 B(\Omega)}{J(\Omega)\,\Omega} = \frac{4 B(\Omega)}{I(\Omega)\,\Omega^2}.
+\end{equation}
+In the 1D slow-rotation expansion, $B(\Omega) = B_2\Omega^2 + B_4\Omega^4 + O(\Omega^6)$ and $\hat{\alpha}_2(\Omega) = \hat{\alpha}_{2,(2)}(1 + k_4 \Omega^2 + O(\Omega^4))$, where $k_{4,B} = B_4/B_2$ and $k_4 = B_4/B_2 - J_3/I_0$ are \emph{dimensional} quantities with units of $\mathrm{km}^2$ (inverse squared geometric angular velocity $\Omega^{-2}$, where $\Omega = 2\pi f / c$ in $\mathrm{km}^{-1}$). The physically meaningful perturbative control parameters are the \emph{dimensionless, frequency-dependent} ratios $|B_4\Omega^4|/|B_2\Omega^2| = |k_{4,B}|\Omega^2$ and $|k_4|\Omega^2$, with formal unity-crossing frequency $f_{\mathrm{break},B} = c/(2\pi\sqrt{|k_{4,B}|})$. As Table~\ref{tab:freqscale} shows, at $1.4\,M_\odot$ we have $f_{\mathrm{break},B} = 1601.5\,\mathrm{Hz}$ (SLy4), $1376.0\,\mathrm{Hz}$ (BSk24), and $1269.6\,\mathrm{Hz}$ (DD2)---in every case well above the Keplerian mass-shedding frequency $f_K$ ($f_{\mathrm{break},B}/f_K = 1.52$--$1.62$). At $642\,\mathrm{Hz}$ and $716\,\mathrm{Hz}$, $|B_4\Omega^4|/|B_2\Omega^2|$ is $0.16$--$0.32$ and $|k_4|\Omega^2$ is $0.034$--$0.071$: a moderate $O(\Omega^4)$ correction, not a perturbative breakdown.
+
+\begin{table}[H]
+\centering
+\caption{Dimensional 1D fixed-$H_c$ coefficients ($k_{4,B}, k_4$ in $\mathrm{km}^2$) and dimensionless frequency-dependent ratios $|B_4\Omega^4|/|B_2\Omega^2|$ and $|k_4|\Omega^2$ at concrete spin frequencies for $M = 1.4\,M_\odot$ (\texttt{b1}, pure TAL).}
+\label{tab:freqscale}
+\small
+\begin{tabular}{lccccccc}
+\toprule
+EOS & $k_{4,B}$ [$\mathrm{km}^2$] & $k_4$ [$\mathrm{km}^2$] & $f_{\mathrm{break},B}$ [Hz] & $f_K$ [Hz] & $|B_4\Omega^4/B_2\Omega^2|$ (190 / 642 / 716 / $f_K$) & $|k_4\Omega^2|$ (642 / 716 / $f_K$) \\
+\midrule
+SLy4  & 887.65  & 189.34 & 1601.5 & 986 & 0.0141 / 0.1607 / 0.1999 / 0.3791 & 0.0343 / 0.0426 / 0.0809 \\
+BSk24 & 1202.43 & 259.60 & 1376.0 & 875 & 0.0191 / 0.2177 / 0.2708 / 0.4044 & 0.0470 / 0.0585 / 0.0873 \\
+DD2   & 1412.31 & 316.35 & 1269.6 & 835 & 0.0224 / 0.2557 / 0.3180 / 0.4325 & 0.0573 / 0.0712 / 0.0969 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Numerical Methodology and Independent Verification}
+\label{sec:method}
+\textbf{Stage 1 (2D Relativistic Rotating Backgrounds).} We solve the stationary, axisymmetric Einstein--Euler equations in quasi-isotropic coordinates $(s = r/(r+r_e), \mu = \cos\theta)$ via the KEH/CST self-consistent field method (\texttt{code/rotstar\_2d.py}) with strictly interior multipole Green's functions for $\rho, B = e^\gamma, \omega$ and an exact 2D Poisson Green's function for $\zeta = \alpha + \nu$ (yielding $\max|\alpha - \beta| = 5.0\times 10^{-16}$ at $\Omega = 0$). Using $N_s = 201$, $N_\mu = 25$, $N_\ell = 14$, we construct both constant-$M = 1.4\,M_\odot$ and constant-baryon-mass $M_0$ sequences for SLy4, BSk24, and DD2 up to $\sim 0.95\,f_K$ (Fig.~\ref{fig:bg}).
+
+\textbf{Stage 2A (Exact ZAMO Symbolic Derivation).} In \texttt{code/derive\_2d\_tal\_aether.py}, we express the covariant action~\eqref{eq:action} in the orthonormal ZAMO tetrad of the 2D rotating metric to all orders in $\Omega$ and expand the boost velocity $w$ to exact quadratic order $O(w^2)$. All five symbolic reduction and decoupling checks pass with exact algebraic zero difference (\texttt{results/symbolic\_2d\_checks.json}): (i) flat-space Sector 0 reduction, (ii) exact parity decoupling of $(V_1, V_2)$ from $(V_3, P_0)$ in the $\psi = 0$ sector, (iii) flat-space and curved static $(c_1,c_2,c_3,c_4)$ reduction for $\psi = 0$, (iv) exact opposite-parity decoupling leaving 4 fields $(W_1, W_2, W_3, P_1)$ for $\psi = \pi/2$, and (v) exact $\Omega = 0$ isotropy $B(0) = 0$.
+
+\textbf{Stage 2B (2D Spectral-Element Solver).} In \texttt{code/tal\_aether\_2d\_solve.py}, we discretize the variational action on a tensor-product Gauss--Lobatto--Legendre radial mesh ($r \in [2\times 10^{-3} r_e, 10^3 r_e]$) crossed with positive-half Gauss--Legendre angular nodes ($N_\theta = 10$) and exact parity-adapted Legendre differentiation matrices. Sector 0 $(U, \chi_0)$ is solved by exact Newton--Raphson iteration (residuals $< 10^{-15}$); the linear quadratic sectors $\psi = 0$ and $\psi = \pi/2$ are solved directly by sparse LU factorization. Both spherical coordinates ($r = \xi r_e$) and LORENE-style $C^2$ surface-fitted coordinates ($r = \xi R_s(\theta)$ inside $\xi \le 1$, blended to a sphere for $\xi \ge 2$) are implemented and cross-checked against each other.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\textwidth]{../figures/fig1_rotstar_2d.pdf}
+\caption{2D relativistic rotating neutron-star backgrounds at $M = 1.4\,M_\odot$ for SLy4, BSk24, and DD2: (a) axis ratio $R_p/R_{\mathrm{eq}}(f)$, (b) moment of inertia $I(f)$ along constant-$M$ and constant-$M_0$ sequences, and (c) relativistic virial residuals $|\mathrm{GRV2}|$ and $|\mathrm{GRV3}|$.}
+\label{fig:bg}
+\end{figure}
+
+\section{Non-Perturbative 2D Results}
+\label{sec:results}
+Table~\ref{tab:main} and Figs.~\ref{fig:bench}--\ref{fig:spin} summarize our exact 2D non-perturbative results across SLy4, BSk24, and DD2.
+
+\begin{enumerate}
+\item \textbf{Low-spin 1D--2D consistency:} At fixed $H_c$ ($r_{\mathrm{ratio}} = 0.999$, $f \approx 55$--$65\,\mathrm{Hz}$), 2D $B/\Omega^2$ matches 1D $B_2$ within $-0.35\%$ (SLy4), $+2.20\%$ (BSk24), and $+2.16\%$ (DD2), while $I_0$ matches within $0.004\%$--$0.03\%$.
+\item \textbf{Smooth non-perturbative growth of $B(\Omega)/\Omega^2$:} For $f \ge 300\,\mathrm{Hz}$ on all three EOSs (and for all $f > 0$ on SLy4), $B(\Omega)/\Omega^2$ increases monotonically with spin up to $\sim 0.95\,f_K$ ($R_p/R_{\mathrm{eq}} = 0.72$--$0.75$), remaining strictly positive with no sign flip or cancellation (Fig.~\ref{fig:bench}a). Because constant-$M$ sequences reduce central density as spin rises (unlike fixed-$H_c$ 1D sequences, where $M$ increases with $\Omega$), 2D constant-$M$ $B(\Omega)/\Omega^2$ grows more gently than the fixed-$H_c$ $O(\Omega^4)$ curve.
+\item \textbf{Centrifugal cancellation in $|\hat{\alpha}_2(\Omega)|$:} Because $B(\Omega)/\Omega^2$ and $I(\Omega)$ expand at nearly the same rate under centrifugal flattening, their ratio $\hat{\alpha}_2(\Omega) = 4B(\Omega)/(I(\Omega)\Omega^2)$ remains remarkably flat across the entire spin range (Fig.~\ref{fig:spin}a). At $642\,\mathrm{Hz}$, $716\,\mathrm{Hz}$, and near $0.95\,f_K$, $|\hat{\alpha}_2(\Omega)|$ sits within $+1.1\%$ to $+2.2\%$ of the 1D $O(\Omega^2)$ baseline and $-2.2\%$ to $-6.6\%$ below the fixed-$H_c$ $O(\Omega^4)$ curve. For $f \ge 642\,\mathrm{Hz}$, $|\hat{\alpha}_2(\Omega)|$ increases monotonically on all three EOSs (and for $f \ge 300\,\mathrm{Hz}$ on SLy4 and DD2; below $300\,\mathrm{Hz}$, tiny $\sim 1$--$2\%$ low-spin subtraction variations appear on BSk24 and DD2).
+\item \textbf{Constant-$M_0$ vs.\ constant-$M$ sequences:} Holding baryon mass $M_0$ fixed instead of gravitational mass $M$ shifts $|\hat{\alpha}_2|$ upward by only $+0.42\%$--$+0.58\%$ at $642\,\mathrm{Hz}$ and $+0.56\%$--$+0.78\%$ at $716\,\mathrm{Hz}$ ($M$ increases to $1.411$--$1.417\,M_\odot$).
+\item \textbf{Pure TAL vs.\ pure Einstein-aether:} At $642$--$716\,\mathrm{Hz}$, pure TAL (\texttt{b1}) yields $|\hat{\alpha}_2| \in [8.99, 9.67]\times 10^{-7}$ ($562$--$604\times$ above the Shao et al.\ 2013 bound $1.6\times 10^{-9}$), whereas pure Einstein-aether ($x = 0$, \texttt{b1}) yields $|\hat{\alpha}_2| \approx (1.7$--$2.1)\times 10^{-10}$, roughly $5000\times$ smaller and well below $1.6\times 10^{-9}$ (Fig.~\ref{fig:spin}b). Setting $c_{14} = 0$ (\texttt{c14\_0}) on SLy4 at $642\,\mathrm{Hz}$ suppresses pure aether further to $8.62\times 10^{-12}$, while pure TAL remains $9.65\times 10^{-7}$ ($+0.05\%$ shift), confirming that the preferred-frame signal is scalar-driven.
+\end{enumerate}
+
+\begin{table}[H]
+\centering
+\caption{Exact 2D non-perturbative preferred-frame observables on constant-$M = 1.4\,M_\odot$ sequences (pure TAL, \texttt{b1}) at key pulsar frequencies and near $0.95\,f_K$, compared against 1D $O(\Omega^2)$, 1D fixed-$H_c$ $O(\Omega^4)$, constant-$M_0$, pure aether ($x=0$), and the Shao et al.\ (2013) bound $1.6\times 10^{-9}$.}
+\label{tab:main}
+\scriptsize
+\begin{tabular}{llcccccccc}
+\toprule
+EOS & $f$ [Hz] & $R_p/R_{\mathrm{eq}}$ & $I$ [$\mathrm{km}^3$] & $B/\Omega^2$ [$10^{-5}$] & $|\hat{\alpha}_2|$ (2D, $M$) & vs $O(\Omega^2)$ & vs $O(\Omega^4)$ & $|\hat{\alpha}_2|/1.6\text{e-}9$ & $|\hat{\alpha}_2|$ (const $M_0$) \\
+\midrule
+SLy4  & 190 & 0.9924 & 102.01 & 2.4180 & $9.481\times 10^{-7}$ & $-0.59\%$ & $-0.89\%$ & 592.6 & $9.483\times 10^{-7}$ \\
+SLy4  & 642 & 0.9046 & 109.55 & 2.6422 & $9.647\times 10^{-7}$ & $+1.16\%$ & $-2.20\%$ & 602.9 & $9.688\times 10^{-7}$ \\
+SLy4  & 716 & 0.8775 & 112.13 & 2.7093 & $9.665\times 10^{-7}$ & $+1.34\%$ & $-2.80\%$ & 604.1 & $9.719\times 10^{-7}$ \\
+SLy4  & 950 & 0.7367 & 126.93 & 3.0940 & $9.750\times 10^{-7}$ & $+2.24\%$ & $-4.90\%$ & 609.4 & --- \\
+\midrule
+BSk24 & 190 & 0.9901 & 118.24 & 2.6300 & $8.897\times 10^{-7}$ & $-2.40\%$ & $-2.80\%$ & 556.1 & $8.902\times 10^{-7}$ \\
+BSk24 & 642 & 0.8735 & 129.55 & 2.9840 & $9.214\times 10^{-7}$ & $+1.08\%$ & $-3.46\%$ & 575.8 & $9.261\times 10^{-7}$ \\
+BSk24 & 716 & 0.8363 & 133.63 & 3.0911 & $9.253\times 10^{-7}$ & $+1.50\%$ & $-4.10\%$ & 578.3 & $9.312\times 10^{-7}$ \\
+BSk24 & 840 & 0.7481 & 144.01 & 3.3542 & $9.317\times 10^{-7}$ & $+2.21\%$ & $-5.40\%$ & 582.3 & --- \\
+\midrule
+DD2   & 190 & 0.9886 & 127.51 & 2.8343 & $8.891\times 10^{-7}$ & $+0.20\%$ & $-0.30\%$ & 555.7 & $8.895\times 10^{-7}$ \\
+DD2   & 642 & 0.8511 & 141.71 & 3.1851 & $8.991\times 10^{-7}$ & $+1.32\%$ & $-4.16\%$ & 561.9 & $9.043\times 10^{-7}$ \\
+DD2   & 716 & 0.8049 & 147.17 & 3.3162 & $9.013\times 10^{-7}$ & $+1.58\%$ & $-5.18\%$ & 563.3 & $9.083\times 10^{-7}$ \\
+DD2   & 810 & 0.7204 & 157.60 & 3.5635 & $9.045\times 10^{-7}$ & $+1.93\%$ & $-6.59\%$ & 565.3 & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\textwidth]{../figures/fig2_1d_2d_benchmark.pdf}
+\caption{(a) Exact 2D constant-$M$ $B(\Omega)/\Omega^2$ compared with 1D $O(\Omega^2)$ and fixed-$H_c$ $O(\Omega^4)$ expansions. (b) Dimensionless frequency-dependent perturbative ratios $|B_4\Omega^4/B_2\Omega^2|$ and $|k_4\Omega^2|$; stars mark $f_{\mathrm{break},B} > f_K$.}
+\label{fig:bench}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\textwidth]{../figures/fig3_nonperturbative_spin.pdf}
+\caption{(a) Linear zoom of $|\hat{\alpha}_2(\Omega)|$ showing centrifugal cancellation across constant-$M$ and constant-$M_0$ 2D sequences up to $\sim 0.95\,f_K$. (b) Log-scale comparison of pure TAL (\texttt{b1}), pure Einstein-aether ($x=0$), and the Shao et al.\ (2013) bound $1.6\times 10^{-9}$.}
+\label{fig:spin}
+\end{figure}
+
+\section{Finite-Spin Admixture Scan at 642 Hz and Validation Checks}
+\label{sec:admix}
+Scanning the admixture parameter $a/b \in [0, 10^4]$ at $f = 642\,\mathrm{Hz}$ ($1.4\,M_\odot$, \texttt{b1}) confirms that the 2D non-perturbative preferred-frame coupling decreases smoothly with $a/b$ and crosses the Shao et al.\ (2013) threshold $1.6\times 10^{-9}$ at $a/b_\times \approx 220.1$ (SLy4), $227.3$ (BSk24), and $229.4$ (DD2), before saturating near the pure-aether floor $\sim 1.7\times 10^{-10}$ at $a/b = 10^4$ (Fig.~\ref{fig:admix}a).
+
+All independent numerical validation checks pass cleanly (Fig.~\ref{fig:admix}b, \texttt{results/tal\_2d\_validation.json}):
+\begin{itemize}
+\item \textbf{Exact $f=0$ isotropy:} $|B(0)| = 6.39\times 10^{-18}$ (SLy4), $3.28\times 10^{-17}$ (BSk24), and $1.14\times 10^{-16}$ (DD2).
+\item \textbf{Independent coordinate-system cross-check:} Spherical vs.\ LORENE-style surface-fitted solves agree on $|\hat{\alpha}_2|$ within $0.065\%$ (SLy4, 642 Hz), $0.013\%$ (SLy4, 716 Hz), $0.102\%$ (BSk24, 642 Hz), $0.084\%$ (BSk24, 716 Hz), $0.028\%$ (DD2, 642 Hz), and $0.0015\%$ (DD2, 716 Hz).
+\item \textbf{Mesh and background convergence (SLy4, 642 Hz):} Refining the 2D spectral-element mesh from $(20,12,p=5,N_\theta=10)$ to $(26,14,p=6,N_\theta=12)$ shifts $|\hat{\alpha}_2|$ by $0.067\%$ ($9.647\times 10^{-7} \to 9.641\times 10^{-7}$); varying the KEH background grid from $N_s = 161$ to $201$ to $241$ shifts $|\hat{\alpha}_2|$ within $0.14\%$.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\textwidth]{../figures/fig4_admix_and_validation.pdf}
+\caption{(a) Finite-spin admixture scan $|\hat{\alpha}_2(642\,\mathrm{Hz}; a/b)|$ crossing $1.6\times 10^{-9}$ at $a/b \approx 220$--$229$. (b) Summary of 2D solver validation residuals and convergence checks.}
+\label{fig:admix}
+\end{figure}
+
+\section{Conditional Conclusions and Open Questions}
+Within the static-orientation, small-coupling ($c_i, x \ll 1$) test-field framework for the covariant action~\eqref{eq:action}, exact 2D non-perturbative rotation does \emph{not} erase, reverse, or destabilize the preferred-frame observable $|\hat{\alpha}_2(\Omega)|$ up to $\sim 0.95\,f_K$ across SLy4, BSk24, and DD2. Pure TAL (\texttt{b1}) stays at $(8.99$--$9.75)\times 10^{-7}$ across $642$--$950\,\mathrm{Hz}$, whereas admixture models with $a/b \gtrsim 230$ fall below $1.6\times 10^{-9}$ at $642\,\mathrm{Hz}$. These results are strictly conditional on the test-field static-orientation sector; they do not establish a general physical exclusion of TAL, do not assert any frequency-independent $\Omega^4$ breakdown, and leave the separate coupled $\ell = 1$ dynamical problem open for future work.
+
+\medskip\noindent\textbf{License:} Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0).
+\end{document}
