@@ -1,0 +1,377 @@
+{
+  "checks": [
+    {
+      "series": "All 9 nuclear EOSs: B4 vs R_1.4",
+      "n": 9,
+      "x_key": "R",
+      "y_key": "B4",
+      "expected_sign": 1,
+      "strictly_monotonic": false,
+      "spearman_rho": 0.9833333333333333,
+      "spearman_p": 1.936196303745927e-06,
+      "kendall_tau": 0.9444444444444445,
+      "kendall_p": 4.96031746031746e-05,
+      "n_reversals": 1,
+      "reversals": [
+        {
+          "eos_a": "BSk21",
+          "x_a": 12.590081102203088,
+          "y_a": 0.03228365773821215,
+          "eos_b": "BSk24",
+          "x_b": 12.59052993908825,
+          "y_b": 0.03216794493467151,
+          "dy": -0.00011571280354064073
+        }
+      ],
+      "ordered_eos": [
+        "APR",
+        "SLy4",
+        "BSk20",
+        "BSk26",
+        "BSk25",
+        "BSk21",
+        "BSk24",
+        "BSk22",
+        "DD2"
+      ]
+    },
+    {
+      "series": "8 B4-converged nuclear EOSs (excl. APR): B4 vs R_1.4",
+      "n": 8,
+      "x_key": "R",
+      "y_key": "B4",
+      "expected_sign": 1,
+      "strictly_monotonic": false,
+      "spearman_rho": 0.9761904761904763,
+      "spearman_p": 3.314396026200098e-05,
+      "kendall_tau": 0.9285714285714285,
+      "kendall_p": 0.0003968253968253968,
+      "n_reversals": 1,
+      "reversals": [
+        {
+          "eos_a": "BSk21",
+          "x_a": 12.590081102203088,
+          "y_a": 0.03228365773821215,
+          "eos_b": "BSk24",
+          "x_b": 12.59052993908825,
+          "y_b": 0.03216794493467151,
+          "dy": -0.00011571280354064073
+        }
+      ],
+      "ordered_eos": [
+        "SLy4",
+        "BSk20",
+        "BSk26",
+        "BSk25",
+        "BSk21",
+        "BSk24",
+        "BSk22",
+        "DD2"
+      ]
+    },
+    {
+      "series": "All 9 nuclear EOSs: k4 [km^2] vs R_1.4",
+      "n": 9,
+      "x_key": "R",
+      "y_key": "k4_km2",
+      "expected_sign": 1,
+      "strictly_monotonic": false,
+      "spearman_rho": 0.9833333333333333,
+      "spearman_p": 1.936196303745927e-06,
+      "kendall_tau": 0.9444444444444445,
+      "kendall_p": 4.96031746031746e-05,
+      "n_reversals": 1,
+      "reversals": [
+        {
+          "eos_a": "BSk21",
+          "x_a": 12.590081102203088,
+          "y_a": 261.7964335567474,
+          "eos_b": "BSk24",
+          "x_b": 12.59052993908825,
+          "y_b": 259.60235047967194,
+          "dy": -2.1940830770754474
+        }
+      ],
+      "ordered_eos": [
+        "APR",
+        "SLy4",
+        "BSk20",
+        "BSk26",
+        "BSk25",
+        "BSk21",
+        "BSk24",
+        "BSk22",
+        "DD2"
+      ]
+    },
+    {
+      "series": "8 B4-converged nuclear EOSs (excl. APR): k4 [km^2] vs R_1.4",
+      "n": 8,
+      "x_key": "R",
+      "y_key": "k4_km2",
+      "expected_sign": 1,
+      "strictly_monotonic": false,
+      "spearman_rho": 0.9761904761904763,
+      "spearman_p": 3.314396026200098e-05,
+      "kendall_tau": 0.9285714285714285,
+      "kendall_p": 0.0003968253968253968,
+      "n_reversals": 1,
+      "reversals": [
+        {
+          "eos_a": "BSk21",
+          "x_a": 12.590081102203088,
+          "y_a": 261.7964335567474,
+          "eos_b": "BSk24",
+          "x_b": 12.59052993908825,
+          "y_b": 259.60235047967194,
+          "dy": -2.1940830770754474
+        }
+      ],
+      "ordered_eos": [
+        "SLy4",
+        "BSk20",
+        "BSk26",
+        "BSk25",
+        "BSk21",
+        "BSk24",
+        "BSk22",
+        "DD2"
+      ]
+    },
+    {
+      "series": "All 9 nuclear EOSs: k4_K (dimensionless) vs R_1.4",
+      "n": 9,
+      "x_key": "R",
+      "y_key": "k4_K",
+      "expected_sign": 1,
+      "strictly_monotonic": false,
+      "spearman_rho": 0.9333333333333332,
+      "spearman_p": 0.00023589981215941651,
+      "kendall_tau": 0.8333333333333334,
+      "kendall_p": 0.0008542768959435626,
+      "n_reversals": 2,
+      "reversals": [
+        {
+          "eos_a": "BSk21",
+          "x_a": 12.590081102203088,
+          "y_a": 0.0940961859253833,
+          "eos_b": "BSk24",
+          "x_b": 12.59052993908825,
+          "y_b": 0.09329759904706275,
+          "dy": -0.0007985868783205452
+        },
+        {
+          "eos_a": "BSk24",
+          "x_a": 12.59052993908825,
+          "y_a": 0.09329759904706275,
+          "eos_b": "BSk22",
+          "x_b": 13.0509697123341,
+          "y_b": 0.09176624209815323,
+          "dy": -0.001531356948909518
+        }
+      ],
+      "ordered_eos": [
+        "APR",
+        "SLy4",
+        "BSk20",
+        "BSk26",
+        "BSk25",
+        "BSk21",
+        "BSk24",
+        "BSk22",
+        "DD2"
+      ]
+    },
+    {
+      "series": "8 B4-converged nuclear EOSs (excl. APR): k4_K vs R_1.4",
+      "n": 8,
+      "x_key": "R",
+      "y_key": "k4_K",
+      "expected_sign": 1,
+      "strictly_monotonic": false,
+      "spearman_rho": 0.9047619047619048,
+      "spearman_p": 0.002008275505429469,
+      "kendall_tau": 0.7857142857142856,
+      "kendall_p": 0.005505952380952381,
+      "n_reversals": 2,
+      "reversals": [
+        {
+          "eos_a": "BSk21",
+          "x_a": 12.590081102203088,
+          "y_a": 0.0940961859253833,
+          "eos_b": "BSk24",
+          "x_b": 12.59052993908825,
+          "y_b": 0.09329759904706275,
+          "dy": -0.0007985868783205452
+        },
+        {
+          "eos_a": "BSk24",
+          "x_a": 12.59052993908825,
+          "y_a": 0.09329759904706275,
+          "eos_b": "BSk22",
+          "x_b": 13.0509697123341,
+          "y_b": 0.09176624209815323,
+          "dy": -0.001531356948909518
+        }
+      ],
+      "ordered_eos": [
+        "SLy4",
+        "BSk20",
+        "BSk26",
+        "BSk25",
+        "BSk21",
+        "BSk24",
+        "BSk22",
+        "DD2"
+      ]
+    },
+    {
+      "series": "All 9 nuclear EOSs: f_break_B [Hz] vs R_1.4",
+      "n": 9,
+      "x_key": "R",
+      "y_key": "f_break_B_Hz",
+      "expected_sign": -1,
+      "strictly_monotonic": false,
+      "spearman_rho": -0.9833333333333333,
+      "spearman_p": 1.936196303745927e-06,
+      "kendall_tau": -0.9444444444444445,
+      "kendall_p": 4.96031746031746e-05,
+      "n_reversals": 1,
+      "reversals": [
+        {
+          "eos_a": "BSk21",
+          "x_a": 12.590081102203088,
+          "y_a": 1373.8711319565298,
+          "eos_b": "BSk24",
+          "x_b": 12.59052993908825,
+          "y_b": 1375.9764227327735,
+          "dy": 2.1052907762436917
+        }
+      ],
+      "ordered_eos": [
+        "APR",
+        "SLy4",
+        "BSk20",
+        "BSk26",
+        "BSk25",
+        "BSk21",
+        "BSk24",
+        "BSk22",
+        "DD2"
+      ]
+    },
+    {
+      "series": "8 B4-converged nuclear EOSs (excl. APR): f_break_B [Hz] vs R_1.4",
+      "n": 8,
+      "x_key": "R",
+      "y_key": "f_break_B_Hz",
+      "expected_sign": -1,
+      "strictly_monotonic": false,
+      "spearman_rho": -0.9761904761904763,
+      "spearman_p": 3.314396026200098e-05,
+      "kendall_tau": -0.9285714285714285,
+      "kendall_p": 0.0003968253968253968,
+      "n_reversals": 1,
+      "reversals": [
+        {
+          "eos_a": "BSk21",
+          "x_a": 12.590081102203088,
+          "y_a": 1373.8711319565298,
+          "eos_b": "BSk24",
+          "x_b": 12.59052993908825,
+          "y_b": 1375.9764227327735,
+          "dy": 2.1052907762436917
+        }
+      ],
+      "ordered_eos": [
+        "SLy4",
+        "BSk20",
+        "BSk26",
+        "BSk25",
+        "BSk21",
+        "BSk24",
+        "BSk22",
+        "DD2"
+      ]
+    },
+    {
+      "series": "All 9 nuclear EOSs: c2_crit(1.4 Msun) vs R_1.4",
+      "n": 9,
+      "x_key": "R_km",
+      "y_key": "c2_crit",
+      "expected_sign": -1,
+      "strictly_monotonic": false,
+      "spearman_rho": -0.9833333333333333,
+      "spearman_p": 1.936196303745927e-06,
+      "kendall_tau": -0.9444444444444445,
+      "kendall_p": 4.96031746031746e-05,
+      "n_reversals": 1,
+      "reversals": [
+        {
+          "eos_a": "BSk21",
+          "x_a": 12.590081102133302,
+          "y_a": 3.714166425971626e-07,
+          "eos_b": "BSk24",
+          "x_b": 12.59052993904365,
+          "y_b": 3.721293058771031e-07,
+          "dy": 7.126632799405075e-10
+        }
+      ],
+      "ordered_eos": [
+        "APR",
+        "SLy4",
+        "BSk20",
+        "BSk26",
+        "BSk25",
+        "BSk21",
+        "BSk24",
+        "BSk22",
+        "DD2"
+      ]
+    },
+    {
+      "series": "All 9 nuclear EOSs: Single-EOS Route 2 minimax vs R_1.4",
+      "n": 9,
+      "x_key": "R_14",
+      "y_key": "nl1d_minimax",
+      "expected_sign": -1,
+      "strictly_monotonic": false,
+      "spearman_rho": -0.7333333333333334,
+      "spearman_p": 0.024554150071469705,
+      "kendall_tau": -0.611111111111111,
+      "kendall_p": 0.02474096119929453,
+      "n_reversals": 2,
+      "reversals": [
+        {
+          "eos_a": "APR",
+          "x_a": 11.345368496337214,
+          "y_a": 4.218603829983103e-08,
+          "eos_b": "SLy4",
+          "x_b": 11.701238194812941,
+          "y_b": 5.330267941161339e-08,
+          "dy": 1.1116641111782357e-08
+        },
+        {
+          "eos_a": "BSk26",
+          "x_a": 11.77630249028891,
+          "y_a": 2.199091066061402e-08,
+          "eos_b": "BSk25",
+          "x_b": 12.387866709804891,
+          "y_b": 3.0362775532886264e-08,
+          "dy": 8.371864872272243e-09
+        }
+      ],
+      "ordered_eos": [
+        "APR",
+        "SLy4",
+        "BSk20",
+        "BSk26",
+        "BSk25",
+        "BSk21",
+        "BSk24",
+        "BSk22",
+        "DD2"
+      ]
+    }
+  ]
+}

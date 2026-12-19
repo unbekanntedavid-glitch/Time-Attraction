@@ -1,0 +1,73 @@
+{
+  "audited_package": "TAL_nuclear_eos_robustness_2026-12-19_EN_HU.zip (v1, DOI 10.5281/zenodo.25411391)",
+  "audit_date": "2026-12-19",
+  "item_1_dimensional_k4_and_headline_claim": {
+    "bug_summary": "k4 = B4/B2 - J3/I in coupled_o4_solve.py has geometric units [km^2] = [Omega^-2] (SI units [s^2/rad^2]), not dimensionless. v1 tables omitted units and v1 prose treated |k4| ~ 189-316 as an O(Omega^4) breakdown without multiplying by Omega^2 = (2*pi*f/c)^2.",
+    "example_sly4_14": {
+      "k4_km2": 189.3352753717112,
+      "k4_B_km2": 887.6458676665635,
+      "rho42_at_642Hz": 0.16066848748127488,
+      "delta42_at_642Hz": 0.03427066291739963,
+      "f_break_B_Hz": 1601.4779622548317
+    },
+    "fix_in_v2": "Explicitly report geometric [km^2] and SI [s^2] units for B2, B4, k4_B, k4_J, k4; compute dimensionless frequency-dependent ratios rho42(f) = |B4 Omega^4|/|B2 Omega^2| and delta42(f) = |k4 Omega^2| at 100, 245.43, 300, 641.93, 716.36 Hz and f_K; compute exact crossover frequency f_break; narrow headline claim away from general TAL exclusion or frequency-independent Omega^4 collapse."
+  },
+  "item_2_branch_b_missing_module_and_minimax": {
+    "missing_module": "derive_independent_l1_aether.py (caused ModuleNotFoundError in clean unpack of v1 when importing run_branch_b_nuclear.py, l1_stability_independent.py, or aether_scan_independent.py)",
+    "minimax_bug": "v1 compute_minimax() only minimized a 1D linearized affine model s_i*(c14 - c14_i*) at fixed (c1=3.6e-6, c2=1e-4) and never evaluated the exact non-linearized Route2SpectralModel at c14_minimax despite its docstring.",
+    "per_object_gap": "v1 only compared synthetic mass grids [1.2, 1.4, 1.8, 2.0] against the combined Shao et al. (2013) bound 1.6e-9 (which assumes star-independent alpha2_hat), without separate per-object analysis of PSR B1937+21 (2.5e-8, 641.93 Hz) and PSR J1744-1134 (1.5e-8, 245.43 Hz).",
+    "fix_in_v2": "Bundle derive_independent_l1_aether.py; re-run fresh GLL-SEM l=1 and Route 2 calculations; implement exact non-linearized 1D and 2D (c1, c14) constrained minimax; add per-object observed pulsar analysis and pairwise (M_B1937, M_J1744) normalized minimax."
+  },
+  "item_3_apr_bsk25_convergence_and_pp_smoothing": {
+    "apr_anomaly": "TabulatedNuclearEOS resampled APR onto a coarse uniform dxi_u = 0.10 knot grid in log10(rho), yielding k4 = -149.32 km^2 (negative, opposite sign to SLy4 +189.34 km^2) without interpolation-scale convergence testing.",
+    "bsk25_anomaly": "BSk25 (R=12.388 km) gave k4 = +264.35 km^2, exceeding larger-radius BSk21 (12.590 km, +261.80) and BSk24 (12.591 km, +259.60), without targeted mesh/interpolation convergence testing.",
+    "pp_smoothing_gap": "v1 only compared distinct EOS models (SLy4 vs SLy_PP, APR vs APR4_PP) without a controlled one-parameter C^2 tanh-smoothed PP limit test delta -> 0.",
+    "fix_in_v2": "Run targeted mesh + interpolation-scale convergence for APR and BSk25; implement and run controlled tanh-smoothed PP limit test for SLy_PP and APR4_PP across delta in {0.20, 0.10, 0.05, 0.02, 0.01, 0.005, 0.002}."
+  },
+  "item_4_monotonicity_and_rounding": {
+    "v1_false_claims": [
+      "EN.tex Fig. 3 caption claimed 'strictly monotonic B_4(R_{1.4}) and k_4 across all nine smooth nuclear EOSs'",
+      "BSk25 k4 exact value in v1 JSON was 264.345... (rounded to 264.35 in JSON/stdout, but printed as +264.3 in EN.tex Table 3 while BSk24 259.60 -> +259.6 and BSk21 261.80 -> +261.8; exact half-to-even rounding audit needed across all tables)"
+    ],
+    "v1_b4_reversals_vs_R14": [
+      {
+        "eos_a": "BSk21",
+        "R_a": 12.590081102203088,
+        "B4_a": 0.03228365773821215,
+        "eos_b": "BSk24",
+        "R_b": 12.59052993908825,
+        "B4_b": 0.03216794493467151
+      }
+    ],
+    "v1_k4_reversals_vs_R14": [
+      {
+        "eos_a": "BSk25",
+        "R_a": 12.387866709990503,
+        "k4_a": 264.34797318645406,
+        "eos_b": "BSk21",
+        "R_b": 12.590081102203088,
+        "k4_b": 261.7964335567474
+      },
+      {
+        "eos_a": "BSk21",
+        "R_a": 12.590081102203088,
+        "k4_a": 261.7964335567474,
+        "eos_b": "BSk24",
+        "R_b": 12.59052993908825,
+        "k4_b": 259.60235047967194
+      }
+    ],
+    "v1_c2crit_reversals_vs_R14": [
+      {
+        "eos_a": "BSk21",
+        "R_a": 12.58934694489482,
+        "c2_a": 3.7141662985341526e-7,
+        "eos_b": "BSk24",
+        "R_b": 12.58983616565385,
+        "c2_b": 3.7212929310890336e-7
+      }
+    ],
+    "v1_bsk25_k4_exact": 264.34797318645406,
+    "fix_in_v2": "Programmatic Spearman rho_s, Kendall tau, and adjacent-pair monotonicity check on unrounded floats; automated table-vs-JSON consistency verification."
+  }
+}

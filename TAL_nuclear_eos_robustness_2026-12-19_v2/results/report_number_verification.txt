@@ -1,0 +1,4 @@
+numeric values collected from results/*.json (incl. derived): 13017
+EN: 1521 numeric tokens; 1500 matched to JSON values at printed precision; 21 allowed labels/settings/constants; 0 unmatched
+HU: 1523 numeric tokens; 1504 matched to JSON values at printed precision; 19 allowed labels/settings/constants; 0 unmatched
+RESULT: PASS
