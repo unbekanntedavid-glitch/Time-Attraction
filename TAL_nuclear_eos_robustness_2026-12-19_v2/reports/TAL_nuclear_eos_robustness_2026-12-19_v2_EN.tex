@@ -1,0 +1,418 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.0cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{caption}
+\usepackage{float}
+\sloppy
+\emergencystretch=3em
+\hypersetup{colorlinks=true, linkcolor=blue!60!black, urlcolor=blue!60!black, pdftitle={Nuclear EOS robustness of coupled Einstein-aether and TAL neutron-star observables, revised v2}, pdfauthor={David Szabolcsi}}
+\title{\textbf{Nuclear Equation-of-State Robustness of Coupled Einstein--Aether and Time Attraction Law (TAL) Neutron-Star Observables --- Revised Version v2:\\
+Dimensional $k_4$, Frequency-Dependent $O(\Omega^4)$ Ratios, Branch~B Module Repair, Non-Linearized Minimax, Per-Object Pulsar Bounds, Convergence and Monotonicity Audit}}
+\author{David Szabolcsi\\ \small ORCID: \href{https://orcid.org/0009-0005-6300-074X}{0009-0005-6300-074X}}
+\date{December 19, 2026 (revised v2 of \href{https://doi.org/10.5281/zenodo.25411391}{10.5281/zenodo.25411391})}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+This revised version (v2) corrects the nuclear-EOS robustness archive v1 (DOI 10.5281/zenodo.25411391) in response to a four-point review.
+\textbf{(1)} The coefficient $k_4 = B_4/B_2 - J_3/I$ is dimensional, with units $\mathrm{km}^2 = \Omega^{-2}$ in geometric units ($G=c=1$) and $\mathrm{s}^2$ in SI units; the size of the $O(\Omega^4)$ correction relative to $O(\Omega^2)$ is the dimensionless, frequency-dependent ratio $\rho_{42}(f) = |B_4\Omega^4|/|B_2\Omega^2| = |(B_4/B_2)\Omega^2|$. For the eight $B_4$-converged smooth nuclear EOSs at $1.4\,M_\odot$, $\rho_{42}(642\,\mathrm{Hz})$ lies between 0.161 and 0.256, and the perturbative crossover $f_{\mathrm{break}}$ lies between 1270 and 1601\,Hz, above the empirical Kepler frequency.
+\textbf{(2)} v1 omitted the module \texttt{derive\_\hspace{0pt}independent\_\hspace{0pt}l1\_\hspace{0pt}aether.\hspace{0pt}py}; it is now bundled. Branch~B was re-run from scratch. The exact non-linearized Route~2 minimax over 36 nuclear-EOS models ($1.2$--$2.0\,M_\odot$) is $6.773\times 10^{-8}$ (42.3 times the combined Shao et al.\ (2013) bound $1.6\times10^{-9}$, which assumes a star-independent $\hat\alpha_2$), only $+0.44$\% above the linearized estimate on the same data. A per-object analysis of PSR~B1937+21 ($2.5\times10^{-8}$) and PSR~J1744-1134 ($1.5\times10^{-8}$) is added.
+\textbf{(3)} The tabulated APR $B_4$ and $k_4$ are not converged with respect to the interpolation scale ($k_4$ ranges from $-295.2$ to $+7117.2$\,$\mathrm{km}^2$); BSk25 changes from $k_4=+264.35$ to $+242.83\,\mathrm{km}^2$ when the response mesh is refined from $N_R=2000$ to $3000$. A controlled $\tanh$-smoothed piecewise-polytrope family does \emph{not} approach the sharp PP $B_4$ as the width $\delta\to 0$.
+\textbf{(4)} No tested ordering in $R_{1.4}$ is strictly monotonic; all reversals are listed.
+\textbf{What stands:} reproducible nuclear-EOS validation and a strong, quantified EOS sensitivity of $B_4$ (and of the smooth-versus-PP transition treatment). \textbf{What does not follow from this package alone:} a general physical TAL exclusion, a frequency-independent $\Omega^4$ breakdown, or closure of the open coupled $\ell=1$ dynamical problem.
+
+\end{abstract}
+
+\section{Changes from v1 (10.5281/zenodo.25411391) to v2}
+\begin{enumerate}
+\item \textbf{Dimensional $k_4$ and headline claim.} v1 printed $k_4$ without units and read $|k_4|\sim 150$--$320$ as an $O(\Omega^4)$ breakdown. v2 states the units ($[\mathrm{km}^2]=[\Omega^{-2}]$, SI $[\mathrm{s}^2]$) and reports the dimensionless ratios $\rho_{42}(f)=|B_4\Omega^4|/|B_2\Omega^2|$ and $\delta_{42}(f)=|k_4\Omega^2|$ at $100$, $245.43$ (PSR~J1744-1134), $300$, $641.93$ (PSR~B1937+21) and $716.36$\,Hz (PSR~J1748-2446ad) and at the Kepler frequency, the signed Kepler ratio $k_{4,K}=k_4\Omega_K^2$, and the crossover frequencies $f_{\mathrm{break}}$. The interpretation of the combined pulsar bound is narrowed (Section~\ref{sec:pulsar}).
+\item \textbf{Branch~B reproducibility and analysis.} Importing \texttt{run\_\hspace{0pt}branch\_\hspace{0pt}b\_\hspace{0pt}nuclear.\hspace{0pt}py}, \texttt{l1\_\hspace{0pt}stability\_\hspace{0pt}independent.\hspace{0pt}py} or \texttt{aether\_\hspace{0pt}scan\_\hspace{0pt}independent.\hspace{0pt}py} from a clean v1 unpack failed with \texttt{ModuleNotFoundError: derive\_\hspace{0pt}independent\_\hspace{0pt}l1\_\hspace{0pt}aether}. The module is now in \texttt{code/}. The $\ell=1$ and Route~2 calculations were re-run from scratch. v1 minimized only a linearized affine model $\hat\alpha_{2,i}(c_{14}) = s_i(c_{14}-c_{14,i}^{*})$ on the fixed slice $(c_1,c_2)=(3.6\times10^{-6},10^{-4})$; v2 adds the exact non-linearized minimax, a $c_1$ scan constrained by $\ell=1$ stability, a $c_2$ sensitivity check, and the per-object pulsar analysis.
+\item \textbf{Convergence and PP smoothing.} v1 used the APR table resampled on a uniform $\Delta\xi=0.10$ knot grid without an interpolation-scale test, and quoted BSk25 at $N_R=2000$. v2 adds targeted interpolation and mesh studies for APR and BSk25 and a one-parameter $\tanh$-smoothed PP limit test for SLy\_PP and APR4\_PP.
+\item \textbf{Monotonicity and rounding.} v1 described $B_4(R_{1.4})$ and $k_4$ as strictly monotonic. v2 checks every ordering on unrounded values (Spearman $\rho_s$, Kendall $\tau$, adjacent reversals) and generates every table cell directly from the v2 JSON files.
+\item \textbf{Standalone execution.} The v2 archive runs from a clean extraction; \texttt{SHA256SUMS.txt} covers every file, and the metadata text file is kept outside the ZIP.
+\end{enumerate}
+
+\section{Stage 1: Nuclear EOS validation}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Fresh v2 validation of the nine smooth nuclear EOSs and four Read2009 PP baselines.}
+\label{tab:eos}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrrrc}
+\toprule
+EOS & $M_{\max}$ & ref. & $R_{1.4}$ [km] & ref. & $I_{1.4}$ [$10^{45}$ g\,cm$^2$] & $c_s^2(M_{\max})$ & causal to $M_{\max}$ \\
+\midrule
+\texttt{APR} & 2.187 & 2.190 & 11.345 & 11.34 & 1.305 & 1.277 & $>2.08$ \\
+\texttt{SLy4} & 2.048 & 2.050 & 11.701 & 11.74 & 1.366 & 0.976 & yes \\
+\texttt{BSk20} & 2.165 & 2.160 & 11.743 & 11.74 & 1.392 & 1.126 & $>2.15$ \\
+\texttt{BSk26} & 2.169 & 2.170 & 11.776 & 11.77 & 1.398 & 1.124 & $>2.15$ \\
+\texttt{BSk25} & 2.226 & 2.224 & 12.388 & 12.37 & 1.551 & 0.820 & yes \\
+\texttt{BSk24} & 2.279 & 2.279 & 12.591 & 12.57 & 1.581 & 0.927 & yes \\
+\texttt{BSk21} & 2.274 & 2.270 & 12.590 & 12.59 & 1.582 & 0.928 & yes \\
+\texttt{BSk22} & 2.265 & 2.264 & 13.051 & 13.05 & 1.662 & 0.909 & yes \\
+\texttt{DD2} & 2.419 & 2.420 & 13.198 & 13.21 & 1.703 & 0.752 & yes \\
+\texttt{SLy\_\hspace{0pt}PP} & 2.048 & 2.049 & 11.706 & 11.74 & 1.364 & 1.000 & yes \\
+\texttt{APR4\_\hspace{0pt}PP} & 2.186 & 2.213 & 11.320 & 11.43 & 1.306 & 1.324 & $>2.08$ \\
+\texttt{H4\_\hspace{0pt}PP} & 2.014 & 2.031 & 13.952 & 13.76 & 1.807 & 0.516 & yes \\
+\texttt{MPA1\_\hspace{0pt}PP} & 2.456 & 2.469 & 12.434 & 12.47 & 1.547 & 1.095 & $>2.44$ \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{figures/fig1_eos_mr_cs2.pdf}
+\caption{EOS validation: (a) mass--radius relations of the nine smooth nuclear EOSs and two PP baselines; (b) squared sound speed $c_s^2$.}
+\end{figure}
+
+\section{Review item 1: dimensional $k_4$, frequency-dependent ratios and the narrowed interpretation}
+\label{sec:item1}
+In geometric units $G=c=1$ all lengths are measured in km and the angular velocity $\Omega$ has units $\mathrm{km}^{-1}$. The Branch~A solver defines $B_2 = L_{22}(0)-L_{22}(90^\circ)$ with $\hat\alpha_2^{(2)} = 4B_2/I$, so $B_2$ has the units of the moment of inertia $I$ ($\mathrm{km}^3$). $B_4$ is the corresponding $O(\Omega^4)$ coefficient, so $B_4/B_2$ has units $\mathrm{km}^2=\Omega^{-2}$, and
+\begin{equation}
+k_4 = k_{4,B} + k_{4,J}, \qquad k_{4,B}=\frac{B_4}{B_2},\qquad k_{4,J}=-\frac{J_3}{I},
+\end{equation}
+has units $[\mathrm{km}^2]=[\Omega^{-2}]$ (SI: $k_4[\mathrm{s}^2] = k_4[\mathrm{km}^2]/c^2$, $c=299792.458$\,km\,s$^{-1}$). It is not scaled by $M^2$, $R^2$ or $\Omega_K^2$. The physical, dimensionless size of the fourth-order correction is therefore frequency dependent:
+\begin{equation}
+\rho_{42}(f) = \frac{|B_4\Omega^4|}{|B_2\Omega^2|} = \left|\frac{B_4}{B_2}\Omega^2\right|, \qquad
+\delta_{42}(f) = |k_4\Omega^2|, \qquad \Omega = \frac{2\pi f}{c}.
+\end{equation}
+$\rho_{42}$ measures the $O(\Omega^4)$ term of the anisotropic response relative to its $O(\Omega^2)$ term; $\delta_{42}$ additionally includes the spin-induced change $k_{4,J}$. The crossover frequencies are defined by $\rho_{42}(f_{\mathrm{break},B})=1$ and $\delta_{42}(f_{\mathrm{break}})=1$. The Kepler frequency is the empirical estimate $f_K = 1080\sqrt{M/M_\odot}\,(R/10\,\mathrm{km})^{-3/2}$\,Hz, and $k_{4,K} = k_4\Omega_K^2$ is the signed dimensionless ratio at $f_K$.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Branch~A dimensional coefficients at $1.4\,M_\odot$ (set \texttt{b1}). $^{\dagger}$APR: $B_4$ and $k_4$ are not converged with respect to the interpolation scale (Section~\ref{sec:item3}); BSk25 uses $N_R=3000$.}
+\label{tab:dim}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrrrr}
+\toprule
+EOS & $R$ [km] & $B_2$ [km$^3$] & $B_4$ [km$^5$] & $k_{4,B}$ [km$^2$] & $k_{4,J}$ [km$^2$] & $k_4$ [km$^2$] & $k_4$ [s$^2$] \\
+\midrule
+\texttt{APR}$^{\dagger}$ & 11.345 & $2.3555\times 10^{-5}$ & $+1.1450\times 10^{-2}$ & $+486.11$ & $-635.42$ & $-149.32$ & $-1.661\times 10^{-9}$ \\
+\texttt{SLy4} & 11.701 & $2.4178\times 10^{-5}$ & $+2.1461\times 10^{-2}$ & $+887.65$ & $-698.31$ & $+189.34$ & $+2.107\times 10^{-9}$ \\
+\texttt{BSk20} & 11.743 & $2.4577\times 10^{-5}$ & $+2.2778\times 10^{-2}$ & $+926.80$ & $-726.46$ & $+200.34$ & $+2.229\times 10^{-9}$ \\
+\texttt{BSk26} & 11.776 & $2.4644\times 10^{-5}$ & $+2.3082\times 10^{-2}$ & $+936.64$ & $-732.72$ & $+203.92$ & $+2.269\times 10^{-9}$ \\
+\texttt{BSk25} & 12.388 & $2.6472\times 10^{-5}$ & $+3.0391\times 10^{-2}$ & $+1148.04$ & $-905.22$ & $+242.83$ & $+2.702\times 10^{-9}$ \\
+\texttt{BSk21} & 12.590 & $2.6767\times 10^{-5}$ & $+3.2284\times 10^{-2}$ & $+1206.12$ & $-944.32$ & $+261.80$ & $+2.913\times 10^{-9}$ \\
+\texttt{BSk24} & 12.591 & $2.6752\times 10^{-5}$ & $+3.2168\times 10^{-2}$ & $+1202.43$ & $-942.83$ & $+259.60$ & $+2.888\times 10^{-9}$ \\
+\texttt{BSk22} & 13.051 & $2.7528\times 10^{-5}$ & $+3.6545\times 10^{-2}$ & $+1327.56$ & $-1043.17$ & $+284.39$ & $+3.164\times 10^{-9}$ \\
+\texttt{DD2} & 13.198 & $2.8057\times 10^{-5}$ & $+3.9624\times 10^{-2}$ & $+1412.31$ & $-1095.95$ & $+316.35$ & $+3.520\times 10^{-9}$ \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+\begin{table}[H]
+\centering
+\small
+\caption{Dimensionless $\rho_{42}(f)$ at the listed spin frequencies [Hz] (245: PSR~J1744-1134, 642: PSR~B1937+21, 716: PSR~J1748-2446ad), $\delta_{42}$ at 642\,Hz, signed Kepler ratio $k_{4,K}$, and crossover frequencies [Hz]. $^{\dagger}$APR not converged.}
+\label{tab:freq}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrrrrrrrr}
+\toprule
+EOS & 100 & 245 & 300 & 642 & 716 & $f_K$ & $\delta_{42}(642)$ & $k_{4,K}$ & $f_K$ & $f_{\mathrm{br},B}$ & $f_{\mathrm{br}}$ \\
+\midrule
+\texttt{APR}$^{\dagger}$ & 0.0021 & 0.0129 & 0.0192 & 0.0880 & 0.1096 & 0.2388 & 0.0270 & $-0.0733$ & 1057 & 2164 & 3905 \\
+\texttt{SLy4} & 0.0039 & 0.0235 & 0.0351 & 0.1607 & 0.2001 & 0.3974 & 0.0343 & $+0.0848$ & 1010 & 1601 & 3468 \\
+\texttt{BSk20} & 0.0041 & 0.0245 & 0.0366 & 0.1678 & 0.2089 & 0.4105 & 0.0363 & $+0.0887$ & 1004 & 1567 & 3371 \\
+\texttt{BSk26} & 0.0041 & 0.0248 & 0.0370 & 0.1695 & 0.2111 & 0.4114 & 0.0369 & $+0.0896$ & 1000 & 1559 & 3341 \\
+\texttt{BSk25} & 0.0050 & 0.0304 & 0.0454 & 0.2078 & 0.2588 & 0.4332 & 0.0440 & $+0.0916$ & 927 & 1408 & 3062 \\
+\texttt{BSk21} & 0.0053 & 0.0319 & 0.0477 & 0.2183 & 0.2719 & 0.4335 & 0.0474 & $+0.0941$ & 905 & 1374 & 2949 \\
+\texttt{BSk24} & 0.0053 & 0.0318 & 0.0475 & 0.2176 & 0.2710 & 0.4321 & 0.0470 & $+0.0933$ & 905 & 1376 & 2961 \\
+\texttt{BSk22} & 0.0058 & 0.0351 & 0.0525 & 0.2403 & 0.2992 & 0.4284 & 0.0515 & $+0.0918$ & 857 & 1310 & 2829 \\
+\texttt{DD2} & 0.0062 & 0.0374 & 0.0558 & 0.2556 & 0.3183 & 0.4407 & 0.0573 & $+0.0987$ & 843 & 1270 & 2683 \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+\begin{table}[H]
+\centering
+\small
+\caption{Mass dependence of the dimensional and dimensionless Branch~A quantities.}
+\label{tab:mass}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrrrr}
+\toprule
+EOS & $M$ [$M_\odot$] & $R$ [km] & $k_4$ [km$^2$] & $\rho_{42}(642)$ & $\delta_{42}(642)$ & $k_{4,K}$ & $f_{\mathrm{br},B}$ [Hz] \\
+\midrule
+\texttt{SLy4} & 1.27 & 11.767 & $+219.23$ & 0.1853 & 0.0397 & $+0.0876$ & 1491 \\
+\texttt{SLy4} & 1.80 & 11.259 & $+99.71$ & 0.0921 & 0.0180 & $+0.0644$ & 2115 \\
+\texttt{BSk24} & 2.00 & 12.302 & $+122.18$ & 0.1127 & 0.0221 & $+0.0672$ & 1912 \\
+\texttt{DD2} & 2.00 & 13.133 & $+175.57$ & 0.1496 & 0.0318 & $+0.0794$ & 1660 \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+\begin{table}[H]
+\centering
+\small
+\caption{Read2009 PP baselines at $1.4\,M_\odot$: the delta-shell part $B_{4,\delta}$ largely cancels $B_{4,\mathrm{smooth}}$.}
+\label{tab:pp}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrrrrr}
+\toprule
+EOS & $R$ [km] & $B_{4,\mathrm{sm}}$ & $B_{4,\delta}$ & $B_4$ & $k_{4,B}$ [km$^2$] & $k_4$ [km$^2$] & $\rho_{42}(642)$ & $\delta_{42}(642)$ \\
+\midrule
+\texttt{SLy\_\hspace{0pt}PP} & 11.706 & $+8.1495\times 10^{-3}$ & $-8.5290\times 10^{-3}$ & $-3.7948\times 10^{-4}$ & $-15.71$ & $-712.30$ & 0.0028 & 0.1289 \\
+\texttt{APR4\_\hspace{0pt}PP} & 11.320 & $+7.8562\times 10^{-3}$ & $-6.8902\times 10^{-3}$ & $+9.6598\times 10^{-4}$ & $+40.99$ & $-593.17$ & 0.0074 & 0.1074 \\
+\texttt{H4\_\hspace{0pt}PP} & 13.952 & $+2.2807\times 10^{-2}$ & $-2.0446\times 10^{-2}$ & $+2.3613\times 10^{-3}$ & $+81.64$ & $-1150.24$ & 0.0148 & 0.2082 \\
+\texttt{MPA1\_\hspace{0pt}PP} & 12.434 & $+1.0329\times 10^{-2}$ & $-1.5778\times 10^{-2}$ & $-5.4494\times 10^{-3}$ & $-206.18$ & $-1108.59$ & 0.0373 & 0.2007 \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+\begin{table}[H]
+\centering
+\small
+\caption{Admixture scan at $1.4\,M_\odot$. Although $B_2$ and $B_4$ shrink by orders of magnitude with $a/b$, the dimensionless ratio $\rho_{42}(642\,\mathrm{Hz})$ stays between about $0.10$ and $0.41$.}
+\label{tab:admix}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrrrrr}
+\toprule
+EOS & $a/b$ & $B_2$ & $B_4$ & $k_{4,B}$ [km$^2$] & $k_4$ [km$^2$] & $\rho_{42}(642)$ & $\delta_{42}(642)$ & $f_{\mathrm{br},B}$ [Hz] \\
+\midrule
+\texttt{SLy4} & 10 & $+9.323\times 10^{-7}$ & $+7.069\times 10^{-4}$ & $+758.14$ & $+59.83$ & 0.1372 & 0.0108 & 1733 \\
+\texttt{SLy4} & 100 & $+9.256\times 10^{-8}$ & $+6.982\times 10^{-5}$ & $+754.31$ & $+56.00$ & 0.1365 & 0.0101 & 1737 \\
+\texttt{SLy4} & 227 & $+3.814\times 10^{-8}$ & $+2.892\times 10^{-5}$ & $+758.23$ & $+59.92$ & 0.1372 & 0.0108 & 1733 \\
+\texttt{SLy4} & 500 & $+1.466\times 10^{-8}$ & $+1.128\times 10^{-5}$ & $+769.91$ & $+71.60$ & 0.1394 & 0.0130 & 1720 \\
+\texttt{SLy4} & 1000 & $+4.879\times 10^{-9}$ & $+3.945\times 10^{-6}$ & $+808.46$ & $+110.15$ & 0.1463 & 0.0199 & 1678 \\
+\texttt{SLy4} & 3000 & $-1.644\times 10^{-9}$ & $-9.510\times 10^{-7}$ & $+578.59$ & $-119.72$ & 0.1047 & 0.0217 & 1984 \\
+\texttt{SLy4} & 10000 & $-3.927\times 10^{-9}$ & $-2.665\times 10^{-6}$ & $+678.54$ & $-19.77$ & 0.1228 & 0.0036 & 1832 \\
+\texttt{DD2} & 10 & $+1.203\times 10^{-6}$ & $+1.499\times 10^{-3}$ & $+1245.54$ & $+149.59$ & 0.2254 & 0.0271 & 1352 \\
+\texttt{DD2} & 100 & $+1.202\times 10^{-7}$ & $+1.494\times 10^{-4}$ & $+1243.15$ & $+147.20$ & 0.2250 & 0.0266 & 1353 \\
+\texttt{DD2} & 227 & $+4.949\times 10^{-8}$ & $+6.200\times 10^{-5}$ & $+1252.88$ & $+156.92$ & 0.2268 & 0.0284 & 1348 \\
+\texttt{DD2} & 500 & $+1.898\times 10^{-8}$ & $+2.431\times 10^{-5}$ & $+1280.80$ & $+184.85$ & 0.2318 & 0.0335 & 1333 \\
+\texttt{DD2} & 1000 & $+6.270\times 10^{-9}$ & $+8.611\times 10^{-6}$ & $+1373.32$ & $+277.37$ & 0.2486 & 0.0502 & 1288 \\
+\texttt{DD2} & 3000 & $-2.209\times 10^{-9}$ & $-1.860\times 10^{-6}$ & $+842.21$ & $-253.74$ & 0.1524 & 0.0459 & 1644 \\
+\texttt{DD2} & 10000 & $-5.178\times 10^{-9}$ & $-5.527\times 10^{-6}$ & $+1067.37$ & $-28.58$ & 0.1932 & 0.0052 & 1460 \\
+\texttt{SLy\_\hspace{0pt}PP} & 10 & $+9.306\times 10^{-7}$ & $+7.549\times 10^{-5}$ & $+81.12$ & $-615.47$ & 0.0147 & 0.1114 & 5298 \\
+\texttt{SLy\_\hspace{0pt}PP} & 100 & $+9.237\times 10^{-8}$ & $+5.319\times 10^{-6}$ & $+57.58$ & $-639.01$ & 0.0104 & 0.1157 & 6288 \\
+\texttt{SLy\_\hspace{0pt}PP} & 227 & $+3.806\times 10^{-8}$ & $+1.416\times 10^{-7}$ & $+3.72$ & $-692.87$ & 0.0007 & 0.1254 & 24735 \\
+\texttt{SLy\_\hspace{0pt}PP} & 500 & $+1.463\times 10^{-8}$ & $-2.117\times 10^{-6}$ & $-144.76$ & $-841.35$ & 0.0262 & 0.1523 & 3966 \\
+\texttt{SLy\_\hspace{0pt}PP} & 1000 & $+4.869\times 10^{-9}$ & $-3.062\times 10^{-6}$ & $-628.98$ & $-1325.57$ & 0.1138 & 0.2399 & 1902 \\
+\texttt{SLy\_\hspace{0pt}PP} & 3000 & $-1.641\times 10^{-9}$ & $-3.694\times 10^{-6}$ & $+2250.99$ & $+1554.40$ & 0.4074 & 0.2814 & 1006 \\
+\texttt{SLy\_\hspace{0pt}PP} & 10000 & $-3.921\times 10^{-9}$ & $-3.916\times 10^{-6}$ & $+998.80$ & $+302.21$ & 0.1808 & 0.0547 & 1510 \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{figures/fig3_branch_a_freq_scaling.pdf}
+\caption{Branch~A: (a) dimensionless $\rho_{42}(f)$ (solid) and $\delta_{42}(f)$ (dashed) versus spin frequency, with the pulsar frequencies, the Kepler band and the crossover $\rho_{42}=1$; (b) dimensional $k_4$ versus $R_{1.4}$.}
+\end{figure}
+
+\section{Review item 2: Branch~B module repair, fresh runs, non-linearized minimax and per-object pulsars}
+\label{sec:item2}
+The missing module \texttt{derive\_\hspace{0pt}independent\_\hspace{0pt}l1\_\hspace{0pt}aether.\hspace{0pt}py} (4D covariant SymPy operators) is now bundled, and \texttt{derived\_\hspace{0pt}formulas.json} is present. The $\ell=1$ GLL-SEM stability thresholds and the Route~2 scans were recomputed from scratch for the nine nuclear EOSs and the SLy\_PP and APR4\_PP baselines. The fresh PP Route~2 values reproduce v1 exactly; the fresh nuclear-EOS values differ from v1 by up to $7\%$ in $c_{14}^{*}$ (largest for APR at $2.0\,M_\odot$), so the v1 linearized 36-star minimax $6.508\times10^{-8}$ becomes $6.744\times10^{-8}$ on the fresh data.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Fresh Branch~B: $\ell=1$ threshold $c_{2,\mathrm{crit}}$ ($c_1=c_{14}=10^{-6}$, $k_T=1$), Route~2 $|\hat\alpha_2|$ at benchmark \texttt{b1}, and the cancellation point $c_{14}^{*}$.}
+\label{tab:l1}
+\begin{tabular}{lrrrrr}
+\toprule
+EOS & $R_{1.4}$ [km] & $c_{2,\mathrm{crit}}(1.4)$ & $c_{2,\mathrm{crit}}(2.0)$ & $|\hat\alpha_2|_{\texttt{b1}}(1.4)$ & $c_{14}^{*}(1.4)$ \\
+\midrule
+\texttt{APR} & 11.345 & $6.114\times 10^{-7}$ & $c_2$-indep. & $6.983\times 10^{-7}$ & $2.611\times 10^{-7}$ \\
+\texttt{SLy4} & 11.701 & $5.457\times 10^{-7}$ & $c_2$-indep. & $6.897\times 10^{-7}$ & $2.540\times 10^{-7}$ \\
+\texttt{BSk20} & 11.743 & $5.122\times 10^{-7}$ & $c_2$-indep. & $6.915\times 10^{-7}$ & $2.496\times 10^{-7}$ \\
+\texttt{BSk26} & 11.776 & $5.067\times 10^{-7}$ & $c_2$-indep. & $6.911\times 10^{-7}$ & $2.493\times 10^{-7}$ \\
+\texttt{BSk25} & 12.388 & $3.869\times 10^{-7}$ & $c_2$-indep. & $7.009\times 10^{-7}$ & $2.120\times 10^{-7}$ \\
+\texttt{BSk24} & 12.591 & $3.721\times 10^{-7}$ & $c_2$-indep. & $6.896\times 10^{-7}$ & $2.241\times 10^{-7}$ \\
+\texttt{BSk21} & 12.590 & $3.714\times 10^{-7}$ & $c_2$-indep. & $6.893\times 10^{-7}$ & $2.244\times 10^{-7}$ \\
+\texttt{BSk22} & 13.051 & $3.361\times 10^{-7}$ & $4.388\times 10^{-5}$ & $6.697\times 10^{-7}$ & $2.384\times 10^{-7}$ \\
+\texttt{DD2} & 13.198 & $3.147\times 10^{-7}$ & $2.750\times 10^{-6}$ & $6.526\times 10^{-7}$ & $2.741\times 10^{-7}$ \\
+\texttt{SLy\_\hspace{0pt}PP} & 11.706 & $5.479\times 10^{-7}$ & $c_2$-indep. & $6.572\times 10^{-7}$ & $3.224\times 10^{-7}$ \\
+\texttt{APR4\_\hspace{0pt}PP} & 11.320 & $6.105\times 10^{-7}$ & $c_2$-indep. & $6.713\times 10^{-7}$ & $3.183\times 10^{-7}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{table}[H]
+\centering
+\caption{Route~2 minimax $\min_{c_{14}}\max_i|\hat\alpha_{2,i}(c_{14})|$ on the slice $(c_1,c_2)=(3.6\times10^{-6},10^{-4})$: linearized affine estimate versus exact non-linearized evaluation, and ratios to the combined ($1.6\times10^{-9}$), B1937+21 ($2.5\times10^{-8}$) and J1744-1134 ($1.5\times10^{-8}$) bounds.}
+\label{tab:mm}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Subset & $n$ & lin. & non-lin. & diff.\ [\%] & $c_{14}^{\mathrm{mm}}$ & /comb. & /B1937 & /J1744 \\
+\midrule
+All 9 modern nuclear EOSs (1.2-2.0 $M_\odot$, 36 stars) & 36 & $6.744\times 10^{-8}$ & $6.773\times 10^{-8}$ & $+0.44$ & $2.239\times 10^{-7}$ & 42.3 & 2.71 & 4.52 \\
+6 strictly causal-to-Mmax nuclear EOSs (1.2-2.0 $M_\odot$, 24 stars) & 24 & $6.744\times 10^{-8}$ & $6.773\times 10^{-8}$ & $+0.44$ & $2.239\times 10^{-7}$ & 42.3 & 2.71 & 4.52 \\
+6 unified Brussels-Montreal BSk20-26 EOSs (1.2-2.0 $M_\odot$, 24 stars) & 24 & $3.347\times 10^{-8}$ & $3.349\times 10^{-8}$ & $+0.06$ & $2.638\times 10^{-7}$ & 20.9 & 1.34 & 2.23 \\
+All 9 modern nuclear EOSs (1.4-2.0 $M_\odot$, 27 stars) & 27 & $6.744\times 10^{-8}$ & $6.773\times 10^{-8}$ & $+0.44$ & $2.239\times 10^{-7}$ & 42.3 & 2.71 & 4.52 \\
+Single-EOS mass spread: APR (1.2-2.0 $M_\odot$, 4 stars) & 4 & $4.206\times 10^{-8}$ & $4.219\times 10^{-8}$ & $+0.30$ & $2.383\times 10^{-7}$ & 26.4 & 1.69 & 2.81 \\
+Single-EOS mass spread: SLy4 (1.2-2.0 $M_\odot$, 4 stars) & 4 & $5.306\times 10^{-8}$ & $5.330\times 10^{-8}$ & $+0.46$ & $2.028\times 10^{-7}$ & 33.3 & 2.13 & 3.55 \\
+Single-EOS mass spread: BSk20 (1.2-2.0 $M_\odot$, 4 stars) & 4 & $2.201\times 10^{-8}$ & $2.203\times 10^{-8}$ & $+0.13$ & $2.473\times 10^{-7}$ & 13.8 & 0.88 & 1.47 \\
+Single-EOS mass spread: BSk26 (1.2-2.0 $M_\odot$, 4 stars) & 4 & $2.196\times 10^{-8}$ & $2.199\times 10^{-8}$ & $+0.13$ & $2.487\times 10^{-7}$ & 13.7 & 0.88 & 1.47 \\
+Single-EOS mass spread: BSk25 (1.2-2.0 $M_\odot$, 4 stars) & 4 & $3.040\times 10^{-8}$ & $3.036\times 10^{-8}$ & $-0.11$ & $2.646\times 10^{-7}$ & 19.0 & 1.21 & 2.02 \\
+Single-EOS mass spread: BSk24 (1.2-2.0 $M_\odot$, 4 stars) & 4 & $2.706\times 10^{-8}$ & $2.703\times 10^{-8}$ & $-0.10$ & $2.711\times 10^{-7}$ & 16.9 & 1.08 & 1.80 \\
+Single-EOS mass spread: BSk21 (1.2-2.0 $M_\odot$, 4 stars) & 4 & $2.775\times 10^{-8}$ & $2.772\times 10^{-8}$ & $-0.10$ & $2.725\times 10^{-7}$ & 17.3 & 1.11 & 1.85 \\
+Single-EOS mass spread: BSk22 (1.2-2.0 $M_\odot$, 4 stars) & 4 & $1.936\times 10^{-8}$ & $1.935\times 10^{-8}$ & $-0.07$ & $2.725\times 10^{-7}$ & 12.1 & 0.77 & 1.29 \\
+Single-EOS mass spread: DD2 (1.2-2.0 $M_\odot$, 4 stars) & 4 & $1.797\times 10^{-8}$ & $1.796\times 10^{-8}$ & $-0.04$ & $3.054\times 10^{-7}$ & 11.2 & 0.72 & 1.20 \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+The non-linearized objective is evaluated with the exact Route~2 spectral model, interpolated with cubic splines on $c_{14}\in[0.5,4.5]\times10^{-7}$ and refined by bounded minimization; a direct exact evaluation at the optimum gives $6.7735\times 10^{-8}$, identical to the tabulated non-linearized value. Changing $c_2$ moves the result: at the same $(c_1,c_{14})$ the maximum is $3.996\times 10^{-7}$ for $c_2=10^{-5}$ and $8.760\times 10^{-8}$ for $c_2=10^{-3}$. In the $c_1$ scan constrained by $\ell=1$ stability, the smallest value on the scanned grid $c_1\in\{1.5,2.5,3.6,6,10,20,50,100\}\times10^{-6}$ is found at $c_1=3.6\times10^{-6}$; for $c_1\le 2.5\times10^{-6}$ and $c_1\ge 6\times10^{-6}$ the optimum lies at an edge of the sampled $c_{14}$ interval, so the $c_1$ scan is a grid check, not a proof of a global two-parameter minimum.
+
+\subsection{Per-object observed pulsar analysis}
+\label{sec:pulsar}
+The published pulsar list used by \texttt{aether\_\hspace{0pt}scan\_\hspace{0pt}independent.\hspace{0pt}py} (Shao et al.\ 2013) contains two solitary millisecond pulsars: PSR B1937+21 ($P=1.5578$\,ms, $f=641.93$\,Hz, 95\% bound $2.5\times10^{-8}$) and PSR J1744-1134 ($P=4.0745$\,ms, $f=245.43$\,Hz, 95\% bound $1.5\times10^{-8}$). The independent Monte Carlo reproduces $2.579\times 10^{-8}$, $1.638\times 10^{-8}$ and $1.605\times 10^{-9}$ for the combined bound. The combined bound $1.6\times10^{-9}$ assumes that $\hat\alpha_2$ is the same for both stars. In the strong-field model $\hat\alpha_2$ depends on mass and EOS, and the masses of both solitary pulsars are unmeasured. A single object with free $c_{14}$ can be cancelled at $c_{14}=c_{14}^{*}(M)$, so a single-object bound does not by itself exclude the model; the relevant per-object test is the two-object normalized minimax $\min_{c_{14}}\max\!\left(|\hat\alpha_2(M_B)|/2.5\times10^{-8},\,|\hat\alpha_2(M_J)|/1.5\times10^{-8}\right)$ over mass pairs.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Per-object analysis. Columns 2--4: benchmark \texttt{b1} value at $1.4\,M_\odot$ and its ratio to each individual bound. Columns 6--9: two-object normalized minimax over $(M_{\mathrm{B1937}},M_{\mathrm{J1744}})\in\{1.2,1.4,1.8,2.0\}^2\,M_\odot$; last column: number of distinct-mass pairs (of 12) above 1.}
+\label{tab:po}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrcrrc}
+\toprule
+EOS & $|\hat\alpha_2|_{\texttt{b1}}$ & /B1937 & /J1744 & $c_{14}^{*}$ & worst $(M_B,M_J)$ & worst & $(1.4,2.0)$ & $>1$ \\
+\midrule
+\texttt{APR} & $6.983\times 10^{-7}$ & 27.9 & 46.6 & $2.611\times 10^{-7}$ & (2.0, 1.2) & 2.154 & 1.319 & 6/12 \\
+\texttt{SLy4} & $6.897\times 10^{-7}$ & 27.6 & 46.0 & $2.540\times 10^{-7}$ & (2.0, 1.2) & 2.728 & 1.991 & 6/12 \\
+\texttt{BSk20} & $6.915\times 10^{-7}$ & 27.7 & 46.1 & $2.496\times 10^{-7}$ & (2.0, 1.2) & 1.129 & 0.529 & 2/12 \\
+\texttt{BSk26} & $6.911\times 10^{-7}$ & 27.6 & 46.1 & $2.493\times 10^{-7}$ & (2.0, 1.2) & 1.126 & 0.503 & 2/12 \\
+\texttt{BSk25} & $7.009\times 10^{-7}$ & 28.0 & 46.7 & $2.120\times 10^{-7}$ & (2.0, 1.4) & 1.543 & 1.494 & 3/12 \\
+\texttt{BSk24} & $6.896\times 10^{-7}$ & 27.6 & 46.0 & $2.241\times 10^{-7}$ & (2.0, 1.4) & 1.375 & 1.329 & 2/12 \\
+\texttt{BSk21} & $6.893\times 10^{-7}$ & 27.6 & 46.0 & $2.244\times 10^{-7}$ & (2.0, 1.4) & 1.410 & 1.362 & 2/12 \\
+\texttt{BSk22} & $6.697\times 10^{-7}$ & 26.8 & 44.6 & $2.384\times 10^{-7}$ & (2.0, 1.4) & 0.986 & 0.949 & 0/12 \\
+\texttt{DD2} & $6.526\times 10^{-7}$ & 26.1 & 43.5 & $2.741\times 10^{-7}$ & (1.8, 1.4) & 0.905 & 0.563 & 0/12 \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{figures/fig2_branch_b_l1_route2.pdf}
+\caption{Fresh Branch~B: (a) $\ell=1$ threshold $c_{2,\mathrm{crit}}$ versus $R_{1.4}$; (b) per-object two-pulsar normalized minimax.}
+\end{figure}
+
+\section{Review item 3: APR and BSk25 convergence, and the controlled PP-smoothing limit}
+\label{sec:item3}
+The APR interpolation scale is varied through the uniform knot spacing $\Delta\xi$ in $\log_{10}\rho$ and through the interpolant ($C^2$ cubic spline, quintic spline, $C^1$ PCHIP, raw knots); the spatial response mesh is varied through $N_R\in\{1000,2000,3000\}$. For BSk25 the EOS-table density $n_{\mathrm{grid}}$ and the mesh are varied. Cubic and quintic APR variants with $\Delta\xi=0.05$ (and cubic on raw knots) were not usable because $H(\xi)$ ceased to be strictly increasing; this is itself a sign of interpolation sensitivity. $R$ and $c_{2,\mathrm{crit}}$ of APR change by less than $0.1\%$ across variants, but $B_4$ and $k_4$ vary by orders of magnitude and change sign. The APR $B_4$ and $k_4$ are therefore reported as not converged. BSk25 is insensitive to $n_{\mathrm{grid}}$ but not to the mesh: $k_4$ changes by $-8.14$\% from $N_R=2000$ to $3000$, and the stationarity residual $|\Delta\lambda_{a_3}|$ remains at the $10^{-3}$--$10^{-2}$ level.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Targeted convergence study of APR and BSk25 at $1.4\,M_\odot$.}
+\label{tab:conv}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrlrrrrrrrrr}
+\toprule
+case & $\Delta\xi$ & interp. & $n_{\mathrm{grid}}$ & $N_R$ & $R$ [km] & $B_2$ & $B_4$ & $k_4$ [km$^2$] & $f_{\mathrm{br},B}$ & $\Delta\lambda_{a_3}$ & $c_{2,\mathrm{crit}}$ \\
+\midrule
+\texttt{APR\_\hspace{0pt}cub\_\hspace{0pt}dxi0.20} & 0.200 & cubic & -- & 2000 & 11.3461 & $2.35502\times 10^{-5}$ & $+2.2877\times 10^{-2}$ & $+337.53$ & 1531 & $-6.3\times 10^{-4}$ & $6.1174\times 10^{-7}$ \\
+\texttt{APR\_\hspace{0pt}cub\_\hspace{0pt}dxi0.15} & 0.150 & cubic & -- & 2000 & 11.3444 & $2.35511\times 10^{-5}$ & $+1.9182\times 10^{-2}$ & $+180.42$ & 1672 & $+1.0\times 10^{-5}$ & -- \\
+\texttt{APR\_\hspace{0pt}cub\_\hspace{0pt}dxi0.10\_\hspace{0pt}v1} & 0.100 & cubic & -- & 2000 & 11.3454 & $2.35551\times 10^{-5}$ & $+1.1450\times 10^{-2}$ & $-149.32$ & 2164 & $+4.0\times 10^{-3}$ & $6.1143\times 10^{-7}$ \\
+\texttt{APR\_\hspace{0pt}cub\_\hspace{0pt}dxi0.075} & 0.075 & cubic & -- & 2000 & 11.3450 & $2.35622\times 10^{-5}$ & $+9.0021\times 10^{-2}$ & $+3184.49$ & 772 & $+6.8\times 10^{-3}$ & $6.1142\times 10^{-7}$ \\
+\texttt{APR\_\hspace{0pt}cub\_\hspace{0pt}dxi0.025} & 0.025 & cubic & -- & 2000 & 11.3449 & $2.35731\times 10^{-5}$ & $+1.8279\times 10^{-1}$ & $+7117.19$ & 542 & $+9.0\times 10^{-3}$ & $6.1139\times 10^{-7}$ \\
+\texttt{APR\_\hspace{0pt}qui\_\hspace{0pt}dxi0.10} & 0.100 & quintic & -- & 2000 & 11.3454 & $2.35535\times 10^{-5}$ & $+8.0134\times 10^{-3}$ & $-295.16$ & 2587 & $+3.8\times 10^{-3}$ & -- \\
+\texttt{APR\_\hspace{0pt}pchip\_\hspace{0pt}dxi0.10} & 0.100 & pchip & -- & 2000 & 11.3454 & $2.35504\times 10^{-5}$ & $+2.0172\times 10^{-2}$ & $+222.11$ & 1630 & $+7.5\times 10^{-4}$ & -- \\
+\texttt{APR\_\hspace{0pt}pchip\_\hspace{0pt}raw} & raw & pchip & -- & 2000 & 11.3449 & $2.35615\times 10^{-5}$ & $+1.2372\times 10^{-1}$ & $+4614.95$ & 658 & $+7.1\times 10^{-3}$ & -- \\
+\texttt{APR\_\hspace{0pt}mesh\_\hspace{0pt}NR1000} & 0.100 & cubic & -- & 1000 & 11.3454 & $2.36097\times 10^{-5}$ & $-1.2793\times 10^{-2}$ & $-1177.26$ & 2050 & $-9.0\times 10^{-3}$ & -- \\
+\texttt{APR\_\hspace{0pt}mesh\_\hspace{0pt}NR3000} & 0.100 & cubic & -- & 3000 & 11.3454 & $2.35621\times 10^{-5}$ & $+8.5281\times 10^{-3}$ & $-273.48$ & 2508 & $-2.2\times 10^{-3}$ & -- \\
+\texttt{BSk25\_\hspace{0pt}ng1000} & -- & -- & 1000 & 2000 & 12.3879 & $2.64534\times 10^{-5}$ & $+3.0939\times 10^{-2}$ & $+264.36$ & 1395 & $+1.5\times 10^{-2}$ & $3.8695\times 10^{-7}$ \\
+\texttt{BSk25\_\hspace{0pt}ng2500} & -- & -- & 2500 & 2000 & 12.3879 & $2.64534\times 10^{-5}$ & $+3.0939\times 10^{-2}$ & $+264.34$ & 1395 & $+1.5\times 10^{-2}$ & -- \\
+\texttt{BSk25\_\hspace{0pt}ng5000\_\hspace{0pt}v1} & -- & -- & 5000 & 2000 & 12.3879 & $2.64534\times 10^{-5}$ & $+3.0939\times 10^{-2}$ & $+264.35$ & 1395 & $+1.5\times 10^{-2}$ & $3.8695\times 10^{-7}$ \\
+\texttt{BSk25\_\hspace{0pt}ng10000} & -- & -- & 10000 & 2000 & 12.3879 & $2.64534\times 10^{-5}$ & $+3.0939\times 10^{-2}$ & $+264.35$ & 1395 & $+1.5\times 10^{-2}$ & $3.8695\times 10^{-7}$ \\
+\texttt{BSk25\_\hspace{0pt}mesh\_\hspace{0pt}NR1000} & -- & -- & 5000 & 1000 & 12.3879 & $2.66558\times 10^{-5}$ & $+2.5880\times 10^{-2}$ & $+65.67$ & 1531 & $-1.2\times 10^{-1}$ & -- \\
+\texttt{BSk25\_\hspace{0pt}mesh\_\hspace{0pt}NR3000} & -- & -- & 5000 & 3000 & 12.3879 & $2.64722\times 10^{-5}$ & $+3.0391\times 10^{-2}$ & $+242.83$ & 1408 & $-2.2\times 10^{-3}$ & -- \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+For the controlled smoothing limit, each step of $\Gamma = d\ln P/d\ln\rho$ of a Read2009 PP EOS is replaced by a $\tanh$ transition of width $\delta=\Delta\log_{10}\rho$, keeping the asymptotic polytropic segments; the smoothed EOS is $C^\infty$ and has no delta shells, so $B_{4,\delta}=0$ identically. As $\delta\to 0$, the smoothed EOS approaches the sharp PP in $R$ and $B_2$, but $B_{4,\mathrm{smooth}}(\delta)$ grows instead of approaching $B_{4,\mathrm{smooth}}(\mathrm{PP})+B_{4,\delta}(\mathrm{PP})$. At moderate widths $\delta=0.1$--$0.2$ the smoothed SLy\_PP gives $k_4\approx +187\,\mathrm{km}^2$, close to smooth SLy4 ($+189.34\,\mathrm{km}^2$). The sharp-PP delta-shell cancellation is therefore not recovered as a limit of smoothed EOSs within this solver; the treatment of steep transition layers dominates $B_4$.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Controlled $\tanh$-smoothed PP limit at $1.4\,M_\odot$ (sharp = unsmoothed PP).}
+\label{tab:pps}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llrrrrrrrr}
+\toprule
+PP & $\delta$ & $N_R$ & $R$ [km] & $B_{4,\mathrm{smooth}}$ & $B_{4,\delta}$ & $B_4(\delta)$ & $B_{4,\mathrm{total}}(\mathrm{PP})$ & $k_4$ [km$^2$] & $\Delta\lambda_{a_3}$ \\
+\midrule
+\texttt{SLy\_\hspace{0pt}PP} & sharp & 2000 & 11.7061 & $+8.1494\times 10^{-3}$ & $-8.5290\times 10^{-3}$ & $-3.7958\times 10^{-4}$ & $-3.7958\times 10^{-4}$ & $-712.30$ & $-5.8\times 10^{-6}$ \\
+\texttt{SLy\_\hspace{0pt}PP} & 0.200 & 2000 & 11.7303 & $+2.1217\times 10^{-2}$ & 0 & $+2.1217\times 10^{-2}$ & $-3.7958\times 10^{-4}$ & $+186.71$ & $-7.8\times 10^{-6}$ \\
+\texttt{SLy\_\hspace{0pt}PP} & 0.100 & 2000 & 11.7141 & $+2.1337\times 10^{-2}$ & 0 & $+2.1337\times 10^{-2}$ & $-3.7958\times 10^{-4}$ & $+187.28$ & $-4.3\times 10^{-5}$ \\
+\texttt{SLy\_\hspace{0pt}PP} & 0.050 & 2000 & 11.7095 & $+2.1683\times 10^{-2}$ & 0 & $+2.1683\times 10^{-2}$ & $-3.7958\times 10^{-4}$ & $+201.09$ & $+4.5\times 10^{-5}$ \\
+\texttt{SLy\_\hspace{0pt}PP} & 0.020 & 2000 & 11.7072 & $+2.5270\times 10^{-2}$ & 0 & $+2.5270\times 10^{-2}$ & $-3.7958\times 10^{-4}$ & $+350.39$ & $+7.0\times 10^{-4}$ \\
+\texttt{SLy\_\hspace{0pt}PP} & 0.010 & 2400 & 11.7066 & $+2.8278\times 10^{-2}$ & 0 & $+2.8278\times 10^{-2}$ & $-3.7958\times 10^{-4}$ & $+476.12$ & $+7.5\times 10^{-4}$ \\
+\texttt{SLy\_\hspace{0pt}PP} & 0.005 & 2400 & 11.7063 & $+3.7992\times 10^{-2}$ & 0 & $+3.7992\times 10^{-2}$ & $-3.7958\times 10^{-4}$ & $+876.66$ & $+5.7\times 10^{-4}$ \\
+\texttt{SLy\_\hspace{0pt}PP} & 0.002 & 2400 & 11.7062 & $+6.7161\times 10^{-2}$ & 0 & $+6.7161\times 10^{-2}$ & $-3.7958\times 10^{-4}$ & $+2080.07$ & $+3.7\times 10^{-4}$ \\
+\texttt{APR4\_\hspace{0pt}PP} & sharp & 2000 & 11.3197 & $+7.8564\times 10^{-3}$ & $-6.8902\times 10^{-3}$ & $+9.6618\times 10^{-4}$ & $+9.6618\times 10^{-4}$ & $-593.17$ & $-1.9\times 10^{-6}$ \\
+\texttt{APR4\_\hspace{0pt}PP} & 0.200 & 2000 & 11.1130 & $+1.7794\times 10^{-2}$ & 0 & $+1.7794\times 10^{-2}$ & $+9.6618\times 10^{-4}$ & $+165.39$ & $-2.8\times 10^{-6}$ \\
+\texttt{APR4\_\hspace{0pt}PP} & 0.100 & 2000 & 11.1927 & $+1.8309\times 10^{-2}$ & 0 & $+1.8309\times 10^{-2}$ & $+9.6618\times 10^{-4}$ & $+168.77$ & $-2.1\times 10^{-5}$ \\
+\texttt{APR4\_\hspace{0pt}PP} & 0.050 & 2000 & 11.2499 & $+1.8979\times 10^{-2}$ & 0 & $+1.8979\times 10^{-2}$ & $+9.6618\times 10^{-4}$ & $+185.17$ & $-2.0\times 10^{-5}$ \\
+\texttt{APR4\_\hspace{0pt}PP} & 0.020 & 2000 & 11.2902 & $+2.2858\times 10^{-2}$ & 0 & $+2.2858\times 10^{-2}$ & $+9.6618\times 10^{-4}$ & $+342.53$ & $+3.6\times 10^{-4}$ \\
+\texttt{APR4\_\hspace{0pt}PP} & 0.010 & 2400 & 11.3047 & $+2.6880\times 10^{-2}$ & 0 & $+2.6880\times 10^{-2}$ & $+9.6618\times 10^{-4}$ & $+511.24$ & $+4.3\times 10^{-4}$ \\
+\texttt{APR4\_\hspace{0pt}PP} & 0.005 & 2400 & 11.3121 & $+3.8762\times 10^{-2}$ & 0 & $+3.8762\times 10^{-2}$ & $+9.6618\times 10^{-4}$ & $+1013.13$ & $+3.1\times 10^{-4}$ \\
+\texttt{APR4\_\hspace{0pt}PP} & 0.002 & 2400 & 11.3166 & $+7.1117\times 10^{-2}$ & 0 & $+7.1117\times 10^{-2}$ & $+9.6618\times 10^{-4}$ & $+2382.26$ & $+2.3\times 10^{-4}$ \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{figures/fig4_convergence_and_pp_limit.pdf}
+\caption{(a) $B_4(\delta)$ of the smoothed SLy\_PP and APR4\_PP families versus transition width; (b) APR interpolation sensitivity and BSk25 mesh dependence of $k_4$.}
+\end{figure}
+
+\section{Review item 4: monotonicity and rounding audit}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Monotonicity audit on unrounded values. The correlation is strong but no ordering is strictly monotonic.}
+\label{tab:mono}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrlrl}
+\toprule
+ordering in $R_{1.4}$ & $n$ & $\rho_s$ & $\tau$ & strict & $n_{\mathrm{rev}}$ & reversals \\
+\midrule
+9 EOS: $B_4$ vs $R_{1.4}$ & 9 & $+0.983$ & $+0.944$ & no & 1 & \texttt{BSk21}$\to$\texttt{BSk24} \\
+8 EOS (excl. APR): $B_4$ vs $R_{1.4}$ & 8 & $+0.976$ & $+0.929$ & no & 1 & \texttt{BSk21}$\to$\texttt{BSk24} \\
+9 EOS: $k_4$ [$\mathrm{km}^2$] vs $R_{1.4}$ & 9 & $+0.983$ & $+0.944$ & no & 1 & \texttt{BSk21}$\to$\texttt{BSk24} \\
+8 EOS (excl. APR): $k_4$ [$\mathrm{km}^2$] vs $R_{1.4}$ & 8 & $+0.976$ & $+0.929$ & no & 1 & \texttt{BSk21}$\to$\texttt{BSk24} \\
+9 EOS: $k_{4,K}$ (dimensionless) vs $R_{1.4}$ & 9 & $+0.933$ & $+0.833$ & no & 2 & \texttt{BSk21}$\to$\texttt{BSk24}; \texttt{BSk24}$\to$\texttt{BSk22} \\
+8 EOS (excl. APR): $k_{4,K}$ vs $R_{1.4}$ & 8 & $+0.905$ & $+0.786$ & no & 2 & \texttt{BSk21}$\to$\texttt{BSk24}; \texttt{BSk24}$\to$\texttt{BSk22} \\
+9 EOS: $f_{\mathrm{break},B}$ [Hz] vs $R_{1.4}$ & 9 & $-0.983$ & $-0.944$ & no & 1 & \texttt{BSk21}$\to$\texttt{BSk24} \\
+8 EOS (excl. APR): $f_{\mathrm{break},B}$ [Hz] vs $R_{1.4}$ & 8 & $-0.976$ & $-0.929$ & no & 1 & \texttt{BSk21}$\to$\texttt{BSk24} \\
+9 EOS: $c_{2,\mathrm{crit}}(1.4\,M_\odot)$ vs $R_{1.4}$ & 9 & $-0.983$ & $-0.944$ & no & 1 & \texttt{BSk21}$\to$\texttt{BSk24} \\
+9 EOS: single-EOS Route 2 minimax vs $R_{1.4}$ & 9 & $-0.733$ & $-0.611$ & no & 2 & \texttt{APR}$\to$\texttt{SLy4}; \texttt{BSk26}$\to$\texttt{BSk25} \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+The v1 reversal of BSk25 above BSk21 and BSk24 in $k_4$ disappears when BSk25 is evaluated at $N_R=3000$ ($k_4=+242.83\,\mathrm{km}^2$), but the reversal between BSk21 and BSk24 remains for $B_4$, $k_4$, $k_{4,K}$, $f_{\mathrm{break},B}$ and $c_{2,\mathrm{crit}}$; these two EOSs have nearly identical radii. The correlations remain high, so the trend with $R_{1.4}$ is real but not strictly monotonic. Every numeric table cell in this report is generated from the v2 JSON files by \texttt{code/generate\_\hspace{0pt}reports\_\hspace{0pt}v2.\hspace{0pt}py}, and \texttt{code/verify\_\hspace{0pt}reports\_\hspace{0pt}v2.\hspace{0pt}py} checks each generated cell and prose number against those files.
+
+\paragraph{Rounding.}
+Every numeric value in v2 is rounded from the unrounded JSON value with round-half-to-even at the displayed number of digits, consistently across tables and prose. In v1, the $k_4$ column of Table~3 was printed with one decimal in both the EN and HU reports, for example $+264.3$ for BSk25 ($k_4=264.34797\,\mathrm{km}^2$ at $N_R=2000$), $+261.8$ for BSk21 and $+259.6$ for BSk24. This is internally consistent, but one decimal is coarser than the two decimals used elsewhere, and rounding cannot create or remove a reversal: the reversals listed above are found on the unrounded values. v2 prints $k_4$ with two decimals, for example $+264.35$ for the $N_R=2000$ BSk25 value (Table~\ref{tab:conv}), and uses the $N_R=3000$ value $+242.83\,\mathrm{km}^2$ for BSk25 in the Branch~A tables.
+
+\paragraph{Provenance of the Branch~A numbers.}
+The Branch~A coefficients in Tables~\ref{tab:dim}--\ref{tab:admix} and in the Branch~A numerical checks were not recomputed from scratch in v2. They are the v1 solver outputs of \texttt{coupled\_\hspace{0pt}o4\_\hspace{0pt}solve.\hspace{0pt}py}, to which v2 added the dimensional units and the frequency diagnostics $\rho_{42}(f)$, $\delta_{42}(f)$, $f_K$, $k_{4,K}$ and $f_{\mathrm{break}}$. The single exception is \texttt{core\_\hspace{0pt}BSk25\_\hspace{0pt}1.4}, which was replaced by the v2 response-mesh run at $N_R=3000$ (Section~\ref{sec:item3}); 16 of the 17 core, mass and PP rows and all 21 admixture rows are bit-identical to v1. The Branch~B results, the EOS validation, the convergence and PP-smoothing studies are fresh v2 runs.
+
+\section{Branch~A numerical checks}
+On smooth SLy4 at $1.4\,M_\odot$, changing $N_R$ from 2000 to 1500 changes $B_4$ by $+3.28\times 10^{-5}$\% and to 2500 by $-7.80\times 10^{-6}$\%; moving the outer boundary from $200R$ to $280R$ changes $B_4$ by $-0.022$\% and $k_4$ by $-0.102$\%. For smooth EOSs $B_{4,\delta}=0$ identically. In the $c_{14}=0$, $x=0$ null test $B_2=-1.18\times 10^{-12}$ and $B_4=+9.35\times 10^{-9}$, small compared with the physical values but not at machine precision. These checks concern the smooth SLy4 case and do not establish convergence for APR or BSk25.
+
+\section{What stands and what does not follow}
+\textbf{What stands.} (i) The EOS validation: all nine nuclear EOSs reach $M_{\max}\ge 2.048\,M_\odot$ and reproduce the reference radii. (ii) The $\ell=1$ thresholds at $1.4\,M_\odot$, $c_{2,\mathrm{crit}}$ from $3.15\times 10^{-7}$ to $6.11\times 10^{-7}$, reproduced by the fresh run. (iii) A strong, quantified EOS sensitivity of $B_4$ among the converged smooth EOSs, $B_4$ from $+2.146\times 10^{-2}$ to $+3.962\times 10^{-2}$ at $1.4\,M_\odot$. (iv) A strong sensitivity to the treatment of crust--core transitions: sharp PP delta shells, moderate smoothing and smooth nuclear fits give very different $B_4$.
+
+\textbf{What does not follow from this package alone.} (i) A general physical exclusion of TAL: the Route~2 minimax is conditional on the fixed $(c_1,c_2)$ slice, on the synthetic mass grid $1.2$--$2.0\,M_\odot$, and, when compared with $1.6\times10^{-9}$, on the assumption of a star-independent $\hat\alpha_2$; per-object bounds are much weaker, and for BSk22 and DD2 no scanned mass pair exceeds the individual bounds. (ii) A frequency-independent $\Omega^4$ breakdown or collapse: $|k_4|\sim 10^2\,\mathrm{km}^2$ is dimensional, and the dimensionless correction is a few percent at $642$\,Hz. (iii) Automatic closure of the open coupled $\ell=1$ dynamical problem. (iv) EOS-independent $B_4$ values for the tabulated APR, and a demonstration that the sharp-PP result is the $\delta\to0$ limit of smoothed PP EOSs.
+
+\section{Reproduction}
+From the unpacked archive root: \texttt{sha256sum -c SHA256SUMS.txt}; \texttt{python3 code/validate\_\hspace{0pt}eos.\hspace{0pt}py}; \texttt{python3 code/run\_\hspace{0pt}branch\_\hspace{0pt}b\_\hspace{0pt}nuclear.\hspace{0pt}py}; \texttt{python3 code/run\_\hspace{0pt}branch\_\hspace{0pt}a\_\hspace{0pt}nuclear.\hspace{0pt}py}; \texttt{python3 code/run\_\hspace{0pt}convergence\_\hspace{0pt}and\_\hspace{0pt}pp\_\hspace{0pt}limit.\hspace{0pt}py}; \texttt{python3 code/audit\_\hspace{0pt}monotonicity\_\hspace{0pt}and\_\hspace{0pt}rounding.\hspace{0pt}py}; \texttt{python3 code/make\_\hspace{0pt}figures.\hspace{0pt}py}; \texttt{python3 code/generate\_\hspace{0pt}reports\_\hspace{0pt}v2.\hspace{0pt}py}. All paths are relative to the archive.
+
+\vspace{1em}
+\noindent\rule{\textwidth}{0.4pt}\\[0.4em]
+\noindent\small \copyright\ 2026 David Szabolcsi (ORCID: 0009-0005-6300-074X) $\cdot$ License: CC BY-NC 4.0 International --- Commercial use only with the author's permission.
+\end{document}
