@@ -1,0 +1,137 @@
+{
+  "evidences": {
+    "B_per_tuned_solar": {
+      "lnZ": -7.417398501812887,
+      "lnZ_half1": -7.417085476131274,
+      "lnZ_half2": -7.417711625510258,
+      "abs_delta_lnZ": 0.00031307468949215433,
+      "n_sobol": 131072
+    },
+    "B_uni_tuned_solar": {
+      "lnZ": -7.394640241755969,
+      "lnZ_half1": -7.394759449510254,
+      "lnZ_half2": -7.394521048210477,
+      "abs_delta_lnZ": 0.00011920064988890644,
+      "n_sobol": 131072
+    },
+    "B_per_generic_solar": {
+      "lnZ": -7.633290275467997,
+      "lnZ_half1": -7.633165781029917,
+      "lnZ_half2": -7.633414785406872,
+      "abs_delta_lnZ": 0.00012450218847748218,
+      "n_sobol": 131072
+    },
+    "B_per_generic_v1_double_counted": {
+      "lnZ": -7.753714962249237,
+      "lnZ_half1": -7.753701165664377,
+      "lnZ_half2": -7.753728759024446,
+      "abs_delta_lnZ": 1.3796680034428022e-05,
+      "n_sobol": 131072
+    },
+    "B_per_tuned_uniform_eos": {
+      "lnZ": -7.408301515172467,
+      "lnZ_half1": -7.408148416477411,
+      "lnZ_half2": -7.408454637310322,
+      "abs_delta_lnZ": 0.00015311041645516,
+      "n_sobol": 131072
+    },
+    "A_per_tuned_solar": {
+      "lnZ": -6.970810183217789,
+      "lnZ_half1": -6.970781984611216,
+      "lnZ_half2": -6.9708383826195455,
+      "abs_delta_lnZ": 2.8199004164619623e-05,
+      "n_sobol": 131072
+    },
+    "A_uni_tuned_solar": {
+      "lnZ": -6.958493043264219,
+      "lnZ_half1": -6.958514790032335,
+      "lnZ_half2": -6.958471296969014,
+      "abs_delta_lnZ": 2.1746531660316037e-05,
+      "n_sobol": 131072
+    },
+    "A_xb1_per_tuned_solar": {
+      "lnZ": -7.623946248684324,
+      "lnZ_half1": -7.6242887268235755,
+      "lnZ_half2": -7.623603887796193,
+      "abs_delta_lnZ": 0.0003424195136911834,
+      "n_sobol": 131072
+    },
+    "A_xb1_uni_tuned_solar": {
+      "lnZ": -7.608399867720822,
+      "lnZ_half1": -7.6083089927941066,
+      "lnZ_half2": -7.6084907509065385,
+      "abs_delta_lnZ": 9.087905621596448e-05,
+      "n_sobol": 131072
+    },
+    "A_xb1_per_v2mult_ablation": {
+      "lnZ": -7.623922421145119,
+      "lnZ_half1": -7.62437277672615,
+      "lnZ_half2": -7.623472268292942,
+      "abs_delta_lnZ": 0.0004502542166040513,
+      "n_sobol": 131072
+    },
+    "B_per_generic_v2mult_ablation": {
+      "lnZ": -7.633249359188053,
+      "lnZ_half1": -7.632904304187124,
+      "lnZ_half2": -7.633594533293033,
+      "abs_delta_lnZ": 0.0003451145529544952,
+      "n_sobol": 131072
+    }
+  },
+  "bayes_factors": {
+    "B_branchB_per_over_universal_common_data": {
+      "lnB": -0.022758260056917834,
+      "B": 0.9774987557075121,
+      "err_lnB": 0.00033499933751359346,
+      "description": "Per-object vs universal alpha2_hat on identical two-pulsar Shao (2013) data in Branch B (v3)."
+    },
+    "B_branchA_per_over_universal_common_data": {
+      "lnB": -0.012317139953569978,
+      "B": 0.9877584055285522,
+      "err_lnB": 3.561032820867231e-05,
+      "description": "Per-object vs universal alpha2_hat on identical two-pulsar Shao (2013) data in Branch A (v3)."
+    },
+    "B_branchA_xb1_per_over_universal_common_data": {
+      "lnB": -0.015546380963502138,
+      "B": 0.9845738402093641,
+      "err_lnB": 0.00035427408346534603,
+      "description": "Per-object vs universal alpha2_hat at fixed x_TAL=x_b1 on identical two-pulsar data (v3)."
+    },
+    "B_branchB_tuned_over_generic_c2_solar_only": {
+      "lnB": 0.2158917736551107,
+      "B": 1.2409680662947769,
+      "err_lnB": 0.0003369221811283599,
+      "description": "Tuned c2 (alpha2_PPN=0) vs generic c2=1e-4 under genuine Solar-System |alpha2|<2.4e-7 (v3)."
+    },
+    "B_branchB_tuned_over_generic_c2_v1_double_counted_audit": {
+      "lnB": 0.33631646043635044,
+      "B": 1.3997819303266643,
+      "err_lnB": 0.00031337854039576677,
+      "description": "B01 audit: Tuned c2 vs generic c2=1e-4 under legacy v1 double-counted |alpha2|<2e-9."
+    },
+    "B_branchA_over_branchB_per_object_common_data": {
+      "lnB": 0.44658831859509807,
+      "B": 1.5629707208386925,
+      "err_lnB": 0.0003143420828277453,
+      "description": "Branch A (EOS-specific signed admixture) vs Branch B (Route 2, kT=0) on identical data (v3)."
+    },
+    "B_EOS_gw170817_over_uniform_branchB": {
+      "lnB": -0.00909698664041958,
+      "B": 0.990944265756941,
+      "err_lnB": 0.0003485090541545246,
+      "description": "GW170817+PSR J0740+6620 weighted EOS marginalization vs uniform 1/9 EOS weights (v3)."
+    },
+    "B_v3_component_over_v2mult_branchA_xb1": {
+      "lnB": -2.3827539204823722e-05,
+      "B": 0.9999761727446688,
+      "err_lnB": 0.0005656677319117951,
+      "description": "V3-2 ablation: component-wise (delta_sc, delta_ae) vs multiplicative delta_mod on Branch A at x_TAL=x_b1."
+    },
+    "B_v3_component_over_v2mult_branchB_generic_c2": {
+      "lnB": -4.091627994462499e-05,
+      "B": 0.9999590845571149,
+      "err_lnB": 0.00036688533576127513,
+      "description": "V3-2 ablation: component-wise (delta_sc, delta_ae) vs multiplicative delta_mod on Branch B generic c2."
+    }
+  }
+}

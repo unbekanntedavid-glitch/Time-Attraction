@@ -1,3 +1,4 @@
+[![DOI TAL Bayesian multi-channel inference v3 2026-12-19](https://zenodo.org/badge/DOI/10.5281/zenodo.25421127.svg)](https://doi.org/10.5281/zenodo.25421127)
 [![DOI TAL independent coupled O(Omega^4) B4 and k4 2026-12-18](https://zenodo.org/badge/DOI/10.5281/zenodo.25399912.svg)](https://doi.org/10.5281/zenodo.25399912)
 [![DOI TAL Route 2 validation r4 2026-12-18](https://zenodo.org/badge/DOI/10.5281/zenodo.25397339.svg)](https://doi.org/10.5281/zenodo.25397339)
 [![DOI TAL l=1 stability v6 2026-12-18](https://zenodo.org/badge/DOI/10.5281/zenodo.25397294.svg)](https://doi.org/10.5281/zenodo.25397294)
@@ -83,6 +84,23 @@ This record applies published Eöt-Wash Yukawa limits as an external constraint,
 Numerical cross-checks with Academia Co-scientist (AI-assisted); not peer review.
 
 Verification: `cd TimeFieldMass_2026-11-06 && sha256sum -c SHA256SUMS`.
+
+## TAL Bayesian multi-channel inference, v3 — 2026-12-19
+
+**Joint Bayesian Multi-Channel Inference for Time Attraction Law (TAL)–Einstein–Aether Neutron-Star Observables Across Nuclear Equations of State (v3: EOS-Specific Signed 2D Response and Component-Level Nuisance Propagation)** (2026-12-19)  
+Folder: [`TAL_bayesian_multichannel_2026-12-19_v3/`](TAL_bayesian_multichannel_2026-12-19_v3/) · License: CC BY-NC 4.0 · Zenodo DOI: [10.5281/zenodo.25421127](https://doi.org/10.5281/zenodo.25421127) · Concept DOI: [10.5281/zenodo.23680546](https://doi.org/10.5281/zenodo.23680546).
+
+The ZIP stores its 38 files at the archive root, without an inner folder, so the tree is placed under [`TAL_bayesian_multichannel_2026-12-19_v3/`](TAL_bayesian_multichannel_2026-12-19_v3/). Version 3 updates the joint Bayesian multi-channel inference of the TAL–Einstein–aether neutron-star parameter space and supersedes v2 ([10.5281/zenodo.25419554](https://doi.org/10.5281/zenodo.25419554), [`TAL_bayesian_multichannel_2026-12-19_v2/`](TAL_bayesian_multichannel_2026-12-19_v2/)) and v1 ([10.5281/zenodo.25416921](https://doi.org/10.5281/zenodo.25416921)), while keeping the four v2 peer-review corrections B01–B04. Two structural v2 defects are closed: (V3-1) an EOS-specific signed two-component 2D admixture response `R_{A,sc} + R_{A,ae0}` replaces the SLy4-only unsigned `|alpha2_hat|` curve; the DD2 (`a/b = 1000`) residual drops from 8.93% to 1.32e-6, and all 27 anchor 2D points match to `<= 1.35e-6` with 27/27 signs restored. (V3-2) independent component-level fractional nuisances `(delta_sc, delta_ae)` replace the net factor `(1 + delta_mod)`, so the Branch A root `(a/b)*` shifts by `+/-3.24%` (1 sigma) and the Branch B generic-`c2` root `c14*` by `+/-4.28%` (1 sigma). Across 17 four-chain MCMC runs (`max R-hat <= 1.0045`, `min ESS >= 2257`), the updated 95% bounds are: Branch B tuned `c2`: `c14 < 2.03e-8`; Branch B generic `c2 = 1e-4`: `log10(c14) <= -8.338`; Branch A at `x_TAL = x_b1`: `a/b > 137`. Common-data Bayes factors remain `ln B(per-object / universal) = -0.0228 +/- 0.0003` (Branch B) and `-0.0123 +/- 0.00004` (Branch A). All results are conditional parameter bounds, not a detection of TAL, and do not decide `l = 1` dynamical stability. The Zenodo deposit archive is [`zenodo_deposit/TAL_bayesian_multichannel_2026-12-19_v3_EN_HU.zip`](zenodo_deposit/TAL_bayesian_multichannel_2026-12-19_v3_EN_HU.zip) (19053086 bytes, SHA-256 `da39d4fce8d1948a8410bc14ec75b7eb8554eaf9e5b68a2292eb55ff35523074`, MD5 `86bb997749e8f3638e89ea28d705f468`). `ZENODO_ACADEMIA_METADATA*.txt` is not in the repository folder. Author: David Szabolcsi (ORCID [0009-0005-6300-074X](https://orcid.org/0009-0005-6300-074X)).
+
+**Magyar:** A ZIP a 38 fájlt a gyökérben tárolja, belső mappa nélkül, ezért a fa a [`TAL_bayesian_multichannel_2026-12-19_v3/`](TAL_bayesian_multichannel_2026-12-19_v3/) mappába kerül. A 3. változat a TAL–Einstein–aether neutroncsillag-paramétertér együttes bayesi többcsatornás kiértékelését frissíti, és felváltja a v2-t ([10.5281/zenodo.25419554](https://doi.org/10.5281/zenodo.25419554), [`TAL_bayesian_multichannel_2026-12-19_v2/`](TAL_bayesian_multichannel_2026-12-19_v2/)) és a v1-et ([10.5281/zenodo.25416921](https://doi.org/10.5281/zenodo.25416921)), megőrizve a v2 négy bírálati javítását (B01–B04). Két v2-es szerkezeti hiba zárul: (V3-1) EOS-specifikus, előjeles kétkomponensű 2D keveredési válasz `R_{A,sc} + R_{A,ae0}` lép az SLy4-only előjel nélküli `|alpha2_hat|` görbe helyére; a DD2 (`a/b = 1000`) maradék 8,93%-ról 1,32e-6-ra csökken, és mind a 27 horgony 2D pont `<= 1,35e-6` egyezéssel, 27/27 helyes előjellel áll. (V3-2) független komponensszintű `(delta_sc, delta_ae)` zavaróparaméterek lépnek a `(1 + delta_mod)` szorzó helyére, így az A-ági `(a/b)*` gyök `+/-3,24%`-kal (1 szigma), a B-ági általános `c2` melletti `c14*` gyök `+/-4,28%`-kal (1 szigma) tolódik. A Zenodo-archívum 19053086 bájt, SHA-256 `da39d4fce8d1948a8410bc14ec75b7eb8554eaf9e5b68a2292eb55ff35523074`. Szerző: Szabolcsi Dávid (ORCID [0009-0005-6300-074X](https://orcid.org/0009-0005-6300-074X)).
+
+Research computation, not peer reviewed.
+
+© 2026 David Szabolcsi (ORCID: 0009-0005-6300-074X) · License: CC BY-NC 4.0 International — Commercial use only with the author's permission.
+
+© 2026 Szabolcsi Dávid (ORCID: 0009-0005-6300-074X) · Licenc: CC BY-NC 4.0 International — Kereskedelmi hasznosítás kizárólag a szerző engedélyével.
+
+Verification: `cd TAL_bayesian_multichannel_2026-12-19_v3 && sha256sum -c SHA256SUMS.txt`.
 
 ## TAL independent coupled O(Ω⁴) B₄ and k₄ cross-check — 2026-12-18
 
@@ -311,6 +329,7 @@ From V34 on, GitHub version tags follow the Zenodo version number of the record;
 | V35 | [`TimeFieldMass_2026-11-04/`](TimeFieldMass_2026-11-04/) | v35 | [10.5281/zenodo.23964973](https://doi.org/10.5281/zenodo.23964973) |
 | V36 | [`TimeFieldMass_2026-11-06/`](TimeFieldMass_2026-11-06/) | v36 | [10.5281/zenodo.24022021](https://doi.org/10.5281/zenodo.24022021) |
 | V40 | [`YukawaExternalScreen_2026-11-08_phase1_r2/`](YukawaExternalScreen_2026-11-08_phase1_r2/) | index 39 | [10.5281/zenodo.24060636](https://doi.org/10.5281/zenodo.24060636) |
+| TAL Bayesian multi-channel inference v3 2026-12-19 | [`TAL_bayesian_multichannel_2026-12-19_v3/`](TAL_bayesian_multichannel_2026-12-19_v3/) | — | [10.5281/zenodo.25421127](https://doi.org/10.5281/zenodo.25421127) |
 | TAL independent coupled O(Omega^4) B4 and k4 2026-12-18 | [`TAL_independent_coupled_O4_B4_2026-12-18/`](TAL_independent_coupled_O4_B4_2026-12-18/) | — | [10.5281/zenodo.25399912](https://doi.org/10.5281/zenodo.25399912) |
 | TAL independent O(Omega^4) and coupled O(Omega^2) v2 2026-12-18 | [`TAL_independent_O4_coupled_O2_2026-12-18_v2/`](TAL_independent_O4_coupled_O2_2026-12-18_v2/) | — | [10.5281/zenodo.25393531](https://doi.org/10.5281/zenodo.25393531) |
 | TAL neutron-star sigma' v3 2026-12-14 | [`TAL_NS_sigma_prime_2026-12-14_v3/`](TAL_NS_sigma_prime_2026-12-14_v3/) | — | [10.5281/zenodo.25229897](https://doi.org/10.5281/zenodo.25229897) |
@@ -428,6 +447,7 @@ Previous version: V23 (Zenodo V23, DOI [10.5281/zenodo.23639084](https://doi.org
 | v14 | Previous version | [`10.5281/zenodo.23217189`](https://doi.org/10.5281/zenodo.23217189) |
 | Parent | Parent record of v17 | [`10.5281/zenodo.22983681`](https://doi.org/10.5281/zenodo.22983681) |
 | V40 (external screen phase1 r2; Zenodo version index 39) | [Weak-field forces and external constraints, phase 1 r2](YukawaExternalScreen_2026-11-08_phase1_r2/) | [`10.5281/zenodo.24060636`](https://doi.org/10.5281/zenodo.24060636) |
+| TAL Bayesian multi-channel inference v3 2026-12-19 | [Joint Bayesian multi-channel inference for TAL–Einstein–aether neutron-star observables, v3](TAL_bayesian_multichannel_2026-12-19_v3/) | [`10.5281/zenodo.25421127`](https://doi.org/10.5281/zenodo.25421127) |
 | TAL independent coupled O(Omega^4) B4 and k4 2026-12-18 | [Independent derivation and numerical cross-check of the coupled O(Omega^4) spin-precession response (B4 and k4)](TAL_independent_coupled_O4_B4_2026-12-18/) | [`10.5281/zenodo.25399912`](https://doi.org/10.5281/zenodo.25399912) |
 | TAL independent O(Omega^4) and coupled O(Omega^2) v2 2026-12-18 | [Independent second-code verification of pure-aether O(Omega^4) and coupled scalar-aether O(Omega^2) neutron-star observables, v2 audit package](TAL_independent_O4_coupled_O2_2026-12-18_v2/) | [`10.5281/zenodo.25393531`](https://doi.org/10.5281/zenodo.25393531) |
 | TAL neutron-star sigma' v3 2026-12-14 | [Second-order aether sensitivity σ′ of neutron stars with the TAL scalar coupling, v3](TAL_NS_sigma_prime_2026-12-14_v3/) | [`10.5281/zenodo.25229897`](https://doi.org/10.5281/zenodo.25229897) |
