@@ -1,0 +1,185 @@
+\documentclass[10.5pt,a4paper]{article}
+\usepackage[margin=1.85cm,bottom=2.3cm,top=2.0cm]{geometry}
+\usepackage{fontspec}
+\setmainfont{DejaVu Serif}
+\setsansfont{DejaVu Sans}
+\setmonofont{DejaVu Sans Mono}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+
+\definecolor{navy}{RGB}{24,58,98}
+\definecolor{slate}{RGB}{65,78,94}
+\definecolor{boxbg}{RGB}{244,247,251}
+\definecolor{warnbg}{RGB}{253,246,238}
+\definecolor{warnframe}{RGB}{190,105,30}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{slate}\textsf{TAL Universal I--Love--Q Relations \& BNS GW Inspiral Forecasts (4 Nuclear EOSs)}}
+\fancyhead[R]{\footnotesize\color{slate}\textsf{2026-12-19}}
+\fancyfoot[C]{\scriptsize\color{slate}\textsf{\copyright\ 2026 David Szabolcsi (ORCID: 0009-0005-6300-074X) \textperiodcentered\ License: CC~BY-NC~4.0~International --- Commercial use only with the author's permission. \quad|\quad Page \thepage/\pageref{LastPage}}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+\begin{document}
+\thispagestyle{fancy}
+
+\begin{center}
+{\LARGE\bfseries\color{navy}\textsf{Universal I--Love--Q Relations and Binary Neutron-Star Gravitational-Wave Inspiral Forecasts in the Time Attraction Law (TAL)}}\\[0.5em]
+{\large\textsf{David Szabolcsi} \quad{\normalsize\color{slate}(ORCID: 0009-0005-6300-074X)}}\\
+{\small\color{slate}\textsf{December 19, 2026 \quad$\cdot$\quad Independent Computational Relativity Study (4 Nuclear EOSs: SLy4, BSk24, DD2, APR)}}
+\end{center}
+
+\begin{tcolorbox}[colback=boxbg,colframe=navy,boxrule=0.8pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt]
+\centering\small\bfseries
+\copyright\ 2026 David Szabolcsi (ORCID: 0009-0005-6300-074X) \textperiodcentered\ License: CC~BY-NC~4.0~International --- Commercial use only with the author's permission.
+\end{tcolorbox}
+
+\begin{abstract}
+\noindent We derive from first principles, numerically solve, and independently cross-check two unified strong-field gravitational-wave observables in the Time Attraction Law (TAL)--Einstein--aether neutron-star sector across four cold nuclear equations of state (SLy4, BSk24, DD2, APR): (A) the universal I--Love--Q relations ($\bar{I}$--$\Lambda$--$\bar{Q}$) obtained from the exact $O(\Omega)$ frame-dragging, static $\ell=2$ tidal, and $O(\Omega^2)$ Hartle--Thorne rotational quadrupole equations coupled self-consistently to the luminal aether ($c_{13}=0$, $\alpha_2=0$) and quadratic conformal scalar perturbation $\delta\phi_2$ ($A(\phi)=\exp(\alpha_0\phi+\tfrac{1}{2}\beta_0\phi^2)$), and (B) binary neutron-star (BNS) gravitational-wave inspiral dephasing $\Delta\Psi(f)$ and six-parameter TaylorF2 Fisher-matrix forecasts for aLIGO Design/O4, LIGO A+/O5, Einstein Telescope (ET-D), and Cosmic Explorer (CE), benchmarked directly against published GW170817 bounds (Abbott et al.\ 2019, $B\le 1.2\times 10^{-5}$ at 90\% CL) and the double pulsar PSR J0737--3039A/B ($c_{14}<3.59\text{--}5.14\times 10^{-6}$ at 95\% CL). All 18/18 symbolic SymPy identities pass, including exact GR recovery of Hartle (1967) Eqs.\ (125)--(126), Hinderer (2008) Eq.\ (15), vacuum Legendre-$Q_2^2$ matching, and contracted Bianchi consistency for arbitrary $c_{14}$. On the GR baseline across all four EOSs ($\Lambda\in[10,3000]$), our solver matches Yagi \& Yunes (2013) within $0.834\%$ for $\bar{I}(\Lambda)$, $0.579\%$ for $\bar{Q}(\Lambda)$, and $0.485\%$ for $\bar{I}(\bar{Q})$ (and Yagi \& Yunes 2017 within $0.281\%$, $0.441\%$, $0.545\%$). Luminal aether coupling ($c_{14}=0.10$) shifts $\bar{I}$ downward by $-3.62\%$ and $\bar{Q}$ upward by $+8.98\%$ at $\Lambda=300$ while preserving EOS universality ($<0.20\%$ scatter). Spontaneously scalarized stars ($\beta_0=-5.0$, peak $|\alpha_A|\approx 0.408$) shift I--Love--Q in the \emph{opposite} direction ($+1.70\%\text{ to }+1.87\%$ in $\bar{I}$, $-4.39\%\text{ to }-4.71\%$ in $\bar{Q}$ at fixed $\Lambda$), partially cancelling $c_{14}$ when both sectors are active. In the GW inspiral sector, GW170817 yields $c_{14}<2.31\text{--}3.42\times 10^{-2}$ and $|\Delta\alpha|<0.0152$, whereas a single asymmetric BNS ($1.60+1.20\,M_\odot$ at $100\text{ Mpc}$) in ET-D or CE reaches $c_{14}<9.02\times 10^{-6}$ (ET-D) and $8.58\times 10^{-6}$ (CE)---within a factor of $2.4\times$ of the double pulsar.
+\end{abstract}
+
+\section{Covariant Action and Symbolic Perturbation Equations (18/18 SymPy Checks)}
+In the Einstein frame ($G_*=c=1$), the TAL--Einstein--aether action with luminal tensor propagation ($c_{13}=c_1+c_3=0$, $\alpha_2=0 \implies c_2=c_{14}/(1-2c_{14})$) and quadratic conformal matter coupling $A(\phi)=\exp(\alpha_0\phi+\tfrac{1}{2}\beta_0\phi^2)$ reads
+\begin{equation}
+S = \frac{1}{16\pi}\int d^4x\sqrt{-g}\Big[ R - 2g^{\mu\nu}\partial_\mu\phi\partial_\nu\phi - K^{\alpha\beta}{}_{\mu\nu}\nabla_\alpha u^\mu\nabla_\beta u^\nu + \lambda(u_\mu u^\mu+1)\Big] + S_m[\psi_m; A(\phi)^2 g_{\mu\nu}].
+\end{equation}
+We treat the hypersurface-orthogonal TAL time foliation $u_\mu = (-e^{\nu/2}(1+\varepsilon^2 h_2 P_2),0,0,0)$ to $O(\varepsilon^2)$ in slow rigid rotation $\Omega = O(\varepsilon)$ (where $u_\varphi\equiv 0$ identically; on the unconstrained Einstein--aether slice with $c_1 = w_1^2 c_{14}$, the spin-1 twist mode $u_\varphi$ enters at $O(c_{14}/w_1^2)$ and is explicitly noted as a model distinction). Using \texttt{code/derive\_iloveq\_and\_gw.py}, we derive the exact perturbation equations from the covariant field equations $E_{\mu\nu} = G_{\mu\nu} - T^\phi_{\mu\nu} - T^{\rm ae}_{\mu\nu} - 8\pi A^4 T^{\rm mat,J}_{\mu\nu} = 0$ and $\Box\phi = 4\pi A^4\alpha(\phi)(\epsilon_J - 3P_J)$, passing 18/18 symbolic SymPy checks:
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+\item \textbf{$O(\Omega)$ frame-dragging:} From $E^t{}_\varphi=0$ with $\bar{\omega}=\Omega-\omega(r)$ and $j=e^{-(\nu+\lambda)/2}$,
+\begin{equation}
+\frac{d}{dr}\!\left(r^4 j \frac{d\bar{\omega}}{dr}\right) = 16\pi r^4 e^{(\lambda-\nu)/2} A^4 (\epsilon_J + P_J)\,\bar{\omega}, \qquad J = \frac{1}{6}r^4 j \bar{\omega}'\big|_{\rm vac} = \text{const.}, \qquad \bar{I} = \frac{J/\Omega}{M_{\rm geom}^3}.
+\end{equation}
+\item \textbf{Exact $O(\Omega^2)$ Hartle--Thorne $\ell=2$ quadrupole and static tidal system:} Setting $v_2 = k_2^{\rm rot} + h_2$, the algebraic constraint $E_{\theta\theta} - E_{\varphi\varphi}/\sin^2\theta = 0$ yields $H_{2r} = -h_2 + \tfrac{1}{6}r^4 e^{-\nu-\lambda}(\bar{\omega}')^2 + \tfrac{8\pi}{3}r^4 e^{-\nu}A^4(\epsilon_J+P_J)\bar{\omega}^2$, while $E_{r\theta}=0$ yields
+\begin{equation}
+v_2' = -\!\left(1-\frac{c_{14}}{2}\right)\nu' h_2 - 2\phi_0'\delta\phi_2 + \left(\frac{1}{r}+\frac{\nu'}{2}\right)\!\left[\frac{1}{6}r^4 e^{-\nu-\lambda}(\bar{\omega}')^2 + \frac{8\pi}{3}r^4 e^{-\nu}A^4(\epsilon_J+P_J)\bar{\omega}^2\right],
+\end{equation}
+coupled to the first-order $h_2'$ equation from $E_{rr}|_{\ell=2}=0$ and the second-order $\delta\phi_2''$ equation from $\Box\phi|_{\ell=2}$. Setting $\bar{\omega}=0$ recovers the exact static $\ell=2$ tidal system (identical to Hinderer 2008 Eq.\ (15) in GR).
+\item \textbf{Contracted Bianchi \& exterior asymptotics:} We prove symbolically that $E_{tt}|_{\ell=2}=0$ vanishes identically for all $c_{14}\neq 0$ on the $(h_2',v_2')$ system, that exact GR vacuum solutions $h_2 = Q_2^2(r/M-1)$ and $h_2 = r(r-2M)$ satisfy both ODEs identically, and that the exterior indicial roots at $r\to\infty$ remain $p\in\{+2,-3\}$ for all $c_{14}$.
+\end{itemize}
+
+\section{Module A: Universal I--Love--Q Relations in TAL--Einstein--Aether Gravity}
+All four cold nuclear EOSs (SLy4, BSk24, DD2, APR) are loaded via \texttt{code/eos\_nuclear.py} from the self-contained LALSuite tables in \texttt{data/lalsuite/}. For unscalarized stars we solve the 2-channel $(h_2,v_2)$ BVP with inward integration of the decaying metric mode from $r_{\rm ext}=220\text{ km}$ to $R_s$; for spontaneously scalarized stars ($\phi_c\neq 0$) we solve the full 4-channel coupled $(h_2,v_2,\delta\phi_2,\delta\phi_2')$ BVP with both metric and scalar decaying modes integrated inward and zero external scalar tidal field ($\mathcal{E}_\phi=0$).
+
+\begin{table}[h!]
+\centering\small
+\caption{GR hard sanity gate across 4 nuclear EOSs ($\Lambda\in[10,3000]$) against Yagi \& Yunes (2013, PRD 88, 023009), Yagi \& Yunes (2017, Phys.\ Rept.\ 681, 1), and Hinderer (2008) exact surface formula.}
+\begin{tabular}{lccccccc}
+\toprule
+EOS & $\max|\Delta\bar{I}|_{\rm YY13}$ & $\max|\Delta\bar{Q}|_{\rm YY13}$ & $\max|\Delta\bar{I}(\bar{Q})|_{\rm YY13}$ & $\max|\Delta\bar{I}|_{\rm YY17}$ & $\max|\Delta\bar{Q}|_{\rm YY17}$ & $\max|\Delta\Lambda_{\rm ext}/\Lambda_{\rm Hind}|$ \\
+\midrule
+SLy4  & $0.760\%$ & $0.271\%$ & $0.171\%$ & $0.072\%$ & $0.141\%$ & $4.20\times 10^{-5}$ \\
+BSk24 & $0.832\%$ & $0.383\%$ & $0.371\%$ & $0.143\%$ & $0.263\%$ & $5.17\times 10^{-5}$ \\
+DD2   & $0.834\%$ & $0.468\%$ & $0.417\%$ & $0.193\%$ & $0.349\%$ & $5.81\times 10^{-5}$ \\
+APR   & $0.807\%$ & $0.579\%$ & $0.485\%$ & $0.281\%$ & $0.441\%$ & $4.67\times 10^{-5}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.96\textwidth]{../figures/fig1_iloveq_gr_and_tal_aether.png}
+\caption{Universal $\bar{I}(\Lambda)$ and $\bar{Q}(\Lambda)$ relations across 4 nuclear EOSs in GR and luminal TAL--Einstein--aether gravity ($c_{14}\in\{0.01,0.05,0.10\}$), with fractional residuals relative to Yagi \& Yunes (2017). EOS universality holds to $<0.10\%$ in $\bar{I}$ and $<0.20\%$ in $\bar{Q}$ across all $c_{14}$.}
+\end{figure}
+
+\begin{table}[h!]
+\centering\small
+\caption{Quantitative I--Love--Q shifts relative to GR at fixed $\Lambda=300$ (with 4-EOS spread) and at fixed $M=1.40\,M_\odot$ (SLy4 and APR). Spontaneously scalarized branches include exact coupled $\delta\phi_2$.}
+\begin{tabular}{lccccccc}
+\toprule
+Branch & $\Delta\bar{I}|_{\Lambda=300}$ & $\Delta\bar{Q}|_{\Lambda=300}$ & EOS spread $(\bar{I}/\bar{Q})$ & SLy4 $1.4M_\odot$ $(\Delta\bar{I},\Delta\Lambda,\Delta\bar{Q})$ & APR $1.4M_\odot$ $(\Delta\bar{I},\Delta\Lambda,\Delta\bar{Q})$ \\
+\midrule
+GR ($c_{14}=0$)          & $0.00\%$  & $0.00\%$  & $0.060\% / 0.190\%$ & $(0, 0, 0)$ & $(0, 0, 0)$ \\
+TAL-EA ($c_{14}=0.01$)   & $-0.357\%$ & $+0.841\%$ & $0.063\% / 0.190\%$ & $(-0.82\%, -1.83\%, +0.26\%)$ & $(-0.78\%, -1.75\%, +0.27\%)$ \\
+TAL-EA ($c_{14}=0.05$)   & $-1.795\%$ & $+4.328\%$ & $0.076\% / 0.184\%$ & $(-4.07\%, -8.94\%, +1.27\%)$ & $(-3.90\%, -8.56\%, +1.35\%)$ \\
+TAL-EA ($c_{14}=0.10$)   & $-3.619\%$ & $+8.983\%$ & $0.093\% / 0.186\%$ & $(-8.08\%, -17.43\%, +2.50\%)$ & $(-7.74\%, -16.69\%, +2.67\%)$ \\
+SC ($\beta_0=-4.8, c=0$) & $+0.606\%$ & $-1.580\%$ & $0.021\% / 0.150\%$ & $(+0.88\%, +0.67\%, -1.43\%)$ & $(+1.79\%, +3.47\%, -1.10\%)$ \\
+SC ($\beta_0=-5.0, c=0$) & $+1.611\%$ & $-3.867\%$ & $0.031\% / 0.120\%$ & $(+2.36\%, +2.59\%, -3.13\%)$ & $(+3.74\%, +7.77\%, -1.97\%)$ \\
+SC ($\beta_0=-4.8, c=0.05$) & $-1.590\%$ & $+3.732\%$ & $0.141\% / 0.251\%$ & $(-3.76\%, -8.66\%, +0.80\%)$ & $(-2.96\%, -6.69\%, +0.86\%)$ \\
+SC ($\beta_0=-5.0, c=0.05$) & $-0.841\%$ & $+1.740\%$ & $0.042\% / 0.094\%$ & $(-2.37\%, -6.86\%, -0.87\%)$ & $(-1.10\%, -2.66\%, +0.10\%)$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Two sharp physical results emerge from Table~2 and Fig.~2: (1) \textbf{Opposite-sign shifts:} pure luminal aether coupling reduces $\bar{I}$ and raises $\bar{Q}$ at fixed $\Lambda$, whereas spontaneous scalarization ($\beta_0=-5.0$, reaching peak $|\alpha_A|\approx 0.408$ at $\Lambda\approx 82\text{--}102$ with $\Delta\bar{I}=+1.70\%\text{ to }+1.87\%$ and $\Delta\bar{Q}=-4.39\%\text{ to }-4.71\%$) pushes $\bar{I}$ upward and $\bar{Q}$ downward, partially cancelling $c_{14}$ when both couplings operate simultaneously; (2) \textbf{Fixed-$\Lambda$ universality vs.\ fixed-$M$ EOS sensitivity:} at fixed $\Lambda=300$ the 4-EOS scatter remains $<0.25\%$ even on the scalarized branches because fixed $\Lambda$ locks stellar compactness $C$, whereas at fixed $M=1.40\,M_\odot$ scalarization onset is strongly EOS-dependent (at $\beta_0=-5.0, c_{14}=0$: $|\alpha_A|=0$ for DD2, $0.163$ for BSk24, $0.319$ for SLy4, and $0.338$ for APR).
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.96\textwidth]{../figures/fig2_iloveq_scalarized_coupled.png}
+\caption{Spontaneously scalarized TAL I--Love--Q relations with exact coupled $\delta\phi_2$ perturbations: (a) opposite-sign shifts vs.\ GR and partial cancellation with $c_{14}=0.05$; (b) EOS-dependent scalarization onset at fixed $M=1.40\,M_\odot$ across all 4 nuclear EOSs.}
+\end{figure}
+
+\section{Module B: BNS Gravitational-Wave Inspiral Phase and Fisher Forecasts}
+In the stationary-phase TaylorF2 approximation ($v=(\pi G_{AB} M_{\rm tot} f)^{1/3}$), dipolar radiation $\dot{E}/\dot{E}_{\rm GR}=1 + B_{\rm dip}v^{-2}$ adds a $-1\text{PN}$ phase shift $\Delta\Psi_{-1\rm PN}(f) = \frac{3}{128\eta}\delta\hat{\varphi}_{-2}v^{-7}$ with $\delta\hat{\varphi}_{-2}=-\tfrac{4}{7}B_{\rm dip}$, alongside the $0\text{PN}$ effective coupling $G_{AB}$ (degenerate with redshifted chirp mass $\mathcal{M}_{c,\rm eff}$ in a single event) and the $5\text{PN}$ tidal term $-\tfrac{39}{2}\tilde{\Lambda}v^5$ (all verified symbolically in SymPy). On the luminal $\alpha_2=0$ slice ($w_1^2=w_0^2=1$),
+\begin{equation}
+B_{\rm dip}^{\rm (EA)} = 5\,c_{14}\,(\hat{s}_1 - \hat{s}_2)^2, \qquad B_{\rm dip}^{(\phi)} = \frac{5}{96}\,(\alpha_1 - \alpha_2)^2,
+\end{equation}
+where $\hat{s}_A(M;\text{EOS})=\sigma_A/(4c_{14})$ is computed live from our exact $O(V)$ boosted-star BVP (\texttt{tal\_boosted\_aether\_kernels.py}), reproducing the exact double-pulsar PSR J0737--3039A/B 95\% CL bounds $c_{14}<3.59\times 10^{-6}$ (SLy4), $3.82\times 10^{-6}$ (APR), $4.62\times 10^{-6}$ (BSk24), and $5.14\times 10^{-6}$ (DD2).
+
+We evaluate the six-parameter Fisher matrix over $\theta=\{\ln\mathcal{M}_c,\eta,t_c,\phi_c,\tilde{\Lambda},\delta\hat{\varphi}_{-2}\}$ with exact analytic phase derivatives for aLIGO Design/O4 ($f_{\rm low}=20\text{ Hz}$), LIGO A+/O5 ($15\text{ Hz}$), ET-D ($5\text{ Hz}$), and CE 40\,km ($5\text{ Hz}$) up to $f_{\rm ISCO}$, and compare against the published GW170817 90\% CL bound $B_{\rm dip}\le 1.2\times 10^{-5}$ ($|\delta\hat{\varphi}_{-2}|\le 6.86\times 10^{-6}$, Abbott et al.\ 2019, PRL 123, 011102).
+
+\begin{table}[h!]
+\centering\small
+\caption{90\% CL dipole ($B_{\rm dip}$), $c_{14}$ (across 4 EOSs), $|\alpha_1-\alpha_2|$, and tidal $\sigma(\tilde{\Lambda})$ bounds from published GW170817 and 6-parameter TaylorF2 Fisher forecasts, compared with PSR J0737--3039A/B (95\% CL).}
+\begin{tabular}{lcccccc}
+\toprule
+System / Detector & SNR & $\sigma(\tilde{\Lambda})$ & $B_{\rm dip}$ (90\% CL) & $c_{14}$ (SLy4 / DD2) & $|\Delta\alpha|$ (90\% CL) \\
+\midrule
+\multicolumn{6}{l}{\textit{Benchmark 1: GW170817-like ($1.46+1.27\,M_\odot$, $D_L=40\text{ Mpc}$, $\tilde{\Lambda}_{\rm SLy4}=358.2$)}} \\
+GW170817 (Abbott+ 2019, obs.) & $32.4$ & $\sim 300$ & $1.20\times 10^{-5}$ & $2.31\times 10^{-2}\ /\ 3.42\times 10^{-2}$ & $0.0152$ \\
+aLIGO Design / O4 (HL)        & $57.2$ & $304.8$    & $8.52\times 10^{-6}$ & $1.64\times 10^{-2}\ /\ 2.43\times 10^{-2}$ & $0.0128$ \\
+LIGO A+ / O5 (HLV)            & $130.9$ & $121.2$   & $1.95\times 10^{-6}$ & $3.75\times 10^{-3}\ /\ 5.55\times 10^{-3}$ & $0.0061$ \\
+Einstein Telescope ET-D       & $2065$ & $5.1$      & $8.20\times 10^{-9}$ & $1.58\times 10^{-5}\ /\ 2.33\times 10^{-5}$ & $0.00040$ \\
+Cosmic Explorer CE (40 km)    & $2728$ & $3.5$      & $7.79\times 10^{-9}$ & $1.50\times 10^{-5}\ /\ 2.22\times 10^{-5}$ & $0.00039$ \\
+\midrule
+\multicolumn{6}{l}{\textit{Benchmark 2: Asymmetric BNS ($1.60+1.20\,M_\odot$, $D_L=100\text{ Mpc}$, $\tilde{\Lambda}_{\rm SLy4}=323.4$)}} \\
+aLIGO Design / O4 (HL)        & $23.2$ & $726.5$    & $2.20\times 10^{-5}$ & $9.40\times 10^{-3}\ /\ 1.42\times 10^{-2}$ & $0.0206$ \\
+LIGO A+ / O5 (HLV)            & $53.1$ & $288.5$    & $5.04\times 10^{-6}$ & $2.15\times 10^{-3}\ /\ 3.25\times 10^{-3}$ & $0.0098$ \\
+Einstein Telescope ET-D       & $837$  & $12.1$     & $2.12\times 10^{-8}$ & $9.02\times 10^{-6}\ /\ 1.37\times 10^{-5}$ & $0.00064$ \\
+Cosmic Explorer CE (40 km)    & $1106$ & $8.4$      & $2.01\times 10^{-8}$ & $8.58\times 10^{-6}\ /\ 1.30\times 10^{-5}$ & $0.00062$ \\
+\midrule
+\textbf{PSR J0737--3039A/B (95\% CL)} & --- & --- & --- & $\mathbf{3.59\times 10^{-6}\ /\ 5.14\times 10^{-6}}$ & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.96\textwidth]{../figures/fig3_gw_dephasing_and_fisher_bounds.png}
+\caption{(a) BNS inspiral phase shift $|\Delta\Psi(f)|$ for $1.46+1.27\,M_\odot$ (SLy4) separating $-1\text{PN}$ dipolar radiation from $5\text{PN}$ GR tides. (b) Upper bounds on $c_{14}$ across all 4 nuclear EOSs comparing GW170817, 2G/3G Fisher forecasts, and the exact double-pulsar PSR J0737--3039A/B bound.}
+\end{figure}
+
+\section{Independent Dual-Solver Verification and Credibility Caveats}
+To validate numerical stability independently of our primary \texttt{DOP853} solver ($r_{\rm ext}=220\text{ km}$, $r_{\rm match}=75\text{ km}$), \texttt{code/crosscheck\_dual\_solver.py} re-solves GR, TAL--aether ($c_{14}=0.05$), and scalarized ($\beta_0=-5.0$) $1.4\,M_\odot$ SLy4 stars using the implicit stiff integrator \texttt{Radau} at a wider exterior domain ($r_{\rm ext}=260\text{ km}$, $r_{\rm match}=90\text{ km}$), checks boosted $\hat{s}_A$ (\texttt{Radau} at $220\text{ km}$ vs.\ \texttt{DOP853} at $160\text{ km}$), and compares Fisher quadrature at $N=16\,000$ vs.\ $4\,000$ points (Fig.~4). Maximum relative discrepancies are $1.52\times 10^{-8}$ ($\bar{I}$), $5.18\times 10^{-5}$ ($\bar{Q}$), $1.94\times 10^{-4}$ ($\Lambda$), $1.27\times 10^{-7}$ ($|\alpha_A|$), $2.77\times 10^{-4}$ (boosted $\hat{s}_A$), and $3.53\times 10^{-7}$ (Fisher $B_{90},\sigma(\tilde{\Lambda})$).
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.86\textwidth]{../figures/fig4_dual_solver_verification.png}
+\caption{Independent dual-solver (\texttt{DOP853} vs.\ \texttt{Radau}) and quadrature ($N=16\mathrm{k}$ vs.\ $4\mathrm{k}$) cross-check residuals across all 8 verification gates.}
+\end{figure}
+
+\begin{tcolorbox}[colback=warnbg,colframe=warnframe,boxrule=0.8pt,arc=2pt,title={\small\bfseries Credibility Caveats and Domain of Validity}]
+\small
+\begin{enumerate}[leftmargin=1.3em,itemsep=1.5pt]
+\item \textbf{Pulsar-bound dominance on static $c_{14}$ I--Love--Q shifts:} Because PSR J0737--3039A/B already forces $c_{14}<3.59\text{--}5.14\times 10^{-6}$, the static Einstein--aether I--Love--Q shift ($\Delta\bar{Q}/\bar{Q}\approx 0.84\%\times (c_{14}/0.01)$) is bounded below $5\times 10^{-6}$---far below 3G GW tidal precision ($\sim 1\%$). Thus 3G BNS inspirals constrain $c_{14}$ via the $-1\text{PN}$ dipole ($8.58\times 10^{-6}$ per asymmetric event; stacking $\sim 10$ events surpasses the double pulsar), not via static I--Love--Q shifts.
+\item \textbf{Dynamical scalarization near merger:} Our Module~B bounds assume adiabatic stationary-phase inspiral with static scalar charges $\alpha_A(M)$. For $\beta_0$ near $\beta_{\rm crit}$, stars that are unscalarized in wide binary pulsars can undergo \emph{dynamical scalarization} at high orbital compactness ($f\gtrsim 200\text{ Hz}$), which requires numerical-relativity or post-Newtonian resummed waveforms beyond adiabatic TaylorF2.
+\item \textbf{Fisher-matrix Gaussianity and mass-ratio sensitivity:} Fisher forecasts assume high-SNR Gaussian posteriors and non-spinning circular binaries; at low SNR (aLIGO O4, $\text{SNR}\approx 23$), full Bayesian MCMC with spin--tidal correlations is required, and equal-mass BNS ($q=1$) suppress $(\hat{s}_1-\hat{s}_2)^2\to 0$ and $(\alpha_1-\alpha_2)^2\to 0$.
+\item \textbf{Twist-free TAL foliation vs.\ unconstrained spin-1 aether:} Module~A adopts the hypersurface-orthogonal TAL time foliation ($u_\varphi\equiv 0$); in unconstrained Einstein--aether theory with finite $w_1^2=c_1/c_{14}$, the dynamical twist mode $u_\varphi$ introduces an $O(c_{14}/w_1^2)$ modification to $\bar{I}$ and $\bar{Q}$.
+\end{enumerate}
+\end{tcolorbox}
+
+\vfill
+\begin{tcolorbox}[colback=boxbg,colframe=navy,boxrule=0.8pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt]
+\centering\small\bfseries
+\copyright\ 2026 David Szabolcsi (ORCID: 0009-0005-6300-074X) \textperiodcentered\ License: CC~BY-NC~4.0~International --- Commercial use only with the author's permission.
+\end{tcolorbox}
+
+\end{document}
