@@ -1,0 +1,112 @@
+{
+  "metric_dop853_vs_radau": {
+    "reference_solver": "DOP853 (rmax=300, eps=1e-5, rtol=1e-12, atol=1e-14)",
+    "alternate_solver": "Radau (rmax=450, eps=2e-5, rtol=1e-10, atol=1e-12)",
+    "max_rel_diffs": {
+      "r_MH_over_M": 4.69834302285194e-08,
+      "r_UH_over_M": 4.0329004927233366e-08,
+      "r_ph_over_M": 4.685726866742644e-08,
+      "b_crit_over_M": 4.710360457751336e-08,
+      "r_ISCO_over_M": 4.67704141285798e-08,
+      "kappa_MH_M": 4.4678793724932515e-08
+    },
+    "per_c14": [
+      {
+        "c14": 0.01,
+        "rel_diffs": {
+          "r_MH_over_M": 1.1286846676738618e-09,
+          "r_UH_over_M": 6.735648790287052e-09,
+          "r_ph_over_M": 1.125501996518956e-09,
+          "b_crit_over_M": 1.5726493869902817e-09,
+          "r_ISCO_over_M": 1.1329444603444562e-09,
+          "kappa_MH_M": 1.0800624911210616e-09
+        },
+        "radau_max_ham": 2.3955618440452472e-09
+      },
+      {
+        "c14": 0.05,
+        "rel_diffs": {
+          "r_MH_over_M": 1.5462927945900544e-09,
+          "r_UH_over_M": 6.210807222390118e-09,
+          "r_ph_over_M": 1.5255994721839834e-09,
+          "b_crit_over_M": 1.9635271952578373e-09,
+          "r_ISCO_over_M": 1.5112198575390935e-09,
+          "kappa_MH_M": 1.3022382476640042e-09
+        },
+        "radau_max_ham": 2.3694729171749498e-09
+      },
+      {
+        "c14": 0.1,
+        "rel_diffs": {
+          "r_MH_over_M": 2.2358849158562883e-09,
+          "r_UH_over_M": 5.386813200457585e-09,
+          "r_ph_over_M": 2.2026299220954614e-09,
+          "b_crit_over_M": 2.623028530197446e-09,
+          "r_ISCO_over_M": 2.1955496422864922e-09,
+          "kappa_MH_M": 1.7454496009906446e-09
+        },
+        "radau_max_ham": 2.3326764119621214e-09
+      },
+      {
+        "c14": 0.25,
+        "rel_diffs": {
+          "r_MH_over_M": 5.9205583531925585e-09,
+          "r_UH_over_M": 1.2958427373151756e-09,
+          "r_ph_over_M": 5.846906452720808e-09,
+          "b_crit_over_M": 6.210226030832936e-09,
+          "r_ISCO_over_M": 5.797649919437799e-09,
+          "kappa_MH_M": 4.6761322251603104e-09
+        },
+        "radau_max_ham": 2.1888396481839816e-09
+      },
+      {
+        "c14": 0.45,
+        "rel_diffs": {
+          "r_MH_over_M": 4.69834302285194e-08,
+          "r_UH_over_M": 4.0329004927233366e-08,
+          "r_ph_over_M": 4.685726866742644e-08,
+          "b_crit_over_M": 4.710360457751336e-08,
+          "r_ISCO_over_M": 4.67704141285798e-08,
+          "kappa_MH_M": 4.4678793724932515e-08
+        },
+        "radau_max_ham": 1.9025317989848196e-09
+      }
+    ],
+    "passed": true
+  },
+  "qnm_pade33_vs_td_prony": {
+    "method_1": "6th-order WKB with Pade(3,3) approximants (Fock-space RS perturbation)",
+    "method_2": "1+1D Gundlach-Price-Pullin null-grid time-domain + Prony extraction",
+    "per_mode": {
+      "s2_l2_n0": {
+        "max_rel_diff_wR": 0.0009968419036486236,
+        "max_rel_diff_wI": 0.00019491354333458352
+      },
+      "s0_l2_n0": {
+        "max_rel_diff_wR": 0.00027703080607916625,
+        "max_rel_diff_wI": 0.000452639101904944
+      },
+      "s1_l2_n0": {
+        "max_rel_diff_wR": 0.0002905626288461657,
+        "max_rel_diff_wI": 0.0009401393442388013
+      },
+      "s2_l3_n0": {
+        "max_rel_diff_wR": 0.000458270206842283,
+        "max_rel_diff_wI": 0.0028335994700761933
+      },
+      "s0_l3_n0": {
+        "max_rel_diff_wR": 0.0004208505208535389,
+        "max_rel_diff_wI": 0.0021775252388191784
+      },
+      "s1_l3_n0": {
+        "max_rel_diff_wR": 0.0003646614900738424,
+        "max_rel_diff_wI": 0.002745259060322014
+      }
+    },
+    "overall_max_rel_diff_wR": 0.0009968419036486236,
+    "overall_max_rel_diff_wI": 0.0028335994700761933,
+    "passed": true
+  },
+  "all_passed": true,
+  "elapsed_sec": 102.861
+}
