@@ -1,0 +1,273 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{fancyhdr}
+\usepackage[margin=2.0cm,bottom=2.4cm,footskip=1.0cm]{geometry}
+\newcommand{\licenseline}{\copyright\ 2026 David Szabolcsi (ORCID: 0009-0005-6300-074X) $\cdot$ License: CC BY-NC 4.0 International --- Commercial use only with the author's permission.}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[C]{\resizebox{\textwidth}{!}{\licenseline}}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\resizebox{\textwidth}{!}{\licenseline}}\fancyhead[R]{\small\thepage}\renewcommand{\headrulewidth}{0pt}\renewcommand{\footrulewidth}{0.4pt}}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{float}
+\sloppy
+\emergencystretch=3em
+\hypersetup{colorlinks=true, linkcolor=blue!60!black, urlcolor=blue!60!black, pdftitle={Bayesian Multi-Channel Inference for TAL-Einstein-Aether Neutron-Star Observables, v2 (B01-B04)}, pdfauthor={David Szabolcsi}}
+\title{\textbf{Joint Bayesian Multi-Channel Inference for Time Attraction Law (TAL)--Einstein--Aether Neutron-Star Observables Across Nuclear Equations of State}\\[0.3em]
+\large Version 2: peer-review corrections B01--B04}
+\author{David Szabolcsi (ORCID: 0009-0005-6300-074X)}
+\date{December 19, 2026}
+\emergencystretch=6em
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+\begin{center}
+\fbox{\parbox{0.92\textwidth}{\centering\large\textbf{\licenseline}}}
+\end{center}
+
+\begin{abstract}
+This version~2 revises the joint Bayesian multi-channel inference of the Time Attraction Law (TAL)--Einstein--aether neutron-star parameter space published as version~1 (DOI: \href{https://doi.org/10.5281/zenodo.25416921}{10.5281/zenodo.25416921}) and addresses four peer-review items.
+\textbf{B01:} Solar-System and millisecond-pulsar (MSP) preferred-frame bounds are separated. The bound $|\alpha_2| < 2\times10^{-9}$ quoted in Will (2014, Table~4) comes from MSPs; the Solar-System channel now uses only the lunar-laser-ranging bound $|\alpha_1| < 10^{-4}$ and the solar spin-axis bound $|\alpha_2| < 2.4\times10^{-7}$ (conservative variant $4\times10^{-7}$).
+\textbf{B02:} the per-object MSP likelihoods are rebuilt from Shao et al.\ (2013), Section~4, Eqs.~(5)--(15), which gives heavy-tailed likelihoods; the universal-$\hat\alpha_2$ model is evaluated on exactly the same two pulsar measurements, so that the Bayes factors are well defined.
+\textbf{B03:} one response model $\hat\alpha_2(c_{14}, c_2, a/b, M, \mathrm{EOS}, f)$ is used for both coupling branches, all nine nuclear equations of state, the mass range $1.2$--$2.0\,M_\odot$ and the two MSP spin frequencies, with an explicit modelling error budget propagated as a nuisance parameter.
+\textbf{B04:} the binary-pulsar channel uses the Yagi et al.\ (2014) expressions, Eqs.~(107), (110), (114), (116) and (184), and the equation-of-state weights derived from the GW170817 and PSR~J0740+6620 posteriors are compared with uniform weights.
+
+With the corrected inputs, the headline Branch~B limits (per-object, tuned $c_2$, log-uniform prior) are $c_{14} < 1.89\times10^{-8}$ and $x_{\mathrm{TAL}}/x_{b1} < 1.57\times10^{-2}$ (95\% upper limits), compared with $1.25\times10^{-8}$ and $5.72\times10^{-2}$ in v1. On identical data the per-object and universal-$\hat\alpha_2$ models are statistically indistinguishable: $\ln B_{\mathrm{per/univ}} = -0.023 \pm 0.0002$ in Branch~B and $-0.012 \pm 0.0001$ in Branch~A, whereas v1 reported $+0.619$ and $+0.223$ from a universal model that used the combined bound $1.6\times10^{-9}$. For Branch~A at $x_{\mathrm{TAL}} = x_{b1}$ the 95\% lower limit becomes $a/b > 141$ (v1: $56.9$). All 15 four-chain ensemble MCMC runs satisfy $\max\hat R \le 1.0039$ and $\min\mathrm{ESS} \ge 2349$; an independent deterministic Gauss--Legendre quadrature reproduces 12 posterior quantiles to within $0.044$~dex, and the Sobol evidence half-split errors are $|\Delta\ln Z| \le 1.6\times10^{-4}$.
+
+The results are conditional posterior limits on model parameters. They are not a detection of TAL and they do not decide the dynamical stability of the $\ell = 1$ sector.
+\end{abstract}
+
+\section{Scope and relation to earlier records}
+The analysis combines four observational channels for the coupled TAL--Einstein--aether neutron-star problem across nine modern nuclear equations of state (SLy4, APR, BSk20, BSk21, BSk22, BSk24, BSk25, BSk26, DD2):
+\begin{enumerate}\setlength\itemsep{0.1em}\raggedright
+  \item solitary MSP preferred-frame constraints from PSR~B1937+21 and PSR~J1744$-$1134;
+  \item binary-pulsar orbital-decay constraints from PSR~J1738+0333, PSR~J0348+0432 and PSR~J0737$-$3039A/B;
+  \item equation-of-state weights from GW170817 and PSR~J0740+6620;
+  \item Solar-System PPN bounds together with the GW170817/GRB~170817A tensor-speed constraint that fixes $c_{13} = c_1 + c_3 = 0$.
+\end{enumerate}
+
+Related records of this research programme:
+\begin{itemize}\setlength\itemsep{0.1em}
+  \item version 1 of this Bayesian analysis: \href{https://doi.org/10.5281/zenodo.25416921}{10.5281/zenodo.25416921};
+  \item concept DOI of the programme: \href{https://doi.org/10.5281/zenodo.23680546}{10.5281/zenodo.23680546};
+  \item 2D rapid-rotation calculations: \href{https://doi.org/10.5281/zenodo.25415027}{10.5281/zenodo.25415027};
+  \item nuclear EOS robustness study, v2: \href{https://doi.org/10.5281/zenodo.25416314}{10.5281/zenodo.25416314};
+  \item nonlinear metric backreaction and time evolution: \href{https://doi.org/10.5281/zenodo.25417076}{10.5281/zenodo.25417076}.
+\end{itemize}
+
+\paragraph{Limits of interpretation.} The strong-field response curves are taken from the earlier weak-coupling, test-field stellar calculations stored in \texttt{data/}. The binary-pulsar sensitivities use the binding-energy approximation of Yagi et al.\ (2014). The posterior limits below are therefore conditional on these modelling choices, on the stated priors and on the $c_{13}=0$ slice. Nothing in this package constitutes a detection of TAL, and the package does not address, and does not decide, the dynamical stability of the $\ell = 1$ (dipolar) sector.
+
+\section{B01: separating Solar-System and MSP bounds}
+In v1 the Solar-System channel used $|\alpha_2| < 2\times10^{-9}$. In Will (2014, Living Rev.\ Relativ.\ 17, 4, Table~4) this value is attributed to millisecond pulsars, not to Solar-System tests, so v1 counted the MSP information twice: once in channel~1 and once in channel~4. In v2 the Solar-System channel contains only
+\begin{equation}
+  |\alpha_1| < 1\times10^{-4}\quad(\text{LLR, 95\% CL}), \qquad |\alpha_2| < 2.4\times10^{-7}\quad(\text{solar spin axis, 95\% CL}),
+\end{equation}
+with a conservative variant $|\alpha_2| < 4\times10^{-7}$. The tuned slice $c_2 = c_{14}/(1-2c_{14})$ gives $\alpha_2^{\mathrm{PPN}} = 0$ and is unaffected by the $\alpha_2$ bound; only the generic slice $c_2 = 10^{-4}$ is affected. The MSP bound $2\times10^{-9}$ is kept only as an audit configuration that reproduces the v1 treatment.
+
+\begin{table}[H]
+\centering
+\caption{B01 audit, Branch~B, per-object MSP likelihoods, generic $c_2 = 10^{-4}$.}
+\label{tab:b01}
+\small
+\begin{tabular}{lccc}
+\toprule
+$\alpha_2$ bound in the Solar-System channel & $c_{14}$ median & $c_{14}$ 95\% UL & $x_{\mathrm{TAL}}/x_{b1}$ 95\% UL \\
+\midrule
+v2: solar spin axis, $2.4\times10^{-7}$ & $1.56\times10^{-10}$ & $4.01\times10^{-9}$ & $1.76\times10^{-2}$ \\
+v2: conservative solar, $4\times10^{-7}$ & $1.66\times10^{-10}$ & $4.72\times10^{-9}$ & $2.09\times10^{-2}$ \\
+v1 treatment (audit): MSP value $2\times10^{-9}$ & $1.14\times10^{-10}$ & $1.57\times10^{-9}$ & $1.16\times10^{-2}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+Removing the double counting relaxes the generic-$c_2$ limit on $c_{14}$ by a factor $2.55$ relative to the v1-style audit run in the same v2 model. The Bayes factor between tuned and generic $c_2$ changes from $\ln B = +0.337 \pm 0.0001$ (v1-style audit) to $\ln B = +0.217 \pm 0.0002$ (v2 Solar-System bound).
+
+\section{B02: Shao et al.\ (2013) MSP likelihoods and common-data Bayes factors}
+For each solitary MSP, Shao et al.\ (2013) relate the observed drift of the pulse width, $\dot W_{50}$, to $\hat\alpha_2$ through a geometric factor $K$ that depends on the pulsar velocity relative to the preferred frame, the spin and magnetic inclinations and the position angle (their Eqs.~(5), (8), (10) and (12)). Because $K$ can be close to zero for some orientations, the marginalized likelihood
+\begin{equation}
+  \mathcal{L}_i(\hat\alpha_2) = \mathbb{E}_{\nu}\!\left[\mathcal{N}\!\left(\dot W_{50,i}^{\mathrm{obs}} \,\middle|\, K_i(\nu)\,\hat\alpha_2,\ \sigma_i^2\right)\right]
+\end{equation}
+has heavy tails. The package evaluates $K$ by Monte Carlo sampling ($60\,000$ samples per pulsar) from the Table~1 data of Shao et al.\ (2013) and stores $\mathcal{L}_i$ on a grid in the results directory. The inversion procedure reproduces the published 95\% limits: $2.70\times10^{-8}$ versus Eq.~(13) $2.5\times10^{-8}$ for PSR~B1937+21, $1.43\times10^{-8}$ versus Eq.~(14) $1.5\times10^{-8}$ for PSR~J1744$-$1134, and $1.55\times10^{-9}$ versus Eq.~(15) $1.6\times10^{-9}$ for the combined inversion. The product of the two forward likelihoods with a flat prior on $\hat\alpha_2$ gives $|\hat\alpha_2| < 1.12\times10^{-8}$, which shows that the combined limit depends on the inversion prescription; v2 therefore uses the two per-object forward likelihoods directly (Figure~\ref{fig:shao}).
+
+Two models are compared on exactly the same two measurements:
+\begin{itemize}\setlength\itemsep{0.1em}
+  \item \emph{per-object}: each pulsar has its own mass $M_i \sim \mathcal{N}_{\mathrm{trunc}}(1.4, 0.2^2; [1.2, 2.0])\,M_\odot$ and its own spin frequency in the response model, and $\mathcal{L}_{\mathrm{B1937}}(\hat\alpha_2^{(1)})\,\mathcal{L}_{\mathrm{J1744}}(\hat\alpha_2^{(2)})$ is used;
+  \item \emph{universal $\hat\alpha_2$}: one response evaluated at $1.4\,M_\odot$ and $f = 0$ is inserted into both per-object likelihoods, $\mathcal{L}_{\mathrm{B1937}}(\hat\alpha_2^{\mathrm{u}})\,\mathcal{L}_{\mathrm{J1744}}(\hat\alpha_2^{\mathrm{u}})$.
+\end{itemize}
+Because both models are normalized likelihoods of the same data, $B_{\mathrm{per/univ}} = Z_{\mathrm{per}}/Z_{\mathrm{univ}}$ is a well-defined Bayes factor. In v1 the universal model used the single combined bound $1.6\times10^{-9}$, i.e.\ a different effective data set, so the v1 values $\ln B = +0.619$ (Branch~B) and $+0.223$ (Branch~A) cannot be interpreted as model comparisons on common data.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.99\textwidth]{../figures/fig1_shao2013_msp_likelihoods.pdf}
+\caption{B02: (a)~per-object Shao et al.\ (2013) likelihoods compared with the Gaussian approximation used in v1; (b)~heavy tails on logarithmic axes; (c)~reproduction of the published 95\% limits by the Monte Carlo inversion.}
+\label{fig:shao}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{B02: common-data Bayes factors between the per-object and universal-$\hat\alpha_2$ models, from Sobol evidence integration with $2^{17}$ points.}
+\label{tab:b02}
+\small
+\begin{tabular}{lccc}
+\toprule
+Comparison & $\ln B_{\mathrm{per/univ}}$ (v2) & $B_{\mathrm{per/univ}}$ (v2) & v1 value (not common data) \\
+\midrule
+Branch B, tuned $c_2$ & $-0.0226 \pm 0.0002$ & $0.978$ & $+0.619$ \\
+Branch A, $x_{\mathrm{TAL}}$ free & $-0.0115 \pm 0.0001$ & $0.989$ & $+0.223$ \\
+Branch A, $x_{\mathrm{TAL}} = x_{b1}$ & $-0.0131 \pm 0.0001$ & $0.987$ & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+On common data neither model is preferred. Consistently, the posteriors of the two models almost coincide: for Branch~B the 95\% upper limit on $c_{14}$ is $1.89\times10^{-8}$ (per-object) versus $1.99\times10^{-8}$ (universal), and for Branch~A at $x_{b1}$ the 5\% quantile of $a/b$ is $141$ versus $133$. Replacing the Shao likelihoods by the v1 Gaussian approximation in the otherwise identical v2 model moves the Branch~B limits to $c_{14} < 7.09\times10^{-8}$ and $x_{\mathrm{TAL}}/x_{b1} < 5.43\times10^{-2}$.
+
+\section{B03: unified response model and error budget}
+Both coupling branches use one response function,
+\begin{equation}
+\hat\alpha_2 = \Big[x_{\mathrm{rel}}\,f_{\mathrm{adm}}(a/b)\,\hat\alpha_2^{\mathrm{TAL}}(M,\mathrm{EOS}) + s_{\mathrm{sf}}(M,\mathrm{EOS})\,c_{14} + \alpha_2^{\mathrm{PPN}}(c_{14}, c_2)\Big]\,\big[1 + k_4(M,\mathrm{EOS})\,\Omega^2\big]\,(1+\delta_{\mathrm{mod}}),
+\label{eq:resp}
+\end{equation}
+where $x_{\mathrm{rel}} = x_{\mathrm{TAL}}/x_{b1}$ with $x_{b1} = 3.7397\times10^{-6}$. For Branch~B (Route~2, $k_T = 0$) $f_{\mathrm{adm}} = 1$ and $\hat\alpha_2^{\mathrm{TAL}}$ is the pure-TAL response at $c_{14} = 0$; the strong-field Einstein--aether slope $s_{\mathrm{sf}}$ is obtained by subtracting the weak-field derivative $\mathrm{d}\alpha_2^{\mathrm{PPN}}/\mathrm{d}c_{14}$ from the tabulated total slope at the cancellation point $c_{14}^{\star}$. For Branch~A (scalar--aether admixture, $k_T = 1/(1+2a/b)$, $k_S = 1/(1+a/b)$) $f_{\mathrm{adm}}(a/b)$ is the suppression curve computed from the 2D admixture sequence at $642$~Hz. The factor $1 + k_4\Omega^2$ is the $O(\Omega^4)$ spin correction at the pulsar spin frequency. The nuisance parameter $\delta_{\mathrm{mod}}$ has a Gaussian prior with the width $\sigma_{\mathrm{mod}}$ of Table~\ref{tab:budget} and is truncated at $\pm4\sigma_{\mathrm{mod}}$.
+
+\begin{table}[H]
+\centering
+\caption{B03 fractional modelling error budget (relative uncertainties, added in quadrature).}
+\label{tab:budget}
+\small
+\begin{tabular}{lcc}
+\toprule
+Component & Branch B & Branch A \\
+\midrule
+Mass interpolation (PCHIP vs.\ Akima, $1.2$--$1.8\,M_\odot$) & $3.50\%$ & $1.50\%$ \\
+$O(\Omega^4)$ truncation and mass scaling ($642$~Hz) & $0.92\%$ & $0.92\%$ \\
+Coupling-slice tolerance & $2.50\%$ & $3.00\%$ \\
+\midrule
+Total $\sigma_{\mathrm{mod}}$ & $4.40\%$ & $3.48\%$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+The largest $O(\Omega^4)$ shift itself is $5.73\%$ at $642$~Hz and $0.84\%$ at $245$~Hz; it is included in Eq.~\eqref{eq:resp}, and only its truncation and mass-scaling uncertainty enters the budget. The strong-field sensitivity scaling of the binary-pulsar channel carries $\kappa_s = 1.00 \pm 0.20$. Checks: at $a/b = 0$, $c_{14} = 0$, $x_{\mathrm{rel}} = 1$ and $f = 0$ the Branch~A response reproduces the tabulated $\hat\alpha_2 = 9.5369\times10^{-7}$ for SLy4 at $1.4\,M_\odot$; at $641.93$~Hz the spin factor raises it by $3.43\%$. Figure~\ref{fig:resp} shows the response across coupling slices, masses, EOSs and spin frequencies.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.99\textwidth]{../figures/fig3_unified_response_and_eos_weights.pdf}
+\caption{B03/B04: (a)~Branch~B response versus $c_{14}$ for tuned and generic $c_2$; (b)~Branch~A response versus $a/b$; (c)~mass, EOS and spin dependence with the error budget; (d)~EOS weights from GW170817 and PSR~J0740+6620 compared with uniform weights.}
+\label{fig:resp}
+\end{figure}
+Comparing the branches on identical data gives $\ln B_{A/B} = +0.452 \pm 0.0002$ ($B = 1.572$; v1: $+0.378$). This is weak evidence at most and depends on the priors of $a/b$ and $x_{\mathrm{rel}}$.
+
+\section{B04: binary pulsars and EOS weights}
+On the $c_{13} = 0$ slice the binary-pulsar likelihood uses the Yagi et al.\ (2014, Phys.\ Rev.\ D 89, 084067) expressions: $Z$ from Eq.~(107), the quadrupolar amplitude factor $A_1$ from Eq.~(110) with $w_2 = 1$, the dipolar coefficient $\mathcal{C}$ from Eq.~(114), the eccentricity factor of Eq.~(116), and the weak-field sensitivity combination of Eq.~(184) scaled by $\kappa_s$:
+\begin{equation}
+\frac{\dot P_b}{\dot P_b^{\mathrm{GR}}} = A_1 + \frac{5}{32}\,\mathcal{C}\,(s_1 - s_2)^2\,\frac{1}{(v/c)^2}\,\frac{(1 + e^2/2)(1-e^2)}{1 + \tfrac{73}{24}e^2 + \tfrac{37}{96}e^4}, \qquad s_A = \kappa_s\left|\alpha_1 - \tfrac{2}{3}\alpha_2\right|\,\frac{|M_{b,A} - M_A|}{M_A}.
+\end{equation}
+These are weak-field-sensitivity approximations; fixing $\kappa_s = 1$ instead of marginalizing it changes the Branch~B limit only from $c_{14} < 1.89\times10^{-8}$ to $1.82\times10^{-8}$.
+
+The EOS weights are the normalized products of the GW170817 tidal-deformability likelihood ($\Lambda_{1.4} = 190^{+390}_{-120}$, 90\% CI; Abbott et al.\ 2018) and the PSR~J0740+6620 mass likelihood ($2.08 \pm 0.07\,M_\odot$; Fonseca et al.\ 2021), computed from GR TOV and Hinderer tidal integrations: APR $0.3168$, BSk20 $0.1859$, BSk26 $0.1821$, SLy4 $0.0791$, BSk25 $0.0704$, BSk24 $0.0572$, BSk21 $0.0566$, BSk22 $0.0301$, DD2 $0.0218$. With uniform $1/9$ weights the Branch~B limit is $c_{14} < 2.05\times10^{-8}$ instead of $1.89\times10^{-8}$, and the evidence ratio is $\ln B_{\mathrm{GW+J0740}/\mathrm{uniform}} = -0.0091 \pm 0.0002$ ($B = 0.991$). The EOS weighting therefore has little effect on the inference. As stated above, the binary-pulsar and EOS channels constrain the Einstein--aether couplings; they are not a TAL detection and do not decide $\ell = 1$ dynamical stability.
+
+\section{Posterior results and comparison with v1}
+All runs use four independent affine-invariant ensembles (32 walkers, 1000 burn-in steps, 4200--4500 production steps) and exact marginalization over the nine EOSs. Table~\ref{tab:mcmc} lists all 15 configurations.
+
+\begin{table}[H]
+\centering
+\caption{Posterior medians and limits, split $\hat R$ and minimum ESS for all v2 configurations.}
+\label{tab:mcmc}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccc}
+\toprule
+Configuration & $c_{14}$ med. & $c_{14}$ 95\% UL & $x_{\mathrm{TAL}}/x_{b1}$ med. & $x_{\mathrm{TAL}}/x_{b1}$ 95\% UL & $\max\hat R$ / $\min$ESS \\
+\midrule
+B: joint, per-object, tuned $c_2$ & $3.58\times10^{-10}$ & $1.89\times10^{-8}$ & $9.80\times10^{-4}$ & $1.57\times10^{-2}$ & 1.0020 / 3471 \\
+B: joint, universal $\hat\alpha_2$, tuned $c_2$ & $3.31\times10^{-10}$ & $1.99\times10^{-8}$ & $9.34\times10^{-4}$ & $1.62\times10^{-2}$ & 1.0011 / 5539 \\
+B: joint, per-object, generic $c_2$ (Solar $2.4\times10^{-7}$) & $1.56\times10^{-10}$ & $4.01\times10^{-9}$ & $1.00\times10^{-3}$ & $1.76\times10^{-2}$ & 1.0015 / 3465 \\
+B: generic $c_2$, conservative Solar $4\times10^{-7}$ & $1.66\times10^{-10}$ & $4.72\times10^{-9}$ & $1.04\times10^{-3}$ & $2.09\times10^{-2}$ & 1.0023 / 3492 \\
+B: audit, generic $c_2$, v1 value $2\times10^{-9}$ & $1.14\times10^{-10}$ & $1.57\times10^{-9}$ & $9.12\times10^{-4}$ & $1.16\times10^{-2}$ & 1.0019 / 3405 \\
+B: audit, Gaussian MSP likelihoods & $6.79\times10^{-10}$ & $7.09\times10^{-8}$ & $2.57\times10^{-3}$ & $5.43\times10^{-2}$ & 1.0018 / 3017 \\
+B: audit, uniform EOS weights & $3.56\times10^{-10}$ & $2.05\times10^{-8}$ & $9.66\times10^{-4}$ & $1.60\times10^{-2}$ & 1.0030 / 3068 \\
+B: audit, $\kappa_s = 1$ fixed & $3.59\times10^{-10}$ & $1.82\times10^{-8}$ & $9.96\times10^{-4}$ & $1.51\times10^{-2}$ & 1.0028 / 2712 \\
+B: MSP channel only & $3.61\times10^{-10}$ & $1.99\times10^{-8}$ & $9.64\times10^{-4}$ & $1.64\times10^{-2}$ & 1.0016 / 3262 \\
+B: binary pulsars + PPN only & $1.47\times10^{-9}$ & $6.40\times10^{-7}$ & $3.51\times10^{-2}$ & $5.81$ & 1.0028 / 2932 \\
+B: joint, linear-uniform prior & $7.28\times10^{-7}$ & $3.85\times10^{-6}$ & $4.65\times10^{-1}$ & $2.55$ & 1.0011 / 4227 \\
+\midrule
+ & & & $a/b$ med. & $a/b$ 5\% LL & \\
+\midrule
+A: joint, $x_{\mathrm{TAL}}$ free, per-object & $3.21\times10^{-10}$ & $1.46\times10^{-8}$ & $228$ & $0.41$ & 1.0038 / 2349 \\
+A: joint, $x_{\mathrm{TAL}}$ free, universal & $2.84\times10^{-10}$ & $1.47\times10^{-8}$ & $238$ & $0.40$ & 1.0017 / 3494 \\
+A: $x_{\mathrm{TAL}} = x_{b1}$, per-object & $3.64\times10^{-10}$ & $2.01\times10^{-8}$ & $1537$ & $141$ & 1.0025 / 3386 \\
+A: $x_{\mathrm{TAL}} = x_{b1}$, universal & $3.61\times10^{-10}$ & $2.24\times10^{-8}$ & $1550$ & $133$ & 1.0009 / 5560 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Headline quantities in v1 (DOI 10.5281/zenodo.25416921) and v2.}
+\label{tab:v1v2}
+\small
+\begin{tabular}{lccc}
+\toprule
+Quantity & v1 & v2 & v2/v1 \\
+\midrule
+B: $c_{14}$ 95\% UL (per-object, tuned $c_2$) & $1.25\times10^{-8}$ & $1.89\times10^{-8}$ & $1.51$ \\
+B: $x_{\mathrm{TAL}}/x_{b1}$ 95\% UL (per-object, tuned $c_2$) & $5.72\times10^{-2}$ & $1.57\times10^{-2}$ & $0.27$ \\
+B: $c_{14}$ 95\% UL (generic $c_2$) & $1.92\times10^{-9}$ & $4.01\times10^{-9}$ & $2.09$ \\
+B: $x_{\mathrm{TAL}}/x_{b1}$ 95\% UL (generic $c_2$) & $4.32\times10^{-2}$ & $1.76\times10^{-2}$ & $0.41$ \\
+A ($x_{b1}$): $a/b$ 5\% LL (per-object) & $56.9$ & $141$ & $2.48$ \\
+A ($x_{b1}$): $a/b$ median (per-object) & $707$ & $1537$ & $2.17$ \\
+$\ln B$ B per-object/universal & $+0.619$ & $-0.023$ & --- \\
+$\ln B$ A per-object/universal & $+0.223$ & $-0.012$ & --- \\
+$\ln B$ B tuned/generic $c_2$ & $+0.273$ & $+0.217$ & --- \\
+$\ln B$ A/B (per-object) & $+0.378$ & $+0.452$ & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+The shifts combine all four corrections, so they cannot be assigned to one item alone. Two qualitative changes stand out. First, the heavy-tailed Shao likelihoods constrain $x_{\mathrm{TAL}}$ more strongly than the v1 Gaussian approximation, while the $c_{14}$ limits become weaker, mainly because the Solar-System double counting is removed for generic $c_2$ and because the modelling uncertainty $\delta_{\mathrm{mod}}$ and $\kappa_s$ are marginalized. Second, the apparent preference for the per-object model in v1 disappears once both models are evaluated on the same data. The prior remains important: with a linear-uniform prior the Branch~B posterior moves to the Route~2 cancellation region, $c_{14}$ median $7.28\times10^{-7}$ (95\% UL $3.85\times10^{-6}$).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.99\textwidth]{../figures/fig2_posteriors_and_v1_vs_v2.pdf}
+\caption{Marginal posteriors of (a)~$c_{14}$ and (b)~$x_{\mathrm{TAL}}/x_{b1}$ in Branch~B, (c)~$a/b$ in Branch~A, and (d)~shifts of the headline bounds from v1 to v2. Thin vertical lines mark 95\% upper limits.}
+\label{fig:post}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\textwidth]{../figures/fig5_channel_corner_branch_b_branch_a.pdf}
+\caption{Two-dimensional 68\% and 95\% credible contours: (a)~Branch~B, (b)~Branch~A with $x_{\mathrm{TAL}}$ free.}
+\label{fig:corner}
+\end{figure}
+
+\section{Numerical verification and remaining limitations}
+The Gauss--Legendre check integrates the Branch~B posterior deterministically on a $96\times16\times72$ grid in $(\log_{10}c_{14}, \log_{10}c_1, \log_{10}x_{\mathrm{rel}})$, with $\kappa_s = 1$ and $\delta_{\mathrm{mod}} = 0$ and, for the per-object model, a four-point mass marginalization. Over the 12 compared quantiles (median and 95\% for $c_{14}$ and $x_{\mathrm{rel}}$ in three configurations) the largest absolute difference from the MCMC is $0.044$~dex and the median is $0.023$~dex. This confirms the MCMC at the level of a few hundredths of a dex; it is a coarser check than the v1 quadrature, which marginalized all nuisance parameters. The nine Sobol evidences ($2^{17}$ scrambled points each) have half-split errors $|\Delta\ln Z| \le 1.6\times10^{-4}$ (Figure~\ref{fig:diag}).
+
+Remaining limitations: (i)~the response curves come from weak-coupling test-field calculations; (ii)~the Branch~A mass dependence of $k_4$ and $\hat\alpha_2$ uses a smooth scaling calibrated on a few masses; (iii)~the lower tails of $x_{\mathrm{rel}}$ and $c_{14}$ are set by the prior range, so only upper limits are quoted; (iv)~Bayes factors depend on prior volumes, and all quoted limits assume log-uniform priors unless stated otherwise.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.99\textwidth]{../figures/fig4_bayes_factors_and_quadrature_check.pdf}
+\caption{(a)~Bayes factors in v2 and v1; (b, c)~independent Gauss--Legendre quadrature versus MCMC; (d)~convergence diagnostics of the 15 MCMC configurations.}
+\label{fig:diag}
+\end{figure}
+
+\section{Reproducibility}
+From a clean extraction, \texttt{python3 code/run\_all.py -{}-verify-only} checks the inputs, code portability, results, figures, the SHA-256 manifest and the consistency of MCMC, quadrature and evidences without rerunning the MCMC. \texttt{-{}-recompute-evidence} re-integrates all nine Sobol evidences, and \texttt{-{}-full} reruns the Shao table, the MCMC, quadrature, evidences and figures. Only \texttt{numpy}, \texttt{scipy} and \texttt{matplotlib} are required.
+
+\section{References}
+\begin{enumerate}\setlength\itemsep{0.1em}\raggedright
+  \item L.~Shao, R.~N.~Caballero, M.~Kramer, N.~Wex, D.~J.~Champion, A.~Jessner, \emph{A new limit on local Lorentz invariance violation of gravity from solitary pulsars}, Class.\ Quantum Grav.\ 30, 165019 (2013), arXiv:1307.2552.
+  \item C.~M.~Will, \emph{The Confrontation between General Relativity and Experiment}, Living Rev.\ Relativ.\ 17, 4 (2014).
+  \item K.~Yagi, D.~Blas, E.~Barausse, N.~Yunes, \emph{Constraints on Einstein-{\AE}ther theory and Ho\v{r}ava gravity from binary pulsar observations}, Phys.\ Rev.\ D 89, 084067 (2014).
+  \item D.~Szabolcsi, \emph{Joint Bayesian Multi-Channel Inference for TAL--Einstein--Aether Neutron-Star Observables}, version 1, Zenodo, \href{https://doi.org/10.5281/zenodo.25416921}{10.5281/zenodo.25416921}.
+\end{enumerate}
+
+\vspace{0.8em}
+\noindent\rule{\textwidth}{0.4pt}\\[0.3em]
+\small\noindent\copyright\ 2026 David Szabolcsi (ORCID: 0009-0005-6300-074X) $\cdot$ License: CC BY-NC 4.0 International --- Commercial use only with the author's permission.
+\end{document}

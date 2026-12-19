@@ -1,0 +1,274 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[magyar]{babel}
+\usepackage{lmodern}
+\usepackage{fancyhdr}
+\usepackage[margin=2.0cm,bottom=2.4cm,footskip=1.0cm]{geometry}
+\newcommand{\licenseline}{\copyright\ 2026 Szabolcsi D\'avid (ORCID: 0009-0005-6300-074X) $\cdot$ Licenc: CC BY-NC 4.0 International --- Kereskedelmi hasznos\'it\'as kiz\'ar\'olag a szerz\H{o} enged\'ely\'evel.}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[C]{\resizebox{\textwidth}{!}{\licenseline}}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\resizebox{\textwidth}{!}{\licenseline}}\fancyhead[R]{\small\thepage}\renewcommand{\headrulewidth}{0pt}\renewcommand{\footrulewidth}{0.4pt}}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{float}
+\sloppy
+\emergencystretch=3em
+\hypersetup{colorlinks=true, linkcolor=blue!60!black, urlcolor=blue!60!black, pdftitle={Együttes bayesi többcsatornás kiértékelés a TAL-Einstein-aether neutroncsillag-megfigyelésekre, v2 (B01-B04)}, pdfauthor={Szabolcsi Dávid}}
+\title{\textbf{Együttes bayesi többcsatornás kiértékelés az Idővonzás Törvénye (TAL)--Einstein--aether neutroncsillag-megfigyelésekre nukleáris állapotegyenletek mentén}\\[0.3em]
+\large 2. változat: a B01--B04 bírálati javítások}
+\author{Szabolcsi Dávid (ORCID: 0009-0005-6300-074X)}
+\date{2026. december 19.}
+\emergencystretch=6em
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+\begin{center}
+\fbox{\parbox{0.92\textwidth}{\centering\large\textbf{\licenseline}}}
+\end{center}
+
+\begin{abstract}
+Ez a 2.~változat az Idővonzás Törvénye (TAL)--Einstein--aether neutroncsillag-paramétertér együttes bayesi többcsatornás kiértékelésének 1.~változatát (DOI: \href{https://doi.org/10.5281/zenodo.25416921}{10.5281/zenodo.25416921}) vizsgálja felül, és négy bírálati pontra válaszol.
+\textbf{B01:} a Naprendszer-beli és az ezredmásodperces pulzárokból (MSP) származó preferáltkeret-korlátok szétválasztása. A Will (2014, 4.~táblázat) által idézett $|\alpha_2| < 2\times10^{-9}$ korlát MSP-kből származik; a Naprendszer-csatorna most csak a lézeres holdtávmérés $|\alpha_1| < 10^{-4}$ korlátját és a Nap forgástengelyéből kapott $|\alpha_2| < 2.4\times10^{-7}$ korlátot használja (konzervatív változat: $4\times10^{-7}$).
+\textbf{B02:} az objektumonkénti MSP-likelihoodok újraszámítása Shao et al.\ (2013) 4.~szakasza, (5)--(15)~egyenletei alapján, ami nehéz farkú likelihoodokat ad; az univerzális $\hat\alpha_2$ modellt pontosan ugyanazon a két pulzármérésen értékeljük ki, így a Bayes-faktorok jól definiáltak.
+\textbf{B03:} egyetlen válaszmodell, $\hat\alpha_2(c_{14}, c_2, a/b, M, \mathrm{EOS}, f)$, mindkét csatolási ágra, mind a kilenc nukleáris állapotegyenletre, az $1.2$--$2.0\,M_\odot$ tömegtartományra és a két MSP forgási frekvenciájára, kifejezett modellezési hibakerettel, amelyet zavaró paraméterként propagálunk.
+\textbf{B04:} a kettőspulzár-csatorna a Yagi et al.\ (2014) (107), (110), (114), (116) és (184)~egyenleteit használja, és a GW170817, valamint a PSR~J0740+6620 poszteriorjaiból származtatott állapotegyenlet-súlyokat összevetjük az egyenletes súlyokkal.
+
+A javított bemenetekkel a B~ág fő korlátai (objektumonkénti, hangolt $c_2$, log-egyenletes prior) $c_{14} < 1.89\times10^{-8}$ és $x_{\mathrm{TAL}}/x_{b1} < 1.57\times10^{-2}$ (95\%-os felső korlát), szemben a v1 $1.25\times10^{-8}$ és $5.72\times10^{-2}$ értékeivel. Azonos adatokon az objektumonkénti és az univerzális $\hat\alpha_2$ modell statisztikailag megkülönböztethetetlen: $\ln B_{\mathrm{per/univ}} = -0.023 \pm 0.0002$ a B~ágban és $-0.012 \pm 0.0001$ az A~ágban, míg a v1 $+0.619$ és $+0.223$ értéket közölt egy olyan univerzális modellel, amely az $1.6\times10^{-9}$ kombinált korlátot használta. Az A~ágban $x_{\mathrm{TAL}} = x_{b1}$ mellett a 95\%-os alsó korlát $a/b > 141$ (v1: $56.9$). Mind a 15 négyláncú ensemble MCMC futás kielégíti a $\max\hat R \le 1.0039$ és $\min\mathrm{ESS} \ge 2349$ feltételt; egy független determinisztikus Gauss--Legendre kvadratúra 12 poszterior-kvantilist $0.044$~dex-en belül ad vissza, a Sobol-evidenciák félmintás hibája $|\Delta\ln Z| \le 1.6\times10^{-4}$.
+
+Az eredmények feltételes poszterior korlátok a modellparaméterekre. Nem jelentik a TAL kimutatását, és nem döntik el az $\ell = 1$ szektor dinamikai stabilitását.
+\end{abstract}
+
+\section{A vizsgálat tárgya és kapcsolata a korábbi rekordokkal}
+Az elemzés négy megfigyelési csatornát egyesít a csatolt TAL--Einstein--aether neutroncsillagok problémájára, kilenc modern nukleáris állapotegyenlet (SLy4, APR, BSk20, BSk21, BSk22, BSk24, BSk25, BSk26, DD2) mentén:
+\begin{enumerate}\setlength\itemsep{0.1em}\raggedright
+  \item izolált MSP preferáltkeret-korlátok a PSR~B1937+21 és a PSR~J1744$-$1134 pulzárból;
+  \item kettőspulzár pályabomlási korlátok a PSR~J1738+0333, PSR~J0348+0432 és PSR~J0737$-$3039A/B rendszerekből;
+  \item állapotegyenlet-súlyok a GW170817 és a PSR~J0740+6620 alapján;
+  \item Naprendszer-beli PPN korlátok, valamint a GW170817/GRB~170817A tenzorsebesség-korlát, amely rögzíti a $c_{13} = c_1 + c_3 = 0$ feltételt.
+\end{enumerate}
+
+A kutatási program kapcsolódó rekordjai:
+\begin{itemize}\setlength\itemsep{0.1em}
+  \item a bayesi elemzés 1.~változata: \href{https://doi.org/10.5281/zenodo.25416921}{10.5281/zenodo.25416921};
+  \item a program koncepció-DOI-ja: \href{https://doi.org/10.5281/zenodo.23680546}{10.5281/zenodo.23680546};
+  \item 2D gyorsforgási számítások: \href{https://doi.org/10.5281/zenodo.25415027}{10.5281/zenodo.25415027};
+  \item nukleáris állapotegyenlet-robusztussági vizsgálat, v2: \href{https://doi.org/10.5281/zenodo.25416314}{10.5281/zenodo.25416314};
+  \item nemlineáris metrikus visszahatás és időfejlődés: \href{https://doi.org/10.5281/zenodo.25417076}{10.5281/zenodo.25417076}.
+\end{itemize}
+
+\paragraph{Az értelmezés korlátai.} Az erős terű válaszgörbék a korábbi gyenge csatolású, tesztmezős csillagszámításokból származnak, amelyeket a \texttt{data/} könyvtár tárol. A kettőspulzár-érzékenységek a Yagi et al.\ (2014) kötésienergia-közelítését használják. Az alábbi poszterior korlátok ezért feltételesek ezekre a modellezési döntésekre, a megadott priorokra és a $c_{13}=0$ szeletre. A csomag semmilyen része nem jelenti a TAL kimutatását, és a csomag nem foglalkozik az $\ell = 1$ (dipólus) szektor dinamikai stabilitásával, és nem is dönti el azt.
+
+\section{B01: a Naprendszer-beli és az MSP-korlátok szétválasztása}
+A v1 a Naprendszer-csatornában $|\alpha_2| < 2\times10^{-9}$ értéket használt. Will (2014, Living Rev.\ Relativ.\ 17, 4, 4.~táblázat) ezt az értéket ezredmásodperces pulzároknak tulajdonítja, nem Naprendszer-beli teszteknek, így a v1 az MSP-információt kétszer számolta: egyszer az 1.~csatornában és egyszer a 4.~csatornában. A v2-ben a Naprendszer-csatorna csak a következőket tartalmazza:
+\begin{equation}
+  |\alpha_1| < 1\times10^{-4}\quad(\text{LLR, 95\% CL}), \qquad |\alpha_2| < 2.4\times10^{-7}\quad(\text{a Nap forgástengelye, 95\% CL}),
+\end{equation}
+konzervatív változatként $|\alpha_2| < 4\times10^{-7}$ értékkel. A hangolt $c_2 = c_{14}/(1-2c_{14})$ szelet $\alpha_2^{\mathrm{PPN}} = 0$ értéket ad, ezért az $\alpha_2$ korlát nem érinti; csak az általános $c_2 = 10^{-4}$ szeletet érinti. A $2\times10^{-9}$ MSP-korlát csak audit-konfigurációként marad meg, amely a v1 kezelését reprodukálja.
+
+\begin{table}[H]
+\centering
+\caption{B01 audit, B~ág, objektumonkénti MSP-likelihoodok, általános $c_2 = 10^{-4}$.}
+\label{tab:b01}
+\small
+\begin{tabular}{lccc}
+\toprule
+$\alpha_2$ korlát a Naprendszer-csatornában & $c_{14}$ medián & $c_{14}$ 95\% FK & $x_{\mathrm{TAL}}/x_{b1}$ 95\% FK \\
+\midrule
+v2: a Nap forgástengelye, $2.4\times10^{-7}$ & $1.56\times10^{-10}$ & $4.01\times10^{-9}$ & $1.76\times10^{-2}$ \\
+v2: konzervatív napkorlát, $4\times10^{-7}$ & $1.66\times10^{-10}$ & $4.72\times10^{-9}$ & $2.09\times10^{-2}$ \\
+v1 kezelés (audit): MSP-érték, $2\times10^{-9}$ & $1.14\times10^{-10}$ & $1.57\times10^{-9}$ & $1.16\times10^{-2}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+A kettős számolás megszüntetése az általános $c_2$ melletti $c_{14}$ korlátot $2.55$-szörösére lazítja a v1-szerű audit-futáshoz képest, ugyanabban a v2 modellben. A hangolt és az általános $c_2$ közötti Bayes-faktor $\ln B = +0.337 \pm 0.0001$ értékről (v1-szerű audit) $\ln B = +0.217 \pm 0.0002$ értékre változik (v2 Naprendszer-korlát).
+
+\section{B02: a Shao et al.\ (2013) MSP-likelihoodok és a közös adatú Bayes-faktorok}
+Shao et al.\ (2013) minden izolált MSP esetén a pulzusprofil-szélesség megfigyelt változását, $\dot W_{50}$-t, egy $K$ geometriai tényezőn keresztül kapcsolja $\hat\alpha_2$-höz; ez a tényező a pulzár preferált kerethez viszonyított sebességétől, a forgási és mágneses inklinációtól és a pozíciószögtől függ ((5), (8), (10) és (12)~egyenlet). Mivel $K$ bizonyos orientációknál nullához közeli lehet, a marginalizált likelihood
+\begin{equation}
+  \mathcal{L}_i(\hat\alpha_2) = \mathbb{E}_{\nu}\!\left[\mathcal{N}\!\left(\dot W_{50,i}^{\mathrm{obs}} \,\middle|\, K_i(\nu)\,\hat\alpha_2,\ \sigma_i^2\right)\right]
+\end{equation}
+nehéz farkú. A csomag $K$-t Monte Carlo mintavételezéssel ($60\,000$ minta pulzáronként) értékeli ki a Shao et al.\ (2013) 1.~táblázatának adataiból, és $\mathcal{L}_i$-t rácson tárolja az eredmények könyvtárában. Az inverziós eljárás visszaadja a publikált 95\%-os korlátokat: $2.70\times10^{-8}$ a (13)~egyenlet $2.5\times10^{-8}$ értékével szemben a PSR~B1937+21 esetén, $1.43\times10^{-8}$ a (14)~egyenlet $1.5\times10^{-8}$ értékével szemben a PSR~J1744$-$1134 esetén, és $1.55\times10^{-9}$ a (15)~egyenlet $1.6\times10^{-9}$ értékével szemben a kombinált inverzióra. A két előre irányuló likelihood szorzata $\hat\alpha_2$-re vett sík priorral $|\hat\alpha_2| < 1.12\times10^{-8}$ értéket ad, ami azt mutatja, hogy a kombinált korlát függ az inverziós előírástól; a v2 ezért közvetlenül a két objektumonkénti előre irányuló likelihoodot használja (\ref{fig:shao}.~ábra).
+
+Két modellt hasonlítunk össze pontosan ugyanazon a két mérésen:
+\begin{itemize}\setlength\itemsep{0.1em}
+  \item \emph{objektumonkénti}: minden pulzárnak saját $M_i \sim \mathcal{N}_{\mathrm{trunc}}(1.4, 0.2^2; [1.2, 2.0])\,M_\odot$ tömege és saját forgási frekvenciája van a válaszmodellben, és a $\mathcal{L}_{\mathrm{B1937}}(\hat\alpha_2^{(1)})\,\mathcal{L}_{\mathrm{J1744}}(\hat\alpha_2^{(2)})$ szorzatot használjuk;
+  \item \emph{univerzális $\hat\alpha_2$}: egyetlen, $1.4\,M_\odot$ és $f = 0$ mellett kiértékelt választ helyezünk mindkét objektumonkénti likelihoodba, $\mathcal{L}_{\mathrm{B1937}}(\hat\alpha_2^{\mathrm{u}})\,\mathcal{L}_{\mathrm{J1744}}(\hat\alpha_2^{\mathrm{u}})$.
+\end{itemize}
+Mivel mindkét modell ugyanazon adatok normált likelihoodja, a $B_{\mathrm{per/univ}} = Z_{\mathrm{per}}/Z_{\mathrm{univ}}$ jól definiált Bayes-faktor. A v1-ben az univerzális modell az egyetlen kombinált $1.6\times10^{-9}$ korlátot használta, vagyis más effektív adathalmazt, ezért a v1 $\ln B = +0.619$ (B~ág) és $+0.223$ (A~ág) értékei nem értelmezhetők közös adatú modell-összehasonlításként.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.99\textwidth]{../figures/fig1_shao2013_msp_likelihoods.pdf}
+\caption{B02: (a)~az objektumonkénti Shao et al.\ (2013) likelihoodok összevetése a v1-ben használt Gauss-közelítéssel; (b)~nehéz farkak logaritmikus tengelyeken; (c)~a publikált 95\%-os korlátok reprodukálása a Monte Carlo inverzióval.}
+\label{fig:shao}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{B02: közös adatú Bayes-faktorok az objektumonkénti és az univerzális $\hat\alpha_2$ modell között, $2^{17}$ pontos Sobol-evidenciaintegrálásból.}
+\label{tab:b02}
+\small
+\begin{tabular}{lccc}
+\toprule
+Összehasonlítás & $\ln B_{\mathrm{per/univ}}$ (v2) & $B_{\mathrm{per/univ}}$ (v2) & v1 érték (nem közös adat) \\
+\midrule
+B~ág, hangolt $c_2$ & $-0.0226 \pm 0.0002$ & $0.978$ & $+0.619$ \\
+A~ág, szabad $x_{\mathrm{TAL}}$ & $-0.0115 \pm 0.0001$ & $0.989$ & $+0.223$ \\
+A~ág, $x_{\mathrm{TAL}} = x_{b1}$ & $-0.0131 \pm 0.0001$ & $0.987$ & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+Közös adatokon egyik modell sem élvez előnyt. Ezzel összhangban a két modell poszteriorja szinte egybeesik: a B~ágban a $c_{14}$ 95\%-os felső korlátja $1.89\times10^{-8}$ (objektumonkénti), illetve $1.99\times10^{-8}$ (univerzális), az A~ágban $x_{b1}$ mellett pedig az $a/b$ 5\%-os kvantilise $141$, illetve $133$. Ha a Shao-likelihoodokat a v1 Gauss-közelítésére cseréljük az egyébként azonos v2 modellben, a B~ág korlátai $c_{14} < 7.09\times10^{-8}$ és $x_{\mathrm{TAL}}/x_{b1} < 5.43\times10^{-2}$ értékre módosulnak.
+
+\section{B03: egységes válaszmodell és hibakeret}
+Mindkét csatolási ág egyetlen válaszfüggvényt használ:
+\begin{equation}
+\hat\alpha_2 = \Big[x_{\mathrm{rel}}\,f_{\mathrm{adm}}(a/b)\,\hat\alpha_2^{\mathrm{TAL}}(M,\mathrm{EOS}) + s_{\mathrm{sf}}(M,\mathrm{EOS})\,c_{14} + \alpha_2^{\mathrm{PPN}}(c_{14}, c_2)\Big]\,\big[1 + k_4(M,\mathrm{EOS})\,\Omega^2\big]\,(1+\delta_{\mathrm{mod}}),
+\label{eq:resp}
+\end{equation}
+ahol $x_{\mathrm{rel}} = x_{\mathrm{TAL}}/x_{b1}$ és $x_{b1} = 3.7397\times10^{-6}$. A B~ág (2.~útvonal, $k_T = 0$) esetén $f_{\mathrm{adm}} = 1$, és $\hat\alpha_2^{\mathrm{TAL}}$ a tiszta TAL-válasz $c_{14} = 0$ mellett; az erős terű Einstein--aether meredekséget, $s_{\mathrm{sf}}$-et úgy kapjuk, hogy a $c_{14}^{\star}$ kioltási pontban táblázott eredő meredekségből levonjuk a gyenge terű $\mathrm{d}\alpha_2^{\mathrm{PPN}}/\mathrm{d}c_{14}$ deriváltat. Az A~ág (skalár--aether keverék, $k_T = 1/(1+2a/b)$, $k_S = 1/(1+a/b)$) esetén $f_{\mathrm{adm}}(a/b)$ a $642$~Hz-es 2D keverési sorozatból számított elnyomási görbe. Az $1 + k_4\Omega^2$ tényező az $O(\Omega^4)$ forgási korrekció a pulzár forgási frekvenciáján. A $\delta_{\mathrm{mod}}$ zavaró paraméter Gauss-priort kap a \ref{tab:budget}.~táblázat $\sigma_{\mathrm{mod}}$ szélességével, $\pm4\sigma_{\mathrm{mod}}$-nál levágva.
+
+\begin{table}[H]
+\centering
+\caption{B03 relatív modellezési hibakeret (relatív bizonytalanságok, négyzetesen összegezve).}
+\label{tab:budget}
+\small
+\begin{tabular}{lcc}
+\toprule
+Összetevő & B~ág & A~ág \\
+\midrule
+Tömeginterpoláció (PCHIP és Akima, $1.2$--$1.8\,M_\odot$) & $3.50\%$ & $1.50\%$ \\
+$O(\Omega^4)$ levágás és tömegskálázás ($642$~Hz) & $0.92\%$ & $0.92\%$ \\
+Csatolási szelet tűrése & $2.50\%$ & $3.00\%$ \\
+\midrule
+Összesített $\sigma_{\mathrm{mod}}$ & $4.40\%$ & $3.48\%$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+Maga a legnagyobb $O(\Omega^4)$ eltolódás $5.73\%$ $642$~Hz-en és $0.84\%$ $245$~Hz-en; ez szerepel a \eqref{eq:resp} egyenletben, és csak a levágási és tömegskálázási bizonytalansága kerül a hibakeretbe. A kettőspulzár-csatorna erős terű érzékenységi skálázása $\kappa_s = 1.00 \pm 0.20$. Ellenőrzések: $a/b = 0$, $c_{14} = 0$, $x_{\mathrm{rel}} = 1$ és $f = 0$ mellett az A~ág válasza visszaadja a táblázott $\hat\alpha_2 = 9.5369\times10^{-7}$ értéket SLy4 és $1.4\,M_\odot$ esetén; $641.93$~Hz-en a forgási tényező ezt $3.43\%$-kal növeli. A \ref{fig:resp}.~ábra a választ mutatja a csatolási szeletek, tömegek, állapotegyenletek és forgási frekvenciák mentén.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.99\textwidth]{../figures/fig3_unified_response_and_eos_weights.pdf}
+\caption{B03/B04: (a)~a B~ág válasza $c_{14}$ függvényében hangolt és általános $c_2$ mellett; (b)~az A~ág válasza $a/b$ függvényében; (c)~tömeg-, állapotegyenlet- és forgásfüggés a hibakerettel; (d)~a GW170817 és PSR~J0740+6620 alapú állapotegyenlet-súlyok összevetése az egyenletes súlyokkal.}
+\label{fig:resp}
+\end{figure}
+Az ágak összehasonlítása azonos adatokon $\ln B_{A/B} = +0.452 \pm 0.0002$ értéket ad ($B = 1.572$; v1: $+0.378$). Ez legfeljebb gyenge evidencia, és függ az $a/b$ és $x_{\mathrm{rel}}$ priorjától.
+
+\section{B04: kettős pulzárok és állapotegyenlet-súlyok}
+A $c_{13} = 0$ szeleten a kettőspulzár-likelihood a Yagi et al.\ (2014, Phys.\ Rev.\ D 89, 084067) kifejezéseit használja: $Z$-t a (107)~egyenletből, az $A_1$ kvadrupólus-amplitúdó tényezőt a (110)~egyenletből $w_2 = 1$ mellett, a $\mathcal{C}$ dipólus-együtthatót a (114)~egyenletből, az excentricitási tényezőt a (116)~egyenletből, és a (184)~egyenlet gyenge terű érzékenységi kombinációját $\kappa_s$-sel skálázva:
+\begin{equation}
+\frac{\dot P_b}{\dot P_b^{\mathrm{GR}}} = A_1 + \frac{5}{32}\,\mathcal{C}\,(s_1 - s_2)^2\,\frac{1}{(v/c)^2}\,\frac{(1 + e^2/2)(1-e^2)}{1 + \tfrac{73}{24}e^2 + \tfrac{37}{96}e^4}, \qquad s_A = \kappa_s\left|\alpha_1 - \tfrac{2}{3}\alpha_2\right|\,\frac{|M_{b,A} - M_A|}{M_A}.
+\end{equation}
+Ezek gyenge terű érzékenységi közelítések; ha $\kappa_s = 1$ értéket rögzítünk a marginalizálás helyett, a B~ág korlátja csak $c_{14} < 1.89\times10^{-8}$ értékről $1.82\times10^{-8}$ értékre változik.
+
+Az állapotegyenlet-súlyok a GW170817 árapály-deformálhatósági likelihood ($\Lambda_{1.4} = 190^{+390}_{-120}$, 90\% CI; Abbott et al.\ 2018) és a PSR~J0740+6620 tömeglikelihood ($2.08 \pm 0.07\,M_\odot$; Fonseca et al.\ 2021) normált szorzatai, GR TOV és Hinderer-féle árapály-integrálásokból: APR $0.3168$, BSk20 $0.1859$, BSk26 $0.1821$, SLy4 $0.0791$, BSk25 $0.0704$, BSk24 $0.0572$, BSk21 $0.0566$, BSk22 $0.0301$, DD2 $0.0218$. Egyenletes $1/9$ súlyokkal a B~ág korlátja $c_{14} < 2.05\times10^{-8}$ az $1.89\times10^{-8}$ helyett, az evidenciaarány pedig $\ln B_{\mathrm{GW+J0740}/\mathrm{uniform}} = -0.0091 \pm 0.0002$ ($B = 0.991$). Az állapotegyenlet-súlyozás tehát kevéssé befolyásolja a kiértékelést. Ahogy fentebb szerepel, a kettőspulzár- és az állapotegyenlet-csatorna az Einstein--aether csatolásokat korlátozza; nem jelentenek TAL-kimutatást, és nem döntik el az $\ell = 1$ dinamikai stabilitását.
+
+\section{Poszterior eredmények és összevetés a v1-gyel}
+Minden futás négy független affin-invariáns ensemble-t használ (32 walker, 1000 beégetési lépés, 4200--4500 mintavételi lépés), a kilenc állapotegyenlet egzakt marginalizálásával. A \ref{tab:mcmc}.~táblázat mind a 15 konfigurációt felsorolja.
+
+\begin{table}[H]
+\centering
+\caption{Poszterior mediánok és korlátok, felosztott $\hat R$ és minimális ESS a v2 konfigurációira.}
+\label{tab:mcmc}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccc}
+\toprule
+Konfiguráció & $c_{14}$ medián & $c_{14}$ 95\% FK & $x_{\mathrm{TAL}}/x_{b1}$ medián & $x_{\mathrm{TAL}}/x_{b1}$ 95\% FK & $\max\hat R$ / $\min$ESS \\
+\midrule
+B: együttes, objektumonkénti, hangolt $c_2$ & $3.58\times10^{-10}$ & $1.89\times10^{-8}$ & $9.80\times10^{-4}$ & $1.57\times10^{-2}$ & 1.0020 / 3471 \\
+B: együttes, univerzális $\hat\alpha_2$, hangolt $c_2$ & $3.31\times10^{-10}$ & $1.99\times10^{-8}$ & $9.34\times10^{-4}$ & $1.62\times10^{-2}$ & 1.0011 / 5539 \\
+B: együttes, objektumonkénti, általános $c_2$ (Nap $2.4\times10^{-7}$) & $1.56\times10^{-10}$ & $4.01\times10^{-9}$ & $1.00\times10^{-3}$ & $1.76\times10^{-2}$ & 1.0015 / 3465 \\
+B: általános $c_2$, konzervatív Nap $4\times10^{-7}$ & $1.66\times10^{-10}$ & $4.72\times10^{-9}$ & $1.04\times10^{-3}$ & $2.09\times10^{-2}$ & 1.0023 / 3492 \\
+B: audit, általános $c_2$, v1 érték $2\times10^{-9}$ & $1.14\times10^{-10}$ & $1.57\times10^{-9}$ & $9.12\times10^{-4}$ & $1.16\times10^{-2}$ & 1.0019 / 3405 \\
+B: audit, Gauss-féle MSP-likelihoodok & $6.79\times10^{-10}$ & $7.09\times10^{-8}$ & $2.57\times10^{-3}$ & $5.43\times10^{-2}$ & 1.0018 / 3017 \\
+B: audit, egyenletes EOS-súlyok & $3.56\times10^{-10}$ & $2.05\times10^{-8}$ & $9.66\times10^{-4}$ & $1.60\times10^{-2}$ & 1.0030 / 3068 \\
+B: audit, rögzített $\kappa_s = 1$ & $3.59\times10^{-10}$ & $1.82\times10^{-8}$ & $9.96\times10^{-4}$ & $1.51\times10^{-2}$ & 1.0028 / 2712 \\
+B: csak az MSP-csatorna & $3.61\times10^{-10}$ & $1.99\times10^{-8}$ & $9.64\times10^{-4}$ & $1.64\times10^{-2}$ & 1.0016 / 3262 \\
+B: csak kettős pulzárok + PPN & $1.47\times10^{-9}$ & $6.40\times10^{-7}$ & $3.51\times10^{-2}$ & $5.81$ & 1.0028 / 2932 \\
+B: együttes, lineáris-egyenletes prior & $7.28\times10^{-7}$ & $3.85\times10^{-6}$ & $4.65\times10^{-1}$ & $2.55$ & 1.0011 / 4227 \\
+\midrule
+ & & & $a/b$ medián & $a/b$ 5\% AK & \\
+\midrule
+A: együttes, szabad $x_{\mathrm{TAL}}$, objektumonkénti & $3.21\times10^{-10}$ & $1.46\times10^{-8}$ & $228$ & $0.41$ & 1.0038 / 2349 \\
+A: együttes, szabad $x_{\mathrm{TAL}}$, univerzális & $2.84\times10^{-10}$ & $1.47\times10^{-8}$ & $238$ & $0.40$ & 1.0017 / 3494 \\
+A: $x_{\mathrm{TAL}} = x_{b1}$, objektumonkénti & $3.64\times10^{-10}$ & $2.01\times10^{-8}$ & $1537$ & $141$ & 1.0025 / 3386 \\
+A: $x_{\mathrm{TAL}} = x_{b1}$, univerzális & $3.61\times10^{-10}$ & $2.24\times10^{-8}$ & $1550$ & $133$ & 1.0009 / 5560 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Fő mennyiségek a v1-ben (DOI 10.5281/zenodo.25416921) és a v2-ben.}
+\label{tab:v1v2}
+\small
+\begin{tabular}{lccc}
+\toprule
+Mennyiség & v1 & v2 & v2/v1 \\
+\midrule
+B: $c_{14}$ 95\% FK (objektumonkénti, hangolt $c_2$) & $1.25\times10^{-8}$ & $1.89\times10^{-8}$ & $1.51$ \\
+B: $x_{\mathrm{TAL}}/x_{b1}$ 95\% FK (objektumonkénti, hangolt $c_2$) & $5.72\times10^{-2}$ & $1.57\times10^{-2}$ & $0.27$ \\
+B: $c_{14}$ 95\% FK (általános $c_2$) & $1.92\times10^{-9}$ & $4.01\times10^{-9}$ & $2.09$ \\
+B: $x_{\mathrm{TAL}}/x_{b1}$ 95\% FK (általános $c_2$) & $4.32\times10^{-2}$ & $1.76\times10^{-2}$ & $0.41$ \\
+A ($x_{b1}$): $a/b$ 5\% AK (objektumonkénti) & $56.9$ & $141$ & $2.48$ \\
+A ($x_{b1}$): $a/b$ medián (objektumonkénti) & $707$ & $1537$ & $2.17$ \\
+$\ln B$ B objektumonkénti/univerzális & $+0.619$ & $-0.023$ & --- \\
+$\ln B$ A objektumonkénti/univerzális & $+0.223$ & $-0.012$ & --- \\
+$\ln B$ B hangolt/általános $c_2$ & $+0.273$ & $+0.217$ & --- \\
+$\ln B$ A/B (objektumonkénti) & $+0.378$ & $+0.452$ & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+Az eltolódások mind a négy javítást együtt tartalmazzák, ezért nem rendelhetők egyetlen ponthoz. Két minőségi változás emelkedik ki. Először, a nehéz farkú Shao-likelihoodok erősebben korlátozzák $x_{\mathrm{TAL}}$-t, mint a v1 Gauss-közelítése, míg a $c_{14}$ korlátok gyengülnek, főként azért, mert az általános $c_2$ esetén megszűnik a Naprendszer-beli kettős számolás, és mert a $\delta_{\mathrm{mod}}$ modellezési bizonytalanságot és $\kappa_s$-t marginalizáljuk. Másodszor, a v1-ben látszó, az objektumonkénti modell felé mutató előny eltűnik, amint mindkét modellt ugyanazon az adaton értékeljük ki. A prior továbbra is fontos: lineáris-egyenletes priorral a B~ág poszteriorja a 2.~útvonal kioltási tartományába tolódik, $c_{14}$ medián $7.28\times10^{-7}$ (95\% FK $3.85\times10^{-6}$).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.99\textwidth]{../figures/fig2_posteriors_and_v1_vs_v2.pdf}
+\caption{Marginális poszteriorok: (a)~$c_{14}$ és (b)~$x_{\mathrm{TAL}}/x_{b1}$ a B~ágban, (c)~$a/b$ az A~ágban, és (d)~a fő korlátok eltolódása v1-ről v2-re. A vékony függőleges vonalak a 95\%-os felső korlátokat jelölik.}
+\label{fig:post}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\textwidth]{../figures/fig5_channel_corner_branch_b_branch_a.pdf}
+\caption{Kétdimenziós 68\%-os és 95\%-os hitelességi kontúrok: (a)~B~ág, (b)~A~ág szabad $x_{\mathrm{TAL}}$ mellett.}
+\label{fig:corner}
+\end{figure}
+
+\section{Numerikus ellenőrzés és fennmaradó korlátok}
+A Gauss--Legendre ellenőrzés a B~ág poszteriorját determinisztikusan integrálja egy $96\times16\times72$-es rácson a $(\log_{10}c_{14}, \log_{10}c_1, \log_{10}x_{\mathrm{rel}})$ térben, $\kappa_s = 1$ és $\delta_{\mathrm{mod}} = 0$ mellett, az objektumonkénti modellnél négypontos tömeg-marginalizálással. A 12 összevetett kvantilis (medián és 95\% a $c_{14}$ és $x_{\mathrm{rel}}$ esetén, három konfigurációban) közül a legnagyobb abszolút eltérés az MCMC-től $0.044$~dex, a medián $0.023$~dex. Ez néhány század dex szinten igazolja az MCMC-t; durvább ellenőrzés, mint a v1 kvadratúrája, amely minden zavaró paramétert marginalizált. A kilenc Sobol-evidencia (egyenként $2^{17}$ kevert pont) félmintás hibája $|\Delta\ln Z| \le 1.6\times10^{-4}$ (\ref{fig:diag}.~ábra).
+
+Fennmaradó korlátok: (i)~a válaszgörbék gyenge csatolású tesztmezős számításokból származnak; (ii)~az A~ág $k_4$ és $\hat\alpha_2$ tömegfüggése néhány tömegre kalibrált sima skálázást használ; (iii)~az $x_{\mathrm{rel}}$ és $c_{14}$ alsó farkát a prior tartománya szabja meg, ezért csak felső korlátokat közlünk; (iv)~a Bayes-faktorok függenek a priortérfogatoktól, és minden közölt korlát log-egyenletes priort feltételez, hacsak másként nem jelezzük.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.99\textwidth]{../figures/fig4_bayes_factors_and_quadrature_check.pdf}
+\caption{(a)~Bayes-faktorok a v2-ben és a v1-ben; (b, c)~független Gauss--Legendre kvadratúra és MCMC; (d)~a 15 MCMC-konfiguráció konvergencia-diagnosztikája.}
+\label{fig:diag}
+\end{figure}
+
+\section{Reprodukálhatóság}
+Tiszta kicsomagolás után a \texttt{python3 code/run\_all.py -{}-verify-only} ellenőrzi a bemeneteket, a kód hordozhatóságát, az eredményeket, az ábrákat, a SHA-256 jegyzéket, valamint az MCMC, a kvadratúra és az evidenciák összhangját az MCMC újrafuttatása nélkül. A \texttt{-{}-recompute-evidence} mind a kilenc Sobol-evidenciát újraintegrálja, a \texttt{-{}-full} pedig újrafuttatja a Shao-táblát, az MCMC-t, a kvadratúrát, az evidenciákat és az ábrákat. Csak \texttt{numpy}, \texttt{scipy} és \texttt{matplotlib} szükséges.
+
+\section{Hivatkozások}
+\begin{enumerate}\setlength\itemsep{0.1em}\raggedright
+  \item L.~Shao, R.~N.~Caballero, M.~Kramer, N.~Wex, D.~J.~Champion, A.~Jessner, \emph{A new limit on local Lorentz invariance violation of gravity from solitary pulsars}, Class.\ Quantum Grav.\ 30, 165019 (2013), arXiv:1307.2552.
+  \item C.~M.~Will, \emph{The Confrontation between General Relativity and Experiment}, Living Rev.\ Relativ.\ 17, 4 (2014).
+  \item K.~Yagi, D.~Blas, E.~Barausse, N.~Yunes, \emph{Constraints on Einstein-{\AE}ther theory and Ho\v{r}ava gravity from binary pulsar observations}, Phys.\ Rev.\ D 89, 084067 (2014).
+  \item Szabolcsi D., \emph{Joint Bayesian Multi-Channel Inference for TAL--Einstein--Aether Neutron-Star Observables}, 1.~változat, Zenodo, \href{https://doi.org/10.5281/zenodo.25416921}{10.5281/zenodo.25416921}.
+\end{enumerate}
+
+\vspace{0.8em}
+\noindent\rule{\textwidth}{0.4pt}\\[0.3em]
+\small\noindent\copyright\ 2026 Szabolcsi Dávid (ORCID: 0009-0005-6300-074X) $\cdot$ Licenc: CC BY-NC 4.0 International --- Kereskedelmi hasznosítás kizárólag a szerző engedélyével.
+\end{document}

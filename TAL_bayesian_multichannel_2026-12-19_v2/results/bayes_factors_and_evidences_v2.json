@@ -1,0 +1,111 @@
+{
+  "evidences": {
+    "B_per_tuned_solar": {
+      "lnZ": -7.4171153922396735,
+      "lnZ_half1": -7.416971141462035,
+      "lnZ_half2": -7.417259663828601,
+      "abs_delta_lnZ": 0.0001442611832827012,
+      "n_sobol": 131072
+    },
+    "B_uni_tuned_solar": {
+      "lnZ": -7.394496137116409,
+      "lnZ_half1": -7.394561256424003,
+      "lnZ_half2": -7.394431022049062,
+      "abs_delta_lnZ": 6.511718747059803e-05,
+      "n_sobol": 131072
+    },
+    "B_per_generic_solar": {
+      "lnZ": -7.633973183141698,
+      "lnZ_half1": -7.633821428462389,
+      "lnZ_half2": -7.634124960853985,
+      "abs_delta_lnZ": 0.000151766195797709,
+      "n_sobol": 131072
+    },
+    "B_per_generic_v1_double_counted": {
+      "lnZ": -7.7540234717321415,
+      "lnZ_half1": -7.754025335465316,
+      "lnZ_half2": -7.754021608002439,
+      "abs_delta_lnZ": 1.8637314385117065e-06,
+      "n_sobol": 131072
+    },
+    "B_per_tuned_uniform_eos": {
+      "lnZ": -7.407991859297212,
+      "lnZ_half1": -7.4078494738331635,
+      "lnZ_half2": -7.408134265037769,
+      "abs_delta_lnZ": 0.0001423956023027806,
+      "n_sobol": 131072
+    },
+    "A_per_tuned_solar": {
+      "lnZ": -6.965051034213301,
+      "lnZ_half1": -6.965121138914105,
+      "lnZ_half2": -6.964980934426822,
+      "abs_delta_lnZ": 7.01022436415677e-05,
+      "n_sobol": 131072
+    },
+    "A_uni_tuned_solar": {
+      "lnZ": -6.9535415735239585,
+      "lnZ_half1": -6.95356226439496,
+      "lnZ_half2": -6.953520883081062,
+      "abs_delta_lnZ": 2.069065694909611e-05,
+      "n_sobol": 131072
+    },
+    "A_xb1_per_tuned_solar": {
+      "lnZ": -7.6013177305776765,
+      "lnZ_half1": -7.601375995034562,
+      "lnZ_half2": -7.601259469515339,
+      "abs_delta_lnZ": 5.8262759611515946e-05,
+      "n_sobol": 131072
+    },
+    "A_xb1_uni_tuned_solar": {
+      "lnZ": -7.588242959230414,
+      "lnZ_half1": -7.58830819482742,
+      "lnZ_half2": -7.588177727888814,
+      "abs_delta_lnZ": 6.52334693027612e-05,
+      "n_sobol": 131072
+    }
+  },
+  "bayes_factors": {
+    "B_branchB_per_over_universal_common_data": {
+      "lnB": -0.02261925512326446,
+      "B": 0.9776346423014302,
+      "err_lnB": 0.00015827677374209432,
+      "description": "B02: Per-object vs universal alpha2_hat on IDENTICAL two-pulsar Shao (2013) data in Branch B."
+    },
+    "B_branchA_per_over_universal_common_data": {
+      "lnB": -0.011509460689342887,
+      "B": 0.9885565197775412,
+      "err_lnB": 7.309191370163254e-05,
+      "description": "B02: Per-object vs universal alpha2_hat on IDENTICAL two-pulsar Shao (2013) data in Branch A."
+    },
+    "B_branchA_xb1_per_over_universal_common_data": {
+      "lnB": -0.013074771347262093,
+      "B": 0.9870103321688548,
+      "err_lnB": 8.746401931550814e-05,
+      "description": "B02: Per-object vs universal alpha2_hat at fixed x_TAL=x_b1 on IDENTICAL two-pulsar data."
+    },
+    "B_branchB_tuned_over_generic_c2_v2_solar_only": {
+      "lnB": 0.21685779090202484,
+      "B": 1.2421674420652566,
+      "err_lnB": 0.0002093902270618991,
+      "description": "B01: Tuned c2 (alpha2_PPN=0) vs generic c2=1e-4 under genuine Solar-System |alpha2|<2.4e-7."
+    },
+    "B_branchB_tuned_over_generic_c2_v1_double_counted_audit": {
+      "lnB": 0.3369080794924679,
+      "B": 1.4006103130103833,
+      "err_lnB": 0.00014427322169065197,
+      "description": "B01 audit: Tuned c2 vs generic c2=1e-4 when v1 double-counted |alpha2|<2e-9 is wrongly placed in Solar PPN."
+    },
+    "B_branchA_over_branchB_per_object_common_data": {
+      "lnB": 0.4520643580263721,
+      "B": 1.57155308737811,
+      "err_lnB": 0.0001603920620408218,
+      "description": "B03: Branch A (scalar-aether admixture, kT=1/(1+2a/b)) vs Branch B (Route 2, kT=0) on identical data."
+    },
+    "B_EOS_gw170817_over_uniform_branchB": {
+      "lnB": -0.009123532942461487,
+      "B": 0.9909179602003146,
+      "err_lnB": 0.00020270124952080775,
+      "description": "B04: GW170817+PSR J0740+6620 weighted EOS marginalization vs uniform 1/9 EOS weights."
+    }
+  }
+}

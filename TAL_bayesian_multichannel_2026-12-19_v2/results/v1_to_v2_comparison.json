@@ -1,0 +1,26 @@
+{
+  "v1": {
+    "branch_b_per_tuned_log10_c14_q95": -7.902403240304253,
+    "branch_b_per_tuned_log10_xrel_q95": -1.242433790337841,
+    "branch_b_generic_c2_log10_c14_q95": -8.716691651536069,
+    "branch_b_generic_c2_log10_xrel_q95": -1.3640375066887507,
+    "branch_a_xb1_per_log10_ab_q05": 1.7550120081136906,
+    "branch_a_xb1_per_log10_ab_med": 2.8495046023731305,
+    "branch_b_lnB_per_over_univ": 0.6192863700422138,
+    "branch_a_lnB_per_over_univ": 0.22304843578587152,
+    "branch_b_lnB_tuned_over_generic_c2": 0.2727339985336079,
+    "branch_a_over_branch_b_lnB": 0.3782582189167272
+  },
+  "v2": {
+    "branch_b_per_tuned_log10_c14_q95": -7.72444081498396,
+    "branch_b_per_tuned_log10_xrel_q95": -1.8041284019047041,
+    "branch_b_generic_c2_log10_c14_q95": -8.396777306563727,
+    "branch_b_generic_c2_log10_xrel_q95": -1.7550439051476978,
+    "branch_a_xb1_per_log10_ab_q05": 2.1499309500275956,
+    "branch_a_xb1_per_log10_ab_med": 3.1867420070700474,
+    "branch_b_lnB_per_over_univ": -0.02261925512326446,
+    "branch_a_lnB_per_over_univ": -0.011509460689342887,
+    "branch_b_lnB_tuned_over_generic_c2": 0.21685779090202484,
+    "branch_a_over_branch_b_lnB": 0.4520643580263721
+  }
+}
