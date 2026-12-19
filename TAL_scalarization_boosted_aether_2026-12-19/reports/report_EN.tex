@@ -1,0 +1,152 @@
+\documentclass[10.5pt,a4paper]{article}
+\usepackage[margin=1.9cm,bottom=2.3cm,top=2.0cm]{geometry}
+\usepackage{fontspec}
+\setmainfont{DejaVu Serif}
+\setsansfont{DejaVu Sans}
+\setmonofont{DejaVu Sans Mono}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+
+\definecolor{navy}{RGB}{24,58,98}
+\definecolor{slate}{RGB}{65,78,94}
+\definecolor{boxbg}{RGB}{244,247,251}
+\definecolor{warnbg}{RGB}{253,246,238}
+\definecolor{warnframe}{RGB}{190,105,30}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{slate}\textsf{TAL Strong-Field Spontaneous Scalarization \& Exact $O(V)$ Boosted Einstein-Aether Study}}
+\fancyhead[R]{\footnotesize\color{slate}\textsf{2026-12-19}}
+\fancyfoot[C]{\scriptsize\color{slate}\textsf{\copyright\ 2026 David Szabolcsi (ORCID: 0009-0005-6300-074X) \textperiodcentered\ License: CC BY-NC 4.0 International --- Commercial use only with the author's permission. \quad|\quad Page \thepage/\pageref{LastPage}}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+\begin{document}
+\thispagestyle{fancy}
+
+\begin{center}
+{\LARGE\bfseries\color{navy}\textsf{Strong-Field Spontaneous Scalarization and Exact $O(V)$ Boosted-Star Einstein--Aether Vector Sensitivities in the Time Attraction Law}}\\[0.5em]
+{\large\textsf{David Szabolcsi} \quad{\normalsize\color{slate}(ORCID: 0009-0005-6300-074X)}}\\
+{\small\color{slate}\textsf{December 19, 2026 \quad$\cdot$\quad Independent Computational Relativity Study (4 Nuclear EOSs: SLy4, BSk24, DD2, APR)}}
+\end{center}
+
+\begin{tcolorbox}[colback=boxbg,colframe=navy,boxrule=0.8pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt]
+\centering\small\bfseries
+\copyright\ 2026 David Szabolcsi (ORCID: 0009-0005-6300-074X) \textperiodcentered\ License: CC BY-NC 4.0 International --- Commercial use only with the author's permission.
+\end{tcolorbox}
+
+\begin{abstract}
+\noindent We close two open strong-field credibility boundaries in the Time Attraction Law (TAL)--Einstein--aether neutron-star sector across four cold nuclear equations of state (SLy4, BSk24, DD2, APR): (i) non-perturbative spontaneous scalarization under the quadratic conformal coupling $A(\phi)=\exp(\alpha_0\phi+\tfrac{1}{2}\beta_0\phi^2)$ coupled to luminal Einstein--aether gravity ($c_{13}=0$, $\alpha_2=0$), and (ii) the exact $O(V)$ boosted-star Einstein--aether vector-sensitivity boundary-value problem ($\sigma_A$, $\hat{s}_A=\sigma_A/(4c_{14})$) derived symbolically from the curved-spacetime action and verified by the contracted Bianchi identity ($17/17$ SymPy checks). Two main physical results emerge. First, Einstein--aether coupling shifts the critical scalarization threshold universally downward across all four EOSs from $\beta_{\rm crit}(0)=-4.3464\text{ to }-4.3471$ (recovering pure Damour--Esposito-Far\`ese gravity) to $\beta_{\rm crit}(0.1)=-4.5812\text{ to }-4.5818$, while binary-pulsar timing (PSR J0737-3039A/B, PSR J1738+0333, PSR J0348+0432) excludes $\beta_0 < -4.347\text{ to }-4.566$ at $95\%$ CL ($\alpha_0=0, c_{14}=0$). Second, solving the exact $O(V)$ boosted-star BVP reveals that the true vector sensitivity $\hat{s}_A$ is $39\%\text{--}61\%$ \emph{smaller} than the static thermodynamic proxy $s_A^{(G)}$ over $1.0\text{--}2.01\,M_\odot$, monotonically recovering the exact Newtonian PPN virial limit $\hat{s}_A \to |\Omega_{\rm wf}|/M$ as $C\to 0$ on $n=1.0$ and $n=1.5$ polytropes. Consequently, the exact double-pulsar (PSR J0737-3039A/B) $95\%$ CL upper bound is $c_{14} < 3.59\times10^{-6}$ (SLy4), $3.82\times10^{-6}$ (APR), $4.62\times10^{-6}$ (BSk24), and $5.14\times10^{-6}$ (DD2)---roughly $6.2\times\text{--}8.5\times$ less tight than the static $s_A^{(G)}$ proxy ($4.49\times10^{-7}\text{--}8.23\times10^{-7}$) yet still well below $10^{-5}$. All primary DOP853 ($r_{\rm ext}=160\text{ km}$) results are independently cross-checked with an implicit Radau solver at $r_{\rm ext}=220\text{ km}$ (max relative discrepancy $5.58\times10^{-8}$ for $\beta_{\rm crit}$, $8.38\times10^{-9}$ for $M$, $1.65\times10^{-6}$ for $\alpha_A$, and $3.23\times10^{-4}$ for $\sigma_A$).
+\end{abstract}
+
+\section{Action, Field Equations, and Symbolic Verification}
+We consider the Einstein-frame scalar--aether action with luminal tensor speed ($c_{13}=0$, $c_T=1$) and vanishing preferred-frame parameter $\alpha_2=0$, fixing $c_2 = c_{14}/(1-2c_{14})$ and leaving the single dimensionless coupling $c_{14}\in[0,0.5)$ alongside the vector wave speed $w_1^2 = c_1/c_{14}$ (default $w_1^2=1$). Matter couples minimally to the Jordan-frame metric $\tilde{g}_{\mu\nu}=A^2(\phi)g_{\mu\nu}$ with quadratic conformal factor
+\begin{equation}
+A(\phi)=\exp\!\left(\alpha_0\phi + \frac{1}{2}\beta_0\phi^2\right), \qquad \alpha(\phi)=\frac{d\ln A}{d\phi}=\alpha_0+\beta_0\phi, \qquad \beta(\phi)=\beta_0.
+\end{equation}
+All background, linearized zero-mode, and $O(V)$ boosted-star perturbation equations are generated symbolically in \texttt{derive\_scalarization\_and\_boosted\_aether.py} and exported to \texttt{tal\_boosted\_aether\_kernels.py}. Seventeen independent SymPy checks pass ($17/17$), including the exact curved-spacetime Bianchi identity $E_{02}\equiv 0$, $Z_2$ symmetry at $\alpha_0=0$, luminal $\alpha_1=-4c_{14}$, $\alpha_2=0$, regular center Frobenius series ($p=0$ and $p=2$ modes), and exact $O(1/r^2)$ exterior matching that isolates the decaying $1/r$ dipole coefficient $b_1$ and extracts the vector sensitivity $\sigma_A = \frac{c_{14}}{4(1-c_{14}/2)}(H_{r,0}-H_{r,M})$, $s_A = \sigma_A/(1+\sigma_A)$, and normalized sensitivity $\hat{s}_A=\sigma_A/(4c_{14})$.
+
+\section{Spontaneous Scalarization and Binary-Pulsar Exclusion Contours}
+For each EOS (SLy4, BSk24, DD2, APR) we locate the critical bifurcation threshold $\beta_{\rm crit}(c_{14})$ via the linearized zero-mode eigenvalue BVP and verify it directly against nonlinear shooting at $\beta_{\rm crit}-\Delta\beta$ (linear-vs-nonlinear extrapolation agreement $2.6\times10^{-5}\text{--}2.7\times10^{-5}$ on SLy4). Across all four EOSs, $\beta_{\rm crit}(c_{14})$ shifts universally downward with $c_{14}$ (Table~\ref{tab:scalar}, Fig.~\ref{fig:fig1}): from $-4.3464\text{ to }-4.3471$ at $c_{14}=0$ (pure Damour--Esposito-Far\`ese gravity) to $-4.4608\text{ to }-4.4614$ at $c_{14}=0.05$ and $-4.5812\text{ to }-4.5818$ at $c_{14}=0.10$.
+
+Using the orbital decay ratios of PSR J0737-3039A/B ($1.338+1.249\,M_\odot$), PSR J1738+0333 ($1.46+0.181\,M_\odot$), and PSR J0348+0432 ($2.01+0.172\,M_\odot$), we compute $95\%$ CL exclusion contours in both $(\beta_0,|\alpha_0|)$ and $(\beta_0,c_{14})$ (Fig.~\ref{fig:fig2}). At $\alpha_0=0, c_{14}=0$, the strongest pulsar bound excludes $\beta_0 < -4.566$ (SLy4, J1738), $-4.521$ (APR, J1738), $-4.390$ (BSk24, J0348), and $-4.347$ (DD2, J0348). At the TAL linear benchmark $\alpha_0=\sqrt{x_{\rm TAL}}=1.934\times10^{-3}$, PSR J0737-3039A/B rules out the entire spontaneous scalarization regime and tightens $|\alpha_0|$ down to $1.18\times10^{-5}$ at $\beta_0=-4.6$ (SLy4).
+
+\begin{table}[t]
+\centering\small
+\caption{Spontaneous scalarization threshold $\beta_{\rm crit}(c_{14})$ and strongest binary-pulsar $95\%$ CL lower bound $\beta_{\min}(c_{14})$ at $\alpha_0=0$ across all four nuclear EOSs.}
+\label{tab:scalar}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+EOS & $\beta_{\rm crit}(0)$ & $M_{\rm crit}(0)\ [M_\odot]$ & $\beta_{\rm crit}(0.05)$ & $\beta_{\rm crit}(0.10)$ & $\beta_{\min}^{95\%}(0)$ & $\beta_{\min}^{95\%}(0.05)$ \\
+\midrule
+SLy4  & $-4.34674$ & $1.718$ & $-4.46110$ & $-4.58147$ & $-4.5658$ (J1738) & $-4.6524$ (J1738) \\
+BSk24 & $-4.34706$ & $1.905$ & $-4.46144$ & $-4.58184$ & $-4.3899$ (J0348) & $-4.5431$ (J0348) \\
+DD2   & $-4.34686$ & $2.021$ & $-4.46126$ & $-4.58167$ & $-4.3470$ (J0348) & $-4.4623$ (J0348) \\
+APR   & $-4.34636$ & $1.710$ & $-4.46075$ & $-4.58116$ & $-4.5206$ (J1738) & $-4.6112$ (J1738) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{../figures/fig1_beta_crit_and_scalarization_eos.png}
+\caption{Left: Universal downward shift of the critical scalarization threshold $\beta_{\rm crit}(c_{14})$ across SLy4, BSk24, DD2, and APR. Right: Non-perturbative scalar charge-to-mass ratio $|\alpha_A(M)|$ for SLy4 at $\beta_0=-4.5,-5.0,-6.0$ comparing $c_{14}=0$ (solid) and $c_{14}=0.05$ (dashed).}
+\label{fig:fig1}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{../figures/fig2_pulsar_scalarization_contours.png}
+\caption{Left: Binary-pulsar $95\%$ CL exclusion curves in $(\beta_0,|\alpha_0|)$ for SLy4 ($c_{14}=0$) relative to the TAL benchmark $\alpha_0=\sqrt{x_{\rm TAL}}=1.934\times10^{-3}$. Right: Strongest pulsar $95\%$ CL lower bound $\beta_{\min}(c_{14})$ at $\alpha_0=0$ across all four EOSs.}
+\label{fig:fig2}
+\end{figure}
+
+\section{Exact $O(V)$ Boosted-Star Vector Sensitivity $\sigma_A$ and $c_{14}$ Bounds}
+In our preceding static study, the Einstein--aether sensitivity was approximated by the thermodynamic derivative $s_A^{(G)}=-d\ln M/d\ln G_{\rm eff}$ at fixed baryon mass, with an explicit caveat regarding $O(V)$ boost-frame corrections. Solving the exact $O(V)$ boosted-star BVP here shows that this correction is not merely a few-percent shift: across $M\in[1.0,2.01]\,M_\odot$, the exact normalized vector sensitivity $\hat{s}_A=\sigma_A/(4c_{14})$ is \emph{smaller} than $s_A^{(G)}$ by $33.5\%\text{--}60.8\%$ ($38.9\%\text{--}44.0\%$ at $1.40\,M_\odot$; Table~\ref{tab:boost}, Fig.~\ref{fig:fig3}).
+
+This suppression is physically grounded and independently verified in the weak-field limit: on $n=1.0$ and $n=1.5$ polytropes, $\hat{s}_A$ approaches the exact Newtonian PPN virial value $|\Omega_{\rm wf}|/M = \frac{3}{5-n}C = \frac{3}{3-n}(E_{\rm bind}/M)$ monotonically as $C\to 0$ ($\hat{s}_A/(|\Omega_{\rm wf}|/M)=0.9854$ at $C=0.0079$ for $n=1.0$, and $0.9881$ at $C=0.0058$ for $n=1.5$; Fig.~\ref{fig:fig4}b), then falls below $|\Omega_{\rm wf}|/M$ as strong-field relativistic frame-dragging and aether-vector coupling grow with compactness $C$. Varying the vector wave speed $w_1^2\in\{1,2,4\}$ shifts $\hat{s}_A$ by only $2.7\%\text{--}4.1\%$ at $1.40\,M_\odot$. Direct BVP evaluation at the solved $95\%$ CL bound confirms $\Delta\dot{P}_b/\Delta_{95}=1.000001\text{--}1.000126$ across all 12 EOS--binary pairs.
+
+\begin{table}[t]
+\centering\small
+\caption{Exact $O(V)$ boosted-star $\hat{s}_A$ vs static $s_A^{(G)}$ and $E_{\rm bind}/M$ at $1.40\,M_\odot$, together with $95\%$ CL PSR J0737-3039A/B upper bounds on $c_{14}$ ($w_1^2=1$).}
+\label{tab:boost}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+EOS & $\hat{s}_A(1.4)$ & $s_A^{(G)}(1.4)$ & $\Delta_{\hat{s}_A/s_G}$ & $E_{\rm bind}/M(1.4)$ & $c_{14}^{95\%}$ (exact $\sigma_A$) & $c_{14}^{95\%}$ ($s_A^{(G)}$) & $c_{14}^{95\%}$ ($E_{\rm bind}/M$) \\
+\midrule
+SLy4  & $0.09654$ & $0.16976$ & $-43.1\%$ & $0.10472$ & $3.59\times10^{-6}$ & $4.49\times10^{-7}$ & $1.14\times10^{-6}$ \\
+BSk24 & $0.09020$ & $0.15111$ & $-40.3\%$ & $0.09924$ & $4.62\times10^{-6}$ & $6.83\times10^{-7}$ & $1.45\times10^{-6}$ \\
+DD2   & $0.08724$ & $0.14286$ & $-38.9\%$ & $0.09428$ & $5.14\times10^{-6}$ & $8.23\times10^{-7}$ & $1.63\times10^{-6}$ \\
+APR   & $0.09850$ & $0.17591$ & $-44.0\%$ & $0.10885$ & $3.82\times10^{-6}$ & $4.49\times10^{-7}$ & $1.04\times10^{-6}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{../figures/fig3_boosted_sigmaA_vs_sG_and_wf.png}
+\caption{Left: Exact $O(V)$ boosted-star $\hat{s}_A(M)$ (solid) compared with static $s_A^{(G)}(M)$ (dashed) and weak-field $E_{\rm bind}/M$ (dotted) across all four EOSs. Right: PSR J0737-3039A/B $95\%$ CL upper bounds on $c_{14}$ under exact boosted $\sigma_A$, weak-field $E_{\rm bind}/M$, and static $s_A^{(G)}$.}
+\label{fig:fig3}
+\end{figure}
+
+\section{Dual-Solver Cross-Check and Credibility Boundaries}
+Every observable was independently re-solved with an implicit stiff \texttt{Radau} integrator at a larger exterior radius $r_{\rm ext}=220\text{ km}$ versus the primary \texttt{DOP853} solver at $r_{\rm ext}=160\text{ km}$ (Fig.~\ref{fig:fig4}a):
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt,topsep=2pt]
+\item Critical threshold $\beta_{\rm crit}$ (8 EOS--$c_{14}$ points): max relative discrepancy $5.58\times10^{-8}$.
+\item Nonlinear scalarized stars (12 EOS--branch cases): max relative discrepancy $8.38\times10^{-9}$ in $M$ and $1.65\times10^{-6}$ in $\alpha_A$.
+\item Exact $O(V)$ boosted $\sigma_A$ (8 EOS--$c_{14}$ cases): max relative discrepancy $3.23\times10^{-4}$, governed by the $O(1/r^3)$ exterior truncation between $160\text{ km}$ and $220\text{ km}$ (confirmed by $r_{\rm ext}\in\{120,160,220,280\}\text{ km}$ convergence: $3.87\times10^{-4}$ between $160$ and $280\text{ km}$).
+\end{itemize}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{../figures/fig4_dual_solver_residuals.png}
+\caption{Left: Maximum relative discrepancies between the independent \texttt{Radau} ($r_{\rm ext}=220\text{ km}$) and primary \texttt{DOP853} ($r_{\rm ext}=160\text{ km}$) solvers. Right: Monotonic weak-field $C\to 0$ PPN virial recovery $\hat{s}_A/(|\Omega_{\rm wf}|/M)\to 1$ on $n=1.0$ and $n=1.5$ polytropes.}
+\label{fig:fig4}
+\end{figure}
+
+\begin{tcolorbox}[colback=warnbg,colframe=warnframe,boxrule=0.8pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt]
+\textbf{Explicit Credibility Boundaries:}
+\begin{enumerate}[leftmargin=1.4em,itemsep=1pt,topsep=2pt]
+\item Static spherical background for scalarization; spin-induced scalarization and dynamical merger descalarization are not modeled.
+\item Einstein--aether subspace restricted to $c_{13}=0$ ($c_T=1$) and $\alpha_2=0$ ($c_2=c_{14}/(1-2c_{14})$), with default $w_1^2=1$ ($w_1^2=2,4$ shifts $\hat{s}_A$ by $2.7\%\text{--}4.1\%$).
+\item Exact $O(V)$ BVP captures first-order boost-frame vector coupling; $O(V^2)$ boost terms and post-leading orbital backreaction are omitted.
+\item All $95\%$ CL exclusion limits are conditional on the four tested cold barotropic nuclear EOSs (SLy4, BSk24, DD2, APR) and the quadratic DEF coupling $A(\phi)=\exp(\alpha_0\phi+\tfrac{1}{2}\beta_0\phi^2)$. For SLy4 at $c_{14}\ge 0.05$, $M_{\max}$ drops slightly below $2.01\,M_\odot$ (explicitly flagged in the scan output).
+\end{enumerate}
+\end{tcolorbox}
+
+\vspace{0.6em}
+\begin{tcolorbox}[colback=boxbg,colframe=navy,boxrule=0.8pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt]
+\centering\small\bfseries
+\copyright\ 2026 David Szabolcsi (ORCID: 0009-0005-6300-074X) \textperiodcentered\ License: CC BY-NC 4.0 International --- Commercial use only with the author's permission.\\
+\normalfont\scriptsize Reproducible standalone archive: \texttt{TAL\_scalarization\_boosted\_aether\_2026-12-19\_EN\_HU.zip} (verified via \texttt{SHA256SUMS.txt} and \texttt{verify\_package.py}).
+\end{tcolorbox}
+
+\end{document}

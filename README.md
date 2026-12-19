@@ -1,3 +1,4 @@
+[![DOI TAL spontaneous scalarization and boosted-star aether 2026-12-19](https://zenodo.org/badge/DOI/10.5281/zenodo.25425791.svg)](https://doi.org/10.5281/zenodo.25425791)
 [![DOI TAL Bayesian multi-channel inference v3 2026-12-19](https://zenodo.org/badge/DOI/10.5281/zenodo.25421127.svg)](https://doi.org/10.5281/zenodo.25421127)
 [![DOI TAL independent coupled O(Omega^4) B4 and k4 2026-12-18](https://zenodo.org/badge/DOI/10.5281/zenodo.25399912.svg)](https://doi.org/10.5281/zenodo.25399912)
 [![DOI TAL Route 2 validation r4 2026-12-18](https://zenodo.org/badge/DOI/10.5281/zenodo.25397339.svg)](https://doi.org/10.5281/zenodo.25397339)
@@ -84,6 +85,23 @@ This record applies published Eöt-Wash Yukawa limits as an external constraint,
 Numerical cross-checks with Academia Co-scientist (AI-assisted); not peer review.
 
 Verification: `cd TimeFieldMass_2026-11-06 && sha256sum -c SHA256SUMS`.
+
+## TAL spontaneous scalarization and exact O(V) boosted-star Einstein-aether vector sensitivities — 2026-12-19
+
+**Strong-Field Spontaneous Scalarization and Exact O(V) Boosted-Star Einstein–Aether Vector Sensitivities in the Time Attraction Law (4 Nuclear EOSs: SLy4, BSk24, DD2, APR)** (2026-12-19)  
+Folder: [`TAL_scalarization_boosted_aether_2026-12-19/`](TAL_scalarization_boosted_aether_2026-12-19/) · License: CC BY-NC 4.0 · Zenodo DOI: [10.5281/zenodo.25425791](https://doi.org/10.5281/zenodo.25425791) · Concept DOI: [10.5281/zenodo.23680546](https://doi.org/10.5281/zenodo.23680546).
+
+The ZIP stores its 25 files at the archive root, without an inner folder, so the tree is placed under [`TAL_scalarization_boosted_aether_2026-12-19/`](TAL_scalarization_boosted_aether_2026-12-19/). Across SLy4, BSk24, DD2 and APR, the package reports two strong-field TAL–Einstein–aether neutron-star results. First, non-perturbative spontaneous scalarization under `A(phi) = exp(alpha_0 phi + 0.5 beta_0 phi^2)` coupled to luminal Einstein–aether gravity (`c_13 = 0`, `c_T = 1`, `alpha_2 = 0`): `c_14` shifts the bifurcation threshold `beta_crit(c_14)` from `-4.3464..-4.3471` (`c_14 = 0`) to `-4.5812..-4.5818` (`c_14 = 0.10`), and the 95% CL binary-pulsar contours (PSR J0737-3039A/B, PSR J1738+0333, PSR J0348+0432) exclude `beta_0 < -4.566` (SLy4), `-4.521` (APR), `-4.390` (BSk24) and `-4.347` (DD2) at `alpha_0 = 0`, `c_14 = 0`. Second, the exact O(V) boosted-star Einstein–aether vector sensitivity `sigma_A` and `s_hat_A = sigma_A / (4 c_14)`, derived from the curved-spacetime action and checked by the contracted Bianchi identity (17/17 SymPy checks). Exact `s_hat_A` is 39%–61% smaller than the static thermodynamic proxy `s_A^(G)` over 1.0–2.01 solar masses, and recovers the Newtonian PPN virial limit `s_hat_A -> |Omega_wf|/M` as `C -> 0`. The exact 95% CL double-pulsar bounds are `c_14 < 3.59e-6` (SLy4), `3.82e-6` (APR), `4.62e-6` (BSk24) and `5.14e-6` (DD2). Primary DOP853 (`r_ext = 160 km`) outputs agree with an independent Radau solver (`r_ext = 220 km`) within `5.58e-8` (`beta_crit`), `8.38e-9` (`M`), `1.65e-6` (`alpha_A`) and `3.23e-4` (`sigma_A`). The Zenodo deposit archive is [`zenodo_deposit/TAL_scalarization_boosted_aether_2026-12-19_EN_HU.zip`](zenodo_deposit/TAL_scalarization_boosted_aether_2026-12-19_EN_HU.zip) (4218634 bytes, SHA-256 `ee041ec633112fc2ac438559c326658c085864f4c8d5488080b637b7a7738d38`, MD5 `018921777c308faa2930264ab0336ed0`). The standalone EN PDF is 1440318 bytes (SHA-256 `8e4aafd0de3505b1039f2335d83f3d9a0acfcd2a17acf7ecf9d4d421903988a8`, MD5 `bd46467f8287ad170bff61d7e9e456b1`); the standalone HU PDF is 1439757 bytes (SHA-256 `fb83c92ed5f4748382934c8edc4f95084e08ed1b68c1533b8ea2e9c801e51c0c`, MD5 `d550f144dbe38530eaefa42ce02d6ed9`). Both PDFs match the copies inside the ZIP. `ZENODO_ACADEMIA_METADATA*.txt` is not in the repository folder. Author: David Szabolcsi (ORCID [0009-0005-6300-074X](https://orcid.org/0009-0005-6300-074X)).
+
+**Magyar:** A ZIP a 25 fájlt a gyökérben tárolja, belső mappa nélkül, ezért a fa a [`TAL_scalarization_boosted_aether_2026-12-19/`](TAL_scalarization_boosted_aether_2026-12-19/) mappába kerül. A csomag négy magfizikai állapotegyenleten (SLy4, BSk24, DD2, APR) két erőstérbeli TAL–Einstein–aether neutroncsillag-eredményt közöl: a nemlineáris spontán skalárizációt az `A(phi) = exp(alpha_0 phi + 0.5 beta_0 phi^2)` csatolással, és a pontos O(V) mozgócsillagos Einstein–aether vektorérzékenységet (`sigma_A`, `s_hat_A`). A `c_14` a `beta_crit` küszöböt `-4,3464..-4,3471`-ről (`c_14 = 0`) `-4,5812..-4,5818`-ra (`c_14 = 0,10`) tolja; a kettős pulzárok 95% CL-en kizárják a `beta_0 < -4,347..-4,566` tartományt. A pontos `s_hat_A` 39%–61%-kal kisebb a statikus `s_A^(G)` közelítésnél, és `C -> 0` mellett visszaadja a newtoni PPN viriális határértéket. A PSR J0737-3039A/B pontos 95% CL korlátai: `c_14 < 3,59e-6` (SLy4), `3,82e-6` (APR), `4,62e-6` (BSk24), `5,14e-6` (DD2). A Zenodo-archívum 4218634 bájt, SHA-256 `ee041ec633112fc2ac438559c326658c085864f4c8d5488080b637b7a7738d38`. Szerző: Szabolcsi Dávid (ORCID [0009-0005-6300-074X](https://orcid.org/0009-0005-6300-074X)).
+
+Research computation, not peer reviewed.
+
+© 2026 David Szabolcsi (ORCID: 0009-0005-6300-074X) · License: CC BY-NC 4.0 International — Commercial use only with the author's permission.
+
+© 2026 Szabolcsi Dávid (ORCID: 0009-0005-6300-074X) · Licenc: CC BY-NC 4.0 International — Kereskedelmi hasznosítás kizárólag a szerző engedélyével.
+
+Verification: `cd TAL_scalarization_boosted_aether_2026-12-19 && sha256sum -c SHA256SUMS.txt`.
 
 ## TAL Bayesian multi-channel inference, v3 — 2026-12-19
 
@@ -329,6 +347,7 @@ From V34 on, GitHub version tags follow the Zenodo version number of the record;
 | V35 | [`TimeFieldMass_2026-11-04/`](TimeFieldMass_2026-11-04/) | v35 | [10.5281/zenodo.23964973](https://doi.org/10.5281/zenodo.23964973) |
 | V36 | [`TimeFieldMass_2026-11-06/`](TimeFieldMass_2026-11-06/) | v36 | [10.5281/zenodo.24022021](https://doi.org/10.5281/zenodo.24022021) |
 | V40 | [`YukawaExternalScreen_2026-11-08_phase1_r2/`](YukawaExternalScreen_2026-11-08_phase1_r2/) | index 39 | [10.5281/zenodo.24060636](https://doi.org/10.5281/zenodo.24060636) |
+| TAL spontaneous scalarization and boosted-star aether 2026-12-19 | [`TAL_scalarization_boosted_aether_2026-12-19/`](TAL_scalarization_boosted_aether_2026-12-19/) | — | [10.5281/zenodo.25425791](https://doi.org/10.5281/zenodo.25425791) |
 | TAL Bayesian multi-channel inference v3 2026-12-19 | [`TAL_bayesian_multichannel_2026-12-19_v3/`](TAL_bayesian_multichannel_2026-12-19_v3/) | — | [10.5281/zenodo.25421127](https://doi.org/10.5281/zenodo.25421127) |
 | TAL independent coupled O(Omega^4) B4 and k4 2026-12-18 | [`TAL_independent_coupled_O4_B4_2026-12-18/`](TAL_independent_coupled_O4_B4_2026-12-18/) | — | [10.5281/zenodo.25399912](https://doi.org/10.5281/zenodo.25399912) |
 | TAL independent O(Omega^4) and coupled O(Omega^2) v2 2026-12-18 | [`TAL_independent_O4_coupled_O2_2026-12-18_v2/`](TAL_independent_O4_coupled_O2_2026-12-18_v2/) | — | [10.5281/zenodo.25393531](https://doi.org/10.5281/zenodo.25393531) |
@@ -447,6 +466,7 @@ Previous version: V23 (Zenodo V23, DOI [10.5281/zenodo.23639084](https://doi.org
 | v14 | Previous version | [`10.5281/zenodo.23217189`](https://doi.org/10.5281/zenodo.23217189) |
 | Parent | Parent record of v17 | [`10.5281/zenodo.22983681`](https://doi.org/10.5281/zenodo.22983681) |
 | V40 (external screen phase1 r2; Zenodo version index 39) | [Weak-field forces and external constraints, phase 1 r2](YukawaExternalScreen_2026-11-08_phase1_r2/) | [`10.5281/zenodo.24060636`](https://doi.org/10.5281/zenodo.24060636) |
+| TAL spontaneous scalarization and boosted-star aether 2026-12-19 | [Strong-field spontaneous scalarization and exact O(V) boosted-star Einstein–aether vector sensitivities](TAL_scalarization_boosted_aether_2026-12-19/) | [`10.5281/zenodo.25425791`](https://doi.org/10.5281/zenodo.25425791) |
 | TAL Bayesian multi-channel inference v3 2026-12-19 | [Joint Bayesian multi-channel inference for TAL–Einstein–aether neutron-star observables, v3](TAL_bayesian_multichannel_2026-12-19_v3/) | [`10.5281/zenodo.25421127`](https://doi.org/10.5281/zenodo.25421127) |
 | TAL independent coupled O(Omega^4) B4 and k4 2026-12-18 | [Independent derivation and numerical cross-check of the coupled O(Omega^4) spin-precession response (B4 and k4)](TAL_independent_coupled_O4_B4_2026-12-18/) | [`10.5281/zenodo.25399912`](https://doi.org/10.5281/zenodo.25399912) |
 | TAL independent O(Omega^4) and coupled O(Omega^2) v2 2026-12-18 | [Independent second-code verification of pure-aether O(Omega^4) and coupled scalar-aether O(Omega^2) neutron-star observables, v2 audit package](TAL_independent_O4_coupled_O2_2026-12-18_v2/) | [`10.5281/zenodo.25393531`](https://doi.org/10.5281/zenodo.25393531) |

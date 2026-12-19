@@ -1,0 +1,92 @@
+{
+  "elapsed_s": 9.5,
+  "total_checks": 17,
+  "passed_checks": 17,
+  "checks": [
+    {
+      "name": "DEF_alpha_phi_exact",
+      "passed": true,
+      "detail": "alpha(phi) = alpha0 + beta0*phi"
+    },
+    {
+      "name": "DEF_beta_phi_exact",
+      "passed": true,
+      "detail": "beta(phi) = beta0"
+    },
+    {
+      "name": "DEF_Z2_symmetry_alpha0_zero",
+      "passed": true,
+      "detail": "A(-phi)=A(phi), alpha(-phi)=-alpha(phi) at alpha0=0"
+    },
+    {
+      "name": "EA_luminal_alpha1_eq_neg4c14",
+      "passed": true,
+      "detail": "alpha1 = -4*c14"
+    },
+    {
+      "name": "EA_luminal_alpha2_eq_0",
+      "passed": true,
+      "detail": "alpha2 = 0"
+    },
+    {
+      "name": "EA_luminal_vector_speed_w1sq",
+      "passed": true,
+      "detail": "w1^2 = c1/c14"
+    },
+    {
+      "name": "EA_luminal_scalar_speed_w0sq",
+      "passed": true,
+      "detail": "w0^2 = 1 (exact unity on alpha2=0 slice!)"
+    },
+    {
+      "name": "Aether_unit_timelike_norm_OV",
+      "passed": true,
+      "detail": "u_a u^a = -1"
+    },
+    {
+      "name": "Static_bg_Tae00_exact_general_c",
+      "passed": true,
+      "detail": "general (c1,c2,c3,c4) -> depends only on c1+c4"
+    },
+    {
+      "name": "Static_bg_Tae11_exact_general_c",
+      "passed": true,
+      "detail": "general (c1,c2,c3,c4) -> -c14 e^-lam (nu')^2 / 8"
+    },
+    {
+      "name": "Curved_space_Bianchi_E02_identical_zero",
+      "passed": true,
+      "detail": "E02 == 0 identically for arbitrary nu(r), lam(r)"
+    },
+    {
+      "name": "Canonical_D_eliminates_lam_pp",
+      "passed": true,
+      "detail": "Zero lam'' dependence -> C^1 smooth across stellar surface"
+    },
+    {
+      "name": "ODEs_free_of_bare_nu_lam",
+      "passed": true,
+      "detail": "Depend only on (r, f, nu', nu'', lam')"
+    },
+    {
+      "name": "Flat_space_uniform_boost_exact_solution",
+      "passed": true,
+      "detail": "vr=-1, wth=+1, D=0 -> D'=0, wth''=0"
+    },
+    {
+      "name": "Asymptotic_O1r_consistency_D_and_wth",
+      "passed": true,
+      "detail": "a1 = -(3*M*c1 - M*c14 + 4*b1*c1*c2 - 2*b1*c2)/(2*c1*c2 - c1 - c2)"
+    },
+    {
+      "name": "Asymptotic_O1r2_unique_solution",
+      "passed": true,
+      "detail": "Exact O(1/r^2) coefficients (a2, b2) uniquely fixed by (M, b1)"
+    },
+    {
+      "name": "Slice_w1_eq_1_a1_eq_M_minus_b1",
+      "passed": true,
+      "detail": "a1 = M - b1"
+    }
+  ]
+}
