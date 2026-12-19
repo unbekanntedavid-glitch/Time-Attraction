@@ -1,0 +1,105 @@
+{
+  "lnZ_branch_b_per_object_tuned": -1.371176841130998,
+  "lnZ_branch_b_universal_tuned": -1.9904632111732117,
+  "lnZ_branch_b_per_object_generic_c2": -1.6439108396646058,
+  "lnZ_branch_b_sobol_per_object_tuned": -1.3705224744990645,
+  "lnZ_branch_b_sobol_universal_tuned": -1.9893200449583945,
+  "sobol_vs_quad_diff_per_obj": 0.0006543666319334118,
+  "sobol_vs_quad_diff_univ": 0.0011431662148171373,
+  "lnZ_branch_a_per_object": -0.9929186222142707,
+  "lnZ_branch_a_universal": -1.2159670580001423,
+  "lnZ_branch_a_xb1_per_object": -1.476356234786847,
+  "lnZ_branch_a_xb1_universal": -1.9295924066903998,
+  "lnZ_branch_b_fixed_eos": {
+    "APR": -1.3801787792509264,
+    "SLy4": -1.3723852659772313,
+    "BSk24": -1.3552515073863156,
+    "DD2": -1.3892407338450263
+  },
+  "bayes_factors": {
+    "B_branchB_per_object_over_universal": {
+      "lnB": 0.6192863700422138,
+      "B": 1.8576019283397533,
+      "interpretation": "Evidence ratio comparing per-object MSP bounds against the universal-alpha_hat_2 assumption in Branch B."
+    },
+    "B_branchA_per_object_over_universal": {
+      "lnB": 0.22304843578587152,
+      "B": 1.2498811112437502,
+      "interpretation": "Evidence ratio comparing per-object MSP bounds against universal-alpha_hat_2 in Branch A admixture."
+    },
+    "B_branchB_tuned_c2_over_generic_c2": {
+      "lnB": 0.2727339985336079,
+      "B": 1.313550791912477,
+      "interpretation": "Evidence ratio comparing tuned c_2 (alpha_2^PPN = 0) vs generic c_2 = 1e-4 under solar-system |alpha_2| < 2e-9."
+    },
+    "B_branchA_over_branchB_per_object": {
+      "lnB": 0.3782582189167272,
+      "B": 1.4597398266511838,
+      "interpretation": "Evidence ratio comparing Branch A (scalar-aether admixture) vs Branch B (Route 2 cancellation) under identical per-object MSP + binary + EOS + PPN data."
+    },
+    "B_EOS_marg_over_fixed_EOS_branchB": {
+      "APR": {
+        "lnB": 0.009001938119928443,
+        "B": 1.0090425774175007
+      },
+      "SLy4": {
+        "lnB": 0.0012084248462334024,
+        "B": 1.0012091552857354
+      },
+      "BSk24": {
+        "lnB": -0.015925333744682302,
+        "B": 0.9842008039003771
+      },
+      "DD2": {
+        "lnB": 0.018063892714028418,
+        "B": 1.0182280316639354
+      }
+    }
+  },
+  "prior_sensitivity_branch_b_per_object": {
+    "log_uniform_log10_c14": {
+      "mean": -9.457086784347625,
+      "std": 0.9478233218044951,
+      "q025": -10.931539346275853,
+      "q05": -10.86124497944078,
+      "q16": -10.539804814771571,
+      "median": -9.498953655724858,
+      "q84": -8.37632896735755,
+      "q95": -7.902403240304253,
+      "q975": -7.726877175996947
+    },
+    "linear_uniform_log10_c14": {
+      "mean": -6.344665282414263,
+      "std": 0.534670059408263,
+      "q025": -7.668403903444944,
+      "q05": -7.3873284350085475,
+      "q16": -6.833257642559832,
+      "median": -6.235106864190199,
+      "q84": -5.84772785997254,
+      "q95": -5.6945818713072285,
+      "q975": -5.6508556124035465
+    },
+    "log_uniform_log10_xrel": {
+      "mean": -2.5861547201362196,
+      "std": 0.838207979445007,
+      "q025": -3.9268548997964805,
+      "q05": -3.8609658276479104,
+      "q16": -3.55243781126553,
+      "median": -2.6116955525534684,
+      "q84": -1.6395958076747108,
+      "q95": -1.242433790337841,
+      "q975": -1.0900074267490456
+    },
+    "linear_uniform_log10_xrel": {
+      "mean": 0.2576395322636285,
+      "std": 0.5370923911050893,
+      "q025": -1.0980885849073272,
+      "q05": -0.7962861747856548,
+      "q16": -0.23396376574999075,
+      "median": 0.3677771259935441,
+      "q84": 0.7574789350506448,
+      "q95": 0.9137733246877155,
+      "q975": 0.9550692338841327
+    }
+  }
+}

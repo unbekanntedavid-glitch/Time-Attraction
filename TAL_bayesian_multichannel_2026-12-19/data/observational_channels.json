@@ -1,0 +1,153 @@
+{
+  "schema_version": "1.0",
+  "created": "2026-12-19",
+  "license": "CC BY-NC 4.0 International — (c) 2026 David Szabolcsi (ORCID: 0009-0005-6300-074X)",
+  "notes": "All observational measurements are verified published values from peer-reviewed astrophysical literature. No synthetic or placeholder values.",
+  "channel_1_isolated_msps_alpha2hat": {
+    "description": "Strong-field preferred-frame parameter |alpha_hat_2| constraints from spin-precession pulse-profile stability of solitary millisecond pulsars.",
+    "reference": "Shao, Caballero, Kramer, Wex, Champion & Jessner (2013), Class. Quantum Grav. 30, 165019 (Table 1)",
+    "pulsars": [
+      {
+        "name": "PSR B1937+21",
+        "period_ms": 1.5578065391,
+        "freq_Hz": 641.9282336417302,
+        "abs_alpha2hat_95cl": 2.5e-8,
+        "sigma_equiv_halfnormal": 1.2755336423116348e-8,
+        "mass_status": "solitary_unmeasured",
+        "mass_prior_Msun": {
+          "type": "gaussian_truncated",
+          "mean": 1.45,
+          "sigma": 0.2,
+          "min": 1.15,
+          "max": 2.05
+        }
+      },
+      {
+        "name": "PSR J1744-1134",
+        "period_ms": 4.074545940854022,
+        "freq_Hz": 245.42611974830274,
+        "abs_alpha2hat_95cl": 1.5e-8,
+        "sigma_equiv_halfnormal": 7.653201853869809e-9,
+        "mass_status": "solitary_unmeasured",
+        "mass_prior_Msun": {
+          "type": "gaussian_truncated",
+          "mean": 1.45,
+          "sigma": 0.2,
+          "min": 1.15,
+          "max": 2.05
+        }
+      }
+    ],
+    "combined_universal_alpha2hat": {
+      "abs_alpha2hat_95cl": 1.6e-9,
+      "sigma_equiv_halfnormal": 8.163415310794464e-10,
+      "assumption": "Assumes a star-independent (universal) alpha_hat_2 shared by PSR B1937+21 and PSR J1744-1134. Evaluated separately from per-object likelihoods because strong-field TAL/Einstein-aether alpha_hat_2 depends on neutron-star mass M and EOS."
+    }
+  },
+  "channel_2_binary_pulsars_dipolar": {
+    "description": "Orbital period decay tests of dipolar gravitational radiation and strong-field preferred-frame dynamics in compact binary pulsars (Einstein-aether formalism: Yagi, Blas, Barausse & Yunes 2014, Phys. Rev. D 89, 084067).",
+    "systems": [
+      {
+        "name": "PSR J1738+0333",
+        "type": "NS-WD",
+        "reference": "Freire et al. (2012), MNRAS 423, 3328 (arXiv:1205.1450)",
+        "P_b_days": 0.3547907398724,
+        "eccentricity": 3.4e-7,
+        "M_p_Msun": 1.46,
+        "M_p_err_plus": 0.06,
+        "M_p_err_minus": 0.05,
+        "M_c_Msun": 0.181,
+        "M_c_err_plus": 0.008,
+        "M_c_err_minus": 0.007,
+        "Pbdot_int_1e15": -25.9,
+        "Pbdot_int_err_1e15": 3.2,
+        "Pbdot_GR_1e15": -27.7,
+        "Pbdot_GR_err_plus_1e15": 1.5,
+        "Pbdot_GR_err_minus_1e15": 1.9,
+        "Pbdot_excess_1e15": 2,
+        "Pbdot_excess_err_plus_1e15": 3.7,
+        "Pbdot_excess_err_minus_1e15": 3.6,
+        "ratio_int_over_GR": 0.9350180505415162,
+        "ratio_sigma": 0.12899057815263587
+      },
+      {
+        "name": "PSR J0348+0432",
+        "type": "NS-WD",
+        "reference": "Antoniadis et al. (2013), Science 340, 1233232 (arXiv:1304.6875)",
+        "P_b_days": 0.102424062722,
+        "eccentricity": 0.00000236,
+        "M_p_Msun": 2.01,
+        "M_p_err_plus": 0.04,
+        "M_p_err_minus": 0.04,
+        "M_c_Msun": 0.172,
+        "M_c_err_plus": 0.003,
+        "M_c_err_minus": 0.003,
+        "Pbdot_int_1e13": -2.73,
+        "Pbdot_int_err_1e13": 0.45,
+        "ratio_int_over_GR": 1.05,
+        "ratio_sigma": 0.18
+      },
+      {
+        "name": "PSR J0737-3039A/B",
+        "type": "NS-NS",
+        "reference": "Kramer et al. (2021), Phys. Rev. X 11, 041050 (arXiv:2112.06795)",
+        "P_b_days": 0.1022515592973,
+        "eccentricity": 0.087777023,
+        "M_A_Msun": 1.338185,
+        "M_A_err_plus": 0.000012,
+        "M_A_err_minus": 0.000014,
+        "M_B_Msun": 1.248868,
+        "M_B_err_plus": 0.000013,
+        "M_B_err_minus": 0.000011,
+        "ratio_int_over_GR": 0.999963,
+        "ratio_sigma": 0.000063
+      }
+    ]
+  },
+  "channel_3_eos_gw170817_and_heavy_pulsar": {
+    "description": "Nuclear EOS weighting from GW170817 tidal deformability and heavy-pulsar maximum-mass support.",
+    "gw170817_lambda14": {
+      "reference": "Abbott et al. (LIGO Scientific and Virgo Collaborations, 2018), Phys. Rev. Lett. 121, 161101",
+      "median": 190,
+      "plus_90ci": 390,
+      "minus_90ci": 120,
+      "lower_90ci": 70,
+      "upper_90ci": 580,
+      "likelihood_model": "asymmetric_gaussian_lognormal_matched_to_90ci"
+    },
+    "psr_j0740_6620_mass": {
+      "reference": "Fonseca et al. (2021), ApJL 915, L12 (arXiv:2104.00880)",
+      "mass_Msun": 2.08,
+      "sigma_Msun": 0.07,
+      "likelihood_model": "cumulative_normal_support_P(M_max >= M_obs)"
+    }
+  },
+  "channel_4_ppn_gw_speed_and_stability": {
+    "description": "Weak-field PPN preferred-frame bounds, GW170817/GRB 170817A tensor speed bound, and Einstein-aether ghost/gradient/Cherenkov stability conditions.",
+    "gw170817_grb170817a": {
+      "reference": "Abbott et al. (2017), ApJL 848, L13",
+      "cT_minus_1_lower": -3e-15,
+      "cT_minus_1_upper": 7e-16,
+      "implication_c13": "|c_13| = |c_1 + c_3| <= 1e-15 => c_13 = 0 exact slice (c_3 = -c_1, c_- = c_1 - c_3 = 2 c_1)"
+    },
+    "ppn_solar_system": {
+      "reference": "Will (2014), Living Rev. Relativ. 17, 4; Nordtvedt (1987), ApJ 320, 871; Shao & Wex (2012), CQG 29, 215018",
+      "abs_alpha1_solar_95cl": 0.0001,
+      "abs_alpha1_binary_pulsar_95cl": 0.00004,
+      "abs_alpha2_solar_95cl": 2e-9,
+      "abs_alpha2_conservative_95cl": 4e-7,
+      "exact_relations_on_c13_zero": {
+        "alpha1_ae": "-4 * c_14",
+        "alpha2_ae": "c_14 * (c_14 - c_2 + 2*c_14*c_2) / ((2 - c_14) * c_2)"
+      }
+    },
+    "stability_and_no_cherenkov": {
+      "reference": "Jacobson (2008), PoS QG-Ph 020; Oost, Mukohyama & Wang (2018), Phys. Rev. D 97, 124023",
+      "conditions_on_c13_zero": [
+        "0 <= c_14 < 2 (positive energy / no ghost)",
+        "c_1 >= c_14  <=>  c_- = c_1 - c_3 >= 2 * c_14 (vector mode speed w_1^2 = c_1 / c_14 >= 1, no vacuum Cherenkov)",
+        "c_2 >= c_14 / (2 - c_14) (scalar mode speed w_0^2 = c_2*(2-c_14)/(c_14*(2+3*c_2)) >= 1 when c_2 >= c_14/(1 - 2*c_14) or positive c_2 > 0 for gradient stability)"
+      ]
+    }
+  }
+}

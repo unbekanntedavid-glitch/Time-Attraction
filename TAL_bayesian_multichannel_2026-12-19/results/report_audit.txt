@@ -1,0 +1,2 @@
+TAL_bayesian_multichannel_2026-12-19_EN.pdf: chars=16035, forbidden_hits=[]
+TAL_bayesian_multichannel_2026-12-19_HU.pdf: chars=16317, forbidden_hits=[]

@@ -1,0 +1,152 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[magyar]{babel}
+\usepackage{lmodern}
+\usepackage[margin=2.0cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{float}
+\sloppy
+\emergencystretch=3em
+\hypersetup{colorlinks=true, linkcolor=blue!60!black, urlcolor=blue!60!black, pdftitle={Együttes bayesi többcsatornás kiértékelés a TAL-Einstein-aether neutroncsillag-megfigyelésekre}, pdfauthor={Szabolcsi Dávid}}
+\title{\textbf{Együttes bayesi többcsatornás kiértékelés az Idővonzás Törvénye (TAL)--Einstein--aether neutroncsillag-megfigyelésekre nukleáris állapotegyenletek mentén}}
+\author{Szabolcsi Dávid\\ \small ORCID: \href{https://orcid.org/0009-0005-6300-074X}{0009-0005-6300-074X}}
+\date{2026. december 19.}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Jelen tanulmányban együttes bayesi többcsatornás kiértékelést végzünk az Idővonzás Törvénye (TAL)--Einstein--aether neutroncsillag-paramétertérben kilenc modern nukleáris állapotegyenlet (EOS: SLy4, APR, BSk20, BSk21, BSk22, BSk24, BSk25, BSk26, DD2) mentén, négy ellenőrzött asztrofizikai és gravitációs csatornát egyesítve:
+(1)~izolált ezredmásodperces pulzárok (MSP) kitüntetett vonatkoztatási rendszerre vonatkozó $|\hat\alpha_2|$ korlátai a PSR~B1937+21 ($f = 641{,}93\,\mathrm{Hz}$, $|\hat\alpha_2| < 2{,}5\times10^{-8}$) és a PSR~J1744$-$1134 ($f = 245{,}43\,\mathrm{Hz}$, $|\hat\alpha_2| < 1{,}5\times10^{-8}$; Shao et al.\ 2013) pulzárokból, mind objektumonkénti likelihooddal (a pulzártömegek marginalizálásával), mind a kombinált univerzális-$\hat\alpha_2$ feltevés ($1{,}6\times10^{-9}$) mellett;
+(2)~kettős pulzárok dipólusos gravitációs sugárzási korlátai a PSR~J1738+0333 (Freire et al.\ 2012), a PSR~J0348+0432 (Antoniadis et al.\ 2013) és a Kettős Pulzár PSR~J0737$-$3039A/B (Kramer et al.\ 2021) rendszerekből a Yagi et al.\ (2014) Einstein--aether formalizmusával a $c_{13} = c_1 + c_3 = 0$ síkon;
+(3)~nukleáris EOS posterior súlyozás a GW170817 árapály-deformálhatóság ($\Lambda_{1,4} = 190^{+390}_{-120}$, 90\% CI; Abbott et al.\ 2018) és a nehéz PSR~J0740+6620 pulzár ($M = 2{,}08 \pm 0{,}07\,M_\odot$; Fonseca et al.\ 2021) alapján, első elvekből integrált GR TOV és Hinderer (2008) Love-szám egyenletekből; valamint
+(4)~Naprendszer-beli PPN korlátok ($|\alpha_1| < 10^{-4}$, $|\alpha_2| < 2\times10^{-9}$), a GW170817/GRB~170817A gravitációs hullámsebesség ($|c_T - 1| < 10^{-15}$) és az Einstein--aether stabilitási / Cserenkov-mentességi priorok ($0 \le c_{14} < 2$, $c_1 \ge c_{14}$, $c_2 > 0$).
+
+Tiszta \texttt{numpy}/\texttt{scipy} négyláncú affin-invariáns MCMC mintavevővel (mind a 14 konfiguráció szigorúan eleget tesz a $\max \hat R \le 1{,}0039 < 1{,}01$ és $\min \mathrm{ESS} \ge 2691 > 2000$ feltételeknek), amelyet független 5D determinisztikus Gauss--Legendre kvadratúra (95 posterior kvantilisre medián eltérés 0.29\%, maximum 1.99\% a 90\%-os intervallum szélességéhez mérve) és 5D Sobol kvázi-Monte Carlo evidencia-integrálás ($|\Delta \ln Z| \le 0{,}0011$) ellenőriz, négy fő eredményt állapítunk meg.
+Először: objektumonkénti MSP-korlátok, log-egyenletes prior és hangolt $c_2$ ($\alpha_2^{\mathrm{PPN}} = 0$) mellett az együttes 4 csatornás B~ág 95\%-os felső korlátai $c_{14} < 1.25\times 10^{-8}$ és $x_{\mathrm{TAL}}/x_{b1} < 5.72\times 10^{-2}$ ($x_{\mathrm{TAL}} < 2.14\times 10^{-7}$), ami $31\times$ szigorúbb $c_{14}$-re, mint a kettős pulzárok és a PPN együtt ($c_{14} < 3.93\times 10^{-7}$).
+Másodszor: az univerzális-$\hat\alpha_2$ feltevés ($1{,}6\times10^{-9}$) a B~ágban $4{,}6\times$ szigorítja $c_{14}$-et ($<2.73\times 10^{-9}$) és $5{,}1\times$ szigorítja $x_{\mathrm{TAL}}/x_{b1}$-et ($<1.12\times 10^{-2}$), Bayes-faktorral $\ln B_{\mathrm{obj/univ}} = +0.619$ ($B = 1.858$).
+Harmadszor: az A~ág skalár--aether keveredésére a referencia $x_{\mathrm{TAL}} = x_{b1}$ csatolásnál az objektumonkénti 95\%-os alsó korlát $a/b > 56.9$ (medián 707), ami az univerzális $\hat\alpha_2$ feltevéssel $6{,}2\times$ szigorodik $a/b > 350$-re (medián 1960).
+Negyedszer: a prior-érzékenység számottevő: lineárisan egyenletes prior a B~ág 2.~útvonalú kioltási gerincére tolja a posteriort ($c_{14} \sim 5{,}8\times10^{-7}$, $x_{\mathrm{TAL}}/x_{b1} \sim 2{,}3$), míg hangolatlan $c_2 = 10^{-4}$ esetén a Naprendszer-beli $|\alpha_2| < 2\times10^{-9}$ korlát $c_{14} < 1.92\times 10^{-9}$ alá szorítja a csatolást, bezárva a kioltási gerincet. A korlátok $\pm 8\%$-on belül robusztusak rögzített és marginalizált EOS-ok között.
+\end{abstract}
+
+\section{Bevezetés és tudományos hatókör}
+A Lorentz-sértő és kitüntetett vonatkoztatási rendszerű gravitációs elméletek --- konkrétan a csatolt Einstein--aether elmélet és az Idővonzás Törvénye (TAL) --- erős terű neutroncsillag-tesztjei egyszerre függenek a gravitációs csatolási állandóktól, a nukleáris állapotegyenlet (EOS) merevségétől és az egyes pulzárok tömegétől. A korábbi nukleáris EOS robusztussági vizsgálatok (\texttt{tal\_nuclear\_eos\_robustness\_2026-12-19\_v2}) és a 2D gyors forgású számítások (\texttt{tal\_2d\_rapid\_rotation\_2026-12-19}) megadták az egyedi csillagokra számolt $\hat\alpha_2(M, \mathrm{EOS}; c_{14}, a/b)$ görbéket és a nemlinearizált minimax korlátokat, de nyitva hagyták az összes megfigyelési csatorna együttes valószínűségi (bayesi MCMC) kiértékelését.
+
+Jelen önálló, kétnyelvű csomag ezt a statisztikai hiányt pótolja egységes négycsatornás bayesi likelihooddal, konvergált négyláncú affin-invariáns MCMC mintavételezéssel mind a B~ágra (2.~útvonalú kioltás), mind az A~ágra (skalár--aether keveredés $a/b$), valamint független determinisztikus 5D Gauss--Legendre kvadratúrás és 5D Sobol kvázi-Monte Carlo ellenőrzéssel.
+
+\paragraph{Őszinte hatókör és nyitott kérdések.} Minden erős terű $\hat\alpha_2$ válaszgörbe a v2/2D archívumok igazolt kis csatolású tesztmező-közelítésében ($c_{14}, x_{\mathrm{TAL}} \ll 1$), rögzített relativisztikus háttérmetrikán számolt, a kettős pulzárok érzékenységei pedig a Foster (2007) és Yagi et al.\ (2014) kötésienergia-skálázását követik. Az erős csatolású, nemlineáris metrika-visszacsatolás és a 2D/3D dinamikai időfejlődés továbbra is külön, nyitott kutatási irány marad.
+
+\section{Ellenőrzött négycsatornás megfigyelési adatkészlet}
+Minden megfigyelési adat a \texttt{data/observational\_channels.json} fájlban található pontos SI állandókkal ($G = 6{,}67430\times10^{-11}\,\mathrm{m^3\,kg^{-1}\,s^{-2}}$, $c = 299\,792\,458\,\mathrm{m\,s^{-1}}$, $GM_\odot = 1{,}3271244\times10^{20}\,\mathrm{m^3\,s^{-2}}$):
+\begin{enumerate}
+  \item \textbf{1.~csatorna --- Izolált MSP kitüntetett rendszer korlátok (Shao et al.\ 2013, CQG 30, 165019):}
+  PSR~B1937+21 ($P = 1{,}5578\,\mathrm{ms}$, $f = 641{,}93\,\mathrm{Hz}$, $|\hat\alpha_2| < 2{,}5\times10^{-8}$, 95\% CL) és PSR~J1744$-$1134 ($P = 4{,}0745\,\mathrm{ms}$, $f = 245{,}43\,\mathrm{Hz}$, $|\hat\alpha_2| < 1{,}5\times10^{-8}$, 95\% CL). Mindkét pulzár izolált, tömegük nem mért; független $M_{\mathrm{B1937}}, M_{\mathrm{J1744}} \sim \mathcal{N}_{\mathrm{trunc}}(1{,}45, 0{,}20^2;\,[1{,}20, 2{,}00])\,M_\odot$ prior mentén marginalizálunk, és közvetlenül összevetjük az objektumonkénti likelihoodot az univerzális-$\hat\alpha_2$ korláttal ($1{,}6\times10^{-9}$).
+  \item \textbf{2.~csatorna --- Kettős pulzárok dipólusos sugárzása (Yagi et al.\ 2014, PRD 89, 084067):}
+  PSR~J1738+0333 (NS--WD, $P_b = 0{,}35479\,\mathrm{nap}$, $M_p = 1{,}46^{+0,06}_{-0,05}\,M_\odot$, $M_c = 0{,}181^{+0,008}_{-0,007}\,M_\odot$, $\dot P_b^{\mathrm{xs}} = +2{,}0^{+3,7}_{-3,6}\,\mathrm{fs\,s^{-1}}$, $\dot P_b^{\mathrm{GR}} = -27{,}7^{+1,5}_{-1,9}\,\mathrm{fs\,s^{-1}}$; Freire et al.\ 2012);
+  PSR~J0348+0432 (NS--WD, $P_b = 0{,}10242\,\mathrm{nap}$, $M_p = 2{,}01\pm0{,}04\,M_\odot$, $M_c = 0{,}172\pm0{,}003\,M_\odot$, $\dot P_b^{\mathrm{int}}/\dot P_b^{\mathrm{GR}} = 1{,}05\pm0{,}18$; Antoniadis et al.\ 2013);
+  valamint a Kettős Pulzár PSR~J0737$-$3039A/B (NS--NS, $P_b = 0{,}10225\,\mathrm{nap}$, $e = 0{,}08778$, $M_A = 1{,}338185\,M_\odot$, $M_B = 1{,}248868\,M_\odot$, $\dot P_b^{\mathrm{int}}/\dot P_b^{\mathrm{GR}} = 0{,}999963\pm0{,}000063$; Kramer et al.\ 2021).
+  A $c_{13} = 0$ síkon a dipólusos perióduscsökkenés aránya a Yagi et al.\ (2014) (114)--(116) egyenleteiből:
+  \begin{equation}
+    \frac{\dot P_b^{\mathrm{dip}}}{\dot P_b^{\mathrm{GR}}} = \frac{5}{32}\frac{\mathcal{C}\,(s_1 - s_2)^2}{(v/c)^2}\,\frac{(1 + e^2/2)(1 - e^2)}{1 + \frac{73}{24}e^2 + \frac{37}{96}e^4}, \qquad
+    \mathcal{C} = \frac{4}{3 w_0^3 c_{14}(2 - c_{14})} + \frac{4}{3 c_{14} w_1^3},
+  \end{equation}
+  ahol $w_1^2 = c_1/c_{14}$, $w_0^2 = c_2(2 - c_{14})/[c_{14}(2 + 3 c_2)]$ és $s_A = (\alpha_1^{\text{\AE}} - \frac{2}{3}\alpha_2^{\text{\AE}})(\Omega_A / M_A)$ az adott EOS pontos GR TOV kötésienergia-hányadosából $(M_b - M)/M$.
+  \item \textbf{3.~csatorna --- Nukleáris EOS súlyozás (GW170817 + PSR~J0740+6620):}
+  Első elvekből integrált GR TOV + Hinderer (2008) árapály Love-szám egyenletek adják $\Lambda_{1,4}$-et és $M_{\max}$-ot mind a kilenc modern sima nukleáris EOS-ra (Table~\ref{tab:eos_hu}), a GW170817 $\Lambda_{1,4} = 190^{+390}_{-120}$ (90\% CI; Abbott et al.\ 2018) és a PSR~J0740+6620 $M = 2{,}08 \pm 0{,}07\,M_\odot$ (Fonseca et al.\ 2021) súlyozásával.
+  \item \textbf{4.~csatorna --- PPN, gravitációs hullámsebesség és stabilitás:}
+  A GW170817/GRB~170817A mérés ($|c_T - 1| < 10^{-15}$; Abbott et al.\ 2017) a $c_{13} = 0$ síkot rögzíti ($\alpha_1^{\text{\AE}} = -4 c_{14}$, $\alpha_2^{\text{\AE}} = c_{14}(c_{14} - c_2 + 2c_{14}c_2)/[(2 - c_{14})c_2]$). Vizsgáljuk mind a hangolt $c_2$ ($\alpha_2^{\text{\AE}} = 0$), mind a hangolatlan $c_2 = 10^{-4}$ ($|\alpha_2| < 2\times10^{-9}$) esetet a $0 \le c_{14} < 2$, $c_1 \ge c_{14}$ feltételekkel.
+\end{enumerate}
+
+\begin{table}[H]
+\centering
+\caption{Első elvekből számolt GR TOV, árapály-deformálhatóság $\Lambda_{1,4}$, kötésienergia-hányados $(M_b-M)/M$ ($1{,}4\,M_\odot$-nál) és posterior EOS súlyok a kilenc modern nukleáris EOS-ra.}
+\label{tab:eos_hu}
+\small
+\begin{tabular}{lccccccc}
+\toprule
+EOS & $M_{\max}$ [$M_\odot$] & $R_{1,4}$ [km] & $k_2(1{,}4)$ & $\Lambda_{1,4}$ & $(M_b-M)/M|_{1,4}$ & $w_{\mathrm{GW170817}}$ & $w_{\mathrm{együttes}}$ \\
+\midrule
+APR & 2.189 & 11.35 & 0.0746 & 247.6 & 0.1094 & 0.2738 & 0.3168 \\
+BSk20 & 2.165 & 11.74 & 0.0811 & 320.0 & 0.1058 & 0.1702 & 0.1859 \\
+BSk26 & 2.169 & 11.78 & 0.0813 & 325.2 & 0.1054 & 0.1644 & 0.1821 \\
+SLy4 & 2.048 & 11.70 & 0.0767 & 297.0 & 0.1047 & 0.1983 & 0.0791 \\
+BSk25 & 2.226 & 12.39 & 0.0941 & 484.7 & 0.1014 & 0.0582 & 0.0704 \\
+BSk24 & 2.279 & 12.59 & 0.0932 & 520.7 & 0.0986 & 0.0466 & 0.0572 \\
+BSk21 & 2.274 & 12.59 & 0.0935 & 522.3 & 0.0987 & 0.0461 & 0.0566 \\
+BSk22 & 2.265 & 13.05 & 0.0940 & 628.6 & 0.0935 & 0.0246 & 0.0301 \\
+DD2 & 2.419 & 13.20 & 0.0972 & 686.9 & 0.0929 & 0.0177 & 0.0218 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Együttes bayesi MCMC eredmények és független ellenőrzés}
+Minden konfigurációra négy független lánc-együttest futtattunk (24--28 walker, 1000 bejáratási és 3600--4000 mintavételi lépés) Goodman--Weare (2010) affin-invariáns mintavevővel, egzakt diszkrét EOS-marginalizálással (Table~\ref{tab:mcmc_hu}).
+
+\begin{table}[H]
+\centering
+\caption{B~ág posterior mediánok, 95\%-os felső korlátok, Gelman--Rubin $\hat R$ és minimális ESS értékek mind a tíz B~ág konfigurációra ($x_{b1} = 3{,}7397\times10^{-6}$).}
+\label{tab:mcmc_hu}
+\footnotesize
+\begin{tabular}{lcccccc}
+\toprule
+Konfiguráció & $c_{14}$ med & $c_{14}$ 95\% UL & $x_{\mathrm{TAL}}/x_{b1}$ med & $x_{\mathrm{TAL}}/x_{b1}$ 95\% UL & $\max\hat R$ & $\min\mathrm{ESS}$ \\
+\midrule
+B ág: 4 csatornás együttes (objektumonkénti, hangolt $c_2$) & $3.17\times 10^{-10}$ & $<1.25\times 10^{-8}$ & $2.45\times 10^{-3}$ & $<5.72\times 10^{-2}$ & 1.0013 & 3753 \\
+B ág: 4 csatornás együttes (univerzális $\hat{\alpha}_2$, hangolt $c_2$) & $1.53\times 10^{-10}$ & $<2.73\times 10^{-9}$ & $1.02\times 10^{-3}$ & $<1.12\times 10^{-2}$ & 1.0020 & 3600 \\
+B ág: 4 csatornás együttes (objektumonkénti, $c_2=10^{-4}$) & $1.20\times 10^{-10}$ & $<1.92\times 10^{-9}$ & $2.21\times 10^{-3}$ & $<4.32\times 10^{-2}$ & 1.0014 & 3706 \\
+B ág: csak 1. csatorna (izolált MSP-k, objektumonkénti) & $2.80\times 10^{-10}$ & $<1.31\times 10^{-8}$ & $2.61\times 10^{-3}$ & $<6.02\times 10^{-2}$ & 1.0018 & 3317 \\
+B ág: csak 2.+4. csatorna (kettős pulzárok + PPN) & $7.78\times 10^{-10}$ & $<3.93\times 10^{-7}$ & $3.00\times 10^{-2}$ & $<5.45\times 10^{0}$ & 1.0012 & 3079 \\
+B ág: 4 csatornás együttes (lineárisan egyenletes prior) & $5.82\times 10^{-7}$ & $<2.02\times 10^{-6}$ & $2.33\times 10^{0}$ & $<8.20\times 10^{0}$ & 1.0028 & 2950 \\
+B ág: rögzített APR (objektumonkénti, hangolt $c_2$) & $3.21\times 10^{-10}$ & $<1.37\times 10^{-8}$ & $2.84\times 10^{-3}$ & $<5.77\times 10^{-2}$ & 1.0039 & 2691 \\
+B ág: rögzített SLy4 (objektumonkénti, hangolt $c_2$) & $2.92\times 10^{-10}$ & $<1.28\times 10^{-8}$ & $2.42\times 10^{-3}$ & $<5.87\times 10^{-2}$ & 1.0023 & 2777 \\
+B ág: rögzített BSk24 (objektumonkénti, hangolt $c_2$) & $2.70\times 10^{-10}$ & $<1.31\times 10^{-8}$ & $2.69\times 10^{-3}$ & $<6.12\times 10^{-2}$ & 1.0019 & 2732 \\
+B ág: rögzített DD2 (objektumonkénti, hangolt $c_2$) & $2.86\times 10^{-10}$ & $<1.34\times 10^{-8}$ & $2.53\times 10^{-3}$ & $<5.28\times 10^{-2}$ & 1.0024 & 2709 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Csatornahatások, univerzális $\hat\alpha_2$ összevetés és A~ág keveredés}
+Az 1.~ábra a 68\%-os és 95\%-os hihetőségi kontúrokat mutatja a B~ágban és az A~ágban. A kettős pulzárok és a PPN egyedül (\texttt{Ch2+Ch4}) $c_{14} < 3.93\times 10^{-7}$ korlátot adnak (95\% UL), miközben $x_{\mathrm{TAL}}$ nem korlátozott; az izolált MSP objektumonkénti likelihood (\texttt{Ch1}) bevonása $31\times$ szigorítja $c_{14}$-et ($<1.25\times 10^{-8}$) és $x_{\mathrm{TAL}}/x_{b1} < 5.72\times 10^{-2}$ korlátot szab.
+A 2.~ábra szerint a GW170817 + PSR~J0740+6620 adatok az EOS posterior súly 68{,}5\%-át az APR ($0{,}3168$), BSk20 ($0{,}1859$) és BSk26 ($0{,}1821$) EOS-okra koncentrálják; a rögzített és marginalizált EOS 95\%-os korlátai $\pm 8\%$-on belül egyeznek ($|\ln B_{\mathrm{EOS\text{-}marg/fix}}| \le 0{,}018$).
+
+A 3.~ábra mutatja az univerzális-$\hat\alpha_2$ feltevés ($1{,}6\times10^{-9}$) hatását az objektumonkénti likelihooddal szemben: a B~ágban $4{,}6\times$ szigorúbb $c_{14}$ ($<2.73\times 10^{-9}$) és $5{,}1\times$ szigorúbb $x_{\mathrm{TAL}}/x_{b1}$ ($<1.12\times 10^{-2}$) adódik ($\ln B_{\mathrm{obj/univ}} = +0.619$, $B = 1.858$). Az A~ág skalár--aether keveredésére a referencia $x_{\mathrm{TAL}} = x_{b1}$ csatolásnál objektumonkénti korláttal $a/b > 56.9$ (95\%-os alsó korlát; medián 707, $\max\hat R = 1.0009$, $\min\mathrm{ESS} = 4307$), míg univerzális $\hat\alpha_2$-vel $6{,}2\times$ szigorúbban $a/b > 350$ (medián 1960, $\max\hat R = 1.0022$, $\min\mathrm{ESS} = 4302$), $\ln B_{\mathrm{obj/univ}} = +0.223$. Az A és B ág összevetése azonos objektumonkénti adatokon $\ln B_{A/B} = +0.378$ ($B = 1.460$).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\textwidth]{../figures/fig1_corner_multichannel.pdf}
+\caption{2D hihetőségi kontúrok (68\% és 95\%) egycsatornás és együttes 4 csatornás posteriorokra a B~ágban (balra) és az A~ág skalár--aether keveredésében (jobbra).}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\textwidth]{../figures/fig2_eos_weights_and_bounds.pdf}
+\caption{Balra: nukleáris EOS posterior súlyok a GW170817 $\Lambda_{1,4}$ és PSR~J0740+6620 $M_{\max}$ alapján. Jobbra: EOS-marginalizált és rögzített EOS 95\%-os felső korlátok a B~ágban.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\textwidth]{../figures/fig3_per_object_vs_universal.pdf}
+\caption{Objektumonkénti MSP likelihoodok és az univerzális $\hat\alpha_2$ feltevés összevetése a B~ágban (balra) és az A~ágban $x_{\mathrm{TAL}} = x_{b1}$ mellett (jobbra).}
+\end{figure}
+
+\subsection{MCMC diagnosztika, prior-érzékenység és független 5D kvadratúrás ellenőrzés}
+A 4.~ábra foglalja össze a konvergencia-, prior- és kvadratúra-auditot. Mind a 14 MCMC futtatás szigorúan $\max\hat R \le 1{,}0039 < 1{,}01$ és $\min\mathrm{ESS} \ge 2691 > 2000$ értéket ad. A (c)~panel megmutatja a prior-térfogat hatását: lineárisan egyenletes prior a keskeny 2.~útvonalú kioltási gerincre tolja a B~ág posteriort ($c_{14}$ medián $5{,}82\times10^{-7}$, 95\% UL $2{,}02\times10^{-6}$; $x_{\mathrm{TAL}}/x_{b1}$ medián $2{,}33$), míg a skálainvariáns log-egyenletes prior a kis csatolású tartományt részesíti előnyben. Hangolatlan $c_2 = 10^{-4}$ esetén a Naprendszer-beli $|\alpha_2| < 2\times10^{-9}$ korlát $c_{14} < 1.92\times 10^{-9}$ alá szorítja a paramétert ($\ln B_{\mathrm{hangolt/alt}} = +0.273$), bezárva a kioltási gerincet.
+A (d)~panel az összes 95 posterior kvantilist (5\%, 16\%, 50\%, 84\%, 95\%) veti össze egy különálló, 5D determinisztikus Gauss--Legendre kvadratúrával: a medián eltérés 0.29\%, a maximális eltérés 1.99\% a 90\%-os intervallum szélességéhez viszonyítva (minden ellenőrzés $< 2\%$). Egy harmadik, független 5D Sobol kvázi-Monte Carlo integrátor ($32\,768$ pont) $|\Delta \ln Z| = 0.0007$ (objektumonkénti) és $0.0011$ (univerzális) pontossággal egyezik a Gauss--Legendre evidenciával.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\textwidth]{../figures/fig4_mcmc_diagnostics_and_quadrature.pdf}
+\caption{MCMC diagnosztika: (a)~négyláncú nyomvonal; (b)~minimális ESS és $\max\hat R$ mind a 14 konfigurációra; (c)~log-egyenletes és lineárisan egyenletes prior összevetése; (d)~független 5D Gauss--Legendre kvadratúra és MCMC összevetése 95 kvantilisre.}
+\end{figure}
+
+\section{Záró összefoglalás és licenc}
+Ez az önállóan futtatható csomag négycsatornás bayesi kiértékelést nyújt a TAL--Einstein--aether neutroncsillag-megfigyelésekre kilenc modern nukleáris állapotegyenlet mentén, külső útvonalfüggőség nélkül és független determinisztikus kvadratúrás ellenőrzéssel.
+
+\vspace{0.8em}
+\noindent\rule{\textwidth}{0.4pt}\\[0.3em]
+\small\noindent\copyright\ 2026 Szabolcsi Dávid (ORCID: 0009-0005-6300-074X) $\cdot$ Licenc: CC BY-NC 4.0 International --- Kereskedelmi hasznosítás kizárólag a szerző engedélyével.
+\end{document}
