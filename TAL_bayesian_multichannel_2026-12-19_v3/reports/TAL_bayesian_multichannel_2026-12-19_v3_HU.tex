@@ -1,0 +1,188 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[magyar]{babel}
+\usepackage{lmodern}
+\usepackage{fancyhdr}
+\usepackage[margin=2.0cm,bottom=2.4cm,footskip=1.0cm]{geometry}
+\newcommand{\licenseline}{\copyright\ 2026 Szabolcsi D\'avid (ORCID: 0009-0005-6300-074X) $\cdot$ Licenc: CC BY-NC 4.0 International --- Kereskedelmi hasznos\'it\'as kiz\'ar\'olag a szerz\H{o} enged\'ely\'evel.}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[C]{\resizebox{\textwidth}{!}{\licenseline}}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\resizebox{\textwidth}{!}{\licenseline}}\fancyhead[R]{\small\thepage}\renewcommand{\headrulewidth}{0pt}\renewcommand{\footrulewidth}{0.4pt}}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{float}
+\sloppy
+\emergencystretch=6em
+\hypersetup{colorlinks=true, linkcolor=blue!60!black, urlcolor=blue!60!black, pdftitle={Egy\"uttes t\"obbcsatorn\'as Bayes-f\'ele elemz\'es TAL--Einstein--\'eter neutroncsillag-megfigyel\'esekhez, v3}, pdfauthor={Szabolcsi David}}
+\title{\textbf{Egy\"uttes t\"obbcsatorn\'as Bayes-f\'ele elemz\'es az Id\H{o}vonz\'as T\"orv\'enye (TAL)--Einstein--\'eter neutroncsillag-megfigyel\'esekhez nukle\'aris \'allapotegyenleteken}\\[0.3em]
+\large 3. verzi\'o: EOS-specifikus el\H{o}jeles 2D v\'alaszmodell \'es komponensszint\H{u} bizonytalans\'ag-terjeszt\'es}
+\author{Szabolcsi D\'avid (ORCID: 0009-0005-6300-074X)}
+\date{2026. december 19.}
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+\begin{center}
+\fbox{\parbox{0.92\textwidth}{\centering\large\textbf{\licenseline}}}
+\end{center}
+
+\begin{abstract}
+Ez a 3. verzi\'o a kor\'abban 2. verzi\'ok\'ent publik\'alt (DOI: \href{https://doi.org/10.5281/zenodo.25419554}{10.5281/zenodo.25419554}; 1. verzi\'o: \href{https://doi.org/10.5281/zenodo.25416921}{10.5281/zenodo.25416921}) egy\"uttes t\"obbcsatorn\'as Bayes-f\'ele TAL--Einstein--\'eter neutroncsillag-elemz\'est jav\'itja tov\'abb, marad\'ektalanul meg\H{o}rizve a v2 mind n\'egy szakmai jav\'it\'as\'at (B01--B04). K\'et, a v2-ben felt\'art szerkezeti hiba ker\"ult lez\'ar\'asra:
+
+\textbf{V3-1 (EOS-specifikus el\H{o}jeles 2D kevered\'esi v\'alasz):} A v2-ben az A \'ag kevered\'esi interpol\'atora csak az SLy4 el\H{o}jel n\'elk\"uli $|\hat\alpha_2|$ g\"orb\'ej\'et olvasta be, \'es azt alkalmazta mind a kilenc \'allapotegyenletre. Ez DD2-n $a/b = 1000$ ($642\,\mathrm{Hz}$) mellett $8{,}93\%$-os elt\'er\'est okozott a mell\'ekelt 2D referenciat\'abl\'azatt\'ol ($2{,}56$-szorosa a v2 \'altal megadott $3{,}48\%$-os A-\'agi modellez\'esi sz\'or\'asnak), \'es elt\"untette a $\hat\alpha_2(a/b)$ fizikai el\H{o}jelv\'alt\'as\'at a $(a/b)^* \approx 1935$--$1976$ kiolt\'asi gy\"okn\'el. A v3 k\"ozvetlen\"ul a \texttt{tal\_2d\_admix\_642Hz.json} (SLy4, BSk24, DD2 $642\,\mathrm{Hz}$-en), a \texttt{branch\_a\_admix\_nuclear.json} (SLy4, DD2 $f = 0\,\mathrm{Hz}$-en) \'es a \texttt{branch\_a\_o4\_nuclear.json} (mind a kilenc sima nukle\'aris EOS) adatai alapj\'an EOS-specifikus, el\H{o}jeles k\'etkomponens\H{u} felbont\'ast ($\hat\alpha_{2,\mathrm{TAL}}^{(A)} = R_{A,\mathrm{sc}} + R_{A,\mathrm{ae0}}$) \'ep\'it, a t\"obbi hat EOS-ra (APR, BSk20, BSk21, BSk22, BSk25, BSk26) pedig kompakts\'ag-alap\'u \'atvitellel. A DD2 ($a/b = 1000$) elt\'er\'es $8{,}93\%$-r\'ol $1{,}32\times10^{-6}$-ra ($0{,}00013\%$) cs\"okkent; mind a 27 horgony 2D referenciapont $\le 1{,}35\times10^{-6}$ pontoss\'ag\'u, $27/27$ helyes el\H{o}jellel; a BSk24-es kihagy\'asos (LOO) keresztellen\H{o}rz\'es $0{,}62\%$-os hib\'at ad $R_{A,\mathrm{sc}}$-re, $1{,}38\%$-ot $C_\infty$-re \'es $2{,}79\%$ maximum ered\H{o} hib\'at az el\H{o}jelv\'alt\'as k\"ozel\'eben.
+
+\textbf{V3-2 (Komponensszint\H{u} zavar\'oparam\'eterek a kiolt\'asi gy\"ok\"ok k\"or\"ul):} A v2-ben a $\delta_{\mathrm{mod}}$ param\'eter az ered\H{o} \"osszeget szorozta meg ($\hat\alpha_2 \to (1 + \delta_{\mathrm{mod}})\hat\alpha_2$), \'igy egyetlen kiolt\'asi gy\"ok hely\'et sem tudta eltolni ($0 \cdot (1 + \delta_{\mathrm{mod}}) = 0$). A v3 az \"osszead\'as el\H{o}tt k\"ul\"on, f\"uggetlen relat\'iv zavar\'oparam\'etereket ($\delta_{\mathrm{sc}}, \delta_{\mathrm{ae}}$) alkalmaz a verseng\H{o} skal\'ar-csatolt \'es \'eterszektorbeli j\'arul\'ekokra. Prior-h\'uz\'asok alatt az A-\'agi $(a/b)^*$ gy\"ok $\pm 3{,}24\%$-kal ($1\sigma$; $\pm 62{,}6$--$64{,}0$), a B-\'agi \'altal\'anos $c_2$ melletti $c_{14}^*$ gy\"ok pedig $\pm 4{,}28\%$-kal ($1\sigma$) tol\'odik el, m\'ig a multiplikat\'iv abl\'aci\'o pontosan $0$ eltol\'od\'ast ad.
+
+A 17 n\'egyl\'ancos MCMC-futtat\'as ($\max\hat R \le 1{,}0045$, $\min\mathrm{ESS} \ge 2257$), a f\"uggetlen determinisztikus Gauss--Legendre kvadrat\'ura ($16$ kvantilis $\le 0{,}066\,\mathrm{dex}$ elt\'er\'essel) \'es a Sobol QMC evidenciasz\'am\'it\'as ($N = 131\,072$ modellenk\'ent, $|\Delta\ln Z| \le 4{,}5\times10^{-4}$) alapj\'an a friss\'itett 95\%-os korl\'atok: B \'ag hangolt $c_2$: $\log_{10} c_{14} \le -7{,}692$ ($c_{14} < 2{,}03\times10^{-8}$) \'es $\log_{10}(x_{\mathrm{TAL}}/x_{b1}) \le -1{,}793$ ($< 1{,}61\times10^{-2}$); B \'ag \'altal\'anos $c_2 = 10^{-4}$: $\log_{10} c_{14} \le -8{,}338$ ($+0{,}058\,\mathrm{dex}$ a v2-h\"oz k\'epest) \'es $\log_{10}(x_{\mathrm{TAL}}/x_{b1}) \le -1{,}706$; A \'ag $x_{\mathrm{TAL}} = x_{b1}$ mellett: $\log_{10}(a/b) \ge 2{,}136$ ($a/b > 137$, medi\'an $1510$). A k\"oz\"os adathalmaz\'u Bayes-faktorok robusztusak maradnak: $\ln B_{\mathrm{per/univ}} = -0{,}0228 \pm 0{,}0003$ (B \'ag) \'es $-0{,}0123 \pm 0{,}00004$ (A \'ag). Az eredm\'enyek felt\'eteles param\'eterkorl\'atok, nem TAL-detekt\'al\'asok, \'es nem d\"ontik el az $\ell = 1$ szektor dinamikai stabilit\'as\'at.
+\end{abstract}
+
+\section{Hat\'ok\"or, meg\H{o}rz\"ott v2 jav\'it\'asok \'es kapcsol\'od\'o rekordok}
+A csomag n\'egy megfigyel\'esi csatorn\'at egyes\'it kilenc sima nukle\'aris \'allapotegyenleten (SLy4, APR, BSk20, BSk21, BSk22, BSk24, BSk25, BSk26, DD2): (1) elszigetelt milliszekundumos pulz\'arok (PSR~B1937+21, PSR~J1744$-$1134) Shao et al.\ (2013) neh\'ezfark\'u likelihoodjaival (B02); (2) kett\H{o}spulz\'arok (PSR~J1738+0333, PSR~J0348+0432, PSR~J0737$-$3039A/B) a Yagi et al.\ (2014) (107), (110), (114), (116) \'es (184) egyenleteivel $c_{13} = 0$ mellett \'es $\kappa_s$ \'erz\'ekenys\'eg-sk\'al\'az\'assal (B04); (3) GW170817 + PSR~J0740+6620 EOS-s\'ulyok az egyenletes $1/9$ s\'ulyoz\'assal \"osszevetve (B04); (4) az MSP-kt\H{o}l szigor\'uan elv\'alasztott Naprendszeri PPN-korl\'atok ($|\alpha_1| < 10^{-4}$ LLR, $|\alpha_2| < 2{,}4\times10^{-7}$ Nap-forg\'astengely, B01).
+
+Kapcsol\'od\'o rekordok a kutat\'asi programban:
+\begin{itemize}\setlength\itemsep{0.1em}
+  \item Fel\"ul\'irt Bayes v2: \href{https://doi.org/10.5281/zenodo.25419554}{10.5281/zenodo.25419554}; Bayes v1: \href{https://doi.org/10.5281/zenodo.25416921}{10.5281/zenodo.25416921};
+  \item A program koncepci\'o-DOI-ja: \href{https://doi.org/10.5281/zenodo.23680546}{10.5281/zenodo.23680546};
+  \item 2D er\H{o}s csatol\'as\'u forg\'o egyens\'ulyok \'es dinamikai stabilit\'as: \href{https://doi.org/10.5281/zenodo.25418033}{10.5281/zenodo.25418033};
+  \item 2D gyors forg\'as (\href{https://doi.org/10.5281/zenodo.25415027}{10.5281/zenodo.25415027}), nukle\'aris EOS robusztuss\'ag v2 (\href{https://doi.org/10.5281/zenodo.25416314}{10.5281/zenodo.25416314}) \'es nemline\'aris metrikavisszacsatol\'as (\href{https://doi.org/10.5281/zenodo.25417076}{10.5281/zenodo.25417076}).
+\end{itemize}
+
+\section{V3-1: EOS-specifikus el\H{o}jeles 2D kevered\'esi felbont\'as}
+A \texttt{tal\_2d\_admix\_642Hz.json} t\'abl\'azatban ($f = 642\,\mathrm{Hz}$, $M = 1{,}4\,M_\odot$, $x = x_{b1}$) a $\hat\alpha_2(a/b)$ \'ert\'eke pozit\'iv $a/b \le 1000$ eset\'en, null\'an halad \'at a $(a/b)^* \approx 1935$--$1976$ kiolt\'asi gy\"okn\'el, majd $a/b \to \infty$ ($k_T, k_S \to 0$) hat\'aresetben a negat\'iv $C_\infty \approx -2{,}1\times10^{-10}$ tiszta-\'eter aszimptot\'ahoz tart. A v2 kiz\'ar\'olag az SLy4 el\H{o}jel n\'elk\"uli $|\hat\alpha_2|$ g\"orb\'ej\'et olvasta be, ez\'ert DD2-n $a/b = 1000$-n\'el $8{,}93\%$-os elt\'er\'est adott, $a/b \ge 3000$-n\'el pedig el\H{o}jelhib\'at ($+200\%$).
+
+A v3 az A-\'agi v\'alaszt $c_{14} = 0$, $x_{\mathrm{rel}} = 1$ mellett k\'et fizikailag k\"ul\"on\'all\'o tagra bontja:
+\begin{equation}
+  \hat\alpha_{2,\mathrm{TAL}}^{(A)}(a/b, M, \mathrm{EOS}, f) = R_{A,\mathrm{sc}}(a/b, M, \mathrm{EOS}, f) + R_{A,\mathrm{ae0}}(a/b, M, \mathrm{EOS}, f),
+\end{equation}
+ahol $R_{A,\mathrm{ae0}} = s_M^{(A)}(M)\, f_r(a/b)\, C_\infty(\mathrm{EOS}, f) < 0$ ($f_r = (a/b)/(1+a/b)$), m\'ig $R_{A,\mathrm{sc}} > 0$ a szigor\'uan pozit\'iv skal\'ar-csatolt $(k_T, k_S)$ csatorna, amely PCHIP-interpol\'aci\'oval k\"ovetett $(\log_{10}(1+a/b), \log_{10} R_{A,\mathrm{sc}})$ t\'erben, $a/b > 10^4$ f\"ol\"ott egzakt $1/(1+a/b)$ aszimptot\'aval. A forg\'asi frekvencia szerinti interpol\'aci\'o $f = 0\,\mathrm{Hz}$ (\texttt{branch\_a\_admix\_nuclear.json}) \'es $f = 642\,\mathrm{Hz}$ (\texttt{tal\_2d\_admix\_642Hz.json}) k\"oz\"ott k\"ul\"on-k\"ul\"on kvadratikus $(f/642\,\mathrm{Hz})^2$ szerint t\"ort\'enik $R_{A,\mathrm{sc}}$-re \'es $C_\infty$-re. A nem horgony hat EOS-ra (APR, BSk20, BSk21, BSk22, BSk25, BSk26) a dimenzi\'otlan alakf\"uggv\'enyek a h\'arom horgony-EOS kompakts\'aga ($C_{1,4} \in \{0{,}15664\text{ (DD2)},\, 0{,}16419\text{ (BSk24)},\, 0{,}17667\text{ (SLy4)}\}$) ment\'en ker\"ulnek \'atvezet\'esre.
+
+\begin{table}[H]
+\centering
+\caption{EOS-onk\'enti v\'alaszpontoss\'agi audit (v2 vs v3) az \"osszes mell\'ekelt 2D ($642\,\mathrm{Hz}$) \'es 1D ($f = 0\,\mathrm{Hz}$) referenciat\'abl\'azattal szemben.}
+\label{tab:acc_hu}
+\small
+\begin{tabular}{lcccc}
+\toprule
+Referencia-ellen\H{o}rz\'es & v2 max.\ rel.\ hiba & v3 max.\ rel.\ hiba & El\H{o}jelek & \'Allapot \\
+\midrule
+DD2, $a/b = 1000$ ($642\,\mathrm{Hz}$, f\H{o} pr\'oba) & $8{,}93\%$ ($2{,}56\times\sigma_{\mathrm{mod}}$) & $1{,}32\times10^{-6}$ ($0{,}00013\%$) & Helyes & Jav\'itva \\
+Mind a 27 horgony 2D pont (SLy4, BSk24, DD2) & $8{,}93\%$ ($+202\%$ el\H{o}jeles) & $1{,}35\times10^{-6}$ & $27/27$ & Jav\'itva \\
+Mind a 14 A-\'agi 1D $f=0$ pont (SLy4, DD2) & --- & $1{,}32\times10^{-6}$ & $14/14$ & Egzakt \\
+Mind a 9 EOS $a/b = 0$-n\'al ($O(\Omega^2)$) & $10^{-15}$ & $1{,}07\times10^{-15}$ & $9/9$ & Egzakt \\
+B \'ag 2. \'utvonal (mind a 9 EOS, $1{,}2$--$2{,}0\,M_\odot$) & $10^{-15}$ & $3{,}30\times10^{-16}$ & Mind & Egzakt \\
+BSk24 kihagy\'asos (LOO) \'atvitel ($R_{A,\mathrm{sc}}$ / $C_\infty$ / ered\H{o}) & --- & $0{,}62\%$ / $1{,}38\%$ / $2{,}79\%$ & $9/9$ & Kalibr\'alt \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{V3-2: Komponensszint\H{u} bizonytalans\'ag \'es kiolt\'asi gy\"ok\"ok}
+Hogy a modellez\'esi bizonytalans\'ag val\'oban el tudja tolni a kiolt\'asi gy\"ok\"ok hely\'et, a v3 a v2-es $(1 + \delta_{\mathrm{mod}})$ szorz\'o helyett k\'et f\"uggetlen Gauss-zavar\'oparam\'etert ($\delta_{\mathrm{sc}}, \delta_{\mathrm{ae}}$, $\pm 4\sigma$-n\'al csonkolva) alkalmaz az \"osszead\'as el\H{o}tt:
+\begin{align}
+  \hat\alpha_2^{(B)} &= (1 + \delta_{\mathrm{sc}})\, R_{B,\mathrm{sc}} + (1 + \delta_{\mathrm{ae}})\, R_{B,\mathrm{ae}} + \alpha_{2,\mathrm{PPN}}(c_{14}, c_2), \\
+  \hat\alpha_2^{(A)} &= x_{\mathrm{rel}}\!\left[(1 + \delta_{\mathrm{sc}})\, R_{A,\mathrm{sc}} + (1 + \delta_{\mathrm{ae}})\, R_{A,\mathrm{ae0}}\right] + (1 + \delta_{\mathrm{ae}})\, R_{B,\mathrm{ae}} + \alpha_{2,\mathrm{PPN}}(c_{14}, c_2).
+\end{align}
+Az empirikus spline-, $O(\Omega^4)$- \'es BSk24 LOO-elt\'er\'esekb\H{o}l kalibr\'alt sz\'or\'asok: $\sigma_{\mathrm{sc},B} = 2{,}19\%$, $\sigma_{\mathrm{ae},B} = 2{,}65\%$, $\sigma_{\mathrm{sc},A} = 1{,}91\%$ \'es $\sigma_{\mathrm{ae},A} = 2{,}53\%$.
+
+\begin{table}[H]
+\centering
+\caption{Kiolt\'asigy\"ok-\'erz\'ekenys\'eg ($N_{\mathrm{MC}} = 2000$ prior-h\'uz\'as): v2 multiplikat\'iv $(1+\delta_{\mathrm{mod}})$ vs v3 komponensszint\H{u} $(\delta_{\mathrm{sc}}, \delta_{\mathrm{ae}})$.}
+\label{tab:roots_hu}
+\small
+\begin{tabular}{lccccc}
+\toprule
+EOS & N\'evleges gy\"ok & $f=0$ gy\"ok & v2 mult.\ max.\ eltol\'as & v3 komp.\ $1\sigma$ eltol\'as & v3 95\%-os s\'av \\
+\midrule
+\multicolumn{6}{l}{\emph{A \'ag kevered\'esi kiolt\'asi gy\"oke $(a/b)^*$ $642\,\mathrm{Hz}$-en ($c_{14}=0, x_{\mathrm{rel}}=1$)}} \\
+SLy4  & $1935{,}2$ & $1994{,}9$ & $0$ ($2{,}3\times10^{-13}$) & $\pm 62{,}7$ ($\pm 3{,}24\%$) & $[1816,\, 2064]$ \\
+BSk24 & $1946{,}6$ & $1966{,}9$ & $0$ ($9{,}1\times10^{-13}$) & $\pm 63{,}0$ ($\pm 3{,}24\%$) & $[1827,\, 2076]$ \\
+DD2   & $1976{,}4$ & $1972{,}6$ & $0$ ($4{,}6\times10^{-13}$) & $\pm 64{,}0$ ($\pm 3{,}24\%$) & $[1855,\, 2108]$ \\
+APR   & $1929{,}6$ & $2006{,}6$ & $0$ ($1{,}8\times10^{-12}$) & $\pm 62{,}5$ ($\pm 3{,}24\%$) & $[1811,\, 2058]$ \\
+\midrule
+\multicolumn{6}{l}{\emph{B \'ag \'altal\'anos $c_2$ ($c_2=10^{-4}$) kiolt\'asi gy\"oke $c_{14}^*$ $f=0$, $x_{\mathrm{rel}}=1$ mellett}} \\
+SLy4  & $2{,}496\times10^{-7}$ & --- & $0$ ($0{,}0$) & $\pm 1{,}07\times10^{-8}$ ($\pm 4{,}28\%$) & $[2{,}29,\, 2{,}71]\times10^{-7}$ \\
+BSk24 & $2{,}213\times10^{-7}$ & --- & $0$ ($0{,}0$) & $\pm 9{,}45\times10^{-9}$ ($\pm 4{,}27\%$) & $[2{,}03,\, 2{,}40]\times10^{-7}$ \\
+DD2   & $2{,}702\times10^{-7}$ & --- & $0$ ($0{,}0$) & $\pm 1{,}15\times10^{-8}$ ($\pm 4{,}27\%$) & $[2{,}48,\, 2{,}93]\times10^{-7}$ \\
+APR   & $2{,}563\times10^{-7}$ & --- & $0$ ($0{,}0$) & $\pm 1{,}10\times10^{-8}$ ($\pm 4{,}29\%$) & $[2{,}35,\, 2{,}78]\times10^{-7}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\textwidth]{../figures/fig1_v3_accuracy_and_root_shift.png}
+\caption{A v3 f\H{o} ellen\H{o}rz\'esei: (a) EOS-onk\'enti 2D relat\'iv hiba (v2 DD2 $8{,}93\%$ vs v3 $\le 0{,}00013\%$) \'es BSk24 LOO \'atvitel; (b) el\H{o}jeles A-\'agi v\'alasz DD2-n $642\,\mathrm{Hz}$-en a helyre\'all\'itott $(a/b)^* = 1976{,}4$ gy\"okkel \'es $\pm 2\sigma$ s\'avval; (c)--(d) A- \'es B-\'agi kiolt\'asigy\"ok-eloszl\'asok v3 komponensszint\H{u} $(\delta_{\mathrm{sc}}, \delta_{\mathrm{ae}})$ vs v2 multiplikat\'iv nulla eltol\'as mellett.}
+\label{fig:fig1_hu}
+\end{figure}
+
+\section{Poszterior korl\'atok, abl\'aci\'ok \'es Bayes-faktorok (v1 $\to$ v2 $\to$ v3)}
+A \ref{tab:v123_hu}.~t\'abl\'azat foglalja \"ossze a f\H{o} poszterior kvantilisek \'es a k\"oz\"os adathalmaz\'u Bayes-faktorok alakul\'as\'at v1-t\H{o}l v3-ig. A B \'agon hangolt $c_2$ mellett a 95\%-os fels\H{o} korl\'atok kism\'ert\'ekben tol\'odnak el ($+0{,}032\,\mathrm{dex}$ $\log_{10} c_{14}$-ben \'es $+0{,}011\,\mathrm{dex}$ $\log_{10} x_{\mathrm{rel}}$-ben). Az \'altal\'anos $c_2 = 10^{-4}$ szeleten --- ahol a $c_{14}^*$ kiolt\'asi v\"olgy akt\'iv --- a komponensszint\H{u} $(\delta_{\mathrm{sc}}, \delta_{\mathrm{ae}})$ kezel\'es $+0{,}058\,\mathrm{dex}$-szel laz\'itja a $\log_{10} c_{14}$ 95\%-os korl\'atj\'at a v2-h\"oz k\'epest ($+0{,}036\,\mathrm{dex}$ a v3-v\'alaszra futtatott multiplikat\'iv abl\'aci\'ohoz k\'epest). Az A \'agon $x_{\mathrm{TAL}} = x_{b1}$ mellett a $\log_{10}(a/b)$ 5\%-os als\'o korl\'atja $2{,}150$-r\H{o}l ($a/b > 141$) $2{,}136$-ra ($a/b > 137$) v\'altozik. A glob\'alis k\"oz\"os adathalmaz\'u Bayes-faktorok $0{,}006$-on bel\"ul stabilak, a k\"ozvetlen komponensszint\H{u} vs multiplikat\'iv abl\'aci\'o Bayes-faktora pedig $\ln B = 0{,}0000 \pm 0{,}0006$ ($B = 1{,}000$).
+
+\begin{table}[H]
+\centering
+\caption{Sz\'amszer\H{u} \"osszehasonl\'it\'as v1 (\texttt{25416921}), v2 (\texttt{25419554}) \'es v3 (jelen munka) k\"oz\"ott, a k\"ozvetlen v3 abl\'aci\'oval.}
+\label{tab:v123_hu}
+\small
+\begin{tabular}{lcccc}
+\toprule
+Mennyis\'eg & v1 & v2 & v3 (jelen munka) & $\Delta(\text{v3} - \text{v2})$ \\
+\midrule
+B \'ag hangolt $\log_{10} c_{14}$ (95\% fels\H{o}) & $-7{,}9024$ & $-7{,}7244$ & $-7{,}6922$ ($<2{,}03\times10^{-8}$) & $+0{,}0323$ \\
+B \'ag hangolt $\log_{10} x_{\mathrm{rel}}$ (95\% fels\H{o}) & $-1{,}2424$ & $-1{,}8041$ & $-1{,}7934$ ($<1{,}61\times10^{-2}$) & $+0{,}0107$ \\
+B \'ag \'altal\'anos $c_2$ $\log_{10} c_{14}$ (95\% fels\H{o}) & $-8{,}7167$ & $-8{,}3968$ & $-8{,}3385$ ($<4{,}59\times10^{-9}$) & $+0{,}0583$ \\
+B \'ag \'altal\'anos $c_2$ $\log_{10} x_{\mathrm{rel}}$ (95\% fels\H{o}) & $-1{,}3640$ & $-1{,}7550$ & $-1{,}7062$ ($<1{,}97\times10^{-2}$) & $+0{,}0488$ \\
+A \'ag ($x_{b1}$) $\log_{10}(a/b)$ (5\% als\'o) & $+1{,}7550$ & $+2{,}1499$ & $+2{,}1364$ ($>137$) & $-0{,}0135$ \\
+A \'ag ($x_{b1}$) $\log_{10}(a/b)$ (medi\'an) & $+2{,}8495$ & $+3{,}1867$ & $+3{,}1789$ ($1510$) & $-0{,}0079$ \\
+\midrule
+$\ln B_{\mathrm{per/univ}}$ (B \'ag, k\"oz\"os adat) & $+0{,}6193$ & $-0{,}0226$ & $-0{,}0228 \pm 0{,}0003$ & $-0{,}0001$ \\
+$\ln B_{\mathrm{per/univ}}$ (A \'ag, k\"oz\"os adat) & $+0{,}2230$ & $-0{,}0115$ & $-0{,}0123 \pm 0{,}00004$ & $-0{,}0008$ \\
+$\ln B_{\mathrm{tuned/generic}}$ (B \'ag, csak Naprendszer) & $+0{,}2727$ & $+0{,}2169$ & $+0{,}2159 \pm 0{,}0003$ & $-0{,}0010$ \\
+$\ln B_{\mathrm{A/B}}$ (objektumonk\'enti, k\"oz\"os adat) & $+0{,}3783$ & $+0{,}4521$ & $+0{,}4466 \pm 0{,}0003$ & $-0{,}0055$ \\
+$\ln B_{\mathrm{komp/mult}}$ (A \'ag $x_{b1}$ abl\'aci\'o) & --- & --- & $-0{,}00002 \pm 0{,}00057$ & --- \\
+$\ln B_{\mathrm{komp/mult}}$ (B \'ag \'alt.\ $c_2$ abl\'aci\'o) & --- & --- & $-0{,}00004 \pm 0{,}00037$ & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\textwidth]{../figures/fig2_branch_b_posteriors_v3.png}
+\caption{B-\'agi egy\"uttes poszteriorok (v3): (a) 68\%-os \'es 95\%-os kont\'urok $(\log_{10} c_{14}, \log_{10} x_{\mathrm{rel}})$ s\'ikon hangolt \'es \'altal\'anos $c_2$ mellett; (b) csatorn\'ank\'enti felbont\'as $\log_{10} c_{14}$-ben; (c) marginaliz\'alt $\log_{10}(x_{\mathrm{TAL}}/x_{b1})$ Shao neh\'ezfark\'u vs Gauss-audit.}
+\label{fig:fig2_hu}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\textwidth]{../figures/fig3_branch_a_admixture_v3.png}
+\caption{A-\'agi kevered\'esi poszteriorok (v3): (a) egy\"uttes $(\log_{10}(a/b), \log_{10} x_{\mathrm{rel}})$ poszterior a fizikai el\H{o}jelv\'alt\'asi gy\"ok jel\"ol\'es\'evel; (b) 1D $\log_{10}(a/b)$ poszterior $x_{\mathrm{TAL}} = x_{b1}$ mellett: v3 komponensszint\H{u}, v2-multiplikat\'iv abl\'aci\'o \'es univerz\'alis $\hat\alpha_2$.}
+\label{fig:fig3_hu}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.94\textwidth]{../figures/fig4_bayes_factors_v1_v2_v3.png}
+\caption{K\"oz\"os adathalmaz\'u $\ln B$ Bayes-faktorok v1, v2 \'es v3 k\"oz\"ott, bele\'ertve a k\"ozvetlen komponensszint\H{u} vs multiplikat\'iv abl\'aci\'okat ($\ln B = 0{,}0000 \pm 0{,}0006$).}
+\label{fig:fig4_hu}
+\end{figure}
+
+\section{F\"uggetlen ellen\H{o}rz\'es, reproduk\'alhat\'os\'ag \'es \'ertelmez\'esi korl\'atok}
+Mind a 17 n\'egyl\'ancos MCMC-futtat\'as megfelel a $\max\hat R \le 1{,}0045$ \'es $\min\mathrm{ESS} \ge 2257$ felt\'etelnek. A f\"uggetlen determinisztikus 3D Gauss--Legendre kvadrat\'ura 16 kvantilist igazol a B \'es A \'agon $\le 0{,}066\,\mathrm{dex}$ pontoss\'aggal ($\le 0{,}021\,\mathrm{dex}$ a 95\%/5\%-os korl\'atokon). A Sobol QMC evidenci\'ak ($N = 131\,072$) felez\'esi hib\'aja $|\Delta\ln Z| \le 4{,}5\times10^{-4}$. Az \"on\'all\'o \texttt{code/run\_all.py --verify-only} ellen\H{o}rz\H{o} szkript $142/142$ \'el\H{o} sz\'amszer\H{u} pr\'ob\'at sikeresen igazol tiszta kicsomagol\'asb\'ol, k\"uls\H{o} \'utvonalak n\'elk\"ul.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\textwidth]{../figures/fig5_convergence_and_quadrature_v3.png}
+\caption{Ellen\H{o}rz\'esi diagnosztika: (a) $\hat R - 1$ mind a 17 n\'egyl\'ancos MCMC-futtat\'asra ($\min\mathrm{ESS} = 2257$); (b) f\"uggetlen determinisztikus Gauss--Legendre kvadrat\'ura elt\'er\'esei 16 kvantilisen.}
+\label{fig:fig5_hu}
+\end{figure}
+
+\paragraph{\'Ertelmez\'esi korl\'atok.} Minden poszterior korl\'at felt\'eteles a gyenge csatol\'as\'u pr\'obat\'er-v\'alaszt\'abl\'azatokra, a Yagi et al.\ (2014) k\"ot\'esi-energia k\"ozel\'it\'esre, a $c_{13} = 0$ szeletre \'es a megadott priorokra. E csomag egyetlen eleme sem jelent TAL-detekt\'al\'ast, \'es nem d\"onti el az $\ell = 1$ szektor dinamikai stabilit\'as\'at (amelyet k\"ul\"on vizsg\'altunk: \href{https://doi.org/10.5281/zenodo.25418033}{10.5281/zenodo.25418033}).
+
+\vspace{0.8em}
+\noindent\fbox{\parbox{0.97\textwidth}{\centering\small\textbf{\licenseline}}}
+\end{document}

@@ -1,0 +1,62 @@
+{
+  "v1": {
+    "branch_b_per_tuned_log10_c14_q95": -7.902403240304253,
+    "branch_b_per_tuned_log10_xrel_q95": -1.242433790337841,
+    "branch_b_generic_c2_log10_c14_q95": -8.716691651536069,
+    "branch_b_generic_c2_log10_xrel_q95": -1.3640375066887507,
+    "branch_a_xb1_per_log10_ab_q05": 1.7550120081136906,
+    "branch_a_xb1_per_log10_ab_med": 2.8495046023731305,
+    "branch_b_lnB_per_over_univ": 0.6192863700422138,
+    "branch_a_lnB_per_over_univ": 0.22304843578587152,
+    "branch_b_lnB_tuned_over_generic_c2": 0.2727339985336079,
+    "branch_a_over_branch_b_lnB": 0.3782582189167272
+  },
+  "v2": {
+    "branch_b_per_tuned_log10_c14_q95": -7.72444081498396,
+    "branch_b_per_tuned_log10_xrel_q95": -1.8041284019047041,
+    "branch_b_generic_c2_log10_c14_q95": -8.396777306563727,
+    "branch_b_generic_c2_log10_xrel_q95": -1.7550439051476978,
+    "branch_a_xb1_per_log10_ab_q05": 2.1499309500275956,
+    "branch_a_xb1_per_log10_ab_med": 3.1867420070700474,
+    "branch_b_lnB_per_over_univ": -0.02261925512326446,
+    "branch_a_lnB_per_over_univ": -0.011509460689342887,
+    "branch_b_lnB_tuned_over_generic_c2": 0.21685779090202484,
+    "branch_a_over_branch_b_lnB": 0.4520643580263721
+  },
+  "v3": {
+    "branch_b_per_tuned_log10_c14_q95": -7.692190040533666,
+    "branch_b_per_tuned_log10_xrel_q95": -1.79342383261928,
+    "branch_b_generic_c2_log10_c14_q95": -8.338464160026678,
+    "branch_b_generic_c2_log10_xrel_q95": -1.7062448677856148,
+    "branch_a_xb1_per_log10_ab_q05": 2.1364293176514884,
+    "branch_a_xb1_per_log10_ab_med": 3.1788763304052123,
+    "branch_b_lnB_per_over_univ": -0.022758260056917834,
+    "branch_a_lnB_per_over_univ": -0.012317139953569978,
+    "branch_b_lnB_tuned_over_generic_c2": 0.2158917736551107,
+    "branch_a_over_branch_b_lnB": 0.44658831859509807
+  },
+  "v3_nuisance_ablation": {
+    "branch_a_xb1_component_wise_v3": {
+      "log10_ab_q05": 2.1364293176514884,
+      "log10_ab_median": 3.1788763304052123,
+      "log10_ab_q95": 3.9141789307624464,
+      "lnZ": -7.623946248684324
+    },
+    "branch_a_xb1_multiplicative_v2_ablation": {
+      "log10_ab_q05": 2.149439769200546,
+      "log10_ab_median": 3.1774418574568934,
+      "log10_ab_q95": 3.9207616756016987,
+      "lnZ": -7.623922421145119
+    },
+    "branch_b_generic_c2_component_wise_v3": {
+      "log10_c14_q95": -8.338464160026678,
+      "log10_xrel_q95": -1.7062448677856148,
+      "lnZ": -7.633290275467997
+    },
+    "branch_b_generic_c2_multiplicative_v2_ablation": {
+      "log10_c14_q95": -8.374044333944177,
+      "log10_xrel_q95": -1.7148415363223681,
+      "lnZ": -7.633249359188053
+    }
+  }
+}

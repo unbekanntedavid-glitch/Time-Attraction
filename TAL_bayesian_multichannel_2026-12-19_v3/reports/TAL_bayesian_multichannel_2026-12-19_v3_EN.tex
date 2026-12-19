@@ -1,0 +1,187 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{fancyhdr}
+\usepackage[margin=2.0cm,bottom=2.4cm,footskip=1.0cm]{geometry}
+\newcommand{\licenseline}{\copyright\ 2026 David Szabolcsi (ORCID: 0009-0005-6300-074X) $\cdot$ License: CC BY-NC 4.0 International --- Commercial use only with the author's permission.}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[C]{\resizebox{\textwidth}{!}{\licenseline}}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\resizebox{\textwidth}{!}{\licenseline}}\fancyhead[R]{\small\thepage}\renewcommand{\headrulewidth}{0pt}\renewcommand{\footrulewidth}{0.4pt}}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{float}
+\sloppy
+\emergencystretch=6em
+\hypersetup{colorlinks=true, linkcolor=blue!60!black, urlcolor=blue!60!black, pdftitle={Joint Bayesian Multi-Channel Inference for TAL-Einstein-Aether Neutron-Star Observables, v3}, pdfauthor={David Szabolcsi}}
+\title{\textbf{Joint Bayesian Multi-Channel Inference for Time Attraction Law (TAL)--Einstein--Aether Neutron-Star Observables Across Nuclear Equations of State}\\[0.3em]
+\large Version 3: EOS-Specific Signed 2D Response and Component-Level Nuisance Propagation}
+\author{David Szabolcsi (ORCID: 0009-0005-6300-074X)}
+\date{December 19, 2026}
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+\begin{center}
+\fbox{\parbox{0.92\textwidth}{\centering\large\textbf{\licenseline}}}
+\end{center}
+
+\begin{abstract}
+This version~3 revises the joint Bayesian multi-channel inference of the Time Attraction Law (TAL)--Einstein--aether neutron-star parameter space previously published as version~2 (DOI: \href{https://doi.org/10.5281/zenodo.25419554}{10.5281/zenodo.25419554}; version~1: \href{https://doi.org/10.5281/zenodo.25416921}{10.5281/zenodo.25416921}) while preserving all four v2 peer-review corrections (B01--B04). Two structural defects identified in v2 are resolved:
+
+\textbf{V3-1 (Per-EOS signed 2D admixture response):} In v2, the Branch~A admixture interpolator read only the unsigned $|\hat\alpha_2|$ curve of SLy4 and applied it to all nine equations of state. On DD2 at $a/b = 1000$ ($642\,\mathrm{Hz}$), this produced an $8.93\%$ discrepancy against the bundled 2D reference table ($2.56\times$ larger than v2's quoted Branch~A modelling tolerance of $3.48\%$) and erased the physical sign change of $\hat\alpha_2(a/b)$ through zero at $(a/b)^* \approx 1935$--$1976$. Version~3 builds an EOS-specific, signed two-component decomposition $\hat\alpha_{2,\mathrm{TAL}}^{(A)} = R_{A,\mathrm{sc}} + R_{A,\mathrm{ae0}}$ directly from \texttt{tal\_2d\_admix\_642Hz.json} (SLy4, BSk24, DD2 at $642\,\mathrm{Hz}$), \texttt{branch\_a\_admix\_nuclear.json} (SLy4, DD2 at $f = 0\,\mathrm{Hz}$), and \texttt{branch\_a\_o4\_nuclear.json} (all nine smooth nuclear EOSs), with compactness-based transfer across the remaining six EOSs (APR, BSk20, BSk21, BSk22, BSk25, BSk26). The DD2 ($a/b = 1000$) residual drops from $8.93\%$ to $1.32\times10^{-6}$ ($0.00013\%$); all 27 anchor 2D reference points match to $\le 1.35\times10^{-6}$ with $27/27$ signs restored; leave-one-out cross-validation on BSk24 gives $\le 0.62\%$ error on $R_{A,\mathrm{sc}}$, $1.38\%$ on $C_\infty$, and $2.79\%$ maximum net error near the sign crossing.
+
+\textbf{V3-2 (Component-level nuisance parameters shifting cancellation roots):} In v2, the modelling nuisance parameter $\delta_{\mathrm{mod}}$ multiplied the net sum $\hat\alpha_2 \to (1 + \delta_{\mathrm{mod}})\hat\alpha_2$, leaving every cancellation root identically unshifted ($0 \cdot (1 + \delta_{\mathrm{mod}}) = 0$). Version~3 applies independent fractional nuisance parameters $(\delta_{\mathrm{sc}}, \delta_{\mathrm{ae}})$ to the separate competing scalar-coupled and aether-sector contributions before summing. Under prior draws, the Branch~A root $(a/b)^*$ shifts smoothly by $\pm 3.24\%$ ($1\sigma$; $\pm 62.6$--$64.0$) and the Branch~B generic-$c_2$ root $c_{14}^*$ shifts by $\pm 4.28\%$ ($1\sigma$), whereas multiplicative ablation gives identically $0$ shift.
+
+Across 17 four-chain ensemble MCMC runs ($\max\hat R \le 1.0045$, $\min\mathrm{ESS} \ge 2257$), verified by independent deterministic Gauss--Legendre quadrature ($16$ quantiles across Branch~B and Branch~A within $\le 0.066\,\mathrm{dex}$) and Sobol QMC evidence integration ($N = 131{,}072$ per model, $|\Delta\ln Z| \le 4.5\times10^{-4}$), the updated 95\% posterior limits are: Branch~B tuned $c_2$, $\log_{10} c_{14} \le -7.692$ ($c_{14} < 2.03\times10^{-8}$) and $\log_{10}(x_{\mathrm{TAL}}/x_{b1}) \le -1.793$ ($< 1.61\times10^{-2}$); Branch~B generic $c_2 = 10^{-4}$, $\log_{10} c_{14} \le -8.338$ ($+0.058\,\mathrm{dex}$ vs v2) and $\log_{10}(x_{\mathrm{TAL}}/x_{b1}) \le -1.706$ ($+0.049\,\mathrm{dex}$ vs v2); Branch~A at $x_{\mathrm{TAL}} = x_{b1}$, $\log_{10}(a/b) \ge 2.136$ ($a/b > 137$, median $1510$). Common-data Bayes factors remain robust: $\ln B_{\mathrm{per/univ}} = -0.0228 \pm 0.0003$ (Branch~B) and $-0.0123 \pm 0.00004$ (Branch~A). These results are conditional parameter bounds, not a detection of TAL, and do not decide $\ell = 1$ dynamical stability.
+\end{abstract}
+
+\section{Scope, preserved v2 corrections, and related records}
+This package combines four observational channels across nine smooth nuclear equations of state (SLy4, APR, BSk20, BSk21, BSk22, BSk24, BSk25, BSk26, DD2): (1) solitary millisecond-pulsar (MSP) preferred-frame measurements from PSR~B1937+21 and PSR~J1744$-$1134 using authentic heavy-tailed Shao et al.\ (2013) likelihoods (B02); (2) binary-pulsar orbital-decay tests from PSR~J1738+0333, PSR~J0348+0432, and PSR~J0737$-$3039A/B using Yagi et al.\ (2014) Eqs.~(107), (110), (114), (116), and (184) on $c_{13} = 0$ with sensitivity scaling $\kappa_s$ (B04); (3) GW170817 + PSR~J0740+6620 EOS posterior weights compared against uniform $1/9$ weights (B04); and (4) Solar-System PPN bounds strictly separated from MSPs ($|\alpha_1| < 10^{-4}$ from LLR and $|\alpha_2| < 2.4\times10^{-7}$ from the solar spin axis, B01).
+
+Related records in this research programme:
+\begin{itemize}\setlength\itemsep{0.1em}
+  \item Superseded Bayesian v2: \href{https://doi.org/10.5281/zenodo.25419554}{10.5281/zenodo.25419554}; Bayesian v1: \href{https://doi.org/10.5281/zenodo.25416921}{10.5281/zenodo.25416921};
+  \item Concept DOI of the programme: \href{https://doi.org/10.5281/zenodo.23680546}{10.5281/zenodo.23680546};
+  \item 2D strong-coupling rotating equilibria and dynamical stability: \href{https://doi.org/10.5281/zenodo.25418033}{10.5281/zenodo.25418033};
+  \item 2D rapid rotation (\href{https://doi.org/10.5281/zenodo.25415027}{10.5281/zenodo.25415027}), nuclear EOS robustness v2 (\href{https://doi.org/10.5281/zenodo.25416314}{10.5281/zenodo.25416314}), and nonlinear metric backreaction (\href{https://doi.org/10.5281/zenodo.25417076}{10.5281/zenodo.25417076}).
+\end{itemize}
+
+\section{V3-1: EOS-specific signed 2D admixture decomposition}
+In \texttt{tal\_2d\_admix\_642Hz.json} ($f = 642\,\mathrm{Hz}$, $M = 1.4\,M_\odot$, $x = x_{b1}$), $\hat\alpha_2(a/b)$ is positive at $a/b \le 1000$, crosses zero near $(a/b)^* \approx 1935$--$1976$, and approaches a negative pure-aether asymptote $C_\infty \approx -2.1\times10^{-10}$ as $a/b \to \infty$ ($k_T, k_S \to 0$). Version~2 read only SLy4's unsigned $|\hat\alpha_2|$ table and scaled it by the perturbative $O(\Omega^4)$ factor $(1 + k_4 \Omega^2)$, causing an $8.93\%$ error on DD2 at $a/b = 1000$ and a $+200\%$ signed error for $a/b \ge 3000$.
+
+Version~3 decomposes the Branch~A response at $c_{14} = 0$, $x_{\mathrm{rel}} = 1$ into two physically distinct contributions:
+\begin{equation}
+  \hat\alpha_{2,\mathrm{TAL}}^{(A)}(a/b, M, \mathrm{EOS}, f) = R_{A,\mathrm{sc}}(a/b, M, \mathrm{EOS}, f) + R_{A,\mathrm{ae0}}(a/b, M, \mathrm{EOS}, f),
+\end{equation}
+where $R_{A,\mathrm{ae0}} = s_M^{(A)}(M)\, f_r(a/b)\, C_\infty(\mathrm{EOS}, f) < 0$ with $f_r(a/b) = (a/b)/(1+a/b)$, and $R_{A,\mathrm{sc}} > 0$ is the strictly positive scalar-coupled $(k_T, k_S)$ channel interpolated in $(\log_{10}(1+a/b), \log_{10} R_{A,\mathrm{sc}})$ via PCHIP with exact $1/(1+a/b)$ asymptotic decay for $a/b > 10^4$. Finite-spin interpolation between exact $f = 0\,\mathrm{Hz}$ (\texttt{branch\_a\_admix\_nuclear.json}) and $f = 642\,\mathrm{Hz}$ (\texttt{tal\_2d\_admix\_642Hz.json}) is quadratic in $f / 642\,\mathrm{Hz}$ separately for $R_{A,\mathrm{sc}}$ and $C_\infty$. For the six non-anchor EOSs (APR, BSk20, BSk21, BSk22, BSk25, BSk26), dimensionless shapes $R_{A,\mathrm{sc}}/R_{A,\mathrm{sc}}(0)$, $C_\infty/R_{A,\mathrm{sc}}(0)$, and spin ratios are transferred across the ordered anchor compactnesses $C_{1.4} \in \{0.15664\text{ (DD2)},\, 0.16419\text{ (BSk24)},\, 0.17667\text{ (SLy4)}\}$.
+
+\begin{table}[H]
+\centering
+\caption{Per-EOS response accuracy audit (v2 vs v3) against all bundled 2D ($642\,\mathrm{Hz}$) and 1D ($f = 0\,\mathrm{Hz}$) reference tables.}
+\label{tab:acc}
+\small
+\begin{tabular}{lcccc}
+\toprule
+Reference check & v2 max rel.\ err. & v3 max rel.\ err. & Signs matched & Status \\
+\midrule
+DD2 at $a/b = 1000$ ($642\,\mathrm{Hz}$, headline) & $8.93\%$ ($2.56\times\sigma_{\mathrm{mod}}$) & $1.32\times10^{-6}$ ($0.00013\%$) & Yes & Fixed \\
+All 27 anchor 2D points (SLy4, BSk24, DD2) & $8.93\%$ ($+202\%$ signed) & $1.35\times10^{-6}$ & $27/27$ & Fixed \\
+All 14 Branch~A 1D $f=0$ points (SLy4, DD2) & --- & $1.32\times10^{-6}$ & $14/14$ & Exact \\
+All 9 EOSs at $a/b = 0$ ($O(\Omega^2)$) & $10^{-15}$ & $1.07\times10^{-15}$ & $9/9$ & Exact \\
+Branch~B Route~2 (all 9 EOSs, $1.2$--$2.0\,M_\odot$) & $10^{-15}$ & $3.30\times10^{-16}$ & All & Exact \\
+BSk24 leave-one-out transfer ($R_{A,\mathrm{sc}}$ / $C_\infty$ / net) & --- & $0.62\%$ / $1.38\%$ / $2.79\%$ & $9/9$ & Calibrated \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{V3-2: Component-level nuisance propagation and cancellation roots}
+To allow cancellation roots to shift under modelling uncertainty, v3 replaces v2's net factor $(1 + \delta_{\mathrm{mod}})$ with two independent Gaussian nuisance parameters $(\delta_{\mathrm{sc}}, \delta_{\mathrm{ae}})$ (truncated at $\pm 4\sigma$) applied to the competing physical terms before summing:
+\begin{align}
+  \hat\alpha_2^{(B)} &= (1 + \delta_{\mathrm{sc}})\, R_{B,\mathrm{sc}} + (1 + \delta_{\mathrm{ae}})\, R_{B,\mathrm{ae}} + \alpha_{2,\mathrm{PPN}}(c_{14}, c_2), \\
+  \hat\alpha_2^{(A)} &= x_{\mathrm{rel}}\!\left[(1 + \delta_{\mathrm{sc}})\, R_{A,\mathrm{sc}} + (1 + \delta_{\mathrm{ae}})\, R_{A,\mathrm{ae0}}\right] + (1 + \delta_{\mathrm{ae}})\, R_{B,\mathrm{ae}} + \alpha_{2,\mathrm{PPN}}(c_{14}, c_2).
+\end{align}
+From the empirical spline, $O(\Omega^4)$, and BSk24 leave-one-out residuals, the calibrated component uncertainties are $\sigma_{\mathrm{sc},B} = 2.19\%$, $\sigma_{\mathrm{ae},B} = 2.65\%$, $\sigma_{\mathrm{sc},A} = 1.91\%$, and $\sigma_{\mathrm{ae},A} = 2.53\%$.
+
+\begin{table}[H]
+\centering
+\caption{Cancellation-root sensitivity ($N_{\mathrm{MC}} = 2000$ prior draws): v2 multiplicative $(1+\delta_{\mathrm{mod}})$ vs v3 component-wise $(\delta_{\mathrm{sc}}, \delta_{\mathrm{ae}})$.}
+\label{tab:roots}
+\small
+\begin{tabular}{lccccc}
+\toprule
+EOS & Nominal root & $f=0$ root & v2 mult.\ max shift & v3 comp.\ $1\sigma$ shift & v3 95\% interval \\
+\midrule
+\multicolumn{6}{l}{\emph{Branch~A admixture cancellation root $(a/b)^*$ at $642\,\mathrm{Hz}$ ($c_{14}=0, x_{\mathrm{rel}}=1$)}} \\
+SLy4  & $1935.2$ & $1994.9$ & $0$ ($2.3\times10^{-13}$) & $\pm 62.7$ ($\pm 3.24\%$) & $[1816,\, 2064]$ \\
+BSk24 & $1946.6$ & $1966.9$ & $0$ ($9.1\times10^{-13}$) & $\pm 63.0$ ($\pm 3.24\%$) & $[1827,\, 2076]$ \\
+DD2   & $1976.4$ & $1972.6$ & $0$ ($4.6\times10^{-13}$) & $\pm 64.0$ ($\pm 3.24\%$) & $[1855,\, 2108]$ \\
+APR   & $1929.6$ & $2006.6$ & $0$ ($1.8\times10^{-12}$) & $\pm 62.5$ ($\pm 3.24\%$) & $[1811,\, 2058]$ \\
+\midrule
+\multicolumn{6}{l}{\emph{Branch~B generic-$c_2$ ($c_2=10^{-4}$) cancellation root $c_{14}^*$ at $f=0$, $x_{\mathrm{rel}}=1$}} \\
+SLy4  & $2.496\times10^{-7}$ & --- & $0$ ($0.0$) & $\pm 1.07\times10^{-8}$ ($\pm 4.28\%$) & $[2.29,\, 2.71]\times10^{-7}$ \\
+BSk24 & $2.213\times10^{-7}$ & --- & $0$ ($0.0$) & $\pm 9.45\times10^{-9}$ ($\pm 4.27\%$) & $[2.03,\, 2.40]\times10^{-7}$ \\
+DD2   & $2.702\times10^{-7}$ & --- & $0$ ($0.0$) & $\pm 1.15\times10^{-8}$ ($\pm 4.27\%$) & $[2.48,\, 2.93]\times10^{-7}$ \\
+APR   & $2.563\times10^{-7}$ & --- & $0$ ($0.0$) & $\pm 1.10\times10^{-8}$ ($\pm 4.29\%$) & $[2.35,\, 2.78]\times10^{-7}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\textwidth]{../figures/fig1_v3_accuracy_and_root_shift.png}
+\caption{Centerpiece v3 audit: (a) per-EOS 2D relative error comparing v2 (DD2 $8.93\%$) against v3 ($\le 0.00013\%$) and BSk24 LOO transfer; (b) signed Branch~A response on DD2 at $642\,\mathrm{Hz}$ showing the restored sign crossing at $(a/b)^* = 1976.4$ and $\pm 2\sigma$ band; (c)--(d) Branch~A and Branch~B cancellation-root distributions under v3 component-wise $(\delta_{\mathrm{sc}}, \delta_{\mathrm{ae}})$ vs v2 multiplicative zero shift.}
+\label{fig:fig1}
+\end{figure}
+
+\section{Posterior parameter bounds, ablations, and Bayes factors (v1 $\to$ v2 $\to$ v3)}
+Table~\ref{tab:v123} compares all headline posterior quantiles and common-data log Bayes factors across v1, v2, and v3. In Branch~B with tuned $c_2$, the 95\% upper limits shift slightly by $+0.032\,\mathrm{dex}$ in $\log_{10} c_{14}$ and $+0.011\,\mathrm{dex}$ in $\log_{10}(x_{\mathrm{TAL}}/x_{b1})$. On the generic $c_2 = 10^{-4}$ slice—where the $c_{14}^*$ cancellation valley is active—replacing multiplicative $\delta_{\mathrm{mod}}$ with component-wise $(\delta_{\mathrm{sc}}, \delta_{\mathrm{ae}})$ relaxes the 95\% upper limit on $\log_{10} c_{14}$ by $+0.058\,\mathrm{dex}$ relative to v2 ($+0.036\,\mathrm{dex}$ relative to the matched v2-multiplicative ablation on the v3 response). In Branch~A at $x_{\mathrm{TAL}} = x_{b1}$, the 5\% lower limit on $\log_{10}(a/b)$ shifts from $2.150$ ($a/b > 141$) to $2.136$ ($a/b > 137$). Global common-data Bayes factors are invariant to within $0.006$ in $\ln B$, and the direct component-wise vs multiplicative nuisance Bayes factor is $\ln B = 0.0000 \pm 0.0006$ ($B = 1.000$).
+
+\begin{table}[H]
+\centering
+\caption{Quantitative comparison across v1 (\texttt{25416921}), v2 (\texttt{25419554}), and v3 (this work), plus direct v3 nuisance ablation.}
+\label{tab:v123}
+\small
+\begin{tabular}{lcccc}
+\toprule
+Quantity & v1 & v2 & v3 (this work) & $\Delta(\text{v3} - \text{v2})$ \\
+\midrule
+Branch~B tuned $\log_{10} c_{14}$ (95\% upper) & $-7.9024$ & $-7.7244$ & $-7.6922$ ($<2.03\times10^{-8}$) & $+0.0323$ \\
+Branch~B tuned $\log_{10} x_{\mathrm{rel}}$ (95\% upper) & $-1.2424$ & $-1.8041$ & $-1.7934$ ($<1.61\times10^{-2}$) & $+0.0107$ \\
+Branch~B generic $c_2$ $\log_{10} c_{14}$ (95\% upper) & $-8.7167$ & $-8.3968$ & $-8.3385$ ($<4.59\times10^{-9}$) & $+0.0583$ \\
+Branch~B generic $c_2$ $\log_{10} x_{\mathrm{rel}}$ (95\% upper) & $-1.3640$ & $-1.7550$ & $-1.7062$ ($<1.97\times10^{-2}$) & $+0.0488$ \\
+Branch~A ($x_{b1}$) $\log_{10}(a/b)$ (5\% lower) & $+1.7550$ & $+2.1499$ & $+2.1364$ ($>137$) & $-0.0135$ \\
+Branch~A ($x_{b1}$) $\log_{10}(a/b)$ (median) & $+2.8495$ & $+3.1867$ & $+3.1789$ ($1510$) & $-0.0079$ \\
+\midrule
+$\ln B_{\mathrm{per/univ}}$ (Branch~B, common data) & $+0.6193$ & $-0.0226$ & $-0.0228 \pm 0.0003$ & $-0.0001$ \\
+$\ln B_{\mathrm{per/univ}}$ (Branch~A, common data) & $+0.2230$ & $-0.0115$ & $-0.0123 \pm 0.00004$ & $-0.0008$ \\
+$\ln B_{\mathrm{tuned/generic}}$ (Branch~B, solar-only) & $+0.2727$ & $+0.2169$ & $+0.2159 \pm 0.0003$ & $-0.0010$ \\
+$\ln B_{\mathrm{A/B}}$ (per-object, common data) & $+0.3783$ & $+0.4521$ & $+0.4466 \pm 0.0003$ & $-0.0055$ \\
+$\ln B_{\mathrm{comp/mult}}$ (Branch~A $x_{b1}$ ablation) & --- & --- & $-0.00002 \pm 0.00057$ & --- \\
+$\ln B_{\mathrm{comp/mult}}$ (Branch~B gen.\ $c_2$ ablation) & --- & --- & $-0.00004 \pm 0.00037$ & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\textwidth]{../figures/fig2_branch_b_posteriors_v3.png}
+\caption{Branch~B joint posteriors (v3): (a) 68\% and 95\% contours in $(\log_{10} c_{14}, \log_{10} x_{\mathrm{rel}})$ for tuned vs generic $c_2$; (b) single-channel decomposition in $\log_{10} c_{14}$; (c) marginalized $\log_{10}(x_{\mathrm{TAL}}/x_{b1})$ comparing Shao heavy-tail vs Gaussian MSP audit.}
+\label{fig:fig2}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\textwidth]{../figures/fig3_branch_a_admixture_v3.png}
+\caption{Branch~A admixture posteriors (v3): (a) joint $(\log_{10}(a/b), \log_{10} x_{\mathrm{rel}})$ posterior with the physical sign-crossing root marked; (b) 1D $\log_{10}(a/b)$ posterior at $x_{\mathrm{TAL}} = x_{b1}$ comparing v3 component-wise $(\delta_{\mathrm{sc}}, \delta_{\mathrm{ae}})$, v2-multiplicative ablation, and universal $\hat\alpha_2$.}
+\label{fig:fig3}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.94\textwidth]{../figures/fig4_bayes_factors_v1_v2_v3.png}
+\caption{Common-data log Bayes factors $\ln B$ across v1, v2, and v3, including the direct v3 component-wise vs multiplicative nuisance ablations ($\ln B = 0.0000 \pm 0.0006$).}
+\label{fig:fig4}
+\end{figure}
+
+\section{Independent verification, reproducibility, and limits of interpretation}
+All 17 four-chain affine-invariant ensemble MCMC runs satisfy $\max\hat R \le 1.0045$ and $\min\mathrm{ESS} \ge 2257$. An independent deterministic 3D Gauss--Legendre quadrature verifies 16 quantiles across Branch~B (per-object tuned, universal tuned, per-object generic $c_2$) and Branch~A ($x_{\mathrm{TAL}} = x_{b1}$) to within $\le 0.066\,\mathrm{dex}$ ($\le 0.021\,\mathrm{dex}$ on all 95\%/5\% bounds). Scrambled Sobol QMC evidence integrations ($N = 131{,}072$ per model) achieve half-split errors $|\Delta\ln Z| \le 4.5\times10^{-4}$. The standalone verification script \texttt{code/run\_all.py --verify-only} passes $142/142$ live numerical checks from a clean extraction with zero external path dependencies.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\textwidth]{../figures/fig5_convergence_and_quadrature_v3.png}
+\caption{Verification diagnostics: (a) split Gelman--Rubin $\hat R - 1$ across all 17 four-chain MCMC runs ($\min\mathrm{ESS} = 2257$); (b) independent deterministic Gauss--Legendre quadrature residuals across 16 quantiles in Branch~B and Branch~A.}
+\label{fig:fig5}
+\end{figure}
+
+\paragraph{Limits of interpretation.} All posterior bounds are conditional on the weak-coupling test-field stellar response tables, the Yagi et al.\ (2014) binding-energy sensitivity approximation, the $c_{13} = 0$ slice, and the stated priors. Nothing in this package constitutes a detection of TAL, and this analysis does not decide the dynamical stability of the $\ell = 1$ sector (addressed separately in \href{https://doi.org/10.5281/zenodo.25418033}{10.5281/zenodo.25418033}).
+
+\vspace{0.8em}
+\noindent\fbox{\parbox{0.97\textwidth}{\centering\small\textbf{\licenseline}}}
+\end{document}

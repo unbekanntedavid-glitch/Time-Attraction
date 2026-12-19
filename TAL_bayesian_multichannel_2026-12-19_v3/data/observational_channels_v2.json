@@ -1,0 +1,145 @@
+{
+  "meta": {
+    "version": "v2",
+    "date": "2026-12-19",
+    "author": "David Szabolcsi (ORCID: 0009-0005-6300-074X)",
+    "license": "CC BY-NC 4.0 International — Commercial use only with the author's permission.",
+    "review_fixes": [
+      "B01: Strict separation of Solar-System PPN bounds from millisecond pulsar bounds (removing |alpha_2| < 2e-9 from Solar-System channel).",
+      "B02: Authentic heavy-tailed per-object MSP likelihoods derived from Shao et al. (2013) Section 4 Eqs. (5)-(15) & Table 1; common-data universal vs per-object Bayes factors.",
+      "B03: Unified physical response model alpha2_hat(c14, c2, a/b, M, EOS, f) including O(Omega^4) k4*Omega^2 finite-spin terms and explicit propagated modeling error budget.",
+      "B04: Exact Yagi et al. (2014) Eqs. (107), (110), (114), (116), (184) binary pulsar formulation with strong-field sensitivity uncertainty propagation and documented GW170817 + J0740 EOS weights vs uniform EOS check."
+    ]
+  },
+  "channel_1_isolated_msps_shao2013": {
+    "reference": "Shao et al. (2013), Class. Quantum Grav. 30, 165019 (arXiv:1307.2552), Section 4, Table 1, Eqs. (5), (8), (10), (12)-(15)",
+    "cmb_dipole_wmap": {
+      "w_ssb_km_s": 369,
+      "w_ssb_sigma_km_s": 0.9,
+      "gal_l_deg": 263.99,
+      "gal_b_deg": 48.26
+    },
+    "v_r_prior_sigma_km_s": 100,
+    "pulsars": [
+      {
+        "name": "PSR B1937+21",
+        "ra_hours": 19.66071147,
+        "dec_deg": 21.58309153,
+        "spin_period_ms": 1.5578065391,
+        "spin_freq_Hz": 641.9282297,
+        "mu_alpha_mas_yr": 0.072,
+        "mu_delta_mas_yr": -0.415,
+        "dist_kpc": 3.6,
+        "alpha_deg": 75,
+        "alpha_sigma_deg": 7,
+        "zeta_deg": 80,
+        "zeta_sigma_deg": 3,
+        "W50_deg": 8.281,
+        "dW50_dt_mdeg_yr": -3.2,
+        "dW50_dt_sigma_mdeg_yr": 3.4,
+        "shao2013_eq13_abs_alpha2hat_95cl": 2.5e-8,
+        "mass_prior_mean_Msun": 1.4,
+        "mass_prior_sigma_Msun": 0.2
+      },
+      {
+        "name": "PSR J1744-1134",
+        "ra_hours": 17.74150089,
+        "dec_deg": -11.58185017,
+        "spin_period_ms": 4.07454594085,
+        "spin_freq_Hz": 245.4261197,
+        "mu_alpha_mas_yr": 18.804,
+        "mu_delta_mas_yr": -9.4,
+        "dist_kpc": 0.4166667,
+        "alpha_deg": 51,
+        "alpha_sigma_deg": 17.5,
+        "zeta_deg": 85,
+        "zeta_sigma_deg": 6,
+        "W50_deg": 12.53,
+        "dW50_dt_mdeg_yr": 1.3,
+        "dW50_dt_sigma_mdeg_yr": 7.2,
+        "shao2013_eq14_abs_alpha2hat_95cl": 1.5e-8,
+        "mass_prior_mean_Msun": 1.4,
+        "mass_prior_sigma_Msun": 0.2
+      }
+    ],
+    "shao2013_eq15_combined_universal_95cl": 1.6e-9
+  },
+  "channel_2_binary_pulsars_dipolar": {
+    "reference": "Yagi et al. (2014), Phys. Rev. D 89, 084067 (arXiv:1311.7144), Eqs. (107), (110), (114), (116), (184)",
+    "strong_field_sensitivity_prior": {
+      "kappa_s_mean": 1,
+      "kappa_s_sigma": 0.2,
+      "kappa_s_bounds": [
+        0.5,
+        1.5
+      ],
+      "rationale": "Propagates O(C) strong-field NS sensitivity deviation from the weak-field expansion Eq. (184) s_AE^wf = (alpha_1 - 2/3 alpha_2)(Omega/M_obs) across compactness C in [0.14, 0.22]."
+    },
+    "systems": [
+      {
+        "name": "PSR J1738+0333",
+        "type": "NS-WD",
+        "reference": "Freire et al. (2012), MNRAS 423, 3328",
+        "M_p_Msun": 1.46,
+        "M_c_Msun": 0.181,
+        "P_b_days": 0.3547907398724,
+        "eccentricity": 3.4e-7,
+        "ratio_int_over_GR": 0.93,
+        "ratio_sigma": 0.13
+      },
+      {
+        "name": "PSR J0348+0432",
+        "type": "NS-WD",
+        "reference": "Antoniadis et al. (2013), Science 340, 1233232",
+        "M_p_Msun": 2.01,
+        "M_c_Msun": 0.172,
+        "P_b_days": 0.102424062722,
+        "eccentricity": 0.00000236,
+        "ratio_int_over_GR": 1.05,
+        "ratio_sigma": 0.18
+      },
+      {
+        "name": "PSR J0737-3039A/B",
+        "type": "NS-NS",
+        "reference": "Kramer et al. (2021), Phys. Rev. X 11, 041050",
+        "M_A_Msun": 1.338185,
+        "M_B_Msun": 1.248868,
+        "P_b_days": 0.1022515592973,
+        "eccentricity": 0.087777023,
+        "ratio_int_over_GR": 0.999963,
+        "ratio_sigma": 0.000063
+      }
+    ]
+  },
+  "channel_3_nuclear_eos_gw170817_j0740": {
+    "gw170817_lambda14": {
+      "reference": "Abbott et al. (2018), PRL 121, 161101 (arXiv:1805.11581)",
+      "median": 190,
+      "plus_90ci": 390,
+      "minus_90ci": 120,
+      "lower_90ci": 70,
+      "upper_90ci": 580
+    },
+    "psr_j0740_6620_mass": {
+      "reference": "Fonseca et al. (2021), ApJL 915, L12 (arXiv:2104.00880)",
+      "mass_Msun": 2.08,
+      "sigma_Msun": 0.07
+    }
+  },
+  "channel_4_solar_system_ppn_and_gw_speed": {
+    "description": "STRICTLY Solar-System weak-field PPN bounds and GW170817/GRB 170817A tensor speed bound. Millisecond-pulsar bounds (e.g. |alpha_2| < 2e-9 in Will 2014 Table 4, |alpha_1| < 7e-5 from J1738+0333) are EXCLUDED here to prevent double-counting (B01).",
+    "gw170817_grb170817a": {
+      "reference": "Abbott et al. (2017), ApJL 848, L13",
+      "cT_minus_1_lower": -3e-15,
+      "cT_minus_1_upper": 7e-16,
+      "implication_c13": "|c_13| = |c_1 + c_3| <= 1e-15 => c_13 = 0 slice"
+    },
+    "solar_system_ppn_only": {
+      "reference": "Will (2014), Living Rev. Relativ. 17, 4, Table 4 (LLR alpha_1); Nordtvedt (1987), ApJ 320, 871 & Shao et al. (2013) Eq. (2) (solar spin-axis alpha_2)",
+      "abs_alpha1_llr_95cl": 0.0001,
+      "abs_alpha2_solar_spin_95cl": 2.4e-7,
+      "abs_alpha2_solar_spin_conservative_95cl": 4e-7,
+      "v1_legacy_double_counted_alpha2_msp_95cl": 2e-9
+    }
+  }
+}
