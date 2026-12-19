@@ -1,0 +1,147 @@
+\documentclass[10.5pt,a4paper]{article}
+\usepackage[margin=1.9cm,bottom=2.3cm,top=2.0cm]{geometry}
+\usepackage{fontspec}
+\setmainfont{DejaVu Serif}
+\setsansfont{DejaVu Sans}
+\setmonofont{DejaVu Sans Mono}
+\usepackage[hungarian]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+
+\definecolor{navy}{RGB}{24,58,98}
+\definecolor{slate}{RGB}{65,78,94}
+\definecolor{boxbg}{RGB}{244,247,251}
+\definecolor{warnbg}{RGB}{253,246,238}
+\definecolor{warnframe}{RGB}{190,105,30}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{slate}\textsf{TAL erőstérbeli spontán skalárizáció és pontos $O(V)$ mozgó csillagos Einstein--Éter vizsgálat}}
+\fancyhead[R]{\footnotesize\color{slate}\textsf{2026. 12. 19.}}
+\fancyfoot[C]{\scriptsize\color{slate}\textsf{\copyright\ 2026 Szabolcsi Dávid (ORCID: 0009-0005-6300-074X) \textperiodcentered\ Licenc: CC BY-NC 4.0 International --- Kereskedelmi hasznosítás kizárólag a szerző engedélyével. \quad|\quad \thepage/\pageref{LastPage}. oldal}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+\begin{document}
+\thispagestyle{fancy}
+
+\begin{center}
+{\LARGE\bfseries\color{navy}\textsf{Erőstérbeli spontán skalárizáció és pontos $O(V)$ mozgó csillagos Einstein--Éter vektor-érzékenységek az Idővonzás Törvényében (TAL)}}\\[0.5em]
+{\large\textsf{Szabolcsi Dávid} \quad{\normalsize\color{slate}(ORCID: 0009-0005-6300-074X)}}\\
+{\small\color{slate}\textsf{2026. december 19. \quad$\cdot$\quad Független numerikus relativitáselméleti vizsgálat (4 magfizikai EOS: SLy4, BSk24, DD2, APR)}}
+\end{center}
+
+\begin{tcolorbox}[colback=boxbg,colframe=navy,boxrule=0.8pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt]
+\centering\small\bfseries
+\copyright\ 2026 Szabolcsi Dávid (ORCID: 0009-0005-6300-074X) \textperiodcentered\ Licenc: CC BY-NC 4.0 International --- Kereskedelmi hasznosítás kizárólag a szerző engedélyével.
+\end{tcolorbox}
+
+\begin{abstract}
+\noindent Ebben a munkában az Idővonzás Törvénye (TAL) és az Einstein--Éter elmélet erőstérbeli neutroncsillag-szektorának két nyitott hitelességi határát zárjuk be négy hideg magfizikai állapotegyenleten (SLy4, BSk24, DD2, APR): (i) a nemlineáris, másodfokú konformális csatolású ($A(\phi)=\exp(\alpha_0\phi+\tfrac{1}{2}\beta_0\phi^2)$) spontán skalárizációt fénysebességű tenzorhullámú Einstein--Éter háttérben ($c_{13}=0$, $\alpha_2=0$), valamint (ii) a pontos $O(V)$ mozgó csillagos Einstein--Éter vektor-érzékenységi peremérték-feladatot ($\sigma_A$, $\hat{s}_A=\sigma_A/(4c_{14})$), amelyet szimbolikusan vezettünk le a görbült téridejű hatásból és a Bianchi-azonossággal ellenőriztünk ($17/17$ SymPy ellenőrzés). Két fő fizikai eredmény született. Először, az Einstein--Éter csatolás mind a négy EOS-on univerzálisan negatívabb irányba tolja a spontán skalárizációs küszöböt: $\beta_{\rm crit}(0)=-4{,}3464\text{--}-4{,}3471$-ről (tiszta Damour--Esposito-Far\`ese elmélet) $\beta_{\rm crit}(0{,}1)=-4{,}5812\text{--}-4{,}5818$-ra, miközben a kettős pulzárok (PSR J0737-3039A/B, PSR J1738+0333, PSR J0348+0432) $95\%$ CL-en kizárják a $\beta_0 < -4{,}347\text{--}-4{,}566$ tartományt ($\alpha_0=0, c_{14}=0$). Másodszor, a pontos $O(V)$ mozgó csillagos BVP megoldása megmutatja, hogy a valódi $\hat{s}_A$ vektor-érzékenység $39\%\text{--}61\%$-kal \emph{kisebb} a statikus termodinamikai $s_A^{(G)}$ közelítésnél az $1{,}0\text{--}2{,}01\,M_\odot$ tartományban, miközben $C\to 0$-nál monoton módon visszaadja a pontos newtoni PPN viriális határt ($\hat{s}_A \to |\Omega_{\rm wf}|/M$) $n=1{,}0$ és $n=1{,}5$ politrop csillagokon. Ennek eredményeként a pontos $95\%$ CL kettős pulzár korlát (PSR J0737-3039A/B) $c_{14} < 3{,}59\times10^{-6}$ (SLy4), $3{,}82\times10^{-6}$ (APR), $4{,}62\times10^{-6}$ (BSk24) és $5{,}14\times10^{-6}$ (DD2) --- mintegy $6{,}2\times\text{--}8{,}5\times$-szer enyhébb a statikus $s_A^{(G)}$ közelítésnél ($4{,}49\times10^{-7}\text{--}8{,}23\times10^{-7}$), de továbbra is biztosan $10^{-5}$ alatt marad. Minden elsődleges DOP853 ($r_{\rm ext}=160\text{ km}$) eredményt független implicit Radau megoldóval ($r_{\rm ext}=220\text{ km}$) kereszt-ellenőriztünk (maximális relatív eltérés: $5{,}58\times10^{-8}$ a $\beta_{\rm crit}$-nél, $8{,}38\times10^{-9}$ az $M$-nél, $1{,}65\times10^{-6}$ az $\alpha_A$-nál és $3{,}23\times10^{-4}$ a $\sigma_A$-nál).
+\end{abstract}
+
+\section{Hatás, téregyenletek és szimbolikus ellenőrzés}
+Az Einstein-keretes skalár--éter hatást a fénysebességű gravitációs hullámok ($c_{13}=0$, $c_T=1$) és az $\alpha_2=0$ preferált kereti korlát szeletében vizsgáljuk, ahol $c_2 = c_{14}/(1-2c_{14})$, a szabad dimenziótlan csatolás $c_{14}\in[0,0{,}5)$, a vektorhullám-sebesség négyzete pedig $w_1^2 = c_1/c_{14}$ (alapértelmezetten $w_1^2=1$). Az anyag a $\tilde{g}_{\mu\nu}=A^2(\phi)g_{\mu\nu}$ Jordan-metrikához csatolódik a másodfokú konformális faktorral:
+\begin{equation}
+A(\phi)=\exp\!\left(\alpha_0\phi + \frac{1}{2}\beta_0\phi^2\right), \qquad \alpha(\phi)=\frac{d\ln A}{d\phi}=\alpha_0+\beta_0\phi, \qquad \beta(\phi)=\beta_0.
+\end{equation}
+A háttér-, a linearizált nullamódus- és a pontos $O(V)$ mozgó csillagos perturbációs egyenleteket a \texttt{derive\_scalarization\_and\_boosted\_aether.py} szkript szimbolikusan vezeti le és exportálja a \texttt{tal\_boosted\_aether\_kernels.py} modulba. Mind a $17/17$ SymPy ellenőrzés zöld, köztük a görbült téridejű Bianchi-azonosság ($E_{02}\equiv 0$), a $Z_2$-szimmetria $\alpha_0=0$-nál, az $\alpha_1=-4c_{14}$, $\alpha_2=0$ relációk, a centrális reguláris sorfejtések ($p=0$ és $p=2$ módusok), valamint a pontos $O(1/r^2)$ külső illesztés, amely kinyeri a $b_1$ dipólus-együtthatót és a $\sigma_A = \frac{c_{14}}{4(1-c_{14}/2)}(H_{r,0}-H_{r,M})$, $s_A=\sigma_A/(1+\sigma_A)$ és $\hat{s}_A=\sigma_A/(4c_{14})$ érzékenységeket.
+
+\section{Spontán skalárizáció és kettős pulzár kizárási kontúrok}
+Mind a négy EOS-on (SLy4, BSk24, DD2, APR) a linearizált nullamódus-sajátérték BVP-ből határoztuk meg a $\beta_{\rm crit}(c_{14})$ küszöböt, és közvetlen nemlineáris lövéssel ellenőriztük $\beta_{\rm crit}-\Delta\beta$-nál (eltérés $2{,}6\times10^{-5}\text{--}2{,}7\times10^{-5}$ SLy4-nél). A $\beta_{\rm crit}(c_{14})$ univerzálisan eltolódik (1. táblázat, 1. ábra): $c_{14}=0$-nál $-4{,}3464\text{--}-4{,}3471$, $c_{14}=0{,}05$-nél $-4{,}4608\text{--}-4{,}4614$, $c_{14}=0{,}10$-nél pedig $-4{,}5812\text{--}-4{,}5818$.
+
+A PSR J0737-3039A/B ($1{,}338+1{,}249\,M_\odot$), PSR J1738+0333 ($1{,}46+0{,}181\,M_\odot$) és PSR J0348+0432 ($2{,}01+0{,}172\,M_\odot$) keringési perióduscsökkenéséből kiszámítottuk a $95\%$ CL kizárási kontúrokat a $(\beta_0,|\alpha_0|)$ és a $(\beta_0,c_{14})$ síkban (2. ábra). $\alpha_0=0, c_{14}=0$-nál a legerősebb pulzár kizárja a $\beta_0 < -4{,}566$ (SLy4, J1738), $-4{,}521$ (APR, J1738), $-4{,}390$ (BSk24, J0348) és $-4{,}347$ (DD2, J0348) tartományt. A TAL lineáris benchmarknál ($\alpha_0=\sqrt{x_{\rm TAL}}=1{,}934\times10^{-3}$) a PSR J0737-3039A/B a spontán skalárizációs tartományt kizárja, és $\beta_0=-4{,}6$-nál $|\alpha_0| < 1{,}18\times10^{-5}$-ig szűkíti a korlátot (SLy4).
+
+\begin{table}[t]
+\centering\small
+\caption{A $\beta_{\rm crit}(c_{14})$ spontán skalárizációs küszöb és a legerősebb kettős pulzár $95\%$ CL alsó korlátja ($\beta_{\min}(c_{14})$, $\alpha_0=0$) mind a négy EOS-on.}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+EOS & $\beta_{\rm crit}(0)$ & $M_{\rm crit}(0)\ [M_\odot]$ & $\beta_{\rm crit}(0{,}05)$ & $\beta_{\rm crit}(0{,}10)$ & $\beta_{\min}^{95\%}(0)$ & $\beta_{\min}^{95\%}(0{,}05)$ \\
+\midrule
+SLy4  & $-4{,}34674$ & $1{,}718$ & $-4{,}46110$ & $-4{,}58147$ & $-4{,}5658$ (J1738) & $-4{,}6524$ (J1738) \\
+BSk24 & $-4{,}34706$ & $1{,}905$ & $-4{,}46144$ & $-4{,}58184$ & $-4{,}3899$ (J0348) & $-4{,}5431$ (J0348) \\
+DD2   & $-4{,}34686$ & $2{,}021$ & $-4{,}46126$ & $-4{,}58167$ & $-4{,}3470$ (J0348) & $-4{,}4623$ (J0348) \\
+APR   & $-4{,}34636$ & $1{,}710$ & $-4{,}46075$ & $-4{,}58116$ & $-4{,}5206$ (J1738) & $-4{,}6112$ (J1738) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{../figures/fig1_beta_crit_and_scalarization_eos.png}
+\caption{Balra: a $\beta_{\rm crit}(c_{14})$ kritikus küszöb univerzális eltolódása SLy4, BSk24, DD2 és APR EOS-okon. Jobbra: nemlineáris $|\alpha_A(M)|$ skalárizációs ágak SLy4-nél $\beta_0=-4{,}5,-5{,}0,-6{,}0$-ra ($c_{14}=0$ folytonos, $c_{14}=0{,}05$ szaggatott).}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{../figures/fig2_pulsar_scalarization_contours.png}
+\caption{Balra: kettős pulzár $95\%$ CL kizárási görbék a $(\beta_0,|\alpha_0|)$ síkban (SLy4, $c_{14}=0$) a TAL benchmark $\alpha_0=\sqrt{x_{\rm TAL}}=1{,}934\times10^{-3}$ vonalához viszonyítva. Jobbra: a legerősebb pulzár $95\%$ CL $\beta_{\min}(c_{14})$ korlátja $\alpha_0=0$-nál mind a négy EOS-on.}
+\end{figure}
+
+\section{Pontos $O(V)$ mozgó csillagos $\sigma_A$ vektor-érzékenység és $c_{14}$ korlátok}
+Előző statikus vizsgálatunkban az Einstein--Éter érzékenységet a rögzített bariontömeg melletti $s_A^{(G)}=-d\ln M/d\ln G_{\rm eff}$ termodinamikai derivált közelítette, jelezve az $O(V)$ mozgó kereti korrekció nyitott voltát. A pontos $O(V)$ mozgó csillagos BVP megoldása megmutatja, hogy ez a korrekció nem néhány százalékos: $M\in[1{,}0,2{,}01]\,M_\odot$-on a pontos $\hat{s}_A=\sigma_A/(4c_{14})$ vektor-érzékenység $33{,}5\%\text{--}60{,}8\%$-kal \emph{kisebb} az $s_A^{(G)}$-nél ($1{,}40\,M_\odot$-nál $38{,}9\%\text{--}44{,}0\%$; 2. táblázat, 3. ábra).
+
+Ezt a gyenge terű határérték is függetlenül igazolja: $n=1{,}0$ és $n=1{,}5$ politrop csillagokon $\hat{s}_A$ monoton módon tart a pontos newtoni PPN viriális $|\Omega_{\rm wf}|/M = \frac{3}{5-n}C = \frac{3}{3-n}(E_{\rm bind}/M)$ értékhez $C\to 0$-nál ($\hat{s}_A/(|\Omega_{\rm wf}|/M)=0{,}9854$ $C=0{,}0079$-nél $n=1{,}0$-re, illetve $0{,}9881$ $C=0{,}0058$-nál $n=1{,}5$-re; 4b. ábra), majd a növekvő $C$ kompaktsággal az erőstérbeli relativisztikus vektor-csatolás lefelé nyomja. A $w_1^2\in\{1,2,4\}$ vektorhullám-sebesség változtatása csak $2{,}7\%\text{--}4{,}1\%$-kal módosítja $\hat{s}_A$-t $1{,}40\,M_\odot$-nál. A közvetlen BVP-ellenőrzés a megoldott $95\%$ CL korlátnál $\Delta\dot{P}_b/\Delta_{95}=1{,}000001\text{--}1{,}000126$-ot ad mind a 12 EOS--pulzár párra.
+
+\begin{table}[t]
+\centering\small
+\caption{Pontos $O(V)$ mozgó csillagos $\hat{s}_A$, statikus $s_A^{(G)}$ és $E_{\rm bind}/M$ összehasonlítás $1{,}40\,M_\odot$-nál, valamint a PSR J0737-3039A/B $95\%$ CL felső $c_{14}$ korlátai ($w_1^2=1$).}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+EOS & $\hat{s}_A(1{,}4)$ & $s_A^{(G)}(1{,}4)$ & $\Delta_{\hat{s}_A/s_G}$ & $E_{\rm bind}/M(1{,}4)$ & $c_{14}^{95\%}$ (pontos $\sigma_A$) & $c_{14}^{95\%}$ ($s_A^{(G)}$) & $c_{14}^{95\%}$ ($E_{\rm bind}/M$) \\
+\midrule
+SLy4  & $0{,}09654$ & $0{,}16976$ & $-43{,}1\%$ & $0{,}10472$ & $3{,}59\times10^{-6}$ & $4{,}49\times10^{-7}$ & $1{,}14\times10^{-6}$ \\
+BSk24 & $0{,}09020$ & $0{,}15111$ & $-40{,}3\%$ & $0{,}09924$ & $4{,}62\times10^{-6}$ & $6{,}83\times10^{-7}$ & $1{,}45\times10^{-6}$ \\
+DD2   & $0{,}08724$ & $0{,}14286$ & $-38{,}9\%$ & $0{,}09428$ & $5{,}14\times10^{-6}$ & $8{,}23\times10^{-7}$ & $1{,}63\times10^{-6}$ \\
+APR   & $0{,}09850$ & $0{,}17591$ & $-44{,}0\%$ & $0{,}10885$ & $3{,}82\times10^{-6}$ & $4{,}49\times10^{-7}$ & $1{,}04\times10^{-6}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{../figures/fig3_boosted_sigmaA_vs_sG_and_wf.png}
+\caption{Balra: pontos $O(V)$ mozgó csillagos $\hat{s}_A(M)$ (folytonos), statikus $s_A^{(G)}(M)$ (szaggatott) és gyenge terű $E_{\rm bind}/M$ (pontozott) mind a négy EOS-on. Jobbra: a PSR J0737-3039A/B $95\%$ CL felső $c_{14}$ korlátai a három közelítésben.}
+\end{figure}
+
+\section{Kettős megoldós kereszt-ellenőrzés és hitelességi határok}
+Minden megfigyelhető mennyiséget független implicit \texttt{Radau} megoldóval is újraszámoltunk nagyobb külső illesztési sugáron ($r_{\rm ext}=220\text{ km}$ vs.\ elsődleges \texttt{DOP853} $r_{\rm ext}=160\text{ km}$; 4a. ábra):
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt,topsep=2pt]
+\item Kritikus $\beta_{\rm crit}$ küszöb (8 EOS--$c_{14}$ pont): max.\ relatív eltérés $5{,}58\times10^{-8}$.
+\item Nemlineáris skalárizált csillagok (12 EOS--ág): max.\ relatív eltérés $8{,}38\times10^{-9}$ ($M$) és $1{,}65\times10^{-6}$ ($\alpha_A$).
+\item Pontos $O(V)$ mozgó csillagos $\sigma_A$ (8 EOS--$c_{14}$ eset): max.\ relatív eltérés $3{,}23\times10^{-4}$, amelyet a $160\text{ km}$ és $220\text{ km}$ közötti $O(1/r^3)$ külső csonkítás ad ($r_{\rm ext}\in\{120,160,220,280\}\text{ km}$ konvergencia: $3{,}87\times10^{-4}$ a $160$ és $280\text{ km}$ között).
+\end{itemize}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{../figures/fig4_dual_solver_residuals.png}
+\caption{Balra: a független \texttt{Radau} ($r_{\rm ext}=220\text{ km}$) és az elsődleges \texttt{DOP853} ($r_{\rm ext}=160\text{ km}$) megoldók maximális relatív eltérései. Jobbra: a gyenge terű $C\to 0$ PPN viriális határérték ($\hat{s}_A/(|\Omega_{\rm wf}|/M)\to 1$) monoton visszaállása $n=1{,}0$ és $n=1{,}5$ politrop csillagokon.}
+\end{figure}
+
+\begin{tcolorbox}[colback=warnbg,colframe=warnframe,boxrule=0.8pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt]
+\textbf{Kifejezett hitelességi határok:}
+\begin{enumerate}[leftmargin=1.4em,itemsep=1pt,topsep=2pt]
+\item A spontán skalárizáció statikus, gömbszimmetrikus háttéren készült; a forgás-indukált skalárizáció és az összeolvadás közbeni dinamikus deszkalárizáció nincs modellezve.
+\item Az Einstein--Éter paramétertér a $c_{13}=0$ ($c_T=1$) és $\alpha_2=0$ ($c_2=c_{14}/(1-2c_{14})$) szeletre korlátozódik, alapértelmezett $w_1^2=1$-gyel ($w_1^2=2,4$ esetén $\hat{s}_A$ $2{,}7\%\text{--}4{,}1\%$-kal változik).
+\item A pontos $O(V)$ BVP az elsőrendű mozgó kereti vektor-csatolást ragadja meg; az $O(V^2)$ tagok és a vezető $-1\text{PN}$ dipoláris sugárzáson túli pályavisszahatás nem szerepelnek.
+\item Minden $95\%$ CL kizárási korlát feltételes a négy tesztelt hideg barotrop magfizikai EOS-ra (SLy4, BSk24, DD2, APR) és a másodfokú DEF csatolásra ($A(\phi)=\exp(\alpha_0\phi+\tfrac{1}{2}\beta_0\phi^2)$). SLy4-nél $c_{14}\ge 0{,}05$-nél $M_{\max}$ enyhén $2{,}01\,M_\odot$ alá csökken (a táblázatokban külön megjelölve).
+\end{enumerate}
+\end{tcolorbox}
+
+\vspace{0.6em}
+\begin{tcolorbox}[colback=boxbg,colframe=navy,boxrule=0.8pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt]
+\centering\small\bfseries
+\copyright\ 2026 Szabolcsi Dávid (ORCID: 0009-0005-6300-074X) \textperiodcentered\ Licenc: CC BY-NC 4.0 International --- Kereskedelmi hasznosítás kizárólag a szerző engedélyével.\\
+\normalfont\scriptsize Reprodukálható önálló archívum: \texttt{TAL\_scalarization\_boosted\_aether\_2026-12-19\_EN\_HU.zip} (\texttt{SHA256SUMS.txt} és \texttt{verify\_package.py} ellenőrzéssel).
+\end{tcolorbox}
+
+\end{document}
