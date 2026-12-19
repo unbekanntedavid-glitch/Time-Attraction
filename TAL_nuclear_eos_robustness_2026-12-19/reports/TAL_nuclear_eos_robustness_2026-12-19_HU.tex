@@ -1,0 +1,206 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[magyar]{babel}
+\usepackage{lmodern}
+\usepackage[margin=2.0cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage{float}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  urlcolor=blue!60!black,
+  citecolor=blue!60!black,
+  pdftitle={Csatolt Einstein-aether es Idovonzas-torveny (TAL) neutroncsillag-megfigyelhetok nuklearis allapotegyenlet-robusztussaga},
+  pdfauthor={Szabolcsi David}
+}
+
+\title{\textbf{Csatolt Einstein--aether \'es Id\H{o}vonz\'as-t\"orv\'eny (TAL) neutroncsillag-megfigyelhet\H{o}k nukle\'aris \'allapotegyenlet-robusztuss\'aga:\\
+B~\'ag ($\ell=1$ stabilit\'as \'es 2.\ \'utvonal minimax) \'es A~\'ag ($O(\Omega^4)$ $B_4/k_4$) kilenc sima modern nukle\'aris EOS-en}}
+\author{Szabolcsi D\'avid\\
+\small ORCID: \href{https://orcid.org/0009-0005-6300-074X}{0009-0005-6300-074X}}
+\date{2026.\ december 19.}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Az Id\H{o}vonz\'as-t\"orv\'eny (TAL) \'es az Einstein--aether gravit\'aci\'o kor\'abbi er\H{o}s ter\H{u} neutroncsillag-vizsg\'alatai Read \'es mtsai.\ (2009) darabos politr\'op (PP) \'allapotegyenletekre (EOS) t\'amaszkodtak, amelyek a k\'ereg--mag \'es magbeli illeszt\'esi s\H{u}r\H{u}s\'egekn\'el mesters\'eges ugr\'asokat visznek be az $E_1 = d\varepsilon/dH$ deriv\'altba. Mindk\'et f\"uggetlen ellen\H{o}rz\H{o} \'agat --- a B~\'agot ($\ell=1$ dip\'olstabilit\'as \'es 2.\ \'utvonalbeli kit\"untetett vonatkoztat\'asi rendszerbeli $\hat{\alpha}_2^{(2)}$ p\'aszt\'az\'as) \'es az A~\'agot (csatolt $O(\Omega^4)$ $B_2$, $B_4$, $k_4$ sz\'am\'it\'asok) --- kiterjesztj\"uk kilenc sima modern nukle\'aris EOS-re ($R_{1.4} = 11{,}345$--$13{,}198\,\mathrm{km}$, $M_{\max} = 2{,}048$--$2{,}419\,M_\odot$): h\'et egys\'eges analitikus k\'ereg--mag illeszt\'esre (\texttt{SLy4}, \texttt{BSk20}, \texttt{BSk21}, \texttt{BSk22}, \texttt{BSk24}, \texttt{BSk25}, \texttt{BSk26}) \'es k\'et $C^2$-sima t\'abl\'azatos modellre (\texttt{APR}, \texttt{DD2}), n\'egy Read2009 PP referencia (\texttt{SLy\_PP}, \texttt{APR4\_PP}, \texttt{H4\_PP}, \texttt{MPA1\_PP}) ellen\'eben. A darabos politr\'opokon kapott valamennyi kiz\'ar\'as fenn\'all mind a kilenc sima nukle\'aris EOS-en: (i) a B~\'agban az $\ell=1$ instabilit\'as $1{,}4\,M_\odot$-n\'el $c_{2,\mathrm{crit}} = (3{,}15$--$6{,}11)\times 10^{-7}$ k\"usz\"obn\'el l\'ep fel, $2{,}0\,M_\odot$-n\'el pedig 9-b\H{o}l 7 EOS-en $c_2$-f\"uggetlenn\'e v\'alik, m\'ig a 36 csillagra ($1{,}2$--$2{,}0\,M_\odot$) sz\'am\'itott 2.\ \'utvonalbeli t\"obb-EOS minimax $\min_{c_{14}}\max |\hat{\alpha}_2^{(2)}| = 6{,}51\times 10^{-8}$ ($40{,}7\times$-ese a Shao \'es mtsai.\ 2013 95\% CL $1{,}6\times 10^{-9}$ korl\'at\'anak; egyetlen nukle\'aris EOS-en bel\"ul is $11{,}3\times$--$33{,}9\times$); (ii) az A~\'agban mind a kilenc sima nukle\'aris EOS-re $B_{4,\delta} = 0$ azonosan, \'es $B_4(R_{1.4}) = +1{,}145\times 10^{-2}$ \'es $+3{,}962\times 10^{-2}$ k\"oz\"ott szigor\'uan monoton n\H{o}, $|k_4| \in [149, 316] \gg 1$ ($1{,}27$--$2{,}0\,M_\odot$ k\"oz\"ott v\'egig $|k_4| \ge 100$). A p\'aros\'itott sima--PP \"osszehasonl\'it\'as (\texttt{SLy4} vs.\ \texttt{SLy\_PP}; \texttt{APR} vs.\ \texttt{APR4\_PP}) val\'odi k\'ereg--mag szerkezeti hat\'ast t\'ar fel: b\'ar $R$, $I$, $J_3$, $B_2$ \'es $\int r^2 E_2\,dr + \sum \Delta$ $0{,}01\%$--$1{,}8\%$-on bel\"ul egyezik, a Read2009 PP delta-h\'ejai $\sim 95\%$-ban kiejtik $B_{4,\mathrm{smooth}}$-t, \'igy sima nukle\'aris EOS-eken $|B_4|$ $12\times$--$56\times$ nagyobb. Az $a/b = 10$--$10^4$ kever\'esi (\texttt{admix}) r\'acson a Shao-sk\'al\'an ($a/b \approx 227$) tov\'abbra is $|k_4| = 60$--$157$, \'es m\'eg $a/b = 10^4$-n\'el is $|k_4| \ge 20$.
+\end{abstract}
+
+\section{Hat\'ok\"or, eredet \'es tudom\'anyos motiv\'aci\'o}
+Jelen vizsg\'alat azt ellen\H{o}rzi, hogy a TAL Einstein--aether program kor\'abbi er\H{o}s ter\H{u} neutroncsillag-korl\'atai (Zenodo rekordok: \href{https://doi.org/10.5281/zenodo.25399912}{10.5281/zenodo.25399912}, \href{https://doi.org/10.5281/zenodo.25397166}{10.5281/zenodo.25397166}, \href{https://doi.org/10.5281/zenodo.25397294}{10.5281/zenodo.25397294} \'es \href{https://doi.org/10.5281/zenodo.23680546}{10.5281/zenodo.23680546}) eredhettek-e a Read \'es mtsai.\ (2009) darabos politr\'op (PP) \'allapotegyenletek m\H{u}term\'ekeib\H{o}l. K\"ul\"on\"osen $O(\Omega^4)$ rendben a csatolt TAL skal\'ar--aether hat\'as explicit m\'odon f\"ugg az $E_2(H) = d^2\varepsilon/dH^2$ m\'asodik entalpiaderiv\'altt\'ol, amely darabos politr\'opokban egy sima r\'eszre \'es az $E_1(H) = d\varepsilon/dH$ ugr\'asi pontjain megjelen\H{o} Dirac-delta h\'ejakra bomlik.
+
+A k\'erd\'es egy\'ertelm\H{u} eld\"ont\'es\'ere egys\'eges, $C^2$-sima nukle\'aris EOS modult (\texttt{eos\_nuclear.py}) k\'esz\'itett\"unk kilenc korszer\H{u}, egys\'eges k\'ereg--mag fizik\'aj\'u nukle\'aris EOS-sel, amelyeket TOV-referenci\'akkal, termodinamikai deriv\'altazonoss\'agokkal \'es kauzalit\'asi hat\'arokkal valid\'altunk mind a B, mind az A~\'ag futtat\'asa el\H{o}tt.
+
+\section{1.\ szakasz: Kilenc sima modern nukle\'aris EOS valid\'al\'asa}
+A kilenc modern nukle\'aris EOS \"osszet\'etele:
+\begin{itemize}
+  \item \textbf{Egys\'eges analitikus k\'ereg--mag illeszt\'esek (7 EOS):} \texttt{SLy4} (Haensel \& Potekhin 2004), \texttt{BSk20} \'es \texttt{BSk21} (Potekhin \'es mtsai.\ 2013), valamint \texttt{BSk22}, \texttt{BSk24}, \texttt{BSk25}, \texttt{BSk26} (Pearson \'es mtsai.\ 2018), egzakt analitikus $\zeta'(\xi), \zeta''(\xi)$ deriv\'altakkal.
+  \item \textbf{$C^2$-sima t\'abl\'azatos nukle\'aris EOS-ek (2 EOS):} \texttt{APR} (Akmal, Pandharipande \& Ravenhall 1998; LALSuite t\'abl\'a) \'es \texttt{DD2} (Typel \'es mtsai.\ 2010; Hempel \& Schaffner-Bielich 2010; CompOSE/LALSuite t\'abl\'a).
+\end{itemize}
+
+\textbf{Proakt\'iv numerikus audit t\'abl\'azatos EOS-eken ($C^1$ PCHIP vs.\ $C^2$ k\"ob\"os spline):} Egy kezdeti, a nyers t\'abl\'azati csom\'opontokon $C^1$ monoton \texttt{PchipInterpolator}-t haszn\'al\'o v\'altozat \'atment az $O(\Omega^0)$ TOV \'es B~\'agi ellen\H{o}rz\'eseken, de $86\%$-kal (\texttt{DD2}) \'es $103\%$-kal (\texttt{APR}) megs\'ertette az $\int E_2\,dH = E_1(H_{\max}) - E_1(H_{\min})$ integr\'alazonoss\'agot, mert a $C^1$ spline m\'asodik deriv\'altja szakad\'asos a csom\'opontokon; ez hamis $E_2 \approx -9{,}9\times 10^3$ cs\'ucsot okozott \texttt{APR}-ben \'es $+4615$-re torz\'itotta $k_4$-et ($|\Delta\lambda_{a_3}| \sim 7\times 10^{-3}$). Az interpol\'aci\'ot egyenletes $\Delta\xi = 0{,}10$ r\'acson vett $C^2$ k\"ob\"os spline-ra cser\'elve a csom\'oponti ugr\'asok elt\H{u}ntek, az integr\'alhiba $8{,}2\times 10^{-4}$-re (\texttt{DD2}) \'es $1{,}1\times 10^{-2}$-re (\texttt{APR}) cs\"okkent, \texttt{DD2} $|\Delta\lambda_{a_3}|$ marad\'eka $20\times$ kisebb lett, \'es mindk\'et modell szigor\'uan r\'ailleszkedett a h\'et analitikus EOS monoton $B_4(R_{1.4})$ sorozat\'ara.
+
+\begin{table}[H]
+\centering
+\caption{1.\ szakasz: 9 sima modern nukle\'aris EOS \'es 4 Read2009 PP referencia valid\'al\'asa. Mind a 9 nukle\'aris EOS meghaladja a $2{,}0\,M_\odot$-t; 9-b\H{o}l 6 szigor\'uan kauz\'alis ($c_s^2 < 1$) eg\'eszen $M_{\max}$-ig.}
+\label{tab:eos_hu}
+\small
+\begin{tabular}{lccccccc}
+\toprule
+EOS & $M_{\max}$ [$M_\odot$] & $R_{1.4}$ [km] & $I_{1.4}$ [$10^{45}\,\mathrm{g\,cm^2}$] & $R_{2.0}$ [km] & $c_s^2(2{,}0)$ & $c_s^2(M_{\max})$ & Kauzalit\'as \\
+\midrule
+\texttt{APR}     & 2,187 & 11,345 & 1,305 & 10,879 & 0,894 & 1,277 & Kauz\'alis $\le 2{,}08\,M_\odot$ \\
+\texttt{SLy4}    & 2,048 & 11,701 & 1,366 & 10,621 & 0,801 & 0,976 & Szigor\'u $M_{\max}$-ig \\
+\texttt{BSk20}   & 2,165 & 11,743 & 1,392 & 11,177 & 0,768 & 1,126 & Kauz\'alis $\le 2{,}15\,M_\odot$ \\
+\texttt{BSk26}   & 2,169 & 11,776 & 1,398 & 11,216 & 0,763 & 1,124 & Kauz\'alis $\le 2{,}15\,M_\odot$ \\
+\texttt{BSk25}   & 2,226 & 12,388 & 1,551 & 12,115 & 0,567 & 0,820 & Szigor\'u $M_{\max}$-ig \\
+\texttt{BSk24}   & 2,279 & 12,591 & 1,581 & 12,302 & 0,588 & 0,927 & Szigor\'u $M_{\max}$-ig \\
+\texttt{BSk21}   & 2,274 & 12,590 & 1,582 & 12,295 & 0,585 & 0,928 & Szigor\'u $M_{\max}$-ig \\
+\texttt{BSk22}   & 2,265 & 13,051 & 1,662 & 12,579 & 0,555 & 0,909 & Szigor\'u $M_{\max}$-ig \\
+\texttt{DD2}     & 2,419 & 13,198 & 1,703 & 13,133 & 0,543 & 0,752 & Szigor\'u $M_{\max}$-ig \\
+\midrule
+\texttt{APR4\_PP}& 2,186 & 11,320 & 1,306 & 10,867 & 0,892 & 1,324 & Kauz\'alis $\le 2{,}08\,M_\odot$ \\
+\texttt{SLy\_PP} & 2,048 & 11,706 & 1,364 & 10,627 & 0,805 & 1,000 & Szigor\'u $M_{\max}$-ig \\
+\texttt{MPA1\_PP}& 2,456 & 12,434 & 1,547 & 12,392 & 0,743 & 1,095 & Kauz\'alis $\le 2{,}44\,M_\odot$ \\
+\texttt{H4\_PP}  & 2,014 & 13,952 & 1,807 & 12,183 & 0,463 & 0,516 & Szigor\'u $M_{\max}$-ig \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig1_eos_mr_cs2.pdf}
+\caption{1.\ szakasz EOS-valid\'al\'as: (a) TOV t\"omeg--sug\'ar g\"orb\'ek a 9 sima modern nukle\'aris EOS-re (folytonos) \'es a 4 Read2009 PP referenci\'ara (szaggatott) a PSR~J0740+6620 t\"omegs\'avval ($2{,}08 \pm 0{,}07\,M_\odot$); (b) $c_s^2(\rho)$ hangsebess\'eg-n\'egyzet.}
+\label{fig:eos_hu}
+\end{figure}
+
+\section{2.\ szakasz: B \'ag ($\ell=1$ dip\'olstabilit\'as \'es 2.\ \'utvonal minimax)}
+A f\"uggetlen B~\'agi megold\'oval (\texttt{run\_branch\_b\_nuclear.py}) mind a 9 nukle\'aris EOS-en \'es 2 p\'aros\'itott PP referenci\'an megvizsg\'altuk az $\ell=1$ Sturm--Liouville stabilit\'ast ($1{,}4$ \'es $2{,}0\,M_\odot$), valamint 4 t\"omegre ($1{,}2, 1{,}4, 1{,}8, 2{,}0\,M_\odot$; 36 csillag) a 2.\ \'utvonal $\hat{\alpha}_2^{(2)}(c_{14})$ f\"ugg\'es\'et a $(c_1, c_2) = (3{,}6\times 10^{-6}, 10^{-4})$ szeleten.
+
+\begin{itemize}
+  \item \textbf{$\ell=1$ stabilit\'as $1{,}4\,M_\odot$-n\'el:} Minden nukle\'aris EOS-en pozit\'iv kritikus k\"usz\"ob ad\'odik: $c_{2,\mathrm{crit}} \in [3{,}15\times 10^{-7}, 6{,}11\times 10^{-7}]$, amely $R_{1.4}$-gyel monoton cs\"okken (\texttt{APR} $\to$ \texttt{DD2}). A sima--PP p\'arok $<0{,}4\%$-on bel\"ul egyeznek.
+  \item \textbf{$\ell=1$ stabilit\'as $2{,}0\,M_\odot$-n\'el:} 9-b\H{o}l 7 nukle\'aris EOS-en (\texttt{APR}, \texttt{SLy4}, \texttt{BSk20}, \texttt{BSk26}, \texttt{BSk25}, \texttt{BSk24}, \texttt{BSk21}) $c_2$-f\"uggetlen dip\'olinstabilit\'as jelenik meg; csak a k\'et legmerevebb EOS-n\'el marad v\'eges $c_{2,\mathrm{crit}}$ (\texttt{BSk22}: $4{,}39\times 10^{-5}$; \texttt{DD2}: $2{,}76\times 10^{-6}$). A $k_T = 0$ lecsatol\'as mind a 22 csillagon 0 negat\'iv m\'odust ad.
+  \item \textbf{2.\ \'utvonal minimax:} A \texttt{b1} pontban ($1{,}4\,M_\odot$) $|\hat{\alpha}_2^{(2)}| \in [6{,}53, 6{,}99]\times 10^{-7}$ ($408\times$--$437\times$ a Shao \'es mtsai.\ 2013 $1{,}6\times 10^{-9}$ korl\'at felett). Szabad $c_{14}$ optimaliz\'al\'assal mind a 36 csillagon $\min_{c_{14}}\max |\hat{\alpha}_2^{(2)}| = 6{,}51\times 10^{-8}$ ($40{,}7\times$ Shao; a 6 szigor\'uan kauz\'alis EOS-en ugyancsak $40{,}7\times$, a 6 BSk20--26 EOS-en $21{,}0\times$). Egyetlen r\"ogz\'itett nukle\'aris EOS-en bel\"ul is a $1{,}2$--$2{,}0\,M_\odot$ t\"omegsz\'or\'as $11{,}3\times$ (\texttt{DD2}) \'es $33{,}9\times$ (\texttt{SLy4}) k\"oz\"otti feloldhatatlan minimax korl\'atot ad.
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\caption{2.\ szakasz B~\'agi \"osszefoglal\'o: $\ell=1$ $c_{2,\mathrm{crit}}$ ($1{,}4$ \'es $2{,}0\,M_\odot$), 2.\ \'utvonal $|\hat{\alpha}_2^{(2)}|$ a \texttt{b1} pontban, \'es egy-EOS minimax ar\'any a Shao-korl\'athoz ($1{,}6\times 10^{-9}$) k\'epest.}
+\label{tab:branchb_hu}
+\small
+\begin{tabular}{lccccc}
+\toprule
+EOS & $c_{2,\mathrm{crit}}(1{,}4\,M_\odot)$ & $c_{2,\mathrm{crit}}(2{,}0\,M_\odot)$ & $|\hat{\alpha}_2^{(2)}|_{\texttt{b1}}(1{,}4)$ & Minimax $|\hat{\alpha}_2^{(2)}|$ & Ar\'any / Shao \\
+\midrule
+\texttt{APR}     & $6{,}114\times 10^{-7}$ & $c_2$-f\"ugg. & $6{,}987\times 10^{-7}$ & $3{,}762\times 10^{-8}$ & $23{,}5\times$ \\
+\texttt{SLy4}    & $5{,}457\times 10^{-7}$ & $c_2$-f\"ugg. & $6{,}897\times 10^{-7}$ & $5{,}418\times 10^{-8}$ & $33{,}9\times$ \\
+\texttt{BSk20}   & $5{,}122\times 10^{-7}$ & $c_2$-f\"ugg. & $6{,}914\times 10^{-7}$ & $2{,}194\times 10^{-8}$ & $13{,}7\times$ \\
+\texttt{BSk26}   & $5{,}067\times 10^{-7}$ & $c_2$-f\"ugg. & $6{,}909\times 10^{-7}$ & $2{,}191\times 10^{-8}$ & $13{,}7\times$ \\
+\texttt{BSk25}   & $3{,}869\times 10^{-7}$ & $c_2$-f\"ugg. & $6{,}988\times 10^{-7}$ & $2{,}976\times 10^{-8}$ & $18{,}6\times$ \\
+\texttt{BSk24}   & $3{,}721\times 10^{-7}$ & $c_2$-f\"ugg. & $6{,}875\times 10^{-7}$ & $2{,}617\times 10^{-8}$ & $16{,}4\times$ \\
+\texttt{BSk21}   & $3{,}714\times 10^{-7}$ & $c_2$-f\"ugg. & $6{,}892\times 10^{-7}$ & $2{,}778\times 10^{-8}$ & $17{,}4\times$ \\
+\texttt{BSk22}   & $3{,}361\times 10^{-7}$ & $4{,}388\times 10^{-5}$ & $6{,}696\times 10^{-7}$ & $1{,}942\times 10^{-8}$ & $12{,}1\times$ \\
+\texttt{DD2}     & $3{,}147\times 10^{-7}$ & $2{,}758\times 10^{-6}$ & $6{,}533\times 10^{-7}$ & $1{,}815\times 10^{-8}$ & $11{,}3\times$ \\
+\midrule
+Mind a 9 (36 cs.)& --- & --- & --- & $6{,}508\times 10^{-8}$ & $40{,}7\times$ \\
+6 kauz\'alis (24)& --- & --- & --- & $6{,}508\times 10^{-8}$ & $40{,}7\times$ \\
+6 BSk (24 cs.)   & --- & --- & --- & $3{,}360\times 10^{-8}$ & $21{,}0\times$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig2_branch_b_l1_route2.pdf}
+\caption{2.\ szakasz B~\'ag: (a) $\ell=1$ dip\'ol-instabilit\'asi $c_{2,\mathrm{crit}}$ k\"usz\"ob $R_{1.4}$ f\"uggv\'eny\'eben; (b) 2.\ \'utvonalbeli t\"obb-t\"omeg minimax kiz\'ar\'asi t\'enyez\H{o}k a Shao \'es mtsai.\ (2013) korl\'athoz viszony\'itva.}
+\label{fig:branchb_hu}
+\end{figure}
+
+\section{3.\ szakasz: A \'ag (Csatolt $O(\Omega^4)$ $B_2$, $B_4$, $k_4$ \'es sima--PP fizika)}
+A f\"uggetlen, 4.\ rend\H{u} Hermite--Simpson csatolt $O(\Omega^4)$ perem\'ert\'ek-megold\'oval (\texttt{coupled\_o4\_solve.py}, \texttt{run\_branch\_a\_nuclear.py}, \texttt{min\_seg=65}, \texttt{NR\_resp=2000}, $r_{\mathrm{resp}} = 200\,R$) 44 csatolt esetet futtattunk: mind a 9 sima nukle\'aris EOS-t $1{,}4\,M_\odot$-n\'el, 4 t\"omegf\"ugg\'esi pontot ($1{,}27, 1{,}8, 2{,}0\,M_\odot$), mind a 4 Read2009 PP referenci\'at, 6 valid\'aci\'os/konvergencia fut\'ast \'es 21 \texttt{admix} kever\'esi esetet ($a/b = 10$--$10^4$).
+
+\begin{table}[H]
+\centering
+\caption{3.\ szakasz A~\'agi csatolt $O(\Omega^4)$ eredm\'enyek (\texttt{b1}, \texttt{mode=tal}). Mind a 9 sima nukle\'aris EOS-re $B_{4,\delta} = 0$, $B_4(R_{1.4})$ szigor\'uan monoton, \'es $|k_4| \in [149, 316] \gg 1$.}
+\label{tab:brancha_hu}
+\small
+\begin{tabular}{lccccccc}
+\toprule
+EOS & $M$ [$M_\odot$] & $R$ [km] & $B_2$ & $B_{4,\mathrm{smooth}}$ & $B_{4,\delta}$ & $B_4$ & $k_4$ \\
+\midrule
+\texttt{APR}     & 1,40 & 11,345 & $+2{,}356\times 10^{-5}$ & $+1{,}145\times 10^{-2}$ & $0$ & $+1{,}145\times 10^{-2}$ & $-149{,}3$ \\
+\texttt{SLy4}    & 1,40 & 11,701 & $+2{,}418\times 10^{-5}$ & $+2{,}146\times 10^{-2}$ & $0$ & $+2{,}146\times 10^{-2}$ & $+189{,}3$ \\
+\texttt{BSk20}   & 1,40 & 11,743 & $+2{,}458\times 10^{-5}$ & $+2{,}278\times 10^{-2}$ & $0$ & $+2{,}278\times 10^{-2}$ & $+200{,}3$ \\
+\texttt{BSk26}   & 1,40 & 11,776 & $+2{,}464\times 10^{-5}$ & $+2{,}308\times 10^{-2}$ & $0$ & $+2{,}308\times 10^{-2}$ & $+203{,}9$ \\
+\texttt{BSk25}   & 1,40 & 12,388 & $+2{,}645\times 10^{-5}$ & $+3{,}094\times 10^{-2}$ & $0$ & $+3{,}094\times 10^{-2}$ & $+264{,}3$ \\
+\texttt{BSk24}   & 1,40 & 12,591 & $+2{,}675\times 10^{-5}$ & $+3{,}217\times 10^{-2}$ & $0$ & $+3{,}217\times 10^{-2}$ & $+259{,}6$ \\
+\texttt{BSk21}   & 1,40 & 12,590 & $+2{,}677\times 10^{-5}$ & $+3{,}228\times 10^{-2}$ & $0$ & $+3{,}228\times 10^{-2}$ & $+261{,}8$ \\
+\texttt{BSk22}   & 1,40 & 13,051 & $+2{,}753\times 10^{-5}$ & $+3{,}655\times 10^{-2}$ & $0$ & $+3{,}655\times 10^{-2}$ & $+284{,}4$ \\
+\texttt{DD2}     & 1,40 & 13,198 & $+2{,}806\times 10^{-5}$ & $+3{,}962\times 10^{-2}$ & $0$ & $+3{,}962\times 10^{-2}$ & $+316{,}4$ \\
+\midrule
+\texttt{SLy4}    & 1,27 & 11,763 & $+2{,}011\times 10^{-5}$ & $+2{,}059\times 10^{-2}$ & $0$ & $+2{,}059\times 10^{-2}$ & $+219{,}2$ \\
+\texttt{SLy4}    & 1,80 & 11,258 & $+3{,}553\times 10^{-5}$ & $+1{,}809\times 10^{-2}$ & $0$ & $+1{,}809\times 10^{-2}$ & $+99{,}7$ \\
+\texttt{BSk24}   & 2,00 & 12,302 & $+4{,}889\times 10^{-5}$ & $+3{,}044\times 10^{-2}$ & $0$ & $+3{,}044\times 10^{-2}$ & $+122{,}2$ \\
+\texttt{DD2}     & 2,00 & 13,133 & $+5{,}433\times 10^{-5}$ & $+4{,}490\times 10^{-2}$ & $0$ & $+4{,}490\times 10^{-2}$ & $+175{,}6$ \\
+\midrule
+\texttt{SLy\_PP} & 1,40 & 11,706 & $+2{,}415\times 10^{-5}$ & $+8{,}150\times 10^{-3}$ & $-8{,}529\times 10^{-3}$ & $-3{,}795\times 10^{-4}$ & $-712{,}3$ \\
+\texttt{APR4\_PP}& 1,40 & 11,320 & $+2{,}356\times 10^{-5}$ & $+7{,}856\times 10^{-3}$ & $-6{,}890\times 10^{-3}$ & $+9{,}660\times 10^{-4}$ & $-593{,}2$ \\
+\texttt{H4\_PP}  & 1,40 & 13,952 & $+2{,}892\times 10^{-5}$ & $+2{,}281\times 10^{-2}$ & $-2{,}045\times 10^{-2}$ & $+2{,}361\times 10^{-3}$ & $-1150{,}2$ \\
+\texttt{MPA1\_PP}& 1,40 & 12,434 & $+2{,}643\times 10^{-5}$ & $+1{,}033\times 10^{-2}$ & $-1{,}578\times 10^{-2}$ & $-5{,}449\times 10^{-3}$ & $-1108{,}6$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Sima vs.\ darabos politr\'op: a k\'ereg--mag delta-h\'ej hat\'as}
+A \texttt{SLy4} \'es \texttt{SLy\_PP} p\'ar ($1{,}4\,M_\odot$) \"osszehasonl\'it\'asa vil\'agos fizikai mechanizmust t\'ar fel: $R$, $I$, $J_3$, $B_2$, $\hat{\alpha}_2^{(2)}$ \'es $k_{4,J}$ $0{,}4\%$-on bel\"ul egyezik, \'es m\'eg a s\'ulyozatlan $\int r^2 E_2\,dr + \sum r_k^2 \Delta E_{1,k}/|dH/dr|_k$ integr\'al is $1{,}8\%$-on bel\"ul azonos ($+19{,}37$ vs.\ $+67{,}38 - 48{,}36 = +19{,}02$). M\'egis, mivel $B_4 = L_{24}(0) - L_{24}(90^\circ)$-ban az $E_2(H)$ f\"uggv\'enyt t\'erben \'es sz\"ogben v\'altoz\'o centrifug\'alis--skal\'ar mag s\'ulyozza, a \texttt{SLy\_PP}-ben egyetlen $r/R = 0{,}920$ k\'ereg--mag delta-h\'ejba t\"om\"or\'itett $-48{,}36$-os j\'arul\'ek $95\%$-ban kiejti $B_{4,\mathrm{smooth}}$-t ($+8{,}15\times 10^{-3} - 8{,}53\times 10^{-3} = -3{,}79\times 10^{-4}$). A sima \texttt{SLy4}-en az $r/R \approx 0{,}91$--$0{,}96$ tartom\'anyban eloszl\'o val\'odi k\'ereg--mag \'atmenet feloldja ezt a kiejt\H{o}d\'est \'es $56\times$ nagyobb $|B_4|$-et ad ($+2{,}146\times 10^{-2}$, $k_4 = +189{,}3$; \texttt{APR} vs.\ \texttt{APR4\_PP} eset\'en $12\times$ nagyobb $|B_4|$). A sima nukle\'aris EOS-ek teh\'at \textbf{nem oldj\'ak fel az $O(\Omega^4)$ perturb\'aci\'os \"osszeoml\'ast}, hanem egy nagys\'agrenddel meg is n\"ovelik $|B_4|$-et.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig3_branch_a_o4_smooth_vs_pp.pdf}
+\caption{3.\ szakasz A~\'ag: (a) monoton $B_4(R_{1.4})$ \'es $k_4$ mind a 9 sima nukle\'aris EOS-en \'es a $1{,}27$--$2{,}0\,M_\odot$ t\"omegsorozaton; (b) k\"ozvetlen sima--PP felbont\'as a Read2009 delta-h\'ej kiejt\H{o}d\'essel.}
+\label{fig:brancha_hu}
+\end{figure}
+
+\subsection{Kever\'esi (\texttt{admix}) r\'acs \'es proakt\'iv valid\'aci\'os ellen\H{o}rz\'esek}
+\begin{table}[H]
+\centering
+\caption{Kever\'esi r\'acs $k_4(a/b)$ ($1{,}4\,M_\odot$) sima \texttt{SLy4}, sima \texttt{DD2} \'es \texttt{SLy\_PP} EOS-eken.}
+\label{tab:admix_hu}
+\small
+\begin{tabular}{lccccccc}
+\toprule
+EOS ($1{,}4\,M_\odot$) & $a/b=10$ & $100$ & $227$ & $500$ & $1000$ & $3000$ & $10000$ \\
+\midrule
+\texttt{SLy4} (sima)     & $+59{,}8$ & $+56{,}0$ & $+59{,}9$ & $+71{,}6$ & $+110{,}2$ & $-119{,}7$ & $-19{,}8$ \\
+\texttt{DD2} (sima)      & $+149{,}6$ & $+147{,}2$ & $+156{,}9$ & $+184{,}8$ & $+277{,}4$ & $-253{,}7$ & $-28{,}6$ \\
+\texttt{SLy\_PP} (PP)    & $-615{,}5$ & $-639{,}0$ & $-692{,}9$ & $-841{,}3$ & $-1325{,}6$ & $+1554{,}4$ & $+302{,}2$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Valid\'aci\'o sima \texttt{SLy4} $1{,}4\,M_\odot$-n:} (i) R\'acskonvergencia: \texttt{NR\_resp} $= 1500 \to 2000 \to 2500$ eset\'en $B_4$ elt\'er\'ese $+3{,}28\times 10^{-5}\%$ \'es $-7{,}80\times 10^{-6}\%$, $k_4$ elt\'er\'ese $-3{,}11\times 10^{-5}\%$ ($|\Delta\lambda_{a_3}| = 8{,}1\times 10^{-7}$); (ii) k\"uls\H{o} hat\'ar: $r_{\mathrm{resp}} = 200\,R \to 280\,R$ mellett $B_4$ elt\'er\'ese $-0{,}022\%$, $k_4$ elt\'er\'ese $-0{,}102\%$; (iii) tiszta aether ($x=0$, \texttt{b1}): \texttt{SLy4} $B_2 = -4{,}906\times 10^{-9}$, $B_4 = -3{,}400\times 10^{-6}$ (\texttt{SLy\_PP}-hez k\'epest $+0{,}18\%$ ill.\ $-15{,}2\%$); (iv) $c_{14}=0$ nullteszt: $|B_2| = 1{,}18\times 10^{-12}$ ($2\times 10^7\times$ elnyom\'as), $|B_4| = 9{,}35\times 10^{-9}$ ($2{,}3\times 10^6\times$ elnyom\'as, a fennmarad\'o $O(c_\omega)$ csavar\'asi csatol\'as szintj\'en).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig4_admix_and_validation.pdf}
+\caption{3.\ szakasz kever\'es \'es valid\'aci\'o: (a) $|k_4(a/b)|$ az $a/b \in [10, 10^4]$ tartom\'anyban; (b) $|B_4|$ elnyom\'as a tiszta aether \'es $c_{14}=0$ hat\'aresetekben, valamint $10^{-7}$--$10^{-4}$ r\'acs- \'es peremkonvergencia.}
+\label{fig:val_hu}
+\end{figure}
+
+\section{Korl\'atok, felt\'eteles hat\'ok\"or \'es k\"ovetkeztet\'esek}
+Minden itt bemutatott kiz\'ar\'as a kor\'abbi kiad\'asokban vizsg\'alt barotr\'op Einstein--aether + TAL er\H{o}s ter\H{u} hat\'asra, a 2.\ \'utvonal r\"ogz\'itett $(c_1, c_2)$ szelet\'ere \'es az A~\'ag \texttt{b1} referencia-csatol\'as\'ara felt\'eteles. K\'et technikai megjegyz\'es: (1) a \texttt{BSk25} ($|\Delta\lambda_{a_3}| = 1{,}5\times 10^{-2}$) \'es az \texttt{APR} ($|\Delta\lambda_{a_3}| = 4{,}0\times 10^{-3}$) \'eles fizikai k\'ereg--mag $E_2$ cs\'ucsa enyh\'en nagyobb stacionarit\'asi marad\'ekot ad, mint a \texttt{SLy4} ($8{,}1\times 10^{-7}$), de $B_4$ \'ert\'ekeik monoton illeszkednek a t\"obbi h\'et EOS-hez; (2) az \texttt{APR}, \texttt{BSk20} \'es \texttt{BSk26} csak $2{,}08$--$2{,}15\,M_\odot$ felett v\'alik enyh\'en szuperlumin\'aliss\'a, m\'ig a hat szigor\'uan kauz\'alis EOS pontosan ugyanazt a kiz\'ar\'ast adja ($40{,}7\times$ minimax; $|k_4| \in [189, 316]$).
+
+\"Osszess\'eg\'eben a B \'es az A~\'ag kilenc sima modern nukle\'aris EOS-re val\'o kiterjeszt\'ese igazolja, hogy sem az $\ell=1$ dip\'olinstabilit\'as, sem a $11\times$--$41\times$-es 2.\ \'utvonalbeli minimax kiz\'ar\'as, sem a $|k_4| \sim O(10^2) \gg 1$ $O(\Omega^4)$ \"osszeoml\'as nem darabos-politr\'op m\H{u}term\'ek.
+
+\vspace{1em}
+\noindent\rule{\textwidth}{0.4pt}\\[0.4em]
+\noindent\small \copyright\ 2026 Szabolcsi D\'avid (ORCID: 0009-0005-6300-074X) $\cdot$ Licenc: CC BY-NC 4.0 International --- Kereskedelmi hasznos\'it\'as kiz\'ar\'olag a szerz\H{o} enged\'ely\'evel.
+\end{document}

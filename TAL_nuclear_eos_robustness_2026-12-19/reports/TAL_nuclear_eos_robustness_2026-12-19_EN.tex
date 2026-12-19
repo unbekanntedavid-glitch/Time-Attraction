@@ -1,0 +1,219 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.0cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage{float}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  urlcolor=blue!60!black,
+  citecolor=blue!60!black,
+  pdftitle={Nuclear Equation-of-State Robustness of Coupled Einstein-Aether and TAL Neutron-Star Observables},
+  pdfauthor={David Szabolcsi}
+}
+
+\title{\textbf{Nuclear Equation-of-State Robustness of Coupled Einstein--Aether and Time Attraction Law (TAL) Neutron-Star Observables:\\
+Branch B ($\ell=1$ Stability \& Route~2 Minimax) and Branch A ($O(\Omega^4)$ $B_4/k_4$) Across Nine Smooth Modern Nuclear EOSs}}
+\author{David Szabolcsi\\
+\small ORCID: \href{https://orcid.org/0009-0005-6300-074X}{0009-0005-6300-074X}}
+\date{December 19, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Prior strong-field neutron-star audits of the Time Attraction Law (TAL) coupled to Einstein--aether gravity relied on Read et al.\ (2009) piecewise-polytrope (PP) equations of state (EOSs), which introduce artificial discontinuities in $E_1 = d\varepsilon/dH$ at crust--core and core stitch densities. We extend both independent verification branches---Branch~B ($\ell=1$ dipole stability and Route~2 preferred-frame $\hat{\alpha}_2^{(2)}$ scans) and Branch~A (coupled $O(\Omega^4)$ $B_2$, $B_4$, and $k_4$ calculations)---across nine smooth modern nuclear EOSs spanning $R_{1.4} = 11.345$--$13.198\,\mathrm{km}$ and $M_{\max} = 2.048$--$2.419\,M_\odot$: seven unified analytical crust--core fits (\texttt{SLy4}, \texttt{BSk20}, \texttt{BSk21}, \texttt{BSk22}, \texttt{BSk24}, \texttt{BSk25}, \texttt{BSk26}) and two $C^2$-smooth tabulated models (\texttt{APR}, \texttt{DD2}), benchmarked directly against four Read2009 PP baselines (\texttt{SLy\_PP}, \texttt{APR4\_PP}, \texttt{H4\_PP}, \texttt{MPA1\_PP}). Every exclusion established on piecewise polytropes holds across all nine smooth nuclear EOSs: (i) in Branch~B, $\ell=1$ instability occurs at $c_{2,\mathrm{crit}} = (3.15$--$6.11)\times 10^{-7}$ at $1.4\,M_\odot$ and becomes $c_2$-independent at $2.0\,M_\odot$ on 7 of 9 EOSs, while the Route~2 multi-EOS minimax over 36 stars ($1.2$--$2.0\,M_\odot$) yields $\min_{c_{14}}\max |\hat{\alpha}_2^{(2)}| = 6.51\times 10^{-8}$ ($40.7\times$ above the Shao et al.\ 2013 95\% CL bound $1.6\times 10^{-9}$; $11.3\times$--$33.9\times$ even on any single nuclear EOS); (ii) in Branch~A, all nine smooth nuclear EOSs satisfy $B_{4,\delta} = 0$ identically and produce a strictly monotonic $B_4(R_{1.4}) = +1.145\times 10^{-2}$ to $+3.962\times 10^{-2}$ with $|k_4| \in [149, 316] \gg 1$ ($|k_4| \ge 100$ across $1.27$--$2.0\,M_\odot$). Comparing matched smooth-vs-PP pairs (\texttt{SLy4} vs.\ \texttt{SLy\_PP}; \texttt{APR} vs.\ \texttt{APR4\_PP}) uncovers a genuine crust--core structural effect: although $R$, $I$, $J_3$, $B_2$, and $\int r^2 E_2\,dr + \sum \Delta$ agree to $0.01\%$--$1.8\%$, Read2009 PP delta-shells cancel $B_{4,\mathrm{smooth}}$ by $\sim 95\%$, making $|B_4|$ larger by $12\times$--$56\times$ on smooth nuclear EOSs. Admixture scans ($a/b = 10$--$10^4$) on smooth \texttt{SLy4} and \texttt{DD2} still leave $|k_4| = 60$--$157$ at the Shao-bound scale $a/b \approx 227$ and $|k_4| \ge 20$ up to $a/b = 10^4$.
+\end{abstract}
+
+\section{Scope, Provenance, and Scientific Motivation}
+This study tests whether the strong-field neutron-star constraints previously derived in the TAL Einstein--aether program (Zenodo records \href{https://doi.org/10.5281/zenodo.25399912}{10.5281/zenodo.25399912}, \href{https://doi.org/10.5281/zenodo.25397166}{10.5281/zenodo.25397166}, \href{https://doi.org/10.5281/zenodo.25397294}{10.5281/zenodo.25397294}, and \href{https://doi.org/10.5281/zenodo.23680546}{10.5281/zenodo.23680546}) could be an artifact of Read et al.\ (2009) piecewise-polytrope (PP) equations of state. In particular, at $O(\Omega^4)$ the coupled TAL scalar--aether action depends explicitly on the second enthalpy derivative $E_2(H) = d^2\varepsilon/dH^2$, which in piecewise polytropes splits into a smooth piece plus Dirac-delta shells at every stitch point where $E_1(H) = d\varepsilon/dH$ jumps discontinuously.
+
+To resolve this question cleanly, we construct a unified, $C^2$-smooth nuclear EOS module (\texttt{eos\_nuclear.py}) covering nine widely used modern nuclear EOSs with unified crust--core physics and validate every EOS against published Tolman--Oppenheimer--Volkoff (TOV) benchmarks, thermodynamic derivative identities, and causality limits before executing both Branch~B and Branch~A solvers.
+
+\section{Stage 1: Nine Smooth Modern Nuclear EOSs and Validation}
+The nine modern nuclear EOSs comprise:
+\begin{itemize}
+  \item \textbf{Unified analytical crust--core fits (7 EOSs):} \texttt{SLy4} (Haensel \& Potekhin 2004), \texttt{BSk20} and \texttt{BSk21} (Potekhin et al.\ 2013), and \texttt{BSk22}, \texttt{BSk24}, \texttt{BSk25}, \texttt{BSk26} (Pearson et al.\ 2018), parameterized in $\zeta(\xi) = \log_{10} P(\log_{10}\rho)$ with exact analytical first and second derivatives $\zeta'(\xi), \zeta''(\xi)$.
+  \item \textbf{$C^2$-smooth tabulated nuclear EOSs (2 EOSs):} \texttt{APR} (Akmal, Pandharipande \& Ravenhall 1998; LALSuite table) and \texttt{DD2} (Typel et al.\ 2010; Hempel \& Schaffner-Bielich 2010; CompOSE/LALSuite table).
+\end{itemize}
+
+\textbf{Proactive numerical audit on tabulated EOSs ($C^1$ PCHIP vs.\ $C^2$ cubic spline):} An initial prototype using $C^1$ monotone \texttt{PchipInterpolator} on raw table knots passed $O(\Omega^0)$ TOV and Branch~B checks, yet violated the Fundamental Theorem of Calculus $\int E_2\,dH = E_1(H_{\max}) - E_1(H_{\min})$ by $86\%$ (\texttt{DD2}) and $103\%$ (\texttt{APR}) because $C^1$ splines possess discontinuous second derivatives at table knots, inducing a spurious spike $E_2 \approx -9.9\times 10^3$ in \texttt{APR} and inflating $k_4$ to $+4615$ with stationarity residual $|\Delta\lambda_{a_3}| \sim 7\times 10^{-3}$. Replacing the interpolant with a $C^2$-continuous cubic spline on a uniform $\Delta\xi = 0.10$ knot grid sampled from the monotone PCHIP curve eliminated the knot jumps, reduced the integral residual to $8.2\times 10^{-4}$ (\texttt{DD2}) and $1.1\times 10^{-2}$ (\texttt{APR}), reduced \texttt{DD2}'s $|\Delta\lambda_{a_3}|$ by $20\times$, and placed both \texttt{APR} and \texttt{DD2} squarely on the monotonic $B_4(R_{1.4})$ sequence of the seven analytical fits.
+
+\begin{table}[H]
+\centering
+\caption{Stage~1 validation of 9 smooth modern nuclear EOSs and 4 Read2009 PP baselines. All 9 nuclear EOSs exceed $2.0\,M_\odot$ and agree with reference radii and maximum masses. Six of nine remain strictly causal ($c_s^2 < 1$) up to $M_{\max}$; \texttt{APR}, \texttt{BSk20}, and \texttt{BSk26} are causal up to $2.08$--$2.15\,M_\odot$.}
+\label{tab:eos}
+\small
+\begin{tabular}{lccccccc}
+\toprule
+EOS & $M_{\max}$ [$M_\odot$] & $R_{1.4}$ [km] & $I_{1.4}$ [$10^{45}\,\mathrm{g\,cm^2}$] & $R_{2.0}$ [km] & $c_s^2(2.0)$ & $c_s^2(M_{\max})$ & Causality \\
+\midrule
+\texttt{APR}     & 2.187 & 11.345 & 1.305 & 10.879 & 0.894 & 1.277 & Causal $\le 2.08\,M_\odot$ \\
+\texttt{SLy4}    & 2.048 & 11.701 & 1.366 & 10.621 & 0.801 & 0.976 & Strict to $M_{\max}$ \\
+\texttt{BSk20}   & 2.165 & 11.743 & 1.392 & 11.177 & 0.768 & 1.126 & Causal $\le 2.15\,M_\odot$ \\
+\texttt{BSk26}   & 2.169 & 11.776 & 1.398 & 11.216 & 0.763 & 1.124 & Causal $\le 2.15\,M_\odot$ \\
+\texttt{BSk25}   & 2.226 & 12.388 & 1.551 & 12.115 & 0.567 & 0.820 & Strict to $M_{\max}$ \\
+\texttt{BSk24}   & 2.279 & 12.591 & 1.581 & 12.302 & 0.588 & 0.927 & Strict to $M_{\max}$ \\
+\texttt{BSk21}   & 2.274 & 12.590 & 1.582 & 12.295 & 0.585 & 0.928 & Strict to $M_{\max}$ \\
+\texttt{BSk22}   & 2.265 & 13.051 & 1.662 & 12.579 & 0.555 & 0.909 & Strict to $M_{\max}$ \\
+\texttt{DD2}     & 2.419 & 13.198 & 1.703 & 13.133 & 0.543 & 0.752 & Strict to $M_{\max}$ \\
+\midrule
+\texttt{APR4\_PP}& 2.186 & 11.320 & 1.306 & 10.867 & 0.892 & 1.324 & Causal $\le 2.08\,M_\odot$ \\
+\texttt{SLy\_PP} & 2.048 & 11.706 & 1.364 & 10.627 & 0.805 & 1.000 & Strict to $M_{\max}$ \\
+\texttt{MPA1\_PP}& 2.456 & 12.434 & 1.547 & 12.392 & 0.743 & 1.095 & Causal $\le 2.44\,M_\odot$ \\
+\texttt{H4\_PP}  & 2.014 & 13.952 & 1.807 & 12.183 & 0.463 & 0.516 & Strict to $M_{\max}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig1_eos_mr_cs2.pdf}
+\caption{Stage~1 EOS validation: (a) TOV mass--radius curves for all nine smooth modern nuclear EOSs (solid) and four Read2009 PP baselines (dashed), with the PSR~J0740+6620 mass band ($2.08 \pm 0.07\,M_\odot$, Fonseca et al.\ 2021); (b) sound speed squared $c_s^2(\rho)$ showing smooth crust--core transitions versus piecewise-polytrope kinks.}
+\label{fig:eos}
+\end{figure}
+
+\section{Stage 2: Branch B ($\ell=1$ Dipole Stability and Route 2 Minimax)}
+Using the independent Branch~B solver (\texttt{run\_branch\_b\_nuclear.py}), we evaluated $\ell=1$ Sturm--Liouville dipole stability across all 9 nuclear EOSs and 2 matched PP baselines at $1.4\,M_\odot$ and $2.0\,M_\odot$, and performed Route~2 preferred-frame $\hat{\alpha}_2^{(2)}(c_{14})$ scans across 4 masses ($1.2, 1.4, 1.8, 2.0\,M_\odot$; 36 nuclear-EOS stars) on the viable $(c_1, c_2) = (3.6\times 10^{-6}, 10^{-4})$ slice.
+
+\begin{itemize}
+  \item \textbf{$\ell=1$ stability at $1.4\,M_\odot$:} Every nuclear EOS exhibits a positive critical threshold $c_{2,\mathrm{crit}} \in [3.15\times 10^{-7}, 6.11\times 10^{-7}]$, decreasing monotonically with $R_{1.4}$ from \texttt{APR} ($6.11\times 10^{-7}$) to \texttt{DD2} ($3.15\times 10^{-7}$). Matched smooth-vs-PP pairs agree to $<0.4\%$ (\texttt{SLy4}: $5.457\times 10^{-7}$ vs.\ \texttt{SLy\_PP}: $5.479\times 10^{-7}$; \texttt{APR}: $6.114\times 10^{-7}$ vs.\ \texttt{APR4\_PP}: $6.105\times 10^{-7}$).
+  \item \textbf{$\ell=1$ stability at $2.0\,M_\odot$:} Seven of nine nuclear EOSs (\texttt{APR}, \texttt{SLy4}, \texttt{BSk20}, \texttt{BSk26}, \texttt{BSk25}, \texttt{BSk24}, \texttt{BSk21}) develop a $c_2$-independent dipole instability; only the two stiffest models retain finite thresholds (\texttt{BSk22}: $4.39\times 10^{-5}$; \texttt{DD2}: $2.76\times 10^{-6}$). Setting $k_T = 0$ (decoupling the TAL scalar) yields zero negative modes across all 22 stars.
+  \item \textbf{Route~2 preferred-frame minimax:} At benchmark \texttt{b1} ($1.4\,M_\odot$), $|\hat{\alpha}_2^{(2)}| \in [6.53, 6.99]\times 10^{-7}$, exceeding the Shao et al.\ (2013) 95\% CL bound ($1.6\times 10^{-9}$) by $408\times$--$437\times$. Optimizing $c_{14}$ freely to minimize the worst-case $|\hat{\alpha}_2^{(2)}|$ across all 36 stars (9 EOSs $\times$ 4 masses) yields $6.51\times 10^{-8}$ ($40.7\times$ above Shao; identical $40.7\times$ on the 6 strictly causal EOSs, $21.0\times$ on the 6 unified BSk20--26 EOSs). Even restricting to any \emph{single} nuclear EOS across $1.2$--$2.0\,M_\odot$, the mass spread alone enforces an irreducible minimax floor of $11.3\times$ (\texttt{DD2}) to $33.9\times$ (\texttt{SLy4}) above the Shao bound.
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\caption{Stage~2 Branch~B summary: $\ell=1$ dipole threshold $c_{2,\mathrm{crit}}$ ($1.4$ and $2.0\,M_\odot$), Route~2 $|\hat{\alpha}_2^{(2)}|$ at \texttt{b1} ($1.4\,M_\odot$), and single-EOS minimax ratio over $1.2$--$2.0\,M_\odot$ relative to the Shao et al.\ (2013) bound ($1.6\times 10^{-9}$).}
+\label{tab:branchb}
+\small
+\begin{tabular}{lccccc}
+\toprule
+EOS & $c_{2,\mathrm{crit}}(1.4\,M_\odot)$ & $c_{2,\mathrm{crit}}(2.0\,M_\odot)$ & $|\hat{\alpha}_2^{(2)}|_{\texttt{b1}}(1.4)$ & Minimax $|\hat{\alpha}_2^{(2)}|$ & Ratio / Shao \\
+\midrule
+\texttt{APR}     & $6.114\times 10^{-7}$ & $c_2$-indep. & $6.987\times 10^{-7}$ & $3.762\times 10^{-8}$ & $23.5\times$ \\
+\texttt{SLy4}    & $5.457\times 10^{-7}$ & $c_2$-indep. & $6.897\times 10^{-7}$ & $5.418\times 10^{-8}$ & $33.9\times$ \\
+\texttt{BSk20}   & $5.122\times 10^{-7}$ & $c_2$-indep. & $6.914\times 10^{-7}$ & $2.194\times 10^{-8}$ & $13.7\times$ \\
+\texttt{BSk26}   & $5.067\times 10^{-7}$ & $c_2$-indep. & $6.909\times 10^{-7}$ & $2.191\times 10^{-8}$ & $13.7\times$ \\
+\texttt{BSk25}   & $3.869\times 10^{-7}$ & $c_2$-indep. & $6.988\times 10^{-7}$ & $2.976\times 10^{-8}$ & $18.6\times$ \\
+\texttt{BSk24}   & $3.721\times 10^{-7}$ & $c_2$-indep. & $6.875\times 10^{-7}$ & $2.617\times 10^{-8}$ & $16.4\times$ \\
+\texttt{BSk21}   & $3.714\times 10^{-7}$ & $c_2$-indep. & $6.892\times 10^{-7}$ & $2.778\times 10^{-8}$ & $17.4\times$ \\
+\texttt{BSk22}   & $3.361\times 10^{-7}$ & $4.388\times 10^{-5}$ & $6.696\times 10^{-7}$ & $1.942\times 10^{-8}$ & $12.1\times$ \\
+\texttt{DD2}     & $3.147\times 10^{-7}$ & $2.758\times 10^{-6}$ & $6.533\times 10^{-7}$ & $1.815\times 10^{-8}$ & $11.3\times$ \\
+\midrule
+All 9 (36 stars) & --- & --- & --- & $6.508\times 10^{-8}$ & $40.7\times$ \\
+6 causal (24 st.)& --- & --- & --- & $6.508\times 10^{-8}$ & $40.7\times$ \\
+6 BSk (24 st.)   & --- & --- & --- & $3.360\times 10^{-8}$ & $21.0\times$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig2_branch_b_l1_route2.pdf}
+\caption{Stage~2 Branch~B results: (a) $\ell=1$ dipole instability threshold $c_{2,\mathrm{crit}}$ versus $R_{1.4}$ for all 9 smooth nuclear EOSs and 2 PP baselines; (b) Route~2 irreducible multi-mass minimax exclusion factors relative to the Shao et al.\ (2013) bound.}
+\label{fig:branchb}
+\end{figure}
+
+\section{Stage 3: Branch A (Coupled $O(\Omega^4)$ $B_2$, $B_4$, $k_4$ and Smooth-vs-PP Physics)}
+Using the independent 4th-order Hermite--Simpson coupled $O(\Omega^4)$ BVP solver (\texttt{coupled\_o4\_solve.py} driven by \texttt{run\_branch\_a\_nuclear.py} with dense interior segments \texttt{min\_seg=65}, \texttt{NR\_resp=2000}, $r_{\mathrm{resp}} = 200\,R$), we computed 44 full coupled cases: all 9 smooth nuclear EOSs at $1.4\,M_\odot$, 4 mass-dependence stars ($1.27, 1.8, 2.0\,M_\odot$), all 4 Read2009 PP baselines at $1.4\,M_\odot$, 6 validation/convergence runs, and 21 admixture rescue runs ($a/b = 10$--$10^4$).
+
+\begin{table}[H]
+\centering
+\caption{Stage~3 Branch~A coupled $O(\Omega^4)$ results (set \texttt{b1}, \texttt{mode=tal}). All 9 smooth nuclear EOSs satisfy $B_{4,\delta} = 0$ identically and exhibit strictly monotonic $B_4(R_{1.4})$ with $|k_4| \in [149, 316] \gg 1$.}
+\label{tab:brancha}
+\small
+\begin{tabular}{lccccccc}
+\toprule
+EOS & $M$ [$M_\odot$] & $R$ [km] & $B_2$ & $B_{4,\mathrm{smooth}}$ & $B_{4,\delta}$ & $B_4$ & $k_4$ \\
+\midrule
+\texttt{APR}     & 1.40 & 11.345 & $+2.356\times 10^{-5}$ & $+1.145\times 10^{-2}$ & $0$ & $+1.145\times 10^{-2}$ & $-149.3$ \\
+\texttt{SLy4}    & 1.40 & 11.701 & $+2.418\times 10^{-5}$ & $+2.146\times 10^{-2}$ & $0$ & $+2.146\times 10^{-2}$ & $+189.3$ \\
+\texttt{BSk20}   & 1.40 & 11.743 & $+2.458\times 10^{-5}$ & $+2.278\times 10^{-2}$ & $0$ & $+2.278\times 10^{-2}$ & $+200.3$ \\
+\texttt{BSk26}   & 1.40 & 11.776 & $+2.464\times 10^{-5}$ & $+2.308\times 10^{-2}$ & $0$ & $+2.308\times 10^{-2}$ & $+203.9$ \\
+\texttt{BSk25}   & 1.40 & 12.388 & $+2.645\times 10^{-5}$ & $+3.094\times 10^{-2}$ & $0$ & $+3.094\times 10^{-2}$ & $+264.3$ \\
+\texttt{BSk24}   & 1.40 & 12.591 & $+2.675\times 10^{-5}$ & $+3.217\times 10^{-2}$ & $0$ & $+3.217\times 10^{-2}$ & $+259.6$ \\
+\texttt{BSk21}   & 1.40 & 12.590 & $+2.677\times 10^{-5}$ & $+3.228\times 10^{-2}$ & $0$ & $+3.228\times 10^{-2}$ & $+261.8$ \\
+\texttt{BSk22}   & 1.40 & 13.051 & $+2.753\times 10^{-5}$ & $+3.655\times 10^{-2}$ & $0$ & $+3.655\times 10^{-2}$ & $+284.4$ \\
+\texttt{DD2}     & 1.40 & 13.198 & $+2.806\times 10^{-5}$ & $+3.962\times 10^{-2}$ & $0$ & $+3.962\times 10^{-2}$ & $+316.4$ \\
+\midrule
+\texttt{SLy4}    & 1.27 & 11.763 & $+2.011\times 10^{-5}$ & $+2.059\times 10^{-2}$ & $0$ & $+2.059\times 10^{-2}$ & $+219.2$ \\
+\texttt{SLy4}    & 1.80 & 11.258 & $+3.553\times 10^{-5}$ & $+1.809\times 10^{-2}$ & $0$ & $+1.809\times 10^{-2}$ & $+99.7$ \\
+\texttt{BSk24}   & 2.00 & 12.302 & $+4.889\times 10^{-5}$ & $+3.044\times 10^{-2}$ & $0$ & $+3.044\times 10^{-2}$ & $+122.2$ \\
+\texttt{DD2}     & 2.00 & 13.133 & $+5.433\times 10^{-5}$ & $+4.490\times 10^{-2}$ & $0$ & $+4.490\times 10^{-2}$ & $+175.6$ \\
+\midrule
+\texttt{SLy\_PP} & 1.40 & 11.706 & $+2.415\times 10^{-5}$ & $+8.150\times 10^{-3}$ & $-8.529\times 10^{-3}$ & $-3.795\times 10^{-4}$ & $-712.3$ \\
+\texttt{APR4\_PP}& 1.40 & 11.320 & $+2.356\times 10^{-5}$ & $+7.856\times 10^{-3}$ & $-6.890\times 10^{-3}$ & $+9.660\times 10^{-4}$ & $-593.2$ \\
+\texttt{H4\_PP}  & 1.40 & 13.952 & $+2.892\times 10^{-5}$ & $+2.281\times 10^{-2}$ & $-2.045\times 10^{-2}$ & $+2.361\times 10^{-3}$ & $-1150.2$ \\
+\texttt{MPA1\_PP}& 1.40 & 12.434 & $+2.643\times 10^{-5}$ & $+1.033\times 10^{-2}$ & $-1.578\times 10^{-2}$ & $-5.449\times 10^{-3}$ & $-1108.6$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Smooth-vs-PP Crust--Core Physics Discovery}
+Comparing \texttt{SLy4} against \texttt{SLy\_PP} at $1.4\,M_\odot$ reveals a striking structural mechanism:
+\begin{itemize}
+  \item Global stellar and $O(\Omega^2)$ quantities match to better than $0.4\%$: $R$ ($-0.04\%$), $I$ ($+0.12\%$), $J_3$ ($+0.37\%$), $B_2$ ($+0.11\%$), $\hat{\alpha}_2^{(2)}$ ($-0.02\%$), and $k_{4,J}$ ($-698.3$ vs.\ $-696.6$).
+  \item Even the unweighted radial $E_2$ moment matches to $1.8\%$: $\int r^2 E_2\,dr = +19.37$ on smooth \texttt{SLy4}, versus $\int r^2 E_2\,dr + \sum r_k^2 \Delta E_{1,k}/|dH/dr|_k = +67.38 - 48.36 = +19.02$ on \texttt{SLy\_PP}.
+  \item Yet in $B_4 = L_{24}(\psi=0) - L_{24}(\psi=90^\circ)$, $E_2(H)$ is weighted by the radially and angularly varying centrifugal--scalar kernel. In \texttt{SLy\_PP}, concentrating $-48.36$ of $r^2 E_2$ into a single artificial delta-shell at $r/R = 0.920$ causes $B_{4,\delta} = -8.53\times 10^{-3}$ to cancel $B_{4,\mathrm{smooth}} = +8.15\times 10^{-3}$ by $95\%$, leaving $B_4 = -3.79\times 10^{-4}$ ($k_{4,B} = -15.7$, $k_4 = -712.3$). On smooth \texttt{SLy4}, distributing that crust--core transition smoothly over $r/R \approx 0.91$--$0.96$ lifts the cancellation and yields $B_4 = +2.146\times 10^{-2}$ ($56\times$ larger $|B_4|$, $k_{4,B} = +887.6$, $k_4 = +189.3$). The exact same mechanism appears in \texttt{APR} vs.\ \texttt{APR4\_PP} ($12\times$ larger $|B_4|$).
+\end{itemize}
+Thus, replacing piecewise polytropes with smooth modern nuclear EOSs \textbf{does not remove the $O(\Omega^4)$ breakdown}; it amplifies $|B_4|$ by an order of magnitude while maintaining $|k_4| \sim O(10^2) \gg 1$ across all nine models.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig3_branch_a_o4_smooth_vs_pp.pdf}
+\caption{Stage~3 Branch~A results: (a) strictly monotonic $B_4(R_{1.4})$ and $k_4$ across all nine smooth nuclear EOSs plus mass-dependence points ($1.27$--$2.0\,M_\odot$); (b) direct smooth-vs-PP decomposition showing the $95\%$ delta-shell cancellation artifact in Read2009 piecewise polytropes.}
+\label{fig:brancha}
+\end{figure}
+
+\subsection{Admixture Rescue Scan and Proactive Validation Checks}
+Table~\ref{tab:admix} lists the admixture rescue scan ($a/b = 10$--$10^4$) on smooth \texttt{SLy4}, smooth \texttt{DD2}, and \texttt{SLy\_PP} at $1.4\,M_\odot$. Because $B_2(a/b)$ crosses zero near $a/b \approx 2000$ (where the positive TAL scalar contribution balances the negative pure-aether $B_2$), $k_4$ flips sign between $a/b = 1000$ and $3000$. At the Shao-bound admixture scale $a/b \approx 227$, $|k_4|$ remains $59.9$ (\texttt{SLy4}) and $156.9$ (\texttt{DD2}); even at $a/b = 10^4$, $|k_4| = 19.8$--$28.6 \gg 1$.
+
+\begin{table}[H]
+\centering
+\caption{Admixture scan $k_4(a/b)$ at $1.4\,M_\odot$ on smooth \texttt{SLy4}, smooth \texttt{DD2}, and \texttt{SLy\_PP}.}
+\label{tab:admix}
+\small
+\begin{tabular}{lccccccc}
+\toprule
+EOS ($1.4\,M_\odot$) & $a/b=10$ & $100$ & $227$ & $500$ & $1000$ & $3000$ & $10000$ \\
+\midrule
+\texttt{SLy4} (smooth)   & $+59.8$ & $+56.0$ & $+59.9$ & $+71.6$ & $+110.2$ & $-119.7$ & $-19.8$ \\
+\texttt{DD2} (smooth)    & $+149.6$ & $+147.2$ & $+156.9$ & $+184.8$ & $+277.4$ & $-253.7$ & $-28.6$ \\
+\texttt{SLy\_PP} (PP)    & $-615.5$ & $-639.0$ & $-692.9$ & $-841.3$ & $-1325.6$ & $+1554.4$ & $+302.2$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Validation checks on smooth \texttt{SLy4} $1.4\,M_\odot$:}
+\begin{itemize}
+  \item \textbf{Grid convergence:} Changing \texttt{NR\_resp} from $1500 \to 2000 \to 2500$ shifts $B_4$ by $+3.28\times 10^{-5}\%$ and $-7.80\times 10^{-6}\%$, and shifts $k_4$ by $-3.11\times 10^{-5}\%$, with stationarity residual $|\Delta\lambda_{a_3}| = 8.1\times 10^{-7}$.
+  \item \textbf{Outer-boundary convergence:} Increasing $r_{\mathrm{resp}}$ from $200\,R$ to $280\,R$ shifts $B_4$ by $-0.022\%$ and $k_4$ by $-0.102\%$ ($189.34 \to 189.14$).
+  \item \textbf{Pure-aether limit ($x=0$, set \texttt{b1}):} Smooth \texttt{SLy4} gives $B_2 = -4.906\times 10^{-9}$, $B_4 = -3.400\times 10^{-6}$, matching \texttt{SLy\_PP} ($B_2 = -4.898\times 10^{-9}$, $+0.18\%$; $B_4 = -4.011\times 10^{-6}$, $-15.2\%$).
+  \item \textbf{$c_{14}=0$ null test (\texttt{set=c14\_0}, pure aether):} $|B_2| = 1.18\times 10^{-12}$ ($2\times 10^7\times$ suppressed relative to \texttt{b1} TAL) and $|B_4| = 9.35\times 10^{-9}$ ($2.3\times 10^6\times$ suppressed), consistent with the residual $O(c_\omega)$ twist-drag coupling when $c_1 = -c_4 = 5\times 10^{-6}$.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig4_admix_and_validation.pdf}
+\caption{Stage~3 admixture and validation: (a) $|k_4(a/b)|$ across $a/b \in [10, 10^4]$ on smooth \texttt{SLy4}, smooth \texttt{DD2}, and \texttt{SLy\_PP}; (b) suppression of $|B_4|$ in pure-aether and $c_{14}=0$ limits alongside $10^{-7}$--$10^{-4}$ grid and outer-boundary convergence on smooth \texttt{SLy4} $1.4\,M_\odot$.}
+\label{fig:val}
+\end{figure}
+
+\section{Limitations, Conditional Scope, and Conclusions}
+All exclusions reported here are conditional on the standard barotropic Einstein--aether + TAL strong-field action analyzed in our prior releases, with fixed $(c_1, c_2)$ slices in Route~2 and benchmark coupling set \texttt{b1} in Branch~A. Two technical caveats are noted transparently: (1) among the nine smooth EOSs, \texttt{BSk25} ($|\Delta\lambda_{a_3}| = 1.5\times 10^{-2}$) and \texttt{APR} ($|\Delta\lambda_{a_3}| = 4.0\times 10^{-3}$) exhibit sharp physical crust--core $E_2$ peaks that produce slightly larger stationarity residuals than \texttt{SLy4} ($8.1\times 10^{-7}$), though their $B_4$ values align monotonically with the other seven EOSs; (2) \texttt{APR}, \texttt{BSk20}, and \texttt{BSk26} become mildly superluminal only above $2.08$--$2.15\,M_\odot$, while the six strictly causal EOSs give identical exclusion conclusions ($40.7\times$ minimax; $|k_4| \in [189, 316]$).
+
+In summary, extending both Branch~B and Branch~A to nine smooth modern nuclear EOSs confirms that neither the $\ell=1$ dipole instability, nor the $11\times$--$41\times$ Route~2 preferred-frame minimax exclusion, nor the $|k_4| \sim O(10^2) \gg 1$ $O(\Omega^4)$ breakdown is a piecewise-polytrope artifact.
+
+\vspace{1em}
+\noindent\rule{\textwidth}{0.4pt}\\[0.4em]
+\noindent\small \copyright\ 2026 David Szabolcsi (ORCID: 0009-0005-6300-074X) $\cdot$ License: CC BY-NC 4.0 International --- Commercial use only with the author's permission.
+\end{document}

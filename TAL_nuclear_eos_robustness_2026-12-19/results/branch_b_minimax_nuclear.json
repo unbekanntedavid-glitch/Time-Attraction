@@ -1,0 +1,171 @@
+[
+  {
+    "subset": "All 9 modern nuclear EOSs (1.2-2.0 Msun, 36 stars)",
+    "n_stars": 36,
+    "c14_minimax": 2.2161732760270734e-07,
+    "minimax_abs_alpha2": 6.508408406998815e-08,
+    "ratio_to_shao": 40.67755254374259,
+    "limiting_stars": [
+      "SLy4(2.0)",
+      "DD2(1.8)"
+    ],
+    "c14_star_min": 1.2345857681999324e-07,
+    "c14_star_max": 3.3633580270956815e-07
+  },
+  {
+    "subset": "6 strictly causal-to-Mmax nuclear EOSs (1.2-2.0 Msun, 24 stars)",
+    "n_stars": 24,
+    "c14_minimax": 2.2161732760270734e-07,
+    "minimax_abs_alpha2": 6.508408406998815e-08,
+    "ratio_to_shao": 40.67755254374259,
+    "limiting_stars": [
+      "SLy4(2.0)",
+      "DD2(1.8)"
+    ],
+    "c14_star_min": 1.2345857681999324e-07,
+    "c14_star_max": 3.3633580270956815e-07
+  },
+  {
+    "subset": "6 unified Brussels-Montreal BSk20-26 EOSs (1.2-2.0 Msun, 24 stars)",
+    "n_stars": 24,
+    "c14_minimax": 2.643061444930978e-07,
+    "minimax_abs_alpha2": 3.3596327675835585e-08,
+    "ratio_to_shao": 20.99770479739724,
+    "limiting_stars": [
+      "BSk21(2.0)",
+      "BSk20(2.0)"
+    ],
+    "c14_star_min": 2.153840310735489e-07,
+    "c14_star_max": 3.1444286037368627e-07
+  },
+  {
+    "subset": "All 9 modern nuclear EOSs (1.4-2.0 Msun, 27 stars)",
+    "n_stars": 27,
+    "c14_minimax": 2.2161732760270734e-07,
+    "minimax_abs_alpha2": 6.508408406998815e-08,
+    "ratio_to_shao": 40.67755254374259,
+    "limiting_stars": [
+      "SLy4(2.0)",
+      "DD2(1.8)"
+    ],
+    "c14_star_min": 1.2345857681999324e-07,
+    "c14_star_max": 3.273774220476471e-07
+  },
+  {
+    "subset": "Single-EOS mass spread: APR (1.2-2.0 Msun, 4 stars)",
+    "n_stars": 4,
+    "c14_minimax": 2.445392101927612e-07,
+    "minimax_abs_alpha2": 3.762131430622941e-08,
+    "ratio_to_shao": 23.51332144139338,
+    "limiting_stars": [
+      "APR(1.2)",
+      "APR(2.0)"
+    ],
+    "c14_star_min": 1.891520012188016e-07,
+    "c14_star_max": 3.092563814173548e-07
+  },
+  {
+    "subset": "Single-EOS mass spread: SLy4 (1.2-2.0 Msun, 4 stars)",
+    "n_stars": 4,
+    "c14_minimax": 2.0517330858515687e-07,
+    "minimax_abs_alpha2": 5.418088993138458e-08,
+    "ratio_to_shao": 33.86305620711536,
+    "limiting_stars": [
+      "SLy4(1.2)",
+      "SLy4(2.0)"
+    ],
+    "c14_star_min": 1.2345857681999324e-07,
+    "c14_star_max": 2.996121378899827e-07
+  },
+  {
+    "subset": "Single-EOS mass spread: BSk20 (1.2-2.0 Msun, 4 stars)",
+    "n_stars": 4,
+    "c14_minimax": 2.473348454534932e-07,
+    "minimax_abs_alpha2": 2.1941611970293096e-08,
+    "ratio_to_shao": 13.713507481433185,
+    "limiting_stars": [
+      "BSk20(1.2)",
+      "BSk20(2.0)"
+    ],
+    "c14_star_min": 2.153840310735489e-07,
+    "c14_star_max": 2.854990850790991e-07
+  },
+  {
+    "subset": "Single-EOS mass spread: BSk26 (1.2-2.0 Msun, 4 stars)",
+    "n_stars": 4,
+    "c14_minimax": 2.4873679230878157e-07,
+    "minimax_abs_alpha2": 2.1910539923238677e-08,
+    "ratio_to_shao": 13.694087452024172,
+    "limiting_stars": [
+      "BSk26(2.0)",
+      "BSk26(1.2)"
+    ],
+    "c14_star_min": 2.1672358237091763e-07,
+    "c14_star_max": 2.8685491862855875e-07
+  },
+  {
+    "subset": "Single-EOS mass spread: BSk25 (1.2-2.0 Msun, 4 stars)",
+    "n_stars": 4,
+    "c14_minimax": 2.67098295474709e-07,
+    "minimax_abs_alpha2": 2.9763282523996538e-08,
+    "ratio_to_shao": 18.602051577497836,
+    "limiting_stars": [
+      "BSk25(1.4)",
+      "BSk25(2.0)"
+    ],
+    "c14_star_min": 2.1547055036860716e-07,
+    "c14_star_max": 3.117313254058856e-07
+  },
+  {
+    "subset": "Single-EOS mass spread: BSk24 (1.2-2.0 Msun, 4 stars)",
+    "n_stars": 4,
+    "c14_minimax": 2.7294307694769026e-07,
+    "minimax_abs_alpha2": 2.616504573632963e-08,
+    "ratio_to_shao": 16.35315358520602,
+    "limiting_stars": [
+      "BSk24(2.0)",
+      "BSk24(1.4)"
+    ],
+    "c14_star_min": 2.2739393131229898e-07,
+    "c14_star_max": 3.121038983993066e-07
+  },
+  {
+    "subset": "Single-EOS mass spread: BSk21 (1.2-2.0 Msun, 4 stars)",
+    "n_stars": 4,
+    "c14_minimax": 2.729883636047866e-07,
+    "minimax_abs_alpha2": 2.777842211288598e-08,
+    "ratio_to_shao": 17.36151382055374,
+    "limiting_stars": [
+      "BSk21(2.0)",
+      "BSk21(1.4)"
+    ],
+    "c14_star_min": 2.2462422141864574e-07,
+    "c14_star_max": 3.1444286037368627e-07
+  },
+  {
+    "subset": "Single-EOS mass spread: BSk22 (1.2-2.0 Msun, 4 stars)",
+    "n_stars": 4,
+    "c14_minimax": 2.726364518672814e-07,
+    "minimax_abs_alpha2": 1.9424540657621255e-08,
+    "ratio_to_shao": 12.140337911013285,
+    "limiting_stars": [
+      "BSk22(2.0)",
+      "BSk22(1.4)"
+    ],
+    "c14_star_min": 2.3840334211686619e-07,
+    "c14_star_max": 3.0279742401078226e-07
+  },
+  {
+    "subset": "Single-EOS mass spread: DD2 (1.2-2.0 Msun, 4 stars)",
+    "n_stars": 4,
+    "c14_minimax": 3.042432139812135e-07,
+    "minimax_abs_alpha2": 1.8154202593737237e-08,
+    "ratio_to_shao": 11.346376621085772,
+    "limiting_stars": [
+      "DD2(1.4)",
+      "DD2(1.2)"
+    ],
+    "c14_star_min": 2.7255393476997256e-07,
+    "c14_star_max": 3.3633580270956815e-07
+  }
+]
