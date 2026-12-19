@@ -1,3 +1,4 @@
+[![DOI TAL independent coupled O(Omega^4) B4 and k4 2026-12-18](https://zenodo.org/badge/DOI/10.5281/zenodo.25399912.svg)](https://doi.org/10.5281/zenodo.25399912)
 [![DOI TAL Route 2 validation r4 2026-12-18](https://zenodo.org/badge/DOI/10.5281/zenodo.25397339.svg)](https://doi.org/10.5281/zenodo.25397339)
 [![DOI TAL l=1 stability v6 2026-12-18](https://zenodo.org/badge/DOI/10.5281/zenodo.25397294.svg)](https://doi.org/10.5281/zenodo.25397294)
 [![DOI TAL aether scan edition 3 2026-12-18](https://zenodo.org/badge/DOI/10.5281/zenodo.25397166.svg)](https://doi.org/10.5281/zenodo.25397166)
@@ -82,6 +83,23 @@ This record applies published Eöt-Wash Yukawa limits as an external constraint,
 Numerical cross-checks with Academia Co-scientist (AI-assisted); not peer review.
 
 Verification: `cd TimeFieldMass_2026-11-06 && sha256sum -c SHA256SUMS`.
+
+## TAL independent coupled O(Ω⁴) B₄ and k₄ cross-check — 2026-12-18
+
+**Independent derivation and numerical cross-check of the coupled O(Omega^4) spin-precession response (B4 and k4)** (2026-12-18)  
+Folder: [`TAL_independent_coupled_O4_B4_2026-12-18/`](TAL_independent_coupled_O4_B4_2026-12-18/) · License: CC BY-NC 4.0 · Zenodo DOI: [10.5281/zenodo.25399912](https://doi.org/10.5281/zenodo.25399912) · Concept DOI: [10.5281/zenodo.23680546](https://doi.org/10.5281/zenodo.23680546).
+
+The ZIP inner folder is `TAL_independent_coupled_O4_B4_2026-12-18`. No folder of that name is in `main`, so the tree stays under that name. The package is a second independent SymPy derivation and a 4th-order Hermite–Simpson sparse BVP cross-check against `o4_route3` of the TAL-coupled and admixture-coupled O(Ω⁴) neutron-star spin-precession response (B₄ and k₄). On the 7 benchmark rows, B₂ differs by 0.002–0.040%, B₄,delta by 0.023–0.036%, and k₄ stays within 0.087%. On the rescue grid a/b = 10..10^4, k₄ is +0.08%..+0.56% for a/b <= 1000, and −2.17% / −1.23% at 3000 / 10^4. The comparison is an independent cross-check, not new physics, and the validation r4 verdicts are unchanged. The Zenodo deposit archive is [`zenodo_deposit/TAL_independent_coupled_O4_B4_2026-12-18_EN_HU.zip`](TAL_independent_coupled_O4_B4_2026-12-18/zenodo_deposit/TAL_independent_coupled_O4_B4_2026-12-18_EN_HU.zip) (5955306 bytes, SHA-256 `bae5798a7ba1d236d970a18bbc4177610d35fef5475dec3aaab0d837ebb198be`, MD5 `091175fa25a0153db4ccdc4e94c526d3`). `ZENODO_ACADEMIA_METADATA_EN_HU.txt` is not in the repository folder. Author: David Szabolcsi (ORCID [0009-0005-6300-074X](https://orcid.org/0009-0005-6300-074X)).
+
+**Magyar:** A ZIP belső mappája `TAL_independent_coupled_O4_B4_2026-12-18`. Ilyen nevű mappa nincs a `main` ágon, ezért a fa ezen a néven áll. A csomag egy második, független SymPy-levezetés és negyedrendű Hermite–Simpson ritkamátrixos BVP-keresztellenőrzés az `o4_route3` ellen, a TAL-csatolt és keveréssel csatolt O(Ω⁴) neutroncsillag spinprecessziós válaszra (B₄ és k₄). A 7 benchmarksoron B₂ eltérése 0,002–0,040%, a B₄,delta eltérése 0,023–0,036%, és k₄ 0,087%-on belül marad. A mentőrácson, a/b = 10..10^4, k₄ értéke +0,08%..+0,56% ha a/b <= 1000, és −2,17% / −1,23% a 3000 / 10^4 pontokon. Független keresztellenőrzés, nem új fizika, és az r4 validálás ítéletei változatlanok. A Zenodo-archívum 5955306 bájt, SHA-256 `bae5798a7ba1d236d970a18bbc4177610d35fef5475dec3aaab0d837ebb198be`. Szerző: Szabolcsi Dávid (ORCID [0009-0005-6300-074X](https://orcid.org/0009-0005-6300-074X)).
+
+Research computation, not peer reviewed.
+
+© 2026 David Szabolcsi (ORCID: 0009-0005-6300-074X) · License: CC BY-NC 4.0 International — Commercial use only with the author's permission.
+
+© 2026 Szabolcsi Dávid (ORCID: 0009-0005-6300-074X) · Licenc: CC BY-NC 4.0 International — Kereskedelmi hasznosítás kizárólag a szerző engedélyével.
+
+Verification: `cd TAL_independent_coupled_O4_B4_2026-12-18 && sha256sum -c SHA256SUMS.txt`.
 
 ## TAL Route 2 validation, computed open items, revision r4 — 2026-12-18
 
@@ -293,6 +311,7 @@ From V34 on, GitHub version tags follow the Zenodo version number of the record;
 | V35 | [`TimeFieldMass_2026-11-04/`](TimeFieldMass_2026-11-04/) | v35 | [10.5281/zenodo.23964973](https://doi.org/10.5281/zenodo.23964973) |
 | V36 | [`TimeFieldMass_2026-11-06/`](TimeFieldMass_2026-11-06/) | v36 | [10.5281/zenodo.24022021](https://doi.org/10.5281/zenodo.24022021) |
 | V40 | [`YukawaExternalScreen_2026-11-08_phase1_r2/`](YukawaExternalScreen_2026-11-08_phase1_r2/) | index 39 | [10.5281/zenodo.24060636](https://doi.org/10.5281/zenodo.24060636) |
+| TAL independent coupled O(Omega^4) B4 and k4 2026-12-18 | [`TAL_independent_coupled_O4_B4_2026-12-18/`](TAL_independent_coupled_O4_B4_2026-12-18/) | — | [10.5281/zenodo.25399912](https://doi.org/10.5281/zenodo.25399912) |
 | TAL independent O(Omega^4) and coupled O(Omega^2) v2 2026-12-18 | [`TAL_independent_O4_coupled_O2_2026-12-18_v2/`](TAL_independent_O4_coupled_O2_2026-12-18_v2/) | — | [10.5281/zenodo.25393531](https://doi.org/10.5281/zenodo.25393531) |
 | TAL neutron-star sigma' v3 2026-12-14 | [`TAL_NS_sigma_prime_2026-12-14_v3/`](TAL_NS_sigma_prime_2026-12-14_v3/) | — | [10.5281/zenodo.25229897](https://doi.org/10.5281/zenodo.25229897) |
 | TAL microscopic action 2026-12-14 | [`TAL_mikro_akcio_2026-12-14/`](TAL_mikro_akcio_2026-12-14/) | — | [10.5281/zenodo.25198968](https://doi.org/10.5281/zenodo.25198968) |
@@ -409,6 +428,7 @@ Previous version: V23 (Zenodo V23, DOI [10.5281/zenodo.23639084](https://doi.org
 | v14 | Previous version | [`10.5281/zenodo.23217189`](https://doi.org/10.5281/zenodo.23217189) |
 | Parent | Parent record of v17 | [`10.5281/zenodo.22983681`](https://doi.org/10.5281/zenodo.22983681) |
 | V40 (external screen phase1 r2; Zenodo version index 39) | [Weak-field forces and external constraints, phase 1 r2](YukawaExternalScreen_2026-11-08_phase1_r2/) | [`10.5281/zenodo.24060636`](https://doi.org/10.5281/zenodo.24060636) |
+| TAL independent coupled O(Omega^4) B4 and k4 2026-12-18 | [Independent derivation and numerical cross-check of the coupled O(Omega^4) spin-precession response (B4 and k4)](TAL_independent_coupled_O4_B4_2026-12-18/) | [`10.5281/zenodo.25399912`](https://doi.org/10.5281/zenodo.25399912) |
 | TAL independent O(Omega^4) and coupled O(Omega^2) v2 2026-12-18 | [Independent second-code verification of pure-aether O(Omega^4) and coupled scalar-aether O(Omega^2) neutron-star observables, v2 audit package](TAL_independent_O4_coupled_O2_2026-12-18_v2/) | [`10.5281/zenodo.25393531`](https://doi.org/10.5281/zenodo.25393531) |
 | TAL neutron-star sigma' v3 2026-12-14 | [Second-order aether sensitivity σ′ of neutron stars with the TAL scalar coupling, v3](TAL_NS_sigma_prime_2026-12-14_v3/) | [`10.5281/zenodo.25229897`](https://doi.org/10.5281/zenodo.25229897) |
 | TAL microscopic action 2026-12-14 | [A microscopic action for the TAL candidate U2-Y](TAL_mikro_akcio_2026-12-14/) | [`10.5281/zenodo.25198968`](https://doi.org/10.5281/zenodo.25198968) |

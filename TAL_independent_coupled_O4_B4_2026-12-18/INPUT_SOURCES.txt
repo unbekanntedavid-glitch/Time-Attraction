@@ -1,0 +1,14 @@
+Input Sources & Provenance (Read-Only)
+======================================
+1. Piecewise-polytrope EOS parameters (SLy, APR4, H4, MPA1):
+   Read, Lackey, Owen & Friedman, Phys. Rev. D 79, 124032 (2009), Tables II & III (arXiv:0812.2163).
+   Implemented independently in code/eos_read2009.py (CODATA 2018 G, c; IAU 2015 nominal M_sun).
+
+2. Covariant TAL + Einstein-aether + admixture action:
+   Derived from first principles in SymPy (code/derive_coupled_o4.py, code/verify_coupled_o4_symbolic.py)
+   using the covariant action S = int sqrt(-g) [(R + L_ae)/(16 pi) - c0/(8 pi) x (d chi)^2 + x c0 chi ((eps - 3 fr P) + kS (eps + P)(gamma^2 - 1))].
+
+3. Reference comparison target (results/o4_route3_reference.json):
+   Read-only numerical outputs from o4_route3.py published in the TAL Route 2 validation package
+   (r4, DOI 10.5281/zenodo.25397339) and the pure-aether independent cross-check package
+   (v2, DOI 10.5281/zenodo.25393531). No solver code from o4_route3.py is imported, wrapped, or reused.
