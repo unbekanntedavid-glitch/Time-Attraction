@@ -1,0 +1,42 @@
+{
+  "timestamp_utc": "2026-12-19T11:25:30Z",
+  "runtime_s": 5.507,
+  "checks": {
+    "aether_unit_norm": true,
+    "static_K_equals_minus_c14_a2": true,
+    "variational_sign_T_phi": true,
+    "static_aether_conservation_identically_zero": true,
+    "bianchi_total_conservation_zero": true,
+    "algebraic_rr_constraint_verified": true,
+    "physical_a_r_branch_gr_limit": true,
+    "exact_gr_limit_m_prime_and_nu_prime": true,
+    "pure_aether_limit_G_N": "G_bare / (1 - c14/2)",
+    "time_dependent_hamiltonian_constraint": true,
+    "time_dependent_momentum_constraint": true,
+    "hyperbolic_ghost_free_b1": true,
+    "gw170817_exact_strong_family_sT2_eq_1": true
+  },
+  "formulas": {
+    "T_ae_t_t": "(c1 + c4)*(-2*r*(Derivative(lam(r), r) + Derivative(nu(r), r))*Derivative(nu(r), r) + 4*r*Derivative(lam(r), r)*Derivative(nu(r), r) + r*Derivative(nu(r), r)**2 - 2*r*Derivative(nu(r), (r, 2)) - 4*Derivative(nu(r), r))*exp(-2*lam(r))/(16*pi*r)",
+    "T_ae_r_r": "(-c1 - c4)*exp(-2*lam(r))*Derivative(nu(r), r)**2/(16*pi)",
+    "T_ae_th_th": "(c1 + c4)*exp(-2*lam(r))*Derivative(nu(r), r)**2/(16*pi)",
+    "a_r_physical_branch": "(psi**2*r**2*(1 - 2*m(r)/r) + 8*pi*r**2*A(phi(r))**4*P_j(r) + 2*m(r)/r)/(r*(1 - 2*m(r)/r)*(sqrt(c14*(psi**2*r**2*(1 - 2*m(r)/r) + 8*pi*r**2*A(phi(r))**4*P_j(r) + 2*m(r)/r)/(2 - 4*m(r)/r) + 1) + 1))",
+    "m_prime_ode": "(-a_r**2*c1**2*r**3 + 2*a_r**2*c1**2*r**2*m(r) - 2*a_r**2*c1*c4*r**3 + 4*a_r**2*c1*c4*r**2*m(r) + a_r**2*c1*r**3 - 2*a_r**2*c1*r**2*m(r) - a_r**2*c4**2*r**3 + 2*a_r**2*c4**2*r**2*m(r) + a_r**2*c4*r**3 - 2*a_r**2*c4*r**2*m(r) - 2*a_r*c1*r**2 + 4*a_r*c1*r*m(r) - 2*a_r*c4*r**2 + 4*a_r*c4*r*m(r) + 2*c1*psi**2*r**3 - 4*c1*psi**2*r**2*m(r) - 16*pi*c1*r**3*A(phi(r))**4*P_j(r) + 2*c1*m(r) + 2*c4*psi**2*r**3 - 4*c4*psi**2*r**2*m(r) - 16*pi*c4*r**3*A(phi(r))**4*P_j(r) + 2*c4*m(r) - 2*psi**2*r**3 + 4*psi**2*r**2*m(r) - 16*pi*r**3*A(phi(r))**4*eps_j(r))/(2*c1*r + 2*c4*r - 4*r)",
+    "nu_double_prime_ode": "(-a_r**3*c1**2*r**4 + 2*a_r**3*c1**2*r**3*m(r) - 2*a_r**3*c1*c4*r**4 + 4*a_r**3*c1*c4*r**3*m(r) + a_r**3*c1*r**4 - 2*a_r**3*c1*r**3*m(r) - a_r**3*c4**2*r**4 + 2*a_r**3*c4**2*r**3*m(r) + a_r**3*c4*r**4 - 2*a_r**3*c4*r**3*m(r) - 5*a_r**2*c1*r**3 + 10*a_r**2*c1*r**2*m(r) - 5*a_r**2*c4*r**3 + 10*a_r**2*c4*r**2*m(r) + 4*a_r**2*r**3 - 8*a_r**2*r**2*m(r) + 2*a_r*c1*psi**2*r**4 - 4*a_r*c1*psi**2*r**3*m(r) - 16*pi*a_r*c1*r**4*A(phi(r))**4*P_j(r) - 4*a_r*c1*r**2 + 8*a_r*c1*r*m(r) + 2*a_r*c4*psi**2*r**4 - 4*a_r*c4*psi**2*r**3*m(r) - 16*pi*a_r*c4*r**4*A(phi(r))**4*P_j(r) - 4*a_r*c4*r**2 + 8*a_r*c4*r*m(r) - 2*a_r*psi**2*r**4 + 4*a_r*psi**2*r**3*m(r) - 16*pi*a_r*r**4*A(phi(r))**4*eps_j(r) + 4*a_r*r**2 - 4*a_r*r*m(r) + 2*psi**2*r**3 - 4*psi**2*r**2*m(r) - 32*pi*r**3*A(phi(r))**4*P_j(r) - 16*pi*r**3*A(phi(r))**4*eps_j(r) + 4*m(r))/(2*c1*r**3 - 4*c1*r**2*m(r) + 2*c4*r**3 - 4*c4*r**2*m(r) - 4*r**3 + 8*r**2*m(r))",
+    "psi_prime_ode": "(-a_r*psi*r*(r - 2*m(r)) - 2*psi*(r - 2*m(r)) + psi*(mp*r - m(r)) + 4*pi*r**2*(-3*P_j(r) + eps_j(r))*A(phi(r))**3*Derivative(A(phi(r)), phi(r)))/(r*(r - 2*m(r)))",
+    "Box_phi_time_dependent": "(r*(-(Derivative(lam_t(t, r), t) + Derivative(nu_t(t, r), t))*Derivative(phi_t(t, r), t) + 2*Derivative(nu_t(t, r), t)*Derivative(phi_t(t, r), t) - Derivative(phi_t(t, r), (t, 2)))*exp(2*lam_t(t, r)) + (r*(Derivative(lam_t(t, r), r) + Derivative(nu_t(t, r), r))*Derivative(phi_t(t, r), r) - 2*r*Derivative(lam_t(t, r), r)*Derivative(phi_t(t, r), r) + r*Derivative(phi_t(t, r), (r, 2)) + 2*Derivative(phi_t(t, r), r))*exp(2*nu_t(t, r)))*exp(-2*lam_t(t, r) - 2*nu_t(t, r))/r",
+    "s_T2": "-1/(c1 + c3 - 1)",
+    "s_V2": "(-c1 + (c1 - c3)*(c1 + c3)/2)/((c1 + c4)*(c1 + c3 - 1))",
+    "s_S2": "(c1 + c2 + c3)*(c1 + c4 - 2)/((c1 + c4)*(c1 + c3 - 1)*(c1 + 3*c2 + c3 + 2))",
+    "strong_family_s_S2": "3*(2 - kap)/(9*kap + 4)"
+  },
+  "b1_benchmark_speeds": {
+    "c14": 5e-10,
+    "c13": 0.0,
+    "c123": 4e-06,
+    "s_T2": 1.0,
+    "s_V2": 10000.0,
+    "s_S2": 7999.95199828801,
+    "s_phi2": 1.0
+  }
+}
