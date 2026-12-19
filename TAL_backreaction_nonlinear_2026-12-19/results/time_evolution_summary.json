@@ -1,0 +1,48 @@
+{
+  "runtime_s": 24.12,
+  "cfl_number": 0.25,
+  "kreiss_oliger_eps": 0.02,
+  "R_max_km": 80.0,
+  "t_end_km": 240.0,
+  "t_end_ms": 0.8006,
+  "ell0_TAL_b1": {
+    "f_kHz": 2.3998908776987857,
+    "gamma_inv_ms": -1.9198374194760952,
+    "max_abs": 0.00025197546572158915
+  },
+  "ell0_k0p1": {
+    "f_kHz": 2.3955638079073758,
+    "gamma_inv_ms": -7.143163709113613,
+    "max_abs": 0.00025303107246132435,
+    "max_abs_dm_ext_km": 3.088293921912087e-05
+  },
+  "ell0_tachyonic_beta_m7p5": {
+    "y_init": 0.0001809828883498176,
+    "y_peak": 0.22494745639724617,
+    "y_late_mean": 0.21378572441162763,
+    "growth_rate_inv_ms": 12.874770311060933,
+    "nonlinearly_saturated": true
+  },
+  "ell1_TAL_b1": {
+    "f_kHz": 4.7997817553975715,
+    "gamma_inv_ms": -10.217663638351219,
+    "max_abs": 0.0006536086053506837
+  },
+  "ell1_k0p1": {
+    "f_kHz": 4.7997817553975715,
+    "gamma_inv_ms": -11.16701695444567,
+    "max_abs": 0.0006499318376427058
+  },
+  "ell1_beta_m5p5_stabilized": {
+    "f_kHz": 4.7997817553975715,
+    "gamma_inv_ms": -8.400741714764953,
+    "max_abs": 0.0007779216015201094
+  },
+  "ell1_tachyonic_beta_m20": {
+    "y_init": 0.00027178701492534845,
+    "y_peak": 0.09120078506449326,
+    "y_late_mean": 0.07383505924762175,
+    "growth_rate_inv_ms": 21.398497122291793,
+    "nonlinearly_saturated": true
+  }
+}

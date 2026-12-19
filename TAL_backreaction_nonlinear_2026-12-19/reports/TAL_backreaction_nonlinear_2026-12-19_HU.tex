@@ -1,0 +1,129 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[magyar]{babel}
+\usepackage{lmodern}
+\usepackage[margin=2.0cm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,xcolor,hyperref,float}
+\hypersetup{colorlinks=true, linkcolor=blue!60!black, urlcolor=blue!60!black, citecolor=blue!60!black}
+
+\title{\textbf{\"Onkonzisztens nemline\'aris metrika-visszacsatol\'as \'es id\H{o}f\"ugg\H{o} fejl\H{o}d\'es a csatolt TAL skal\'ar--Einstein--\'eter neutroncsillag-rendszerben}\\[4pt]
+\large Egzakt mezei egyenletek, k\'et m\'odszerrel ellen\H{o}rz\"ott statikus egyens\'ulyok nukle\'aris EOS-ekkel \'es nemline\'aris radi\'alis ($\ell=0$) \'es dipol\'aris ($\ell=1$) dinamika}
+\author{Szabolcsi D\'avid\\ \small ORCID: 0009-0005-6300-074X}
+\date{2026. december 19.}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Jelen munk\'aban levezetj\"uk, megoldjuk \'es numerikusan valid\'aljuk a csatolt Id\H{o}vonz\'as T\"orv\'enye (TAL) skal\'ar--Einstein--\'eter neutroncsillag-rendszer \"onkonzisztens nemline\'aris metrika-visszacsatol\'asi egyenleteit \'es id\H{o}f\"ugg\H{o} perturb\'aci\'os dinamik\'aj\'at re\'alis nukle\'aris \'allapotegyenletekkel (SLy4, BSk24, DD2). El\H{o}sz\"or a kovari\'ans Einstein-keretbeli hat\'asb\'ol f\"uggetlen SymPy-levezet\'essel (13/13 sikeres ellen\H{o}rz\'es, 5.51\,s) igazoljuk a statikus g\"ombszimmetrikus energia-impulzus tenzorokat, az $a_r = \nu'$ algebrai $rr$-k\'enyszer kiolt\'asmentes fizikai \'ag\'at, a $\nabla_a(T^{(m)} + T^{(\phi)} + T^{(\mathrm{ae})})^a_{\ b} = 0$ Bianchi-azonoss\'agot, az egzakt \'AR \'es tiszta Einstein--\'eter hat\'areseteket ($G_N = G_{\mathrm{bare}}/(1 - c_{14}/2)$), az id\H{o}f\"ugg\H{o} Hamilton- \'es impulzusk\'enyszereket, valamint a hiperbolikus, szellemmentes karakterisztikus hull\'amsebess\'egeket. M\'asodszor megoldjuk a csatolt nemline\'aris perem\'ert\'ek-feladatot SLy4, BSk24 \'es DD2 mellett $M_{\mathrm{GR}} = 1{,}4\,M_\odot$ \'es $2{,}0\,M_\odot$ t\"omegekre $\kappa = c_0 x = c_{14} \in [10^{-6}, 10^{-1}]$ \'es $\beta \in [-6{,}0, 0{,}0]$ tartom\'anyban. Gyenge csatol\'asn\'al ($\kappa = 10^{-6}$) a nemline\'aris megold\'o $7{,}8\times 10^{-7}$--$9{,}1\times 10^{-7}$ relat\'iv pontoss\'aggal tart a line\'aris tesztmez\H{o}-megold\'ohoz ($>100\times$ szigor\'ubb a $10^{-4}$ k\"usz\"obn\'el); er\H{o}s csatol\'asn\'al ($\kappa = 10^{-1}$, $1{,}4\,M_\odot$) a $(\Delta M/M, \Delta R_J/R, \Delta I/I)$ eltol\'od\'asok SLy4-re $(-2{,}75\%, -1{,}99\%, -7{,}86\%)$, BSk24-re $(-3{,}60\%, -2{,}30\%, -9{,}56\%)$, DD2-re $(-4{,}02\%, -2{,}46\%, -10{,}39\%)$. Az 1. m\'odszer (DOP853 l\"ov\H{o}elj\'ar\'as) \'es a f\"uggetlen 2. m\'odszer (glob\'alis 4. rend\H{u} kollok\'aci\'os BVP) \"osszevet\'ese mind a nyolc referenciaponton $3{,}5\times 10^{-11}$--$8{,}8\times 10^{-9}$ t\"omeg-, $4{,}6\times 10^{-12}$--$9{,}8\times 10^{-10}$ sug\'ar- \'es $4{,}6\times 10^{-10}$--$2{,}0\times 10^{-8}$ skal\'art\"olt\'es-egyez\'est ad. Harmadszor a 4. rend\H{u} Kreiss--Oliger disszip\'aci\'oval \'es Sommerfeld peremfelt\'etellel ell\'atott RK4 id\H{o}fejl\H{o}d\'esi megold\'o igazolja a csillapod\'o kv\'azinorm\'alis lecseng\'est gyenge \'es er\H{o}s tartom\'anyban, megmutatja a tachionos $\ell=0$ ($\beta=-7{,}5$) \'es $\ell=1$ ($\beta=-20$) instabilit\'asok v\'eges amplit\'ud\'oj\'u nemline\'aris tel\'it\H{o}d\'es\'et (mik\"ozben a $2/r^2$ centrifug\'alis g\'at $\beta=-5{,}5$-n\'el stabiliz\'alja az $\ell=1$ m\'odust), \'es pontos m\'asodrend\H{u} 3-szint\H{u} r\'acskonvergenci\'at ($N = 200, 400, 800$) \'er el a Hamilton-k\'enyszerre ($p = 1.96$), az impulzusk\'enyszerre ($p = 2.00$) \'es az energiamegmarad\'asra ($p = 2.00$). A 3+1D hidrodinamikai kett\H{o}scsillag-\"osszeolvad\'asi szimul\'aci\'ok nyitott ir\'anyok maradnak.
+\end{abstract}
+
+\section{Kovari\'ans hat\'as, egzakt mezei egyenletek \'es szimbolikus ellen\H{o}rz\'es}
+Geometriai egys\'egekben ($G = c = 1$, hosszak $\mathrm{km}$-ben; SI-\'atv\'alt\'as: $G = 6{,}67430\times 10^{-11}\,\mathrm{m^3\,kg^{-1}\,s^{-2}}$, $c = 2{,}99792458\times 10^8\,\mathrm{m\,s^{-1}}$, $GM_\odot/c^2 = 1{,}476625038\,\mathrm{km}$, $1\,\mathrm{km}/c = 3{,}335641\times 10^{-6}\,\mathrm{s}$, $I\,[\mathrm{kg\,m^2}] = 1{,}346635\times 10^{36}\,I_{\mathrm{geom}}\,[\mathrm{km^3}]$) a kovari\'ans Einstein-keretbeli TAL skal\'ar + Einstein--\'eter hat\'as:
+\begin{equation}
+S = \int d^4x\sqrt{-g}\left[\frac{R}{16\pi} - \frac{1}{16\pi}K^{ab}_{\ \ mn}\nabla_a u^m \nabla_b u^n + \lambda_{\mathrm{ae}}(g_{ab}u^a u^b + 1) - \frac{1}{8\pi}g^{ab}\partial_a\phi\,\partial_b\phi\right] + S_m\big[\psi_m, A(\phi)^2 g_{ab}\big],
+\end{equation}
+ahol $A(\phi) = \exp(-\alpha_0\phi + \tfrac{1}{2}\beta\phi^2)$, $\alpha(\phi) = -\alpha_0 + \beta\phi$, $\alpha_0 = \sqrt{c_0 x}$. A \texttt{derivation/derive\_nonlinear\_backreaction.py} f\"uggetlen SymPy-levezet\'es bizony\'itja a $K^{ab}_{\ \ mn}\nabla_a u^m\nabla_b u^n = -c_{14}e^{-2\lambda}a_r^2$, $\nabla_a T^{(\mathrm{ae})a}_{\ \ b} = 0$, $\nabla_a T^{a}_{\mathrm{tot},b} = 0$ azonoss\'agokat \'es az egzakt statikus rendszert:
+\begin{equation}
+a_r = \frac{Q}{r f\left(1 + \sqrt{1 + \frac{c_{14}Q}{2f}}\right)}, \qquad Q \equiv \frac{2m}{r} + 8\pi r^2 A^4 \tilde{P} + r^2 f \psi^2, \qquad f \equiv 1 - \frac{2m}{r},
+\end{equation}
+\begin{equation}
+m'(r) = \frac{1}{1 - c_{14}/2}\left[4\pi r^2 A^4 \tilde{\varepsilon} + \frac{1}{2}r^2 f \psi^2 + c_{14}\left(4\pi r^2 A^4 \tilde{P} - \frac{1}{2}r^2 f \psi^2 - \frac{m}{2r} + \frac{1}{2}r f a_r + \frac{c_{14}-1}{4}r^2 f a_r^2\right)\right].
+\end{equation}
+A GW170817-egzakt ($c_{13} = 0$) csal\'adon ($c_1 = -c_3 = c_2 = \tfrac{3}{2}\kappa, c_4 = -\tfrac{1}{2}\kappa$) a sebess\'egek $s_T^2 = 1$, $s_V^2 = 3/2$, $s_S^2 = 3(2-\kappa)/(9\kappa + 4) > 0$, $s_\phi^2 = 1$ ($0 < \kappa < 2$).
+
+\section{\"Onkonzisztens nemline\'aris statikus egyens\'ulyok \'es k\'etm\'odszeres valid\'aci\'o}
+\begin{table}[H]
+\centering
+\caption{\'AR referencia-alap\'ert\'ekek, gyenge csatol\'as\'u ($\kappa=10^{-6}$) konvergencia a line\'aris tesztmez\H{o}-megold\'ohoz \'es er\H{o}s csatol\'as\'u ($\kappa=10^{-1}$) visszacsatol\'asi eltol\'od\'asok.}
+\small
+\begin{tabular}{lrrrrrrrr}
+\toprule
+EOS & $M_{\mathrm{GR}}$ [$M_\odot$] & $R_{\mathrm{GR}}$ [km] & $I_{\mathrm{GR}}$ [$10^{38}\,\mathrm{kg\,m^2}$] & $\delta Q_s^{\mathrm{lin}}(10^{-6})$ & $\Delta M/M$ & $\Delta R_J/R$ & $\Delta I/I$ & $Q_s(0{,}1)$ [km] \\
+\midrule
+SLy4 & 1.4 & 11.701 & 1.366 & $7.84 \times 10^{-7}$ & -2.75\% & -1.99\% & -7.86\% & 0.4008 \\
+SLy4 & 2.0 & 10.621 & 1.999 & $6.26 \times 10^{-7}$ & -0.28\% & -1.50\% & -3.19\% & 0.3082 \\
+BSk24 & 1.4 & 12.591 & 1.581 & $8.73 \times 10^{-7}$ & -3.60\% & -2.30\% & -9.56\% & 0.4189 \\
+BSk24 & 2.0 & 12.302 & 2.535 & $5.65 \times 10^{-7}$ & -0.31\% & -1.17\% & -2.79\% & 0.4429 \\
+DD2 & 1.4 & 13.198 & 1.703 & $9.15 \times 10^{-7}$ & -4.02\% & -2.46\% & -10.39\% & 0.4267 \\
+DD2 & 2.0 & 13.133 & 2.815 & $5.83 \times 10^{-7}$ & -0.77\% & -1.28\% & -3.70\% & 0.4834 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{../figures/fig1_backreaction_shifts.pdf}
+\caption{\"Onkonzisztens nemline\'aris metrika-visszacsatol\'asi eltol\'od\'asok \'es skal\'art\"olt\'es a $\kappa = c_0 x = c_{14}$ csatol\'as f\"uggv\'eny\'eben SLy4, BSk24 \'es DD2 mellett.}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Spont\'an skalariz\'aci\'os tartom\'any ($\alpha_0 = \sqrt{x_{\mathrm{TAL}}}, c_{14} = 5\times 10^{-10}$) $\beta = -5{,}0$ \'es $-6{,}0$ mellett.}
+\small
+\begin{tabular}{lrrrrrrr}
+\toprule
+EOS & $M_{\mathrm{GR}}$ [$M_\odot$] & $Q_s(-5)$ [km] & $\Delta M/M(-5)$ & $\Delta I/I(-5)$ & $Q_s(-6)$ [km] & $\Delta M/M(-6)$ & $\Delta I/I(-6)$ \\
+\midrule
+SLy4 & 1.4 & +0.5407 & -4.53\% & -4.75\% & +0.9235 & -16.50\% & -19.40\% \\
+SLy4 & 2.0 & +0.0476 & +0.04\% & +0.11\% & +1.2122 & +19.15\% & +69.52\% \\
+BSk24 & 1.4 & +0.3112 & -1.77\% & -2.20\% & +0.8145 & -15.00\% & -19.54\% \\
+BSk24 & 2.0 & +1.2258 & +2.79\% & +20.40\% & +1.9496 & +2.22\% & +39.51\% \\
+DD2 & 1.4 & +0.1476 & -0.42\% & -0.55\% & +0.7562 & -13.57\% & -18.24\% \\
+DD2 & 2.0 & +1.1915 & -1.72\% & +8.42\% & +1.7698 & -7.49\% & +9.58\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{F\"uggetlen k\'etm\'odszeres keresztellen\H{o}rz\'es: 1. m\'odszer (DOP853 l\"ov\H{o}elj\'ar\'as) vs 2. m\'odszer (glob\'alis kollok\'aci\'os BVP).}
+\small
+\begin{tabular}{lclrrrr}
+\toprule
+EOS & $M_{\mathrm{GR}}$ [$M_\odot$] & Tartom\'any & $\delta M/M$ & $\delta R_J/R_J$ & $\delta Q_s/Q_s$ & M2 max RMS \\
+\midrule
+SLy4 & 1.4 & Gyenge ($\kappa=10^{-4}$) & $3.20 \times 10^{-10}$ & $3.16 \times 10^{-11}$ & $4.55 \times 10^{-10}$ & $9.95 \times 10^{-9}$ \\
+SLy4 & 1.4 & Er\H{{o}}s ($\kappa=10^{-1}$) & $1.14 \times 10^{-10}$ & $1.07 \times 10^{-11}$ & $1.05 \times 10^{-9}$ & $9.98 \times 10^{-9}$ \\
+BSk24 & 1.4 & Er\H{{o}}s ($\kappa=10^{-1}$) & $6.26 \times 10^{-11}$ & $1.98 \times 10^{-10}$ & $1.28 \times 10^{-9}$ & $9.91 \times 10^{-9}$ \\
+DD2 & 1.4 & Er\H{{o}}s ($\kappa=10^{-1}$) & $8.79 \times 10^{-9}$ & $9.80 \times 10^{-10}$ & $8.70 \times 10^{-9}$ & $9.97 \times 10^{-9}$ \\
+SLy4 & 2.0 & Er\H{{o}}s ($\kappa=10^{-1}$) & $3.54 \times 10^{-11}$ & $1.81 \times 10^{-11}$ & $1.50 \times 10^{-9}$ & $9.98 \times 10^{-9}$ \\
+BSk24 & 2.0 & Er\H{{o}}s ($\kappa=10^{-1}$) & $2.32 \times 10^{-10}$ & $4.63 \times 10^{-12}$ & $2.19 \times 10^{-9}$ & $9.99 \times 10^{-9}$ \\
+DD2 & 2.0 & Er\H{{o}}s ($\kappa=10^{-1}$) & $7.66 \times 10^{-9}$ & $1.37 \times 10^{-10}$ & $8.64 \times 10^{-9}$ & $9.90 \times 10^{-9}$ \\
+SLy4 & 1.4 & Skalariz\'alt ($\beta=-5{,}0$) & $1.91 \times 10^{-9}$ & $5.34 \times 10^{-10}$ & $1.98 \times 10^{-8}$ & $9.96 \times 10^{-9}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{../figures/fig2_convergence_and_crosscheck.pdf}
+\caption{Balra: gyenge csatol\'as\'u $O(\kappa)$ konvergencia a line\'aris tesztmez\H{o}-megold\'ohoz. Jobbra: az 1. \'es 2. m\'odszer relat\'iv elt\'er\'esei.}
+\end{figure}
+
+\section{Nemline\'aris id\H{o}f\"ugg\H{o} fejl\H{o}d\'es ($\ell=0, 1$) \'es 3-szint\H{u} r\'acskonvergencia}
+Cellak\"ozepelt m\'asodrend\H{u} fluxuskonzervat\'iv r\'acson ($r \in [0, 80\,\mathrm{km}]$), RK4 id\H{o}l\'eptet\'essel ($\mathrm{CFL} = 0{,}25$), 4. rend\H{u} Kreiss--Oliger disszip\'aci\'oval ($\epsilon_{\mathrm{KO}} = 0{,}02$) \'es Sommerfeld sug\'arz\'o peremfelt\'etellel (\texttt{code/evolve\_nonlinear\_tal.py}) az al\'abbi eredm\'enyeket kaptuk:
+(i) csillapod\'o kv\'azinorm\'alis lecseng\'es gyenge ($\mathrm{TAL}\ b_1$: $\ell=0$ $f=2.40\,\mathrm{kHz}$, $\gamma=-1.92\,\mathrm{ms}^{-1}$; $\ell=1$ $f=4.80\,\mathrm{kHz}$, $\gamma=-10.22\,\mathrm{ms}^{-1}$) \'es er\H{o}s ($\kappa=0{,}1$: $\ell=0$ $\gamma=-7.14\,\mathrm{ms}^{-1}$, $\max|\delta m|=3.09e-05\,\mathrm{km}$; $\ell=1$ $\gamma=-11.17\,\mathrm{ms}^{-1}$) tartom\'anyban;
+(ii) v\'eges amplit\'ud\'oj\'u nemline\'aris tel\'it\H{o}d\'es tachionos radi\'alis ($\ell=0, \beta=-7{,}5$: n\"oveked\'es $\gamma=+12.87\,\mathrm{ms}^{-1}$, plat\'o $|\delta\phi_{\mathrm{core}}|\approx 0.2138$) \'es dipol\'aris ($\ell=1, \beta=-20$: n\"oveked\'es $\gamma=+21.40\,\mathrm{ms}^{-1}$, plat\'o $|\delta\phi_{1,\mathrm{core}}|\approx 0.0738$) instabilit\'asokra, m\'ig a $2/r^2$ centrifug\'alis g\'at $\beta=-5{,}5$-n\'el stabiliz\'alja az $\ell=1$ m\'odust ($\gamma=-8.40\,\mathrm{ms}^{-1}$);
+(iii) pontos m\'asodrend\H{u} 3-szint\H{u} r\'acskonvergencia ($N = 200, 400, 800$): $p_{\mathcal{H}} = (1.87, 1.96)$, $p_{\mathcal{M}} = (2.04, 2.00)$, $p_E = (2.00, 2.00)$.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{../figures/fig3_nonlinear_waveforms.pdf}
+\caption{Nemline\'aris id\H{o}fejl\H{o}d\'esi hull\'amform\'ak SLy4 ($1{,}4\,M_\odot$) h\'attereken stabil \'es tachionos tartom\'anyban ($\ell=0, 1$).}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{../figures/fig4_grid_convergence_3level.pdf}
+\caption{H\'aromszint\H{u} r\'acskonvergencia ($N=200, 400, 800$) a Hamilton-k\'enyszerre, az impulzusk\'enyszerre \'es az energiamegmarad\'asra.}
+\end{figure}
+
+\section{Hat\'ask\"or \'es nyitott ir\'anyok}
+Ez az arch\'ivum a csatolt TAL skal\'ar--Einstein--\'eter neutroncsillag-szektor g\"ombszimmetrikus statikus metrika-visszacsatol\'as\'at \'es csatolt nemline\'aris $\ell=0, 1$ id\H{o}fejl\H{o}d\'es\'et igazolja. A 3+1D hidrodinamikai kett\H{o}scsillag-\"osszeolvad\'asi szimul\'aci\'ok, a 3D nem-tengelyszimmetrikus visszacsatol\'as \'es az egy\"uttes bayesi MCMC-illeszt\'es nyitott ir\'anyok maradnak.
+
+\vfill
+\noindent\rule{\textwidth}{0.4pt}\\[4pt]
+\footnotesize \copyright\ 2026 Szabolcsi D\'avid (ORCID: 0009-0005-6300-074X) $\cdot$ Licenc: CC BY-NC 4.0 International --- Kereskedelmi hasznos\'it\'as kiz\'ar\'olag a szerz\H{o} enged\'ely\'evel.
+\end{document}
