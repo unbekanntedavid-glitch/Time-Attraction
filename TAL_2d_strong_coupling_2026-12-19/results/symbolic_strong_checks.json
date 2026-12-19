@@ -1,0 +1,11 @@
+{
+  "sector0_weak_coupling_match_exact": true,
+  "hilbert_scalar_Tmunu_exact": true,
+  "hilbert_aether_spherical_c14_exact": true,
+  "m0_even_kinetic_diagonal": true,
+  "psi0_zero_gyroscopic_exact": true,
+  "psi0_kinetic_diagonal": true,
+  "psi90_gyro_vanishes_at_Om0_exact": true,
+  "omega0_kinetic_isotropy_exact": true,
+  "elapsed_s": 14.697
+}

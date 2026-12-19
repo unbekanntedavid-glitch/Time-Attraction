@@ -1,0 +1,180 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[magyar]{babel}
+\usepackage{lmodern}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{siunitx}
+\usepackage{caption}
+\usepackage{microtype}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black,
+  pdftitle={Onkonzisztens 2D eros csatolasu forgo TAL-Einstein-eter neutroncsillagok es dinamikai stabilitasi elemzes},
+  pdfauthor={Szabolcsi David (ORCID: 0009-0005-6300-074X)}
+}
+
+\title{\textbf{Önkonzisztens 2D erős csatolású forgó TAL--Einstein--éter neutroncsillagok és dinamikai stabilitási elemzés}}
+\author{Szabolcsi Dávid \\ \small ORCID: \texttt{0009-0005-6300-074X}}
+\date{2026. december 19.}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Ebben a tanulmányban egy önkonzisztens, kétdimenziós (2D) erős csatolású relativisztikus egyensúlyi megoldót és 2D forgó dinamikai stabilitási elemzést mutatunk be az Idővonzás Törvénye (TAL) csatolt Einstein--éter elméletében, kiterjesztve a gyenge csatolású tengelyszimmetrikus tesztmezős alapesetünket (DOI: \texttt{10.5281/zenodo.25415027}) a metrikus visszacsatolás és a nem-tengelyszimmetrikus perturbációs spektrumok tartományára. A kovariáns hatásból kiindulva szimbolikus variációval (8/8 sikeres SymPy-ellenőrzés) levezetjük az egzakt $T^{(\phi+\mathrm{ae})}_{\mu\nu}$ Hilbert-féle energiaimpulzus-tenzort, beleértve az egység-időszerű éter Lagrange-multiplikátor projekcióját és a nemlineáris TAL exponenciális lapse-csatolást ($e^{-x c_0 \chi_0}$). A visszacsatolást önkonzisztensen beépítjük a 2D Komatsu--Eriguchi--Hachisu / Cook--Shapiro--Teukolsky (KEH/CST) egyensúlyi megoldóba és egy 2D Gauss--Lobatto--Legendre spektrális elemes (GLL-SEM) megoldóba, majd három nukleáris állapotegyenletre (\texttt{SLy4}, \texttt{BSk24}, \texttt{DD2}) kiszámítjuk az $M = 1{,}4\,M_\odot$ tömegű egyensúlyokat statikus esettől ($f = 0$) a Kepler-határ közeli gyors forgásig ($f \approx 0{,}95\,f_K$), $x_{\mathrm{scale}} \in [10^{-3}, 2\times 10^5]$ csatolási tartományban. Gyenge csatolásnál ($x_{\mathrm{scale}} = 10^{-3}$, $642\,\mathrm{Hz}$) a megoldó $0{,}0298\%$ (\texttt{SLy4}), $0{,}0743\%$ (\texttt{BSk24}) és $0{,}0093\%$ (\texttt{DD2}) relatív eltéréssel adja vissza a tesztmezős referenciát. Erős csatolásnál a 2D viriál-azonosságok (\texttt{GRV2}, \texttt{GRV3}) $x_{\mathrm{scale}} = 10^4$-ig ($x_{\mathrm{eff}} = 0{,}0374$) $< 5\times 10^{-5}$ szinten, extrém $\mathcal{O}(1)$ csatolásnál ($x_{\mathrm{scale}} = 2\times 10^5$, $x_{\mathrm{eff}} = 0{,}748$) pedig $\sim 1\text{--}3\times 10^{-3}$ szinten maradnak; itt az egyenlítői sugár $10{,}7\%\text{--}11{,}4\%$-kal csökken, a rögzített $H_c$ melletti tömeg $35{,}0\%\text{--}38{,}5\%$-kal esik, a normált $\hat{\alpha}_2/x_{\mathrm{scale}}$ paraméter pedig $+16{,}5\%$-os nemlineáris erősödés (\texttt{SLy4}, $x_{\mathrm{scale}}=3\times 10^4$) után $x_{\mathrm{scale}}=5\times 10^4$ és $10^5$ között mindhárom állapotegyenletnél előjelet vált. A 2D tengelyszimmetrikus ($m=0$) és nem-tengelyszimmetrikus ($m=1$ kvadratikus sajátérték-feladat) stabilitási vizsgálatok igazolják, hogy a fizikailag életképes \texttt{b1} készlet szigorúan dinamikailag stabil ($\mathrm{Im}(\omega) = 0$) $\sim 0{,}95\,f_K$-ig és $x_{\mathrm{scale}} = 3\times 10^4$-ig, míg a gyors forgás az instabil \texttt{u1} tesztkészlet $m=1$ dipoláris növekedési rátáját $78{,}3\%$-kal (\texttt{SLy4}), $78{,}4\%$-kal (\texttt{BSk24}) és $86{,}1\%$-kal (\texttt{DD2}) csillapítja.
+\end{abstract}
+
+\par\noindent\rule{\textwidth}{0.4pt}
+
+\noindent{\footnotesize \textcopyright{} 2026 Szabolcsi Dávid (ORCID: 0009-0005-6300-074X) $\cdot$ Licenc: CC BY-NC 4.0 International --- Kereskedelmi hasznosítás kizárólag a szerző engedélyével.}\par
+
+\noindent\rule{\textwidth}{0.4pt}
+
+\section{Bevezetés és elméleti felépítés}
+
+Előző vizsgálatunkban (\texttt{10.5281/zenodo.25415027}) meghatároztuk a gyorsan forgó neutroncsillagok erős terű $\hat{\alpha}_2(f)$ kitüntetett vonatkoztatási rendszer érzékenységi paraméterét a TAL--Einstein--éter elmélet gyenge csatolású tesztmezős közelítésében, ahol a $\chi_0$ skalármező és az $u^\mu$ egység-időszerű éter rögzített általános relativisztikus (GR) 2D háttérmetrikán fejlődik. A naprendszeri csatolási skálán ($x_{\mathrm{TAL}} = 3{,}73965680325\times 10^{-6}$) ez a közelítés rendkívül pontos, ugyanakkor két alapvető kérdés nyitva maradt:
+\begin{enumerate}
+  \item Hogyan módosítja a $T^{(\phi+\mathrm{ae})}_{\mu\nu}$ skalár- és éter-energiaimpulzus-tenzor önkonzisztens metrikus visszacsatolása a neutroncsillag szerkezetét ($M$, $R_{\mathrm{eq}}$, $I$), a 2D viriál-egyensúlyt (\texttt{GRV2}, \texttt{GRV3}) és az $\hat{\alpha}_2$ paramétert a nemlineáris erős csatolású tartományban ($x_{\mathrm{eff}} \sim 0{,}01\text{--}0{,}75$)?
+  \item Dinamikailag stabilak maradnak-e a gyorsan forgó 2D TAL--Einstein--éter neutroncsillagok a tengelyszimmetrikus ($m=0$ fordulóponti, páros és páratlan paritású) és a nem-tengelyszimmetrikus ($m=1$ dipoláris) perturbációkkal szemben a Kepler-határ közeléig ($f \approx 0{,}95\,f_K$)?
+\end{enumerate}
+
+\subsection{Kovariáns hatás és Hilbert-féle energiaimpulzus-variáció}
+A kovariáns TAL--Einstein--éter hatás geometriai egységekben ($G = c = 1$, a fizikai megfigyelhetőket SI egységekre átszámolva):
+\begin{equation}
+  S = \frac{1}{16\pi}\int \mathrm{d}^4x\sqrt{-g}\left[
+    R - 2(\nabla\phi)^2 + \mathcal{L}_{\mathrm{ae}}(g,u) + \lambda(u_\mu u^\mu + 1)
+  \right] + S_{\mathrm{matter}}\!\left[\Psi_m, \tilde{g}_{\mu\nu}\right],
+\end{equation}
+ahol $\mathcal{L}_{\mathrm{ae}} = -K^{\alpha\beta}{}_{\mu\nu}\nabla_\alpha u^\mu \nabla_\beta u^\nu$, $K^{\alpha\beta}{}_{\mu\nu} = c_1 g^{\alpha\beta}g_{\mu\nu} + c_2 \delta^\alpha_\mu \delta^\beta_\nu + c_3 \delta^\alpha_\nu \delta^\beta_\mu - c_4 u^\alpha u^\beta g_{\mu\nu}$, és a TAL Jordan-keretbeli anyagcsatolás az effektív lapse-függvényt a $\tilde{\nu} = \nu - x_{\mathrm{eff}}\chi_0$ összefüggéssel, valamint a nemlineáris $e^{-x_{\mathrm{eff}} c_0 \chi_0}$ tényezővel módosítja ($x_{\mathrm{eff}} = x_{\mathrm{scale}}\,x_{\mathrm{TAL}}$, $c_0 = 1$). Az éter-csatolásokat $c_i = x_{\mathrm{scale}}\,b_{1,i}$ alakban skálázzuk, ahol a fizikailag életképes alapkészlet $b_1 = (5, 4, -5, -4{,}9995)\times 10^{-6}$ ($c_{13}=0$, $c_{14}=5\times 10^{-10}$, GW170817 $c_T = 1$). Stabilitási tesztként vizsgáljuk az ismert instabil $\ell=1$ tesztkészletet is: $u_1 = (10^{-5}, 2\times 10^{-7}, -10^{-5}, -9{,}99\times 10^{-6})$.
+
+A \texttt{code/derive\_2d\_strong\_coupling.py} szkript szimbolikusan elvégzi az egzakt $\delta(\sqrt{-g}(\mathcal{L}_{\mathrm{ae},0} + \mathcal{L}_{\mathrm{sc,kin}}))/\delta g^{\mu\nu}$ Hilbert-variációt az on-shell $\lambda = u_\mu \mathcal{E}^\mu_{\mathrm{ae}}$ projekcióval együtt, és mind a 8 algebrai ellenőrzést sikeresen igazolja (\texttt{results/symbolic\_strong\_checks.json}): egzakt gyenge csatolású redukció, egzakt skalár és gömbszimmetrikus $c_{14}$ Hilbert-tenzor határesetek, diagonális $m=0$ kinetikus tömegmátrixok, a giroszkopikus operátor egzakt eltűnése $\Omega=0$ esetén, valamint egzakt $\Omega=0$ kinetikus izotrópia.
+
+\subsection{Önkonzisztens 2D egyensúlyi és 2D stabilitási megoldók}
+Az önkonzisztens egyensúlyi megoldó (\texttt{code/rotstar\_2d\_coupled.py}) a Hilbert-tenzor komponenseit beépíti a 2D KEH/CST Green-függvényes elliptikus megoldóba ($\nu, \beta, \alpha, \omega$), miközben egyidejűleg oldja a $\chi_0$ KEH Poisson-egyenletét és az $U(r,\theta)$ étermező 2D GLL-SEM nemlineáris egyenletét ($< 10^{-9}$ maradékhibáig), valamint kiértékeli a csatolt \texttt{GRV2} és \texttt{GRV3} viriál-azonosságokat. A 2D stabilitási megoldó (\texttt{code/stability\_2d\_rotating.py}) minden egyensúlyon négy diagnosztikát számít: (1) tengelyszimmetrikus $m=0$ fordulóponti feltétel $(\partial\ln M/\partial\ln\rho_c)_J > 0$; (2) $m=0$ páros paritású $(\delta U, \delta\chi_0)$ legkisebb $\omega^2$; (3) $m=0$ páratlan ($\ell=1, m=0; \psi=0$) spektrum egzakt középponti regularitási prolongációval; (4) nem-tengelyszimmetrikus $m=1$ forgó kvadratikus sajátérték-feladat $(K - \omega G - \omega^2 M)z = 0$ $M^{-1/2}$-előfeltételezett Schur-komplement shift-invert Arnoldi módszerrel és beépített $c_1 + c_4(1+U^2) > 0$ kinetikus szellemhatár-figyeléssel.
+
+\section{Erős csatolású 2D egyensúlyok és \texorpdfstring{$\hat{\alpha}_2$}{alpha2-hat} visszacsatolás}
+
+Az \ref{tab:strong642_hu}. táblázat és az \ref{fig:fig1_hu}. ábra foglalja össze a $642\,\mathrm{Hz}$-es ($M = 1{,}4\,M_\odot$) erős csatolású egyensúlyokat \texttt{SLy4}, \texttt{BSk24} és \texttt{DD2} állapotegyenletekre. $x_{\mathrm{scale}} = 10^4$-ig ($x_{\mathrm{eff}} = 0{,}0374$) mind a \texttt{GRV2}, mind a \texttt{GRV3} viriál-maradék $< 5\times 10^{-5}$, miközben a rögzített $M = 1{,}4\,M_\odot$ melletti egyenlítői sugár $1{,}02\%\text{--}1{,}16\%$-kal csökken. Extrém $\mathcal{O}(1)$ csatolásnál ($x_{\mathrm{scale}} = 2\times 10^5$, $x_{\mathrm{eff}} = 0{,}7479$) a csillag sugara $10{,}74\%\text{--}11{,}39\%$-kal zsugorodik, a rögzített $H_c$ melletti gravitációs tömeg $34{,}98\%\text{--}38{,}50\%$-kal csökken, a rögzített tömegű tehetetlenségi nyomaték $I$ pedig nem-monoton előjelváltás után $+6{,}35\%\text{--}+6{,}55\%$-kal nő, $\sim 1{,}05\text{--}3{,}22\times 10^{-3}$ viriál-maradék mellett.
+
+\begin{table}[htbp]
+\centering
+\caption{Önkonzisztens 2D erős csatolású egyensúlyok $f = 642\,\mathrm{Hz}$ ($M = 1{,}4\,M_\odot$) mellett (\texttt{results/strong\_coupling\_642Hz.json}).}
+\label{tab:strong642_hu}
+\footnotesize\setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llrrrrrrr}
+\toprule
+EOS & $x_{\mathrm{scale}}$ & $x_{\mathrm{eff}}$ & $\Delta M/M|_{H_c}$ (\%) & $\Delta R_{\mathrm{eq}}/R_{\mathrm{eq}}|_M$ (\%) & $\Delta I/I|_M$ (\%) & $\hat{\alpha}_2/x_{\mathrm{scale}}$ & \texttt{GRV2} & \texttt{GRV3} \\
+\midrule
+\texttt{SLy4}  & $10^{-3}$       & $3{,}74\times 10^{-9}$ & $0{,}000$   & $0{,}000$   & $0{,}000$  & $+9{,}647\times 10^{-7}$ & $2{,}97\times 10^{-5}$ & $8{,}01\times 10^{-6}$ \\
+\texttt{SLy4}  & $10^{3}$        & $3{,}74\times 10^{-3}$ & $-0{,}241$  & $-0{,}109$  & $-0{,}014$ & $+9{,}713\times 10^{-7}$ & $2{,}74\times 10^{-5}$ & $3{,}97\times 10^{-6}$ \\
+\texttt{SLy4}  & $10^{4}$        & $3{,}74\times 10^{-2}$ & $-2{,}373$  & $-1{,}042$  & $-0{,}096$ & $+1{,}032\times 10^{-6}$ & $6{,}13\times 10^{-6}$ & $4{,}54\times 10^{-5}$ \\
+\texttt{SLy4}  & $3\times 10^4$  & $1{,}12\times 10^{-1}$ & $-6{,}877$  & $-2{,}856$  & $-0{,}066$ & $+1{,}124\times 10^{-6}$ & $1{,}44\times 10^{-4}$ & $2{,}55\times 10^{-4}$ \\
+\texttt{SLy4}  & $10^{5}$        & $3{,}74\times 10^{-1}$ & $-20{,}395$ & $-7{,}299$  & $+1{,}676$ & $-2{,}859\times 10^{-8}$ & $5{,}45\times 10^{-4}$ & $1{,}24\times 10^{-3}$ \\
+\texttt{SLy4}  & $2\times 10^5$  & $7{,}48\times 10^{-1}$ & $-34{,}977$ & $-10{,}907$ & $+6{,}554$ & $-2{,}993\times 10^{-7}$ & $1{,}05\times 10^{-3}$ & $2{,}99\times 10^{-3}$ \\
+\midrule
+\texttt{BSk24} & $10^{-3}$       & $3{,}74\times 10^{-9}$ & $0{,}000$   & $0{,}000$   & $0{,}000$  & $+9{,}223\times 10^{-7}$ & $5{,}58\times 10^{-5}$ & $1{,}13\times 10^{-4}$ \\
+\texttt{BSk24} & $10^{4}$        & $3{,}74\times 10^{-2}$ & $-2{,}635$  & $-1{,}015$  & $-0{,}032$ & $+9{,}772\times 10^{-7}$ & $8{,}19\times 10^{-6}$ & $4{,}37\times 10^{-5}$ \\
+\texttt{BSk24} & $3\times 10^4$  & $1{,}12\times 10^{-1}$ & $-7{,}597$  & $-2{,}794$  & $+0{,}045$ & $+1{,}063\times 10^{-6}$ & $8{,}04\times 10^{-5}$ & $3{,}24\times 10^{-4}$ \\
+\texttt{BSk24} & $10^{5}$        & $3{,}74\times 10^{-1}$ & $-22{,}194$ & $-7{,}211$  & $+1{,}725$ & $-2{,}607\times 10^{-7}$ & $6{,}96\times 10^{-4}$ & $1{,}29\times 10^{-3}$ \\
+\texttt{BSk24} & $2\times 10^5$  & $7{,}48\times 10^{-1}$ & $-37{,}465$ & $-10{,}741$ & $+6{,}491$ & $-4{,}791\times 10^{-7}$ & $1{,}29\times 10^{-3}$ & $3{,}22\times 10^{-3}$ \\
+\midrule
+\texttt{DD2}   & $10^{-3}$       & $3{,}74\times 10^{-9}$ & $0{,}000$   & $0{,}000$   & $0{,}000$  & $+8{,}988\times 10^{-7}$ & $2{,}45\times 10^{-5}$ & $9{,}82\times 10^{-6}$ \\
+\texttt{DD2}   & $10^{4}$        & $3{,}74\times 10^{-2}$ & $-2{,}751$  & $-1{,}161$  & $-0{,}126$ & $+9{,}451\times 10^{-7}$ & $2{,}21\times 10^{-5}$ & $4{,}89\times 10^{-5}$ \\
+\texttt{DD2}   & $3\times 10^4$  & $1{,}12\times 10^{-1}$ & $-7{,}912$  & $-3{,}128$  & $-0{,}124$ & $+1{,}012\times 10^{-6}$ & $1{,}79\times 10^{-4}$ & $2{,}80\times 10^{-4}$ \\
+\texttt{DD2}   & $10^{5}$        & $3{,}74\times 10^{-1}$ & $-22{,}959$ & $-7{,}748$  & $+1{,}582$ & $-3{,}199\times 10^{-7}$ & $6{,}66\times 10^{-4}$ & $1{,}49\times 10^{-3}$ \\
+\texttt{DD2}   & $2\times 10^5$  & $7{,}48\times 10^{-1}$ & $-38{,}501$ & $-11{,}391$ & $+6{,}353$ & $-7{,}048\times 10^{-7}$ & $1{,}12\times 10^{-3}$ & $3{,}12\times 10^{-3}$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.96\textwidth]{../figures/fig1_strong_coupling_backreaction.pdf}
+  \caption{2D erős csatolású visszacsatolás $f = 642\,\mathrm{Hz}$ ($M = 1{,}4\,M_\odot$) mellett: (a) rögzített $(H_c, r_p/r_e)$ tömegeltolódás; (b) rögzített $M$ egyenlítői sugárkontrakció; (c) tehetetlenségi nyomaték eltolódása és előjelváltása; (d) csatolt 2D viriál-azonosságok (\texttt{GRV2}, \texttt{GRV3}).}
+  \label{fig:fig1_hu}
+\end{figure}
+
+Az \ref{fig:fig2_hu}. ábra a normált $\hat{\alpha}_2(f, x_{\mathrm{scale}})/x_{\mathrm{scale}}$ függvényt mutatja $\sim 0{,}95\,f_K$-ig (\texttt{SLy4}: $950\,\mathrm{Hz}$, \texttt{BSk24}: $840\,\mathrm{Hz}$, \texttt{DD2}: $810\,\mathrm{Hz}$). Erős csatolásnál két markáns nemlineáris jelenség jelenik meg: (i) $x_{\mathrm{scale}} = 3\times 10^4$ körül $+12{,}5\%$ (\texttt{DD2}) és $+16{,}5\%$ (\texttt{SLy4}) közötti nemlineáris erősödés; (ii) $x_{\mathrm{scale}} = 5\times 10^4$ és $10^5$ között univerzális zérushely és előjelváltás mindhárom állapotegyenletnél a $g_{t\varphi}$ keretvonszolási szektor visszacsatolása következtében.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.96\textwidth]{../figures/fig2_alpha2hat_strong_spin.pdf}
+  \caption{(a) Normált $\hat{\alpha}_2(f, x_{\mathrm{scale}})/x_{\mathrm{scale}}$ a forgási frekvencia függvényében $\sim 0{,}95\,f_K$-ig gyenge ($x_{\mathrm{scale}}=1$) és erős ($x_{\mathrm{scale}}=3\times 10^4, 10^5$) csatolásnál. (b) Előjeles $\hat{\alpha}_2/x_{\mathrm{scale}}$ $642\,\mathrm{Hz}$-en, a nemlineáris erősödéssel és az univerzális zérushellyel.}
+  \label{fig:fig2_hu}
+\end{figure}
+
+\section{2D forgó dinamikai stabilitás (\texorpdfstring{$m=0$ és $m=1$}{m=0 es m=1} spektrumok)}
+
+A \ref{tab:stab_hu}. táblázat és a \ref{fig:fig3_hu}. ábra mutatja be a 2D dinamikai stabilitási eredményeket. Minden $1{,}4\,M_\odot$ forgó egyensúly stabil a fordulóponti feltétel ($(\partial\ln M/\partial\ln\rho_c)_J \ge 0{,}6816$ \texttt{SLy4}, $\ge 0{,}8624$ \texttt{BSk24}, $\ge 0{,}9928$ \texttt{DD2}) és az $m=0$ páros paritású módusok ($\omega^2_{\min} > 1{,}28\times 10^{-8}\,\mathrm{km}^{-2}$) alapján.
+
+A fizikailag életképes \texttt{b1} készletnél mind az $m=0$ páratlan, mind az $m=1$ dipoláris módusok \textbf{szigorúan dinamikailag stabilak} ($\mathrm{Im}(\omega) = 0$) $f = 0$-tól $\sim 0{,}95\,f_K$-ig és $x_{\mathrm{scale}} = 3\times 10^4$-ig. $x_{\mathrm{scale}} = 5\times 10^4$-nél a legkompaktabb \texttt{SLy4 b1} modell eléri az egzakt Einstein--éter kinetikus szellemhatárt ($c_1 + c_4(1+U^2) = 0$), míg a \texttt{BSk24 b1} és \texttt{DD2 b1} modellek ezen a ponton is szellemmentesek és stabilak maradnak.
+
+Az instabil $\ell=1$ \texttt{u1} tesztkészletnél az $f=0$ izotrópia $m=0$ páratlan és $m=1$ között $1{,}13\times 10^{-11}$ relatív pontossággal fennáll ($\sigma = 1{,}3965\times 10^5\,\mathrm{s}^{-1}$ \texttt{SLy4}-re). A gyors forgás a giroszkopikus $-\omega G$ tagon keresztül felhasítja az $m=1$ módust ($\mathrm{Re}(\omega) < 0$), és \textbf{erőteljesen csillapítja annak növekedési rátáját}: $-78{,}3\%$ \texttt{SLy4}-re ($950\,\mathrm{Hz}$), $-78{,}4\%$ \texttt{BSk24}-re ($840\,\mathrm{Hz}$) és $-86{,}1\%$ \texttt{DD2}-re ($810\,\mathrm{Hz}$), jóval erősebben, mint az $m=0$ páratlan módus $-23{,}0\%\text{--}-26{,}3\%$-os csökkenése.
+
+\begin{table}[htbp]
+\centering
+\caption{2D forgó dinamikai stabilitási összefoglaló ($f = 0 \to 0{,}95\,f_K$) a \texttt{b1} (életképes) és \texttt{u1} (instabil $\ell=1$ teszt) paraméterkészletekre (\texttt{results/stability\_2d\_rotating.json}).}
+\label{tab:stab_hu}
+\footnotesize\setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llrrrrr}
+\toprule
+EOS & Készlet & $f$ (Hz) & $(\partial\ln M/\partial\ln\rho_c)_J$ & $m=0$ páratlan $\sigma$ ($\mathrm{s}^{-1}$) & $m=1$ $\mathrm{Re}(\omega)$ ($\mathrm{s}^{-1}$) & $m=1$ $\mathrm{Im}(\omega)$ ($\mathrm{s}^{-1}$) \\
+\midrule
+\texttt{SLy4}  & \texttt{b1} & $0\text{--}950$ & $\ge 0{,}6816$ & $0$ (stabil) & valós oszc. & $0$ (stabil) \\
+\texttt{SLy4}  & \texttt{u1} & $0$             & ---            & $1{,}3965\times 10^5$ & $0$ & $1{,}3965\times 10^5$ \\
+\texttt{SLy4}  & \texttt{u1} & $642$           & ---            & $1{,}2770\times 10^5$ & $-7{,}303\times 10^4$ & $9{,}264\times 10^4$ \\
+\texttt{SLy4}  & \texttt{u1} & $950$           & ---            & $1{,}0620\times 10^5$ ($-24{,}0\%$) & $-5{,}893\times 10^4$ & $3{,}033\times 10^4$ ($-78{,}3\%$) \\
+\midrule
+\texttt{BSk24} & \texttt{b1} & $0\text{--}840$ & $\ge 0{,}8624$ & $0$ (stabil) & valós oszc. & $0$ (stabil) \\
+\texttt{BSk24} & \texttt{u1} & $0$             & ---            & $8{,}0452\times 10^4$ & $0$ & $8{,}0452\times 10^4$ \\
+\texttt{BSk24} & \texttt{u1} & $642$           & ---            & $7{,}1650\times 10^4$ & $-3{,}843\times 10^4$ & $3{,}968\times 10^4$ \\
+\texttt{BSk24} & \texttt{u1} & $840$           & ---            & $6{,}1979\times 10^4$ ($-23{,}0\%$) & $-2{,}740\times 10^4$ & $1{,}739\times 10^4$ ($-78{,}4\%$) \\
+\midrule
+\texttt{DD2}   & \texttt{b1} & $0\text{--}810$ & $\ge 0{,}9928$ & $0$ (stabil) & valós oszc. & $0$ (stabil) \\
+\texttt{DD2}   & \texttt{u1} & $0$             & ---            & $5{,}4692\times 10^4$ & $0$ & $5{,}4692\times 10^4$ \\
+\texttt{DD2}   & \texttt{u1} & $642$           & ---            & $4{,}7750\times 10^4$ & $-2{,}258\times 10^4$ & $2{,}139\times 10^4$ \\
+\texttt{DD2}   & \texttt{u1} & $810$           & ---            & $4{,}0325\times 10^4$ ($-26{,}3\%$) & $-1{,}249\times 10^4$ & $7{,}618\times 10^3$ ($-86{,}1\%$) \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.98\textwidth]{../figures/fig3_dynamical_stability_2d.pdf}
+  \caption{2D forgó dinamikai stabilitási spektrumok: (a) $\mathrm{Im}(\omega)$ növekedési ráták a forgási frekvencia függvényében (\texttt{u1} erős giroszkopikus csillapítása és \texttt{b1} stabilitása); (b) az $m=1$ módus giroszkopikus felhasadása $|\mathrm{Re}(\omega)|$; (c) csatolásfüggés $642\,\mathrm{Hz}$-en.}
+  \label{fig:fig3_hu}
+\end{figure}
+
+\section{Független validáció, keresztellenőrzések és rácskonvergencia}
+
+Négy független numerikus ellenőrzés igazolja az eredmények megbízhatóságát (\ref{fig:fig4_hu}. ábra; részletes adatok: \path{results/validation_2d_strong.json}):
+\begin{itemize}
+  \item \textbf{Gyenge csatolású redukció} (\texttt{10.5281/zenodo.25415027}): $x_{\mathrm{scale}} = 10^{-3}$ és $642\,\mathrm{Hz}$ mellett az eltérés $0{,}0298\%$ (\texttt{SLy4}), $0{,}0743\%$ (\texttt{BSk24}) és $0{,}0093\%$ (\texttt{DD2}).
+  \item \textbf{Gömbi és LORENE felszínhez illesztett koordináta-összevetés:} \texttt{SLy4} $642\,\mathrm{Hz}$ esetén az egyezés $0{,}165\%$ ($x_{\mathrm{scale}}=1$) és $2{,}60\%$ ($x_{\mathrm{scale}}=3\times 10^4$).
+  \item \textbf{2D KEH egyensúlyi rácskonvergencia:} $(121,19) \to (241,33)$ finomítással ($x_{\mathrm{scale}}=3\times 10^4$) $R_{\mathrm{eq}}$ $5{,}4\times 10^{-6}$-ra, $I$ pedig $3{,}7\times 10^{-5}$-re konvergál.
+  \item \textbf{2D GLL-SEM stabilitási konvergencia és $f=0$ izotrópia:} A $(8,6,p=4,N_\theta=5)$ $\to$ $(18,12,p=6,N_\theta=8)$ rácsfinomítás $< 0{,}05\%$ eltérést mutat, míg az $f=0$ izotrópia $1{,}13\times 10^{-11}$-re érvényesül.
+\end{itemize}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.98\textwidth]{../figures/fig4_validation_convergence.pdf}
+  \caption{Validációs és konvergencia-ellenőrzések: (a) gyenge csatolású visszaadás ($< 0{,}075\%$) és gömbi/LORENE koordináta-keresztellenőrzés; (b) 2D KEH rácskonvergencia $x_{\mathrm{scale}}=3\times 10^4$ mellett; (c) 2D GLL-SEM stabilitási konvergencia és $f=0$ izotrópia ($1{,}13\times 10^{-11}$).}
+  \label{fig:fig4_hu}
+\end{figure}
+
+\section{Határok és záró összegzés}
+
+A 2D stabilitási számítás a csatolt éter--skalár perturbációs QEP-et Cowling-metrikus közelítésben oldja meg az önkonzisztens erős csatolású 2D háttéren, kiegészítve a metrikus $m=0$ fordulóponti feltétellel ($(\partial M/\partial\rho_c)_J > 0$); a dinamikus téridő-metrika perturbációk ($\delta g_{\mu\nu}$) bevonása az $m=1$ QEP-be természetes következő lépés a gravitációshullám-aszteroszeizmológia irányába. Ezen kereteken belül eredményeink igazolják, hogy (1) az önkonzisztens erős csatolású TAL--Einstein--éter egyensúlyok $10^{-4}$ alatti viriál-pontossággal konvergálnak $x_{\mathrm{eff}} \approx 0{,}04$-ig és $x_{\mathrm{eff}} = 0{,}75$-ig is stabilan számíthatók, (2) az erős visszacsatolás $x_{\mathrm{scale}} \approx 9\times 10^4$ körül univerzális előjelváltást okoz az $\hat{\alpha}_2/x_{\mathrm{scale}}$ paraméterben, és (3) a fizikailag életképes forgó neutroncsillagok (\texttt{b1}) a Kepler-határ közeléig dinamikailag stabilak maradnak, miközben a gyors forgás erősen csillapítja az $m=1$ dipoláris instabilitásokat.
+
+\end{document}
