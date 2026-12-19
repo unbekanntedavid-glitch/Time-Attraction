@@ -1,0 +1,97 @@
+{
+  "total_checks": 18,
+  "passed_checks": 18,
+  "elapsed_s": 44.35,
+  "checks": [
+    {
+      "name": "metric_inverse_exact_O2",
+      "passed": true,
+      "detail": "g * g_inv = I + O(eps^3)"
+    },
+    {
+      "name": "aether_unit_norm_O2",
+      "passed": true,
+      "detail": "u_a u^a = -1 + O(eps^3)"
+    },
+    {
+      "name": "aether_acc_exact_O2",
+      "passed": true,
+      "detail": "a_mu = d_mu ln(-u_t) at O(eps^2)"
+    },
+    {
+      "name": "fluid_unit_norm_O2",
+      "passed": true,
+      "detail": "U_a U^a = -1 + O(eps^3)"
+    },
+    {
+      "name": "bg_rr_constraint_exact",
+      "passed": true,
+      "detail": "Exact match with a_r_from_constraint"
+    },
+    {
+      "name": "frame_dragging_exact_O1",
+      "passed": true,
+      "detail": "d/dr(r^4 j wb') = 16 pi r^4 e^{(lam-nu)/2} A^4 (eps_j + P_j) wb"
+    },
+    {
+      "name": "frame_dragging_vacuum_J_conserved",
+      "passed": true,
+      "detail": "r^4 j wb' = 6 J exact constant in vacuum"
+    },
+    {
+      "name": "HT_algebraic_H2r_exact",
+      "passed": true,
+      "detail": "H2r = -h2 + (1/6) r^4 e^{-nu-lam} (wb')^2 + (8pi/3) r^4 e^{-nu} A^4 (eps+P) wb^2"
+    },
+    {
+      "name": "HT_v2p_GR_Hartle1967_Eq125",
+      "passed": true,
+      "detail": "Exact recovery of Hartle (1967) Eq. (125) in GR"
+    },
+    {
+      "name": "HT_vacuum_GR_Q22_exact",
+      "passed": true,
+      "detail": "Exact vacuum GR solution (h2=Q_2^2, v2=-2 Q_2^1/sqrt(x^2-1)) satisfies both ODEs identically"
+    },
+    {
+      "name": "HT_vacuum_GR_growing_exact",
+      "passed": true,
+      "detail": "Exact growing vacuum GR solution h2 = r(r-2M), v2 = -2M(r-M)"
+    },
+    {
+      "name": "Bianchi_E_tt_vacuum_TAL_aether_exact",
+      "passed": true,
+      "detail": "E_{tt} l=2 vanishes identically for all c14 != 0 on the (h2', v2') system"
+    },
+    {
+      "name": "HT_homogeneous_eq_Hinderer2008_exact",
+      "passed": true,
+      "detail": "Homogeneous (h2', v2') system is 100% identical to Hinderer (2008) Eq. (15) in GR"
+    },
+    {
+      "name": "asymptotic_indicial_roots_all_c14",
+      "passed": true,
+      "detail": "Indicial roots at r -> inf are [-3, 2] for all c14 (tidal r^2 and quadrupole r^-3 preserved!)"
+    },
+    {
+      "name": "GW_SPA_0PN_exact",
+      "passed": true,
+      "detail": "0PN coeff = 3/128 (exact 3/128)"
+    },
+    {
+      "name": "GW_SPA_m1PN_exact",
+      "passed": true,
+      "detail": "-1PN / 0PN ratio = -4/7 => dPsi_-1PN = -(3/(224 eta)) B_dip v^-7 = (3/(128 eta)) delta_phi_-2 v^-7 with delta_phi_-2 = -(4/7) B_dip"
+    },
+    {
+      "name": "GW_SPA_v_integral_GR",
+      "passed": true,
+      "detail": "Exact GR SPA = 3/(128*eta*v**5)"
+    },
+    {
+      "name": "GW_SPA_5PN_tidal_exact",
+      "passed": true,
+      "detail": "Exact 5PN tidal phase: -(39/2) * (3/(128 eta)) * Lambda_tilde * v^5 = -(117/(256 eta)) * Lambda_tilde * v^5"
+    }
+  ]
+}

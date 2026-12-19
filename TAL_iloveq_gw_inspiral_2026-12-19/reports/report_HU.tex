@@ -1,0 +1,186 @@
+\documentclass[10.5pt,a4paper]{article}
+\usepackage[margin=1.85cm,bottom=2.3cm,top=2.0cm]{geometry}
+\usepackage{fontspec}
+\setmainfont{DejaVu Serif}
+\setsansfont{DejaVu Sans}
+\setmonofont{DejaVu Sans Mono}
+\usepackage[hungarian]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+
+\definecolor{navy}{RGB}{24,58,98}
+\definecolor{slate}{RGB}{65,78,94}
+\definecolor{boxbg}{RGB}{244,247,251}
+\definecolor{warnbg}{RGB}{253,246,238}
+\definecolor{warnframe}{RGB}{190,105,30}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{slate}\textsf{TAL univerzális I--Love--Q relációk és kettős neutroncsillag GW-inspirál előrejelzések}}
+\fancyhead[R]{\footnotesize\color{slate}\textsf{2026. 12. 19.}}
+\fancyfoot[C]{\scriptsize\color{slate}\textsf{\copyright\ 2026 Szabolcsi Dávid (ORCID: 0009-0005-6300-074X) \textperiodcentered\ Licenc: CC BY-NC 4.0 International --- Kereskedelmi hasznosítás kizárólag a szerző engedélyével. \quad|\quad \thepage/\pageref{LastPage}. oldal}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+\begin{document}
+\thispagestyle{fancy}
+
+\begin{center}
+{\LARGE\bfseries\color{navy}\textsf{Univerzális I--Love--Q relációk és kettős neutroncsillag gravitációshullám-inspirál előrejelzések az Idővonzás Törvényében (TAL)}}\\[0.5em]
+{\large\textsf{Szabolcsi Dávid} \quad{\normalsize\color{slate}(ORCID: 0009-0005-6300-074X)}}\\
+{\small\color{slate}\textsf{2026. december 19. \quad$\cdot$\quad Független numerikus relativitáselméleti vizsgálat (4 magfizikai EOS: SLy4, BSk24, DD2, APR)}}
+\end{center}
+
+\begin{tcolorbox}[colback=boxbg,colframe=navy,boxrule=0.8pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt]
+\centering\small\bfseries
+\copyright\ 2026 Szabolcsi Dávid (ORCID: 0009-0005-6300-074X) \textperiodcentered\ Licenc: CC BY-NC 4.0 International --- Kereskedelmi hasznosítás kizárólag a szerző engedélyével.
+\end{tcolorbox}
+
+\begin{abstract}
+\noindent Első elvekből levezetünk, numerikusan megoldunk és független kettős megoldóval ellenőrzünk két egymáshoz kapcsolódó erőstérbeli gravitációshullám-megfigyelhetőt az Idővonzás Törvénye (TAL)--Einstein--Éter neutroncsillag-szektorban négy hideg magfizikai állapotegyenleten (SLy4, BSk24, DD2, APR): (A) az univerzális I--Love--Q relációkat ($\bar{I}$--$\Lambda$--$\bar{Q}$) a pontos $O(\Omega)$ koordináta-elhurcolási, sztatikus $\ell=2$ árapály-, és $O(\Omega^2)$ Hartle--Thorne forgási kvadrupól-egyenletekből, önkonzisztensen csatolva a fénysebességű éterhez ($c_{13}=0$, $\alpha_2=0$) és a kvadratikus konform skalár perturbációhoz $\delta\phi_2$ ($A(\phi)=\exp(\alpha_0\phi+\tfrac{1}{2}\beta_0\phi^2)$); valamint (B) kettős neutroncsillagok (BNS) gravitációshullám-inspirál fáziseltolódását $\Delta\Psi(f)$ és hatparaméteres TaylorF2 Fisher-mátrix előrejelzéseit az aLIGO Design/O4, LIGO A+/O5, Einstein Telescope (ET-D) és Cosmic Explorer (CE) detektorokra, közvetlenül összevetve a publikált GW170817 korláttal (Abbott et al.\ 2019, $B\le 1{,}2\times 10^{-5}$, 90\% CL) és a PSR J0737--3039A/B kettős pulzárral ($c_{14}<3{,}59\text{--}5{,}14\times 10^{-6}$, 95\% CL). Mind a 18/18 szimbolikus SymPy ellenőrzés zöld, beleértve a Hartle (1967) (125)--(126) és Hinderer (2008) (15) ÁR-egyenletek pontos visszaadását, a vákuum Legendre-$Q_2^2$ illesztést és a kontrahált Bianchi-azonosságot tetszőleges $c_{14}$-re. Az ÁR alapesetben mind a négy EOS-on ($\Lambda\in[10,3000]$) a megoldó $0{,}834\%$-on belül egyezik Yagi \& Yunes (2013) illesztésével $\bar{I}(\Lambda)$-ra, $0{,}579\%$-on belül $\bar{Q}(\Lambda)$-ra és $0{,}485\%$-on belül $\bar{I}(\bar{Q})$-ra (Yagi \& Yunes 2017-hez képest $0{,}281\%$, $0{,}441\%$, $0{,}545\%$). A fénysebességű étercsatolás ($c_{14}=0{,}10$) rögzített $\Lambda=300$ mellett $-3{,}62\%$-kal csökkenti $\bar{I}$-t és $+8{,}98\%$-kal növeli $\bar{Q}$-t az EOS-univerzalitás megőrzésével ($<0{,}20\%$ szórás). A spontán skalárizált ág ($\beta_0=-5{,}0$, csúcs $|\alpha_A|\approx 0{,}408$) \emph{ellentétes} irányba tolja el az I--Love--Q görbéket ($+1{,}70\%\text{--}+1{,}87\%$ $\bar{I}$-ben, $-4{,}39\%\text{--}-4{,}71\%$ $\bar{Q}$-ban rögzített $\Lambda$-nál), részben kioltva a $c_{14}$-hatást. A GW-inspirál szektorban a GW170817 korlát $c_{14}<2{,}31\text{--}3{,}42\times 10^{-2}$ és $|\Delta\alpha|<0{,}0152$ értéket ad, míg egyetlen aszimmetrikus BNS ($1{,}60+1{,}20\,M_\odot$, $100\text{ Mpc}$) az ET-D és CE detektorokban eléri a $c_{14}<9{,}02\times 10^{-6}$ (ET-D), illetve $8{,}58\times 10^{-6}$ (CE) korlátot --- a kettős pulzár $2{,}4$-szeresén belül.
+\end{abstract}
+
+\section{Kovariáns hatás és szimbolikus perturbációs egyenletek (18/18 SymPy)}
+Einstein-keretben ($G_*=c=1$) a fénysebességű tenzormódusú ($c_{13}=c_1+c_3=0$, $\alpha_2=0 \implies c_2=c_{14}/(1-2c_{14})$) és kvadratikus konform csatolású ($A(\phi)=\exp(\alpha_0\phi+\tfrac{1}{2}\beta_0\phi^2)$) TAL--Einstein--Éter hatás:
+\begin{equation}
+S = \frac{1}{16\pi}\int d^4x\sqrt{-g}\Big[ R - 2g^{\mu\nu}\partial_\mu\phi\partial_\nu\phi - K^{\alpha\beta}{}_{\mu\nu}\nabla_\alpha u^\mu\nabla_\beta u^\nu + \lambda(u_\mu u^\mu+1)\Big] + S_m[\psi_m; A(\phi)^2 g_{\mu\nu}].
+\end{equation}
+A hiperfelület-ortogonális TAL időfoliációt ($u_\mu = (-e^{\nu/2}(1+\varepsilon^2 h_2 P_2),0,0,0)$, $u_\varphi\equiv 0$) vizsgáljuk $O(\varepsilon^2)$ rendig lassú merev forgásban ($\Omega=O(\varepsilon)$); a szabadsági fokkal rendelkező spin-1 csavarodási módus ($u_\varphi$) szerepét a hitelességi megjegyzésekben külön jelezzük. A \texttt{code/derive\_iloveq\_and\_gw.py} szkript 18/18 szimbolikus SymPy ellenőrzéssel igazolja:
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+\item \textbf{$O(\Omega)$ koordináta-elhurcolás:} $E^t{}_\varphi=0$-ból ($\bar{\omega}=\Omega-\omega(r)$, $j=e^{-(\nu+\lambda)/2}$):
+\begin{equation}
+\frac{d}{dr}\!\left(r^4 j \frac{d\bar{\omega}}{dr}\right) = 16\pi r^4 e^{(\lambda-\nu)/2} A^4 (\epsilon_J + P_J)\,\bar{\omega}, \qquad J = \frac{1}{6}r^4 j \bar{\omega}'\big|_{\rm vak} = \text{áll.}, \qquad \bar{I} = \frac{J/\Omega}{M_{\rm geom}^3}.
+\end{equation}
+\item \textbf{Pontos $O(\Omega^2)$ Hartle--Thorne $\ell=2$ kvadrupól- és sztatikus árapály-rendszer:} A $v_2 = k_2^{\rm rot} + h_2$ változóval $E_{\theta\theta} - E_{\varphi\varphi}/\sin^2\theta = 0$ az $H_{2r} = -h_2 + \tfrac{1}{6}r^4 e^{-\nu-\lambda}(\bar{\omega}')^2 + \tfrac{8\pi}{3}r^4 e^{-\nu}A^4(\epsilon_J+P_J)\bar{\omega}^2$ algebrai feltételt adja, $E_{r\theta}=0$ pedig:
+\begin{equation}
+v_2' = -\!\left(1-\frac{c_{14}}{2}\right)\nu' h_2 - 2\phi_0'\delta\phi_2 + \left(\frac{1}{r}+\frac{\nu'}{2}\right)\!\left[\frac{1}{6}r^4 e^{-\nu-\lambda}(\bar{\omega}')^2 + \frac{8\pi}{3}r^4 e^{-\nu}A^4(\epsilon_J+P_J)\bar{\omega}^2\right],
+\end{equation}
+amelyhez $E_{rr}|_{\ell=2}=0$-ból a $h_2'$, $\Box\phi|_{\ell=2}$-ből pedig a $\delta\phi_2''$ egyenlet csatlakozik. $\bar{\omega}=0$ mellett ez pontosan visszaadja a sztatikus $\ell=2$ árapály-egyenletet (ÁR-ben azonos Hinderer 2008 (15) egyenletével).
+\item \textbf{Kontrahált Bianchi-azonosság és aszimptotika:} Szimbolikusan bizonyítjuk, hogy $E_{tt}|_{\ell=2}=0$ minden $c_{14}\neq 0$-ra azonosságszerűen fennáll a $(h_2',v_2')$ rendszeren, az ÁR vákuummegoldások ($Q_2^2$ és $r(r-2M)$) egzaktul kielégítik a rendszert, és a külső indiciális kitevők minden $c_{14}$-re $p\in\{+2,-3\}$ maradnak.
+\end{itemize}
+
+\section{A modul: Univerzális I--Love--Q relációk TAL--Einstein--Éter gravitációban}
+A négy hideg magfizikai EOS (SLy4, BSk24, DD2, APR) a csomag saját \texttt{data/lalsuite/} tábláiból töltődik be. Skalárizálatlan csillagokra a 2-csatornás $(h_2,v_2)$, spontán skalárizált csillagokra ($\phi_c\neq 0$) pedig az önkonzisztens 4-csatornás $(h_2,v_2,\delta\phi_2,\delta\phi_2')$ peremérték-problémát oldjuk meg a csökkenő módusok $r_{\rm ext}=220\text{ km}$-ről befelé integrálásával ($\mathcal{E}_\phi=0$).
+
+\begin{table}[h!]
+\centering\small
+\caption{ÁR kontrollteszt 4 magfizikai EOS-on ($\Lambda\in[10,3000]$) Yagi \& Yunes (2013, 2017) illesztéseihez és Hinderer (2008) felszíni formulájához képest.}
+\begin{tabular}{lccccccc}
+\toprule
+EOS & $\max|\Delta\bar{I}|_{\rm YY13}$ & $\max|\Delta\bar{Q}|_{\rm YY13}$ & $\max|\Delta\bar{I}(\bar{Q})|_{\rm YY13}$ & $\max|\Delta\bar{I}|_{\rm YY17}$ & $\max|\Delta\bar{Q}|_{\rm YY17}$ & $\max|\Delta\Lambda_{\rm ext}/\Lambda_{\rm Hind}|$ \\
+\midrule
+SLy4  & $0{,}760\%$ & $0{,}271\%$ & $0{,}171\%$ & $0{,}072\%$ & $0{,}141\%$ & $4{,}20\times 10^{-5}$ \\
+BSk24 & $0{,}832\%$ & $0{,}383\%$ & $0{,}371\%$ & $0{,}143\%$ & $0{,}263\%$ & $5{,}17\times 10^{-5}$ \\
+DD2   & $0{,}834\%$ & $0{,}468\%$ & $0{,}417\%$ & $0{,}193\%$ & $0{,}349\%$ & $5{,}81\times 10^{-5}$ \\
+APR   & $0{,}807\%$ & $0{,}579\%$ & $0{,}485\%$ & $0{,}281\%$ & $0{,}441\%$ & $4{,}67\times 10^{-5}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.96\textwidth]{../figures/fig1_iloveq_gr_and_tal_aether.png}
+\caption{Univerzális $\bar{I}(\Lambda)$ és $\bar{Q}(\Lambda)$ relációk 4 magfizikai EOS-on ÁR és fénysebességű TAL--Einstein--Éter gravitációban ($c_{14}\in\{0{,}01,0{,}05,0{,}10\}$). Az EOS-univerzalitás minden $c_{14}$-nél fennmarad ($<0{,}10\%$ $\bar{I}$-ben, $<0{,}20\%$ $\bar{Q}$-ban).}
+\end{figure}
+
+\begin{table}[h!]
+\centering\small
+\caption{I--Love--Q eltolódások az ÁR-hez képest rögzített $\Lambda=300$-nál (4-EOS szórással) és rögzített $M=1{,}40\,M_\odot$-nál (SLy4, APR). A skalárizált ágak a pontos csatolt $\delta\phi_2$ perturbációt tartalmazzák.}
+\begin{tabular}{lccccccc}
+\toprule
+Ág & $\Delta\bar{I}|_{\Lambda=300}$ & $\Delta\bar{Q}|_{\Lambda=300}$ & EOS-szórás $(\bar{I}/\bar{Q})$ & SLy4 $1{,}4M_\odot$ $(\Delta\bar{I},\Delta\Lambda,\Delta\bar{Q})$ & APR $1{,}4M_\odot$ $(\Delta\bar{I},\Delta\Lambda,\Delta\bar{Q})$ \\
+\midrule
+ÁR ($c_{14}=0$)            & $0{,}00\%$  & $0{,}00\%$  & $0{,}060\% / 0{,}190\%$ & $(0, 0, 0)$ & $(0, 0, 0)$ \\
+TAL-EA ($c_{14}=0{,}01$)   & $-0{,}357\%$ & $+0{,}841\%$ & $0{,}063\% / 0{,}190\%$ & $(-0{,}82\%, -1{,}83\%, +0{,}26\%)$ & $(-0{,}78\%, -1{,}75\%, +0{,}27\%)$ \\
+TAL-EA ($c_{14}=0{,}05$)   & $-1{,}795\%$ & $+4{,}328\%$ & $0{,}076\% / 0{,}184\%$ & $(-4{,}07\%, -8{,}94\%, +1{,}27\%)$ & $(-3{,}90\%, -8{,}56\%, +1{,}35\%)$ \\
+TAL-EA ($c_{14}=0{,}10$)   & $-3{,}619\%$ & $+8{,}983\%$ & $0{,}093\% / 0{,}186\%$ & $(-8{,}08\%, -17{,}43\%, +2{,}50\%)$ & $(-7{,}74\%, -16{,}69\%, +2{,}67\%)$ \\
+SC ($\beta_0=-4{,}8, c=0$) & $+0{,}606\%$ & $-1{,}580\%$ & $0{,}021\% / 0{,}150\%$ & $(+0{,}88\%, +0{,}67\%, -1{,}43\%)$ & $(+1{,}79\%, +3{,}47\%, -1{,}10\%)$ \\
+SC ($\beta_0=-5{,}0, c=0$) & $+1{,}611\%$ & $-3{,}867\%$ & $0{,}031\% / 0{,}120\%$ & $(+2{,}36\%, +2{,}59\%, -3{,}13\%)$ & $(+3{,}74\%, +7{,}77\%, -1{,}97\%)$ \\
+SC ($\beta_0=-4{,}8, c=0{,}05$) & $-1{,}590\%$ & $+3{,}732\%$ & $0{,}141\% / 0{,}251\%$ & $(-3{,}76\%, -8{,}66\%, +0{,}80\%)$ & $(-2{,}96\%, -6{,}69\%, +0{,}86\%)$ \\
+SC ($\beta_0=-5{,}0, c=0{,}05$) & $-0{,}841\%$ & $+1{,}740\%$ & $0{,}042\% / 0{,}094\%$ & $(-2{,}37\%, -6{,}86\%, -0{,}87\%)$ & $(-1{,}10\%, -2{,}66\%, +0{,}10\%)$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Két éles fizikai következtetés adódik (2.\ táblázat és 2.\ ábra): (1) \textbf{Ellentétes előjelű eltolódások:} az étercsatolás csökkenti $\bar{I}$-t és növeli $\bar{Q}$-t rögzített $\Lambda$-nál, míg a spontán skalárizáció ($\beta_0=-5{,}0$, csúcs $|\alpha_A|\approx 0{,}408$, $\Delta\bar{I}=+1{,}70\%\text{--}+1{,}87\%$, $\Delta\bar{Q}=-4{,}39\%\text{--}-4{,}71\%$) ellentétes irányba tolja el a görbéket, részben kioltva a $c_{14}=0{,}05$ hatását; (2) \textbf{Rögzített $\Lambda$ univerzalitás vs.\ rögzített $M$ EOS-függés:} rögzített $\Lambda=300$ mellett a 4-EOS szórás $<0{,}25\%$ marad még a skalárizált ágon is (mivel $\Lambda$ rögzíti a $C$ kompaktságot), míg rögzített $M=1{,}40\,M_\odot$-nál a skalárizáció belépése erősen EOS-függő ($\beta_0=-5{,}0, c_{14}=0$: DD2-n $|\alpha_A|=0$, BSk24-en $0{,}163$, SLy4-en $0{,}319$, APR-en $0{,}338$).
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.96\textwidth]{../figures/fig2_iloveq_scalarized_coupled.png}
+\caption{Spontán skalárizált TAL I--Love--Q relációk pontos csatolt $\delta\phi_2$ perturbációval: (a) ellentétes előjelű eltolódások és részleges kioltás $c_{14}=0{,}05$-tel; (b) EOS-függő belépés rögzített $M=1{,}40\,M_\odot$-nál.}
+\end{figure}
+
+\section{B modul: BNS gravitációshullám-inspirál fázis és Fisher-előrejelzések}
+Stacionárius fázisú TaylorF2 közelítésben ($v=(\pi G_{AB}M_{\rm tot}f)^{1/3}$) a $\dot{E}/\dot{E}_{\rm GR}=1+B_{\rm dip}v^{-2}$ dipólsugárzás $\Delta\Psi_{-1\rm PN}(f)=\frac{3}{128\eta}\delta\hat{\varphi}_{-2}v^{-7}$ ($\delta\hat{\varphi}_{-2}=-\tfrac{4}{7}B_{\rm dip}$) tagot ad a $0\text{PN}$ effektív $G_{AB}$ (egyetlen eseményben a csirip-tömeggel degenerált) és az $5\text{PN}$ árapálytag ($-\tfrac{39}{2}\tilde{\Lambda}v^5$) mellé. A fénysebességű $\alpha_2=0$ szeleten ($w_1^2=w_0^2=1$):
+\begin{equation}
+B_{\rm dip}^{\rm (EA)} = 5\,c_{14}\,(\hat{s}_1 - \hat{s}_2)^2, \qquad B_{\rm dip}^{(\phi)} = \frac{5}{96}\,(\alpha_1 - \alpha_2)^2,
+\end{equation}
+ahol a pontos $O(V)$ mozgó csillagos vektor-érzékenységeket ($\hat{s}_A$) élőben számoljuk a \texttt{tal\_boosted\_aether\_kernels.py} kernellel, reprodukálva a PSR J0737--3039A/B kettős pulzár 95\% CL korlátait: $c_{14}<3{,}59\times 10^{-6}$ (SLy4), $3{,}82\times 10^{-6}$ (APR), $4{,}62\times 10^{-6}$ (BSk24) és $5{,}14\times 10^{-6}$ (DD2).
+
+A hatparaméteres $\theta=\{\ln\mathcal{M}_c,\eta,t_c,\phi_c,\tilde{\Lambda},\delta\hat{\varphi}_{-2}\}$ Fisher-mátrixot egzakt analitikus fázisderiváltakkal értékeljük ki az aLIGO O4 ($f_{\rm low}=20\text{ Hz}$), LIGO A+/O5 ($15\text{ Hz}$), ET-D ($5\text{ Hz}$) és CE 40\,km ($5\text{ Hz}$) detektorokra $f_{\rm ISCO}$-ig, és összevetjük a publikált GW170817 90\% CL korláttal ($B_{\rm dip}\le 1{,}2\times 10^{-5}$, $|\delta\hat{\varphi}_{-2}|\le 6{,}86\times 10^{-6}$, Abbott et al.\ 2019, PRL 123, 011102).
+
+\begin{table}[h!]
+\centering\small
+\caption{90\% CL dipól- ($B_{\rm dip}$), $c_{14}$- (SLy4 / DD2), $|\alpha_1-\alpha_2|$- és árapály- ($\sigma(\tilde{\Lambda})$) korlátok a GW170817 mérésből és a 6-paraméteres Fisher-előrejelzésekből, a PSR J0737--3039A/B (95\% CL) korlátjával összevetve.}
+\begin{tabular}{lcccccc}
+\toprule
+Rendszer / Detektor & SNR & $\sigma(\tilde{\Lambda})$ & $B_{\rm dip}$ (90\% CL) & $c_{14}$ (SLy4 / DD2) & $|\Delta\alpha|$ (90\% CL) \\
+\midrule
+\multicolumn{6}{l}{\textit{1. referencia: GW170817-szerű ($1{,}46+1{,}27\,M_\odot$, $D_L=40\text{ Mpc}$, $\tilde{\Lambda}_{\rm SLy4}=358{,}2$)}} \\
+GW170817 (Abbott+ 2019, mért) & $32{,}4$ & $\sim 300$ & $1{,}20\times 10^{-5}$ & $2{,}31\times 10^{-2}\ /\ 3{,}42\times 10^{-2}$ & $0{,}0152$ \\
+aLIGO Design / O4 (HL)        & $57{,}2$ & $304{,}8$  & $8{,}52\times 10^{-6}$ & $1{,}64\times 10^{-2}\ /\ 2{,}43\times 10^{-2}$ & $0{,}0128$ \\
+LIGO A+ / O5 (HLV)            & $130{,}9$ & $121{,}2$ & $1{,}95\times 10^{-6}$ & $3{,}75\times 10^{-3}\ /\ 5{,}55\times 10^{-3}$ & $0{,}0061$ \\
+Einstein Telescope ET-D       & $2065$ & $5{,}1$      & $8{,}20\times 10^{-9}$ & $1{,}58\times 10^{-5}\ /\ 2{,}33\times 10^{-5}$ & $0{,}00040$ \\
+Cosmic Explorer CE (40 km)    & $2728$ & $3{,}5$      & $7{,}79\times 10^{-9}$ & $1{,}50\times 10^{-5}\ /\ 2{,}22\times 10^{-5}$ & $0{,}00039$ \\
+\midrule
+\multicolumn{6}{l}{\textit{2. referencia: Aszimmetrikus BNS ($1{,}60+1{,}20\,M_\odot$, $D_L=100\text{ Mpc}$, $\tilde{\Lambda}_{\rm SLy4}=323{,}4$)}} \\
+aLIGO Design / O4 (HL)        & $23{,}2$ & $726{,}5$  & $2{,}20\times 10^{-5}$ & $9{,}40\times 10^{-3}\ /\ 1{,}42\times 10^{-2}$ & $0{,}0206$ \\
+LIGO A+ / O5 (HLV)            & $53{,}1$ & $288{,}5$  & $5{,}04\times 10^{-6}$ & $2{,}15\times 10^{-3}\ /\ 3{,}25\times 10^{-3}$ & $0{,}0098$ \\
+Einstein Telescope ET-D       & $837$  & $12{,}1$     & $2{,}12\times 10^{-8}$ & $9{,}02\times 10^{-6}\ /\ 1{,}37\times 10^{-5}$ & $0{,}00064$ \\
+Cosmic Explorer CE (40 km)    & $1106$ & $8{,}4$      & $2{,}01\times 10^{-8}$ & $8{,}58\times 10^{-6}\ /\ 1{,}30\times 10^{-5}$ & $0{,}00062$ \\
+\midrule
+\textbf{PSR J0737--3039A/B (95\% CL)} & --- & --- & --- & $\mathbf{3{,}59\times 10^{-6}\ /\ 5{,}14\times 10^{-6}}$ & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.96\textwidth]{../figures/fig3_gw_dephasing_and_fisher_bounds.png}
+\caption{(a) BNS inspirál fáziseltolódás $|\Delta\Psi(f)|$ ($1{,}46+1{,}27\,M_\odot$, SLy4) a $-1\text{PN}$ dipól- és $5\text{PN}$ ÁR-árapálytagok összevetésével. (b) $c_{14}$ felső korlátok mind a 4 EOS-on: GW170817, 2G/3G Fisher-előrejelzések vs.\ PSR J0737--3039A/B.}
+\end{figure}
+
+\section{Független kettős megoldós ellenőrzés és hitelességi megjegyzések}
+A \texttt{code/crosscheck\_dual\_solver.py} szkript független implicit \texttt{Radau} megoldóval ($r_{\rm ext}=260\text{ km}$, $r_{\rm match}=90\text{ km}$) ellenőrzi az elsődleges \texttt{DOP853} ($220\text{ km}$, $75\text{ km}$) eredményeket az ÁR, éter ($c_{14}=0{,}05$) és skalárizált ($\beta_0=-5{,}0$) $1{,}4\,M_\odot$ SLy4 csillagokon, a mozgó $\hat{s}_A$ értéken ($220\text{ km}$ vs.\ $160\text{ km}$) és a Fisher-kvadratúrán ($N=16\,000$ vs.\ $4\,000$, 4.\ ábra). A maximális relatív eltérések: $1{,}52\times 10^{-8}$ ($\bar{I}$), $5{,}18\times 10^{-5}$ ($\bar{Q}$), $1{,}94\times 10^{-4}$ ($\Lambda$), $1{,}27\times 10^{-7}$ ($|\alpha_A|$), $2{,}77\times 10^{-4}$ ($\hat{s}_A$) és $3{,}53\times 10^{-7}$ (Fisher).
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.86\textwidth]{../figures/fig4_dual_solver_verification.png}
+\caption{Független kettős megoldós (\texttt{DOP853} vs.\ \texttt{Radau}) és kvadratúra ($N=16\mathrm{k}$ vs.\ $4\mathrm{k}$) ellenőrzési reziduumok (mind a 8/8 kapu zöld).}
+\end{figure}
+
+\begin{tcolorbox}[colback=warnbg,colframe=warnframe,boxrule=0.8pt,arc=2pt,title={\small\bfseries Hitelességi megjegyzések és érvényességi tartomány}]
+\small
+\begin{enumerate}[leftmargin=1.3em,itemsep=1.5pt]
+\item \textbf{A pulzárkorlát dominanciája a sztatikus $c_{14}$ I--Love--Q eltolódásra:} Mivel a PSR J0737--3039A/B már $c_{14}<3{,}59\text{--}5{,}14\times 10^{-6}$-ot kényszerít ki, a sztatikus Einstein--Éter I--Love--Q eltolódás ($<5\times 10^{-6}$) jóval a 3G GW árapály-pontosság ($\sim 1\%$) alatt marad; a 3G detektorok $c_{14}$-et a $-1\text{PN}$ dipóluson keresztül korlátozzák ($8{,}58\times 10^{-6}$ egyetlen aszimmetrikus BNS-ből; $\sim 10$ esemény halmozása túlszárnyalja a kettős pulzárt).
+\item \textbf{Dinamikus skalárizáció összeolvadás közelében:} A B modul adiabatikus inspirált és sztatikus $\alpha_A(M)$ töltéseket feltételez; $\beta_{\rm crit}$ közelében a széles kettős pulzárokban skalárizálatlan csillagok nagy frekvencián ($f\gtrsim 200\text{ Hz}$) \emph{dinamikus skalárizáción} eshetnek át, ami numerikus relativitási hullámformákat igényel.
+\item \textbf{Fisher-közelítés és tömegarány-érzékenység:} A Fisher-mátrix nagy SNR-ű Gauss-poszteriorokat és spinmentes körpályát feltételez; kis SNR-nél (O4, $\text{SNR}\approx 23$) Bayes-féle MCMC szükséges, egyenlő tömegű ($q=1$) BNS-eknél pedig $(\hat{s}_1-\hat{s}_2)^2\to 0$ és $(\alpha_1-\alpha_2)^2\to 0$.
+\item \textbf{Csavarodásmentes TAL foliáció vs.\ általános spin-1 éter:} Az A modul a hiperfelület-ortogonális TAL időfoliációt ($u_\varphi\equiv 0$) használja; véges $w_1^2=c_1/c_{14}$ esetén a dinamikus $u_\varphi$ módus $O(c_{14}/w_1^2)$ korrekciót ad $\bar{I}$-hez és $\bar{Q}$-hoz.
+\end{enumerate}
+\end{tcolorbox}
+
+\vfill
+\begin{tcolorbox}[colback=boxbg,colframe=navy,boxrule=0.8pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt]
+\centering\small\bfseries
+\copyright\ 2026 Szabolcsi Dávid (ORCID: 0009-0005-6300-074X) \textperiodcentered\ Licenc: CC BY-NC 4.0 International --- Kereskedelmi hasznosítás kizárólag a szerző engedélyével.
+\end{tcolorbox}
+
+\end{document}

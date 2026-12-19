@@ -1,3 +1,4 @@
+[![DOI TAL universal I–Love–Q and BNS GW inspiral 2026-12-19](https://zenodo.org/badge/DOI/10.5281/zenodo.25429528.svg)](https://doi.org/10.5281/zenodo.25429528)
 [![DOI TAL spontaneous scalarization and boosted-star aether 2026-12-19](https://zenodo.org/badge/DOI/10.5281/zenodo.25425791.svg)](https://doi.org/10.5281/zenodo.25425791)
 [![DOI TAL Bayesian multi-channel inference v3 2026-12-19](https://zenodo.org/badge/DOI/10.5281/zenodo.25421127.svg)](https://doi.org/10.5281/zenodo.25421127)
 [![DOI TAL independent coupled O(Omega^4) B4 and k4 2026-12-18](https://zenodo.org/badge/DOI/10.5281/zenodo.25399912.svg)](https://doi.org/10.5281/zenodo.25399912)
@@ -85,6 +86,23 @@ This record applies published Eöt-Wash Yukawa limits as an external constraint,
 Numerical cross-checks with Academia Co-scientist (AI-assisted); not peer review.
 
 Verification: `cd TimeFieldMass_2026-11-06 && sha256sum -c SHA256SUMS`.
+
+## TAL universal I–Love–Q relations and binary neutron-star gravitational-wave inspiral forecasts — 2026-12-19
+
+**Universal I–Love–Q Relations and Binary Neutron-Star Gravitational-Wave Inspiral Forecasts in the Time Attraction Law (4 Nuclear EOSs: SLy4, BSk24, DD2, APR)** (2026-12-19)  
+Folder: [`TAL_iloveq_gw_inspiral_2026-12-19/`](TAL_iloveq_gw_inspiral_2026-12-19/) · License: CC BY-NC 4.0 · Zenodo DOI: [10.5281/zenodo.25429528](https://doi.org/10.5281/zenodo.25429528) · Concept DOI: [10.5281/zenodo.23680546](https://doi.org/10.5281/zenodo.23680546).
+
+The ZIP stores its 29 files at the archive root, without an inner folder, so the tree is placed under [`TAL_iloveq_gw_inspiral_2026-12-19/`](TAL_iloveq_gw_inspiral_2026-12-19/). Across SLy4, BSk24, DD2 and APR, the package derives, solves and independently verifies two strong-field TAL–Einstein–aether gravitational-wave modules. First, universal I–Love–Q relations (`I_bar`, `Lambda`, `Q_bar`): 18/18 SymPy identities recover Hartle 1967, Hinderer 2008, vacuum `Q_2^2` matching and contracted Bianchi consistency for all `c_14`. On the GR baseline, max relative deviations against Yagi & Yunes (2013) are 0.834% for `I_bar(Lambda)`, 0.579% for `Q_bar(Lambda)` and 0.485% for `I_bar(Q_bar)` (0.281%/0.441%/0.545% vs Yagi & Yunes 2017). Luminal aether coupling (`c_14 = 0.10`) shifts `I_bar` by -3.62% and `Q_bar` by +8.98% at `Lambda = 300` while preserving EOS universality (<0.20% spread). Spontaneously scalarized stars (`beta_0 = -5.0`, exact coupled `delta phi_2`, peak `|alpha_A| ~ 0.408`) shift I–Love–Q in the opposite direction (+1.70%..+1.87% in `I_bar`, -4.39%..-4.71% in `Q_bar`). Second, binary neutron-star GW inspiral dephasing `Delta Psi(f)` and 6-parameter TaylorF2 Fisher forecasts (aLIGO O4, LIGO A+/O5, ET-D, CE): live O(V) boosted-star vector sensitivities `s_hat_A` reproduce PSR J0737-3039A/B 95% CL bounds (`c_14 < 3.59e-6..5.14e-6`); published GW170817 (`B <= 1.2e-5`, Abbott et al. 2019) yields `c_14 < 2.31e-2..3.42e-2` and `|Delta alpha| < 0.0152`; a single asymmetric 3G BNS (`1.60 + 1.20` solar masses at 100 Mpc) reaches `c_14 < 9.02e-6` (ET-D) and `8.58e-6` (CE). An independent Radau solver agrees within `1.52e-8` (`I_bar`), `5.18e-5` (`Q_bar`), `1.94e-4` (`Lambda`), `2.77e-4` (`s_hat_A`) and `3.53e-7` (Fisher bounds). The Zenodo deposit archive is [`zenodo_deposit/TAL_iloveq_gw_inspiral_2026-12-19_EN_HU.zip`](zenodo_deposit/TAL_iloveq_gw_inspiral_2026-12-19_EN_HU.zip) (9650976 bytes, SHA-256 `fa672d6a8e8a25dcee2829255a38ec4a42893331c283e7cb212747987a06b0e7`, MD5 `06bfac3dd45348d918ec9f1fafbbec89`). The standalone EN PDF is 1990531 bytes (SHA-256 `de6255207165758d2ce664257b67787c16be4d7e60b8c903b62afcb88504abdf`, MD5 `a5c2b011cde54cbfca308f58ebe0da51`); the standalone HU PDF is 1988417 bytes (SHA-256 `5cfcae2b0549216476933bbe77c5a41a85bd5be6efbfe5d125acf0a10a674fdd`, MD5 `bff7b83b0d4330625ea4f00842fc3cf1`). Both PDFs match the copies inside the ZIP. `ZENODO_ACADEMIA_METADATA*.txt` is not in the repository folder. Author: David Szabolcsi (ORCID [0009-0005-6300-074X](https://orcid.org/0009-0005-6300-074X)).
+
+**Magyar:** A ZIP a 29 fájlt a gyökérben tárolja, belső mappa nélkül, ezért a fa a [`TAL_iloveq_gw_inspiral_2026-12-19/`](TAL_iloveq_gw_inspiral_2026-12-19/) mappába kerül. A csomag négy magfizikai állapotegyenleten (SLy4, BSk24, DD2, APR) két erőstérbeli TAL–Einstein–aether gravitációshullám-modult közöl: az univerzális I–Love–Q relációkat (`I_bar`, `Lambda`, `Q_bar`, 18/18 SymPy ellenőrzés) és a kettős neutroncsillag GW-inspirál fáziseltolódását `Delta Psi(f)` a 6-paraméteres Fisher-előrejelzésekkel. Az ÁR kontrollteszt 0,834%-on belül egyezik Yagi & Yunes (2013) illesztéseivel; a fénysebességű éter (`c_14 = 0,10`) `-3,62%`-kal csökkenti `I_bar`-t és `+8,98%`-kal növeli `Q_bar`-t az EOS-univerzalitás megőrzésével (`<0,20%`); a spontán skalárizáció ellentétes irányba tolja a görbéket. A GW170817 korlát `c_14 < 2,31e-2..3,42e-2` és `|Delta alpha| < 0,0152`; egyetlen aszimmetrikus 3G kettős eléri a `c_14 < 9,02e-6` (ET-D) és `8,58e-6` (CE) korlátot. A Zenodo-archívum 9650976 bájt, SHA-256 `fa672d6a8e8a25dcee2829255a38ec4a42893331c283e7cb212747987a06b0e7`. Szerző: Szabolcsi Dávid (ORCID [0009-0005-6300-074X](https://orcid.org/0009-0005-6300-074X)).
+
+Research computation, not peer reviewed.
+
+© 2026 David Szabolcsi (ORCID: 0009-0005-6300-074X) · License: CC BY-NC 4.0 International — Commercial use only with the author's permission.
+
+© 2026 Szabolcsi Dávid (ORCID: 0009-0005-6300-074X) · Licenc: CC BY-NC 4.0 International — Kereskedelmi hasznosítás kizárólag a szerző engedélyével.
+
+Verification: `cd TAL_iloveq_gw_inspiral_2026-12-19 && sha256sum -c SHA256SUMS.txt`.
 
 ## TAL spontaneous scalarization and exact O(V) boosted-star Einstein-aether vector sensitivities — 2026-12-19
 
@@ -347,6 +365,7 @@ From V34 on, GitHub version tags follow the Zenodo version number of the record;
 | V35 | [`TimeFieldMass_2026-11-04/`](TimeFieldMass_2026-11-04/) | v35 | [10.5281/zenodo.23964973](https://doi.org/10.5281/zenodo.23964973) |
 | V36 | [`TimeFieldMass_2026-11-06/`](TimeFieldMass_2026-11-06/) | v36 | [10.5281/zenodo.24022021](https://doi.org/10.5281/zenodo.24022021) |
 | V40 | [`YukawaExternalScreen_2026-11-08_phase1_r2/`](YukawaExternalScreen_2026-11-08_phase1_r2/) | index 39 | [10.5281/zenodo.24060636](https://doi.org/10.5281/zenodo.24060636) |
+| TAL universal I–Love–Q and BNS GW inspiral 2026-12-19 | [`TAL_iloveq_gw_inspiral_2026-12-19/`](TAL_iloveq_gw_inspiral_2026-12-19/) | — | [10.5281/zenodo.25429528](https://doi.org/10.5281/zenodo.25429528) |
 | TAL spontaneous scalarization and boosted-star aether 2026-12-19 | [`TAL_scalarization_boosted_aether_2026-12-19/`](TAL_scalarization_boosted_aether_2026-12-19/) | — | [10.5281/zenodo.25425791](https://doi.org/10.5281/zenodo.25425791) |
 | TAL Bayesian multi-channel inference v3 2026-12-19 | [`TAL_bayesian_multichannel_2026-12-19_v3/`](TAL_bayesian_multichannel_2026-12-19_v3/) | — | [10.5281/zenodo.25421127](https://doi.org/10.5281/zenodo.25421127) |
 | TAL independent coupled O(Omega^4) B4 and k4 2026-12-18 | [`TAL_independent_coupled_O4_B4_2026-12-18/`](TAL_independent_coupled_O4_B4_2026-12-18/) | — | [10.5281/zenodo.25399912](https://doi.org/10.5281/zenodo.25399912) |
@@ -466,6 +485,7 @@ Previous version: V23 (Zenodo V23, DOI [10.5281/zenodo.23639084](https://doi.org
 | v14 | Previous version | [`10.5281/zenodo.23217189`](https://doi.org/10.5281/zenodo.23217189) |
 | Parent | Parent record of v17 | [`10.5281/zenodo.22983681`](https://doi.org/10.5281/zenodo.22983681) |
 | V40 (external screen phase1 r2; Zenodo version index 39) | [Weak-field forces and external constraints, phase 1 r2](YukawaExternalScreen_2026-11-08_phase1_r2/) | [`10.5281/zenodo.24060636`](https://doi.org/10.5281/zenodo.24060636) |
+| TAL universal I–Love–Q and BNS GW inspiral 2026-12-19 | [Universal I–Love–Q relations and binary neutron-star gravitational-wave inspiral forecasts](TAL_iloveq_gw_inspiral_2026-12-19/) | [`10.5281/zenodo.25429528`](https://doi.org/10.5281/zenodo.25429528) |
 | TAL spontaneous scalarization and boosted-star aether 2026-12-19 | [Strong-field spontaneous scalarization and exact O(V) boosted-star Einstein–aether vector sensitivities](TAL_scalarization_boosted_aether_2026-12-19/) | [`10.5281/zenodo.25425791`](https://doi.org/10.5281/zenodo.25425791) |
 | TAL Bayesian multi-channel inference v3 2026-12-19 | [Joint Bayesian multi-channel inference for TAL–Einstein–aether neutron-star observables, v3](TAL_bayesian_multichannel_2026-12-19_v3/) | [`10.5281/zenodo.25421127`](https://doi.org/10.5281/zenodo.25421127) |
 | TAL independent coupled O(Omega^4) B4 and k4 2026-12-18 | [Independent derivation and numerical cross-check of the coupled O(Omega^4) spin-precession response (B4 and k4)](TAL_independent_coupled_O4_B4_2026-12-18/) | [`10.5281/zenodo.25399912`](https://doi.org/10.5281/zenodo.25399912) |
