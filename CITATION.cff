@@ -70,3 +70,9 @@ identifiers:
   - type: doi
     value: 10.5281/zenodo.24060636
     description: "Zenodo version index 39: Weak-field forces and external constraints, finite-source geometry and laboratory-G calibration, phase 1 r2 (YukawaExternalScreen_2026-11-08_phase1_r2). GitHub tag V40 is commit 00b3088d11993784bf5170cb35397e4af093bc3f. Not 10.5281/zenodo.24053942 (index 36, tag V37), 10.5281/zenodo.24054760 (index 37, tag V38), or 10.5281/zenodo.24057132 (index 38, tag V39)."
+  - type: doi
+    value: 10.5281/zenodo.25464691
+    description: "Zenodo: Strong-Field BH-NS Gravitational-Wave and BH-Pulsar Audit of Shift-Symmetric Linear Scalar-Gauss-Bonnet + c_13 = 0 Einstein-Aether Gravity (TAL Candidate a4) (TAL_sgb_ea_bhns_gw_pulsar_audit_2026-12-20). License CC BY-NC 4.0. Author David Szabolcsi, ORCID 0009-0005-6300-074X. Concept DOI 10.5281/zenodo.23680546."
+  - type: doi
+    value: 10.5281/zenodo.23680546
+    description: "Concept DOI 10.5281/zenodo.23680546 for the TAL 2026-12 series records, including 10.5281/zenodo.25464691."

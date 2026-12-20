@@ -1,0 +1,169 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[magyar]{babel}
+\usepackage[margin=1.8cm,top=2.0cm,bottom=2.2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+
+\hypersetup{colorlinks=true,linkcolor=blue!60!black,urlcolor=blue!60!black,citecolor=blue!60!black}
+
+\newcommand{\licline}{\footnotesize\copyright~2026 Szabolcsi D\'avid (ORCID: 0009-0005-6300-074X) $\cdot$ Licenc: CC BY-NC 4.0 International --- Kereskedelmi hasznos\'it\'as kiz\'ar\'olag a szerz\H{o} enged\'ely\'evel.}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize TAL (a4) jel\"olt: Eltol\'as-szimmetrikus line\'aris sGB + $c_{13}=0$ EA er\H{o}s ter\H{u} audit}
+\fancyhead[R]{\footnotesize \thepage.\ oldal}
+\fancyfoot[C]{\licline}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+\fancypagestyle{plain}{
+  \fancyhf{}
+  \fancyfoot[C]{\licline}
+  \renewcommand{\headrulewidth}{0pt}
+  \renewcommand{\footrulewidth}{0.4pt}
+}
+
+\begin{document}
+\thispagestyle{plain}
+
+\begin{center}
+{\Large\bfseries Az (a4) jel\"olt er\H{o}s ter\H{u} BH--NS gravit\'aci\'os hull\'amos \'es BH--pulz\'ar auditja:\\[2pt]
+Eltol\'as-szimmetrikus line\'aris skal\'ar--Gauss--Bonnet + $c_{13}=0$ Einstein--\'eter gravit\'aci\'o}\\[6pt]
+{\normalsize\bfseries Szabolcsi D\'avid} \quad (ORCID: \href{https://orcid.org/0009-0005-6300-074X}{0009-0005-6300-074X}) \quad $\cdot$ \quad 2026.\ december 20.\\[5pt]
+\fbox{\parbox{0.96\textwidth}{\centering\licline}}
+\end{center}
+
+\vspace{4pt}
+\noindent\textbf{\"Osszefoglal\'o.}
+A 4-kapus kovari\'ans hat\'asaudit (\texttt{TAL\_covariant\_action\_4gate\_audit\_2026-12-20}, Zenodo \href{https://doi.org/10.5281/zenodo.25464071}{10.5281/zenodo.25464071}) folytat\'asak\'ent \"on\'all\'oan futtathat\'o er\H{o}s ter\H{u} gravit\'aci\'os hull\'amos (BH--NS) \'es BH--pulz\'ar auditot hajtunk v\'egre az \textbf{(a4) jel\"oltre}: eltol\'as-szimmetrikus line\'aris skal\'ar--Gauss--Bonnet (sGB) + $c_{13}=0$ Einstein--\'eter (EA) gravit\'aci\'ora. Szigor\'u n\'egyl\'epcs\H{o}s bizony\'it\'asi sorrendet k\"ovet\"unk: (0)~tiszta-sGB ($c_i=0$) kontrollkapu \"ot irodalmi hat\'askonvenci\'o SymPy-\"osszevet\'es\'evel \'es a publik\'alt Bayes-i 90\% CL LVK korl\'atok (GW200105, GW200115, GW230529) k\"oz\"os sk\'al\'ara hoz\'as\'aval; (1)~explicit 2D szeletdefin\'ici\'o $(c_{13}=0, s_1^2, \alpha_2)$, val\'odi k\"oz\"os $\chi^2_{\rm joint}$ log-likelihood (Naprendszer + 5 pulz\'ar 4 nukle\'aris EOS-on, sz\'etv\'alasztott J0348 \'agakkal + BH--NS $-1$PN $\text{sGB}+\text{EA}$ dip\'olus), amellyel az \textbf{Els\H{o} D\"ont\'esi Kapu: IGEN} a $P_{\rm bench}=(\sqrt{\alpha_{\rm GB}}=0{,}15\,\mathrm{km},\,c_{14}=2{,}0\times 10^{-7})$ ponton; (2)~megfigyel\'es-specifikus lok\'alis Gauss-f\'ele 7-param\'eteres marginaliz\'alt TaylorF2 Fisher-el\H{o}rejelz\'esek (szigor\'uan a line\'arisan bel\'ep\H{o} $\delta\hat{\varphi}_{-2}$ v\'altoz\'oban, elk\"ul\"on\'itve a Bayes-i poszteriorokt\'ol) \'es re\'alis SKA BH--pulz\'ar id\H{o}m\'er\'esi + Shklovskii/galaktikus zajk\"usz\"ob-el\H{o}rejelz\'esek; valamint (3)~10 fail-hard negat\'iv kontroll (10/10 PASS).
+
+\section{Kovari\'ans hat\'as \'es 0.\ szakasz: Tiszta-sGB ($c_i=0$) kontrollkapu}
+
+Az (a4) jel\"olt kanonikus kovari\'ans hat\'asa ($G_*=c=1$, minim\'alis anyagcsatol\'as $\tilde{g}_{\mu\nu}=g_{\mu\nu}$, $c_{13}\equiv c_1+c_3=0$):
+\begin{equation}
+S_{\rm a4} = \int d^4x\sqrt{-g}\left[ \frac{R + \mathcal{L}_{\rm EA}(c_{13}=0)}{16\pi} - \frac{1}{2}g^{\mu\nu}\partial_\mu\varphi\,\partial_\nu\varphi + \alpha_{\rm GB}\,\varphi\,\mathcal{G} \right] + S_m[g,\psi],
+\end{equation}
+ahol $\mathcal{G} = R_{\mu\nu\rho\sigma}R^{\mu\nu\rho\sigma} - 4R_{\mu\nu}R^{\mu\nu} + R^2$ a Gauss--Bonnet-invari\'ans. Az (a4) jel\"olt \'uj, eltol\'as-szimmetrikus Horndeski $G_5(X)=-4\alpha_{\rm GB}\ln|X|$ csatol\'ast vezet be a kor\'abbi $S_{\rm micro}$ \'es $S_{\rm TAL\text{-}EA}$ hat\'asokhoz k\'epest; 6 szellemmentes szabads\'agi fokot terjeszt (2 tenzor + 2 \'eter-vektor + 2 skal\'ar), pozit\'iv definit spin-0 kinetikus m\'atrixszal ($0<c_{14}<2,\,c_2>0$). Minim\'alis anyagcsatol\'as \'es $c_{13}=0$ mellett $|c_T/c_\gamma - 1|\sim \mathcal{O}(\alpha_{\rm GB}H_0^2)\sim 4\times 10^{-48}\ll 10^{-15}$ (GW170817).
+
+\begin{table}[h!]
+\centering\small
+\caption{\"Ot irodalmi sGB hat\'askonvenci\'o SymPy-val igazolt \'atsz\'am\'it\'asa a kanonikus $S_{\rm a4}$ alakba (\texttt{S0\_1}: PASS).}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Konvenci\'o / Irodalmi forr\'as & Skal\'ar + GB Lagrange-s\H{u}r\H{u}s\'eg & Egzakt \'atsz\'am\'it\'as $S_{\rm a4}$-re & $\sqrt{\alpha_{\rm GB}}$ ar\'any \\
+\midrule
+$S_{\rm a4}$ (jelen munka) & $-\frac{1}{2}(\partial\varphi)^2 + \alpha_{\rm GB}\varphi\mathcal{G}$ & $\alpha_{\rm GB} = \alpha_{\rm GB}$ & $1$ \\
+$S_{\rm LYG}$ (Lyu+2022; Perkins+2021; Gao+2024) & $-\frac{1}{2}(\partial\phi)^2 + \alpha_{\rm LYG}\phi\mathcal{G}$ & $\alpha_{\rm GB} = \alpha_{\rm LYG}$ & $1$ \\
+$S_{\rm Sanger}$ (S\"anger+2024, arXiv:2406.03568) & $\frac{1}{16\pi}[-2(\partial\phi)^2 + \ell_{\rm GB}^2(2\phi)\mathcal{G}]$ & $\alpha_{\rm GB} = \ell_{\rm GB}^2/\sqrt{16\pi}$ & $\ell_{\rm GB}/(16\pi)^{1/4}$ \\
+$S_{\rm Kanti}$ (Kanti+1996; Yagi+2012; Sotiriou+2014) & $-\frac{1}{2}(\partial\varphi)^2 + \frac{\alpha_K}{4}\varphi\mathcal{G}$ & $\alpha_{\rm GB} = \alpha_K / 4$ & $\sqrt{\alpha_K}/2$ \\
+$S_{\rm dim}$ (dimenzi\'otlan $\phi$, $1/16\pi$-vel) & $\frac{1}{16\pi}[-\frac{1}{2}(\partial\phi)^2 + \alpha_{\rm dim}\phi\mathcal{G}]$ & $\alpha_{\rm GB} = \alpha_{\rm dim}/\sqrt{16\pi}$ & $\sqrt{\alpha_{\rm dim}}/(16\pi)^{1/4}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent\textbf{Tiszta-sGB ($c_i=0$) szimbolikus bizony\'it\'asok (\texttt{S0\_1}--\texttt{S0\_5}, 5/5 PASS):}
+K\"ozvetlen SymPy-behelyettes\'it\'es igazolja, hogy $\varphi(r)=\frac{2\alpha_{\rm GB}}{Mr}(1+\frac{M}{r}+\frac{4M^2}{3r^2})$ egzakt megold\'asa a $\Box\varphi + \alpha_{\rm GB}\frac{48M^2}{r^6}=0$ Schwarzschild-egyenletnek v\'eges horizont-gradienssel ($\partial_r\varphi|_{r=2M}=-\frac{7\alpha_{\rm GB}}{6M^3}$), \'igy $d_{\rm BH}(\chi=0)=\frac{\sqrt{16\pi}\,\alpha_{\rm GB}}{M^2}$. Kerr-h\'att\'eren ($c_i=0$) $d_{\rm BH}^{\rm Kerr}(M,\chi)=\frac{\sqrt{16\pi}\,\alpha_{\rm GB}}{M^2}s_{\rm BH}(\chi)$, ahol $s_{\rm BH}(\chi)=\frac{2(\sqrt{1-\chi^2}-1+\chi^2)}{\chi^2}$ ($s_{\rm BH}(0)=1$, $s_{\rm BH}(1)=0$). A Yagi et al.\ (2016) topol\'ogiai hajmentess\'egi t\'etel szerint statikus neutroncsillagokra $d_{\rm NS}=0$. BH--NS kett\H{o}sre a SymPy igazolja a Gao+2024 (1), S\"anger+2024 (11) \'es a stacion\'arius f\'azis\'u dip\'olusfluxus-rel\'aci\'o ($B_{\rm dip}=\frac{5}{96}d_{\rm BH}^2=-\frac{7}{4}\delta\hat{\varphi}_{-2}$) azonoss\'ag\'at:
+\begin{equation}
+\delta\hat{\varphi}_{-2}^{\rm sGB} = -\frac{5}{168}\,\frac{16\pi\,\alpha_{\rm GB}^2}{m_1^4}\,s_{\rm BH}^2(\chi_1) = -\frac{5\,\ell_{\rm GB}^4}{168\,m_1^4}\,s_{\rm BH}^2(\chi_1).
+\end{equation}
+
+\begin{table}[h!]
+\centering\small
+\caption{0.\ szakasz tiszta-sGB ($c_i=0$): Publik\'alt \textbf{Bayes-i 90\% CL} poszterior fels\H{o} korl\'atok a kanonikus $\sqrt{\alpha_{\rm GB}}$ [km] sk\'al\'an, elk\"ul\"on\'itve a Fisher-k\"ozel\'it\'esekt\H{o}l. Kis-csatol\'asi EFT hat\'ar: $\zeta = 16\pi\alpha_{\rm GB}^2/m_1^4 \le 0{,}5 \Leftrightarrow \sqrt{\alpha_{\rm GB}} \le 0{,}4663\,(m_1/M_\odot)$ km.}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+LVK esem\'eny / kombin\'aci\'o & T\"omegek $(m_1, m_2)$ & Publik\'alt forr\'as & Bayes-i 90\% CL $\sqrt{\alpha_{\rm GB}}$ & EFT $\zeta=0{,}5$ \\
+\midrule
+GW200105\_162426 & $8{,}9^{+1{,}2}_{-1{,}5},\,1{,}9^{+0{,}3}_{-0{,}2}\,M_\odot$ & Lyu+2022 (PRD 105, 064001) & $1{,}90$ km ($-1$PN) / $1{,}62$ km (2PN) & $4{,}15$ km ($4{,}40$ det) \\
+GW200115\_042309 & $5{,}7^{+1{,}8}_{-2{,}1},\,1{,}5^{+0{,}7}_{-0{,}3}\,M_\odot$ & Lyu+2022 (PRD 105, 064001) & $1{,}33$ km ($-1$PN) / $1{,}24$ km (2PN) & $2{,}66$ km ($2{,}94$ det) \\
+O1--O3 kombin\'alt (NSBH+BBH) & GW200105/115/190814 + BBH & Lyu+2022; Perkins+2021 & $1{,}18$ km (csak BBH: $1{,}70$ km) & --- \\
+GW230529\_181500 (SEOBHM) & $3{,}6^{+0{,}8}_{-1{,}1},\,1{,}4^{+0{,}6}_{-0{,}2}\,M_\odot$ & S\"anger+2024 (arXiv:2406.03568) & $0{,}283$ km ($\ell_{\rm GB}\le 0{,}51\,M_\odot$) & $1{,}68$ km ($1{,}17$, $2{,}5\,M_\odot$) \\
+GW230529\_181500 (SEOBNSBH) & $3{,}6^{+0{,}8}_{-1{,}1},\,1{,}4^{+0{,}6}_{-0{,}2}\,M_\odot$ & S\"anger+2024 (arXiv:2406.03568) & $0{,}344$ km ($\ell_{\rm GB}\le 0{,}62\,M_\odot$) & $1{,}68$ km \\
+GW230529\_181500 (Gao+2024) & $3{,}6^{+0{,}8}_{-1{,}1},\,1{,}4^{+0{,}6}_{-0{,}2}\,M_\odot$ & Gao+2024 (PRD 110, 044022) & $0{,}298$ km ($-1$PN) / $0{,}260$ km (HO) & $1{,}68$ km \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{1.\ szakasz: Explicit 2D szelet, val\'odi k\"oz\"os likelihood \'es Els\H{o} D\"ont\'esi Kapu}
+
+\noindent\textbf{Explicit 2D szeletdefin\'ici\'o:} A $(\sqrt{\alpha_{\rm GB}}, c_{14})$ s\'ik r\"ogz\'itett $c_{13}=0$, $(s_1^2, \alpha_2)$ \'es aszimptotikusan lapos $u^\mu\to(1,0,0,0),\,\varphi\to\varphi_0$ h\'att\'er mellett defini\'alt 2D szelet ($c_1=2s_1^2 c_{14}$, $c_3=-c_1$, $c_4=c_{14}-c_1$, $c_2 = c_{14}(2-c_{14})s_0^2/(2-c_{14}-3c_{14}s_0^2)$). A 16 pontos Cserenkov-biztos BVP-r\'acson ($s_1^2\in\{1,2,10,100\}$, $\eta_2\equiv\alpha_2/c_{14}\in\{0,-0{,}25,-0{,}45,-0{,}495\}$) SLy4 mellett $\eta_2\neq 0$ eset\'en a Shao+2013 ($|\alpha_2|<1{,}6\times 10^{-9}$) korl\'at $c_{14}\le(3{,}2\text{--}6{,}4)\times 10^{-9}$-re szor\'itja a teret; $\alpha_2=0$ szeleten a 5-pulz\'aros 95\% CL plafon $5{,}56\times 10^{-7}$ (SLy4, $s_1^2=1$, \texttt{L-Fresh-Obs}) \'es $1{,}68\times 10^{-6}$ ($s_1^2=100$), illetve \texttt{L-Ant13} \'agon $1{,}66\times 10^{-6}$ \'es $3{,}05\times 10^{-6}$ k\"oz\"ott mozog (4 EOS-on $s_1^2=1, \alpha_2=0$ mellett: $5{,}56\text{--}7{,}70\times 10^{-7}$ \texttt{L-Fresh-Obs}, $1{,}66\text{--}2{,}08\times 10^{-6}$ \texttt{L-Ant13}).
+
+\noindent\textbf{Kerr-spin korrekci\'o \'erv\'enyess\'ege:} Megk\"ul\"onb\"oztetj\"uk a tiszta-Kerr ($c_i=0$) $d_{\rm BH}^{\rm Kerr}(M,\chi)$ t\"olt\'est a v\'eges \'eter\H{u} forg\'o fekete lyuk megold\'ast\'ol (ahol a metrika $\mathcal{O}(c_{14})$-ben elt\'er a Kerrt\H{o}l \'es a regularit\'as a spin-0/univerz\'alis horizonton \'all fenn). Itt $d_{\rm BH}^{\rm Kerr}$ szigor\'uan kis-$c_{14}$, kis-$\zeta$ perturbat\'iv k\"ozel\'it\'es ($c_{14}\lesssim 10^{-6}\ll 1$, $\zeta\ll 0{,}5$), ahol a ki nem sz\'amolt v\'eges-\'eter korrekci\'o parametrikusan $\mathcal{O}(c_{14}\zeta)\approx 6{,}4\times 10^{-12}$ a $P_{\rm bench}$ ponton.
+
+\noindent\textbf{Val\'odi k\"oz\"os likelihood \'es Els\H{o} D\"ont\'esi Kapu (IGEN):} A k\"oz\"os $\chi^2_{\rm joint}=\chi^2_{\rm Solar}+\chi^2_{\rm Shao}+\chi^2_{\rm 5\text{-}pulz\acute{a}r}+\chi^2_{\rm GW\text{-}BHNS}(\delta\hat{\varphi}_{-2}^{\rm sGB}+\delta\hat{\varphi}_{-2}^{\rm EA})$ log-likelihoodot a \texttt{step1\_general\_alpha2\_bvp.json} BVP-adatokkal, a jav\'itott Ding+2020 J1012 ($\sigma_{\rm obs}=4{,}0,\,\sigma_{\rm astro}=4{,}6054\,\mathrm{fs\,s^{-1}}$) \'es a sz\'etv\'alasztott J0348 \'agakkal (\texttt{L-Ant13}, \texttt{L-Fresh-Obs}) \'ert\'ekelj\"uk. A konkr\'et referenciaponton:
+\[
+P_{\rm bench}:\quad \sqrt{\alpha_{\rm GB}} = 0{,}15\,\mathrm{km}\;(\ell_{\rm GB} = 0{,}2705\,M_\odot,\;\alpha_{\rm GB}=0{,}0225\,\mathrm{km}^2),\quad c_{14} = 2{,}0\times 10^{-7},\quad c_{13}=0,\,s_1^2=1,\,\alpha_2=0,
+\]
+minden korl\'at egy\"uttesen fenn\'all: $\Delta\chi^2 = 1{,}343$ (\texttt{L-Fresh-Obs}, SEOBHM) \'es $0{,}350$ (\texttt{L-Ant13}, SEOBHM) --- mindkett\H{o} j\'oval a 90\% CL ($4{,}605$) \'es 95\% CL ($5{,}991$) alatt; $\zeta=3{,}19\times 10^{-5}\ll 0{,}5$, $\sqrt{\alpha_{\rm GB}}/r_+(0)=0{,}0141\ll 0{,}5$. Ezen a ponton az sGB BH--NS $-1$PN dip\'olus $\delta\hat{\varphi}_{-2}^{\rm sGB}=-9{,}484\times 10^{-7}$ ($3{,}6\,M_\odot$ BH), az EA-j\'arul\'ek $-5{,}548\times 10^{-9}$ ($0{,}58\%$), \'es m\'eg a maxim\'alis megengedett \'altal\'anos EA plafonon ($c_{14}=5{,}56\times 10^{-7}$) is \textbf{61,5$\times$ kisebb} az EA BH--NS dip\'olusa (mik\"ozben az sGB nulla NS--WD/NS--NS dip\'olust \'es nulla Naprendszer $1-\gamma_{\rm PPN}$ eltol\'od\'ast ad). \textbf{Els\H{o} D\"ont\'esi Kapu: IGEN.}
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.98\textwidth]{../figures/fig1_joint_2d_slice_and_bounds.pdf}
+\caption{(a) K\"oz\"os 2D szelet $(\sqrt{\alpha_{\rm GB}}, c_{14})$ a $(c_{13}=0, s_1^2=1, \alpha_2=0, \text{SLy4})$ r\"ogz\'it\'essel: publik\'alt Bayes-i LVK korl\'atok, 5-pulz\'aros 95\% CL hat\'arok, EFT $\zeta=0{,}5$ \'es $P_{\rm bench}$. (b) A GW230529 90\% CL fels\H{o} korl\'at \'es $s_{\rm BH}(\chi_1)$ f\"ugg\'ese a $\chi_1\in[0,0{,}7]$ spint\H{o}l.}
+\end{figure}
+
+\section{2.\ szakasz: Megfigyel\'es-specifikus el\H{o}rejelz\'esek (Lok\'alis Gauss-Fisher \'es SKA)}
+
+\noindent\textbf{Statisztikai hat\'ar \'es param\'eterez\'esi fegyelem:} Mivel $\delta\hat{\varphi}_{-2}\propto -(\sqrt{\alpha_{\rm GB}})^4\le 0$ Jacobi-m\'atrixa $\sqrt{\alpha_{\rm GB}}=0$-n\'al elt\H{u}nik ($\partial\Psi/\partial\sqrt{\alpha_{\rm GB}}=0$), a TaylorF2 Fisher-m\'atrixot \emph{szigor\'uan a line\'arisan bel\'ep\H{o} $\delta\hat{\varphi}_{-2}$ v\'altoz\'oban} sz\'am\'itjuk, mind a 7 param\'eterre $(\ln\mathcal{A}, t_c, \phi_c, \ln\mathcal{M}_c, \ln\eta, \chi_{\rm eff}, \delta\hat{\varphi}_{-2})$ marginaliz\'alva ($f_{\rm low}=10, 3, 5\,\mathrm{Hz}$ aLIGO O5 A+, ET-D, CE2-40km; $f_{\rm ISCO}$-ig; $2/5$ ir\'any\'atlagol\'assal). Minden Fisher-sz\'am \emph{kiz\'ar\'olag lok\'alis Gauss-k\"ozel\'it\'es\H{u} el\H{o}rejelz\'es}, szigor\'uan elk\"ul\"on\'itve a Bayes-i poszteriorokt\'ol; megadjuk az egyoldali ($z_{90}=1{,}2816$) \'es f\'el-norm\'alis ($z_{90}=1{,}6449$) 90\% CL hat\'arokat is.
+
+\begin{table}[h!]
+\centering\small
+\caption{Lok\'alis Gauss-f\'ele 7-param\'eteres TaylorF2 Fisher-el\H{o}rejelz\'esek a $P_{\rm bench}$ ponton ($\sqrt{\alpha_{\rm GB}}=0{,}15$ km, $\chi_1=0$). Figyelj\"uk meg az $51\text{--}78\times$-os degener\'aci\'os szorz\'ot az 1- \'es 7-param\'eteres SNR k\"oz\"ott!}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Rendszer ($d_L$) & Detektor & $\rho_{\rm tot}$ & Deg.\ szorz\'o & SNR (1-p) & \textbf{SNR (7-p marg)} & 90\% CL (HN) & 90\% CL (1-old) \\
+\midrule
+$3{,}6+1{,}4\,M_\odot$ (200 Mpc) & aLIGO O5 A+ & $17{,}9$ & $51{,}0\times$ & $1{,}38$ & \textbf{0,03} & $0{,}419$ km & $0{,}394$ km \\
+$3{,}6+1{,}4\,M_\odot$ (200 Mpc) & ET-D (1 L) & $109{,}1$ & $59{,}7\times$ & $403{,}4$ & \textbf{6,76} (10,14 h\'ar) & $0{,}105$ km & $0{,}099$ km \\
+$3{,}6+1{,}4\,M_\odot$ (200 Mpc) & CE2-40km & $270{,}6$ & $74{,}6\times$ & $341{,}5$ & \textbf{4,58} & $0{,}116$ km & $0{,}109$ km \\
+$3{,}6+1{,}4\,M_\odot$ (500 Mpc) & ET-D (1 L) & $43{,}6$ & $59{,}7\times$ & $161{,}4$ & \textbf{2,71} (4,06 h\'ar) & $0{,}133$ km & $0{,}125$ km \\
+$3{,}6+1{,}4\,M_\odot$ (500 Mpc) & CE2-40km & $108{,}2$ & $74{,}6\times$ & $136{,}6$ & \textbf{1,83} & $0{,}146$ km & $0{,}137$ km \\
+$5{,}0+1{,}4\,M_\odot$ (200 Mpc) & ET-D (1 L) & $123{,}3$ & $62{,}1\times$ & $81{,}3$ & \textbf{1,31} (1,97 h\'ar) & $0{,}159$ km & $0{,}149$ km \\
+$5{,}0+1{,}4\,M_\odot$ (200 Mpc) & CE2-40km & $306{,}0$ & $78{,}3\times$ & $68{,}8$ & \textbf{0,88} & $0{,}175$ km & $0{,}165$ km \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h!]
+\centering\small
+\caption{Hipotetikus SKA BH--pulz\'ar id\H{o}m\'er\'esi el\H{o}rejelz\'es a $P_{\rm bench}$ ponton ($\sqrt{\alpha_{\rm GB}}=0{,}15$ km, $m_{\rm NS}=1{,}4\,M_\odot$, k\'etheti m\'er\'es, $v_\perp=100\,\mathrm{km\,s^{-1}}$, 5\% VLBI t\'avols\'aghiba). Minden esetben az asztrofizikai Shklovskii+galaktikus zajk\"usz\"ob domin\'al.}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Rendszer ($d$, $T_{\rm obs}$, $\sigma_{\rm TOA}$) & $|\dot{P}_b^{\rm sGB}/\dot{P}_b^{\rm GR}|$ & $\dot{P}_b^{\rm sGB}$ [fs/s] & $\sigma_{\rm timing}$ [fs/s] & $\sigma_{\rm astro}$ [fs/s] & SNR$_{\rm timing}$ & \textbf{SNR$_{\rm \ddot{o}ssz}$} \\
+\midrule
+$5\,M_\odot$, $P_b=1$ d ($3$ kpc, $5$ \'ev, $5\,\mu$s) & $0{,}257$ & $-21{,}08$ & $0{,}0008$ & $2{,}326$ & $2{,}56\times 10^4$ & \textbf{9,06} \\
+$5\,M_\odot$, $P_b=1$ d ($3$ kpc, $10$ \'ev, $1\,\mu$s) & $0{,}257$ & $-21{,}08$ & $3\times 10^{-5}$ & $2{,}326$ & $7{,}23\times 10^5$ & \textbf{9,06} \\
+$5\,M_\odot$, $P_b=3$ d ($3$ kpc, $10$ \'ev, $1\,\mu$s) & $0{,}534$ & $-7{,}03$ & $4\times 10^{-5}$ & $6{,}977$ & $1{,}67\times 10^5$ & \textbf{1,01} \\
+$5\,M_\odot$, $P_b=10$ d ($3$ kpc, $10$ \'ev, $1\,\mu$s) & \textbf{1,191} & $-2{,}11$ & $6\times 10^{-5}$ & $23{,}258$ & $3{,}36\times 10^4$ & \textbf{0,09} \\
+$10\,M_\odot$, $P_b=1$ d ($3$ kpc, $10$ \'ev, $1\,\mu$s) & $0{,}011$ & $-1{,}48$ & $2\times 10^{-5}$ & $2{,}326$ & $6{,}91\times 10^4$ & \textbf{0,64} \\
+$5\,M_\odot$, $P_b=1$ d ($5$ kpc, $10$ \'ev, $10\,\mu$s) & $0{,}257$ & $-21{,}08$ & $0{,}0003$ & $1{,}964$ & $7{,}23\times 10^4$ & \textbf{10,73} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.98\textwidth]{../figures/fig2_forecasts_fisher_and_ska.pdf}
+\caption{(a) Lok\'alis Gauss-f\'ele 7-param\'eteres marginaliz\'alt TaylorF2 Fisher SNR a $\sqrt{\alpha_{\rm GB}}$ f\"uggv\'eny\'eben ($d_L=200$ Mpc). (b) Hipotetikus SKA BH--pulz\'ar \"ossz-SNR (Shklovskii+galaktikus k\"usz\"obbel) $P_b$ f\"uggv\'eny\'eben a $P_{\rm bench}$ ponton: $P_b=10$ napn\'al az 1,19-es ar\'any ellen\'ere az \"ossz-SNR mind\"ossze $0{,}09\sigma$.}
+\end{figure}
+
+\section{Hiteless\'egi korl\'atok, felt\'etelek \'es ellen\H{o}rz\'esi \"osszefoglal\'o}
+
+\begin{enumerate}\setlength{\itemsep}{2pt}
+\item \textbf{\'Uj kovari\'ans b\H{o}v\'it\'es:} Az (a4) jel\"olt eltol\'as-szimmetrikus $\alpha_{\rm GB}\varphi\mathcal{G}$ tagja nem szerepelt a kor\'abbi $S_{\rm micro}$ vagy $S_{\rm TAL\text{-}EA}$ hat\'asokban.
+\item \textbf{GW230529 els\H{o}dleges objektum \'es spin-prior:} A $3{,}6^{+0{,}8}_{-1{,}1}\,M_\odot$-s els\H{o}dleges objektum az als\'o t\"omegr\'esben van; ha neh\'ez NS volna, $d_{\rm NS}=0$ miatt a $0{,}28\text{--}0{,}35$ km-es korl\'at a GW200115 ($1{,}33$ km) szintj\'ere lazulna. $\chi_1\in[0,0{,}7]$ ment\'en a SEOBHM korl\'at $0{,}283$-r\'ol $0{,}310$ km-re n\H{o}.
+\item \textbf{Perturbat\'iv Kerr-feltev\'es:} V\'eges \'eter\H{u} forg\'o BH PDE-megold\'ast itt nem sz\'amoltunk; $d_{\rm BH}^{\rm Kerr}$ szigor\'uan kis-$c_{14}$, kis-$\zeta$ k\"ozel\'it\'es ($\mathcal{O}(c_{14}\zeta)\sim 10^{-11}$ a $P_{\rm bench}$ ponton).
+\item \textbf{Lok\'alis Gauss-Fisher korl\'at:} A TaylorF2 7-param\'eteres Fisher-sz\'amok lok\'alis Gauss-el\H{o}rejelz\'esek, nem Bayes-i kimutat\'asi bizony\'it\'asok.
+\item \textbf{Hipotetikus BH--pulz\'ar \'es asztrofizikai zajk\"usz\"ob:} Galaktikus BH--pulz\'ar m\'eg nincs felfedezve; SKA eset\'en is csak szoros, kis t\"omeg\H{u} rendszerek ($M_{\rm BH}\lesssim 5\,M_\odot$, $P_b\lesssim 1$ nap) t\"orik \'at a Shklovskii+galaktikus k\"usz\"ob\"ot.
+\end{enumerate}
+
+\noindent\textbf{Ellen\H{o}rz\'es:} Mind az 5 (0.\ szakasz) SymPy-bizony\'it\'as \'es mind a 10 (3.\ szakasz) fail-hard negat\'iv kontroll hib\'atlanul lefut tiszta k\"ornyezetben (\texttt{python3 code/verify\_package.py}).
+
+\end{document}

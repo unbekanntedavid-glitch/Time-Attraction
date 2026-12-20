@@ -1,0 +1,174 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.8cm,top=2.0cm,bottom=2.2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+
+\hypersetup{colorlinks=true,linkcolor=blue!60!black,urlcolor=blue!60!black,citecolor=blue!60!black}
+
+\newcommand{\licline}{\footnotesize\copyright~2026 David Szabolcsi (ORCID: 0009-0005-6300-074X) $\cdot$ License: CC BY-NC 4.0 International --- Commercial use only with the author's permission.}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize TAL Candidate (a4): Shift-Symmetric Linear sGB + $c_{13}=0$ EA Strong-Field Audit}
+\fancyhead[R]{\footnotesize Page \thepage}
+\fancyfoot[C]{\licline}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+\fancypagestyle{plain}{
+  \fancyhf{}
+  \fancyfoot[C]{\licline}
+  \renewcommand{\headrulewidth}{0pt}
+  \renewcommand{\footrulewidth}{0.4pt}
+}
+
+\begin{document}
+\thispagestyle{plain}
+
+\begin{center}
+{\Large\bfseries Strong-Field BH--NS Gravitational-Wave and BH--Pulsar Audit of Candidate (a4):\\[2pt]
+Shift-Symmetric Linear Scalar--Gauss--Bonnet + $c_{13}=0$ Einstein--Aether Gravity}\\[6pt]
+{\normalsize\bfseries David Szabolcsi} \quad (ORCID: \href{https://orcid.org/0009-0005-6300-074X}{0009-0005-6300-074X}) \quad $\cdot$ \quad December 20, 2026\\[5pt]
+\fbox{\parbox{0.96\textwidth}{\centering\licline}}
+\end{center}
+
+\vspace{4pt}
+\noindent\textbf{Executive Summary.}
+Following the 4-gate covariant action audit (\texttt{TAL\_covariant\_action\_4gate\_audit\_2026-12-20}, Zenodo \href{https://doi.org/10.5281/zenodo.25464071}{10.5281/zenodo.25464071}), we execute a self-contained strong-field gravitational-wave (BH--NS) and BH--pulsar audit of Candidate \textbf{(a4)}: shift-symmetric linear scalar--Gauss--Bonnet (sGB) gravity coupled with luminal-tensor ($c_{13}=0$) Einstein--Aether (EA) gravity. We enforce a strict four-stage proof order: (0)~a pure-sGB ($c_i=0$) control gate reconciling five literature action normalizations in SymPy and converting published Bayesian 90\% CL LVK bounds (GW200105, GW200115, GW230529) to one canonical scale; (1)~an explicit 2D slice definition $(c_{13}=0, s_1^2, \alpha_2)$, a genuine joint log-likelihood $\chi^2_{\rm joint}$ combining Solar System, 5-pulsar NS--WD/NS--NS (4 nuclear EOSs, strictly separated J0348 branches), and BH--NS $-1$PN total dipole ($\text{sGB}+\text{EA}$), establishing the \textbf{First Decision Gate: YES} at $P_{\rm bench}=(\sqrt{\alpha_{\rm GB}}=0.15\,\mathrm{km},\,c_{14}=2.0\times 10^{-7})$; (2)~observation-specific local Gaussian 7-parameter marginalized TaylorF2 Fisher forecasts (parameterized strictly in linearly entering $\delta\hat{\varphi}_{-2}$, strictly separated from Bayesian posteriors) and realistic SKA BH--pulsar timing + Shklovskii/Galactic error-floor forecasts; and (3)~10 fail-hard negative controls (10/10 PASS).
+
+\section{Covariant Action and Stage 0 Pure-sGB ($c_i=0$) Control Gate}
+
+The canonical covariant action of Candidate (a4) (in units $G_* = c = 1$ with minimal matter coupling $\tilde{g}_{\mu\nu}=g_{\mu\nu}$ and $c_{13}\equiv c_1+c_3=0$) is
+\begin{equation}
+S_{\rm a4} = \int d^4x\sqrt{-g}\left[ \frac{R + \mathcal{L}_{\rm EA}(c_{13}=0)}{16\pi} - \frac{1}{2}g^{\mu\nu}\partial_\mu\varphi\,\partial_\nu\varphi + \alpha_{\rm GB}\,\varphi\,\mathcal{G} \right] + S_m[g,\psi],
+\label{eq:action}
+\end{equation}
+where $\mathcal{G} = R_{\mu\nu\rho\sigma}R^{\mu\nu\rho\sigma} - 4R_{\mu\nu}R^{\mu\nu} + R^2$ is the Gauss--Bonnet invariant. Candidate (a4) introduces a new shift-symmetric Horndeski $G_5(X) = -4\alpha_{\rm GB}\ln|X|$ scalar coupling beyond the earlier $S_{\rm micro}$ and $S_{\rm TAL\text{-}EA}$ actions, propagating 6 healthy degrees of freedom (2 tensor + 2 aether vector + 2 scalar: aether spin-0 and sGB $\varphi$) with diagonal positive-definite spin-0 kinetic matrix $K_{\rm spin0}=\mathrm{diag}\!\left(\frac{c_{14}(3c_2+2)}{2(2-c_{14})},\,1\right)$ for $0<c_{14}<2,\,c_2>0$. Minimal matter coupling with $c_{13}=0$ yields $|c_T/c_\gamma - 1| \sim \mathcal{O}(\alpha_{\rm GB} H_0^2) \sim 4\times 10^{-48} \ll 10^{-15}$ (GW170817).
+
+\begin{table}[h!]
+\centering\small
+\caption{SymPy-verified reconciliation of five sGB action conventions to canonical $S_{\rm a4}$ (Stage 0 proof \texttt{S0\_1}: PASS).}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Convention / Literature Source & Scalar + GB Lagrangian & Exact Conversion to $S_{\rm a4}$ & $\sqrt{\alpha_{\rm GB}}$ Ratio \\
+\midrule
+$S_{\rm a4}$ (this work) & $-\frac{1}{2}(\partial\varphi)^2 + \alpha_{\rm GB}\varphi\mathcal{G}$ & $\alpha_{\rm GB} = \alpha_{\rm GB}$ & $1$ \\
+$S_{\rm LYG}$ (Lyu+2022; Perkins+2021; Gao+2024) & $-\frac{1}{2}(\partial\phi)^2 + \alpha_{\rm LYG}\phi\mathcal{G}$ & $\alpha_{\rm GB} = \alpha_{\rm LYG}$ & $1$ \\
+$S_{\rm Sanger}$ (S\"anger+2024, arXiv:2406.03568) & $\frac{1}{16\pi}[-2(\partial\phi)^2 + \ell_{\rm GB}^2(2\phi)\mathcal{G}]$ & $\alpha_{\rm GB} = \ell_{\rm GB}^2/\sqrt{16\pi}$ & $\ell_{\rm GB}/(16\pi)^{1/4}$ \\
+$S_{\rm Kanti}$ (Kanti+1996; Yagi+2012; Sotiriou+2014) & $-\frac{1}{2}(\partial\varphi)^2 + \frac{\alpha_K}{4}\varphi\mathcal{G}$ & $\alpha_{\rm GB} = \alpha_K / 4$ & $\sqrt{\alpha_K}/2$ \\
+$S_{\rm dim}$ (dimensionless $\phi$ with $1/16\pi$) & $\frac{1}{16\pi}[-\frac{1}{2}(\partial\phi)^2 + \alpha_{\rm dim}\phi\mathcal{G}]$ & $\alpha_{\rm GB} = \alpha_{\rm dim}/\sqrt{16\pi}$ & $\sqrt{\alpha_{\rm dim}}/(16\pi)^{1/4}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent\textbf{Pure-sGB ($c_i=0$) Symbolic Proofs (\texttt{S0\_1}--\texttt{S0\_5}, 5/5 PASS):}
+Direct SymPy substitution verifies that $\varphi(r) = \frac{2\alpha_{\rm GB}}{Mr}\!\left(1+\frac{M}{r}+\frac{4M^2}{3r^2}\right)$ solves $\Box\varphi + \alpha_{\rm GB}\frac{48M^2}{r^6} = 0$ on Schwarzschild with finite horizon gradient $\partial_r\varphi|_{r=2M} = -\frac{7\alpha_{\rm GB}}{6M^3}$, yielding dimensionless monopole charge $d_{\rm BH}(\chi=0) = \frac{\sqrt{16\pi}\,\alpha_{\rm GB}}{M^2}$. On Kerr ($c_i=0$), $d_{\rm BH}^{\rm Kerr}(M,\chi) = \frac{\sqrt{16\pi}\,\alpha_{\rm GB}}{M^2}\,s_{\rm BH}(\chi)$ with $s_{\rm BH}(\chi) = \frac{2(\sqrt{1-\chi^2}-1+\chi^2)}{\chi^2}$ ($s_{\rm BH}(0)=1$, $s_{\rm BH}(1)=0$). By the Yagi et al. (2016) topological no-hair theorem, static NSs carry $d_{\rm NS}=0$. For a BH--NS binary, SymPy verifies the exact equivalence of Gao+2024 Eq.~(1), S\"anger+2024 Eq.~(11), and the stationary-phase dipole flux relation $B_{\rm dip} = \frac{5}{96}d_{\rm BH}^2 = -\frac{7}{4}\delta\hat{\varphi}_{-2}$:
+\begin{equation}
+\delta\hat{\varphi}_{-2}^{\rm sGB} = -\frac{5}{168}\,\frac{16\pi\,\alpha_{\rm GB}^2}{m_1^4}\,s_{\rm BH}^2(\chi_1) = -\frac{5\,\ell_{\rm GB}^4}{168\,m_1^4}\,s_{\rm BH}^2(\chi_1).
+\label{eq:dphim2}
+\end{equation}
+
+\begin{table}[h!]
+\centering\small
+\caption{Stage 0 Pure-sGB ($c_i=0$): Published \textbf{Bayesian 90\% CL} posterior upper bounds converted to canonical $\sqrt{\alpha_{\rm GB}}$ [km], strictly separated from Fisher approximations. Small-coupling cutoff $\zeta = 16\pi\alpha_{\rm GB}^2/m_1^4 \le 0.5 \Leftrightarrow \sqrt{\alpha_{\rm GB}} \le 0.4663\,(m_1/M_\odot)$ km.}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+LVK Event / Combination & Source Masses $(m_1, m_2)$ & Published Ref. & Bayesian 90\% CL $\sqrt{\alpha_{\rm GB}}$ & EFT $\zeta=0.5$ \\
+\midrule
+GW200105\_162426 & $8.9^{+1.2}_{-1.5},\,1.9^{+0.3}_{-0.2}\,M_\odot$ & Lyu+2022 (PRD 105, 064001) & $1.90$ km ($-1$PN) / $1.62$ km (2PN) & $4.15$ km ($4.40$ det) \\
+GW200115\_042309 & $5.7^{+1.8}_{-2.1},\,1.5^{+0.7}_{-0.3}\,M_\odot$ & Lyu+2022 (PRD 105, 064001) & $1.33$ km ($-1$PN) / $1.24$ km (2PN) & $2.66$ km ($2.94$ det) \\
+O1--O3 combined (NSBH+BBH) & GW200105/115/190814 + BBHs & Lyu+2022; Perkins+2021 & $1.18$ km (BBH only: $1.70$ km) & --- \\
+GW230529\_181500 (SEOBHM) & $3.6^{+0.8}_{-1.1},\,1.4^{+0.6}_{-0.2}\,M_\odot$ & S\"anger+2024 (arXiv:2406.03568) & $0.283$ km ($\ell_{\rm GB}\le 0.51\,M_\odot$) & $1.68$ km ($1.17$ at $2.5\,M_\odot$) \\
+GW230529\_181500 (SEOBNSBH) & $3.6^{+0.8}_{-1.1},\,1.4^{+0.6}_{-0.2}\,M_\odot$ & S\"anger+2024 (arXiv:2406.03568) & $0.344$ km ($\ell_{\rm GB}\le 0.62\,M_\odot$) & $1.68$ km \\
+GW230529\_181500 (Gao+2024) & $3.6^{+0.8}_{-1.1},\,1.4^{+0.6}_{-0.2}\,M_\odot$ & Gao+2024 (PRD 110, 044022) & $0.298$ km ($-1$PN) / $0.260$ km (HO) & $1.68$ km \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Stage 1: Explicit 2D Slice, Genuine Joint Likelihood, and First Decision Gate}
+
+\noindent\textbf{Explicit 2D Slice Definition:} The $(\sqrt{\alpha_{\rm GB}}, c_{14})$ plane is a 2D slice defined by fixing $c_{13}=0$, $(s_1^2, \alpha_2)$, and an asymptotically flat static/slowly-moving background $u^\mu\to(1,0,0,0),\,\varphi\to\varphi_0$. Across the slice, $c_1=2s_1^2 c_{14}$, $c_3=-c_1$, $c_4=c_{14}-c_1$, and $c_2 = c_{14}(2-c_{14})s_0^2/(2-c_{14}-3c_{14}s_0^2)$ with $s_0^2 = c_{14}/(c_{14}+2\alpha_2)$. Sweeping the 16-point Cherenkov-safe BVP grid ($s_1^2\in\{1,2,10,100\}$, $\eta_2\equiv\alpha_2/c_{14}\in\{0,-0.25,-0.45,-0.495\}$) on SLy4 shows that whenever $\eta_2\neq 0$, the isolated-MSP Shao+2013 bound ($|\alpha_2|<1.6\times 10^{-9}$) clamps $c_{14}\le(3.2\text{--}6.4)\times 10^{-9}$, whereas on $\alpha_2=0$, the 5-pulsar 95\% CL ceiling spans $c_{14}\le 5.56\times 10^{-7}$ (SLy4, $s_1^2=1$, \texttt{L-Fresh-Obs}) to $1.68\times 10^{-6}$ ($s_1^2=100$) and $1.66\times 10^{-6}$ to $3.05\times 10^{-6}$ on \texttt{L-Ant13} (across 4 EOSs at $s_1^2=1, \alpha_2=0$: $5.56\text{--}7.70\times 10^{-7}$ on \texttt{L-Fresh-Obs}, $1.66\text{--}2.08\times 10^{-6}$ on \texttt{L-Ant13}).
+
+\noindent\textbf{Applicability of Kerr-Spin Correction:} We explicitly distinguish pure-Kerr ($c_i=0$) scalar charge $d_{\rm BH}^{\rm Kerr}(M,\chi)$ from an exact finite-aether rotating BH solution (whose metric differs at $\mathcal{O}(c_{14})$ and whose regularity holds at the spin-0/universal horizon). Here $d_{\rm BH}^{\rm Kerr}$ is used strictly as a controlled perturbative approximation valid for $c_{14}\lesssim 10^{-6}\ll 1$ and $\zeta\ll 0.5$, with uncomputed finite-aether rotating-BH corrections parametrically $\mathcal{O}(c_{14}\zeta)\approx 6.4\times 10^{-12}$ at $P_{\rm bench}$.
+
+\noindent\textbf{Genuine Joint Likelihood and First Decision Gate (YES):} We construct
+\begin{equation}
+\chi^2_{\rm joint}(\sqrt{\alpha_{\rm GB}}, c_{14}; s_1^2, \alpha_2, \mathrm{EOS}) = \chi^2_{\rm Solar}(\alpha_1) + \chi^2_{\rm Shao}(\alpha_2) + \chi^2_{\rm 5\text{-}pulsar}(c_{14}) + \chi^2_{\rm GW\text{-}BHNS}\!\left(\delta\hat{\varphi}_{-2}^{\rm sGB} + \delta\hat{\varphi}_{-2}^{\rm EA}\right),
+\end{equation}
+using the verified BVP sensitivities (\texttt{step1\_general\_alpha2\_bvp.json}), corrected Ding+2020 J1012 ($\sigma_{\rm obs}=4.0,\,\sigma_{\rm astro}=4.6054\,\mathrm{fs\,s^{-1}}$), and strictly separated J0348 branches (\texttt{L-Ant13}, \texttt{L-Fresh-Obs}). At the concrete benchmark point
+\[
+P_{\rm bench}:\quad \sqrt{\alpha_{\rm GB}} = 0.15\,\mathrm{km}\;(\ell_{\rm GB} = 0.2705\,M_\odot,\;\alpha_{\rm GB}=0.0225\,\mathrm{km}^2),\quad c_{14} = 2.0\times 10^{-7},\quad c_{13}=0,\,s_1^2=1,\,\alpha_2=0,
+\]
+every bound is jointly satisfied: $\Delta\chi^2 = 1.343$ (\texttt{L-Fresh-Obs}, SEOBHM) and $0.350$ (\texttt{L-Ant13}, SEOBHM), both well below 90\% CL ($4.605$) and 95\% CL ($5.991$); $\zeta = 3.19\times 10^{-5}\ll 0.5$ and $\sqrt{\alpha_{\rm GB}}/r_+(0)=0.0141\ll 0.5$ (valid across $\chi_1\in[0,0.7]$ and down to $m_1=2.5\,M_\odot$). Crucially, at $P_{\rm bench}$ the sGB BH--NS $-1$PN dipole is $\delta\hat{\varphi}_{-2}^{\rm sGB} = -9.484\times 10^{-7}$ ($3.6\,M_\odot$ BH), whereas the EA contribution is $-5.548\times 10^{-9}$ ($0.58\%$ of sGB), and even at the maximum allowed generic-EA ceiling ($c_{14}=5.56\times 10^{-7}$), generic EA produces a BH--NS dipole \textbf{61.5$\times$ smaller} while sGB produces zero NS--WD/NS--NS dipole and zero Solar System $1-\gamma_{\rm PPN}$. \textbf{First Decision Gate verdict: YES.}
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.98\textwidth]{../figures/fig1_joint_2d_slice_and_bounds.pdf}
+\caption{(a) Joint 2D slice $(\sqrt{\alpha_{\rm GB}}, c_{14})$ at $(c_{13}=0, s_1^2=1, \alpha_2=0, \text{SLy4})$ showing published Bayesian LVK bounds, 5-pulsar 95\% CL bounds, EFT $\zeta=0.5$, and $P_{\rm bench}$. (b) Kerr-spin dependence of the GW230529 90\% CL upper bound and $s_{\rm BH}(\chi_1)$ across $\chi_1\in[0,0.7]$.}
+\end{figure}
+
+\section{Stage 2: Observation-Specific Forecasts (Local Gaussian Fisher \& SKA)}
+
+\noindent\textbf{Statistical Boundary and Parameterization Discipline:} Because $\delta\hat{\varphi}_{-2}\propto -(\sqrt{\alpha_{\rm GB}})^4\le 0$ has a vanishing Jacobian $\partial\Psi/\partial\sqrt{\alpha_{\rm GB}}=0$ at GR, our TaylorF2 Fisher matrix is computed \emph{strictly in the linearly entering parameter $\delta\hat{\varphi}_{-2}$} (equivalently $\alpha_{\rm GB}^2\ge 0$), marginalizing over all 7 parameters $(\ln\mathcal{A}, t_c, \phi_c, \ln\mathcal{M}_c, \ln\eta, \chi_{\rm eff}, \delta\hat{\varphi}_{-2})$ from $f_{\rm low}$ ($10, 3, 5\,\mathrm{Hz}$ for aLIGO O5 A+, ET-D, CE2-40km) to $f_{\rm ISCO}$ with sky/orientation averaging factor $2/5$. All Fisher numbers are \emph{local Gaussian approximation forecasts only}, strictly separated from Bayesian posteriors; we report both one-sided ($z_{90}=1.2816$) and half-normal ($z_{90}=1.6449$) physical-boundary 90\% CL projections and check high-SNR validity ($\rho\ge 10$) and correlation-matrix conditioning.
+
+\begin{table}[h!]
+\centering\small
+\caption{Local Gaussian 7-parameter TaylorF2 Fisher forecasts at $P_{\rm bench}$ ($\sqrt{\alpha_{\rm GB}}=0.15$ km, $\chi_1=0$). Note the $51\text{--}78\times$ degeneracy inflation between unmarginalized 1-param and marginalized 7-param SNR!}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+System ($d_L$) & Detector & $\rho_{\rm tot}$ & Deg. Factor & SNR (1-p) & \textbf{SNR (7-p marg)} & 90\% CL (HN) & 90\% CL (1-s) \\
+\midrule
+$3.6+1.4\,M_\odot$ (200 Mpc) & aLIGO O5 A+ & $17.9$ & $51.0\times$ & $1.38$ & \textbf{0.03} & $0.419$ km & $0.394$ km \\
+$3.6+1.4\,M_\odot$ (200 Mpc) & ET-D (1 L) & $109.1$ & $59.7\times$ & $403.4$ & \textbf{6.76} (10.14 tri) & $0.105$ km & $0.099$ km \\
+$3.6+1.4\,M_\odot$ (200 Mpc) & CE2-40km & $270.6$ & $74.6\times$ & $341.5$ & \textbf{4.58} & $0.116$ km & $0.109$ km \\
+$3.6+1.4\,M_\odot$ (500 Mpc) & ET-D (1 L) & $43.6$ & $59.7\times$ & $161.4$ & \textbf{2.71} (4.06 tri) & $0.133$ km & $0.125$ km \\
+$3.6+1.4\,M_\odot$ (500 Mpc) & CE2-40km & $108.2$ & $74.6\times$ & $136.6$ & \textbf{1.83} & $0.146$ km & $0.137$ km \\
+$5.0+1.4\,M_\odot$ (200 Mpc) & ET-D (1 L) & $123.3$ & $62.1\times$ & $81.3$ & \textbf{1.31} (1.97 tri) & $0.159$ km & $0.149$ km \\
+$5.0+1.4\,M_\odot$ (200 Mpc) & CE2-40km & $306.0$ & $78.3\times$ & $68.8$ & \textbf{0.88} & $0.175$ km & $0.165$ km \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h!]
+\centering\small
+\caption{Hypothetical SKA BH--pulsar timing forecast at $P_{\rm bench}$ ($\sqrt{\alpha_{\rm GB}}=0.15$ km, $m_{\rm NS}=1.4\,M_\odot$, biweekly cadence, $v_\perp=100\,\mathrm{km\,s^{-1}}$, 5\% VLBI distance error). Astrophysical Shklovskii+Galactic floor dominates every case.}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+System ($d$, $T_{\rm obs}$, $\sigma_{\rm TOA}$) & $|\dot{P}_b^{\rm sGB}/\dot{P}_b^{\rm GR}|$ & $\dot{P}_b^{\rm sGB}$ [fs/s] & $\sigma_{\rm timing}$ [fs/s] & $\sigma_{\rm astro}$ [fs/s] & SNR$_{\rm timing}$ & \textbf{SNR$_{\rm tot}$} \\
+\midrule
+$5\,M_\odot$, $P_b=1$ d ($3$ kpc, $5$ yr, $5\,\mu$s) & $0.257$ & $-21.08$ & $0.0008$ & $2.326$ & $2.56\times 10^4$ & \textbf{9.06} \\
+$5\,M_\odot$, $P_b=1$ d ($3$ kpc, $10$ yr, $1\,\mu$s) & $0.257$ & $-21.08$ & $3\times 10^{-5}$ & $2.326$ & $7.23\times 10^5$ & \textbf{9.06} \\
+$5\,M_\odot$, $P_b=3$ d ($3$ kpc, $10$ yr, $1\,\mu$s) & $0.534$ & $-7.03$ & $4\times 10^{-5}$ & $6.977$ & $1.67\times 10^5$ & \textbf{1.01} \\
+$5\,M_\odot$, $P_b=10$ d ($3$ kpc, $10$ yr, $1\,\mu$s) & \textbf{1.191} & $-2.11$ & $6\times 10^{-5}$ & $23.258$ & $3.36\times 10^4$ & \textbf{0.09} \\
+$10\,M_\odot$, $P_b=1$ d ($3$ kpc, $10$ yr, $1\,\mu$s) & $0.011$ & $-1.48$ & $2\times 10^{-5}$ & $2.326$ & $6.91\times 10^4$ & \textbf{0.64} \\
+$5\,M_\odot$, $P_b=1$ d ($5$ kpc, $10$ yr, $10\,\mu$s) & $0.257$ & $-21.08$ & $0.0003$ & $1.964$ & $7.23\times 10^4$ & \textbf{10.73} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.98\textwidth]{../figures/fig2_forecasts_fisher_and_ska.pdf}
+\caption{(a) Local Gaussian 7-parameter marginalized TaylorF2 Fisher SNR vs $\sqrt{\alpha_{\rm GB}}$ at $d_L=200$ Mpc. (b) Hypothetical SKA BH--pulsar total SNR (with Shklovskii+Galactic floor) vs $P_b$ at $P_{\rm bench}$, demonstrating why $|\dot{P}_b^{\rm sGB}/\dot{P}_b^{\rm GR}|>1$ at $P_b=10$ d still yields only $0.09\sigma$.}
+\end{figure}
+
+\section{Honest Credibility Gaps, Caveats, and Verification Summary}
+
+\begin{enumerate}\setlength{\itemsep}{2pt}
+\item \textbf{New Covariant Extension Beyond Original TAL Actions:} Candidate (a4) adds a shift-symmetric $\alpha_{\rm GB}\varphi\mathcal{G}$ term that was not present in the original $S_{\rm micro}$ or $S_{\rm TAL\text{-}EA}$ actions.
+\item \textbf{GW230529 Primary Nature \& Spin Prior:} GW230529's primary ($3.6^{+0.8}_{-1.1}\,M_\odot$) sits in the lower mass gap; if it were a heavy NS rather than a BH, its sGB scalar charge would vanish ($d_{\rm NS}=0$) and the $0.28\text{--}0.35$ km bound would relax to GW200115 ($1.33$ km). Varying $\chi_1\in[0,0.7]$ relaxes the SEOBHM bound modestly from $0.283$ km to $0.310$ km.
+\item \textbf{Perturbative Kerr Assumption:} Finite-aether rotating BH solutions are not solved from PDEs here; $d_{\rm BH}^{\rm Kerr}$ is strictly a small-$c_{14}$, small-$\zeta$ approximation ($\mathcal{O}(c_{14}\zeta)\sim 10^{-11}$ at $P_{\rm bench}$).
+\item \textbf{Local Gaussian Fisher Limitation:} TaylorF2 7-parameter Fisher forecasts are local Gaussian approximations only, not Bayesian detection proofs; real 3G inference requires full inspiral--merger--ringdown waveforms with precession, higher modes, and tidal parameters.
+\item \textbf{Hypothetical BH--Pulsars \& Astrophysical Floor:} No Galactic BH--pulsar binary has yet been detected; even if one is discovered by SKA, only tight low-mass systems ($M_{\rm BH}\lesssim 5\,M_\odot$, $P_b\lesssim 1$ d) overcome the Shklovskii+Galactic acceleration error floor.
+\end{enumerate}
+
+\noindent\textbf{Verification Summary:} All 5 Stage 0 SymPy proofs and all 10 Stage 3 fail-hard negative controls pass in a clean-room extraction (\texttt{python3 code/verify\_package.py}).
+
+\end{document}
