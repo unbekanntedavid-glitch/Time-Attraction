@@ -1,0 +1,237 @@
+{
+  "meta": {
+    "stage": "Step 0 \u2014 Fail-Hard EOS, General-alpha_2 Model & Typed-Exception Negative Controls",
+    "author": "David Szabolcsi (ORCID: 0009-0005-6300-074X)",
+    "license": "CC BY-NC 4.0 International \u2014 Commercial use only with the author's permission."
+  },
+  "general_alpha2_identities": {
+    "n_checked": 20,
+    "max_alpha2_rel_err": 8.470329472543003e-16,
+    "max_s0_sq_rel_err": 1.037393934737459e-14,
+    "exact_s0_sq_formula": "s_0^2 = c_14 / (c_14 + 2*alpha_2)",
+    "exact_c2_formula": "c_2 = c_14^2 / [(2 - c_14)*alpha_2 + c_14*(1 - 2*c_14)]",
+    "cherenkov_no_ghost_window": "-(c_14*(1 - 2*c_14))/(2 - c_14) < alpha_2 <= 0 for 0 < c_14 < 0.5",
+    "passed": true
+  },
+  "tabulated_eos_spline_audit_S03": {
+    "APR": {
+      "table_file": "LALSimNeutronStarEOS_APR.dat.gz",
+      "format": "lalsuite_2col",
+      "n_points_stellar_range": 149,
+      "xi_range_log10_cgs": [
+        11.015432244346192,
+        15.365737866840925
+      ],
+      "max_rel_diff_cs_vs_pchip": 0.0052281445289653556,
+      "median_rel_diff_cs_vs_pchip": 3.0319041262798007e-05,
+      "passed": true
+    },
+    "DD2": {
+      "table_file": "LALSimNeutronStarEOS_GPPVA_DD2_BSK24.dat.gz",
+      "format": "compose_dd2",
+      "n_points_stellar_range": 210,
+      "xi_range_log10_cgs": [
+        11.000088453657915,
+        15.395171349091976
+      ],
+      "max_rel_diff_cs_vs_pchip": 0.02112823089280946,
+      "median_rel_diff_cs_vs_pchip": 0.00011022881482519708,
+      "passed": true
+    }
+  },
+  "eos_positive_gates_and_rule3_2p01Msun": {
+    "SLy4": {
+      "monotonic_P_eps_rho0_nB": true,
+      "first_law_max_rel_err": 7.316806231306245e-10,
+      "star_1p40_R_km": 11.701238194813227,
+      "star_1p40_C": 0.1766714785950186,
+      "star_1p40_sG_fixed_NB": 0.16745472683155135,
+      "star_1p40_dNb_rel_conservation": 7.321982013650271e-15,
+      "M_max_GR_Msun": 2.0480509660343396,
+      "hc_at_M_max": 0.78,
+      "supports_2p01_Msun": true,
+      "hc_at_2p01_Msun": 0.6000935169096296,
+      "R_km_at_2p01_Msun": 10.556517463826044,
+      "C_at_2p01_Msun": 0.28115487296366604,
+      "dM_dhc_at_2p01_Msun": 0.4729938304146586,
+      "cs2_max_interior_2p01_Msun": 0.8203061827187677,
+      "causal_at_2p01_Msun": true,
+      "stable_branch_at_2p01_Msun": true,
+      "passed": true
+    },
+    "BSk24": {
+      "monotonic_P_eps_rho0_nB": true,
+      "first_law_max_rel_err": 1.3890919478256253e-09,
+      "star_1p40_R_km": 12.590529939138706,
+      "star_1p40_C": 0.16419285472985432,
+      "star_1p40_sG_fixed_NB": 0.14949596623838676,
+      "star_1p40_dNb_rel_conservation": 6.785242681309853e-15,
+      "M_max_GR_Msun": 2.2792547778200563,
+      "hc_at_M_max": 0.7625000000000001,
+      "supports_2p01_Msun": true,
+      "hc_at_2p01_Msun": 0.3882176378058585,
+      "R_km_at_2p01_Msun": 12.28751398376488,
+      "C_at_2p01_Msun": 0.24154734069090447,
+      "dM_dhc_at_2p01_Msun": 1.9581005331708035,
+      "cs2_max_interior_2p01_Msun": 0.5938366399354851,
+      "causal_at_2p01_Msun": true,
+      "stable_branch_at_2p01_Msun": true,
+      "passed": true
+    },
+    "DD2": {
+      "monotonic_P_eps_rho0_nB": true,
+      "first_law_max_rel_err": 3.61095870354371e-08,
+      "star_1p40_R_km": 13.197769874414137,
+      "star_1p40_C": 0.1566382103171808,
+      "star_1p40_sG_fixed_NB": 0.1414742281163915,
+      "star_1p40_dNb_rel_conservation": 7.60045714174323e-11,
+      "M_max_GR_Msun": 2.418606768683356,
+      "hc_at_M_max": 0.7100000000000001,
+      "supports_2p01_Msun": true,
+      "hc_at_2p01_Msun": 0.3344318751397092,
+      "R_km_at_2p01_Msun": 13.126071618928261,
+      "C_at_2p01_Msun": 0.22611611551582284,
+      "dM_dhc_at_2p01_Msun": 2.904792722640881,
+      "cs2_max_interior_2p01_Msun": 0.5465147074587628,
+      "causal_at_2p01_Msun": true,
+      "stable_branch_at_2p01_Msun": true,
+      "passed": true
+    },
+    "APR": {
+      "monotonic_P_eps_rho0_nB": true,
+      "first_law_max_rel_err": 5.078217950891332e-08,
+      "star_1p40_R_km": 11.345368497833926,
+      "star_1p40_C": 0.18221312542904058,
+      "star_1p40_sG_fixed_NB": 0.1733029361527444,
+      "star_1p40_dNb_rel_conservation": 5.809009706292599e-11,
+      "M_max_GR_Msun": 2.186851662576882,
+      "hc_at_M_max": 0.85,
+      "supports_2p01_Msun": true,
+      "hc_at_2p01_Msun": 0.5061239403954527,
+      "R_km_at_2p01_Msun": 10.860087240642171,
+      "C_at_2p01_Msun": 0.27329580879329124,
+      "dM_dhc_at_2p01_Msun": 1.1918384974429763,
+      "cs2_max_interior_2p01_Msun": 0.9056422114431488,
+      "causal_at_2p01_Msun": true,
+      "stable_branch_at_2p01_Msun": true,
+      "passed": true
+    }
+  },
+  "negative_controls": {
+    "total": 10,
+    "passed": 10,
+    "records": [
+      {
+        "id": "NC-01",
+        "description": "Unrecognized unit system rejected with EOSUnitError",
+        "expected_exception": "EOSUnitError",
+        "observed_exception": "EOSUnitError",
+        "expected_error_code": "E_UNIT_MISMATCH",
+        "observed_error_code": "E_UNIT_MISMATCH",
+        "expected_reason_substr": "unrecognized unit system",
+        "observed_message": "[E_UNIT_MISMATCH] Unrecognized unit system 'furlongs_per_fortnight'. Expected one of ('geom_km', 'cgs', 'si').",
+        "passed": true
+      },
+      {
+        "id": "NC-02",
+        "description": "Missing baryon density rejected with MissingBaryonDensityError",
+        "expected_exception": "MissingBaryonDensityError",
+        "observed_exception": "MissingBaryonDensityError",
+        "expected_error_code": "E_MISSING_NB",
+        "observed_error_code": "E_MISSING_NB",
+        "expected_reason_substr": "missing or non-positive baryon density",
+        "observed_message": "[E_MISSING_NB] Missing or non-positive baryon density (rho_0=None, n_B=None) for EOS MockNoBaryon.",
+        "passed": true
+      },
+      {
+        "id": "NC-03",
+        "description": "NaN log-enthalpy rejected with NonFiniteInputError",
+        "expected_exception": "NonFiniteInputError",
+        "observed_exception": "NonFiniteInputError",
+        "expected_error_code": "E_NONFINITE_DATA",
+        "observed_error_code": "E_NONFINITE_DATA",
+        "expected_reason_substr": "non-finite",
+        "observed_message": "[E_NONFINITE_DATA] Non-finite value (NaN or Inf) detected in 'H'.",
+        "passed": true
+      },
+      {
+        "id": "NC-04",
+        "description": "Out-of-domain H extrapolation rejected with ForbiddenExtrapolationError",
+        "expected_exception": "ForbiddenExtrapolationError",
+        "observed_exception": "ForbiddenExtrapolationError",
+        "expected_error_code": "E_FORBIDDEN_EXTRAPOLATION",
+        "observed_error_code": "E_FORBIDDEN_EXTRAPOLATION",
+        "expected_reason_substr": "outside tabulated domain",
+        "observed_message": "[E_FORBIDDEN_EXTRAPOLATION] Query H=2.729637e+00 outside tabulated domain [0, 2.229637e+00] for EOS SLy4.",
+        "passed": true
+      },
+      {
+        "id": "NC-05",
+        "description": "Cross-branch coupling mismatch rejected with CrossBranchMismatchError",
+        "expected_exception": "CrossBranchMismatchError",
+        "observed_exception": "CrossBranchMismatchError",
+        "expected_error_code": "E_CROSS_BRANCH_MISMATCH",
+        "observed_error_code": "E_CROSS_BRANCH_MISMATCH",
+        "expected_reason_substr": "cross-branch parameter mismatch",
+        "observed_message": "[E_CROSS_BRANCH_MISMATCH] Cross-branch parameter mismatch in 'c2': solar=1.250002968757e-06 vs pulsar=1.312503117195e-06.",
+        "passed": true
+      },
+      {
+        "id": "NC-06a",
+        "description": "Subluminal spin-0 mode (alpha_2 > 0 => s_0^2 < 1) rejected with StabilityDomainError",
+        "expected_exception": "StabilityDomainError",
+        "observed_exception": "StabilityDomainError",
+        "expected_error_code": "E_STABILITY_DOMAIN",
+        "observed_error_code": "E_STABILITY_DOMAIN",
+        "expected_reason_substr": "E_SUBLUMINAL_S0_CHERENKOV",
+        "observed_message": "[E_STABILITY_DOMAIN] Point (c14=1.000000e-06, s1_sq=2, alpha2=1.000000e-07) violates stability/Cherenkov domain: E_SUBLUMINAL_S0_CHERENKOV.",
+        "passed": true
+      },
+      {
+        "id": "NC-06b",
+        "description": "Subluminal spin-1 mode (s_1^2 < 1) rejected with StabilityDomainError",
+        "expected_exception": "StabilityDomainError",
+        "observed_exception": "StabilityDomainError",
+        "expected_error_code": "E_STABILITY_DOMAIN",
+        "observed_error_code": "E_STABILITY_DOMAIN",
+        "expected_reason_substr": "E_SUBLUMINAL_S1",
+        "observed_message": "[E_STABILITY_DOMAIN] Point (c14=1.000000e-06, s1_sq=0.5, alpha2=0.000000e+00) violates stability/Cherenkov domain: E_SUBLUMINAL_S1.",
+        "passed": true
+      },
+      {
+        "id": "NC-06c",
+        "description": "Ghost spin-0 mode (alpha_2 <= alpha_2_min_ghost => c_2 <= 0) rejected with StabilityDomainError",
+        "expected_exception": "StabilityDomainError",
+        "observed_exception": "StabilityDomainError",
+        "expected_error_code": "E_STABILITY_DOMAIN",
+        "observed_error_code": "E_STABILITY_DOMAIN",
+        "expected_reason_substr": "E_SPIN0_GHOST_C2_LE_0",
+        "observed_message": "[E_STABILITY_DOMAIN] Point (c14=1.000000e-06, s1_sq=2, alpha2=-6.000000e-07) violates stability/Cherenkov domain: E_SPIN0_GHOST_C2_LE_0.",
+        "passed": true
+      },
+      {
+        "id": "NC-07",
+        "description": "S03: NaN injected into raw EOS table rejected BEFORE filtering with NonFiniteInputError",
+        "expected_exception": "NonFiniteInputError",
+        "observed_exception": "NonFiniteInputError",
+        "expected_error_code": "E_NONFINITE_DATA",
+        "observed_error_code": "E_NONFINITE_DATA",
+        "expected_reason_substr": "before filtering",
+        "observed_message": "[E_NONFINITE_DATA] Non-finite (NaN/Inf) or empty data detected in raw EOS table 'mock_nan_table.dat.gz' before filtering.",
+        "passed": true
+      },
+      {
+        "id": "NC-08",
+        "description": "S03: NaN in wrapper EOS state_full() return rejected with NonFiniteInputError",
+        "expected_exception": "NonFiniteInputError",
+        "observed_exception": "NonFiniteInputError",
+        "expected_error_code": "E_NONFINITE_DATA",
+        "observed_error_code": "E_NONFINITE_DATA",
+        "expected_reason_substr": "non-finite eos state",
+        "observed_message": "[E_NONFINITE_DATA] Non-finite EOS state 'p_km'=nan returned for SLy4 at H=0.2.",
+        "passed": true
+      }
+    ]
+  },
+  "all_passed": true
+}

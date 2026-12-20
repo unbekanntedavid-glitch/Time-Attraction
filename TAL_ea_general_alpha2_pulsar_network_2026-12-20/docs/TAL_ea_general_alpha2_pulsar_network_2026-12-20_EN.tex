@@ -1,0 +1,152 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.95cm,bottom=2.3cm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{placeins}
+\usepackage{hyperref}
+
+\hypersetup{colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black}
+
+\newcommand{\licenselineEN}{\textbf{\copyright\ 2026 David Szabolcsi (ORCID: 0009-0005-6300-074X) $\cdot$ License: CC BY-NC 4.0 International --- Commercial use only with the author's permission.}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize General-$\alpha_2$ TAL--Einstein--Aether Moving-Star Sensitivity \& 6-System Pulsar Network}
+\fancyhead[R]{\footnotesize 2026-12-20}
+\fancyfoot[C]{\scriptsize \licenselineEN \hfill \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+\fancypagestyle{plain}{
+  \fancyhf{}
+  \fancyfoot[C]{\scriptsize \licenselineEN \hfill \thepage}
+  \renewcommand{\headrulewidth}{0pt}
+  \renewcommand{\footrulewidth}{0.4pt}
+}
+
+\title{\textbf{General-$\alpha_2$ Coupled Moving-Star Einstein--Aether Sensitivity, Asymmetric NS--WD Dipolar Constraints, and Shared-EOS 3D Joint Likelihood}}
+\author{David Szabolcsi \\ \small ORCID: \href{https://orcid.org/0009-0005-6300-074X}{0009-0005-6300-074X}}
+\date{December 20, 2026}
+
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+
+\begin{tcolorbox}[colback=gray!8,colframe=black!75,boxrule=0.8pt,arc=2pt,left=6pt,right=6pt,top=5pt,bottom=5pt]
+\centering\footnotesize \licenselineEN
+\end{tcolorbox}
+
+\begin{abstract}
+We extend the unified luminal-tensor Time Attraction Law (TAL)--Einstein--Aether strong-field empirical program ($c_{13}=0$, $x_{\rm rel}=0$, minimal universal matter coupling, $G_N = G_{\ae}/(1-c_{14}/2)$) by releasing the fine-tuned $\alpha_2 = 0$ restriction to general $\alpha_2 \neq 0$ (free $c_2$) and expanding the network from two systems (\texttt{PSR~J0337+1715}, \texttt{PSR~J0737-3039A/B}) to six empirical channels by incorporating three asymmetric neutron-star--white-dwarf (NS--WD) binaries (\texttt{PSR~J1738+0333}, \texttt{PSR~J1012+5307}, and the massive $2.01\,M_\odot$ \texttt{PSR~J0348+0432}) alongside weak-field Solar System PPN $(\alpha_1, \alpha_2)$, while strictly keeping isolated millisecond pulsar (MSP) strong-field rotational $\hat{\alpha}_2$ separate. On the luminal slice $c_{13}=0$, exact inversion yields $c_2(c_{14},\alpha_2) = c_{14}^2/[(2-c_{14})\alpha_2 + c_{14}(1-2c_{14})]$ and $s_0^2 = c_{14}/(c_{14}+2\alpha_2)$, confining Cherenkov-safe ($s_0^2 \ge 1$) no-ghost ($c_2 > 0$) models to $-(c_{14}(1-2c_{14}))/(2-c_{14}) < \alpha_2 \le 0$. Incorporating five surgical audit fixes (S01--S05: exact origin Frobenius coefficient for general $c_2$, exact Yagi et al.\ 2014 Eqs.~110--116 vector+scalar $\mathcal{A}_3$, eccentric monopole $\mathcal{B}_{1,2,3}$, and $V_{\rm CM}$ upper bounds, format-aware DD2/APR table validation with pre-filter NaN rejection, explicit $r_0$/$r_{\max}$/spectral convergence tables, and strict domain guards), two independent coupled BVP solvers (Method~A adaptive \texttt{DOP853} shooting vs.\ Method~B implicit \texttt{Radau} + Chebyshev--Lobatto collocation) agree to $\le 1.42\times 10^{-3}$ across all 384 strong-field points ($4\ \mathrm{EOS} \times 6\ \mathrm{masses}\ [1.25\text{--}2.01\,M_\odot] \times s_1^2 \in [1,100] \times s_0^2 \in [1,100]$). Under uniform shared-EOS weights and nominal $\Delta\chi^2 = 3.841$, adding the three NS--WD binaries tightens the $\alpha_2=0$ $c_{14}$ upper bound from $2.512\times 10^{-6}$ to $1.813\times 10^{-6}$ at $s_1^2=1$ ($-27.8\%$) and from $3.580\times 10^{-6}$ to $3.169\times 10^{-6}$ profiled over $1 \le s_1^2 \le 100$ ($-11.5\%$). Releasing $\alpha_2$ opens a 5-pulsar dipole-shutoff corridor ($3.169 \to 3.959\times 10^{-6}$, $+24.9\%$); within the tested domain ($1 \le s_0^2, s_1^2 \le 100$), weak-field Solar System PPN essentially removes the profile-bound relaxation caused by releasing $\alpha_2$ ($3.959\times 10^{-6} \to 3.198\times 10^{-6}$), with 3D Bayes factor $\ln B_{10} = -1.544$ (log-uniform) / $-4.267$ (linear).
+\end{abstract}
+
+\section{Stage 0: General-$\alpha_2$ Domain, EOS Causality at $2.01\,M_\odot$, and S03 Controls}
+On the GW170817 luminal tensor slice $c_{13}=0$ ($c_3=-c_1$, $c_4=c_{14}-c_1$, $c_-=2c_1=2c_{14}s_1^2$), releasing $\alpha_2$ gives exact closed-form relations verified symbolically and numerically to $<10^{-13}$:
+\begin{equation}
+c_2(c_{14},\alpha_2) = \frac{c_{14}^2}{(2-c_{14})\alpha_2 + c_{14}(1-2c_{14})}, \qquad s_0^2(c_{14},\alpha_2) = \frac{c_{14}}{c_{14} + 2\alpha_2}.
+\end{equation}
+For $0 < c_{14} < 1/2$, positive spin-0 kinetic energy ($c_2 > 0$) requires $\alpha_2 > \alpha_{2,\min}^{\rm ghost}(c_{14}) \equiv -c_{14}(1-2c_{14})/(2-c_{14})$, while Cherenkov stability ($s_0^2 \ge 1$) requires $\alpha_2 \le 0$. Any point violating $s_0^2 \ge 1$, $s_1^2 \ge 1$, or $c_2 > 0$ raises \texttt{StabilityDomainError} or is tagged \texttt{UNEVALUATED} without silent coercion.
+
+All four nuclear EOSs (\texttt{SLy4}, \texttt{BSk24}, \texttt{DD2}, \texttt{APR}) pass $T=0$ first-law rest-mass consistency ($\le 5.08\times 10^{-8}$), format-aware tabulated spline audits (\textbf{S03}: 2-column \texttt{APR} max CS--PCHIP diff $5.23\times 10^{-3}$; 9-column \texttt{DD2} max diff $2.11\times 10^{-2}$), and 10/10 dedicated typed-exception negative controls (all 6 required \texttt{TALGateError} subclasses including \texttt{StabilityDomainError} and both S03 raw-table and wrapper-state \texttt{NaN} rejections). Per-EOS causal stability at $M=2.01\,M_\odot$ (\texttt{PSR~J0348+0432}) is confirmed without extrapolation (Table~\ref{tab:eos201}).
+
+\begin{table}[h]
+\centering
+\caption{Per-EOS maximum GR mass, $M=2.01\,M_\odot$ stellar structure, interior causality ($c_{s,\max}^2 \le 1$), radial stability ($dM/dh_c > 0$), and coupled BVP sensitivities $\sigma_A/c_{14}$ at $c_{14}=10^{-6}$ ($r_{\max}=100 R$).}
+\label{tab:eos201}
+\footnotesize
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+EOS & $M_{\max}\,[M_\odot]$ & $R_{2.01}$ [km] & $C_{2.01}$ & $c_{s,\max}^2$ & $dM/dh_c$ & $\sigma/c_{14}$ ($1.44$) & $\sigma/c_{14}$ ($2.01$) & $\alpha_2$ var. ($2.01$) & Max A--B \\
+\midrule
+SLy4  & 2.0481 & 10.557 & 0.2812 & 0.8203 & $+0.473$ & 0.39413 & 0.54790 & $-1.22\%$ & $8.35\times 10^{-5}$ \\
+BSk24 & 2.2793 & 12.288 & 0.2415 & 0.5938 & $+1.958$ & 0.36790 & 0.48080 & $-1.80\%$ & $9.03\times 10^{-4}$ \\
+DD2   & 2.4186 & 13.126 & 0.2261 & 0.5465 & $+2.905$ & 0.35542 & 0.45633 & $-2.05\%$ & $1.42\times 10^{-3}$ \\
+APR   & 2.1869 & 10.860 & 0.2733 & 0.9056 & $+1.192$ & 0.40175 & 0.52870 & $-1.38\%$ & $5.24\times 10^{-4}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Stage 1: General-$\alpha_2$ Moving-Star BVP, S01 Fix & S04 Convergence}
+For general $\alpha_2 \neq 0$, $c_{14}-c_2$ is no longer $O(c_{14}^2)$. Applying \textbf{S01} corrects the inhomogeneous origin Frobenius coefficient by $-2 a_n (c_{14}-c_2)$:
+\begin{equation}
+C_{0,w} = 6 a_n c_1 c_{14} - 2 a_n c_1 c_2 - 2 a_n c_1 - a_n c_{14} + a_n c_2 + 12 b_l c_1 c_2 - 6 b_l c_2,
+\end{equation}
+eliminating both coupled ODE $O(r^0)$ origin residuals identically in SymPy (numerical check $3.44\times 10^{-11}$). All validation gates pass (Fig.~\ref{fig:fig1}): exact GR limit ($\sigma_A = 0$ at $c_{14}=0$), Foster (2007) / Yagi et al.\ (2014) weak-field convergence at $C=9.97\times 10^{-4}$ ($\sigma_A/[(-\alpha_1+\frac{2}{3}\alpha_2)|\Omega|/M] = 0.9979$ for $\alpha_2=0$, $0.9983$ for $s_0^2=2$, $1.0002$ for $s_0^2=10$, and $0.9976$ for subluminal math-only $s_0^2=0.5$), and \textbf{S04} convergence on \texttt{SLy4} ($1.4359\,M_\odot$, $s_1^2=2, s_0^2=10$): $r_0 \in [0.003,0.03]\,\mathrm{km}$ drift $4.34\times 10^{-8}$, $r_{\max}/R \in \{100,200\}$ drift $2.44\times 10^{-5}$, and Method~B spectral $(N_{\rm in},N_{\rm ex}) \in \{(192,96),(256,128)\}$ drift $1.05\times 10^{-6}$. Across all 384 strong-field points, the global worst Method~A--B discrepancy is $1.415\times 10^{-3}$ (\texttt{DD2}, $1.2489\,M_\odot$, $s_1^2=100, s_0^2=100$).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{../figures/fig1_step1_general_alpha2_bvp.pdf}
+\caption{Stage~1 general-$\alpha_2$ coupled moving-star BVP results across all 4 nuclear EOSs ($M=1.25$--$2.01\,M_\odot$), $s_0^2 \in [1,100]$, Method~A vs.\ B discrepancies (384 points), and S04 convergence drifts.}
+\label{fig:fig1}
+\end{figure}
+
+\section{Stage 2: 6-System Network, S02 Exact Radiative Flux & 2D/3D Fisher Audit}
+We apply the exact same validated BVP solver across all 6 neutron stars (\texttt{J0337} $1.4359\,M_\odot$, \texttt{J0737A/B} $1.3382/1.2489\,M_\odot$, \texttt{J1738} $1.46\,M_\odot$, \texttt{J1012} $1.83\,M_\odot$, \texttt{J0348} $2.01\,M_\odot$, tagged \texttt{DERIVED\_BVP}) plus explicit general-$\alpha_2$ weak-field WD sensitivities (\texttt{WEAK\_FIELD\_PPN}) and Solar System PPN ($\alpha_1=(-0.7\pm 1.8)\times 10^{-4}$, $|\alpha_2|<2\times 10^{-7}$, \texttt{WEAK\_FIELD\_PPN}). For \texttt{PSR~J0337+1715}, we use Voisin et al.\ (2020) exact red-noise-inclusive $\sigma_\Delta = 1.8\times 10^{-6}/1.960$ without ad-hoc inflation (\textbf{S05}). Isolated MSP spin-precession ($|\hat{\alpha}_2|<1.6\times 10^{-9}$, Shao et al.\ 2013) is kept \emph{strictly separate} (\texttt{ADOPTED\_EMPIRICAL\_STRONG\_FIELD\_ROTATIONAL}) and never conflated with weak-field $\alpha_2$, because strong-field $O(v^2)$ rotational corrections to $\hat{\alpha}_2$ lie outside the non-rotating $O(v)$ BVP.
+
+Applying \textbf{S02}, we implement exact Yagi et al.\ (2014, arXiv:1311.7144v4) Eqs.~(110)--(116) on $c_{13}=0$, including vector+scalar $\mathcal{A}_3 = 1/(2w_1^5 c_{14}) + 2/[3 c_{14}(2-c_{14})w_0^5]$, exact eccentric orbit-averaged monopole terms $\mathcal{B}_{1,2,3}$ ($\sim 7.0\times 10^{-10}$ for eccentric \texttt{J0737}, $e=0.0878$), exact dipole $\mathcal{C}$, and explicit upper bounds on preferred-frame $V_{\rm CM}$ terms ($V_{\rm CM}/c = 1.234\times 10^{-3}$: $\le 3.25\times 10^{-7}$ in \texttt{J1738}, five orders of magnitude below the dipole flux at $s_0^2=s_1^2=1$). Across all 64 $(\mathrm{EOS}, s_1^2, s_0^2)$ points (\textbf{S04}), asymmetric NS--WD binaries exhibit negligible cancellation ($K \in [1.00007, 1.00034]$, true worst A--B error in $\Delta s \le 9.03\times 10^{-4}$), whereas \texttt{J0737} has $K \in [36.29, 45.84]$ (zero sign flips; true worst post-cancellation A--B error $3.16\times 10^{-2}$ at \texttt{DD2}, $s_1^2=s_0^2=100$; Fig.~\ref{fig:fig2}).
+
+Using the scaled coordinates $(c_{14}/10^{-6},\, \log_{10} s_1^2,\, \alpha_2/10^{-6})$ at $c_{14}=2\times 10^{-6}$ (\texttt{SLy4}, Fig.~\ref{fig:fig3}):
+\begin{itemize}
+\item \textbf{2D on $\alpha_2=0$:} at $s_1^2=2$, $\mathrm{cond}(F_{2\times 2}) = 4.0$ (\texttt{J0337+J0737}) vs.\ $6.3$ (5-pulsar network), both well-conditioned, becoming asymptotically degenerate for $s_1^2 \ge 10$.
+\item \textbf{3D general $\alpha_2$:} at $(s_1^2, s_0^2)=(1.5, 2.0)$, \texttt{J0337+J0737} has structural rank $2 < 3$ (singular); the 5-pulsar network achieves structural rank $3$ with $\mathrm{cond}(F_{3\times 3}) = 1.83\times 10^3$; adding weak-field Solar System PPN reduces $\mathrm{cond}(F_{3\times 3})$ to $6.43\times 10^2$. Crucially, \emph{structural Fisher rank increase ($2 \to 3$) is not parameter measurement}: at current GR-consistent precision, $s_1^2$ remains weakly constrained alongside the improved upper bound on $c_{14}$.
+\end{itemize}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{../figures/fig2_step2_network_cancellation_flux.pdf}
+\caption{Stage~2 cancellation audit across all 64 $(\mathrm{EOS}, s_1^2, s_0^2)$ points (left) and S02 radiative dipole shutoff + $V_{\rm CM}$ upper bound in \texttt{PSR~J1738+0333} and \texttt{PSR~J0348+0432} at $c_{14}=2\times 10^{-6}$ (right).}
+\label{fig:fig2}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{../figures/fig3_step2_fisher_degeneracy_2d_3d.pdf}
+\caption{Stage~2 Fisher condition numbers in scaled coordinates $(c_{14}/10^{-6}, \log_{10} s_1^2)$ (left) and $(c_{14}/10^{-6}, \log_{10} s_1^2, \alpha_2/10^{-6})$ (right) at $c_{14}=2\times 10^{-6}$ (\texttt{SLy4}).}
+\label{fig:fig3}
+\end{figure}
+
+\section{Stage 3: Shared-EOS 3D Joint Likelihood and Direct Scientific Answers}
+Enforcing \emph{one} shared nuclear EOS simultaneously across all 6 neutron stars over the exact computed domain ($c_{14} \in [0, 1.2\times 10^{-5}]$, $1 \le s_1^2 \le 100$, $1 \le s_0^2 \le 100$, i.e.\ $-0.495 c_{14} \le \alpha_2 \le 0$) with identical priors across all three subsets and uniform EOS weights as the primary result (Table~\ref{tab:step3}, Fig.~\ref{fig:fig4}; $\Delta\chi^2 = 3.841 / 5.991 / 7.815$ explicitly labeled \emph{nominal} due to the $c_{14}=0$ boundary where $s_1^2, s_0^2$ are unidentifiable):
+
+\begin{enumerate}
+\item[(a)] \textbf{Impact of asymmetric NS--WD binaries:} On the $\alpha_2=0$ slice ($1 \le s_1^2 \le 100$), adding \texttt{J1738}, \texttt{J1012}, and \texttt{J0348} to \texttt{J0337+J0737} tightens the nominal 1D 95\% CL $c_{14}$ bound from $2.512\times 10^{-6}$ to $1.813\times 10^{-6}$ at $s_1^2=1$ ($-27.8\%$) and from $3.580\times 10^{-6}$ to $3.169\times 10^{-6}$ when profiled over $1 \le s_1^2 \le 100$ ($-11.5\%$).
+\item[(b)] \textbf{General-$\alpha_2$ dipole-shutoff corridor and Solar System sealing:} Releasing $\alpha_2$ into $1 \le s_0^2 \le 100$ opens a genuine 5-pulsar dipole-shutoff corridor where both spin-0 and spin-1 dipole fluxes drop by $\sim 1000\times$, relaxing the 5-pulsar profiled bound from $3.169\times 10^{-6}$ to $3.959\times 10^{-6}$ ($+24.9\%$). \emph{Within the tested domain ($1 \le s_0^2, s_1^2 \le 100$), weak-field Solar System PPN essentially removes the profile-bound relaxation caused by releasing $\alpha_2$ ($3.959\times 10^{-6} \to 3.198\times 10^{-6}$)}, with 3D Bayes factor $\ln B_{10} = -1.544$ (log-uniform) / $-4.267$ (linear). Note that this profile-bound tightening alone does not by itself prove that every allowed cancellation region has vanished (which requires inspecting the full geometry of the joint allowed region and numerical convergence along the corridor), and it derives strictly from weak-field Solar System PPN $(\alpha_1, \alpha_2)$, \emph{not} from identifying isolated MSP strong-field $\hat{\alpha}_2$ with weak-field $\alpha_2$.
+\end{enumerate}
+
+The 180-point 3D classification grid (\texttt{results/step3\_classification\_grid\_3d.csv}) records 39 \texttt{ALLOWED} (under selected likelihood channels, nominal $\Delta\chi^2 \le 3.841$), 65 \texttt{EXCLUDED}, and 76 \texttt{UNEVALUATED} (subluminal $s_1^2 < 1$, subluminal $s_0^2 < 1$ from $\alpha_2 > 0$, or spin-0 ghost $c_2 \le 0$). Exploratory alternative EOS weights shift bounds by $<0.9\%$. Future instrument-specific detectability promises (FAST/MeerKAT/SKA) and strong-field $O(v^2)$ rotational calculations of isolated MSP $\hat{\alpha}_2$ are explicitly left \textbf{open}.
+
+\begin{table}[h]
+\centering
+\caption{Shared-EOS 3D joint likelihood results (uniform EOS weights primary; identical priors on $1 \le s_1^2, s_0^2 \le 100$; nominal $\Delta\chi^2$ thresholds: 1D $3.841$, 2D $5.991$, 3D $7.815$; units of $c_{14}$: $10^{-6}$).}
+\label{tab:step3}
+\footnotesize
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Empirical Subset & $\chi^2_{\rm GR}$ & $\ln B_{10}$ (log/lin) & $\alpha_2=0$ ($s_1^2=1$) & $\alpha_2=0$ (prof.) & $\alpha_2$ free (1D) & $\alpha_2$ free (2D) & $\alpha_2$ free (3D) \\
+\midrule
+(i) J0337 + J0737           & 0.641 & $-0.564 / -1.711$ & 2.512 & 3.580 & 3.961 & 5.218 & 6.127 \\
+(ii) 5-Pulsar Network       & 3.992 & $-0.592 / -1.719$ & 1.813 & 3.169 & 3.959 & 5.217 & 6.126 \\
+(iii) 5-Pulsar + Solar Sys. & 4.143 & $-1.544 / -4.267$ & 1.824 & 3.198 & 3.198 & 4.328 & 5.154 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{../figures/fig4_step3_joint_likelihood_3d.pdf}
+\caption{Stage~3 shared-EOS nominal 1D 95\% CL ($\Delta\chi^2 = 3.841$) $c_{14}$ upper bounds across $1 \le s_1^2 \le 100$ (left) and opening/sealing of the $\alpha_2 \neq 0$ dipole-shutoff corridor across $1 \le s_0^2 \le 100$ (right).}
+\label{fig:fig4}
+\end{figure}
+
+\FloatBarrier
+\begin{tcolorbox}[colback=gray!8,colframe=black!75,boxrule=0.8pt,arc=2pt,left=6pt,right=6pt,top=5pt,bottom=5pt]
+\centering\footnotesize \licenselineEN
+\end{tcolorbox}
+\end{document}
