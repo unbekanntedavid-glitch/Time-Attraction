@@ -1,0 +1,89 @@
+c14,s1_sq,status,delta_chi2_joint_unif,reason
+1e-07,0.25,UNEVALUATED,,Subluminal spin-1 speed (s1^2=0.25 < 1); Cherenkov regime requires dedicated cosmic-ray bound.
+3e-07,0.25,UNEVALUATED,,Subluminal spin-1 speed (s1^2=0.25 < 1); Cherenkov regime requires dedicated cosmic-ray bound.
+1e-06,0.25,UNEVALUATED,,Subluminal spin-1 speed (s1^2=0.25 < 1); Cherenkov regime requires dedicated cosmic-ray bound.
+2e-06,0.25,UNEVALUATED,,Subluminal spin-1 speed (s1^2=0.25 < 1); Cherenkov regime requires dedicated cosmic-ray bound.
+3e-06,0.25,UNEVALUATED,,Subluminal spin-1 speed (s1^2=0.25 < 1); Cherenkov regime requires dedicated cosmic-ray bound.
+5e-06,0.25,UNEVALUATED,,Subluminal spin-1 speed (s1^2=0.25 < 1); Cherenkov regime requires dedicated cosmic-ray bound.
+1e-05,0.25,UNEVALUATED,,Subluminal spin-1 speed (s1^2=0.25 < 1); Cherenkov regime requires dedicated cosmic-ray bound.
+2.5e-05,0.25,UNEVALUATED,,Subluminal spin-1 speed (s1^2=0.25 < 1); Cherenkov regime requires dedicated cosmic-ray bound.
+0.0001,0.25,UNEVALUATED,,Subluminal spin-1 speed (s1^2=0.25 < 1); Cherenkov regime requires dedicated cosmic-ray bound.
+0.01,0.25,UNEVALUATED,,Subluminal spin-1 speed (s1^2=0.25 < 1); Cherenkov regime requires dedicated cosmic-ray bound.
+0.1,0.25,UNEVALUATED,,Subluminal spin-1 speed (s1^2=0.25 < 1); Cherenkov regime requires dedicated cosmic-ray bound.
+1e-07,0.5,UNEVALUATED,,Subluminal spin-1 speed (s1^2=0.5 < 1); Cherenkov regime requires dedicated cosmic-ray bound.
+3e-07,0.5,UNEVALUATED,,Subluminal spin-1 speed (s1^2=0.5 < 1); Cherenkov regime requires dedicated cosmic-ray bound.
+1e-06,0.5,UNEVALUATED,,Subluminal spin-1 speed (s1^2=0.5 < 1); Cherenkov regime requires dedicated cosmic-ray bound.
+2e-06,0.5,UNEVALUATED,,Subluminal spin-1 speed (s1^2=0.5 < 1); Cherenkov regime requires dedicated cosmic-ray bound.
+3e-06,0.5,UNEVALUATED,,Subluminal spin-1 speed (s1^2=0.5 < 1); Cherenkov regime requires dedicated cosmic-ray bound.
+5e-06,0.5,UNEVALUATED,,Subluminal spin-1 speed (s1^2=0.5 < 1); Cherenkov regime requires dedicated cosmic-ray bound.
+1e-05,0.5,UNEVALUATED,,Subluminal spin-1 speed (s1^2=0.5 < 1); Cherenkov regime requires dedicated cosmic-ray bound.
+2.5e-05,0.5,UNEVALUATED,,Subluminal spin-1 speed (s1^2=0.5 < 1); Cherenkov regime requires dedicated cosmic-ray bound.
+0.0001,0.5,UNEVALUATED,,Subluminal spin-1 speed (s1^2=0.5 < 1); Cherenkov regime requires dedicated cosmic-ray bound.
+0.01,0.5,UNEVALUATED,,Subluminal spin-1 speed (s1^2=0.5 < 1); Cherenkov regime requires dedicated cosmic-ray bound.
+0.1,0.5,UNEVALUATED,,Subluminal spin-1 speed (s1^2=0.5 < 1); Cherenkov regime requires dedicated cosmic-ray bound.
+1e-07,1.0,ALLOWED,0.08625648311860346,Consistent with Tier A + joint J0337+J0737 shared-EOS likelihood (Delta chi^2 = 0.09 < 5.99).
+3e-07,1.0,ALLOWED,0.2755266173670776,Consistent with Tier A + joint J0337+J0737 shared-EOS likelihood (Delta chi^2 = 0.28 < 5.99).
+1e-06,1.0,ALLOWED,1.1121789071859283,Consistent with Tier A + joint J0337+J0737 shared-EOS likelihood (Delta chi^2 = 1.11 < 5.99).
+2e-06,1.0,ALLOWED,2.764713283335965,Consistent with Tier A + joint J0337+J0737 shared-EOS likelihood (Delta chi^2 = 2.76 < 5.99).
+3e-06,1.0,ALLOWED,4.925299719754648,Consistent with Tier A + joint J0337+J0737 shared-EOS likelihood (Delta chi^2 = 4.93 < 5.99).
+5e-06,1.0,EXCLUDED,10.601498409168663,Excluded by joint J0337+J0737 shared-EOS likelihood (Delta chi^2 = 10.60 >= 5.99 at 95% CL 2D).
+1e-05,1.0,EXCLUDED,31.65931733756797,Excluded by joint J0337+J0737 shared-EOS likelihood (Delta chi^2 = 31.66 >= 5.99 at 95% CL 2D).
+2.5e-05,1.0,EXCLUDED,154.9192901124535,Excluded by joint J0337+J0737 shared-EOS likelihood (Delta chi^2 = 154.92 >= 5.99 at 95% CL 2D).
+0.0001,1.0,EXCLUDED,,Excluded by Tier A Solar System LLR (|alpha1|=4*c14=4.00e-04 > 1e-4 at 95% CL).
+0.01,1.0,EXCLUDED,,Excluded by Tier A Solar System LLR (|alpha1|=4*c14=4.00e-02 > 1e-4 at 95% CL).
+0.1,1.0,EXCLUDED,,Excluded by Tier A Solar System LLR (|alpha1|=4*c14=4.00e-01 > 1e-4 at 95% CL).
+1e-07,2.0,ALLOWED,0.06315568863748666,Consistent with Tier A + joint J0337+J0737 shared-EOS likelihood (Delta chi^2 = 0.06 < 5.99).
+3e-07,2.0,ALLOWED,0.20049599011541375,Consistent with Tier A + joint J0337+J0737 shared-EOS likelihood (Delta chi^2 = 0.20 < 5.99).
+1e-06,2.0,ALLOWED,0.7966131468133639,Consistent with Tier A + joint J0337+J0737 shared-EOS likelihood (Delta chi^2 = 0.80 < 5.99).
+2e-06,2.0,ALLOWED,1.9570389863982172,Consistent with Tier A + joint J0337+J0737 shared-EOS likelihood (Delta chi^2 = 1.96 < 5.99).
+3e-06,2.0,ALLOWED,3.4746934983054345,Consistent with Tier A + joint J0337+J0737 shared-EOS likelihood (Delta chi^2 = 3.47 < 5.99).
+5e-06,2.0,EXCLUDED,7.543312237976544,Excluded by joint J0337+J0737 shared-EOS likelihood (Delta chi^2 = 7.54 >= 5.99 at 95% CL 2D).
+1e-05,2.0,EXCLUDED,23.212154232806398,Excluded by joint J0337+J0737 shared-EOS likelihood (Delta chi^2 = 23.21 >= 5.99 at 95% CL 2D).
+2.5e-05,2.0,EXCLUDED,114.9938337162976,Excluded by joint J0337+J0737 shared-EOS likelihood (Delta chi^2 = 114.99 >= 5.99 at 95% CL 2D).
+0.0001,2.0,EXCLUDED,,Excluded by Tier A Solar System LLR (|alpha1|=4*c14=4.00e-04 > 1e-4 at 95% CL).
+0.01,2.0,EXCLUDED,,Excluded by Tier A Solar System LLR (|alpha1|=4*c14=4.00e-02 > 1e-4 at 95% CL).
+0.1,2.0,EXCLUDED,,Excluded by Tier A Solar System LLR (|alpha1|=4*c14=4.00e-01 > 1e-4 at 95% CL).
+1e-07,5.0,ALLOWED,0.05494068785966277,Consistent with Tier A + joint J0337+J0737 shared-EOS likelihood (Delta chi^2 = 0.05 < 5.99).
+3e-07,5.0,ALLOWED,0.17464255175239174,Consistent with Tier A + joint J0337+J0737 shared-EOS likelihood (Delta chi^2 = 0.17 < 5.99).
+1e-06,5.0,ALLOWED,0.6965039875580672,Consistent with Tier A + joint J0337+J0737 shared-EOS likelihood (Delta chi^2 = 0.70 < 5.99).
+2e-06,5.0,ALLOWED,1.7182222092107224,Consistent with Tier A + joint J0337+J0737 shared-EOS likelihood (Delta chi^2 = 1.72 < 5.99).
+3e-06,5.0,ALLOWED,3.061442127023348,Consistent with Tier A + joint J0337+J0737 shared-EOS likelihood (Delta chi^2 = 3.06 < 5.99).
+5e-06,5.0,EXCLUDED,6.690347383196837,Excluded by joint J0337+J0737 shared-EOS likelihood (Delta chi^2 = 6.69 >= 5.99 at 95% CL 2D).
+1e-05,5.0,EXCLUDED,20.91292167986059,Excluded by joint J0337+J0737 shared-EOS likelihood (Delta chi^2 = 20.91 >= 5.99 at 95% CL 2D).
+2.5e-05,5.0,EXCLUDED,104.80843224863656,Excluded by joint J0337+J0737 shared-EOS likelihood (Delta chi^2 = 104.81 >= 5.99 at 95% CL 2D).
+0.0001,5.0,EXCLUDED,,Excluded by Tier A Solar System LLR (|alpha1|=4*c14=4.00e-04 > 1e-4 at 95% CL).
+0.01,5.0,EXCLUDED,,Excluded by Tier A Solar System LLR (|alpha1|=4*c14=4.00e-02 > 1e-4 at 95% CL).
+0.1,5.0,EXCLUDED,,Excluded by Tier A Solar System LLR (|alpha1|=4*c14=4.00e-01 > 1e-4 at 95% CL).
+1e-07,10.0,ALLOWED,0.053119604469607395,Consistent with Tier A + joint J0337+J0737 shared-EOS likelihood (Delta chi^2 = 0.05 < 5.99).
+3e-07,10.0,ALLOWED,0.16894992009839882,Consistent with Tier A + joint J0337+J0737 shared-EOS likelihood (Delta chi^2 = 0.17 < 5.99).
+1e-06,10.0,ALLOWED,0.6748789681144416,Consistent with Tier A + joint J0337+J0737 shared-EOS likelihood (Delta chi^2 = 0.67 < 5.99).
+2e-06,10.0,ALLOWED,1.667589564175735,Consistent with Tier A + joint J0337+J0737 shared-EOS likelihood (Delta chi^2 = 1.67 < 5.99).
+3e-06,10.0,ALLOWED,2.9748612488976747,Consistent with Tier A + joint J0337+J0737 shared-EOS likelihood (Delta chi^2 = 2.97 < 5.99).
+5e-06,10.0,EXCLUDED,6.513574017013987,Excluded by joint J0337+J0737 shared-EOS likelihood (Delta chi^2 = 6.51 >= 5.99 at 95% CL 2D).
+1e-05,10.0,EXCLUDED,20.43665621590333,Excluded by joint J0337+J0737 shared-EOS likelihood (Delta chi^2 = 20.44 >= 5.99 at 95% CL 2D).
+2.5e-05,10.0,EXCLUDED,102.74502877111674,Excluded by joint J0337+J0737 shared-EOS likelihood (Delta chi^2 = 102.75 >= 5.99 at 95% CL 2D).
+0.0001,10.0,EXCLUDED,,Excluded by Tier A Solar System LLR (|alpha1|=4*c14=4.00e-04 > 1e-4 at 95% CL).
+0.01,10.0,EXCLUDED,,Excluded by Tier A Solar System LLR (|alpha1|=4*c14=4.00e-02 > 1e-4 at 95% CL).
+0.1,10.0,EXCLUDED,,Excluded by Tier A Solar System LLR (|alpha1|=4*c14=4.00e-01 > 1e-4 at 95% CL).
+1e-07,50.0,ALLOWED,0.052062607437441955,Consistent with Tier A + joint J0337+J0737 shared-EOS likelihood (Delta chi^2 = 0.05 < 5.99).
+3e-07,50.0,ALLOWED,0.16563697092566798,Consistent with Tier A + joint J0337+J0737 shared-EOS likelihood (Delta chi^2 = 0.17 < 5.99).
+1e-06,50.0,ALLOWED,0.6621948311809334,Consistent with Tier A + joint J0337+J0737 shared-EOS likelihood (Delta chi^2 = 0.66 < 5.99).
+2e-06,50.0,ALLOWED,1.6376404766721038,Consistent with Tier A + joint J0337+J0737 shared-EOS likelihood (Delta chi^2 = 1.64 < 5.99).
+3e-06,50.0,ALLOWED,2.923320464861611,Consistent with Tier A + joint J0337+J0737 shared-EOS likelihood (Delta chi^2 = 2.92 < 5.99).
+5e-06,50.0,EXCLUDED,6.407327657729319,Excluded by joint J0337+J0737 shared-EOS likelihood (Delta chi^2 = 6.41 >= 5.99 at 95% CL 2D).
+1e-05,50.0,EXCLUDED,20.145984472024168,Excluded by joint J0337+J0737 shared-EOS likelihood (Delta chi^2 = 20.15 >= 5.99 at 95% CL 2D).
+2.5e-05,50.0,EXCLUDED,101.47160783838893,Excluded by joint J0337+J0737 shared-EOS likelihood (Delta chi^2 = 101.47 >= 5.99 at 95% CL 2D).
+0.0001,50.0,EXCLUDED,,Excluded by Tier A Solar System LLR (|alpha1|=4*c14=4.00e-04 > 1e-4 at 95% CL).
+0.01,50.0,EXCLUDED,,Excluded by Tier A Solar System LLR (|alpha1|=4*c14=4.00e-02 > 1e-4 at 95% CL).
+0.1,50.0,EXCLUDED,,Excluded by Tier A Solar System LLR (|alpha1|=4*c14=4.00e-01 > 1e-4 at 95% CL).
+1e-07,100.0,ALLOWED,0.051947126623481665,Consistent with Tier A + joint J0337+J0737 shared-EOS likelihood (Delta chi^2 = 0.05 < 5.99).
+3e-07,100.0,ALLOWED,0.16527207815526168,Consistent with Tier A + joint J0337+J0737 shared-EOS likelihood (Delta chi^2 = 0.17 < 5.99).
+1e-06,100.0,ALLOWED,0.66076513188397,Consistent with Tier A + joint J0337+J0737 shared-EOS likelihood (Delta chi^2 = 0.66 < 5.99).
+2e-06,100.0,ALLOWED,1.634184707515324,Consistent with Tier A + joint J0337+J0737 shared-EOS likelihood (Delta chi^2 = 1.63 < 5.99).
+3e-06,100.0,ALLOWED,2.917273902461119,Consistent with Tier A + joint J0337+J0737 shared-EOS likelihood (Delta chi^2 = 2.92 < 5.99).
+5e-06,100.0,EXCLUDED,6.394588605000493,Excluded by joint J0337+J0737 shared-EOS likelihood (Delta chi^2 = 6.39 >= 5.99 at 95% CL 2D).
+1e-05,100.0,EXCLUDED,20.110229510016865,Excluded by joint J0337+J0737 shared-EOS likelihood (Delta chi^2 = 20.11 >= 5.99 at 95% CL 2D).
+2.5e-05,100.0,EXCLUDED,101.31249855861506,Excluded by joint J0337+J0737 shared-EOS likelihood (Delta chi^2 = 101.31 >= 5.99 at 95% CL 2D).
+0.0001,100.0,EXCLUDED,,Excluded by Tier A Solar System LLR (|alpha1|=4*c14=4.00e-04 > 1e-4 at 95% CL).
+0.01,100.0,EXCLUDED,,Excluded by Tier A Solar System LLR (|alpha1|=4*c14=4.00e-02 > 1e-4 at 95% CL).
+0.1,100.0,EXCLUDED,,Excluded by Tier A Solar System LLR (|alpha1|=4*c14=4.00e-01 > 1e-4 at 95% CL).

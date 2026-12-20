@@ -1,0 +1,170 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.0cm,bottom=2.3cm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{placeins}
+\usepackage{hyperref}
+
+\hypersetup{colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black}
+
+\newcommand{\licenselineEN}{\textbf{\copyright\ 2026 David Szabolcsi (ORCID: 0009-0005-6300-074X) $\cdot$ License: CC BY-NC 4.0 International --- Commercial use only with the author's permission.}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize TAL--Einstein--Aether Coupled Moving-Star Sensitivity \& Shared-EOS Joint Pulsar Likelihood}
+\fancyhead[R]{\footnotesize 2026-12-20}
+\fancyfoot[C]{\scriptsize \licenselineEN \hfill \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+\fancypagestyle{plain}{
+  \fancyhf{}
+  \fancyfoot[C]{\scriptsize \licenselineEN \hfill \thepage}
+  \renewcommand{\headrulewidth}{0pt}
+  \renewcommand{\footrulewidth}{0.4pt}
+}
+
+\title{\textbf{Genuine Coupled Moving-Star Einstein--Aether Sensitivity and Shared-EOS Joint Likelihood for PSR~J0337+1715 and Double Pulsar PSR~J0737-3039A/B}}
+\author{David Szabolcsi \\ \small ORCID: \href{https://orcid.org/0009-0005-6300-074X}{0009-0005-6300-074X}}
+\date{December 20, 2026}
+
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+
+\begin{tcolorbox}[colback=gray!8,colframe=black!75,boxrule=0.8pt,arc=2pt,left=6pt,right=6pt,top=5pt,bottom=5pt]
+\centering\footnotesize \licenselineEN
+\end{tcolorbox}
+
+\begin{abstract}
+We execute a three-stage strong-field empirical program for the unified luminal-tensor Time Attraction Law (TAL)--Einstein--Aether model ($c_{13} = 0$, $\alpha_2 = 0$, $x_{\rm rel} = 0$, minimal universal matter coupling, $G_N = G_{\ae}/(1 - c_{14}/2)$), replacing prior static sensitivity surrogates with the genuine coupled $O(v)$ moving-star Einstein--Aether boundary-value problem (BVP) derived directly from the covariant action. In Stage~1, two independent numerical BVP solvers---adaptive \texttt{DOP853} bidirectional shooting (Method~A) and implicit \texttt{Radau} + Chebyshev--Lobatto spectral collocation (Method~B)---verify the exact GR limit, weak-field convergence to Foster (2007) and Yagi et al.\ (2014) ($\sigma_A/[(-\alpha_1 + \tfrac{2}{3}\alpha_2)|\Omega|/M] = 0.9989$ at $C=2\times10^{-4}$ for both $\alpha_2=0$ and $\alpha_2\neq 0$), and mutual agreement to $8.35\times 10^{-6}$--\,$6.34\times 10^{-4}$ across four modern nuclear equations of state (\texttt{SLy4}, \texttt{BSk24}, \texttt{DD2}, \texttt{APR}). We establish a genuine $+4.48\%$ to $+6.19\%$ variation of $\sigma_A/c_{14}$ over $s_1^2 \in [1, 100]$ and show that strong-field relativistic suppression reduces $\sigma_A/c_{14}$ to $0.340$--\,$0.402$ ($0.524\times$--\,$0.578\times$ of the prior static Tolman--Komar surrogate). In Stage~2, we apply the same validated solver to PSR~J0337+1715 and Double Pulsar PSR~J0737-3039A/B, audit strong-field cancellation ($K_{\rm J0337} = 1.00014$--\,$1.00016$, $K_{\rm J0737} = 19.51$--\,$23.51$), and quantify $(c_{14}, s_1^2)$ degeneracy breaking via the $2\times 2$ Fisher matrix: combining both systems breaks degeneracy at $s_1^2 \sim 1$--\,$5$ ($\mathrm{cond}(F)=5.9$ at $s_1^2=1$) but becomes asymptotically degenerate for $s_1^2 \ge 10$ ($\mathrm{cond}(F)\ge 1.2\times 10^3$). In Stage~3, a joint likelihood enforcing the \emph{same} physical EOS simultaneously across all three neutron stars finds consistency with GR ($\chi^2_{\rm joint}(0)=0.6384$, $\ln B_{10}=-0.469$ log-uniform / $-2.557$ linear prior) and yields shared-EOS 1D 95\% CL bounds $c_{14} \le 2.526\times 10^{-6}$ ($s_1^2=1$) to $3.604\times 10^{-6}$ ($s_1^2=100$). Future instrument-specific detectability promises are explicitly left open pending dedicated telescope noise modeling.
+\end{abstract}
+
+\section{Stage 0: Fail-Hard EOS Foundation and Negative Controls}
+All calculations read couplings and constants from a single unified luminal-tensor TAL--EA module (\texttt{code/unified\_tal\_model.py}: $c_{13}=0$, $c_3=-c_1$, $c_4=c_{14}-c_1$, $c_-=2c_1=2c_{14}s_1^2$, $c_2 = c_{14}/(1-2c_{14})$ on $\alpha_2=0$). Four modern nuclear EOSs (\texttt{SLy4}, \texttt{BSk24}, \texttt{DD2}, \texttt{APR}) pass exact $T=0$ first-law rest-mass consistency $\rho_0 = m_B n_B = (\epsilon + P)e^{-H}$ (max residual $2.09\times 10^{-9}$--\,$2.95\times 10^{-8}$), causality ($0 < c_s^2 \le 0.827 \le 1$), and baryon-number conservation ($<10^{-10}$). Five dedicated typed-exception negative controls (\texttt{EOSUnitError}, \texttt{MissingBaryonDensityError}, \texttt{NonFiniteInputError}, \texttt{ForbiddenExtrapolationError}, \texttt{CrossBranchMismatchError}) are verified with exact subclass and \texttt{error\_code} assertions.
+
+\section{Stage 1: Genuine Coupled Moving-Star EA Sensitivity BVP}
+Varying the covariant Einstein--Aether action $S = (16\pi G_{\ae})^{-1}\!\int\!\sqrt{-g}(R - K^{\alpha\beta}{}_{\mu\nu}\nabla_\alpha u^\mu \nabla_\beta u^\nu)\,d^4x + S_m$ around a static spherically symmetric EA star ($ds^2 = -e^\nu dt^2 + e^\lambda dr^2 + r^2 d\Omega^2$) at first order in asymptotic aether velocity $v\hat{z}$ ($g_{tr}=v e^{\nu/2}F(r)\cos\theta$, $g_{t\theta}=0$, $u_r = v(w+F)\cos\theta$, $u_\theta = v r a_1\sin\theta$) yields an exact \emph{algebraic} constraint for $F(r)$:
+\begin{equation}
+(1 - 2c_1) F(r) = 2c_1\bigl[r a_1'(r) + a_1(r) + w(r)\bigr] + (c_{14}-c_1)\,r\nu'(r)\,a_1(r).
+\end{equation}
+Eliminating $F(r)$ and introducing the orthonormal radial variable $\tilde{w}(r) \equiv e^{-\lambda(r)/2} w(r)$ removes $\lambda''(r)$ identically from both coupled second-order ODEs and guarantees $C^1$ continuity of $(\tilde{w},\tilde{w}',a_1,a_1')$ across the stellar surface $r=R$. The sensitivity $\sigma_A$ is extracted directly from the exterior $1/r$ dipole $b_1$ via the exact flat-space Gauss flux of $J^r{}_z$ minus the exact analytic $O(M)$ test-particle dipole $b_1^{\rm tp}/M = -(2c_{14}c_2 - c_{14} - 3c_2)/(2c_2)$:
+\begin{equation}
+\sigma_A = \frac{c_1 c_2}{(1 - c_{14}/2)(2c_1 c_2 - c_1 - c_2)}\,\frac{b_1 - b_1^{\rm tp}}{M}, \qquad s_A = \frac{\sigma_A}{1 + \sigma_A}.
+\end{equation}
+
+We solve the exact same coupled BVP with two independent numerical implementations: \textbf{Method~A} (adaptive \texttt{DOP853} background + bidirectional outward/inward shooting matched at $r=R$ via a $4\times 4$ linear system) and \textbf{Method~B} (implicit \texttt{Radau} background + global Chebyshev--Lobatto spectral collocation on $N_{\rm in}=192$ interior and $N_{\rm ex}=96$ compactified exterior $x=R/r$ nodes, zero shooting). All five mandatory validation gates pass (Table~\ref{tab:step1}, Fig.~\ref{fig:step1}):
+\begin{itemize}
+\item \textbf{GR limit:} $\sigma_A \to 0$ cleanly as $c_{14} \to 0$ ($\sigma_A = 0$ identically at $c_{14}=0$).
+\item \textbf{Weak-field limit:} On $n=1$ polytropes at $C=1.999\times 10^{-4}$, $\sigma_A / [(-\alpha_1 + \tfrac{2}{3}\alpha_2)|\Omega|/M] = 0.9989$ ($\alpha_2=0$) and $0.9991$ ($\alpha_2\neq 0$, $c_2 = 2c_{14}$).
+\item \textbf{Two-solver agreement:} Method~A vs.\ Method~B max relative discrepancy is $8.35\times 10^{-6}$ (\texttt{SLy4}) to $6.34\times 10^{-4}$ (\texttt{BSk24}) across $s_1^2 \in [1, 100]$.
+\item \textbf{Genuine $s_1^2$ dependence \& surrogate audit:} At $M=1.4359\,M_\odot$, $\sigma_A/c_{14}$ decreases by $4.48\%$--\,$6.19\%$ from $s_1^2=1$ to $s_1^2=100$, and its magnitude ($0.340$--\,$0.402$) is $0.524\times$--\,$0.578\times$ of the prior static Tolman--Komar surrogate ($4 S_{\rm sf,ode} = 0.614$--\,$0.767$).
+\end{itemize}
+
+\begin{table}[h]
+\centering
+\caption{Stage~1 reference sensitivities $\sigma_A/c_{14}$ at $M=1.4359\,M_\odot$ ($c_{14}=10^{-6}$, $\alpha_2=0$), Method~A vs.~B agreement, $s_1^2$ variation, and comparison with the prior static Tolman--Komar surrogate ($4 S_{\rm sf,ode}$).}
+\label{tab:step1}
+\footnotesize
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+EOS & $C$ & $\sigma_A/c_{14}$ ($s_1^2=1$) & $\sigma_A/c_{14}$ ($s_1^2=100$) & $s_1^2$ var. & A--B max rel. & Prior $4S_{\rm sf,ode}$ & BVP/Prior \\
+\midrule
+SLy4  & 0.1816 & 0.39411 & 0.37217 & $+5.90\%$ & $8.35\times 10^{-6}$ & 0.74062 & 0.532 \\
+BSk24 & 0.1684 & 0.36788 & 0.35065 & $+4.92\%$ & $6.34\times 10^{-4}$ & 0.65269 & 0.564 \\
+DD2   & 0.1605 & 0.35540 & 0.34015 & $+4.48\%$ & $1.60\times 10^{-4}$ & 0.61439 & 0.578 \\
+APR   & 0.1870 & 0.40173 & 0.37831 & $+6.19\%$ & $9.39\times 10^{-5}$ & 0.76701 & 0.524 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{../figures/fig1_step1_ea_bvp_validation.pdf}
+\caption{Stage~1 validation: (a) convergence of the coupled moving-star EA BVP to the analytic Foster/YBBY weak-field limit for both $\alpha_2=0$ and $\alpha_2\neq 0$; (b) genuine $s_1^2$ dependence of $\sigma_A/c_{14}$ across all four nuclear EOSs compared with the prior static Tolman--Komar surrogate.}
+\label{fig:step1}
+\end{figure}
+
+\section{Stage 2: PSR~J0337+1715, Double Pulsar PSR~J0737-3039A/B, Cancellation, and Degeneracy Audit}
+Applying the exact same validated BVP solver to PSR~J0337+1715 ($m_p=1.4359\,M_\odot$, inner WD $m_1=0.19701\,M_\odot$, outer WD $m_2=0.4101\,M_\odot$; Voisin et al.\ 2020) and Double Pulsar PSR~J0737-3039A/B ($m_A=1.338185\,M_\odot$, $m_B=1.248868\,M_\odot$; Kramer et al.\ 2021) yields all 12 neutron-star sensitivity curves with Method~A--B agreement $\le 9.62\times 10^{-4}$ (Table~\ref{tab:step2}, Fig.~\ref{fig:step2}). Explicit weak-field white-dwarf sensitivities are $\sigma_{\rm WD1}/c_{14} = 5.735\times 10^{-5}$ and $\sigma_{\rm WD2}/c_{14} = 1.865\times 10^{-4}$.
+
+\begin{table}[h]
+\centering
+\caption{Stage~2 component sensitivities $\sigma/c_{14}$ ($s_1^2=1 \to 100$) and genuine strong-field cancellation factors $K = \max(|s_1|,|s_2|)/|s_1-s_2|$ across all four nuclear EOSs.}
+\label{tab:step2}
+\footnotesize
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+EOS & J0337 NS & J0737 A & J0737 B & $K_{\rm J0337}$ & $K_{\rm J0737}$ ($s_1^2=1\to 100$) & Solver err on $s_A-s_B$ \\
+\midrule
+SLy4  & $0.39411\to 0.37217$ & $0.37311\to 0.35500$ & $0.35398\to 0.33890$ & 1.00015 & $19.51\to 22.05$ & $4.90\times 10^{-6}$ \\
+BSk24 & $0.36788\to 0.35065$ & $0.34961\to 0.33516$ & $0.33277\to 0.32059$ & 1.00016 & $20.76\to 22.99$ & $1.63\times 10^{-4}$ \\
+DD2   & $0.35540\to 0.34015$ & $0.33821\to 0.32532$ & $0.32224\to 0.31133$ & 1.00016 & $21.18\to 23.25$ & $3.09\times 10^{-4}$ \\
+APR   & $0.40173\to 0.37831$ & $0.38163\to 0.36208$ & $0.36310\to 0.34668$ & 1.00014 & $20.59\to 23.51$ & $9.65\times 10^{-5}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Strong-field cancellation audit.}
+J0337 exhibits negligible cancellation ($K = 1.00014$--\,$1.00016$). J0737 exhibits $K = 19.51$--\,$23.51$, strictly monotonic ($\sigma_A > \sigma_B$ across all 4 EOSs and all $s_1^2 \in [1, 100]$, zero sign-change crossing), with solver error on $s_A - s_B$ controlled to $\le 3.09\times 10^{-4}$.
+
+\paragraph{$(c_{14}, s_1^2)$ degeneracy-breaking audit.}
+Using the exact Yagi et al.\ (2014, Eqs.~108--115) orbital decay rate (\texttt{adopted\_external\_reference} coupled to our \texttt{first\_principles\_bvp} sensitivities) and J0337 SEP $\Delta = -(s_p - s_1)$, the $2\times 2$ Fisher matrix in $(\ln c_{14}, \ln s_1^2)$ at $c_{14}=2\times 10^{-6}$ (\texttt{SLy4}) gives logarithmic slopes $(\partial\ln|\mathcal{O}|/\partial\ln s_1^2) = (-0.0587, -1.3953)$ and $\mathrm{cond}(F)=5.9$ at $s_1^2=1$ (Fig.~\ref{fig:step3}). Thus, mathematically the two systems are non-degenerate for $s_1^2 \sim 1$--\,$5$. For $s_1^2 \ge 10$, however, both observables asymptote to $s_1^2$-independent limits ($\mathrm{cond}(F)=1.2\times 10^3$ at $s_1^2=10$ and $7.9\times 10^4$ at $s_1^2=50$, $\sigma(\ln s_1^2) = 40.9 \to 340.8$). At current GR-consistent precision, combining both systems sharpens the 2D upper-bound envelope rather than measuring $s_1^2$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{../figures/fig2_step2_pulsar_sensitivities_cancellation.pdf}
+\caption{Stage~2: (a) coupled moving-star sensitivities for J0337 NS, J0737 A, and J0737 B across four nuclear EOSs; (b) genuine strong-field cancellation factors $K$ at $s_1^2=1$ and $s_1^2=100$.}
+\label{fig:step2}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{../figures/fig3_step2_degeneracy_fisher.pdf}
+\caption{Stage~2 degeneracy audit: (a) logarithmic sensitivity of J0337 SEP and J0737 $\delta\dot{P}_b$ to $s_1^2$; (b) $2\times 2$ Fisher condition number $\mathrm{cond}(F)$ showing low-$s_1^2$ separation and large-$s_1^2$ asymptotic degeneracy.}
+\label{fig:step3}
+\end{figure}
+
+\section{Stage 3: Shared-EOS Joint Likelihood and Three-State Classification}
+We construct $\mathcal{L}(c_{14}, s_1^2 \mid \text{J0337}, \text{J0737}, \text{EOS})$ enforcing the \emph{same} physical EOS simultaneously across J0337~NS, J0737~A, and J0737~B, propagating Voisin et al.\ (2020) measurement + 10\% red-noise uncertainty, Kramer et al.\ (2021) measurement + galactic/Shklovskii nuisance budget ($\sigma = 6.3\times 10^{-5}$), Method~A--B solver discrepancy, and shared-EOS marginalization across \texttt{SLy4}, \texttt{BSk24}, \texttt{DD2}, \texttt{APR} under both uniform and astrophysical EOS weights (Table~\ref{tab:step3}, Fig.~\ref{fig:step4}).
+
+\begin{table}[h]
+\centering
+\caption{Stage~3 shared-EOS 95\% CL upper bounds on $c_{14}$ ($\alpha_2=0$, $c_{13}=0$) and Bayesian evidence $\ln B_{10}$.}
+\label{tab:step3}
+\footnotesize
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Analysis / Prior & $c_{14}^{\max}$ ($s_1^2=1$) & $c_{14}^{\max}$ ($s_1^2=100$) & Profiled ($s_1^2\ge 1$) & $\ln B_{10}$ (log-unif / lin.) \\
+\midrule
+J0337 alone (1D 95\%, unif. EOS)   & $3.636\times 10^{-6}$ & $3.830\times 10^{-6}$ & $3.830\times 10^{-6}$ & $-0.440$ / $-2.445$ \\
+J0737 alone (1D 95\%, unif. EOS)   & $4.525\times 10^{-6}$ & $2.161\times 10^{-5}$ & $2.161\times 10^{-5}$ & $-0.197$ / $-0.988$ \\
+\textbf{Joint (1D 95\%, unif. EOS)} & $\mathbf{2.526\times 10^{-6}}$ & $\mathbf{3.604\times 10^{-6}}$ & $\mathbf{3.604\times 10^{-6}}$ & $\mathbf{-0.469}$ / $\mathbf{-2.557}$ \\
+Joint (1D 95\%, astro. EOS)        & $2.467\times 10^{-6}$ & $3.559\times 10^{-6}$ & $3.559\times 10^{-6}$ & $-0.472$ / $-2.571$ \\
+Joint (2D 95\%, $\Delta\chi^2=5.99$) & $3.426\times 10^{-6}$ & $4.798\times 10^{-6}$ & $4.798\times 10^{-6}$ & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The data are fully consistent with GR ($\chi^2_{\rm joint}(0) = 0.6384$, $\Delta\chi^2_{\min}=0$ at $c_{14}=0$). Because genuine moving-star sensitivities are $\sim 0.55\times$ of the prior static surrogate, the J0737 dipole term ($\propto (s_A-s_B)^2$) drops by $\sim 0.30\times$, relaxing the standalone J0737 bound to $4.525\times 10^{-6}$ ($s_1^2=1$)--\,$2.161\times 10^{-5}$ ($s_1^2=100$). Combining J0337 and J0737 under a shared EOS still yields a $31\%$ tightening over J0337 alone at $s_1^2=1$ ($2.526\times 10^{-6}$ vs.\ $3.636\times 10^{-6}$), while J0337 dominates at large $s_1^2$ ($3.604\times 10^{-6}$). On the 88-point structured $(c_{14}, s_1^2)$ diagnostic grid, 30 points are \texttt{ALLOWED}, 36 are \texttt{EXCLUDED}, and 22 (subluminal $s_1^2 < 1$) are explicitly tagged \texttt{UNEVALUATED}. Future instrument-specific detectability promises are left explicitly open until dedicated telescope noise and timing-baseline models are constructed.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{../figures/fig4_step3_joint_likelihood_2d.pdf}
+\caption{Stage~3 shared-EOS joint likelihood: (a) 95\% CL upper bounds on $c_{14}(s_1^2)$ for J0337, J0737, and Joint alongside the \texttt{UNEVALUATED} subluminal strip; (b) per-EOS shared-EOS joint 1D 95\% CL envelope.}
+\label{fig:step4}
+\end{figure}
+
+\FloatBarrier
+\vfill
+\begin{tcolorbox}[colback=gray!8,colframe=black!75,boxrule=0.8pt,arc=2pt,left=6pt,right=6pt,top=5pt,bottom=5pt]
+\centering\footnotesize \licenselineEN
+\end{tcolorbox}
+\end{document}

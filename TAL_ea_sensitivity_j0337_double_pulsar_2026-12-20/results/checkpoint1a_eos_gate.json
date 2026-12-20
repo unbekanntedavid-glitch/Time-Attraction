@@ -1,0 +1,173 @@
+{
+  "meta": {
+    "checkpoint": "Checkpoint 1A \u2014 Fail-Hard EOS & Baryon-Number Gate",
+    "scope_note": "Passing these positive and negative controls establishes a verified foundation so all downstream bounds apply to the exact same physical model; it is not by itself a physical confirmation of TAL.",
+    "author": "David Szabolcsi (ORCID: 0009-0005-6300-074X)",
+    "license": "CC BY-NC 4.0 International \u2014 Commercial use only with the author's permission."
+  },
+  "unit_audit": {
+    "m_B_definition": "CODATA 2018 atomic mass unit m_u (CompOSE / LALSuite standard)",
+    "m_B_cgs_g": 1.6605390666e-24,
+    "m_B_si_kg": 1.6605390666e-27,
+    "G_cgs": 6.6743e-08,
+    "c_cgs": 29979245800.0,
+    "RHO_TO_KM_geom_per_cgs": 7.426160269118666e-19,
+    "P_TO_KM_geom_per_cgs": 8.262717639698038e-40,
+    "RHO_TO_SI_per_cgs": 1000.0,
+    "P_TO_SI_per_cgs": 0.1,
+    "EPS_CGS_TO_SI": 0.1,
+    "exact_identity_check_P_over_RHO_times_c2": 1.0
+  },
+  "eos_positive_gates": {
+    "SLy4": {
+      "monotonic_P_eps_rho0_nB": true,
+      "cs2_min_to_0p45": 0.0003797210994669884,
+      "cs2_max_to_0p45": 0.6621363804317119,
+      "causal_up_to_H0p45": true,
+      "core_H0p25_eps_minus_rho0_over_eps": 0.09666193226703734,
+      "first_law_max_rel_err": 2.091489170929553e-09,
+      "star_1p40_R_km": 11.701238194813227,
+      "star_1p40_C": 0.1766714785950186,
+      "star_1p40_binding_frac": 0.1047237941531003,
+      "star_1p40_sG_fixed_NB": 0.16745472683155135,
+      "star_1p40_sG_wrong_fixed_hc": 1.50000000001571,
+      "star_1p40_dNb_rel_conservation": 7.321982013650271e-15,
+      "star_1p40_komar_mass_rel_err": 1.499648906931468e-11,
+      "passed": true
+    },
+    "BSk24": {
+      "monotonic_P_eps_rho0_nB": true,
+      "cs2_min_to_0p45": 0.0003797923017057374,
+      "cs2_max_to_0p45": 0.6585704847030956,
+      "causal_up_to_H0p45": true,
+      "core_H0p25_eps_minus_rho0_over_eps": 0.09116912431116729,
+      "first_law_max_rel_err": 3.749928511285105e-09,
+      "star_1p40_R_km": 12.590529939138706,
+      "star_1p40_C": 0.16419285472985432,
+      "star_1p40_binding_frac": 0.09861281961950423,
+      "star_1p40_sG_fixed_NB": 0.14949596623838676,
+      "star_1p40_sG_wrong_fixed_hc": 1.499999999597156,
+      "star_1p40_dNb_rel_conservation": 6.785242681309853e-15,
+      "star_1p40_komar_mass_rel_err": 4.1504894092465396e-11,
+      "passed": true
+    },
+    "DD2": {
+      "monotonic_P_eps_rho0_nB": true,
+      "cs2_min_to_0p45": 0.0003892538925164981,
+      "cs2_max_to_0p45": 0.6361001085777284,
+      "causal_up_to_H0p45": true,
+      "core_H0p25_eps_minus_rho0_over_eps": 0.08873759577667743,
+      "first_law_max_rel_err": 2.952649684794547e-08,
+      "star_1p40_R_km": 13.197769874414137,
+      "star_1p40_C": 0.1566382103171808,
+      "star_1p40_binding_frac": 0.09291335168407464,
+      "star_1p40_sG_fixed_NB": 0.1414742281163915,
+      "star_1p40_sG_wrong_fixed_hc": 1.4999974209468157,
+      "star_1p40_dNb_rel_conservation": 7.60045714174323e-11,
+      "star_1p40_komar_mass_rel_err": 1.5203743942121765e-09,
+      "passed": true
+    },
+    "APR": {
+      "monotonic_P_eps_rho0_nB": true,
+      "cs2_min_to_0p45": 0.0003423422080013937,
+      "cs2_max_to_0p45": 0.8268969429562593,
+      "causal_up_to_H0p45": true,
+      "core_H0p25_eps_minus_rho0_over_eps": 0.09086786904865572,
+      "first_law_max_rel_err": 6.6331895701669e-09,
+      "star_1p40_R_km": 11.345368497833926,
+      "star_1p40_C": 0.18221312542904058,
+      "star_1p40_binding_frac": 0.10942392253945771,
+      "star_1p40_sG_fixed_NB": 0.1733029361527444,
+      "star_1p40_sG_wrong_fixed_hc": 1.4999990158862686,
+      "star_1p40_dNb_rel_conservation": 5.809009706292599e-11,
+      "star_1p40_komar_mass_rel_err": 5.538802328022152e-09,
+      "passed": true
+    }
+  },
+  "tabulated_spline_residuals": {
+    "APR": {
+      "table_file": "LALSimNeutronStarEOS_APR.dat.gz",
+      "points_in_stellar_range": 158,
+      "max_cubic_vs_pchip_dex": 0.0022765104814492787,
+      "max_cubic_vs_pchip_rel_P": 0.005255621678695199,
+      "passed": true
+    },
+    "DD2": {
+      "table_file": "LALSimNeutronStarEOS_GPPVA_DD2_BSK24.dat.gz",
+      "points_in_stellar_range": 555,
+      "max_cubic_vs_pchip_dex": 0.0033424914998380073,
+      "max_cubic_vs_pchip_rel_P": 0.007726064292774115,
+      "passed": true
+    }
+  },
+  "negative_controls": [
+    {
+      "id": "NC-01",
+      "description": "Inject unrecognized unit system 'imperial_psi' into ThermodynamicNuclearEOS",
+      "expected_exception": "EOSUnitError",
+      "observed_exception": "EOSUnitError",
+      "expected_error_code": "E_UNIT_MISMATCH",
+      "observed_error_code": "E_UNIT_MISMATCH",
+      "expected_reason_substr": "unrecognized unit system",
+      "observed_message": "[E_UNIT_MISMATCH] Unrecognized unit system 'imperial_psi'. Expected one of ('geom_km', 'cgs', 'si').",
+      "passed": true
+    },
+    {
+      "id": "NC-02",
+      "description": "Inject missing baryon density (rho_0=None, n_B=None) into TOV solver",
+      "expected_exception": "MissingBaryonDensityError",
+      "observed_exception": "MissingBaryonDensityError",
+      "expected_error_code": "E_MISSING_NB",
+      "observed_error_code": "E_MISSING_NB",
+      "expected_reason_substr": "missing or non-positive baryon density",
+      "observed_message": "[E_MISSING_NB] Missing or non-positive baryon density (rho_0=None, n_B=None) for EOS BrokenNoNB.",
+      "passed": true
+    },
+    {
+      "id": "NC-03a",
+      "description": "Inject NaN log-enthalpy H into EOS state_full",
+      "expected_exception": "NonFiniteInputError",
+      "observed_exception": "NonFiniteInputError",
+      "expected_error_code": "E_NONFINITE_DATA",
+      "observed_error_code": "E_NONFINITE_DATA",
+      "expected_reason_substr": "non-finite value",
+      "observed_message": "[E_NONFINITE_DATA] Non-finite value (NaN or Inf) detected in 'H'.",
+      "passed": true
+    },
+    {
+      "id": "NC-03b",
+      "description": "Inject +Inf log-enthalpy H into EOS state_full",
+      "expected_exception": "NonFiniteInputError",
+      "observed_exception": "NonFiniteInputError",
+      "expected_error_code": "E_NONFINITE_DATA",
+      "observed_error_code": "E_NONFINITE_DATA",
+      "expected_reason_substr": "non-finite value",
+      "observed_message": "[E_NONFINITE_DATA] Non-finite value (NaN or Inf) detected in 'H'.",
+      "passed": true
+    },
+    {
+      "id": "NC-04a",
+      "description": "Query EOS above H_max_domain (forbidden upper extrapolation)",
+      "expected_exception": "ForbiddenExtrapolationError",
+      "observed_exception": "ForbiddenExtrapolationError",
+      "expected_error_code": "E_FORBIDDEN_EXTRAPOLATION",
+      "observed_error_code": "E_FORBIDDEN_EXTRAPOLATION",
+      "expected_reason_substr": "outside tabulated domain",
+      "observed_message": "[E_FORBIDDEN_EXTRAPOLATION] Query H=2.729637e+00 outside tabulated domain [0, 2.229637e+00] for EOS SLy4.",
+      "passed": true
+    },
+    {
+      "id": "NC-04b",
+      "description": "Query EOS at negative H = -0.05 (forbidden lower extrapolation)",
+      "expected_exception": "ForbiddenExtrapolationError",
+      "observed_exception": "ForbiddenExtrapolationError",
+      "expected_error_code": "E_FORBIDDEN_EXTRAPOLATION",
+      "observed_error_code": "E_FORBIDDEN_EXTRAPOLATION",
+      "expected_reason_substr": "outside tabulated domain",
+      "observed_message": "[E_FORBIDDEN_EXTRAPOLATION] Query H=-5.000000e-02 outside tabulated domain [0, 2.229637e+00] for EOS SLy4.",
+      "passed": true
+    }
+  ],
+  "all_positive_passed": true,
+  "all_negative_passed": true
+}
