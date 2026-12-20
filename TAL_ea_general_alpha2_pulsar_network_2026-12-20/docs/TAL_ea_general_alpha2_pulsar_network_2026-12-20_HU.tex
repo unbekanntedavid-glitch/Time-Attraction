@@ -1,0 +1,143 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[magyar]{babel}
+\usepackage{lmodern}
+\usepackage[margin=1.95cm,bottom=2.3cm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{placeins}
+\usepackage{hyperref}
+
+\hypersetup{colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black}
+
+\newcommand{\licenselineHU}{\textbf{\copyright\ 2026 Szabolcsi D\'avid (ORCID: 0009-0005-6300-074X) $\cdot$ Licenc: CC BY-NC 4.0 International --- Kereskedelmi hasznos\'it\'as kiz\'ar\'olag a szerz\H{o} enged\'ely\'evel.}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize \'Altal\'anos $\alpha_2$ TAL--Einstein--\'Eter mozg\'ocsillag-\'erz\'ekenys\'eg \'es 6-rendszer\H{u} pulz\'arh\'al\'ozat}
+\fancyhead[R]{\footnotesize 2026-12-20}
+\fancyfoot[C]{\scriptsize \licenselineHU \hfill \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+\fancypagestyle{plain}{
+  \fancyhf{}
+  \fancyfoot[C]{\scriptsize \licenselineHU \hfill \thepage}
+  \renewcommand{\headrulewidth}{0pt}
+  \renewcommand{\footrulewidth}{0.4pt}
+}
+
+\title{\textbf{\'Altal\'anos $\alpha_2 \neq 0$ csatolt mozg\'ocsillag Einstein--\'Eter \'erz\'ekenys\'eg, aszimmetrikus NS--WD dip\'olussug\'arz\'asi korl\'atok \'es k\"oz\"os EOS-bizonytalans\'ag\'u 3D egy\"uttes likelihood}}
+\author{Szabolcsi D\'avid \\ \small ORCID: \href{https://orcid.org/0009-0005-6300-074X}{0009-0005-6300-074X}}
+\date{2026. december 20.}
+
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+
+\begin{tcolorbox}[colback=gray!8,colframe=black!75,boxrule=0.8pt,arc=2pt,left=6pt,right=6pt,top=5pt,bottom=5pt]
+\centering\footnotesize \licenselineHU
+\end{tcolorbox}
+
+\begin{abstract}
+Kib\H{o}v\'itj\"uk az egys\'eges f\'enysebess\'eg\H{u} tenzorm\'od\'u Id\H{o}vonz\'asi T\"orv\'eny (TAL)--Einstein--\'Eter er\H{o}s-ter\H{u} empirikus programot ($c_{13}=0$, $x_{\rm rel}=0$, minim\'alis univerz\'alis anyagcsatol\'as, $G_N = G_{\ae}/(1-c_{14}/2)$) az $\alpha_2 = 0$ finomhangol\'as felold\'as\'aval \'altal\'anos $\alpha_2 \neq 0$ (szabad $c_2$) esetre, \'es a k\'etrendszer\H{u} (\texttt{PSR~J0337+1715}, \texttt{PSR~J0737-3039A/B}) alapmodellr\H{o}l hat empirikus csatorn\'ara b\H{o}v\'itj\"uk h\'arom aszimmetrikus neutroncsillag--feh\'er t\"orpe (NS--WD) kett\H{o}ssel (\texttt{PSR~J1738+0333}, \texttt{PSR~J1012+5307} \'es a nagy t\"omeg\H{u} $2{,}01\,M_\odot$ \texttt{PSR~J0348+0432}) valamint a gyenget\'erbeli Naprendszer-PPN $(\alpha_1, \alpha_2)$ csatorn\'aval, szigor\'uan elk\"ul\"on\'itve az izol\'alt ezredm\'asodperces pulz\'arok (MSP) er\H{o}s-ter\H{u} rot\'aci\'os $\hat{\alpha}_2$ param\'eter\'et\H{o}l. A $c_{13}=0$ szeleten az egzakt inverzi\'o $c_2(c_{14},\alpha_2) = c_{14}^2/[(2-c_{14})\alpha_2 + c_{14}(1-2c_{14})]$ \'es $s_0^2 = c_{14}/(c_{14}+2\alpha_2)$, \'igy a Cherenkov-biztos ($s_0^2 \ge 1$) \'es szellemmentes ($c_2 > 0$) tartom\'any $-(c_{14}(1-2c_{14}))/(2-c_{14}) < \alpha_2 \le 0$. Mind az \"ot audit-jav\'it\'assal (S01--S05: egzakt \'altal\'anos $c_2$-es eredet-Frobenius egy\"utthat\'o, pontos Yagi et al.\ 2014 110--116.\ egyenletek vektor+skal\'ar $\mathcal{A}_3$-mal, excentrikus monop\'olussal \'es $V_{\rm CM}$ korl\'attal, form\'atum-helyes DD2/APR t\'abla-ellen\H{o}rz\'es sz\H{u}r\'es el\H{o}tti NaN-visszautas\'it\'assal, $r_0$/$r_{\max}$/spektr\'alis konvergencia-t\'abl\'akkal \'es szigor\'u tartom\'any\H{o}r\"okkel) k\'et f\"uggetlen csatolt BVP-megold\'o (A m\'odszer adapt\'iv \texttt{DOP853} l\"ov\'eses illeszt\'es vs.\ B m\'odszer implicit \texttt{Radau} + Csebisev--Lobatto kollok\'aci\'o) $\le 1{,}42\times 10^{-3}$ relat\'iv hib\'an bel\"ul egyezik mind a 384 er\H{o}s-ter\H{u} ponton ($4\ \mathrm{EOS} \times 6\ \text{t\"omeg}\ [1{,}25\text{--}2{,}01\,M_\odot] \times s_1^2 \in [1,100] \times s_0^2 \in [1,100]$). Egyenletes k\"oz\"os EOS-s\'ulyokkal \'es nomin\'alis $\Delta\chi^2 = 3{,}841$ k\"usz\"obbel a h\'arom NS--WD kett\H{o}s hozz\'aad\'asa az $\alpha_2=0$ szeleten $2{,}512\times 10^{-6}$-r\'ol $1{,}813\times 10^{-6}$-ra szigor\'itja a $c_{14}$ korl\'atot $s_1^2=1$-n\'el ($-27{,}8\%$), \'es $3{,}580\times 10^{-6}$-r\'ol $3{,}169\times 10^{-6}$-ra $1 \le s_1^2 \le 100$-ra profilozva ($-11{,}5\%$). Az $\alpha_2$ felold\'asa az 5 pulz\'arra \"onmag\'aban dip\'olus-lekapcsol\'asi folyos\'ot nyit ($3{,}169 \to 3{,}959\times 10^{-6}$, $+24{,}9\%$); a vizsg\'alt tartom\'anyban ($1 \le s_0^2, s_1^2 \le 100$) a gyenget\'erbeli Naprendszer-PPN l\'enyeg\'eben megsz\"unteti az $\alpha_2$ felold\'as\'ab\'ol ered\H{o} profilhat\'ar-lazul\'ast ($3{,}959 \to 3{,}198\times 10^{-6}$), $\ln B_{10} = -1{,}544$ (log-egyenletes) / $-4{,}267$ (line\'aris) 3D Bayes-faktorral.
+\end{abstract}
+
+\section{0.\ l\'ep\'es: \'Altal\'anos $\alpha_2$ tartom\'any, $2{,}01\,M_\odot$ EOS-kauzalit\'as \'es S03 kontrollok}
+A GW170817 f\'enysebess\'eg\H{u} tenzorszeleten ($c_{13}=0$, $c_3=-c_1$, $c_4=c_{14}-c_1$, $c_-=2c_1=2c_{14}s_1^2$) az \'altal\'anos $\alpha_2$ egzakt z\'art alak\'u le\-k\'epez\'ese szimbolikusan \'es numerikusan ($<10^{-13}$) igazolva:
+\begin{equation}
+c_2(c_{14},\alpha_2) = \frac{c_{14}^2}{(2-c_{14})\alpha_2 + c_{14}(1-2c_{14})}, \qquad s_0^2(c_{14},\alpha_2) = \frac{c_{14}}{c_{14} + 2\alpha_2}.
+\end{equation}
+$0 < c_{14} < 1/2$ mellett a pozit\'iv spin-0 kinetikus energia ($c_2 > 0$) felt\'etele $\alpha_2 > -c_{14}(1-2c_{14})/(2-c_{14})$, a Cherenkov-stabilit\'as ($s_0^2 \ge 1$) felt\'etele pedig $\alpha_2 \le 0$. Minden ezt s\'ert\H{o} pont \texttt{StabilityDomainError} kiv\'etelt dob vagy explicit \texttt{UNEVALUATED} st\'atuszt kap. Mind a 4 nukle\'aris EOS (\texttt{SLy4}, \texttt{BSk24}, \texttt{DD2}, \texttt{APR}) \'atmegy a $T=0$ els\H{o} f\H{o}t\'etel-ellen\H{o}rz\'esen ($\le 5{,}08\times 10^{-8}$), a form\'atum-helyes t\'abla-spline auditon (\textbf{S03}: 2-oszlopos \texttt{APR} $5{,}23\times 10^{-3}$; 9-oszlopos \texttt{DD2} $2{,}11\times 10^{-2}$), a 10/10 t\'ipusos negat\'iv kontrollon (bele\'ertve a \texttt{StabilityDomainError}-t \'es az S03 nyers t\'abla + wrapper \texttt{NaN} visszautas\'it\'as\'at), valamint mind a 4 EOS stabil ($dM/dh_c > 0$) \'es szigor\'uan kauz\'alis ($c_{s,\max}^2 \le 0{,}9056$) $M=2{,}01\,M_\odot$-n\'al (1.\ t\'abl\'azat).
+
+\begin{table}[h]
+\centering
+\caption{EOS-onk\'enti maxim\'alis GR-t\"omeg, $M=2{,}01\,M_\odot$ csillagszerkezet, kauzalit\'as ($c_{s,\max}^2 \le 1$), radi\'alis stabilit\'as ($dM/dh_c > 0$) \'es csatolt BVP $\sigma_A/c_{14}$ \'erz\'ekenys\'egek ($c_{14}=10^{-6}$, $r_{\max}=100 R$).}
+\label{tab:eos201hu}
+\footnotesize
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+EOS & $M_{\max}\,[M_\odot]$ & $R_{2{,}01}$ [km] & $C_{2{,}01}$ & $c_{s,\max}^2$ & $dM/dh_c$ & $\sigma/c_{14}$ ($1{,}44$) & $\sigma/c_{14}$ ($2{,}01$) & $\alpha_2$ v\'alt.\ ($2{,}01$) & Max A--B \\
+\midrule
+SLy4  & 2,0481 & 10,557 & 0,2812 & 0,8203 & $+0{,}473$ & 0,39413 & 0,54790 & $-1{,}22\%$ & $8{,}35\times 10^{-5}$ \\
+BSk24 & 2,2793 & 12,288 & 0,2415 & 0,5938 & $+1{,}958$ & 0,36790 & 0,48080 & $-1{,}80\%$ & $9{,}03\times 10^{-4}$ \\
+DD2   & 2,4186 & 13,126 & 0,2261 & 0,5465 & $+2{,}905$ & 0,35542 & 0,45633 & $-2{,}05\%$ & $1{,}42\times 10^{-3}$ \\
+APR   & 2,1869 & 10,860 & 0,2733 & 0,9056 & $+1{,}192$ & 0,40175 & 0,52870 & $-1{,}38\%$ & $5{,}24\times 10^{-4}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{1.\ l\'ep\'es: \'Altal\'anos $\alpha_2$ mozg\'ocsillag-BVP, S01 jav\'it\'as \'es S04 konvergencia}
+\'Altal\'anos $\alpha_2 \neq 0$ eset\'en $c_{14}-c_2$ m\'ar nem $O(c_{14}^2)$; az \textbf{S01} jav\'it\'as a $-2 a_n (c_{14}-c_2)$ korrekci\'oval mindk\'et csatolt ODE $O(r^0)$ eredet-marad\'ek\'at szimbolikusan azonosan 0-ra viszi (numerikusan $3{,}44\times 10^{-11}$). Minden valid\'aci\'os kapu \'atment (1.\ \'abra): egzakt GR-hat\'ar ($\sigma_A = 0$), gyenget\'erbeli Foster (2007) / Yagi et al.\ (2014) konvergencia $C=9{,}97\times 10^{-4}$-n\'el ($0{,}9979$ $\alpha_2=0$-ra, $0{,}9983$ $s_0^2=2$-re, $1{,}0002$ $s_0^2=10$-re, $0{,}9976$ szublumin\'alis matematikai $s_0^2=0{,}5$-re), valamint \textbf{S04} konvergencia (\texttt{SLy4}, $1{,}4359\,M_\odot$, $s_1^2=2, s_0^2=10$): $r_0 \in [0{,}003, 0{,}03]\,\mathrm{km}$ drift $4{,}34\times 10^{-8}$, $r_{\max}/R \in \{100, 200\}$ drift $2{,}44\times 10^{-5}$, B m\'odszer spektr\'alis $(192,96)\to(256,128)$ drift $1{,}05\times 10^{-6}$. Mind a 384 er\H{o}s-ter\H{u} ponton a glob\'alis legnagyobb A--B elt\'er\'es $1{,}415\times 10^{-3}$ (\texttt{DD2}, $1{,}2489\,M_\odot$, $s_1^2=s_0^2=100$).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{../figures/fig1_step1_general_alpha2_bvp.pdf}
+\caption{1.\ l\'ep\'es: \'altal\'anos $\alpha_2$ csatolt mozg\'ocsillag-BVP eredm\'enyek 4 EOS-on ($M=1{,}25$--$2{,}01\,M_\odot$), $s_0^2 \in [1,100]$, A vs.\ B elt\'er\'esek (384 pont) \'es S04 konvergencia-driftek.}
+\label{fig:fig1hu}
+\end{figure}
+
+\section{2.\ l\'ep\'es: 6-rendszer\H{u} h\'al\'ozat, S02 pontos sug\'arz\'asi fluxus \'es 2D/3D Fisher-audit}
+Ugyanazt a valid\'alt BVP-megold\'ot alkalmazzuk mind a 6 neutroncsillagra (\texttt{J0337}, \texttt{J0737A/B}, \texttt{J1738}, \texttt{J1012}, \texttt{J0348}, c\'imke: \texttt{DERIVED\_BVP}), kieg\'esz\'itve az \'altal\'anos $\alpha_2$-es gyenget\'erbeli WD \'erz\'ekenys\'egekkel \'es a Naprendszer-PPN csatorn\'aval ($\alpha_1=(-0{,}7\pm 1{,}8)\times 10^{-4}$, $|\alpha_2|<2\times 10^{-7}$, \texttt{WEAK\_FIELD\_PPN}). \texttt{PSR~J0337+1715}-n\'el Voisin et al.\ (2020) pontos, v\"or\"oszajt tartalmaz\'o $\sigma_\Delta = 1{,}8\times 10^{-6}/1{,}960$ \'ert\'ek\'et haszn\'aljuk (\textbf{S05}). Az izol\'alt MSP spin-precesszi\'os korl\'atot ($|\hat{\alpha}_2|<1{,}6\times 10^{-9}$, Shao et al.\ 2013) szigor\'uan \emph{k\"ul\"on} kezelj\"uk (\texttt{ADOPTED\_EMPIRICAL\_STRONG\_FIELD\_ROTATIONAL}), nem mossuk \"ossze a gyenget\'erbeli $\alpha_2$-vel, mert az er\H{o}s-ter\H{u} $O(v^2)$ rot\'aci\'os korrekci\'ok a nem-forg\'o $O(v)$ BVP hat\'ak\"or\'en k\'iv\"ul esnek.
+
+Az \textbf{S02} jav\'it\'assal pontosan implement\'altuk Yagi et al.\ (2014, arXiv:1311.7144v4) 110--116.\ egyenleteit (vektor+skal\'ar $\mathcal{A}_3$, excentrikus monop\'olus $\mathcal{B}_{1,2,3} \sim 7{,}0\times 10^{-10}$ \texttt{J0737}-n\'el, pontos $\mathcal{C}$ dip\'olus \'es $V_{\rm CM}$ fels\H{o} korl\'at $\le 3{,}25\times 10^{-7}$ \texttt{J1738}-n\'el). Mind a 64 $(\mathrm{EOS}, s_1^2, s_0^2)$ ponton (\textbf{S04}) az NS--WD kett\H{o}s\"ok kiolt\'od\'asa elhanyagolhat\'o ($K \in [1{,}00007, 1{,}00034]$, max A--B hiba $\Delta s$-ben $\le 9{,}03\times 10^{-4}$), m\'ig \texttt{J0737}-n\'el $K \in [36{,}29, 45{,}84]$ (0 el\H{o}jelv\'alt\'as, legnagyobb kiolt\'od\'as ut\'ani A--B hiba $3{,}16\times 10^{-2}$ \texttt{DD2}, $s_1^2=s_0^2=100$-n\'al; 2.\ \'abra).
+
+A sk\'al\'azott $(c_{14}/10^{-6},\, \log_{10} s_1^2,\, \alpha_2/10^{-6})$ koordin\'at\'akban ($c_{14}=2\times 10^{-6}$, \texttt{SLy4}, 3.\ \'abra): 2D-ben ($\alpha_2=0, s_1^2=2$) $\mathrm{cond}(F_{2\times 2})=4{,}0$ (\texttt{J0337+J0737}) vs.\ $6{,}3$ (5 pulz\'ar); 3D-ben ($(s_1^2,s_0^2)=(1{,}5, 2{,}0)$) \texttt{J0337+J0737} struktur\'alis rangja $2 < 3$ (szingul\'aris), az 5-pulz\'aros h\'al\'ozat rangja $3$ ($\mathrm{cond}(F_{3\times 3})=1{,}83\times 10^3$), a Naprendszer-PPN hozz\'aad\'as\'aval pedig $6{,}43\times 10^2$. Fontos: \emph{a struktur\'alis Fisher-rang n\"oveked\'ese ($2 \to 3$) nem jelent param\'eterm\'er\'est}; a jelenlegi GR-konzisztens pontoss\'agn\'al $s_1^2$ gyeng\'en korl\'atozott marad a szigorod\'o $c_{14}$ fels\H{o} korl\'at mellett.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{../figures/fig2_step2_network_cancellation_flux.pdf}
+\caption{2.\ l\'ep\'es: kiolt\'od\'asi audit mind a 64 $(\mathrm{EOS}, s_1^2, s_0^2)$ ponton (bal) \'es S02 dip\'olus-lekapcsol\'as + $V_{\rm CM}$ korl\'at \texttt{J1738}-ban \'es \texttt{J0348}-ban ($c_{14}=2\times 10^{-6}$, jobb).}
+\label{fig:fig2hu}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{../figures/fig3_step2_fisher_degeneracy_2d_3d.pdf}
+\caption{2.\ l\'ep\'es: 2D \'es 3D Fisher kond\'ici\'osz\'amok a sk\'al\'azott $(c_{14}/10^{-6}, \log_{10} s_1^2, \alpha_2/10^{-6})$ koordin\'at\'akban ($c_{14}=2\times 10^{-6}$, \texttt{SLy4}).}
+\label{fig:fig3hu}
+\end{figure}
+
+\section{3.\ l\'ep\'es: K\"oz\"os EOS 3D egy\"uttes likelihood \'es k\"ozvetlen tudom\'anyos v\'alaszok}
+Mind a 6 neutroncsillagra egyszerre \emph{ugyanazt} a fizikai EOS-t alkalmazva a sz\'am\'itott tartom\'anyon ($c_{14} \in [0, 1{,}2\times 10^{-5}]$, $1 \le s_1^2 \le 100$, $1 \le s_0^2 \le 100$, azonos priorokkal \'es egyenletes EOS-s\'ulyokkal; a $\Delta\chi^2 = 3{,}841 / 5{,}991 / 7{,}815$ \'ert\'ekek a $c_{14}=0$ perem miatt explicit \emph{nomin\'alis} k\"usz\"ob\"ok; 2.\ t\'abl\'azat, 4.\ \'abra):
+
+\begin{enumerate}
+\item[(a)] \textbf{Aszimmetrikus NS--WD bin\'arisok hat\'asa:} Az $\alpha_2=0$ szeleten ($1 \le s_1^2 \le 100$) \texttt{J1738}, \texttt{J1012} \'es \texttt{J0348} hozz\'aad\'asa a \texttt{J0337+J0737} alap\'ert\'ekhez $2{,}512\times 10^{-6}$-r\'ol $1{,}813\times 10^{-6}$-ra szigor\'itja a nomin\'alis 1D 95\% CL $c_{14}$ korl\'atot $s_1^2=1$-n\'el ($-27{,}8\%$), \'es $3{,}580\times 10^{-6}$-r\'ol $3{,}169\times 10^{-6}$-ra $1 \le s_1^2 \le 100$-ra profilozva ($-11{,}5\%$).
+\item[(b)] \textbf{\'Altal\'anos $\alpha_2$ folyos\'o \'es Naprendszer-PPN hat\'asa:} Az $\alpha_2$ felold\'asa ($1 \le s_0^2 \le 100$) az 5 pulz\'arra \"onmag\'aban val\'os dip\'olus-lekapcsol\'asi folyos\'ot nyit ($\sim 1000\times$ fluxuscs\"okken\'es, a profilozott korl\'at $3{,}169$-r\H{o}l $3{,}959\times 10^{-6}$-ra lazul, $+24{,}9\%$). \emph{A vizsg\'alt tartom\'anyban ($1 \le s_0^2, s_1^2 \le 100$) a gyenget\'erbeli Naprendszer-PPN l\'enyeg\'eben megsz\"unteti az $\alpha_2$ felold\'as\'ab\'ol ered\H{o} profilhat\'ar-lazul\'ast ($3{,}959 \to 3{,}198\times 10^{-6}$)}, $\ln B_{10} = -1{,}544$ (log-egyenletes) / $-4{,}267$ (line\'aris) Bayes-faktorral. Ez a profilhat\'ar-szigorod\'as \"onmag\'aban nem bizony\'itja, hogy minden megengedett kiolt\'od\'asi tartom\'any elt\H{u}nt (ehhez a k\"oz\"os megengedett t\'err\'esz geometri\'aj\'anak \'es numerikus konvergenci\'aj\'anak tov\'abbi vizsg\'alata sz\"uks\'eges), \'es szigor\'uan a gyenget\'erbeli Naprendszer-PPN $(\alpha_1, \alpha_2)$ csatorn\'ab\'ol ered, \emph{nem} az izol\'alt MSP er\H{o}s-ter\H{u} $\hat{\alpha}_2$ \'es a gyenget\'erbeli $\alpha_2$ azonos\'it\'as\'ab\'ol.
+\end{enumerate}
+
+A 180 pontos 3D h\'arom\'allapot\'u r\'acs (\texttt{results/step3\_classification\_grid\_3d.csv}): 39 \texttt{ALLOWED} (a kiv\'alasztott csatorn\'ak alapj\'an, nomin\'alis $\Delta\chi^2 \le 3{,}841$), 65 \texttt{EXCLUDED}, 76 \texttt{UNEVALUATED}. Az alternat\'iv EOS-s\'ulyok $<0{,}9\%$-kal m\'odos\'itj\'ak a korl\'atokat. A j\"ov\H{o}beli teleszk\'opos detekt\'alhat\'os\'agi \'ig\'eretek (FAST/MeerKAT/SKA) \'es az izol\'alt MSP $\hat{\alpha}_2$ er\H{o}s-ter\H{u} $O(v^2)$ rot\'aci\'os modellje kifejezetten \textbf{nyitva} maradtak.
+
+\begin{table}[h]
+\centering
+\caption{K\"oz\"os EOS 3D egy\"uttes likelihood eredm\'enyek (egyenletes EOS-s\'ulyok, azonos priorok $1 \le s_1^2, s_0^2 \le 100$-on, nomin\'alis $\Delta\chi^2$: 1D $3{,}841$, 2D $5{,}991$, 3D $7{,}815$; $c_{14}$ egys\'ege: $10^{-6}$).}
+\label{tab:step3hu}
+\footnotesize
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Empirikus r\'eszhalmaz & $\chi^2_{\rm GR}$ & $\ln B_{10}$ (log/lin) & $\alpha_2=0$ ($s_1^2=1$) & $\alpha_2=0$ (prof.) & $\alpha_2$ szab.\ (1D) & $\alpha_2$ szab.\ (2D) & $\alpha_2$ szab.\ (3D) \\
+\midrule
+(i) J0337 + J0737           & 0,641 & $-0{,}564 / -1{,}711$ & 2,512 & 3,580 & 3,961 & 5,218 & 6,127 \\
+(ii) 5-pulz\'aros h\'al\'ozat & 3,992 & $-0{,}592 / -1{,}719$ & 1,813 & 3,169 & 3,959 & 5,217 & 6,126 \\
+(iii) 5 pulz\'ar + Napr.\ PPN & 4,143 & $-1{,}544 / -4{,}267$ & 1,824 & 3,198 & 3,198 & 4,328 & 5,154 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{../figures/fig4_step3_joint_likelihood_3d.pdf}
+\caption{3.\ l\'ep\'es: k\"oz\"os EOS nomin\'alis 1D 95\% CL ($\Delta\chi^2 = 3{,}841$) $c_{14}$ korl\'atok $1 \le s_1^2 \le 100$-on (bal) \'es az $\alpha_2 \neq 0$ dip\'olus-lekapcsol\'asi folyos\'o hat\'asa $1 \le s_0^2 \le 100$-on (jobb).}
+\label{fig:fig4hu}
+\end{figure}
+
+\FloatBarrier
+\begin{tcolorbox}[colback=gray!8,colframe=black!75,boxrule=0.8pt,arc=2pt,left=6pt,right=6pt,top=5pt,bottom=5pt]
+\centering\footnotesize \licenselineHU
+\end{tcolorbox}
+\end{document}
