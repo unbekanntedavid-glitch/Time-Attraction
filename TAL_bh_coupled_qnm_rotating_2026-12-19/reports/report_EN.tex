@@ -1,0 +1,142 @@
+\documentclass[10.5pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.9cm,bottom=2.3cm,top=2.0cm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,xcolor,hyperref,fancyhdr,tcolorbox}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+
+\definecolor{navy}{RGB}{24,62,102}
+\definecolor{slate}{RGB}{65,80,95}
+\definecolor{boxbg}{RGB}{243,246,250}
+
+\hypersetup{colorlinks=true,linkcolor=navy,urlcolor=navy,citecolor=navy}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\scriptsize\color{slate}TAL--Einstein--Aether Slowly-Rotating BHs \& Coupled $2\times 2$ Axial QNMs}
+\fancyhead[R]{\scriptsize\color{slate}Page \thepage}
+\fancyfoot[C]{\scriptsize\color{navy}\copyright{} 2026 David Szabolcsi (ORCID: 0009-0005-6300-074X) $\cdot$ License: CC BY-NC 4.0 International --- Commercial use only with the author's permission.}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+\begin{document}
+\thispagestyle{fancy}
+
+\begin{center}
+{\LARGE\bfseries\color{navy} Slowly-Rotating Black Holes and Coupled $2\times 2$ Metric--Aether Axial Quasinormal Modes in the Time Attraction Law (TAL--Einstein--Aether)}\\[0.45em]
+{\large\bfseries David Szabolcsi}\\[0.2em]
+{\small ORCID: \href{https://orcid.org/0009-0005-6300-074X}{0009-0005-6300-074X} \quad$\cdot$\quad Date: 2026-12-19 \quad$\cdot$\quad Concept DOI: \href{https://doi.org/10.5281/zenodo.23680546}{10.5281/zenodo.23680546}}\\[0.5em]
+\end{center}
+
+\begin{tcolorbox}[colback=boxbg,colframe=navy,boxrule=0.8pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt]
+\centering\small\bfseries\color{navy}
+\copyright{} 2026 David Szabolcsi (ORCID: 0009-0005-6300-074X) $\cdot$ License: CC BY-NC 4.0 International --- Commercial use only with the author's permission.
+\end{tcolorbox}
+
+\begin{abstract}
+We extend the vacuum TAL--Einstein--Aether black-hole study (\href{https://doi.org/10.5281/zenodo.25430898}{10.5281/zenodo.25430898}) on the luminal $\alpha_2 = 0$ slice ($c_{13} = 0$, $c_2 = c_{14}/(1 - 2 c_{14})$, $s_0^2 = c_T^2 = 1$, $s_1^2 = c_1/c_{14} \ge 1$) by solving both (i) slowly-rotating $O(\chi)$ black holes and (ii) the exact coupled $2\times 2$ metric--aether axial (odd-parity) quasinormal mode (QNM) system for $\ell = 2, 3$ across $c_{14} \in [0, 0.45]$ and $s_1^2 \in \{1.0, 1.5, 2.0, 4.0\}$. All reduced equations are derived from the 4D covariant action via SymPy (12/12 symbolic gates passed). For slow rotation, two independent BVP solvers (\texttt{DOP853} shooting vs \texttt{Lobatto IIIA} collocation) agree to $< 6.7 \times 10^{-8}$ and recover exact Kerr GR limits to $< 6.0 \times 10^{-10}$; at $c_{14}=0.45, s_1^2=1.0$, horizon frame-dragging drops by $-8.70\%$, the $O(\chi)$ prograde ISCO susceptibility shifts by $-4.61\%$, the Novikov--Thorne radiative efficiency susceptibility shifts by $-3.89\%$, and the equatorial EHT shadow centroid shift drops by $-4.67\%$. For coupled $2\times 2$ axial QNMs, two independent numerical methods---compactified hyperboloidal + horizon-penetrating aether-time PML Chebyshev spectral solvers (Leaver GR error $< 5 \times 10^{-10}$) and 1+1D RK4 time-domain evolution with Matrix-Pencil extraction (Leaver GR error $< 5 \times 10^{-4}$)---uncover strong metric--aether level repulsion at $s_1^2 = 1.0$: at $c_{14}=0.45, \ell=2$, the gravitational-led real frequency drops by $\Delta\omega_R / \omega_R = -3.686\%$ (25$\times$ larger in magnitude than the $+0.15\%$ decoupled-aether shift) while the damping time increases by $\Delta\tau_{220} / \tau_{220} = +4.337\%$ and the spin-1 aether-led mode is repelled upward to $\omega M = 0.4778 - 0.0925 i$. As $s_1^2$ increases ($1.0 \to 4.0$), the aether mode detunes upward ($\omega_R^{\mathrm{aeth}} \propto s_1$), suppressing $|\Delta\omega_R|$ from $3.69\%$ down to $0.29\%$ while preserving the $+3.4\%$ to $+4.3\%$ damping-time enhancement. Thus, $\Delta\omega_R$ and $\Delta\tau_{220}$ jointly break the $(c_{14}, c_1)$ degeneracy in next-generation ringdown observations.
+\end{abstract}
+
+\section{Covariant Action, Luminal Slice, and Symbolic Verification (12/12 SymPy)}
+On the luminal $\alpha_2 = 0$ slice of Einstein--Aether gravity ($c_{13} = c_1 + c_3 = 0$, $c_2 = c_{14}/(1 - 2 c_{14})$), the tensor and spin-0 propagation speeds are identically luminal ($c_T^2 = s_0^2 \equiv 1$), leaving two dimensionless parameters: $c_{14} = c_1 + c_4 \in [0, 1/2)$ and the spin-1 squared speed $s_1^2 = c_1/c_{14} \ge 1$ (no-Cherenkov, no-ghost domain). Using \texttt{code/derive\_bh\_rotating\_coupled\_axial.py}, we derive from the exact 4D Einstein--Aether action:
+\begin{enumerate}\itemsep=1pt
+  \item The exact spin-1 horizon condition $e(r_{s1}) a(r_{s1})^2 = -(s_1 - 1)/(s_1 + 1)$, which interpolates smoothly between the metric horizon $r_{\mathrm{MH}}$ ($s_1 = 1$) and the universal horizon $r_{\mathrm{UH}}$ ($s_1 \to \infty$).
+  \item The exact $O(\chi)$ slow-rotation first integral for frame-dragging, $\Omega'(r) = -6 J f(r)/r^4 + 2 c_{14} u_v'(r) \Lambda(r)$, and the exact second-order ODE for the aether twist $\Lambda(r)$ whose regular singular point lies at $r = r_{s1}$ with asymptotic decay $\Lambda(r) \sim \Lambda_3 / r^3 + (3 M c_{14} / 2 c_1) J / r^4$.
+  \item The exact $6\times 6$ symmetric quadratic master Hessian $H(r)$ for coupled $2\times 2$ axial perturbations $\Phi(t,r) = (Q, A_\phi)^T$ at $\ell = 2, 3$ after Cunningham--Price--Moncrief (CPM) algebraic elimination of the non-dynamical metric perturbations $(H_0, H_1)$, verified to recover the exact Schwarzschild Regge--Wheeler potential, the exact spin-1 flat-space speed $s_1^2$, and the asymptotic eikonal speeds $\{1, c_1/c_{14}\}$ (12/12 SymPy checks passed).
+\end{enumerate}
+
+\section{Slowly-Rotating $O(\chi)$ TAL--Einstein--Aether Black Holes}
+We solve the coupled $(\Lambda(r), \Omega(r))$ BVP across $c_{14} \in [0, 0.45]$ and $s_1^2 \in \{1.0, 1.5, 2.0, 4.0\}$ (40 models) using both \texttt{DOP853} linear superposition shooting and \texttt{Lobatto IIIA} collocation (\texttt{code/solve\_slow\_rotation\_bh.py}). The two solvers agree to $\max|\Delta\Lambda/\Lambda| = 6.66 \times 10^{-8}$ and $\max|\Delta\Omega/\Omega| = 1.32 \times 10^{-8}$. At $c_{14} = 0$, the Kerr GR gate passes with $|\Omega_{\mathrm{MH}}/\Omega_{\mathrm{Kerr}} - 1| = 1.08 \times 10^{-12}$, $|\Delta(dr_{\mathrm{ISCO}}/d\chi)| = 5.97 \times 10^{-10}$, $|\Delta(d\eta_{\mathrm{NT}}/d\chi)| = 5.56 \times 10^{-11}$, and $|\Delta(dD_{\mathrm{sh}}/d\chi)| = 3.36 \times 10^{-12}$.
+
+\begin{table}[h!]
+\centering\small
+\caption{Selected slowly-rotating $O(\chi)$ TAL--EA black-hole observables vs Kerr GR ($M = 1$).}
+\begin{tabular}{ccccccc}
+\toprule
+$c_{14}$ & $s_1^2$ & $r_{s1}/r_{\mathrm{MH}}$ & $\Omega_{\mathrm{MH}}/\Omega_{\mathrm{Kerr}}$ & $\Delta(dr_{\mathrm{ISCO}}/d\chi)$ (\%) & $\Delta(d\eta_{\mathrm{NT}}/d\chi)$ (\%) & $\Delta(dD_{\mathrm{sh}}/d\chi)$ (\%) \\
+\midrule
+0.00 & 1.0 & 1.0000 & 1.00000 & $+0.000$ & $+0.000$ & $+0.000$ \\
+0.15 & 1.0 & 1.0000 & 0.96885 & $-1.657$ & $-1.387$ & $-1.687$ \\
+0.15 & 2.0 & 0.9337 & 0.98908 & $-0.619$ & $-0.570$ & $-0.567$ \\
+0.15 & 4.0 & 0.8832 & 1.00012 & $-0.026$ & $-0.100$ & $+0.065$ \\
+0.30 & 1.0 & 1.0000 & 0.93992 & $-3.191$ & $-2.681$ & $-3.238$ \\
+0.30 & 2.0 & 0.9347 & 0.97920 & $-1.196$ & $-1.113$ & $-1.078$ \\
+0.30 & 4.0 & 0.8849 & 1.00103 & $-0.038$ & $-0.196$ & $+0.161$ \\
+0.45 & 1.0 & 1.0000 & 0.91305 & $-4.612$ & $-3.894$ & $-4.666$ \\
+0.45 & 2.0 & 0.9357 & 0.97037 & $-1.733$ & $-1.632$ & $-1.537$ \\
+0.45 & 4.0 & 0.8865 & 1.00281 & $-0.036$ & $-0.290$ & $+0.287$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.96\textwidth]{../figures/fig1_slow_rotation_observables.png}
+\caption{Slowly-rotating $O(\chi)$ observables across $(c_{14}, s_1^2)$: radial frame-dragging profile, metric-horizon frame-dragging shift, $O(\chi)$ ISCO and Novikov--Thorne efficiency susceptibilities, and equatorial EHT shadow centroid shift.}
+\end{figure}
+
+\section{Exact Coupled $2\times 2$ Metric--Aether Axial QNMs}
+In Killing time $t$, the superluminal spin-1 mode ($s_1 > 1$) develops a spin-1 ergosurface outside $r_{\mathrm{MH}}$ where $K_{tt}$ loses positivity. Transforming to the exact background aether time $dT = dt + (f/e)\frac{1-a^2 e}{1+a^2 e}\,dr$ removes all $1/e$ singularities at $r_{\mathrm{MH}}$, makes $K_{TT}$ strictly positive definite everywhere on $[r_{s1}, \infty)$ for all $s_1 \ge 1$, and renders all four characteristic speeds non-positive at $r = r_{s1}$ (purely ingoing, no inner boundary condition required).
+
+We solve the coupled $2\times 2$ system (\texttt{code/solve\_coupled\_axial\_qnm.py}) with two independent numerical methods:
+\begin{itemize}\itemsep=1pt
+  \item \textbf{Method 1 (Frequency Domain):} Exact zero-PML compactified hyperboloidal Chebyshev spectral solver on $\sigma = r_{\mathrm{MH}}/r \in [0, 1]$ for $s_1^2 = 1.0$ (recovering Leaver's exact Schwarzschild QNMs to $2.8 \times 10^{-11}$ for $\ell=2$ and $4.9 \times 10^{-11}$ for $\ell=3$), and horizon-penetrating aether-time PML Chebyshev spectral solver on $[r_{s1}, R_{\max}]$ for all $s_1^2 \in \{1.0, 1.5, 2.0, 4.0\}$ (matching the zero-PML hyperboloidal solver to $\le 0.074\%$ in $\omega_R$ and $\le 0.205\%$ in $\omega_I$ at $s_1^2 = 1.0$).
+  \item \textbf{Method 2 (Time Domain):} 1+1D RK4 PDE evolution + Matrix-Pencil extraction (energy-conserving staggered-flux tortoise solver at $s_1^2 = 1.0$, Leaver error $\le 0.047\%$; 4th-order FD + 6th-order Kreiss--Oliger Hamiltonian solver in aether time $T$ for $s_1^2 > 1.0$). At $s_1^2 = 1.0$, Method 1 and Method 2 agree to $\le 0.351\%$ ($\omega_R$) and $\le 0.722\%$ ($\omega_I$); at $c_{14}=0.45, \ell=2, s_1^2=1.0$, the discrepancy is $0.240\%$ ($\omega_R$) and $0.026\%$ ($\omega_I$), and aether-channel initial data independently recovers the repelled aether-led mode.
+\end{itemize}
+
+\begin{table}[h!]
+\centering\small
+\caption{Coupled $2\times 2$ axial QNMs vs decoupled-aether benchmarks at $c_{14} = 0.45$ ($\ell = 2, 3$).}
+\begin{tabular}{ccccccc}
+\toprule
+$\ell$ & Model / $s_1^2$ & $\omega_R^{\mathrm{grav}} M$ & $\omega_I^{\mathrm{grav}} M$ & $\Delta\omega_R$ (\%) & $\Delta\tau$ (\%) & $\omega^{\mathrm{aeth}} M$ \\
+\midrule
+2 & Schwarzschild GR (Leaver) & 0.373672 & $-0.088962$ & $0.000$ & $0.000$ & --- \\
+2 & Decoupled frozen-aether $(0,0)$ & 0.374220 & $-0.085540$ & $+0.147$ & $+4.001$ & --- \\
+2 & Coupled $2\times 2$, $s_1^2 = 1.0$ & \textbf{0.359897} & $-0.085264$ & $\mathbf{-3.686}$ & $\mathbf{+4.337}$ & $0.47784 - 0.09255 i$ \\
+2 & Coupled $2\times 2$, $s_1^2 = 1.5$ & 0.367748 & $-0.086023$ & $-1.585$ & $+3.417$ & $0.57771 - 0.10817 i$ \\
+2 & Coupled $2\times 2$, $s_1^2 = 2.0$ & 0.370111 & $-0.085972$ & $-0.953$ & $+3.479$ & $0.66643 - 0.12170 i$ \\
+2 & Coupled $2\times 2$, $s_1^2 = 4.0$ & 0.372597 & $-0.085812$ & $-0.288$ & $+3.671$ & $0.94559 - 0.16356 i$ \\
+\midrule
+3 & Schwarzschild GR (Leaver) & 0.599443 & $-0.092703$ & $0.000$ & $0.000$ & --- \\
+3 & Coupled $2\times 2$, $s_1^2 = 1.0$ & \textbf{0.579088} & $-0.088738$ & $\mathbf{-3.396}$ & $\mathbf{+4.468}$ & $0.68225 - 0.09333 i$ \\
+3 & Coupled $2\times 2$, $s_1^2 = 2.0$ & 0.596104 & $-0.089742$ & $-0.557$ & $+3.300$ & $0.95128 - 0.12365 i$ \\
+3 & Coupled $2\times 2$, $s_1^2 = 4.0$ & 0.598647 & $-0.089677$ & $-0.133$ & $+3.375$ & $1.33898 - 0.16107 i$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.98\textwidth]{../figures/fig2_coupled_axial_waveforms.png}
+\caption{Coupled 1+1D time-domain ringdown waveforms (showing simultaneous gravitational and induced aether-channel ringdown) and mode-detuning spectrum across $(c_{14}, s_1^2)$.}
+\end{figure}
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.96\textwidth]{../figures/fig3_coupled_vs_decoupled_qnm.png}
+\caption{Coupled $2\times 2$ vs decoupled-aether $\Delta\omega_R/\omega_R$ and $\Delta\tau/\tau$ shifts for $\ell = 2, 3$, together with independent Method 1 (spectral) vs Method 2 (1+1D TD Matrix-Pencil) cross-check residuals.}
+\end{figure}
+
+\section{Multi-Regime $(c_{14}, c_1)$ Hierarchy and Scope Caveats}
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.96\textwidth]{../figures/fig4_multiregime_c14_c1_hierarchy.png}
+\caption{Multi-regime $(c_{14}, c_1)$ observability plane and constraint hierarchy comparing EHT, LVK, ET/CE ringdown, LISA ringdown, GW170817, ET-D/CE BNS, and Double Pulsar PSR J0737-3039A/B.}
+\end{figure}
+
+\textbf{Observational synthesis and honest scope caveats:}
+\begin{itemize}\itemsep=1pt
+  \item Because metric--aether level repulsion amplifies $|\Delta\omega_R|$ by $25\times$ at $s_1^2 = 1.0$ ($-3.69\%$ vs $+0.15\%$), next-generation ET/CE ($1\%$ ringdown precision) and LISA ($0.1\%$ precision) ringdown measurements reach $c_{14} \lesssim 0.10$ and $c_{14} \lesssim 0.010$ using \emph{both} $\omega_R$ and $\tau_{220}$, while their ratio $\Delta\omega_R / \Delta\tau_{220}$ directly constrains $s_1^2 = c_1/c_{14}$. Binary pulsars (\texttt{PSR J0737-3039A/B}, $c_{14} < 5.14 \times 10^{-6}$) and ET-D/CE BNS inspirals ($c_{14} < 1.30 \times 10^{-5}$) remain the tightest bounds on $c_{14}$ under universal matter--aether coupling.
+  \item \textbf{Scope caveats:} (1) The QNM sector solved here is the exact axial (odd-parity) $2\times 2$ metric--aether sector on a static background; the polar (even-parity) $3\times 3$ sector (metric + spin-0 + spin-1 aether) and $O(\chi)$ rotational QNM splitting remain open follow-up work. (2) Slow-rotation observables are exact to $O(\chi)$; $O(\chi^2)$ quadrupole deformations are not included. (3) In the 1+1D aether-time TD cross-check at $s_1^2 = 1.5$, two-mode beating slightly increases the Matrix-Pencil residual ($1.48\%$ in $\omega_R$, $4.76\%$ in $\omega_I$) relative to the $s_1^2 = 1.0, 2.0, 4.0$ points ($\le 0.35\%$ in $\omega_R$).
+\end{itemize}
+
+\vfill
+\begin{tcolorbox}[colback=boxbg,colframe=navy,boxrule=0.8pt,arc=2pt,left=6pt,right=6pt,top=5pt,bottom=5pt]
+\small\textbf{Reproducibility \& Licensing:} All results in this document are generated deterministically by \texttt{code/derive\_bh\_rotating\_coupled\_axial.py}, \texttt{code/solve\_slow\_rotation\_bh.py}, \texttt{code/solve\_coupled\_axial\_qnm.py}, and \texttt{code/make\_figures.py}, and verified from clean archive extraction via \texttt{sha256sum -c SHA256SUMS.txt} and \texttt{python3 code/verify\_package.py}.\\[0.3em]
+\textbf{\color{navy}\copyright{} 2026 David Szabolcsi (ORCID: 0009-0005-6300-074X) $\cdot$ License: CC BY-NC 4.0 International --- Commercial use only with the author's permission.}
+\end{tcolorbox}
+
+\end{document}
