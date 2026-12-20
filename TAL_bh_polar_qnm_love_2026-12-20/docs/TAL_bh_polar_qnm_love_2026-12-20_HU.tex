@@ -1,0 +1,156 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[magyar]{babel}
+\usepackage{lmodern}
+\usepackage[margin=1.9cm,bottom=2.3cm,footskip=1.1cm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,xcolor,fancyhdr,hyperref}
+\usepackage[most]{tcolorbox}
+
+\definecolor{talblue}{HTML}{1B4F72}
+\definecolor{talbg}{HTML}{F4F8FB}
+
+\hypersetup{colorlinks=true,linkcolor=talblue,urlcolor=talblue,citecolor=talblue}
+
+\newcommand{\licline}{\copyright\ 2026 Szabolcsi Dávid (ORCID: 0009-0005-6300-074X) \textperiodcentered\ Licenc: CC BY-NC 4.0 International --- Kereskedelmi hasznosítás kizárólag a szerző engedélyével.}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textcolor{gray}{TAL--Einstein--éter BH poláris QNM-ek, izospektralitás-sértés és statikus Love-számok}}
+\fancyhead[R]{\small\textcolor{gray}{2026-12-20}}
+\fancyfoot[C]{\scriptsize\textcolor{gray}{\licline}\quad\textbf{\thepage}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+\fancypagestyle{plain}{
+  \fancyhf{}
+  \fancyfoot[C]{\scriptsize\textcolor{gray}{\licline}\quad\textbf{\thepage}}
+  \renewcommand{\headrulewidth}{0pt}
+  \renewcommand{\footrulewidth}{0.4pt}
+}
+
+\begin{document}
+\thispagestyle{plain}
+
+\begin{center}
+  {\LARGE\bfseries\color{talblue} TAL--Einstein--éter vákuum fekete lyukak csatolt páros paritású (poláris) kvázinormális módusai, izospektralitás-sértése és statikus árapály Love-számai}\\[0.55em]
+  {\large\bfseries Szabolcsi Dávid}\\[0.2em]
+  {\small ORCID: \href{https://orcid.org/0009-0005-6300-074X}{0009-0005-6300-074X} \quad|\quad Dátum: 2026-12-20 \quad|\quad Concept DOI: \href{https://doi.org/10.5281/zenodo.23680546}{10.5281/zenodo.23680546}}\\[0.2em]
+  {\small Kapcsolódó kiadások: \href{https://doi.org/10.5281/zenodo.25430898}{10.5281/zenodo.25430898} (statikus BH árnyék és lecsatolt QNM) \quad\&\quad \href{https://doi.org/10.5281/zenodo.25443307}{10.5281/zenodo.25443307} (lassú forgás és csatolt axiális QNM)}
+\end{center}
+
+\begin{tcolorbox}[colback=talbg,colframe=talblue,boxrule=0.7pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt]
+\centering\footnotesize\bfseries \licline
+\end{tcolorbox}
+
+\begin{abstract}
+Ebben a tanulmányban első elvekből szimbolikusan levezetjük, majd kettős független numerikus módszerekkel kiszámítjuk a Time Attraction Law (TAL)--Einstein--éter elmélet luminális $\alpha_2 = 0$ szeletén ($c_{13} = 0$, $c_2 = c_{14}/(1-2c_{14})$, $s_0^2 = c_T^2 = 1$, $s_1^2 = c_1/c_{14} \ge 1$) (i) a vákuum fekete lyukak statikus ($\omega \to 0$) axiális és poláris árapály Love-számait ($k_\ell^{\mathrm{axial}}$, $k_\ell^{\mathrm{polar}}$, $\ell = 2, 3$), valamint (ii) a csatolt páros paritású (poláris) metrika--éter kvázinormális módusokat (QNM) és az egzakt poláris--axiális izospektralitás-sértést. Mind a 12 szimbolikus SymPy kapu zöld, beleértve a Schwarzschild Zerilli-egyenlet és a Chandrasekhar szuperpotenciál-azonosság egzakt visszanyerését, a GR statikus Love-számok egzakt eltűnését, valamint az eikonális főszimbólum $(s_t^2 - 1)^2(s_t^2 - s_1^2)$ faktorizációját, amely igazolja a poláris spin-1 éter-módus belépését a $\delta u_\theta$ komponensen keresztül. Numerikusan a GR statikus Love-kapuk $|k_2^{\mathrm{axial,GR}}| = 9{,}82\times 10^{-10}$ és $|k_2^{\mathrm{polar,GR}}| = 1{,}19\times 10^{-10}$ ($h_0(r_{\mathrm{MH}}) = 1{,}09\times 10^{-28}$) pontossággal zöldek, míg a TAL--EA fekete lyukak nem-zérus poláris árapály-deformálhatóságot mutatnak: $k_2^{\mathrm{polar}} \approx -0{,}135\,c_{14}$ ($s_1^2 = 1{,}0$-nál: $-0{,}0270$ $c_{14}=0{,}20$-nál, $-0{,}0496$ $c_{14}=0{,}45$-nél; $s_1^2=4{,}0$-nál akár $-0{,}234$), ami nagyjából két nagyságrenddel nagyobb, mint $|k_2^{\mathrm{axial}}| \sim 10^{-4}\text{--}3{,}5\times 10^{-3}$. A ringdown spektrumban a GR Leaver- és Chandrasekhar-izospektralitási kapuk $< 7{,}9\times 10^{-11}$ hibával zöldek, $c_{14} > 0$-ra azonban a poláris és axiális spektrum erősen felhasad: $s_1^2 = 1{,}0$-nál ($\ell=2$) a poláris $\omega_R$ felfelé tolódik ($+1{,}38\%\text{--}+6{,}57\%$ $c_{14}=0{,}05\text{--}0{,}30$-ra) az axiális lefelé irányuló eltolódásával szemben, így $\delta\omega_R^{\mathrm{iso}} = +1{,}87\%\text{--}+9{,}18\%$ (és $+7{,}39\%$ $c_{14}=0{,}45, \ell=3$-nál). $s_1^2 \ge 1{,}5$-nél a poláris eltolódás előjelet vált ($\delta\omega_R^{\mathrm{iso}} = -0{,}33\%\text{--}-3{,}08\%$ $\ell=2$-nél; $-0{,}43\%\text{--}-6{,}54\%$ $\ell=3$-nál).
+\end{abstract}
+
+\section{Szimbolikus megfogalmazás a luminális $\alpha_2 = 0$ szeleten}
+Horizonton átmenő Eddington--Finkelstein koordinátákban ($ds^2 = -e(r)\,dv^2 + 2f(r)\,dv\,dr + r^2 d\Omega^2$, $u_{0,v} = -(ea^2+1)/(2a)$, $u_{0,r} = fa$) a metrikát Regge--Wheeler páros paritású mértékben $(H_0, H_1, H_2, K)$, az egység-időszerű étert pedig $(\delta u_v, A_r, A_\theta)$ perturbáljuk, $\delta u_v$-t algebrailag eliminálva a $g_{\mu\nu}u^\mu u^\nu = -1$ kényszerből. A kovariáns Einstein--éter téregyenleteket $\theta = \pi/2$ körül 4-jet Taylor-algebrában fejtve (trigonometrikus függvények nélkül, tetszőleges szimbolikus $L = \ell(\ell+1)$ és $\lambda_t = -i\omega$ mellett), a \texttt{code/derive\_bh\_polar\_love.py} szkript 12/12 SymPy kaput igazol:
+\begin{enumerate}
+  \item \textbf{Egzakt szög-kényszer ($c_{13} = 0$):} $E_{\theta\theta} - \csc^2\theta E_{\phi\phi} = 0 \iff H_1 = -\frac{e}{2f} H_2$ azonosságként minden $(c_{14}, c_1, \ell, \omega)$-ra, így $H_1$ zérus $1/e$ horizont-szingularitással kiesik, és az 5-mezős $q = (H_0, H_2, K, A_r, A_\theta)^T$ rendszer marad.
+  \item \textbf{Eikonális főszimbólum:} Az $(\text{Evv}, \text{Evth}, \text{Erth}, A_r, A_\theta)$ rendszer harmadik háttér-deriváltaktól mentes, főszimbóluma pedig $(s_t^2 - 1)^2(s_t^2 - s_1^2)$ alakra bomlik parazita gyökök nélkül --- bizonyítva a spin-2 ($s_2 = 1$), spin-0 ($s_0 = 1$) és poláris spin-1 ($s_1 = \sqrt{c_1/c_{14}}$, $\delta u_\theta$-n keresztül) módusok terjedését.
+  \item \textbf{Egzakt GR Zerilli, Chandrasekhar és statikus Love-kapuk:} $c_{14} = 0$-nál a rendszer egzaktul visszatér a Zerilli-egyenlethez tetszőleges $(\ell, \omega)$-ra; a Chandrasekhar szuperpotenciál kielégíti a $V_{\mathrm{RW}} = W^2 - dW/dr_* + \beta$ és $V_Z = W^2 + dW/dr_* + \beta$ azonosságokat; a horizonton reguláris statikus GR megoldások pedig tiszta polinomok ($H_0 = (r-2M)^2$, $Q = r^2$ $\ell=2$-re), azaz $k_\ell^{\mathrm{axial,GR}} \equiv k_\ell^{\mathrm{polar,GR}} \equiv 0$.
+  \item \textbf{Aszimptotikus statikus multipólus-szerkezet:} $c_{14} > 0$-ra a statikus poláris rendszer 6 aszimptotikus módussal rendelkezik ($s \in \{\ell+1, \ell, \ell-1\}$ növekvő és $\{-\ell, -\ell-1, -\ell-2\}$ csökkenő). A tiszta gravitációs árapály-peremfeltétel ($u = 1/r \to 0$) $h_0(0)=1$, $h_2(0)=2$ (kiiktatja az $r^{\ell+1}$ éter-módust), $k(0)=1$, $a_r(0)=-1/2$ és $a_\theta'(0)=0$ (kiiktatja az $r^{\ell-1}$ éter-gradiens módust).
+\end{enumerate}
+
+\section{Statikus ($\omega \to 0$) fekete-lyuk árapály Love-számok}
+$M = 1$ ADM tömegegységben és a szabványos Binnington--Poisson konvencióban ($k_\ell = c_{2\ell+1} / [2(2M)^{2\ell+1}]$) a \texttt{code/solve\_bh\_tidal\_love.py} a statikus axiális egyenletet kettős Hamilton-féle lövőmódszerrel (\texttt{DOP853} vs \texttt{Radau}, $s_1^2 > 1$-nél két-szakaszos $r_{s1} < r_{\mathrm{MH}}$ illesztéssel), az 5-mezős statikus poláris peremérték-feladatot pedig kettős felbontású Csebisev--Lobatto kollokációval ($N=44$ vs $N=56$, $u = 1/r \in [0, 1/r_{\mathrm{in}}]$) oldja meg.
+
+\begin{table}[ht]
+\centering
+\caption{Kiemelt kvadrupól ($\ell = 2$) statikus BH árapály Love-számok ($k_2^{\mathrm{polar}}$, horizont-deformáció $h_0(r_{\mathrm{in}})$, axiális $k_2^{\mathrm{axial}}$) $(c_{14}, s_1^2)$ függvényében.}
+\label{tab:love_hu}
+\small
+\begin{tabular}{cccccc}
+\toprule
+$c_{14}$ & $s_1^2$ & $k_2^{\mathrm{polar}}$ ($N=56$) & $h_0(r_{\mathrm{in}})$ & $|\Delta h_0|$ ($N=44$ vs $56$) & $k_2^{\mathrm{axial}}$ (\texttt{DOP853}) \\
+\midrule
+0,00 & 1,0 & $-1{,}19\times 10^{-10}$ & $+1{,}09\times 10^{-28}$ & $1{,}09\times 10^{-28}$ & $-9{,}82\times 10^{-10}$ \\
+0,05 & 1,0 & $-6{,}705\times 10^{-3}$ & $+0{,}001557$ & $1{,}88\times 10^{-7}$ & $+5{,}59\times 10^{-4}$ \\
+0,10 & 1,0 & $-1{,}347\times 10^{-2}$ & $+0{,}003028$ & $4{,}81\times 10^{-6}$ & $+4{,}29\times 10^{-4}$ \\
+0,20 & 1,0 & $-2{,}704\times 10^{-2}$ & $+0{,}005693$ & $4{,}34\times 10^{-5}$ & $+2{,}14\times 10^{-4}$ \\
+0,30 & 1,0 & $-4{,}023\times 10^{-2}$ & $+0{,}007905$ & $1{,}76\times 10^{-4}$ & $-9{,}48\times 10^{-5}$ \\
+0,45 & 1,0 & $-4{,}958\times 10^{-2}$ & $+0{,}007670$ & $2{,}42\times 10^{-3}$ & $-3{,}48\times 10^{-3}$ \\
+0,20 & 2,0 & $-3{,}178\times 10^{-2}$ & $+0{,}012158$ & $5{,}29\times 10^{-5}$ & $-3{,}68\times 10^{-5}$ \\
+0,45 & 2,0 & $-1{,}365\times 10^{-1}$ & $+0{,}017368$ & $5{,}96\times 10^{-4}$ & $-1{,}76\times 10^{-3}$ \\
+0,45 & 4,0 & $-2{,}341\times 10^{-1}$ & $+0{,}029084$ & $2{,}29\times 10^{-3}$ & $+4{,}73\times 10^{-4}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.94\textwidth]{../figures/fig1_bh_love_numbers.png}
+\caption{Statikus ($\omega \to 0$) TAL--EA fekete-lyuk árapály Love-számok: (a) kvadrupól poláris $k_2^{\mathrm{polar}}(c_{14}, s_1^2)$, (b) poláris horizont-deformáció $h_0(r_{\mathrm{in}})$ (GR-ben azonosságként 0), (c) axiális $k_2^{\mathrm{axial}}(c_{14}, s_1^2)$, (d) kettős megoldó reziduálisok és GR zérus-Love kapuk.}
+\label{fig:love_hu}
+\end{figure}
+
+Az \ref{tab:love_hu}. táblázat és az \ref{fig:love_hu}. ábra mutatja, hogy a TAL--EA vákuum fekete lyukak sértik a GR zérus-Love tételét: a poláris kvadrupól Love-szám kis csatolásnál lineárisan skálázódik, $k_2^{\mathrm{polar}} \approx -0{,}135\,c_{14}$ ($s_1^2=1{,}0$) és $-0{,}167\,c_{14}$ ($s_1^2=4{,}0$) között, tisztán konvergált nem-zérus horizont-deformációval ($h_0(r_{\mathrm{in}}) > 0$, $|\Delta h_0| \le 2{,}4\times 10^{-3}$). Az axiális Love-számok $\sim 100\times$ kisebbek ($|k_2^{\mathrm{axial}}| \sim 10^{-4}\text{--}3{,}5\times 10^{-3}$). Őszinte numerikus megjegyzés: mivel $u^5$ értéke $10^{-8}\text{--}10^{-4}$ az aszimptotikus illesztési ablakon, a $c_{14} \ge 0{,}30$ poláris polinom-illesztések érzékenyek egy esetleges $u^5 \ln u$ logaritmikus futásra ($\sim 10^{-8}$ reziduális $h_0(u)$-ban); ezzel szemben $h_0(r_{\mathrm{in}})$ $10^{-7}\text{--}2\times 10^{-3}$ pontossággal invariáns, GR-ben pedig $10^{-28}$-ra eltűnik.
+
+\section{Csatolt poláris QNM-ek és egzakt izospektralitás-sértés}
+A \texttt{code/solve\_bh\_polar\_qnm.py} a csatolt 5-mezős poláris QNM általánosított sajátérték-feladatot hiperboloidális Csebisev--Gauss csomópontokon ($z = r_{\mathrm{in}}/r \in (0, 1)$) oldja meg egzakt analitikus szorzatszabállyal, két független hiperboloidális foliációt összevetve: 1. módszer ($N=36$, minimális mérték $H'(r) = 2 + 4/r$) és 2. módszer ($N=42$, eltolt foliáció $H'(r) = 2 + 4/r + 1{,}5/r^2$). $c_{14}=0$-nál mindkét módszer és az önálló 1-mezős Zerilli megoldó $2{,}90\times 10^{-11}$ ($\ell=2$) és $3{,}20\times 10^{-11}$ ($\ell=3$) pontossággal egyezik Leaverrel, a GR Chandrasekhar-izospektralitás pedig $< 7{,}9\times 10^{-11}$ hibával igazolva van a \texttt{10.5281/zenodo.25443307} axiális csomaggal szemben.
+
+\begin{table}[ht]
+\centering
+\caption{Csatolt poláris QNM-ek, axiális referencia-QNM-ek (\texttt{25443307}) és egzakt izospektralitás-sértés ($\delta\omega_R^{\mathrm{iso}}$ és $\delta\tau^{\mathrm{iso}}$).}
+\label{tab:qnm_hu}
+\small
+\begin{tabular}{ccccccccc}
+\toprule
+$\ell$ & $c_{14}$ & $s_1^2$ & $\omega_R^{\mathrm{pol}} M$ & $\omega_I^{\mathrm{pol}} M$ & $\omega_R^{\mathrm{ax}} M$ & $\delta\omega_R^{\mathrm{iso}}$ [\%] & $\delta\tau^{\mathrm{iso}}$ [\%] & M1/M2 $\omega_R$ [\%] \\
+\midrule
+2 & 0,00 & 1,0 & 0,373672 & $-0{,}088962$ & 0,373672 & $+0{,}00$ & $-0{,}00$ & 0,00 \\
+2 & 0,05 & 1,0 & 0,378822 & $-0{,}090579$ & 0,371824 & $+1{,}87$ & $-2{,}29$ & 0,24 \\
+2 & 0,10 & 1,0 & 0,383355 & $-0{,}090877$ & 0,370085 & $+3{,}55$ & $-3{,}11$ & 0,40 \\
+2 & 0,20 & 1,0 & 0,391049 & $-0{,}090274$ & 0,366868 & $+6{,}47$ & $-3{,}43$ & 0,77 \\
+2 & 0,30 & 1,0 & 0,398220 & $-0{,}089495$ & 0,363926 & $+9{,}18$ & $-3{,}52$ & 1,56 \\
+2 & 0,20 & 1,5 & 0,366097 & $-0{,}090265$ & 0,371153 & $-1{,}35$ & $-2{,}87$ & 0,08 \\
+2 & 0,45 & 1,5 & 0,357291 & $-0{,}089978$ & 0,367748 & $-2{,}80$ & $-4{,}55$ & 3,29 \\
+2 & 0,20 & 2,0 & 0,368442 & $-0{,}089313$ & 0,372256 & $-1{,}02$ & $-1{,}85$ & 1,36 \\
+2 & 0,45 & 2,0 & 0,358590 & $-0{,}092360$ & 0,370110 & $-3{,}08$ & $-7{,}16$ & 1,35 \\
+2 & 0,45 & 4,0 & 0,365730 & $-0{,}087540$ & 0,372600 & $-1{,}84$ & $-2{,}05$ & 2,07 \\
+3 & 0,00 & 1,0 & 0,599443 & $-0{,}092703$ & 0,599443 & $+0{,}00$ & $+0{,}00$ & 0,00 \\
+3 & 0,20 & 1,0 & 0,610100 & $-0{,}093500$ & 0,588770 & $+3{,}56$ & $-2{,}92$ & 0,37 \\
+3 & 0,45 & 1,0 & 0,623380 & $-0{,}096990$ & 0,579090 & $+7{,}39$ & $-8{,}89$ & 0,90 \\
+3 & 0,45 & 1,5 & 0,554030 & $-0{,}091750$ & 0,593210 & $-6{,}54$ & $-2{,}28$ & 2,54 \\
+3 & 0,45 & 4,0 & 0,579870 & $-0{,}087400$ & 0,598650 & $-3{,}13$ & $+2{,}69$ & 2,09 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.96\textwidth]{../figures/fig2_polar_waveforms_spectra.png}
+\caption{Csatolt poláris QNM sajátértékek foliációs invarianciája (1. vs 2. módszer) (a) $c_{14}=0{,}20, s_1^2=1{,}0$ és (b) $c_{14}=0{,}45, s_1^2=2{,}0$ esetén, valamint (c) normált $\ell=2$ ringdown hullámformák (GR, csatolt axiális és csatolt poláris ág).}
+\label{fig:spec_hu}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.94\textwidth]{../figures/fig3_isospectrality_breaking.png}
+\caption{Poláris vs axiális QNM-eltolódások és egzakt GR izospektralitás-sértés $(c_{14}, s_1^2)$ függvényében: (a) $\ell=2$ poláris vs axiális $\Delta\omega_R/\omega_R^{\mathrm{GR}}$, (b) $\ell=2$ $\delta\omega_R^{\mathrm{iso}}$, (c) $\ell=3$ $\delta\omega_R^{\mathrm{iso}}$, (d) $\ell=2$ csillapodási idő felhasadása $\delta\tau^{\mathrm{iso}}$.}
+\label{fig:iso_hu}
+\end{figure}
+
+\section{Észlelhetőség és őszinte hatókör-megjegyzések}
+A \ref{fig:obs_hu}. ábra összefoglalása szerint a poláris--axiális izospektralitás-sértés ($|\delta\omega_R^{\mathrm{iso}}| \approx 35\% \times c_{14}$ $s_1^2 = 1{,}0$-nál) az \texttt{ET/CE} ringdown spektroszkópiával ($\sim 1\%$) $c_{14} \lesssim 0{,}029$-ig, a \texttt{LISA} MBHB ringdown mérésekkel ($\sim 0{,}1\%$) $c_{14} \lesssim 0{,}0029$-ig szorít --- $\sim 4\times$ érzékenyebb az egymódusú axiális korlátnál (\texttt{25430898}, \texttt{25443307}), míg a \texttt{LISA} EMRI/MBHB Love-szám mérések ($|k_2| \sim 10^{-2}$) $c_{14} \lesssim 0{,}074$-ig jutnak. A kettős pulzár (\texttt{PSR J0737-3039A/B}, $c_{14} < 3{,}6\times 10^{-6}$) és az \texttt{ET-D/CE} BNS korlátok továbbra is három nagyságrenddel szorosabbak, a vákuum fekete-lyuk mérések viszont EOS-független erősterű próbát adnak.
+
+\textbf{Őszinte hatókör-megjegyzések:} (1) $c_{14}=0{,}45, s_1^2=1{,}0, \ell=2$-nél a poláris módus erős keveredése a spin-0/spin-1 éter-kontinuummal $\sim 3{,}6\%$-os foliációs érzékenységet okoz a felső gravitációs ágon ($\omega M \approx 0{,}409 - 0{,}089i$), és a minimális-távolság követő az alsó éter-ágra ($0{,}330 - 0{,}092i$) ugrik; $s_1^2 > 1$-nél a szuperluminális spin-1 kimenő faktor $e^{-(1+1/s_1)\lambda r}$ eltér a luminális $e^{-2\lambda r}$ magasságfüggvénytől, ami $0{,}1\%\text{--}3{,}3\%$ M1/M2 $\omega_R$ eltérést ad (és nagyobb $\omega_I$ eltérést $c_{14}=0{,}45$-nél). (2) A lineáris $O(\chi)$ forgási QNM-felhasadás nyitott következő szakasz.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.94\textwidth]{../figures/fig4_observability_map.png}
+\caption{Több-rezsimes $c_{14}$ érzékenységi hierarchia (a), valamint $|\delta\omega_R^{\mathrm{iso}}|$ és $|k_2^{\mathrm{polar}}|$ skálázódása az \texttt{ET/CE}, \texttt{LISA} és kettős-pulzár küszöbökkel (b).}
+\label{fig:obs_hu}
+\end{figure}
+
+\begin{tcolorbox}[colback=talbg,colframe=talblue,boxrule=0.7pt,arc=2pt,left=6pt,right=6pt,top=5pt,bottom=5pt]
+\centering\footnotesize\bfseries
+Önálló csomag: \texttt{TAL\_bh\_polar\_qnm\_love\_2026-12-20} \quad|\quad Concept DOI: \texttt{10.5281/zenodo.23680546}\\[0.25em]
+\licline
+\end{tcolorbox}
+
+\end{document}
