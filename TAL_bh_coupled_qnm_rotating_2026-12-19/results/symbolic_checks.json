@@ -1,0 +1,106 @@
+{
+  "total_checks": 12,
+  "passed_checks": 12,
+  "all_passed": true,
+  "elapsed_sec": 179.71,
+  "checks": {
+    "check_01_luminal_slice_speeds": {
+      "passed": true,
+      "cT_sq": "1",
+      "s0_sq": "1",
+      "s1_sq": "c1/c14",
+      "c2": "-c14/(2*c14 - 1)",
+      "alpha1": "-4*c14",
+      "stability_domain": "0 < c14 < 1/2, c1 >= c14 (s1^2 = c1/c14 >= 1, no Cherenkov, no ghost)"
+    },
+    "check_02_spin1_horizon_condition": {
+      "passed": true,
+      "factorized_G1_rr": "(s1*x + s1 - x + 1)*(s1*x + s1 + x - 1)",
+      "x_s1_root": "(1 - s1)/(s1 + 1)",
+      "limits": "s1=1 => x_s1=0 (r_s1=r_MH); s1->oo => x_s1=-1 (r_s1=r_UH); 1<s1<oo => r_UH < r_s1 < r_MH"
+    },
+    "check_03_slow_rot_unit_norm": {
+      "passed": true,
+      "norm_orders": [
+        "-1",
+        "0",
+        "0"
+      ]
+    },
+    "check_04_slow_rot_gauge_invariance": {
+      "passed": true,
+      "coeff_Om_in_EL_Om_onshell": "0",
+      "coeff_Om_in_EL_La_onshell": "0"
+    },
+    "check_05_slow_rot_first_integral": {
+      "passed": true,
+      "J_flux": "-4*r^4/(3*f) * (Om' - 2*c14*u_v'*La) = 8*J",
+      "Om_prime": "-6*J*f/r^4 + 2*c14*u_v'*La"
+    },
+    "check_06_kerr_recovery": {
+      "passed": true,
+      "EL_Om_kerr": "0"
+    },
+    "check_07_slow_rot_spin1_singular_point": {
+      "passed": true,
+      "P2_La": "2*r**4*(a**4*c1*e**2 - a**4*c14*e**2 + 2*a**2*c1*e + 2*a**2*c14*e + c1 - c14)/(3*a**2*f)",
+      "P2_at_rs1": "0",
+      "P2_at_s1_1": "8*c14*e*r**4/(3*f)",
+      "SJ_La": "8*c14*(a**3*ep + a**2*ap*e - ap)/a**2"
+    },
+    "check_08_slow_rot_asymptotics": {
+      "passed": true,
+      "indicial_eq_inf": "8*c1*n_pow*(n_pow - 3)/3",
+      "homogeneous_decay_powers": [
+        "0",
+        "3"
+      ],
+      "particular_La_leading": "(3*M*c14/(2*c1)) * J / r^4"
+    },
+    "check_09_cpm_kinetic_and_ibp_ell2_ell3": {
+      "passed": true,
+      "Kg_ell2": "2/(15*f)",
+      "Kg_ell3": "16/(21*f)"
+    },
+    "check_10_schwarzschild_regge_wheeler_recovery": {
+      "passed": true,
+      "details": {
+        "ell_2": {
+          "decoupled": true,
+          "speed_sq": "1",
+          "V_eff_minus_V_RW": "0",
+          "passed": true
+        },
+        "ell_3": {
+          "decoupled": true,
+          "speed_sq": "1",
+          "V_eff_minus_V_RW": "0",
+          "passed": true
+        }
+      }
+    },
+    "check_11_schwarzschild_spin1_aether_recovery": {
+      "passed": true,
+      "details": {
+        "ell_2": {
+          "s1_asym_sq": "s1**2",
+          "V_flat_minus_expected": "0",
+          "passed": true
+        },
+        "ell_3": {
+          "s1_asym_sq": "s1**2",
+          "V_flat_minus_expected": "0",
+          "passed": true
+        }
+      }
+    },
+    "check_12_coupled_eikonal_characteristic_speeds": {
+      "passed": true,
+      "asymptotic_speeds_sq": [
+        "1",
+        "c1/c14"
+      ],
+      "Ktr_flat_zero": true
+    }
+  }
+}

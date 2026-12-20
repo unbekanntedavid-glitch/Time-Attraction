@@ -1,0 +1,143 @@
+\documentclass[10.5pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[magyar]{babel}
+\usepackage{lmodern}
+\usepackage[margin=1.9cm,bottom=2.3cm,top=2.0cm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,xcolor,hyperref,fancyhdr,tcolorbox}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+
+\definecolor{navy}{RGB}{24,62,102}
+\definecolor{slate}{RGB}{65,80,95}
+\definecolor{boxbg}{RGB}{243,246,250}
+
+\hypersetup{colorlinks=true,linkcolor=navy,urlcolor=navy,citecolor=navy}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\scriptsize\color{slate}TAL--Einstein--éter lassan forgó fekete lyukak és csatolt $2\times 2$ axiális QNM-ek}
+\fancyhead[R]{\scriptsize\color{slate}\thepage. oldal}
+\fancyfoot[C]{\scriptsize\color{navy}\copyright{} 2026 Szabolcsi Dávid (ORCID: 0009-0005-6300-074X) $\cdot$ Licenc: CC BY-NC 4.0 International --- Kereskedelmi hasznosítás kizárólag a szerző engedélyével.}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+\begin{document}
+\thispagestyle{fancy}
+
+\begin{center}
+{\LARGE\bfseries\color{navy} Lassan forgó fekete lyukak és csatolt $2\times 2$ metrika--éter axiális kvázinormális módusok az Idővonzás Törvényében (TAL--Einstein--éter)}\\[0.45em]
+{\large\bfseries Szabolcsi Dávid}\\[0.2em]
+{\small ORCID: \href{https://orcid.org/0009-0005-6300-074X}{0009-0005-6300-074X} \quad$\cdot$\quad Dátum: 2026-12-19 \quad$\cdot$\quad Concept DOI: \href{https://doi.org/10.5281/zenodo.23680546}{10.5281/zenodo.23680546}}\\[0.5em]
+\end{center}
+
+\begin{tcolorbox}[colback=boxbg,colframe=navy,boxrule=0.8pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt]
+\centering\small\bfseries\color{navy}
+\copyright{} 2026 Szabolcsi Dávid (ORCID: 0009-0005-6300-074X) $\cdot$ Licenc: CC BY-NC 4.0 International --- Kereskedelmi hasznosítás kizárólag a szerző engedélyével.
+\end{tcolorbox}
+
+\begin{abstract}
+A vákuum TAL--Einstein--éter fekete-lyuk tanulmány (\href{https://doi.org/10.5281/zenodo.25430898}{10.5281/zenodo.25430898}) eredményeit kiterjesztjük a luminális $\alpha_2 = 0$ szeleten ($c_{13} = 0$, $c_2 = c_{14}/(1 - 2 c_{14})$, $s_0^2 = c_T^2 = 1$, $s_1^2 = c_1/c_{14} \ge 1$) két alapvető irányban: (i) lassan forgó $O(\chi)$ fekete lyukak és (ii) egzakt csatolt $2\times 2$ metrika--éter axiális (páratlan paritású) kvázinormális módusok (QNM) $\ell = 2, 3$ esetén a $c_{14} \in [0;\, 0{,}45]$ és $s_1^2 \in \{1{,}0;\, 1{,}5;\, 2{,}0;\, 4{,}0\}$ rács felett. Minden redukált egyenletet közvetlenül a 4D kovariáns hatásból vezettünk le SymPy-jal (12/12 szimbolikus kapu zöld). Lassú forgásnál két független peremérték-megoldó (\texttt{DOP853} szuperpozíció vs \texttt{Lobatto IIIA} kollokáció) $< 6{,}7 \times 10^{-8}$ pontossággal egyezik, a Kerr GR-kapu pedig $< 6{,}0 \times 10^{-10}$-on belül fennáll; $c_{14}=0{,}45, s_1^2=1{,}0$-nél a horizonti frame-dragging $-8{,}70\%$-kal, az $O(\chi)$ prograd ISCO-érzékenység $-4{,}61\%$-kal, a Novikov--Thorne sugárzási hatásfok-érzékenység $-3{,}89\%$-kal, az egyenlítői EHT árnyék-eltolódás pedig $-4{,}67\%$-kal csökken. A csatolt $2\times 2$ axiális QNM-eknél két független numerikus módszer --- kompaktifikált hiperboloidális + horizont-áthaladó éter-idejű PML Chebyshev-spektrális megoldók (Leaver GR-hiba $< 5 \times 10^{-10}$) és 1+1D RK4 időtartományi evolúció Matrix-Pencil kiolvasással (Leaver GR-hiba $< 5 \times 10^{-4}$) --- erős metrika--éter szinttaszítást mutat ki $s_1^2 = 1{,}0$-nél: $c_{14}=0{,}45, \ell=2$ esetén a gravitációs módus valós frekvenciája $\Delta\omega_R / \omega_R = -3{,}686\%$-kal csökken (25$\times$ nagyobb eltérés, mint a lecsatolt $+0{,}15\%$), a csillapodási idő $\Delta\tau_{220} / \tau_{220} = +4{,}337\%$-kal nő, míg a spin-1 éter-vezérelt módus $\omega M = 0{,}4778 - 0{,}0925 i$-re tolódik felfelé. Ahogy $s_1^2$ nő ($1{,}0 \to 4{,}0$), az éter-módus felfelé hangolódik ($\omega_R^{\mathrm{aeth}} \propto s_1$), ami $|\Delta\omega_R|$-t $3{,}69\%$-ról $0{,}29\%$-ra csökkenti, miközben a $+3{,}4\%$--$+4{,}3\%$-os csillapodási idő növekedés robusztus marad. Így $\Delta\omega_R$ és $\Delta\tau_{220}$ együttesen feloldja a $(c_{14}, c_1)$ degenerációt a következő generációs ringdown-mérésekben.
+\end{abstract}
+
+\section{Kovariáns hatás, luminális szelet és szimbolikus ellenőrzés (12/12 SymPy)}
+Az Einstein--éter elmélet luminális $\alpha_2 = 0$ szeletén ($c_{13} = c_1 + c_3 = 0$, $c_2 = c_{14}/(1 - 2 c_{14})$) a tenzor és spin-0 terjedési sebességek egzaktul fénysebességűek ($c_T^2 = s_0^2 \equiv 1$), így két dimenziótlan paraméter marad: $c_{14} = c_1 + c_4 \in [0;\, 1/2)$ és a spin-1 sebességnégyzet $s_1^2 = c_1/c_{14} \ge 1$ (Cserenkov- és szellemmentes tartomány). A \texttt{code/derive\_bh\_rotating\_coupled\_axial.py} szkript közvetlenül a 4D Einstein--éter hatásból vezeti le:
+\begin{enumerate}\itemsep=1pt
+  \item Az egzakt spin-1 horizont-feltételt: $e(r_{s1}) a(r_{s1})^2 = -(s_1 - 1)/(s_1 + 1)$, amely simán interpolál a metrikus horizont $r_{\mathrm{MH}}$ ($s_1 = 1$) és az univerzális horizont $r_{\mathrm{UH}}$ ($s_1 \to \infty$) között.
+  \item A frame-dragging egzakt $O(\chi)$ első integrálját, $\Omega'(r) = -6 J f(r)/r^4 + 2 c_{14} u_v'(r) \Lambda(r)$, valamint az éter-csavarodás $\Lambda(r)$ másodrendű differenciálegyenletét, amelynek reguláris szinguláris pontja $r = r_{s1}$, aszimptotikus lecsengése pedig $\Lambda(r) \sim \Lambda_3 / r^3 + (3 M c_{14} / 2 c_1) J / r^4$.
+  \item A csatolt $2\times 2$ axiális perturbációk $\Phi(t,r) = (Q, A_\phi)^T$ egzakt $6\times 6$-os szimmetrikus kvadratikus mester-Hessian mátrixát $H(r)$ ($\ell = 2, 3$), a $(H_0, H_1)$ nem-dinamikus metrikaváltozók Cunningham--Price--Moncrief (CPM) kiküszöbölése után, ellenőrizve a pontos Schwarzschild Regge--Wheeler potenciált, a spin-1 $s_1^2$ sebességet és a $\{1, c_1/c_{14}\}$ eikonális karakterisztikus sebességeket (12/12 SymPy kapu).
+\end{enumerate}
+
+\section{Lassan forgó $O(\chi)$ TAL--Einstein--éter fekete lyukak}
+A csatolt $(\Lambda(r), \Omega(r))$ peremérték-feladatot a $c_{14} \in [0;\, 0{,}45]$ és $s_1^2 \in \{1{,}0;\, 1{,}5;\, 2{,}0;\, 4{,}0\}$ rácson (40 modell) két független megoldóval --- \texttt{DOP853} lineáris szuperpozícióval és \texttt{Lobatto IIIA} kollokációval --- oldottuk meg (\texttt{code/solve\_slow\_rotation\_bh.py}). A két megoldó maximális relatív eltérése $\max|\Delta\Lambda/\Lambda| = 6{,}66 \times 10^{-8}$ és $\max|\Delta\Omega/\Omega| = 1{,}32 \times 10^{-8}$. A Kerr GR-kapu ($c_{14}=0$) zöld: $|\Omega_{\mathrm{MH}}/\Omega_{\mathrm{Kerr}} - 1| = 1{,}08 \times 10^{-12}$, $|\Delta(dr_{\mathrm{ISCO}}/d\chi)| = 5{,}97 \times 10^{-10}$, $|\Delta(d\eta_{\mathrm{NT}}/d\chi)| = 5{,}56 \times 10^{-11}$, $|\Delta(dD_{\mathrm{sh}}/d\chi)| = 3{,}36 \times 10^{-12}$.
+
+\begin{table}[h!]
+\centering\small
+\caption{Kiemelt lassan forgó $O(\chi)$ TAL--EA fekete-lyuk megfigyelhetők a Kerr GR-hez képest ($M = 1$).}
+\begin{tabular}{ccccccc}
+\toprule
+$c_{14}$ & $s_1^2$ & $r_{s1}/r_{\mathrm{MH}}$ & $\Omega_{\mathrm{MH}}/\Omega_{\mathrm{Kerr}}$ & $\Delta(dr_{\mathrm{ISCO}}/d\chi)$ (\%) & $\Delta(d\eta_{\mathrm{NT}}/d\chi)$ (\%) & $\Delta(dD_{\mathrm{sh}}/d\chi)$ (\%) \\
+\midrule
+0,00 & 1,0 & 1,0000 & 1,00000 & $+0{,}000$ & $+0{,}000$ & $+0{,}000$ \\
+0,15 & 1,0 & 1,0000 & 0,96885 & $-1{,}657$ & $-1{,}387$ & $-1{,}687$ \\
+0,15 & 2,0 & 0,9337 & 0,98908 & $-0{,}619$ & $-0{,}570$ & $-0{,}567$ \\
+0,15 & 4,0 & 0,8832 & 1,00012 & $-0{,}026$ & $-0{,}100$ & $+0{,}065$ \\
+0,30 & 1,0 & 1,0000 & 0,93992 & $-3{,}191$ & $-2{,}681$ & $-3{,}238$ \\
+0,30 & 2,0 & 0,9347 & 0,97920 & $-1{,}196$ & $-1{,}113$ & $-1{,}078$ \\
+0,30 & 4,0 & 0,8849 & 1,00103 & $-0{,}038$ & $-0{,}196$ & $+0{,}161$ \\
+0,45 & 1,0 & 1,0000 & 0,91305 & $-4{,}612$ & $-3{,}894$ & $-4{,}666$ \\
+0,45 & 2,0 & 0,9357 & 0,97037 & $-1{,}733$ & $-1{,}632$ & $-1{,}537$ \\
+0,45 & 4,0 & 0,8865 & 1,00281 & $-0{,}036$ & $-0{,}290$ & $+0{,}287$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.96\textwidth]{../figures/fig1_slow_rotation_observables.png}
+\caption{Lassan forgó $O(\chi)$ megfigyelhetők $(c_{14}, s_1^2)$ függvényében: radiális frame-dragging profil, horizonti frame-dragging eltolódás, $O(\chi)$ ISCO és Novikov--Thorne hatásfok-érzékenységek, valamint egyenlítői EHT árnyék-eltolódás.}
+\end{figure}
+
+\section{Egzakt csatolt $2\times 2$ metrika--éter axiális QNM-ek}
+Killing-időben ($t$) a szuperluminális spin-1 módusnak ($s_1 > 1$) spin-1 ergoszférája alakul ki $r_{\mathrm{MH}}$ kívül, ahol $K_{tt}$ elveszíti pozitivitását. Az egzakt háttér éter-időre való áttérés, $dT = dt + (f/e)\frac{1-a^2 e}{1+a^2 e}\,dr$, minden $1/e$ szingularitást eltávolít $r_{\mathrm{MH}}$-nál, szigorúan pozitív definitté teszi $K_{TT}$-t minden $s_1 \ge 1$ esetén az egész $[r_{s1}, \infty)$ tartományon, és $r = r_{s1}$-nél mind a négy karakterisztikus sebesség nem-pozitív (tisztán befelé haladó, így belső peremfeltétel sem szükséges).
+
+A csatolt $2\times 2$ rendszert (\texttt{code/solve\_coupled\_axial\_qnm.py}) két független numerikus módszerrel oldottuk meg:
+\begin{itemize}\itemsep=1pt
+  \item \textbf{1. módszer (frekvenciatartomány):} egzakt, PML-mentes kompaktifikált hiperboloidális Chebyshev-spektrális megoldó $\sigma = r_{\mathrm{MH}}/r \in [0, 1]$-en $s_1^2 = 1{,}0$-nél (Leaver Schwarzschild GR-hiba $2{,}8 \times 10^{-11}$ $\ell=2$-re és $4{,}9 \times 10^{-11}$ $\ell=3$-ra), valamint horizont-áthaladó éter-idejű PML Chebyshev-spektrális megoldó $[r_{s1}, R_{\max}]$-on minden $s_1^2 \in \{1{,}0;\, 1{,}5;\, 2{,}0;\, 4{,}0\}$ esetén (egyezés a PML-mentes hiperboloidális megoldóval $\le 0{,}074\%$ $\omega_R$-ben és $\le 0{,}205\%$ $\omega_I$-ben $s_1^2=1{,}0$-nél).
+  \item \textbf{2. módszer (időtartomány):} 1+1D RK4 PDE-időfejlődés + Matrix-Pencil kiolvasás (energiamegmaradó eltolt fluxusú teknős-megoldó $s_1^2 = 1{,}0$-nél, Leaver-hiba $\le 0{,}047\%$; 4.-rendű FD + 6.-rendű Kreiss--Oliger Hamilton-megoldó éter-időben $s_1^2 > 1{,}0$-re). $s_1^2 = 1{,}0$-nél az 1. és 2. módszer eltérése $\le 0{,}351\%$ ($\omega_R$) és $\le 0{,}722\%$ ($\omega_I$); $c_{14}=0{,}45, \ell=2, s_1^2=1{,}0$-nél az eltérés $0{,}240\%$ ($\omega_R$) és $0{,}026\%$ ($\omega_I$), az éter-csatornás gerjesztés pedig függetlenül visszaadja a felfelé taszított éter-módust.
+\end{itemize}
+
+\begin{table}[h!]
+\centering\small
+\caption{Csatolt $2\times 2$ axiális QNM-ek a lecsatolt éter referenciákhoz viszonyítva $c_{14} = 0{,}45$-nél ($\ell = 2, 3$).}
+\begin{tabular}{ccccccc}
+\toprule
+$\ell$ & Modell / $s_1^2$ & $\omega_R^{\mathrm{grav}} M$ & $\omega_I^{\mathrm{grav}} M$ & $\Delta\omega_R$ (\%) & $\Delta\tau$ (\%) & $\omega^{\mathrm{aeth}} M$ \\
+\midrule
+2 & Schwarzschild GR (Leaver) & 0,373672 & $-0{,}088962$ & $0{,}000$ & $0{,}000$ & --- \\
+2 & Lecsatolt befagyasztott éter $(0,0)$ & 0,374220 & $-0{,}085540$ & $+0{,}147$ & $+4{,}001$ & --- \\
+2 & Csatolt $2\times 2$, $s_1^2 = 1{,}0$ & \textbf{0,359897} & $-0{,}085264$ & $\mathbf{-3{,}686}$ & $\mathbf{+4{,}337}$ & $0{,}47784 - 0{,}09255 i$ \\
+2 & Csatolt $2\times 2$, $s_1^2 = 1{,}5$ & 0,367748 & $-0{,}086023$ & $-1{,}585$ & $+3{,}417$ & $0{,}57771 - 0{,}10817 i$ \\
+2 & Csatolt $2\times 2$, $s_1^2 = 2{,}0$ & 0,370111 & $-0{,}085972$ & $-0{,}953$ & $+3{,}479$ & $0{,}66643 - 0{,}12170 i$ \\
+2 & Csatolt $2\times 2$, $s_1^2 = 4{,}0$ & 0,372597 & $-0{,}085812$ & $-0{,}288$ & $+3{,}671$ & $0{,}94559 - 0{,}16356 i$ \\
+\midrule
+3 & Schwarzschild GR (Leaver) & 0,599443 & $-0{,}092703$ & $0{,}000$ & $0{,}000$ & --- \\
+3 & Csatolt $2\times 2$, $s_1^2 = 1{,}0$ & \textbf{0,579088} & $-0{,}088738$ & $\mathbf{-3{,}396}$ & $\mathbf{+4{,}468}$ & $0{,}68225 - 0{,}09333 i$ \\
+3 & Csatolt $2\times 2$, $s_1^2 = 2{,}0$ & 0,596104 & $-0{,}089742$ & $-0{,}557$ & $+3{,}300$ & $0{,}95128 - 0{,}12365 i$ \\
+3 & Csatolt $2\times 2$, $s_1^2 = 4{,}0$ & 0,598647 & $-0{,}089677$ & $-0{,}133$ & $+3{,}375$ & $1{,}33898 - 0{,}16107 i$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.98\textwidth]{../figures/fig2_coupled_axial_waveforms.png}
+\caption{Csatolt 1+1D időtartományi ringdown hullámformák (egyidejű gravitációs és indukált éter-csatornás ringdown), valamint módus-szétválási spektrum $(c_{14}, s_1^2)$ függvényében.}
+\end{figure}
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.96\textwidth]{../figures/fig3_coupled_vs_decoupled_qnm.png}
+\caption{Csatolt $2\times 2$ és lecsatolt éter $\Delta\omega_R/\omega_R$ és $\Delta\tau/\tau$ eltolódások $\ell = 2, 3$ esetén, a független 1. módszer (spektrális) és 2. módszer (1+1D TD Matrix-Pencil) eltéréseivel.}
+\end{figure}
+
+\section{Több-rezsimes $(c_{14}, c_1)$ hierarchia és hatókör-megjegyzések}
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.96\textwidth]{../figures/fig4_multiregime_c14_c1_hierarchy.png}
+\caption{Több-rezsimes $(c_{14}, c_1)$ megfigyelhetőségi sík és korláthierarchia: EHT, LVK, ET/CE ringdown, LISA ringdown, GW170817, ET-D/CE BNS és PSR J0737-3039A/B kettős pulzár.}
+\end{figure}
+
+\textbf{Megfigyelési összegzés és őszinte hatókör-megjegyzések:}
+\begin{itemize}\itemsep=1pt
+  \item Mivel a metrika--éter szinttaszítás $25\times$-ösére növeli $|\Delta\omega_R|$-t $s_1^2 = 1{,}0$-nél ($-3{,}69\%$ vs $+0{,}15\%$), a következő generációs ET/CE ($1\%$ ringdown-pontosság) és LISA ($0{,}1\%$ pontosság) mérések $c_{14} \lesssim 0{,}10$ és $c_{14} \lesssim 0{,}010$ érzékenységet érnek el \emph{mind} $\omega_R$, \emph{mind} $\tau_{220}$ alapján, míg a $\Delta\omega_R / \Delta\tau_{220}$ arány közvetlenül szűkíti $s_1^2 = c_1/c_{14}$-et. Univerzális anyag--éter csatolás mellett a kettős pulzár (\texttt{PSR J0737-3039A/B}, $c_{14} < 5{,}14 \times 10^{-6}$) és az ET-D/CE BNS belspirál ($c_{14} < 1{,}30 \times 10^{-5}$) marad a legszorosabb korlát $c_{14}$-re.
+  \item \textbf{Hatókör-megjegyzések:} (1) Az itt megoldott QNM-szektor a statikus háttéren értelmezett egzakt axiális (páratlan paritású) $2\times 2$-es metrika--éter szektor; a poláris (páros paritású) $3\times 3$-as szektor (metrika + spin-0 + spin-1 éter) és az $O(\chi)$ forgási QNM-felhasadás nyitott folytatás. (2) A lassú forgási megfigyelhetők $O(\chi)$-ig egzaktak; az $O(\chi^2)$ kvadrupól-deformációk nincsenek benne. (3) Az $s_1^2 = 1{,}5$-ös 1+1D éter-idejű TD keresztellenőrzésnél a kétmódusú lebegés némileg növeli a Matrix-Pencil reziduálist ($1{,}48\%$ $\omega_R$-ben, $4{,}76\%$ $\omega_I$-ben) az $s_1^2 = 1{,}0;\, 2{,}0;\, 4{,}0$ pontokhoz ($\le 0{,}35\%$ $\omega_R$-ben) képest.
+\end{itemize}
+
+\vfill
+\begin{tcolorbox}[colback=boxbg,colframe=navy,boxrule=0.8pt,arc=2pt,left=6pt,right=6pt,top=5pt,bottom=5pt]
+\small\textbf{Reprodukálhatóság és licenc:} A dokumentum minden számszerű eredményét determinisztikusan a \texttt{code/derive\_bh\_rotating\_coupled\_axial.py}, \texttt{code/solve\_slow\_rotation\_bh.py}, \texttt{code/solve\_coupled\_axial\_qnm.py} és \texttt{code/make\_figures.py} szkriptek állítják elő, tiszta kicsomagolásból pedig a \texttt{sha256sum -c SHA256SUMS.txt} és a \texttt{python3 code/verify\_package.py} ellenőrzi.\\[0.3em]
+\textbf{\color{navy}\copyright{} 2026 Szabolcsi Dávid (ORCID: 0009-0005-6300-074X) $\cdot$ Licenc: CC BY-NC 4.0 International --- Kereskedelmi hasznosítás kizárólag a szerző engedélyével.}
+\end{tcolorbox}
+
+\end{document}
