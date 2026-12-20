@@ -1,0 +1,36 @@
+{
+  "gr_c14_0": {
+    "r_MH": 2.0,
+    "ep_MH": 0.5,
+    "h0_rMH_gauge": 4.9501021802618457e-29,
+    "H0_rMH_gauge": 1.9800408721047383e-28,
+    "K_rMH_gauge": 1.9999999999961362,
+    "delta_rH_gauge": 3.9600817442094766e-28,
+    "Phi_inv_shape": 1.9999999999961362,
+    "delta_R2_over_Y_inv": 1.9999999999961362,
+    "delta_KG_over_Y_inv": 0.9999999999980681,
+    "delta_A_H_over_A_H_inv": 0.0
+  },
+  "tal_c14_010_s1_1": {
+    "r_MH": 1.996529612108777,
+    "ep_MH": 0.4980096152146004,
+    "h0_rMH_gauge": 0.0030259986177530764,
+    "H0_rMH_gauge": 0.012062025359057768,
+    "K_rMH_gauge": 1.9088250712076757,
+    "delta_rH_gauge": 0.02422046681540485,
+    "Phi_inv_shape": 1.933087638282574,
+    "delta_R2_over_Y_inv": 1.9398137036898306,
+    "delta_KG_over_Y_inv": 0.9699068518449153,
+    "delta_A_H_over_A_H_inv": 0.0
+  },
+  "convergence_N72_vs_N84": {
+    "err_Phi_inv": 6.242409276735472e-05,
+    "err_delta_R2": 6.264129374811134e-05
+  },
+  "shift_vs_GR_pct": {
+    "Phi_inv_pct": -3.345618085684578,
+    "delta_R2_pct": -3.009314815321092
+  },
+  "physical_interpretation": "In GR Schwarzschild, H0(r_MH)=0 is a gauge/Killing-horizon condition, NOT horizon shape rigidity: the diffeomorphism-invariant 2-sphere Ricci scalar perturbation dR2/Y_2 = +2.0 (Phi_inv = 2 M^2) is strictly nonzero in GR even though k_2=0. In TAL-EA at c14=0.10, both the gauge amplitude H0(r_MH) becomes nonzero and the invariant horizon shape quadrupole Phi_inv / dR2 shifts quantitatively relative to GR, while linearized horizon area perturbation dA_H = 0 identically for all ell >= 1.",
+  "passed": true
+}
