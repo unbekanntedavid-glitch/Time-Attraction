@@ -1,0 +1,125 @@
+{
+  "all_passed": true,
+  "n_passed": 12,
+  "n_total": 12,
+  "elapsed_sec": 47.01,
+  "checks": {
+    "check_01_luminal_slice_speeds": {
+      "passed": true,
+      "s0_sq": "1",
+      "cT_sq": "1",
+      "s1_sq": "c1/c14"
+    },
+    "check_02_tracefree_angular_constraint": {
+      "passed": true,
+      "identity": "E_thth - csc^2(th) E_phph = 0  <=>  H1 = -e*H2/(2*f) exactly for all (c14, c1, ell, omega)"
+    },
+    "check_03_no_third_bg_derivatives": {
+      "passed": true,
+      "checked_equations": [
+        "Evv",
+        "Evr",
+        "Err",
+        "Evth",
+        "Erth",
+        "A_r",
+        "A_th"
+      ]
+    },
+    "check_04_polar_eikonal_characteristic_speeds": {
+      "passed": true,
+      "system": [
+        "Evv",
+        "Evth",
+        "Erth",
+        "A_r",
+        "A_th"
+      ],
+      "eikonal_factors": {
+        "s1_sq_1": "3*(s_t - 1)**3*(s_t + 1)**3/400",
+        "s1_sq_3": "3*(s_t - 1)**2*(s_t + 1)**2*(s_t**2 - 3)/400",
+        "s1_sq_5": "3*(s_t - 1)**2*(s_t + 1)**2*(s_t**2 - 5)/400"
+      },
+      "physical_modes": "spin-2 polar GW (s2=1), spin-0 aether (s0=1), polar spin-1 aether (s1=sqrt(c1/c14) via delta u_theta)"
+    },
+    "check_05_chandrasekhar_isospectrality_gr": {
+      "passed": true,
+      "V_RW_equals_W2_minus_dW_plus_beta": true,
+      "V_Z_equals_W2_plus_dW_plus_beta": true
+    },
+    "check_06_gr_zerilli_recovery": {
+      "passed": true,
+      "verified_equations": [
+        "Err -> H2(Psi)",
+        "Erth(Psi) == 0 for arbitrary (ell, omega)"
+      ],
+      "ell": "arbitrary symbolic L = ell*(ell+1)"
+    },
+    "check_07_static_axial_gr_love_zero": {
+      "passed": true,
+      "h0_ell2_regular": "r^2 (r - 2M)  [pure polynomial -> k2_axial_GR = 0]",
+      "h0_ell3_regular": "r^2 (r - 2M)(3r - 4M)  [pure polynomial -> k3_axial_GR = 0]"
+    },
+    "check_08_static_polar_gr_love_zero": {
+      "passed": true,
+      "regular_polynomials_EF": {
+        "ell_2": {
+          "H0": "4*M**2 - 4*M*r + r**2",
+          "H2": "-4*M*r/(-2*M/r + 1) + 2*r**2/(-2*M/r + 1)",
+          "K": "-2*M**2 + r**2"
+        },
+        "ell_3": {
+          "H0": "-4*M**3 + 8*M**2*r - 5*M*r**2 + r**3",
+          "H2": "4*M**2*r/(-2*M/r + 1) - 6*M*r**2/(-2*M/r + 1) + 2*r**3/(-2*M/r + 1)",
+          "K": "4*M**3/5 - 2*M*r**2 + r**3"
+        }
+      },
+      "result": "k2_polar_GR = 0, k3_polar_GR = 0 identically"
+    },
+    "check_09_static_polar_talea_asymptotics": {
+      "passed": true,
+      "static_system": [
+        "Evv",
+        "Err",
+        "Erth",
+        "A_r",
+        "A_th"
+      ],
+      "indicial_results": {
+        "ell_2": {
+          "indicial_poly": "9*p_sym*(p_sym - 3)*(p_sym - 2)*(p_sym - 1)*(p_sym + 2)*(p_sym + 3)*(p_sym + 4)**2/200",
+          "tidal_root_p_eq_ell": true,
+          "love_root_p_eq_minus_ell_minus_1": true
+        },
+        "ell_3": {
+          "indicial_poly": "9*p_sym*(p_sym - 4)*(p_sym - 3)*(p_sym - 2)*(p_sym + 3)*(p_sym + 4)*(p_sym + 5)*(p_sym + 7)/200",
+          "tidal_root_p_eq_ell": true,
+          "love_root_p_eq_minus_ell_minus_1": true
+        }
+      }
+    },
+    "check_10_static_axial_talea_asymptotics": {
+      "passed": true,
+      "h0_and_aphi_powers": {
+        "ell_2": [
+          -2,
+          3
+        ],
+        "ell_3": [
+          -3,
+          4
+        ]
+      },
+      "tidal_to_induced_ratio_power": "r^{-(2*ell+1)}"
+    },
+    "check_11_operator_matrix_exactness": {
+      "passed": true,
+      "residual_at_rational_point": "0"
+    },
+    "check_12_cse_kernel_export": {
+      "passed": true,
+      "kernel_file": "code/tal_bh_polar_kernels.py",
+      "kernel_bytes": 142768
+    }
+  }
+}

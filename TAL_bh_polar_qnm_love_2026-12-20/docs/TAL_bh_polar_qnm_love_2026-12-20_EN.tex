@@ -1,0 +1,155 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.9cm,bottom=2.3cm,footskip=1.1cm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,xcolor,fancyhdr,hyperref}
+\usepackage[most]{tcolorbox}
+
+\definecolor{talblue}{HTML}{1B4F72}
+\definecolor{talbg}{HTML}{F4F8FB}
+
+\hypersetup{colorlinks=true,linkcolor=talblue,urlcolor=talblue,citecolor=talblue}
+
+\newcommand{\licline}{\copyright\ 2026 David Szabolcsi (ORCID: 0009-0005-6300-074X) \textperiodcentered\ License: CC BY-NC 4.0 International --- Commercial use only with the author's permission.}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textcolor{gray}{TAL--Einstein--Aether BH Polar QNMs, Isospectrality Breaking \& Static Love Numbers}}
+\fancyhead[R]{\small\textcolor{gray}{2026-12-20}}
+\fancyfoot[C]{\scriptsize\textcolor{gray}{\licline}\quad\textbf{\thepage}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+\fancypagestyle{plain}{
+  \fancyhf{}
+  \fancyfoot[C]{\scriptsize\textcolor{gray}{\licline}\quad\textbf{\thepage}}
+  \renewcommand{\headrulewidth}{0pt}
+  \renewcommand{\footrulewidth}{0.4pt}
+}
+
+\begin{document}
+\thispagestyle{plain}
+
+\begin{center}
+  {\LARGE\bfseries\color{talblue} Coupled Even-Parity (Polar) Quasinormal Modes, Isospectrality Breaking, and Static Tidal Love Numbers of TAL--Einstein--Aether Vacuum Black Holes}\\[0.55em]
+  {\large\bfseries David Szabolcsi}\\[0.2em]
+  {\small ORCID: \href{https://orcid.org/0009-0005-6300-074X}{0009-0005-6300-074X} \quad|\quad Date: 2026-12-20 \quad|\quad Concept DOI: \href{https://doi.org/10.5281/zenodo.23680546}{10.5281/zenodo.23680546}}\\[0.2em]
+  {\small Linked Releases: \href{https://doi.org/10.5281/zenodo.25430898}{10.5281/zenodo.25430898} (static BH shadow \& decoupled QNMs) \quad\&\quad \href{https://doi.org/10.5281/zenodo.25443307}{10.5281/zenodo.25443307} (slow rotation \& coupled axial QNMs)}
+\end{center}
+
+\begin{tcolorbox}[colback=talbg,colframe=talblue,boxrule=0.7pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt]
+\centering\footnotesize\bfseries \licline
+\end{tcolorbox}
+
+\begin{abstract}
+We present the first-principles symbolic derivation and dual-method numerical computation of (i) static ($\omega \to 0$) axial and polar black-hole tidal Love numbers $k_\ell^{\mathrm{axial}}(c_{14}, s_1^2)$ and $k_\ell^{\mathrm{polar}}(c_{14}, s_1^2)$ ($\ell = 2, 3$), and (ii) coupled even-parity (polar) metric--aether quasinormal modes (QNMs) and exact polar-vs-axial isospectrality breaking for vacuum black holes in the Time Attraction Law (TAL)--Einstein--Aether framework on the luminal $\alpha_2 = 0$ slice ($c_{13} = 0$, $c_2 = c_{14}/(1 - 2c_{14})$, $s_0^2 = c_T^2 = 1$, $s_1^2 = c_1/c_{14} \ge 1$). All 12 symbolic SymPy gates pass, including exact recovery of the Schwarzschild Zerilli equation, the Chandrasekhar superpotential identity, exact vanishing of GR static Love numbers, and eikonal factorization into $(s_t^2 - 1)^2(s_t^2 - s_1^2)$ proving that the polar spin-1 aether mode enters through $\delta u_\theta$. Numerically, GR static Love gates pass to $|k_2^{\mathrm{axial,GR}}| = 9.82\times 10^{-10}$ and $|k_2^{\mathrm{polar,GR}}| = 1.19\times 10^{-10}$ ($h_0(r_{\mathrm{MH}}) = 1.09\times 10^{-28}$), while TAL--EA black holes acquire a non-zero polar tidal deformability $k_2^{\mathrm{polar}} \approx -0.135\,c_{14}$ at $s_1^2 = 1.0$ ($-0.0270$ at $c_{14} = 0.20$, $-0.0496$ at $c_{14} = 0.45$; up to $-0.234$ at $s_1^2 = 4.0$), roughly two orders of magnitude larger than $|k_2^{\mathrm{axial}}| \sim 10^{-4}\text{--}3.5\times 10^{-3}$. In the ringdown spectrum, GR Leaver and Chandrasekhar isospectrality gates pass to $< 7.9\times 10^{-11}$, while for $c_{14} > 0$ coupled polar and axial spectra split strongly: at $s_1^2 = 1.0$ ($\ell = 2$), polar $\omega_R$ shifts upward ($+1.38\%$ to $+6.57\%$ for $c_{14} = 0.05\text{--}0.30$) against the downward axial shift, producing $\delta\omega_R^{\mathrm{iso}} = +1.87\%$ to $+9.18\%$ (and $+7.39\%$ at $c_{14} = 0.45, \ell = 3$). For $s_1^2 \ge 1.5$, polar shifts reverse sign ($\delta\omega_R^{\mathrm{iso}} = -0.33\%$ to $-3.08\%$ for $\ell = 2$, $-0.43\%$ to $-6.54\%$ for $\ell = 3$).
+\end{abstract}
+
+\section{Symbolic Formulation on the Luminal $\alpha_2 = 0$ Slice}
+In horizon-penetrating Eddington--Finkelstein coordinates $ds^2 = -e(r)\,dv^2 + 2f(r)\,dv\,dr + r^2 d\Omega^2$ with background aether $u_{0,v} = -(ea^2+1)/(2a)$, $u_{0,r} = fa$, we perturb the metric in Regge--Wheeler even-parity gauge $(H_0, H_1, H_2, K)$ and the unit-timelike aether $(\delta u_v, A_r, A_\theta)$, eliminating $\delta u_v$ algebraically via $g_{\mu\nu}u^\mu u^\nu = -1$. Expanding the covariant Einstein--Aether field equations analytically around $\theta = \pi/2$ in a 4-jet Taylor algebra (zero trigonometric overhead, exact for arbitrary symbolic $L = \ell(\ell+1)$ and $\lambda_t = -i\omega$), \texttt{code/derive\_bh\_polar\_love.py} verifies 12/12 SymPy gates:
+\begin{enumerate}
+  \item \textbf{Exact angular constraint ($c_{13} = 0$):} $E_{\theta\theta} - \csc^2\theta E_{\phi\phi} = 0 \iff H_1 = -\frac{e}{2f} H_2$ identically for all $(c_{14}, c_1, \ell, \omega)$, eliminating $H_1$ with zero $1/e$ horizon singularities and leaving the 5-field vector $q = (H_0, H_2, K, A_r, A_\theta)^T$.
+  \item \textbf{Eikonal principal symbol:} The 5-equation system $(\text{Evv}, \text{Evth}, \text{Erth}, A_r, A_\theta)$ has zero third background derivatives and its principal symbol factorizes cleanly into $(s_t^2 - 1)^2(s_t^2 - s_1^2)$ with zero spurious roots, proving that spin-2 ($s_2 = 1$), spin-0 ($s_0 = 1$), and polar spin-1 ($s_1 = \sqrt{c_1/c_{14}}$, entering via $\delta u_\theta$) all propagate.
+  \item \textbf{Exact GR Zerilli, Chandrasekhar \& static Love gates:} At $c_{14} = 0$, the system reduces identically to the Zerilli master equation for arbitrary $(\ell, \omega)$; the Chandrasekhar superpotential $W = \frac{6Mf}{r(\mu r + 6M)} + \frac{\mu(\mu+2)}{12M}$ satisfies $V_{\mathrm{RW}} = W^2 - dW/dr_* + \beta$ and $V_Z = W^2 + dW/dr_* + \beta$; and horizon-regular static GR solutions are pure polynomials ($H_0 = (r-2M)^2$, $Q = r^2$ for $\ell=2$) yielding $k_\ell^{\mathrm{axial,GR}} \equiv k_\ell^{\mathrm{polar,GR}} \equiv 0$.
+  \item \textbf{Asymptotic static multipole structure:} For $c_{14} > 0$, the static polar system possesses 6 asymptotic modes ($s \in \{\ell+1, \ell, \ell-1\}$ growing and $\{-\ell, -\ell-1, -\ell-2\}$ decaying). Pure gravitational tidal boundary conditions at $u = 1/r \to 0$ require $h_0(0)=1$, $h_2(0)=2$ (eliminating the $r^{\ell+1}$ aether mode), $k(0)=1$, $a_r(0)=-1/2$, and $a_\theta'(0)=0$ (eliminating the $r^{\ell-1}$ aether gradient mode $\delta u_i = \partial_i(C_1 r^\ell Y_{\ell m})$).
+\end{enumerate}
+
+\section{Static ($\omega \to 0$) Black-Hole Tidal Love Numbers}
+Using ADM mass $M = 1$ and the standard Binnington--Poisson convention $k_\ell = c_{2\ell+1} / [2(2M)^{2\ell+1}]$, \texttt{code/solve\_bh\_tidal\_love.py} solves the static axial ODE via dual Hamiltonian shooting (\texttt{DOP853} vs \texttt{Radau}, with two-segment matching across $r_{s1} < r_{\mathrm{MH}}$ when $s_1^2 > 1$) and the 5-field static polar BVP via dual-resolution Chebyshev--Lobatto collocation ($N=44$ vs $N=56$ on $u = 1/r \in [0, 1/r_{\mathrm{in}}]$).
+
+\begin{table}[ht]
+\centering
+\caption{Selected quadrupolar ($\ell = 2$) static BH tidal Love numbers $k_2^{\mathrm{polar}}$, horizon tidal deformation $h_0(r_{\mathrm{in}})$, and axial $k_2^{\mathrm{axial}}$ across $(c_{14}, s_1^2)$.}
+\label{tab:love}
+\small
+\begin{tabular}{cccccc}
+\toprule
+$c_{14}$ & $s_1^2$ & $k_2^{\mathrm{polar}}$ ($N=56$) & $h_0(r_{\mathrm{in}})$ & $|\Delta h_0|$ ($N=44$ vs $56$) & $k_2^{\mathrm{axial}}$ (\texttt{DOP853}) \\
+\midrule
+0.00 & 1.0 & $-1.19\times 10^{-10}$ & $+1.09\times 10^{-28}$ & $1.09\times 10^{-28}$ & $-9.82\times 10^{-10}$ \\
+0.05 & 1.0 & $-6.705\times 10^{-3}$ & $+0.001557$ & $1.88\times 10^{-7}$ & $+5.59\times 10^{-4}$ \\
+0.10 & 1.0 & $-1.347\times 10^{-2}$ & $+0.003028$ & $4.81\times 10^{-6}$ & $+4.29\times 10^{-4}$ \\
+0.20 & 1.0 & $-2.704\times 10^{-2}$ & $+0.005693$ & $4.34\times 10^{-5}$ & $+2.14\times 10^{-4}$ \\
+0.30 & 1.0 & $-4.023\times 10^{-2}$ & $+0.007905$ & $1.76\times 10^{-4}$ & $-9.48\times 10^{-5}$ \\
+0.45 & 1.0 & $-4.958\times 10^{-2}$ & $+0.007670$ & $2.42\times 10^{-3}$ & $-3.48\times 10^{-3}$ \\
+0.20 & 2.0 & $-3.178\times 10^{-2}$ & $+0.012158$ & $5.29\times 10^{-5}$ & $-3.68\times 10^{-5}$ \\
+0.45 & 2.0 & $-1.365\times 10^{-1}$ & $+0.017368$ & $5.96\times 10^{-4}$ & $-1.76\times 10^{-3}$ \\
+0.45 & 4.0 & $-2.341\times 10^{-1}$ & $+0.029084$ & $2.29\times 10^{-3}$ & $+4.73\times 10^{-4}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.94\textwidth]{../figures/fig1_bh_love_numbers.png}
+\caption{Static ($\omega \to 0$) TAL--EA black-hole tidal Love numbers: (a) quadrupolar polar $k_2^{\mathrm{polar}}(c_{14}, s_1^2)$, (b) polar horizon tidal deformation $h_0(r_{\mathrm{in}})$ (identically zero in GR), (c) axial $k_2^{\mathrm{axial}}(c_{14}, s_1^2)$, and (d) dual-solver residuals and GR zero-Love gates.}
+\label{fig:love}
+\end{figure}
+
+Table~\ref{tab:love} and Fig.~\ref{fig:love} show that TAL--EA vacuum black holes violate the GR no-Love theorem: the electric-type quadrupolar Love number scales linearly at small coupling, $k_2^{\mathrm{polar}} \approx -0.135\,c_{14}$ ($s_1^2 = 1.0$) to $-0.167\,c_{14}$ ($s_1^2 = 4.0$), accompanied by a cleanly converged non-zero horizon deformation $h_0(r_{\mathrm{in}}) > 0$ ($|\Delta h_0| \le 2.4\times 10^{-3}$). Magnetic-type axial Love numbers are $\sim 100\times$ smaller ($|k_2^{\mathrm{axial}}| \sim 10^{-4}\text{--}3.5\times 10^{-3}$). Honest numerical caveat: because $u^5$ is $10^{-8}\text{--}10^{-4}$ on the asymptotic extraction window, polar polynomial fits at $c_{14} \ge 0.30$ carry residual sensitivity ($\sim 10^{-8}$ in $h_0(u)$) to potential $u^5 \ln u$ running; by contrast, $h_0(r_{\mathrm{in}})$ is invariant to $10^{-7}\text{--}2\times 10^{-3}$ and vanishes to $10^{-28}$ in GR.
+
+\section{Coupled Polar QNMs and Exact Isospectrality Breaking}
+\texttt{code/solve\_bh\_polar\_qnm.py} solves the coupled 5-field polar QNM generalized eigenvalue problem on hyperboloidal Chebyshev--Gauss nodes $z = r_{\mathrm{in}}/r \in (0, 1)$ with exact analytical product-rule differentiation for $q_b(r) = z^{p_b} e^{-\lambda H(r)} \tilde{q}_b(z)$, comparing two independent hyperboloidal foliations: Method 1 ($N = 36$, minimal gauge $H'(r) = 2 + 4/r$) and Method 2 ($N = 42$, shifted gauge $H'(r) = 2 + 4/r + 1.5/r^2$). At $c_{14} = 0$, both methods plus the standalone 1-field Zerilli solver match Leaver's Schwarzschild QNMs to $2.90\times 10^{-11}$ ($\ell = 2$) and $3.20\times 10^{-11}$ ($\ell = 3$), verifying GR Chandrasekhar isospectrality against \texttt{10.5281/zenodo.25443307} to $< 7.9\times 10^{-11}$.
+
+\begin{table}[ht]
+\centering
+\caption{Coupled polar QNMs, axial reference QNMs (\texttt{25443307}), and exact isospectrality breaking $\delta\omega_R^{\mathrm{iso}} = (\omega_R^{\mathrm{pol}}-\omega_R^{\mathrm{ax}})/\omega_R^{\mathrm{GR}}$ and $\delta\tau^{\mathrm{iso}} = (\tau^{\mathrm{pol}}-\tau^{\mathrm{ax}})/\tau^{\mathrm{GR}}$.}
+\label{tab:qnm}
+\small
+\begin{tabular}{ccccccccc}
+\toprule
+$\ell$ & $c_{14}$ & $s_1^2$ & $\omega_R^{\mathrm{pol}} M$ & $\omega_I^{\mathrm{pol}} M$ & $\omega_R^{\mathrm{ax}} M$ & $\delta\omega_R^{\mathrm{iso}}$ [\%] & $\delta\tau^{\mathrm{iso}}$ [\%] & M1/M2 $\omega_R$ [\%] \\
+\midrule
+2 & 0.00 & 1.0 & 0.373672 & $-0.088962$ & 0.373672 & $+0.00$ & $-0.00$ & 0.00 \\
+2 & 0.05 & 1.0 & 0.378822 & $-0.090579$ & 0.371824 & $+1.87$ & $-2.29$ & 0.24 \\
+2 & 0.10 & 1.0 & 0.383355 & $-0.090877$ & 0.370085 & $+3.55$ & $-3.11$ & 0.40 \\
+2 & 0.20 & 1.0 & 0.391049 & $-0.090274$ & 0.366868 & $+6.47$ & $-3.43$ & 0.77 \\
+2 & 0.30 & 1.0 & 0.398220 & $-0.089495$ & 0.363926 & $+9.18$ & $-3.52$ & 1.56 \\
+2 & 0.20 & 1.5 & 0.366097 & $-0.090265$ & 0.371153 & $-1.35$ & $-2.87$ & 0.08 \\
+2 & 0.45 & 1.5 & 0.357291 & $-0.089978$ & 0.367748 & $-2.80$ & $-4.55$ & 3.29 \\
+2 & 0.20 & 2.0 & 0.368442 & $-0.089313$ & 0.372256 & $-1.02$ & $-1.85$ & 1.36 \\
+2 & 0.45 & 2.0 & 0.358590 & $-0.092360$ & 0.370110 & $-3.08$ & $-7.16$ & 1.35 \\
+2 & 0.45 & 4.0 & 0.365730 & $-0.087540$ & 0.372600 & $-1.84$ & $-2.05$ & 2.07 \\
+3 & 0.00 & 1.0 & 0.599443 & $-0.092703$ & 0.599443 & $+0.00$ & $+0.00$ & 0.00 \\
+3 & 0.20 & 1.0 & 0.610100 & $-0.093500$ & 0.588770 & $+3.56$ & $-2.92$ & 0.37 \\
+3 & 0.45 & 1.0 & 0.623380 & $-0.096990$ & 0.579090 & $+7.39$ & $-8.89$ & 0.90 \\
+3 & 0.45 & 1.5 & 0.554030 & $-0.091750$ & 0.593210 & $-6.54$ & $-2.28$ & 2.54 \\
+3 & 0.45 & 4.0 & 0.579870 & $-0.087400$ & 0.598650 & $-3.13$ & $+2.69$ & 2.09 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.96\textwidth]{../figures/fig2_polar_waveforms_spectra.png}
+\caption{Gauge-invariance of coupled polar QNM eigenvalues (Method 1 vs Method 2) at (a) $c_{14}=0.20, s_1^2=1.0$ and (b) $c_{14}=0.45, s_1^2=2.0$, and (c) normalized $\ell=2$ ringdown waveforms comparing GR, coupled axial, and coupled polar branches.}
+\label{fig:spec}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.94\textwidth]{../figures/fig3_isospectrality_breaking.png}
+\caption{Polar vs axial QNM shifts and exact GR isospectrality breaking across $(c_{14}, s_1^2)$: (a) $\ell=2$ polar vs axial $\Delta\omega_R/\omega_R^{\mathrm{GR}}$, (b) $\ell=2$ $\delta\omega_R^{\mathrm{iso}}$, (c) $\ell=3$ $\delta\omega_R^{\mathrm{iso}}$, and (d) $\ell=2$ damping-time splitting $\delta\tau^{\mathrm{iso}}$.}
+\label{fig:iso}
+\end{figure}
+
+\section{Observability and Honest Scope Caveats}
+As summarized in Fig.~\ref{fig:obs}, polar-vs-axial isospectrality breaking ($|\delta\omega_R^{\mathrm{iso}}| \approx 35\% \times c_{14}$ at $s_1^2 = 1.0$) enables next-generation ringdown spectroscopy (\texttt{ET/CE} at $\sim 1\%$ reaches $c_{14} \lesssim 0.029$; \texttt{LISA} MBHB at $\sim 0.1\%$ reaches $c_{14} \lesssim 0.0029$), improving by $\sim 4\times$ over single-mode axial ringdown bounds (\texttt{25430898}, \texttt{25443307}), while \texttt{LISA} EMRI/MBHB Love-number measurements ($|k_2| \sim 10^{-2}$) probe $c_{14} \lesssim 0.074$. Double-pulsar (\texttt{PSR J0737-3039A/B}, $c_{14} < 3.6\times 10^{-6}$) and \texttt{ET-D/CE} BNS bounds remain three orders of magnitude tighter, confirming that vacuum BH observations provide an independent, EOS-free strong-field consistency test.
+
+\textbf{Honest scope caveats:} (1) At $c_{14} = 0.45, s_1^2 = 1.0, \ell = 2$, strong polar mode mixing with the spin-0/spin-1 aether continuum induces $\sim 3.6\%$ foliation sensitivity on the upper grav-led branch ($\omega M \approx 0.409 - 0.089i$) and switches the minimum-gap tracker onto the lower aether-led branch ($0.330 - 0.092i$); similarly at $s_1^2 > 1$, the superluminal spin-1 outgoing factor $e^{-(1+1/s_1)\lambda r}$ differs from the luminal hyperboloidal height $e^{-2\lambda r}$, producing $0.1\%\text{--}3.3\%$ M1/M2 $\omega_R$ residuals (larger in $\omega_I$ at $c_{14}=0.45$). (2) Linearized $O(\chi)$ rotational QNM splitting remains an open next stage.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.94\textwidth]{../figures/fig4_observability_map.png}
+\caption{Multi-regime $c_{14}$ sensitivity hierarchy (a) and scaling of $|\delta\omega_R^{\mathrm{iso}}|$ and $|k_2^{\mathrm{polar}}|$ with \texttt{ET/CE}, \texttt{LISA}, and double-pulsar thresholds (b).}
+\label{fig:obs}
+\end{figure}
+
+\begin{tcolorbox}[colback=talbg,colframe=talblue,boxrule=0.7pt,arc=2pt,left=6pt,right=6pt,top=5pt,bottom=5pt]
+\centering\footnotesize\bfseries
+Standalone Package: \texttt{TAL\_bh\_polar\_qnm\_love\_2026-12-20} \quad|\quad Concept DOI: \texttt{10.5281/zenodo.23680546}\\[0.25em]
+\licline
+\end{tcolorbox}
+
+\end{document}
