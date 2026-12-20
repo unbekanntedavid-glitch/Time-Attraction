@@ -1,0 +1,187 @@
+{
+  "meta": {
+    "package": "TAL_bh_polar_qnm_love_hardened_2026-12-20",
+    "caveat_spin": "All QNM deviations in this hardened static-background package are evaluated at spin chi = 0; binary black-hole merger remnants observed by LVK typically have dimensionless spin chi_f ~ 0.68. Therefore, the implied c14 upper bounds reported here are indicative non-rotating benchmarks pending a dedicated rotating O(chi) and O(chi^2) TAL-EA perturbation calculation."
+  },
+  "published_benchmarks": {
+    "LVK_GWTC3_pSEOB_joint": {
+      "citation": "Abbott et al. (LVK), Tests of General Relativity with GWTC-3, arXiv:2112.06861v3 (2021/2025), Eq. (18), pSEOBNRv4HM joint 90% CI",
+      "df_220_lo": -0.01,
+      "df_220_hi": 0.05,
+      "df_220_sym_abs": 0.05,
+      "dtau_220_lo": 0.03,
+      "dtau_220_hi": 0.25
+    },
+    "LVK_GWTC3_pSEOB_hier": {
+      "citation": "Abbott et al. (LVK), arXiv:2112.06861v3, Eqs. (19)-(20), pSEOBNRv4HM hierarchical 90% CI",
+      "df_220_lo": -0.05,
+      "df_220_hi": 0.09,
+      "df_220_sym_abs": 0.09,
+      "dtau_220_lo": -0.09,
+      "dtau_220_hi": 0.34
+    },
+    "LVK_GW250114_pSEOB": {
+      "citation": "LVK Collaboration, Black Hole Spectroscopy and Tests of GR with GW250114, arXiv:2509.08099v1 (2025), pSEOBNRv5PHM 90% CI",
+      "df_220_lo": 0.0,
+      "df_220_hi": 0.04,
+      "df_220_sym_abs": 0.04,
+      "dtau_220_lo": -0.1,
+      "dtau_220_hi": 0.09
+    },
+    "O5_high_SNR_proj": {
+      "citation": "Projected O5 / high-SNR ringdown benchmark (|delta f_220| < 1%)",
+      "df_220_sym_abs": 0.01
+    },
+    "ET_CE_LISA_proj": {
+      "citation": "Bhagwat et al., Phys. Rev. D 105, 124063 (2022) \u2014 projected ET/CE/LISA spectroscopy (|delta f_220| < 0.1%)",
+      "df_220_sym_abs": 0.001
+    },
+    "BBH_tidal_O3_Chia2024": {
+      "citation": "Chia, Edwards, Wadekar et al., Phys. Rev. D 110, 063007 (2024) \u2014 O3 templated BBH tidal search (10^2 <= Lambda_tilde <= 10^6)",
+      "Lambda_min_probed": 100.0
+    },
+    "BBH_tidal_LISA_Cardoso2017": {
+      "citation": "Cardoso et al., Phys. Rev. D 95, 084014 (2017), arXiv:1701.01116 \u2014 projected LISA BBH Love sensitivity sigma(k_2) ~ 0.01-0.1",
+      "k2_sigma_optimistic": 0.01,
+      "k2_sigma_baseline": 0.05
+    }
+  },
+  "implied_c14_bounds_by_s1_sq": {
+    "1.0": {
+      "GWTC3_joint_5pct": {
+        "polar_c14_max_central": 0.24660337712695965,
+        "polar_c14_max_conservative": 0.30243813756452337,
+        "axial_c14_max_central": null,
+        "axial_c14_max_conservative": null
+      },
+      "GW250114_4pct": {
+        "polar_c14_max_central": 0.17861185794622772,
+        "polar_c14_max_conservative": 0.21484827699857756,
+        "axial_c14_max_central": null,
+        "axial_c14_max_conservative": null
+      },
+      "O5_1pct": {
+        "polar_c14_max_central": 0.03969247558402905,
+        "polar_c14_max_conservative": 0.04414043803358672,
+        "axial_c14_max_central": 0.10252581621746176,
+        "axial_c14_max_conservative": 0.1046538362524222
+      },
+      "ET_CE_LISA_0p1pct": {
+        "polar_c14_max_central": 0.003969242074728259,
+        "polar_c14_max_conservative": 0.004414043803358672,
+        "axial_c14_max_central": 0.009945217448406802,
+        "axial_c14_max_conservative": 0.010112970976085172
+      },
+      "LISA_k2_0p05": {
+        "polar_c14_max_central": 0.33907048561309633,
+        "polar_c14_max_conservative": null
+      },
+      "LISA_k2_0p01": {
+        "polar_c14_max_central": 0.07242867476916448,
+        "polar_c14_max_conservative": 0.08797810842500631
+      }
+    },
+    "1.5": {
+      "GWTC3_joint_5pct": {
+        "polar_c14_max_central": 0.28741111205929426,
+        "polar_c14_max_conservative": null,
+        "axial_c14_max_central": null,
+        "axial_c14_max_conservative": null
+      },
+      "GW250114_4pct": {
+        "polar_c14_max_central": 0.2262965071492542,
+        "polar_c14_max_conservative": 0.2712287772492156,
+        "axial_c14_max_central": null,
+        "axial_c14_max_conservative": null
+      },
+      "O5_1pct": {
+        "polar_c14_max_central": 0.04631944584228534,
+        "polar_c14_max_conservative": 0.1097427482074705,
+        "axial_c14_max_central": 0.28878621518208986,
+        "axial_c14_max_conservative": 0.329533485605144
+      },
+      "ET_CE_LISA_0p1pct": {
+        "polar_c14_max_central": 0.004631938185011375,
+        "polar_c14_max_conservative": 0.011959806849159406,
+        "axial_c14_max_central": 0.04332683273865541,
+        "axial_c14_max_conservative": 0.08261726972420314
+      },
+      "LISA_k2_0p05": {
+        "polar_c14_max_central": 0.32248470991746486,
+        "polar_c14_max_conservative": null
+      },
+      "LISA_k2_0p01": {
+        "polar_c14_max_central": 0.06652358693560267,
+        "polar_c14_max_conservative": 0.0862275011005866
+      }
+    },
+    "2.0": {
+      "GWTC3_joint_5pct": {
+        "polar_c14_max_central": null,
+        "polar_c14_max_conservative": null,
+        "axial_c14_max_central": null,
+        "axial_c14_max_conservative": null
+      },
+      "GW250114_4pct": {
+        "polar_c14_max_central": 0.29225982829358044,
+        "polar_c14_max_conservative": 0.299728553240331,
+        "axial_c14_max_central": null,
+        "axial_c14_max_conservative": null
+      },
+      "O5_1pct": {
+        "polar_c14_max_central": 0.10025979288174747,
+        "polar_c14_max_conservative": 0.120214392568491,
+        "axial_c14_max_central": null,
+        "axial_c14_max_conservative": null
+      },
+      "ET_CE_LISA_0p1pct": {
+        "polar_c14_max_central": 0.011633764146346438,
+        "polar_c14_max_conservative": 0.024306571141629367,
+        "axial_c14_max_central": 0.0770523669607993,
+        "axial_c14_max_conservative": 0.1430709621244345
+      },
+      "LISA_k2_0p05": {
+        "polar_c14_max_central": 0.2904611296506694,
+        "polar_c14_max_conservative": null
+      },
+      "LISA_k2_0p01": {
+        "polar_c14_max_central": 0.0631894204126571,
+        "polar_c14_max_conservative": 0.09213681743938033
+      }
+    },
+    "4.0": {
+      "GWTC3_joint_5pct": {
+        "polar_c14_max_central": null,
+        "polar_c14_max_conservative": null,
+        "axial_c14_max_central": null,
+        "axial_c14_max_conservative": null
+      },
+      "GW250114_4pct": {
+        "polar_c14_max_central": 0.42182567353511025,
+        "polar_c14_max_conservative": 0.4452142393653219,
+        "axial_c14_max_central": null,
+        "axial_c14_max_conservative": null
+      },
+      "O5_1pct": {
+        "polar_c14_max_central": 0.08201043602701844,
+        "polar_c14_max_conservative": 0.08671519454867328,
+        "axial_c14_max_central": null,
+        "axial_c14_max_conservative": null
+      },
+      "ET_CE_LISA_0p1pct": {
+        "polar_c14_max_central": 0.007873521291494158,
+        "polar_c14_max_conservative": 0.008588190499864968,
+        "axial_c14_max_central": 0.22540689867661262,
+        "axial_c14_max_conservative": 0.40532229027708866
+      },
+      "LISA_k2_0p05": {
+        "polar_c14_max_central": 0.27392128745225514,
+        "polar_c14_max_conservative": null
+      },
+      "LISA_k2_0p01": {
+        "polar_c14_max_central": 0.05847284422910571,
+        "polar_c14_max_conservative": 0.1218382130115438
+      }
+    }
+  }
+}

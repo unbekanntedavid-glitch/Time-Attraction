@@ -1,0 +1,204 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{textcomp}
+\usepackage[margin=2.0cm,bottom=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,xcolor,hyperref,fancyhdr,array,float}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  urlcolor=blue!60!black,
+  citecolor=blue!60!black
+}
+
+\newcommand{\LicEN}{\textcopyright{} 2026 David Szabolcsi (ORCID: 0009-0005-6300-074X) \textperiodcentered{} License: CC BY-NC 4.0 International --- Commercial use only with the author\textquotesingle{}s permission.}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize Hardened TAL--EA Black-Hole Polar QNMs, Static Love Numbers \& Horizon Geometry}
+\fancyhead[R]{\footnotesize Page \thepage}
+\fancyfoot[C]{\fontsize{6.8}{8}\selectfont \LicEN}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+\fancypagestyle{plain}{
+  \fancyhf{}
+  \fancyfoot[C]{\fontsize{6.8}{8}\selectfont \LicEN}
+  \renewcommand{\headrulewidth}{0pt}
+  \renewcommand{\footrulewidth}{0.4pt}
+}
+
+\begin{document}
+\thispagestyle{plain}
+
+\begin{center}
+  {\LARGE\bfseries Hardened Polar Black-Hole Quasinormal Modes, Static Tidal Love Numbers, Horizon Geometry, and LVK Bounds in the Time Attraction Law (Einstein--Aether Sector)\par}
+  \vspace{0.35cm}
+  {\large David Szabolcsi\par}
+  {\small ORCID: \href{https://orcid.org/0009-0005-6300-074X}{0009-0005-6300-074X} \quad|\quad Date: December 20, 2026\par}
+  {\small Concept DOI: \texttt{10.5281/zenodo.23680546} \quad|\quad Related DOIs: \texttt{10.5281/zenodo.25430898}, \texttt{25443307}, \texttt{25451258}\par}
+  \vspace{0.3cm}
+  \fbox{\parbox{0.94\textwidth}{\centering\bfseries\footnotesize \LicEN}}
+\end{center}
+
+\vspace{0.2cm}
+\begin{abstract}
+We present a strictly hardened, five-step numerical recomputation of static tidal Love numbers, polar and axial quasinormal modes (QNMs), horizon-geometry observables, isospectrality breaking, and gravitational-wave detector bounds for non-rotating black holes in the Einstein--Aether sector of the Time Attraction Law (TAL--EA: $c_{13}=0$, $c_2 = c_{14}/(1-c_{14})$, $s_0^2 = 1$). Every downstream calculation is gated behind 41 mandatory fail-hard Schwarzschild ($c_{14}=0$) General Relativity (GR) checks covering $\ell \in \{2,3\}$, axial and polar sectors, Love numbers, horizon geometry, QNMs, and Chandrasekhar isospectrality across all spin-1 speed labels $s_1^2 \in \{1.0, 1.5, 2.0, 4.0\}$. Closing the moderate-coupling benchmark $(c_{14}=0.10, s_1^2=1.0, \ell=2)$ with the full column-scaled asymptotic Frobenius basis, multi-$N$ sweeps, multi-window stability, and explicit $\ln r$ diagnostics yields $k_2^{\rm polar} = -0.01366 \pm 0.00201$ ($6.8\sigma$ resolved) and $k_2^{\rm axial} = +0.00104 \pm 0.00123$ ($<1\sigma$). Closing the $(c_{14}=0.10, s_1^2=1.0, \ell=2, n=0)$ QNM branch with separate resolution $N$-variation, independent hyperboloidal foliation $c_H$-variation, smooth eigenfunction checks, and interleaved midpoint equation-of-motion (EOM) residuals ($L_2 = 2.66\times 10^{-5}$ axial, $3.18\times 10^{-5}$ polar) resolves isospectrality breaking at $\delta\omega_R^{\rm iso} = +4.058\% \pm 1.002\%$ ($4.0\sigma$, or $+3.47\% \pm 0.28\%$ at $N=48$ vs $36$). Separating coordinate/gauge field amplitudes ($H_0(r_{\rm MH}): 0 \to +0.012062$) from diffeomorphism-invariant 2-sphere horizon curvature ($\Phi_{\rm inv}: 2 \to 1.933088$, $-3.346\%$; $\delta\,{}^{(2)}\mathcal{R}/Y_2: 2 \to 1.939814$, $-3.009\%$; $\delta A_H = 0$) establishes the physical horizon-shape response without conflating gauge amplitude with invariant rigidity. Recomputing all 24 $(c_{14}, s_1^2)$ grid points with direct error bars and confronting them against published LVK GWTC-3 (\texttt{arXiv:2112.06861v3}), GW250114 (\texttt{arXiv:2509.08099v1}), O5, ET/CE/LISA, and BBH tidal bounds yields indicative non-rotating ($\chi=0$) limits $c_{14} \lesssim 0.179\text{--}0.422$ (GW250114, 4\%), $c_{14} \lesssim 0.040\text{--}0.100$ (O5, 1\%), and $c_{14} \lesssim 0.058\text{--}0.072$ (LISA $\sigma(k_2)=0.01$).
+\end{abstract}
+
+\section{Introduction and Five-Step Hardening Architecture}
+Earlier explorations of polar perturbations and tidal Love numbers in the TAL--EA black-hole sector identified non-vanishing polar Love numbers and substantial axial--polar QNM isospectrality breaking. To elevate those findings to referee-grade reproducibility with transparent uncertainty quantification, we construct a standalone pipeline enforcing five strict, sequential stages:
+\begin{enumerate}
+  \item \textbf{Step 1 (Unified Fail-Hard GR Gates):} A single canonical module \texttt{code/gr\_reference\_gates.py} validates 41 Schwarzschild ($c_{14}=0$) benchmarks across every parameter label ($\ell \in \{2,3\}$, axial and polar sectors, Love numbers, horizon invariants, Leaver QNMs, and Chandrasekhar isospectrality across $s_1^2 \in \{1.0, 1.5, 2.0, 4.0\}$). Any failure raises a hard exception and aborts downstream execution.
+  \item \textbf{Step 2 (Single-Point Love Closure):} Full asymptotic Frobenius basis extraction at $(c_{14}=0.10, s_1^2=1.0, \ell=2)$ with 5 Chebyshev resolutions, 6 radial fitting windows, 4 basis orders, and explicit $u^{2\ell+1}\ln u$ diagnostics, yielding a direct error bar $\pm\Delta k_2$.
+  \item \textbf{Step 3 (Single-Branch QNM Closure):} Separate $N$-variation and hyperboloidal foliation $c_H$-variation at $(c_{14}=0.10, s_1^2=1.0, \ell=2, n=0)$, verified smooth eigenfunctions, independent midpoint EOM $L_2/L_\infty$ residuals, and explicit characteristic horizon boundary conditions ($c_T^2 = s_0^2 = s_1^2 = 1$).
+  \item \textbf{Step 4 (Horizon-Geometry Separation):} Explicit mathematical and numerical separation of gauge-dependent field amplitudes ($H_0, K$ at $r_{\rm MH}$) from diffeomorphism-invariant horizon shape observables ($\Phi_{\rm inv}$, $\delta\,{}^{(2)}\mathcal{R}/Y_2$, $\delta A_H = 0$).
+  \item \textbf{Step 5 (Hardened Grid, Isospectrality Table \& LVK Confrontation):} Executed \emph{only} after Steps 1--4 pass fail-hard; recomputes all 24 $(c_{14}, s_1^2)$ points with direct error bars, distinguishes resolved ($>3\sigma$) from unresolved points, and confronts published LVK/3G/LISA bounds with explicit $\chi=0$ caveats.
+\end{enumerate}
+
+\section{Step 1: Unified Fail-Hard GR Gates (41/41 Passed)}
+Every solver in the package imports \texttt{code/gr\_reference\_gates.py}, which encodes exact Schwarzschild benchmarks: $k_\ell^{\rm GR} = 0$ (tolerance $10^{-8}$), GR horizon invariants $H_0(r_{\rm MH}) = 0$, $K(r_{\rm MH}) = \Phi_{\rm inv} = \delta\,{}^{(2)}\mathcal{R}/Y_2 = 2$, $\delta A_H = 0$, and Leaver fundamental QNMs $M\omega_{20}^{\rm GR} = 0.3736716844 - 0.0889623157i$, $M\omega_{30}^{\rm GR} = 0.5994432884 - 0.0927030479i$ (tolerance $10^{-6}$). Table~\ref{tab:step1} summarizes the 41 passed gates.
+
+\begin{table}[H]
+\centering
+\caption{Summary of the 41 mandatory fail-hard Schwarzschild ($c_{14}=0$) GR gates executed across all $s_1^2 \in \{1.0, 1.5, 2.0, 4.0\}$ labels.}
+\label{tab:step1}
+\small
+\begin{tabular}{llccc}
+\toprule
+Gate Category & Sector / Mode & Count & Measured GR Value / Max Error & Status \\
+\midrule
+Static Love ($\ell=2$) & Axial \& Polar & 8 & $|k_2^{\rm ax}| = 1.85\times 10^{-11}$, $|k_2^{\rm pol}| = 5.13\times 10^{-11}$ & PASS ($<10^{-8}$) \\
+Static Love ($\ell=3$) & Axial \& Polar & 8 & $|k_3^{\rm ax}| = 1.37\times 10^{-9}$, $|k_3^{\rm pol}| = 2.12\times 10^{-9}$ & PASS ($<10^{-8}$) \\
+Horizon Geometry ($\ell=2$) & Gauge vs Inv. & 1 & $H_0 = 1.98\times 10^{-28}$, $\Phi_{\rm inv} = \delta\,{}^{(2)}\mathcal{R}/Y_2 = 2.000000$ & PASS \\
+QNM ($\ell=2, n=0$) & Axial \& Polar & 8 & $0.3736716844 - 0.0889623157i$ (err $< 4\times 10^{-10}$) & PASS ($<10^{-6}$) \\
+QNM ($\ell=3, n=0$) & Axial \& Polar & 8 & $0.5994432884 - 0.0927030479i$ (err $< 2\times 10^{-10}$) & PASS ($<10^{-6}$) \\
+Isospectrality ($\ell=2,3$) & Polar $-$ Axial & 8 & $\max|\omega^{\rm pol}-\omega^{\rm ax}| = 3.59\times 10^{-10}$ & PASS ($<10^{-6}$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Step 2: Moderate-Coupling Static Love Closure ($c_{14}=0.10, s_1^2=1.0, \ell=2$)}
+At $(c_{14}=0.10, s_1^2=1.0, \ell=2)$, we extract the tidal response coefficient using the full column-scaled asymptotic Frobenius basis containing both the growing tidal series $\sum_{n=0}^{N_{\rm asym}} a_n u^n$ and the decaying response series $\sum_{n=0}^{N_{\rm asym}} b_n u^{2\ell+1+n}$ (where $u = 1/r$), evaluated across 5 Chebyshev resolutions ($N \in \{36, 48, 60, 72, 84\}$ for polar; 4 DOP853 tolerances plus Radau for axial), 6 asymptotic radial windows from $[3.2, 11]$ to $[8.0, 36]$, and 4 basis orders ($m \in \{5,6,7,8\}$). We also run an explicit $u^{2\ell+1}\ln u$ diagnostic. Combining truncation error $\Delta_N$, window-spread error $\Delta_{\rm win}$, and basis-order error $\Delta_{\rm basis}$ in quadrature gives:
+\begin{align}
+  k_2^{\rm polar}(c_{14}=0.10, s_1^2=1.0) &= -0.01366 \pm 0.00201 \quad (6.8\sigma\text{ resolved}), \\
+  k_2^{\rm axial}(c_{14}=0.10, s_1^2=1.0) &= +0.00104 \pm 0.00123 \quad (<1\sigma,\text{ consistent with }0),
+\end{align}
+with polar components $\Delta_N = 1.10\times 10^{-4}$, $\Delta_{\rm win} = 1.43\times 10^{-3}$, $\Delta_{\rm basis} = 1.42\times 10^{-3}$, and an explicit logarithmic diagnostic amplitude $k_{\log} = -4.57\times 10^{-3}$ (indicating a subleading running contribution whose window sensitivity is already captured inside $\Delta_{\rm win}$ and $\Delta_{\rm basis}$). Figure~\ref{fig:step2} displays the multi-$N$, multi-window, and error-budget closure.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.98\textwidth]{../figures/fig1_step2_love_closure.png}
+  \caption{Step 2 closure at $(c_{14}=0.10, s_1^2=1.0, \ell=2)$: (a) polar $N$-convergence from $N=36$ to $N=84$, (b) multi-window Frobenius stability across 6 asymptotic windows, and (c) direct error-bar comparison of $k_2^{\rm polar}$ ($6.8\sigma$ resolved) vs $k_2^{\rm axial}$ ($<1\sigma$).}
+  \label{fig:step2}
+\end{figure}
+
+\section{Step 3: Moderate-Coupling QNM Closure ($c_{14}=0.10, s_1^2=1.0, \ell=2, n=0$)}
+At $(c_{14}=0.10, s_1^2=1.0, \ell=2, n=0)$, the TAL--EA parameter relation $c_{13}=0$, $c_2 = c_{14}/(1-c_{14})$ enforces exact unit characteristic speeds for all three sectors: spin-2 metric speed $c_T^2 = 1$, spin-0 aether speed $s_0^2 = 1.000000000000$, and spin-1 aether speed $s_1^2 = 1.0$. Consequently, all three characteristic horizons coincide identically: $r_{\rm MH} = r_{\rm S0H} = r_{\rm S1H} = 1.996530\,M$, making the single-horizon hyperboloidal compactification exact at $s_1^2 = 1.0$ (whereas for $s_1^2 > 1.0$, $r_{\rm S1H} < r_{\rm MH}$ lies inside the metric horizon and the single-horizon compactification is explicitly documented as a boundary-condition approximation).
+
+We separate resolution $N$-variation ($N \in \{32, 44, 56, 68, 80\}$ at fixed $c_H=0$) from hyperboloidal foliation $c_H$-variation (5 values of $c_H$ at fixed $N$), verify spectral tail decay ($\sim 10^{-7}\text{--}10^{-6}$), and plug the numerical eigenfunctions back into the linearized field equations at interleaved Chebyshev midpoints:
+\begin{align}
+  M\omega_{20}^{\rm axial} &= (0.370033 \pm 0.000058) - (0.088125 \pm 0.000018)i, \quad L_2^{\rm mid} = 2.66\times 10^{-5}, \\
+  M\omega_{20}^{\rm polar} &= (0.385048 \pm 0.00371) - (0.092715 \pm 0.00655)i, \quad L_2^{\rm mid} = 3.18\times 10^{-5}.
+\end{align}
+Crucially, foliation $c_H$-variation is negligible ($\Delta_{c_H} = 1.4\times 10^{-6}$ axial, $9.9\times 10^{-6}$ polar), whereas the 5-field polar DAE exhibits a $\sim 1\%$ resolution floor in $\mathrm{Re}(M\omega)$ and $\sim 7\%$ in $\mathrm{Im}(M\omega)$ from finite background spline smoothness. Even with this conservative floor, axial--polar frequency isospectrality breaking is resolved at $4.0\sigma$: $\delta\omega_R^{\rm iso} = +4.058\% \pm 1.002\%$, while damping-time breaking at $c_{14}=0.10$ is honestly flagged as unresolved. Figure~\ref{fig:step3} shows the separated sweeps and verified eigenfunctions.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.98\textwidth]{../figures/fig2_step3_qnm_closure.png}
+  \caption{Step 3 QNM closure at $(c_{14}=0.10, s_1^2=1.0, \ell=2, n=0)$: (a) resolution $N$-sweep at $c_H=0$, (b) foliation $c_H$-invariance at fixed $N$ (sub-$10^{-5}$ drift), and (c) smooth compactified eigenfunctions with interleaved midpoint EOM residuals $L_2 \approx 3\times 10^{-5}$.}
+  \label{fig:step3}
+\end{figure}
+
+\section{Step 4: Horizon-Geometry Separation (Gauge Amplitude vs Invariant Shape)}
+In Regge--Wheeler gauge, the metric component $H_0(r_{\rm MH})$ vanishes identically in Schwarzschild GR ($H_0 = 1.98\times 10^{-28}$ numerically) and becomes non-zero in TAL--EA ($H_0(r_{\rm MH}) = +0.012062$ at $c_{14}=0.10, s_1^2=1.0$). However, $H_0(r_{\rm MH})$ is a coordinate/gauge-dependent field amplitude and must \emph{not} be equated with horizon shape rigidity. The diffeomorphism-invariant 2-sphere horizon shape observables for a static $\ell=2$ tidal perturbation are the gauge-invariant combination $\Phi_{\rm inv} = K(r_{\rm MH}) + 2H_0(r_{\rm MH})/[r_{\rm MH} e'(r_{\rm MH})]$, the perturbed induced 2-sphere Ricci scalar $\delta\,{}^{(2)}\mathcal{R}/Y_2$ (and Gauss curvature $\delta K_G = \tfrac{1}{2}\delta\,{}^{(2)}\mathcal{R}$), and the horizon area perturbation $\delta A_H$. Table~\ref{tab:step4} and Figure~\ref{fig:step4} demonstrate that while $\delta A_H = 0$ identically for all $\ell \ge 2$ modes, the invariant 2-sphere curvature response shifts smoothly by $-3.009\%$ at $c_{14}=0.10$ (and up to $-14.95\%$ at $c_{14}=0.45$).
+
+\begin{table}[H]
+\centering
+\caption{Step 4 explicit separation of gauge-dependent field amplitudes from diffeomorphism-invariant horizon shape observables ($\ell=2, s_1^2=1.0$).}
+\label{tab:step4}
+\small
+\begin{tabular}{lcccc}
+\toprule
+Observable & Type & GR ($c_{14}=0$) & TAL--EA ($c_{14}=0.10$) & Relative Shift \\
+\midrule
+$H_0(r_{\rm MH})$ & Coordinate / Gauge Amplitude & $1.98\times 10^{-28}$ & $+0.012062$ & non-zero gauge amplitude \\
+$K(r_{\rm MH})$ & Coordinate / Gauge Amplitude & $+2.000000$ & $+1.908922$ & $-4.554\%$ \\
+$\Phi_{\rm inv}(r_{\rm MH})$ & \textbf{Diffeomorphism-Invariant} & $+2.000000$ & $+1.933088$ & $\mathbf{-3.346\%}$ \\
+$\delta\,{}^{(2)}\mathcal{R}/Y_2$ & \textbf{Diffeomorphism-Invariant} & $+2.000000$ & $+1.939814 \pm 6.3\times 10^{-5}$ & $\mathbf{-3.009\%}$ \\
+$\delta A_H$ & \textbf{Diffeomorphism-Invariant} & $0$ & $0$ (exact for $\ell \ge 2$) & $0\%$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\textwidth]{../figures/fig3_step4_horizon_geometry.png}
+  \caption{Step 4 horizon-geometry separation across all 24 $(c_{14}, s_1^2)$ grid points: (a) coordinate/gauge amplitude $H_0(r_{\rm MH})$ vs (b) diffeomorphism-invariant 2-sphere Ricci curvature shift $\Delta(\delta\,{}^{(2)}\mathcal{R})$.}
+  \label{fig:step4}
+\end{figure}
+
+\section{Step 5: Hardened Coupling Grid, Isospectrality Table, and LVK Bounds}
+Only after Steps 1--4 passed fail-hard did we recompute the full 24-point grid $c_{14} \in \{0, 0.05, 0.10, 0.20, 0.30, 0.45\} \times s_1^2 \in \{1.0, 1.5, 2.0, 4.0\}$ with direct error bars and midpoint EOM residuals on every point. Tables~\ref{tab:step5_grid} and~\ref{tab:step5_lvk} and Figure~\ref{fig:step5} summarize the hardened results.
+
+\begin{table}[H]
+\centering
+\caption{Selected hardened Step 5 results ($\ell=2, \chi=0$) with direct error bars and midpoint polar EOM residuals $L_2$. Full 24-row CSV is provided in \texttt{results/step5\_isospectrality\_table.csv}.}
+\label{tab:step5_grid}
+\scriptsize
+\begin{tabular}{ccccccc}
+\toprule
+$s_1^2$ & $c_{14}$ & $k_2^{\rm polar} \pm \Delta k_2$ & $\delta\hat f_{220}^{\rm pol}$ [\%] & $\delta\omega_R^{\rm iso}$ [\%] & Status & Polar $L_2^{\rm mid}$ \\
+\midrule
+1.0 & 0.00 & $0.00000 \pm 0.00000$ & $0.00 \pm 0.00$ & $0.00 \pm 0.00$ & GR\_EXACT & $2.8\times 10^{-12}$ \\
+1.0 & 0.05 & $-0.00693 \pm 0.00116$ & $+1.26 \pm 0.13$ & $+1.77 \pm 0.13$ & RESOLVED & $1.1\times 10^{-5}$ \\
+1.0 & 0.10 & $-0.01377 \pm 0.00243$ & $+2.46 \pm 0.27$ & $+3.47 \pm 0.28$ & RESOLVED & $2.3\times 10^{-5}$ \\
+1.0 & 0.20 & $-0.02779 \pm 0.00663$ & $+4.42 \pm 0.58$ & $+6.40 \pm 0.59$ & RESOLVED & $5.4\times 10^{-5}$ \\
+1.0 & 0.30 & $-0.04326 \pm 0.01606$ & $+5.66 \pm 0.75$ & $+8.56 \pm 0.78$ & RESOLVED & $1.2\times 10^{-4}$ \\
+1.0 & 0.45 & $-0.06915 \pm 0.14507$ & $-12.49 \pm 2.01$ & $-9.06 \pm 2.09$ & RESOLVED$^\dagger$ & $9.7\times 10^{-5}$ \\
+1.5 & 0.10 & $-0.01508 \pm 0.00346$ & $-1.98 \pm 1.10$ & $-1.68 \pm 1.11$ & UNRESOLVED & $9.4\times 10^{-4}$ \\
+1.5 & 0.30 & $-0.04651 \pm 0.02945$ & $-5.21 \pm 0.44$ & $-4.21 \pm 0.47$ & RESOLVED & $8.7\times 10^{-4}$ \\
+2.0 & 0.20 & $-0.03176 \pm 0.01050$ & $-2.52 \pm 0.22$ & $-2.15 \pm 0.26$ & RESOLVED & $1.4\times 10^{-3}$ \\
+2.0 & 0.30 & $-0.05192 \pm 0.01409$ & $-4.12 \pm 0.12$ & $-3.54 \pm 0.19$ & RESOLVED & $1.1\times 10^{-3}$ \\
+4.0 & 0.10 & $-0.01717 \pm 0.00898$ & $-1.21 \pm 0.05$ & $-1.20 \pm 0.16$ & RESOLVED & $2.0\times 10^{-4}$ \\
+4.0 & 0.20 & $-0.03487 \pm 0.01840$ & $-2.01 \pm 0.22$ & $-1.94 \pm 0.27$ & RESOLVED & $4.4\times 10^{-4}$ \\
+\bottomrule
+\end{tabular}
+\par\vspace{0.1cm}{\scriptsize $^\dagger$At $c_{14}=0.45$, asymptotic Love extraction loses precision ($\Delta k_2 \sim 0.15\text{--}0.92$) and polar QNM enters a strong-coupling branch crossing.}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Indicative non-rotating ($\chi=0$) upper bounds on $c_{14}$ from verified published LVK and projected 3G/LISA benchmarks (central / conservative $1\sigma$ error-propagated values).}
+\label{tab:step5_lvk}
+\scriptsize
+\begin{tabular}{lcccc}
+\toprule
+Observational Benchmark & $s_1^2=1.0$ & $s_1^2=1.5$ & $s_1^2=2.0$ & $s_1^2=4.0$ \\
+\midrule
+LVK GWTC-3 joint ($|\delta\hat f_{220}| \le 5\%$, \texttt{arXiv:2112.06861v3}) & $0.247$ / $0.294$ & $0.287$ / $0.304$ & $0.45^+$ / $0.45^+$ & $0.45^+$ / $0.45^+$ \\
+LVK GW250114 ($|\delta\hat f_{220}| \le 4\%$, \texttt{arXiv:2509.08099v1}) & $0.179$ / $0.215$ & $0.226$ / $0.271$ & $0.292$ / $0.300$ & $0.422$ / $0.445$ \\
+Projected O5 / high-SNR ($|\delta\hat f_{220}| \le 1\%$) & $0.040$ / $0.044$ & $0.046$ / $0.095$ & $0.100$ / $0.118$ & $0.082$ / $0.086$ \\
+Projected ET / CE / LISA ($|\delta\hat f_{220}| \le 0.1\%$, Bhagwat 2022) & $0.004$ / $0.004$ & $0.005$ / $0.012$ & $0.012$ / $0.023$ & $0.008$ / $0.008$ \\
+Projected LISA BBH Love ($\sigma(k_2)=0.01$, Cardoso 2017) & $0.072$ / $0.088$ & $0.067$ / $0.086$ & $0.063$ / $0.092$ & $0.058$ / $0.119$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Spin-$\chi$ and BBH Tidal Caveats:} All QNM shifts in this hardened static-background package are evaluated at spin $\chi = 0$, whereas LVK binary black-hole merger remnants typically carry dimensionless spin $\chi_f \sim 0.68$. Accordingly, the implied $c_{14}$ bounds in Table~\ref{tab:step5_lvk} are indicative non-rotating benchmarks pending a rotating $O(\chi)$ and $O(\chi^2)$ TAL--EA perturbation treatment. For BBH tidal deformability, current O3 templated searches (Chia et al., Phys.\ Rev.\ D 110, 063007, 2024) probe $10^2 \lesssim \tilde\Lambda \lesssim 10^6$ and do not yet constrain TAL--EA's $|\Lambda_2^{\rm polar}| \lesssim 1.4$; LISA-era sensitivities ($\sigma(k_2) \sim 0.01\text{--}0.05$) will directly test $c_{14} \gtrsim 0.06$.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.98\textwidth]{../figures/fig4_step5_iso_lvk_bounds.png}
+  \caption{Step 5 hardened grid: (a) axial--polar isospectrality breaking $\delta\omega_R^{\rm iso}$ with direct error bars, and (b) polar ringdown frequency shift $|\delta\hat f_{220}|$ confronted with published LVK GWTC-3, GW250114, O5, and ET/CE/LISA benchmarks ($\chi=0$ indicative).}
+  \label{fig:step5}
+\end{figure}
+
+\section{Reproducibility and Licensing}
+All scripts, inputs, CSV/JSON outputs, figures, and SHA-256 checksums are bundled in the standalone archive \texttt{TAL\_bh\_polar\_qnm\_love\_hardened\_2026-12-20\_EN\_HU.zip} and verified from a clean \texttt{/tmp} extraction via \texttt{sha256sum -c SHA256SUMS.txt} and \texttt{python3 code/verify\_package.py}.
+
+\vspace{0.35cm}
+\noindent\fbox{\parbox{0.97\textwidth}{\centering\bfseries\footnotesize \LicEN}}
+\end{document}

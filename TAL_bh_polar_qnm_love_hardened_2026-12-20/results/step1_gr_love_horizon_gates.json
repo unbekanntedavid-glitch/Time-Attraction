@@ -1,0 +1,196 @@
+{
+  "n_gates": 17,
+  "n_passed": 17,
+  "all_passed": true,
+  "gates": [
+    {
+      "gate": "GR_LOVE_axial_ell2_s1sq1.0",
+      "sector": "axial",
+      "ell": 2,
+      "s1_sq_label": 1.0,
+      "value": -1.8487136849732632e-11,
+      "reference": 0.0,
+      "abs_err": 1.8487136849732632e-11,
+      "tol": 1e-08,
+      "passed": true
+    },
+    {
+      "gate": "GR_LOVE_polar_ell2_s1sq1.0",
+      "sector": "polar",
+      "ell": 2,
+      "s1_sq_label": 1.0,
+      "value": -5.134558912556902e-11,
+      "reference": 0.0,
+      "abs_err": 5.134558912556902e-11,
+      "tol": 1e-08,
+      "passed": true
+    },
+    {
+      "gate": "GR_LOVE_axial_ell2_s1sq1.5",
+      "sector": "axial",
+      "ell": 2,
+      "s1_sq_label": 1.5,
+      "value": -1.8487136849732632e-11,
+      "reference": 0.0,
+      "abs_err": 1.8487136849732632e-11,
+      "tol": 1e-08,
+      "passed": true
+    },
+    {
+      "gate": "GR_LOVE_polar_ell2_s1sq1.5",
+      "sector": "polar",
+      "ell": 2,
+      "s1_sq_label": 1.5,
+      "value": -5.134558912556902e-11,
+      "reference": 0.0,
+      "abs_err": 5.134558912556902e-11,
+      "tol": 1e-08,
+      "passed": true
+    },
+    {
+      "gate": "GR_LOVE_axial_ell2_s1sq2.0",
+      "sector": "axial",
+      "ell": 2,
+      "s1_sq_label": 2.0,
+      "value": -1.8487136849732632e-11,
+      "reference": 0.0,
+      "abs_err": 1.8487136849732632e-11,
+      "tol": 1e-08,
+      "passed": true
+    },
+    {
+      "gate": "GR_LOVE_polar_ell2_s1sq2.0",
+      "sector": "polar",
+      "ell": 2,
+      "s1_sq_label": 2.0,
+      "value": -5.134558912556902e-11,
+      "reference": 0.0,
+      "abs_err": 5.134558912556902e-11,
+      "tol": 1e-08,
+      "passed": true
+    },
+    {
+      "gate": "GR_LOVE_axial_ell2_s1sq4.0",
+      "sector": "axial",
+      "ell": 2,
+      "s1_sq_label": 4.0,
+      "value": -1.8487136849732632e-11,
+      "reference": 0.0,
+      "abs_err": 1.8487136849732632e-11,
+      "tol": 1e-08,
+      "passed": true
+    },
+    {
+      "gate": "GR_LOVE_polar_ell2_s1sq4.0",
+      "sector": "polar",
+      "ell": 2,
+      "s1_sq_label": 4.0,
+      "value": -5.134558912556902e-11,
+      "reference": 0.0,
+      "abs_err": 5.134558912556902e-11,
+      "tol": 1e-08,
+      "passed": true
+    },
+    {
+      "gate": "GR_HORIZON_ell2",
+      "ell": 2,
+      "H0_rMH": 1.9800408721047383e-28,
+      "K_rMH": 1.9999999999961362,
+      "Phi_inv": 1.9999999999961362,
+      "delta_R2_over_Y": 1.9999999999961362,
+      "err_H0": 1.9800408721047383e-28,
+      "err_K": 3.86379817030047e-12,
+      "err_Phi": 3.86379817030047e-12,
+      "err_R2": 3.86379817030047e-12,
+      "passed": true
+    },
+    {
+      "gate": "GR_LOVE_axial_ell3_s1sq1.0",
+      "sector": "axial",
+      "ell": 3,
+      "s1_sq_label": 1.0,
+      "value": 1.3651656122397905e-09,
+      "reference": 0.0,
+      "abs_err": 1.3651656122397905e-09,
+      "tol": 1e-08,
+      "passed": true
+    },
+    {
+      "gate": "GR_LOVE_polar_ell3_s1sq1.0",
+      "sector": "polar",
+      "ell": 3,
+      "s1_sq_label": 1.0,
+      "value": -2.115020238474097e-09,
+      "reference": 0.0,
+      "abs_err": 2.115020238474097e-09,
+      "tol": 1e-08,
+      "passed": true
+    },
+    {
+      "gate": "GR_LOVE_axial_ell3_s1sq1.5",
+      "sector": "axial",
+      "ell": 3,
+      "s1_sq_label": 1.5,
+      "value": 1.3651656122397905e-09,
+      "reference": 0.0,
+      "abs_err": 1.3651656122397905e-09,
+      "tol": 1e-08,
+      "passed": true
+    },
+    {
+      "gate": "GR_LOVE_polar_ell3_s1sq1.5",
+      "sector": "polar",
+      "ell": 3,
+      "s1_sq_label": 1.5,
+      "value": -2.115020238474097e-09,
+      "reference": 0.0,
+      "abs_err": 2.115020238474097e-09,
+      "tol": 1e-08,
+      "passed": true
+    },
+    {
+      "gate": "GR_LOVE_axial_ell3_s1sq2.0",
+      "sector": "axial",
+      "ell": 3,
+      "s1_sq_label": 2.0,
+      "value": 1.3651656122397905e-09,
+      "reference": 0.0,
+      "abs_err": 1.3651656122397905e-09,
+      "tol": 1e-08,
+      "passed": true
+    },
+    {
+      "gate": "GR_LOVE_polar_ell3_s1sq2.0",
+      "sector": "polar",
+      "ell": 3,
+      "s1_sq_label": 2.0,
+      "value": -2.115020238474097e-09,
+      "reference": 0.0,
+      "abs_err": 2.115020238474097e-09,
+      "tol": 1e-08,
+      "passed": true
+    },
+    {
+      "gate": "GR_LOVE_axial_ell3_s1sq4.0",
+      "sector": "axial",
+      "ell": 3,
+      "s1_sq_label": 4.0,
+      "value": 1.3651656122397905e-09,
+      "reference": 0.0,
+      "abs_err": 1.3651656122397905e-09,
+      "tol": 1e-08,
+      "passed": true
+    },
+    {
+      "gate": "GR_LOVE_polar_ell3_s1sq4.0",
+      "sector": "polar",
+      "ell": 3,
+      "s1_sq_label": 4.0,
+      "value": -2.115020238474097e-09,
+      "reference": 0.0,
+      "abs_err": 2.115020238474097e-09,
+      "tol": 1e-08,
+      "passed": true
+    }
+  ]
+}

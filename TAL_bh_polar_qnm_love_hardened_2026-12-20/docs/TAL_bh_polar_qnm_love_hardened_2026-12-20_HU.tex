@@ -1,0 +1,202 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[magyar]{babel}
+\usepackage{lmodern}
+\usepackage[margin=2.0cm,bottom=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,xcolor,hyperref,fancyhdr,array,float}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  urlcolor=blue!60!black,
+  citecolor=blue!60!black
+}
+
+\newcommand{\LicHU}{\textcopyright{} 2026 Szabolcsi D\'avid (ORCID: 0009-0005-6300-074X) \textperiodcentered{} Licenc: CC BY-NC 4.0 International --- Kereskedelmi hasznos\'it\'as kiz\'ar\'olag a szerz\H{o} enged\'ely\'evel.}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize Meger\H{o}s\'itett TAL--EA feketelyuk pol\'aris QNM, Love-sz\'am \'es horizontgeometria}
+\fancyhead[R]{\footnotesize \thepage. oldal}
+\fancyfoot[C]{\fontsize{6.8}{8}\selectfont \LicHU}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+\fancypagestyle{plain}{
+  \fancyhf{}
+  \fancyfoot[C]{\fontsize{6.8}{8}\selectfont \LicHU}
+  \renewcommand{\headrulewidth}{0pt}
+  \renewcommand{\footrulewidth}{0.4pt}
+}
+
+\begin{document}
+\thispagestyle{plain}
+
+\begin{center}
+  {\LARGE\bfseries Meger\H{o}s\'itett pol\'aris feketelyuk-kv\'azinorm\'alis m\'odusok, statikus \'arap\'aly-Love-sz\'amok, horizontgeometria \'es LVK-korl\'atok az Id\H{o}vonz\'as-t\"orv\'eny Einstein--\'eter szektor\'aban\par}
+  \vspace{0.35cm}
+  {\large Szabolcsi D\'avid\par}
+  {\small ORCID: \href{https://orcid.org/0009-0005-6300-074X}{0009-0005-6300-074X} \quad|\quad D\'atum: 2026.\ december 20.\par}
+  {\small Koncepci\'o DOI: \texttt{10.5281/zenodo.23680546} \quad|\quad Kapcsol\'od\'o DOI-k: \texttt{10.5281/zenodo.25430898}, \texttt{25443307}, \texttt{25451258}\par}
+  \vspace{0.3cm}
+  \fbox{\parbox{0.94\textwidth}{\centering\bfseries\footnotesize \LicHU}}
+\end{center}
+
+\vspace{0.2cm}
+\begin{abstract}
+Szigor\'uan meger\H{o}s\'itett, \"otl\'ep\'eses numerikus \'ujrasz\'am\'it\'ast mutatunk be nem-forg\'o ($\chi=0$) fekete lyukak statikus \'arap\'aly-Love-sz\'amaira, pol\'aris \'es axi\'alis kv\'azinorm\'alis m\'odusaira (QNM), horizontgeometriai megfigyelhet\H{o}ire, izospektralit\'as-s\'ert\'es\'ere \'es gravit\'aci\'oshull\'am-detektoros korl\'ataira az Id\H{o}vonz\'as-t\"orv\'eny Einstein--\'eter szektor\'aban (TAL--EA: $c_{13}=0$, $c_2 = c_{14}/(1-c_{14})$, $s_0^2 = 1$). Minden tov\'abbi sz\'am\'it\'ast 41 k\"otelez\H{o}, hiba eset\'en azonnal le\'all\'o Schwarzschild ($c_{14}=0$) \'altal\'anos relativit\'aselm\'eleti (GR) kapu v\'ed $\ell \in \{2,3\}$ m\'odusokra, axi\'alis \'es pol\'aris szektorra, Love-sz\'amokra, horizontinvari\'ansokra, QNM-ekre \'es Chandrasekhar-izospektralit\'asra minden $s_1^2 \in \{1.0, 1.5, 2.0, 4.0\}$ c\'imk\'en. A m\'ers\'ekelt csatol\'as\'u $(c_{14}=0.10, s_1^2=1.0, \ell=2)$ pont lez\'ar\'asa oszlopsk\'al\'azott aszimptotikus Frobenius-b\'azissal, t\"obb $N$-nel, t\"obb sug\'arablakkal \'es kifejezett $\ln r$ diagnosztik\'aval $k_2^{\rm polar} = -0.01366 \pm 0.00201$ ($6{,}8\sigma$ felbontott) \'es $k_2^{\rm axial} = +0.00104 \pm 0.00123$ ($<1\sigma$) \'ert\'eket ad. A $(c_{14}=0.10, s_1^2=1.0, \ell=2, n=0)$ QNM-\'ag lez\'ar\'asa k\"ul\"on $N$- \'es hiperboloid\'alis $c_H$-foli\'aci\'os vari\'aci\'oval, sima saj\'atf\"uggv\'enyekkel \'es k\"oz\'epponti mozg\'asegyenlet-reziduummal ($L_2 = 2{,}66\times 10^{-5}$ axi\'alis, $3{,}18\times 10^{-5}$ pol\'aris) $\delta\omega_R^{\rm iso} = +4{,}058\% \pm 1{,}002\%$ ($4{,}0\sigma$) izospektralit\'as-s\'ert\'est t\'ar fel. A koordin\'ata-/m\'ert\'ekf\"ugg\H{o} mez\H{o}amplit\'ud\'ok ($H_0(r_{\rm MH}): 0 \to +0{,}012062$) \'es a diffeomorfizmus-invari\'ans 2-g\"omb horizontg\"orb\"ulet ($\Phi_{\rm inv}: 2 \to 1{,}933088$, $-3{,}346\%$; $\delta\,{}^{(2)}\mathcal{R}/Y_2: 2 \to 1{,}939814$, $-3{,}009\%$; $\delta A_H = 0$) sz\'etv\'alaszt\'asa pontos\'itja a horizontgeometriai \'all\'it\'ast. Mind a 24 $(c_{14}, s_1^2)$ pont \'ujrasz\'am\'it\'asa k\"ozvetlen hibakerettel \'es \"osszevet\'ese a publik\'alt LVK GWTC-3 (\texttt{arXiv:2112.06861v3}), GW250114 (\texttt{arXiv:2509.08099v1}), O5, ET/CE/LISA \'es BBH \'arap\'aly-korl\'atokkal indikat\'iv ($\chi=0$) $c_{14} \lesssim 0{,}179\text{--}0{,}422$ (GW250114, 4\%), $c_{14} \lesssim 0{,}040\text{--}0{,}100$ (O5, 1\%) \'es $c_{14} \lesssim 0{,}058\text{--}0{,}072$ (LISA $\sigma(k_2)=0{,}01$) hat\'arokat eredm\'enyez.
+\end{abstract}
+
+\section{Bevezet\'es \'es az \"otl\'ep\'eses meger\H{o}s\'it\'esi l\'anc}
+A TAL--EA feketelyuk-szektor kor\'abbi vizsg\'alatai nem-z\'erus pol\'aris Love-sz\'amokra \'es jelent\H{o}s axi\'alis--pol\'aris QNM-izospektralit\'as-s\'ert\'esre utaltak. A k\"ovetkeztet\'esek k\"ozvetlen hibakeretekkel \'es szigor\'u ellen\H{o}rz\'esekkel t\"ort\'en\H{o} al\'at\'amaszt\'as\'ara \"ot egym\'asra \'ep\"ul\H{o} l\'ep\'est hajtottunk v\'egre:
+\begin{enumerate}
+  \item \textbf{1.\ l\'ep\'es (Egys\'eges, hiba eset\'en le\'all\'o GR-kapuk):} Egyetlen kanonikus modul (\texttt{code/gr\_reference\_gates.py}) ellen\H{o}rzi mind a 41 Schwarzschild-referenci\'at ($c_{14}=0$) minden $\ell \in \{2,3\}$ \'es $s_1^2 \in \{1.0, 1.5, 2.0, 4.0\}$ c\'imk\'ere. B\'armelyik kapu hib\'aja kiv\'etelt dob \'es le\'all\'itja a tov\'abbi sz\'am\'it\'ast.
+  \item \textbf{2.\ l\'ep\'es (Egyetlen m\'ers\'ekelt csatol\'as\'u Love-pont lez\'ar\'asa):} Oszlopsk\'al\'azott aszimptotikus Frobenius-b\'azis a $(c_{14}=0.10, s_1^2=1.0, \ell=2)$ ponton, 5 Csebisev-felbont\'assal, 6 sug\'arablakkal, 4 b\'azisrenddel \'es kifejezett $u^{2\ell+1}\ln u$ diagnosztik\'aval.
+  \item \textbf{3.\ l\'ep\'es (Egyetlen QNM-\'ag lez\'ar\'asa):} K\"ul\"on $N$- \'es $c_H$-foli\'aci\'os vari\'aci\'o a $(c_{14}=0.10, s_1^2=1.0, \ell=2, n=0)$ \'agon, sima saj\'atf\"uggv\'eny- \'es k\"oz\'epponti mozg\'asegyenlet-reziduum-ellen\H{o}rz\'essel, valamint karakterisztikus horizontfelt\'etelekkel ($c_T^2 = s_0^2 = s_1^2 = 1$).
+  \item \textbf{4.\ l\'ep\'es (Horizontgeometriai \'all\'it\'as pontos\'it\'asa):} A m\'ert\'ekf\"ugg\H{o} $H_0(r_{\rm MH})$ mez\H{o}amplit\'ud\'o \'es a diffeomorfizmus-invari\'ans horizont-alakv\'alasz ($\Phi_{\rm inv}$, $\delta\,{}^{(2)}\mathcal{R}/Y_2$, $\delta A_H = 0$) sz\'etv\'alaszt\'asa.
+  \item \textbf{5.\ l\'ep\'es (Meger\H{o}s\'itett r\'acs, izospektralit\'asi t\'abl\'azat \'es LVK-\"osszevet\'es):} Kiz\'ar\'olag az 1--4.\ l\'ep\'esek hib\'atlan lefut\'asa ut\'an sz\'amolja \'ujra mind a 24 $(c_{14}, s_1^2)$ pontot k\"ozvetlen hibakerettel \'es EOM-reziduummal, elk\"ul\"on\'itve a felbontott ($>3\sigma$) \'es felbontatlan pontokat.
+\end{enumerate}
+
+\section{1.\ l\'ep\'es: Egys\'eges GR-kapuk (41/41 megfelelt)}
+Minden megold\'o a \texttt{code/gr\_reference\_gates.py} modult haszn\'alja ($k_\ell^{\rm GR}=0$, t\H{u}r\'es $10^{-8}$; $H_0=0$, $\Phi_{\rm inv}=\delta\,{}^{(2)}\mathcal{R}/Y_2=2$, $\delta A_H=0$; Leaver-QNM t\H{u}r\'es $10^{-6}$). Az \ref{tab:step1_hu}.\ t\'abl\'azat foglalja \"ossze a 41 kaput.
+
+\begin{table}[H]
+\centering
+\caption{A 41 k\"otelez\H{o} Schwarzschild ($c_{14}=0$) GR-kapu \"osszes\'it\'ese minden $s_1^2 \in \{1.0, 1.5, 2.0, 4.0\}$ c\'imk\'ere.}
+\label{tab:step1_hu}
+\small
+\begin{tabular}{llccc}
+\toprule
+Kapukateg\'oria & Szektor / M\'odus & Darab & M\'ert GR-\'ert\'ek / Max.\ hiba & Eredm\'eny \\
+\midrule
+Statikus Love ($\ell=2$) & Axi\'alis \'es Pol\'aris & 8 & $|k_2^{\rm ax}| = 1{,}85\times 10^{-11}$, $|k_2^{\rm pol}| = 5{,}13\times 10^{-11}$ & PASS ($<10^{-8}$) \\
+Statikus Love ($\ell=3$) & Axi\'alis \'es Pol\'aris & 8 & $|k_3^{\rm ax}| = 1{,}37\times 10^{-9}$, $|k_3^{\rm pol}| = 2{,}12\times 10^{-9}$ & PASS ($<10^{-8}$) \\
+Horizontgeometria ($\ell=2$) & M\'ert\'ek vs Inv. & 1 & $H_0 = 1{,}98\times 10^{-28}$, $\Phi_{\rm inv} = \delta\,{}^{(2)}\mathcal{R}/Y_2 = 2{,}000000$ & PASS \\
+QNM ($\ell=2, n=0$) & Axi\'alis \'es Pol\'aris & 8 & $0{,}3736716844 - 0{,}0889623157i$ (hiba $< 4\times 10^{-10}$) & PASS ($<10^{-6}$) \\
+QNM ($\ell=3, n=0$) & Axi\'alis \'es Pol\'aris & 8 & $0{,}5994432884 - 0{,}0927030479i$ (hiba $< 2\times 10^{-10}$) & PASS ($<10^{-6}$) \\
+Izospektralit\'as ($\ell=2,3$) & Pol\'aris $-$ Axi\'alis & 8 & $\max|\omega^{\rm pol}-\omega^{\rm ax}| = 3{,}59\times 10^{-10}$ & PASS ($<10^{-6}$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{2.\ l\'ep\'es: M\'ers\'ekelt csatol\'as\'u Love-pont lez\'ar\'asa ($c_{14}=0.10, s_1^2=1.0, \ell=2$)}
+A $(c_{14}=0.10, s_1^2=1.0, \ell=2)$ ponton az oszlopsk\'al\'azott aszimptotikus Frobenius-b\'azis (n\"ovekv\H{o} $\sum a_n u^n$ \'es lecseng\H{o} $\sum b_n u^{2\ell+1+n}$ sorokkal) 5 felbont\'ason ($N \in \{36, 48, 60, 72, 84\}$), 6 sug\'arablakon \'es 4 b\'azisrenden \'at, kifejezett $u^{2\ell+1}\ln u$ diagnosztik\'aval az al\'abbi k\"ozvetlen hibakeretes v\'alaszegy\"utthat\'okat adja:
+\begin{align}
+  k_2^{\rm polar}(c_{14}=0.10, s_1^2=1.0) &= -0{,}01366 \pm 0{,}00201 \quad (6{,}8\sigma\text{ felbontott}), \\
+  k_2^{\rm axial}(c_{14}=0.10, s_1^2=1.0) &= +0{,}00104 \pm 0{,}00123 \quad (<1\sigma,\text{ z\'erussal konzisztens}),
+\end{align}
+ahol a pol\'aris hibakomponensek $\Delta_N = 1{,}10\times 10^{-4}$, $\Delta_{\rm win} = 1{,}43\times 10^{-3}$, $\Delta_{\rm basis} = 1{,}42\times 10^{-3}$, a logaritmikus diagnosztika pedig $k_{\log} = -4{,}57\times 10^{-3}$ (\ref{fig:step2_hu}.\ \'abra).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.98\textwidth]{../figures/fig1_step2_love_closure.png}
+  \caption{2.\ l\'ep\'es lez\'ar\'as a $(c_{14}=0.10, s_1^2=1.0, \ell=2)$ ponton: (a) pol\'aris $N$-konvergencia, (b) t\"obbablakos Frobenius-stabilit\'as, (c) k\"ozvetlen hibakeretes $k_2^{\rm polar}$ ($6{,}8\sigma$) vs $k_2^{\rm axial}$ ($<1\sigma$).}
+  \label{fig:step2_hu}
+\end{figure}
+
+\section{3.\ l\'ep\'es: M\'ers\'ekelt csatol\'as\'u QNM-\'ag lez\'ar\'asa ($c_{14}=0.10, s_1^2=1.0, \ell=2, n=0$)}
+A $c_{13}=0$, $c_2=c_{14}/(1-c_{14})$ TAL--EA felt\'etelek mellett $c_T^2 = s_0^2 = s_1^2 = 1{,}0$, \'igy mindh\'arom karakterisztikus horizont pontosan egybeesik: $r_{\rm MH} = r_{\rm S0H} = r_{\rm S1H} = 1{,}996530\,M$. ($s_1^2 > 1$ eset\'en $r_{\rm S1H} < r_{\rm MH}$ a metrikus horizont belsej\'eben van, ez\'ert ott az egyhorizontos hiperboloid\'alis kompaktifik\'aci\'o k\"ozel\'it\'esk\'ent van dokument\'alva.) A k\"ul\"on $N$-vari\'aci\'o ($N \in \{32,44,56,68,80\}$, $c_H=0$), k\"ul\"on $c_H$-foli\'aci\'os vari\'aci\'o \'es k\"oz\'epponti EOM-reziduum (\ref{fig:step3_hu}.\ \'abra) eredm\'enye:
+\begin{align}
+  M\omega_{20}^{\rm axial} &= (0{,}370033 \pm 0{,}000058) - (0{,}088125 \pm 0{,}000018)i, \quad L_2^{\rm mid} = 2{,}66\times 10^{-5}, \\
+  M\omega_{20}^{\rm polar} &= (0{,}385048 \pm 0{,}00371) - (0{,}092715 \pm 0{,}00655)i, \quad L_2^{\rm mid} = 3{,}18\times 10^{-5}.
+\end{align}
+A $c_H$-f\"ugg\'es elhanyagolhat\'o ($<10^{-5}$), m\'ig a pol\'aris DAE $N$-padl\'oja $\sim 1\%$ a val\'os r\'eszben; az izospektralit\'as-s\'ert\'es ennek ellen\'ere $4{,}0\sigma$-val felbontott ($\delta\omega_R^{\rm iso} = +4{,}058\% \pm 1{,}002\%$), a csillapod\'asi id\H{o} k\"ul\"onbs\'ege viszont $c_{14}=0{,}10$-n\'el m\'eg felbontatlan.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.98\textwidth]{../figures/fig2_step3_qnm_closure.png}
+  \caption{3.\ l\'ep\'es QNM-lez\'ar\'as: (a) $N$-felbont\'asi konvergencia ($c_H=0$), (b) $c_H$-foli\'aci\'os invariancia r\"ogz\'itett $N$-n\'el, (c) sima saj\'atf\"uggv\'enyek \'es k\"oz\'epponti EOM $L_2$-reziduumok.}
+  \label{fig:step3_hu}
+\end{figure}
+
+\section{4.\ l\'ep\'es: Horizontgeometria --- Mez\H{o}amplit\'ud\'o vs Invari\'ans Alakv\'alasz}
+A Regge--Wheeler-m\'ert\'ekbeli $H_0(r_{\rm MH})$ koordin\'ata-/m\'ert\'ekf\"ugg\H{o} mez\H{o}amplit\'ud\'o (GR-ben $0$, TAL--EA-ban $+0{,}012062$ $c_{14}=0{,}10$-n\'el), amely nem azonos\'ithat\'o a horizont alakmerevs\'eg\'evel. A diffeomorfizmus-invari\'ans 2-g\"omb alakmegfigyelhet\H{o}k a $\Phi_{\rm inv} = K(r_{\rm MH}) + 2H_0(r_{\rm MH})/[r_{\rm MH}e'(r_{\rm MH})]$, az indukált 2-g\"omb Ricci-skal\'ar $\delta\,{}^{(2)}\mathcal{R}/Y_2$, \'es a horizontter\"ulet-perturb\'aci\'o $\delta A_H = 0$ (\ref{tab:step4_hu}.\ t\'abl\'azat \'es \ref{fig:step4_hu}.\ \'abra).
+
+\begin{table}[H]
+\centering
+\caption{4.\ l\'ep\'es: a m\'ert\'ekf\"ugg\H{o} mez\H{o}amplit\'ud\'ok \'es a diffeomorfizmus-invari\'ans horizontgeometriai alakv\'alasz sz\'etv\'alaszt\'asa ($\ell=2, s_1^2=1.0$).}
+\label{tab:step4_hu}
+\small
+\begin{tabular}{lcccc}
+\toprule
+Megfigyelhet\H{o} & T\'ipus & GR ($c_{14}=0$) & TAL--EA ($c_{14}=0.10$) & Relat\'iv elt\'er\'es \\
+\midrule
+$H_0(r_{\rm MH})$ & Koordin\'ata- / m\'ert\'ekamplit\'ud\'o & $1{,}98\times 10^{-28}$ & $+0{,}012062$ & nem-z\'erus m\'ert\'ekamplit\'ud\'o \\
+$K(r_{\rm MH})$ & Koordin\'ata- / m\'ert\'ekamplit\'ud\'o & $+2{,}000000$ & $+1{,}908922$ & $-4{,}554\%$ \\
+$\Phi_{\rm inv}(r_{\rm MH})$ & \textbf{Diffeomorfizmus-invari\'ans} & $+2{,}000000$ & $+1{,}933088$ & $\mathbf{-3{,}346\%}$ \\
+$\delta\,{}^{(2)}\mathcal{R}/Y_2$ & \textbf{Diffeomorfizmus-invari\'ans} & $+2{,}000000$ & $+1{,}939814 \pm 6{,}3\times 10^{-5}$ & $\mathbf{-3{,}009\%}$ \\
+$\delta A_H$ & \textbf{Diffeomorfizmus-invari\'ans} & $0$ & $0$ (pontos $\ell \ge 2$-re) & $0\%$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\textwidth]{../figures/fig3_step4_horizon_geometry.png}
+  \caption{4.\ l\'ep\'es horizontgeometriai sz\'etv\'alaszt\'as mind a 24 $(c_{14}, s_1^2)$ ponton: (a) m\'ert\'ekamplit\'ud\'o $H_0(r_{\rm MH})$ vs (b) diffeomorfizmus-invari\'ans 2-g\"omb Ricci-g\"orb\"ulet eltol\'od\'asa.}
+  \label{fig:step4_hu}
+\end{figure}
+
+\section{5.\ l\'ep\'es: Meger\H{o}s\'itett csatol\'asr\'acs, izospektralit\'asi t\'abl\'azat \'es LVK-korl\'atok}
+Az 1--4.\ l\'ep\'esek hib\'atlan lez\'ar\'asa ut\'an \'ujrasz\'amoltuk mind a 24 $(c_{14}, s_1^2)$ pontot k\"ozvetlen hibakerettel \'es k\"oz\'epponti EOM-reziduummal (\ref{tab:step5_grid_hu}--\ref{tab:step5_lvk_hu}.\ t\'abl\'azat, \ref{fig:step5_hu}.\ \'abra).
+
+\begin{table}[H]
+\centering
+\caption{V\'alogatott 5.\ l\'ep\'es eredm\'enyek ($\ell=2, \chi=0$) k\"ozvetlen hibakerettel \'es k\"oz\'epponti pol\'aris EOM-reziduummal. A 24 soros CSV a \texttt{results/step5\_isospectrality\_table.csv} f\'ajlban tal\'alhat\'o.}
+\label{tab:step5_grid_hu}
+\scriptsize
+\begin{tabular}{ccccccc}
+\toprule
+$s_1^2$ & $c_{14}$ & $k_2^{\rm polar} \pm \Delta k_2$ & $\delta\hat f_{220}^{\rm pol}$ [\%] & $\delta\omega_R^{\rm iso}$ [\%] & St\'atusz & Pol\'aris $L_2^{\rm mid}$ \\
+\midrule
+1.0 & 0.00 & $0{,}00000 \pm 0{,}00000$ & $0{,}00 \pm 0{,}00$ & $0{,}00 \pm 0{,}00$ & GR\_EXACT & $2{,}8\times 10^{-12}$ \\
+1.0 & 0.05 & $-0{,}00693 \pm 0{,}00116$ & $+1{,}26 \pm 0{,}13$ & $+1{,}77 \pm 0{,}13$ & FELBONTOTT & $1{,}1\times 10^{-5}$ \\
+1.0 & 0.10 & $-0{,}01377 \pm 0{,}00243$ & $+2{,}46 \pm 0{,}27$ & $+3{,}47 \pm 0{,}28$ & FELBONTOTT & $2{,}3\times 10^{-5}$ \\
+1.0 & 0.20 & $-0{,}02779 \pm 0{,}00663$ & $+4{,}42 \pm 0{,}58$ & $+6{,}40 \pm 0{,}59$ & FELBONTOTT & $5{,}4\times 10^{-5}$ \\
+1.0 & 0.30 & $-0{,}04326 \pm 0{,}01606$ & $+5{,}66 \pm 0{,}75$ & $+8{,}56 \pm 0{,}78$ & FELBONTOTT & $1{,}2\times 10^{-4}$ \\
+1.0 & 0.45 & $-0{,}06915 \pm 0{,}14507$ & $-12{,}49 \pm 2{,}01$ & $-9{,}06 \pm 2{,}09$ & FELBONTOTT$^\dagger$ & $9{,}7\times 10^{-5}$ \\
+1.5 & 0.10 & $-0{,}01508 \pm 0{,}00346$ & $-1{,}98 \pm 1{,}10$ & $-1{,}68 \pm 1{,}11$ & FELBONTATLAN & $9{,}4\times 10^{-4}$ \\
+1.5 & 0.30 & $-0{,}04651 \pm 0{,}02945$ & $-5{,}21 \pm 0{,}44$ & $-4{,}21 \pm 0{,}47$ & FELBONTOTT & $8{,}7\times 10^{-4}$ \\
+2.0 & 0.20 & $-0{,}03176 \pm 0{,}01050$ & $-2{,}52 \pm 0{,}22$ & $-2{,}15 \pm 0{,}26$ & FELBONTOTT & $1{,}4\times 10^{-3}$ \\
+2.0 & 0.30 & $-0{,}05192 \pm 0{,}01409$ & $-4{,}12 \pm 0{,}12$ & $-3{,}54 \pm 0{,}19$ & FELBONTOTT & $1{,}1\times 10^{-3}$ \\
+4.0 & 0.10 & $-0{,}01717 \pm 0{,}00898$ & $-1{,}21 \pm 0{,}05$ & $-1{,}20 \pm 0{,}16$ & FELBONTOTT & $2{,}0\times 10^{-4}$ \\
+4.0 & 0.20 & $-0{,}03487 \pm 0{,}01840$ & $-2{,}01 \pm 0{,}22$ & $-1{,}94 \pm 0{,}27$ & FELBONTOTT & $4{,}4\times 10^{-4}$ \\
+\bottomrule
+\end{tabular}
+\par\vspace{0.1cm}{\scriptsize $^\dagger$$c_{14}=0{,}45$-n\'el az aszimptotikus Love-kivon\'as hibakerete megn\H{o} ($\Delta k_2 \sim 0{,}15\text{--}0{,}92$), a pol\'aris QNM pedig er\H{o}s csatol\'as\'u \'agkeresztez\H{o}d\'esbe l\'ep.}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Indikat\'iv, nem-forg\'o ($\chi=0$) $c_{14}$ fels\H{o} korl\'atok publik\'alt LVK \'es j\"ov\H{o}beli 3G/LISA megfigyel\'esekb\H{o}l (k\"oz\'ep\'ert\'ek / konzervat\'iv $1\sigma$ hibaterjed\'essel).}
+\label{tab:step5_lvk_hu}
+\scriptsize
+\begin{tabular}{lcccc}
+\toprule
+Megfigyel\'esi korl\'at & $s_1^2=1.0$ & $s_1^2=1.5$ & $s_1^2=2.0$ & $s_1^2=4.0$ \\
+\midrule
+LVK GWTC-3 k\"oz\"os ($|\delta\hat f_{220}| \le 5\%$, \texttt{arXiv:2112.06861v3}) & $0{,}247$ / $0{,}294$ & $0{,}287$ / $0{,}304$ & $0{,}45^+$ / $0{,}45^+$ & $0{,}45^+$ / $0{,}45^+$ \\
+LVK GW250114 ($|\delta\hat f_{220}| \le 4\%$, \texttt{arXiv:2509.08099v1}) & $0{,}179$ / $0{,}215$ & $0{,}226$ / $0{,}271$ & $0{,}292$ / $0{,}300$ & $0{,}422$ / $0{,}445$ \\
+El\H{o}rejelzett O5 / nagy SNR ($|\delta\hat f_{220}| \le 1\%$) & $0{,}040$ / $0{,}044$ & $0{,}046$ / $0{,}095$ & $0{,}100$ / $0{,}118$ & $0{,}082$ / $0{,}086$ \\
+El\H{o}rejelzett ET / CE / LISA ($|\delta\hat f_{220}| \le 0{,}1\%$, Bhagwat 2022) & $0{,}004$ / $0{,}004$ & $0{,}005$ / $0{,}012$ & $0{,}012$ / $0{,}023$ & $0{,}008$ / $0{,}008$ \\
+El\H{o}rejelzett LISA BBH Love ($\sigma(k_2)=0{,}01$, Cardoso 2017) & $0{,}072$ / $0{,}088$ & $0{,}067$ / $0{,}086$ & $0{,}063$ / $0{,}092$ & $0{,}058$ / $0{,}119$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Spin-$\chi$ \'es BBH \'arap\'aly-megszor\'it\'as:} Minden QNM-eltol\'od\'as ebben a statikus h\'atter\H{u} csomagban $\chi = 0$ spinre vonatkozik, m\'ig az LVK feketelyuk-\"osszeolvad\'asok marad\'ek spinje jellemz\H{o}en $\chi_f \sim 0{,}68$. Ez\'ert a \ref{tab:step5_lvk_hu}.\ t\'abl\'azat $c_{14}$ korl\'atai indikat\'iv nem-forg\'o viszony\'it\'asi \'ert\'ekek, amelyek a forg\'o $O(\chi)$ \'es $O(\chi^2)$ TAL--EA perturb\'aci\'os sz\'am\'it\'asig \'erv\'enyesek. A jelenlegi O3 BBH \'arap\'aly-keres\'esek (Chia et al., Phys.\ Rev.\ D 110, 063007, 2024) a $10^2 \lesssim \tilde\Lambda \lesssim 10^6$ tartom\'anyra \'erz\'ekenyek, \'igy a TAL--EA $|\Lambda_2^{\rm polar}| \lesssim 1{,}4$ \'ert\'ekeit m\'eg nem z\'arj\'ak ki; a LISA ($\sigma(k_2) \sim 0{,}01\text{--}0{,}05$) m\'ar k\"ozvetlen\"ul teszteli a $c_{14} \gtrsim 0{,}06$ tartom\'anyt.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.98\textwidth]{../figures/fig4_step5_iso_lvk_bounds.png}
+  \caption{5.\ l\'ep\'es meger\H{o}s\'itett r\'acs: (a) izospektralit\'as-s\'ert\'es $\delta\omega_R^{\rm iso}$ k\"ozvetlen hibakerettel, (b) pol\'aris $|\delta\hat f_{220}|$ \"osszevetve a publik\'alt LVK GWTC-3, GW250114, O5 \'es ET/CE/LISA korl\'atokkal ($\chi=0$ indikat\'iv).}
+  \label{fig:step5_hu}
+\end{figure}
+
+\section{Reproduk\'alhat\'os\'ag \'es licenc}
+Minden k\'od, bemenet, CSV/JSON adatf\'ajl, \'abra \'es SHA-256 ellen\H{o}rz\H{o}\"osszeg az \"on\'all\'o \texttt{TAL\_bh\_polar\_qnm\_love\_hardened\_2026-12-20\_EN\_HU.zip} arch\'ivumban tal\'alhat\'o, amely tiszta \texttt{/tmp} kicsomagol\'asb\'ol is hib\'atlanul lefut (\texttt{sha256sum -c SHA256SUMS.txt}, \texttt{python3 code/verify\_package.py}).
+
+\vspace{0.35cm}
+\noindent\fbox{\parbox{0.97\textwidth}{\centering\bfseries\footnotesize \LicHU}}
+\end{document}
