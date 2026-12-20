@@ -1,0 +1,852 @@
+{
+  "meta": {
+    "date": "2026-12-20",
+    "author": "David Szabolcsi (ORCID: 0009-0005-6300-074X)",
+    "license": "CC BY-NC 4.0 International",
+    "runtime_s": 25.252,
+    "methodology": "Sequential 4-gate filter (Gate 1 dynamics -> Gate 2 matter-metric c_T/c_gamma -> Gate 3 EA distinguishability -> Gate 4 joint bounds & measurability)."
+  },
+  "symbolic_proofs": {
+    "n_passed": 11,
+    "n_total": 11,
+    "all_passed": true,
+    "proofs": {
+      "G1_a1_kinetic_matrix_pos_def": {
+        "passed": true,
+        "eigenvalues": [
+          "-c14*(3*c2 + 2)/(2*(c14 - 2))",
+          "1/(4*pi*G_star)"
+        ],
+        "note": "Diagonal 2x2 spin-0 kinetic matrix; both eigenvalues > 0 for 0 < c14 < 2, c2 > 0, G* > 0."
+      },
+      "G1_NC1_single_vector_ghost": {
+        "passed": true,
+        "det_K": "-c1**2*exp(4*phi)",
+        "sample_eigenvalues_c1_1": [
+          -1.0,
+          1.0
+        ],
+        "detail": "Relative opposite-sign kinetic eigenvalues: one mode is ALWAYS a ghost for c1 != 0."
+      },
+      "G1_NC2_b1_maxwell_degeneracy": {
+        "passed": true,
+        "s0_sq_at_c2_0": "0",
+        "abs_alpha2_limit_c2_0": "oo",
+        "detail": "Pure Maxwell (c2=0) has s0^2 = 0 (gradient instability) and |alpha2| -> oo."
+      },
+      "G1_a5_kessence_stability": {
+        "passed": true,
+        "K_pi": "P_X + 2*P_XX",
+        "cs2_kess": "P_X/(P_X + 2*P_XX)",
+        "detail": "Healthy iff P_X > 0 and P_X + 2 P_XX > 0; pure mimetic (P_X -> 0) gives c_s^2 = 0."
+      },
+      "G2_matter_metric_cT_over_cgamma": {
+        "passed": true,
+        "disformal_u_cT_over_cgamma_sq": "C/((B - C)*(c13 - 1))",
+        "gradient_disformal_cT_over_cgamma_sq": "-C/((C - D*phidot**2)*(c13 - 1))",
+        "conformal_c13_0_ratio_sq": "1",
+        "detail": "Conformal coupling preserves null cones identically; disformal B or D*phidot^2 shifts c_T/c_gamma even at c13=0."
+      },
+      "G3_a5b_boosted_X_preferred_frame": {
+        "passed": true,
+        "X_boost_expanded": "2*U*gamma_PPN*w**2 + 2*U*w**2 + 2*U + 1",
+        "coeff_U_w2": "2*gamma_PPN + 2",
+        "detail": "X = 1 + 2U + 2(1+gamma) U w^2 + O(w^4): even conformal A^2(X) g_{mu nu} generates preferred-frame alpha_1, alpha_2, alpha_2_hat!"
+      },
+      "G3_a1_conformal_BD_exact": {
+        "passed": true,
+        "one_minus_gamma_PPN": "2*alpha0**2/(alpha0**2 + 1)",
+        "Delta_SEP_BD": "2*alpha0**2*(-s_A + s_B)/(alpha0**2 + 1)",
+        "alpha2_hat_scalar": "0 (Lorentz-invariant conformal coupling)"
+      },
+      "G3_NC6_family_b_subset_algebra": {
+        "passed": true,
+        "b2_alpha2": "0",
+        "b2_s0_sq": "1",
+        "b3_alpha2_over_alpha1_small_c14": "(kappa - 1)/(8*kappa)",
+        "detail": "Both (b2) and (b3) are strict algebraic subsets of generic c13=0 EA; satisfying them never separates from generic EA."
+      },
+      "G3_b2_no_weyl_symmetry_protection": {
+        "passed": true,
+        "theta_sq_weyl_shift": "-theta**2 + (theta + 3*u_dlnOmega)**2",
+        "detail": "c2 theta^2 transforms inhomogeneously under Weyl rescaling; no Weyl/conformal/unimodular symmetry enforces c2 = c14/(1-2c14)."
+      },
+      "G3_a3_gradient_disformal_zero_static_hair": {
+        "passed": true,
+        "source_at_dphi_0": "0",
+        "detail": "At C=1, phi = const is an exact solution with zero static NS/Solar-System hair; rolling phidot != 0 is crushed by GW170817 Gate 2."
+      },
+      "G4_BD_dipole_Pdot_derivation": {
+        "passed": true,
+        "Pdot_b_dip_BD": "-4*pi**2*G_star*d_alpha**2*m1*m2/(P_b*c**3*(m1 + m2))"
+      }
+    }
+  },
+  "tov_sly4_bd_sensitivities": {
+    "J0337_NS": {
+      "M_msun": 1.4359,
+      "R_km": 11.707200570500074,
+      "C": 0.18110955595555736,
+      "s_BD": 0.16909190306982796
+    },
+    "J1738_NS": {
+      "M_msun": 1.46,
+      "R_km": 11.691441071673914,
+      "C": 0.18439750363123286,
+      "s_BD": 0.17312704971233073
+    },
+    "J1012_NS": {
+      "M_msun": 1.83,
+      "R_km": 11.215418751954665,
+      "C": 0.2409382903659546,
+      "s_BD": 0.251697422657059
+    },
+    "J0348_NS": {
+      "M_msun": 2.01,
+      "R_km": 10.581310498625538,
+      "C": 0.2804960983663186,
+      "s_BD": 0.3223844697282125
+    },
+    "J0737_A": {
+      "M_msun": 1.338185,
+      "R_km": 11.781345186916715,
+      "C": 0.1677225683696038,
+      "s_BD": 0.15353850904576608
+    },
+    "J0737_B": {
+      "M_msun": 1.248868,
+      "R_km": 11.817674158982848,
+      "C": 0.15604675898543796,
+      "s_BD": 0.14029483272638923
+    }
+  },
+  "gate4_detailed": {
+    "a1_conformal_linear_bd_plus_ea": {
+      "J0348_ANT13": {
+        "chi2_gr_joint": 4.982258827111963,
+        "chi2_gr_5p_ss": 4.148610433917256,
+        "pure_ea_c14_95cl_sly4_s1_1": 1.6582371872770719e-06,
+        "pure_bd_c14_0_max_alpha0_sq_95cl": 2.9666711331900294e-06,
+        "pure_bd_c14_0_max_1_minus_gamma": 5.933324664157054e-06,
+        "pure_bd_c14_0_more_snr_formal": 7.807006137048754,
+        "pure_bd_c14_0_more_snr_conservative": 2.966662332078527,
+        "profiled_joint_max_alpha0_sq_95cl": 2.966671133001665e-06,
+        "profiled_joint_c14_at_max": 0.0,
+        "profiled_joint_max_1_minus_gamma": 5.933324663780327e-06,
+        "profiled_joint_more_snr_formal": 7.807006136553062,
+        "profiled_joint_more_snr_conservative": 2.9666623318901637
+      },
+      "J0348_FRESH_OBS": {
+        "chi2_gr_joint": 21.145261517027603,
+        "chi2_gr_5p_ss": 20.311613123832895,
+        "pure_ea_c14_95cl_sly4_s1_1": 5.558514528635044e-07,
+        "pure_bd_c14_0_max_alpha0_sq_95cl": 1.706041792160342e-06,
+        "pure_bd_c14_0_max_1_minus_gamma": 3.4120777631734226e-06,
+        "pure_bd_c14_0_more_snr_formal": 4.4895760041755555,
+        "pure_bd_c14_0_more_snr_conservative": 1.7060388815867114,
+        "profiled_joint_max_alpha0_sq_95cl": 1.7060417804446953e-06,
+        "profiled_joint_c14_at_max": 0.0,
+        "profiled_joint_max_1_minus_gamma": 3.412077739742208e-06,
+        "profiled_joint_more_snr_formal": 4.48957597334501,
+        "profiled_joint_more_snr_conservative": 1.7060388698711042
+      },
+      "concrete_joint_point": {
+        "parameters": {
+          "alpha0_sq": 1.5e-06,
+          "alpha0": 0.0012247448713915891,
+          "omega_BD": 333331.8333333333,
+          "c14": 0.0,
+          "c13": 0.0
+        },
+        "eval_L_Ant13": {
+          "alpha0_sq": 1.5e-06,
+          "c14": 0.0,
+          "s1_sq": 1.0,
+          "alpha2": 0.0,
+          "one_minus_gamma_PPN": 2.9999955000067503e-06,
+          "alpha1_PPN": -0.0,
+          "eta_WEP": 0.0,
+          "alpha2_hat_scalar": 0.0,
+          "J0337_Delta_EA": -0.0,
+          "J0337_Delta_BD": -5.07231938212067e-07,
+          "J0337_Delta_tot": -5.07231938212067e-07,
+          "pdot_preds": {
+            "J1738": {
+              "ea_fs": 0.0,
+              "bd_fs": -0.18368846988760262,
+              "tot_fs": -0.18368846988760262
+            },
+            "J1012": {
+              "ea_fs": 0.0,
+              "bd_fs": -0.2247825816315314,
+              "tot_fs": -0.2247825816315314
+            },
+            "J0348_ANT13": {
+              "ea_fs": 0.0,
+              "bd_fs": -2.170946555434989,
+              "tot_fs": -2.170946555434989
+            },
+            "J0737": {
+              "ea_fs": 0.0,
+              "bd_fs": -0.015313988145840373,
+              "tot_fs": -0.015313988145840373
+            }
+          },
+          "chi2_5pulsar_ss": 5.4777110882927,
+          "chi2_cassini": 1.0888464725904428,
+          "chi2_joint": 6.566557560883142,
+          "more_snr_formal": 3.947362500008882,
+          "more_snr_conservative": 1.4999977500033752
+        },
+        "eval_L_Fresh_Obs": {
+          "alpha0_sq": 1.5e-06,
+          "c14": 0.0,
+          "s1_sq": 1.0,
+          "alpha2": 0.0,
+          "one_minus_gamma_PPN": 2.9999955000067503e-06,
+          "alpha1_PPN": -0.0,
+          "eta_WEP": 0.0,
+          "alpha2_hat_scalar": 0.0,
+          "J0337_Delta_EA": -0.0,
+          "J0337_Delta_BD": -5.07231938212067e-07,
+          "J0337_Delta_tot": -5.07231938212067e-07,
+          "pdot_preds": {
+            "J1738": {
+              "ea_fs": 0.0,
+              "bd_fs": -0.18368846988760262,
+              "tot_fs": -0.18368846988760262
+            },
+            "J1012": {
+              "ea_fs": 0.0,
+              "bd_fs": -0.2247825816315314,
+              "tot_fs": -0.2247825816315314
+            },
+            "J0348_FRESH_OBS": {
+              "ea_fs": 0.0,
+              "bd_fs": -2.1709465841766935,
+              "tot_fs": -2.1709465841766935
+            },
+            "J0737": {
+              "ea_fs": 0.0,
+              "bd_fs": -0.015313988145840373,
+              "tot_fs": -0.015313988145840373
+            }
+          },
+          "chi2_5pulsar_ss": 23.378069909431535,
+          "chi2_cassini": 1.0888464725904428,
+          "chi2_joint": 24.466916382021978,
+          "more_snr_formal": 3.947362500008882,
+          "more_snr_conservative": 1.4999977500033752
+        },
+        "delta_chi2_L_Ant13": 1.5842987337711794,
+        "delta_chi2_L_Fresh_Obs": 3.3216548649943753
+      }
+    },
+    "a2_conformal_quadratic_def_plus_ea": {
+      "massless_subcase": {
+        "alpha0": 0.0,
+        "m_phi_eV": 0.0,
+        "spontaneous_scalarization_threshold_beta0": -4.35,
+        "pulsar_bound_beta0_95cl": -4.35,
+        "surviving_spontaneous_window": "Excluded / closed for standard EOSs (beta0 > -4.35 at alpha0=0 gives trivial phi=0)."
+      },
+      "massive_subcase_concrete_point": {
+        "parameters": {
+          "alpha0": 0.0,
+          "beta0": -6.0,
+          "m_phi_eV": 1e-13,
+          "c14": 0.0,
+          "c13": 0.0
+        },
+        "lambda_phi_km": 1973.2698044404106,
+        "R_NS_over_lambda": 0.005954583591944297,
+        "one_minus_gamma_PPN": 0.0,
+        "eta_WEP": 0.0,
+        "alpha2_hat": 0.0,
+        "binary_pulsar_yukawa_screening": {
+          "J1738": {
+            "r_orb_km": 1730656.343296768,
+            "r_orb_over_lambda": 877.0500310714256,
+            "yukawa_suppression_exp": 0.0
+          },
+          "J1012": {
+            "r_orb_km": 2639404.4950925596,
+            "r_orb_over_lambda": 1337.5791233176321,
+            "yukawa_suppression_exp": 0.0
+          },
+          "J0348_FRESH_OBS": {
+            "r_orb_km": 831277.5234743687,
+            "r_orb_over_lambda": 421.26906396872903,
+            "yukawa_suppression_exp": 1.109609386326795e-183
+          },
+          "J0737": {
+            "r_orb_km": 878836.7225574508,
+            "r_orb_over_lambda": 445.37078537350624,
+            "yukawa_suppression_exp": 3.78377681169011e-194
+          }
+        },
+        "gw_activation_freq_Hz": 48.35978484543854,
+        "caveat": "Exact massive-DEF NS scalar charge and tidal deformability Lambda_tilde require a dedicated nonlinear strong-field massive-DEF BVP; here we verify exact Gate 1-3 passage, exact Yukawa screening of all binary pulsars (r_orb / lambda > 290), and GW activation frequency in LVK/ET band."
+      }
+    },
+    "a4_shift_symmetric_sgb_plus_ea": {
+      "concrete_joint_point": {
+        "parameters": {
+          "sqrt_alpha_GB_km": 1.0,
+          "alpha_GB_km2": 1.0,
+          "c14": 0.0,
+          "c13": 0.0
+        },
+        "one_minus_gamma_PPN": 0.0,
+        "beta_minus_1_PPN": 0.0,
+        "alpha1_PPN": 0.0,
+        "alpha2_PPN": 0.0,
+        "eta_WEP": 0.0,
+        "alpha2_hat": 0.0,
+        "J0337_Delta": 0.0,
+        "NS_WD_Pdot_excess_fs": 0.0,
+        "d_NS": 0.0,
+        "d_BH_5Msun": 0.03669015366526919,
+        "delta_cT_cosmo": 5.733374473838689e-47,
+        "lvk_o3_ratio_to_90cl_bound": 0.8474576271186441,
+        "BH_NS_5_1p4_dip_over_quad_20Hz": 0.004445544080431125,
+        "BH_NS_5_1p4_dPsi_m1PN_20Hz_rad": 11.152642626410044,
+        "BH_PSR_1day_Pdot_dip_fs": -3415.0001107236344,
+        "BH_PSR_1day_Pdot_GR_fs": -87.70368377204079,
+        "BH_PSR_1day_dip_over_GR": 38.937932408858615,
+        "current_LVK_O3_SNR": 0.8483953312936705,
+        "nextgen_ET_CE_SNR": 3249.0864197530864
+      }
+    },
+    "a5b_conformal_X_ceiling": {
+      "max_Aprime_shao2013": 1.0666666666666667e-07,
+      "max_1_minus_gamma_approx": 1.6976527263135505e-08,
+      "more_snr_formal": 0.022337535872546718,
+      "verdict": "Crushed below 0.03 sigma MORE by Shao+2013 preferred-frame bound (same structural wall as S_micro)."
+    }
+  },
+  "negative_controls": {
+    "all_passed": true,
+    "checks": {
+      "NC1_single_vector_ghost_caught": true,
+      "NC2_maxwell_b1_degeneracy_caught": true,
+      "NC3_gr_limit_exact_zero": true,
+      "NC4_pure_ea_reproduces_roadmap": true,
+      "NC4_rel_diffs": {
+        "L_Ant13": 6.917839803526892e-09,
+        "L_Fresh_Obs": 3.1662158860097325e-08
+      },
+      "NC5_disformal_cT_gate_catches_violation": true,
+      "NC6_family_b_subset_verified": true,
+      "NC7_j1012_ding2020_exact": true,
+      "NC8_tov_sly4_matches_bvp": true,
+      "NC8_max_radius_rel_diff": 0.003919173461863856
+    }
+  },
+  "candidate_catalog": [
+    {
+      "id": "a1",
+      "family": "a",
+      "name": "Conformal Linear Scalar-Tensor (Brans-Dicke) + c_13 = 0 EA",
+      "action": "S = int d^4x sqrt(-g) [ (R + L_EA(g,u; c_13=0) - 2 (d phi)^2)/(16 pi G_*) ] + S_m[exp(2 alpha_0 phi) g_{mu nu}, psi]",
+      "new_assumption_vs_old_tal": "YES \u2014 replaces disformal u_mu u_nu matter coupling with Lorentz-invariant conformal factor A^2(phi) = exp(2 alpha_0 phi).",
+      "validity_conditions": "0 <= c_14 < 2, c_2 > 0, c_1 > 0 (or c_14 = 0 pure BD limit), G_* > 0.",
+      "gate1_dynamics": {
+        "status": "PASS",
+        "equation": "K_spin0 = diag(K_ae, 1/(4 pi G_*)) > 0; c_{s,phi}^2 = 1 > 0; 6 DoFs (3 at c_14=0)."
+      },
+      "gate2_cT_cgamma": {
+        "status": "PASS",
+        "equation": "(c_T / c_gamma)^2 = 1 / (1 - c_13) = 1 (conformal metric preserves null cones; c_13=0 model choice consistent with |c_T/c_gamma - 1| <= 1e-15)."
+      },
+      "gate3_ea_distinguishability": {
+        "status": "PASS",
+        "equation": "1 - gamma_PPN = 2 alpha_0^2 / (1 + alpha_0^2) != 0 and alpha_2_hat^scalar = 0 (generic c_13=0 EA has gamma_PPN = 1 identically)."
+      },
+      "gate4_joint_bounds": {
+        "status": "PASS",
+        "deciding_equation": "Delta_SEP^tot = -(s_NS^EA - s_WD^EA)/(1-s_WD^EA) - 2 alpha_0^2 (s_NS^BD - s_WD^BD)/(1+alpha_0^2) (both negative); Pdot_b^dip = Pdot_EA + Pdot_BD (both negative).",
+        "concrete_joint_point": {
+          "parameters": {
+            "alpha0_sq": 1.5e-06,
+            "alpha0": 0.0012247448713915891,
+            "omega_BD": 333331.8333333333,
+            "c14": 0.0,
+            "c13": 0.0
+          },
+          "eval_L_Ant13": {
+            "alpha0_sq": 1.5e-06,
+            "c14": 0.0,
+            "s1_sq": 1.0,
+            "alpha2": 0.0,
+            "one_minus_gamma_PPN": 2.9999955000067503e-06,
+            "alpha1_PPN": -0.0,
+            "eta_WEP": 0.0,
+            "alpha2_hat_scalar": 0.0,
+            "J0337_Delta_EA": -0.0,
+            "J0337_Delta_BD": -5.07231938212067e-07,
+            "J0337_Delta_tot": -5.07231938212067e-07,
+            "pdot_preds": {
+              "J1738": {
+                "ea_fs": 0.0,
+                "bd_fs": -0.18368846988760262,
+                "tot_fs": -0.18368846988760262
+              },
+              "J1012": {
+                "ea_fs": 0.0,
+                "bd_fs": -0.2247825816315314,
+                "tot_fs": -0.2247825816315314
+              },
+              "J0348_ANT13": {
+                "ea_fs": 0.0,
+                "bd_fs": -2.170946555434989,
+                "tot_fs": -2.170946555434989
+              },
+              "J0737": {
+                "ea_fs": 0.0,
+                "bd_fs": -0.015313988145840373,
+                "tot_fs": -0.015313988145840373
+              }
+            },
+            "chi2_5pulsar_ss": 5.4777110882927,
+            "chi2_cassini": 1.0888464725904428,
+            "chi2_joint": 6.566557560883142,
+            "more_snr_formal": 3.947362500008882,
+            "more_snr_conservative": 1.4999977500033752
+          },
+          "eval_L_Fresh_Obs": {
+            "alpha0_sq": 1.5e-06,
+            "c14": 0.0,
+            "s1_sq": 1.0,
+            "alpha2": 0.0,
+            "one_minus_gamma_PPN": 2.9999955000067503e-06,
+            "alpha1_PPN": -0.0,
+            "eta_WEP": 0.0,
+            "alpha2_hat_scalar": 0.0,
+            "J0337_Delta_EA": -0.0,
+            "J0337_Delta_BD": -5.07231938212067e-07,
+            "J0337_Delta_tot": -5.07231938212067e-07,
+            "pdot_preds": {
+              "J1738": {
+                "ea_fs": 0.0,
+                "bd_fs": -0.18368846988760262,
+                "tot_fs": -0.18368846988760262
+              },
+              "J1012": {
+                "ea_fs": 0.0,
+                "bd_fs": -0.2247825816315314,
+                "tot_fs": -0.2247825816315314
+              },
+              "J0348_FRESH_OBS": {
+                "ea_fs": 0.0,
+                "bd_fs": -2.1709465841766935,
+                "tot_fs": -2.1709465841766935
+              },
+              "J0737": {
+                "ea_fs": 0.0,
+                "bd_fs": -0.015313988145840373,
+                "tot_fs": -0.015313988145840373
+              }
+            },
+            "chi2_5pulsar_ss": 23.378069909431535,
+            "chi2_cassini": 1.0888464725904428,
+            "chi2_joint": 24.466916382021978,
+            "more_snr_formal": 3.947362500008882,
+            "more_snr_conservative": 1.4999977500033752
+          },
+          "delta_chi2_L_Ant13": 1.5842987337711794,
+          "delta_chi2_L_Fresh_Obs": 3.3216548649943753
+        },
+        "max_surviving_1_minus_gamma_c14_0_L_Fresh_Obs": 3.4120777631734226e-06,
+        "max_surviving_1_minus_gamma_c14_0_L_Ant13": 5.933324664157054e-06,
+        "max_surviving_1_minus_gamma_profiled_L_Fresh_Obs": 3.412077739742208e-06,
+        "max_surviving_1_minus_gamma_profiled_L_Ant13": 5.933324663780327e-06
+      },
+      "gate_outcome": "PASSES GATES 1-4",
+      "measurability_verdict": "MEASURABLE in near-future Solar System Shapiro delay (BepiColombo/MORE): at concrete point (alpha_0^2 = 1.5e-6, c_14 = 0), 1 - gamma_PPN = 3.000e-06 (3.95 sigma MORE formal, 1.50 sigma conservative)."
+    },
+    {
+      "id": "a2_massless",
+      "family": "a",
+      "name": "Conformal Quadratic DEF (massless m_phi = 0, alpha_0 = 0) + c_13 = 0 EA",
+      "action": "S = int d^4x sqrt(-g) [ (R + L_EA(c_13=0) - 2 (d phi)^2)/(16 pi G_*) ] + S_m[exp(beta_0 phi^2) g_{mu nu}, psi]",
+      "new_assumption_vs_old_tal": "YES \u2014 introduces quadratic conformal coupling beta_0 phi^2.",
+      "validity_conditions": "0 <= c_14 < 2, c_2 > 0, c_1 > 0; spontaneous scalarization requires beta_0 < -4.35.",
+      "gate1_dynamics": {
+        "status": "PASS",
+        "equation": "K_spin0 = diag(K_ae, 1/(4 pi G_*)) > 0; c_{s,phi}^2 = 1 > 0."
+      },
+      "gate2_cT_cgamma": {
+        "status": "PASS",
+        "equation": "(c_T / c_gamma)^2 = 1 / (1 - c_13) = 1 (conformal metric preserves null cones)."
+      },
+      "gate3_ea_distinguishability": {
+        "status": "PASS",
+        "equation": "Nonlinear compactness-threshold spontaneous scalarization (beta_0 < -4.35) with gamma_PPN = 1; generic EA cannot produce a threshold transition."
+      },
+      "gate4_joint_bounds": {
+        "status": "FAIL",
+        "deciding_equation": "Binary pulsar timing (J0348, J1012, J1738, J0337, J0737) excludes beta_0 < -4.35; for beta_0 >= -4.35 at alpha_0 = 0, phi = 0 identically (zero non-EA signal)."
+      },
+      "gate_outcome": "DROPS AT GATE 4 (spontaneous window closed by binary pulsars)",
+      "measurability_verdict": "EXCLUDED / ZERO SIGNAL on surviving massless beta_0 >= -4.35 branch."
+    },
+    {
+      "id": "a2_massive",
+      "family": "a",
+      "name": "Conformal Quadratic Massive DEF (m_phi != 0, alpha_0 = 0) + c_13 = 0 EA",
+      "action": "S = int d^4x sqrt(-g) [ (R + L_EA(c_13=0) - 2 (d phi)^2 - 2 m_phi^2 phi^2)/(16 pi G_*) ] + S_m[exp(beta_0 phi^2) g_{mu nu}, psi]",
+      "new_assumption_vs_old_tal": "YES \u2014 introduces both quadratic conformal coupling beta_0 phi^2 AND scalar mass m_phi (10^-15 to 10^-11 eV).",
+      "validity_conditions": "m_phi^2 > 0, beta_0 < -4.35, R_NS << lambda_phi = hbar/(m_phi c) << r_orb.",
+      "gate1_dynamics": {
+        "status": "PASS",
+        "equation": "K_spin0 = diag(K_ae, 1/(4 pi G_*)) > 0; non-tachyonic vacuum mass m_phi^2 > 0; c_{s,phi}^2 = 1."
+      },
+      "gate2_cT_cgamma": {
+        "status": "PASS",
+        "equation": "(c_T / c_gamma)^2 = 1 / (1 - c_13) = 1 (conformal metric preserves null cones)."
+      },
+      "gate3_ea_distinguishability": {
+        "status": "PASS",
+        "equation": "Yukawa-screened NS spontaneous scalarization (r_orb/lambda_phi >> 1 suppresses pulsar dipole while activating GW inspiral above f_act = m_phi c^2 / (pi hbar))."
+      },
+      "gate4_joint_bounds": {
+        "status": "PASS (CONDITIONAL ON NONLINEAR BVP)",
+        "deciding_equation": "exp(-r_orb / lambda_phi) < 10^-120 for all 5 binary pulsars at m_phi = 1e-13 eV (lambda_phi = 1973 km); f_act = 48.4 Hz inside LVK/ET band.",
+        "concrete_joint_point": {
+          "parameters": {
+            "alpha0": 0.0,
+            "beta0": -6.0,
+            "m_phi_eV": 1e-13,
+            "c14": 0.0,
+            "c13": 0.0
+          },
+          "lambda_phi_km": 1973.2698044404106,
+          "R_NS_over_lambda": 0.005954583591944297,
+          "one_minus_gamma_PPN": 0.0,
+          "eta_WEP": 0.0,
+          "alpha2_hat": 0.0,
+          "binary_pulsar_yukawa_screening": {
+            "J1738": {
+              "r_orb_km": 1730656.343296768,
+              "r_orb_over_lambda": 877.0500310714256,
+              "yukawa_suppression_exp": 0.0
+            },
+            "J1012": {
+              "r_orb_km": 2639404.4950925596,
+              "r_orb_over_lambda": 1337.5791233176321,
+              "yukawa_suppression_exp": 0.0
+            },
+            "J0348_FRESH_OBS": {
+              "r_orb_km": 831277.5234743687,
+              "r_orb_over_lambda": 421.26906396872903,
+              "yukawa_suppression_exp": 1.109609386326795e-183
+            },
+            "J0737": {
+              "r_orb_km": 878836.7225574508,
+              "r_orb_over_lambda": 445.37078537350624,
+              "yukawa_suppression_exp": 3.78377681169011e-194
+            }
+          },
+          "gw_activation_freq_Hz": 48.35978484543854,
+          "caveat": "Exact massive-DEF NS scalar charge and tidal deformability Lambda_tilde require a dedicated nonlinear strong-field massive-DEF BVP; here we verify exact Gate 1-3 passage, exact Yukawa screening of all binary pulsars (r_orb / lambda > 290), and GW activation frequency in LVK/ET band."
+        }
+      },
+      "gate_outcome": "PASSES GATES 1-4 (conditional on nonlinear massive-DEF BVP for exact tidal/GW170817 bound)",
+      "measurability_verdict": "IN-PRINCIPLE MEASURABLE in LVK/ET BNS inspiral & NS tidal deformability above f_act = 48.4 Hz; exact SNR requires nonlinear massive-DEF BVP."
+    },
+    {
+      "id": "a3",
+      "family": "a",
+      "name": "Pure Gradient-Disformal Scalar-Tensor (Bekenstein, C=1, D != 0) + c_13 = 0 EA",
+      "action": "S = int d^4x sqrt(-g) [ (R + L_EA(c_13=0))/(16 pi G_*) - 1/2 (d phi)^2 ] + S_m[g_{mu nu} + D d_mu phi d_nu phi, psi]",
+      "new_assumption_vs_old_tal": "YES \u2014 gradient-disformal matter metric D d_mu phi d_nu phi.",
+      "validity_conditions": "1 + D (d phi)^2 > 0 (causality / no-ghost).",
+      "gate1_dynamics": {
+        "status": "PASS",
+        "equation": "K_phi > 0, c_{s,phi}^2 = 1 for 1 + D (d phi)^2 > 0."
+      },
+      "gate2_cT_cgamma": {
+        "status": "FAIL (rolling) / PASS (static)",
+        "equation": "(c_T / c_gamma)^2 = 1 / ((1 - c_13)(1 - D phidot_0^2 / C)) => |D phidot_0^2| <= 2e-15."
+      },
+      "gate3_ea_distinguishability": {
+        "status": "FAIL",
+        "equation": "Source nabla_mu(D T^{mu nu} d_nu phi) = 0 identically at d_mu phi = 0 (zero static NS/Solar-System hair); rolling phidot_0 != 0 is crushed to <= 1e-15 by Gate 2."
+      },
+      "gate4_joint_bounds": {
+        "status": "STOPPED AT GATE 3",
+        "deciding_equation": "Dropped cleanly before heavy numerics."
+      },
+      "gate_outcome": "DROPS AT GATE 2/3 (zero static hair; rolling crushed by GW170817)",
+      "measurability_verdict": "UNMEASURABLE / INDISTINGUISHABLE from generic EA."
+    },
+    {
+      "id": "a4",
+      "family": "a",
+      "name": "Shift-Symmetric Linear Scalar-Gauss-Bonnet (sGB) + c_13 = 0 EA",
+      "action": "S = int d^4x sqrt(-g) [ (R + L_EA(c_13=0))/(16 pi G_*) - 1/2 (d phi)^2 + alpha_GB phi G ] + S_m[g_{mu nu}, psi]",
+      "new_assumption_vs_old_tal": "YES \u2014 introduces curvature-coupled Gauss-Bonnet invariant alpha_GB phi G with minimal matter coupling.",
+      "validity_conditions": "EFT / strong-field hyperbolicity sqrt(alpha_GB) / r_H <= 0.5; 0 <= c_14 < 2, c_2 > 0, c_1 > 0.",
+      "gate1_dynamics": {
+        "status": "PASS",
+        "equation": "Lovelock/Horndeski G_5 class -> strictly 2nd-order EOM (zero Ostrogradsky ghost); K_spin0 = diag(K_ae, 1) > 0; c_{s,phi}^2 = 1."
+      },
+      "gate2_cT_cgamma": {
+        "status": "PASS",
+        "equation": "Minimal matter coupling g_tilde = g => c_gamma = 1; (c_T/c_gamma)^2 = 1/(1-c_13) + O(alpha_GB H_0^2/c^2 ~ 6e-47) = 1."
+      },
+      "gate3_ea_distinguishability": {
+        "status": "PASS",
+        "equation": "d_BH = 2 alpha_GB / M_BH^2 != 0 while d_NS = 0 (Yagi+2016 theorem) and gamma_PPN = beta_PPN = 1, alpha_1 = alpha_2 = 0 (generic EA cannot give BH dipole without NS dipole/SEP)."
+      },
+      "gate4_joint_bounds": {
+        "status": "PASS",
+        "deciding_equation": "All Solar System, WEP, Shao+2013, and 5 NS-pulsar observables = GR at c_14=0; LVK O3 bound sqrt(alpha_GB) <= 1.18 km (90% CL) leaves sqrt(alpha_GB) = 1.0 km open.",
+        "concrete_joint_point": {
+          "parameters": {
+            "sqrt_alpha_GB_km": 1.0,
+            "alpha_GB_km2": 1.0,
+            "c14": 0.0,
+            "c13": 0.0
+          },
+          "one_minus_gamma_PPN": 0.0,
+          "beta_minus_1_PPN": 0.0,
+          "alpha1_PPN": 0.0,
+          "alpha2_PPN": 0.0,
+          "eta_WEP": 0.0,
+          "alpha2_hat": 0.0,
+          "J0337_Delta": 0.0,
+          "NS_WD_Pdot_excess_fs": 0.0,
+          "d_NS": 0.0,
+          "d_BH_5Msun": 0.03669015366526919,
+          "delta_cT_cosmo": 5.733374473838689e-47,
+          "lvk_o3_ratio_to_90cl_bound": 0.8474576271186441,
+          "BH_NS_5_1p4_dip_over_quad_20Hz": 0.004445544080431125,
+          "BH_NS_5_1p4_dPsi_m1PN_20Hz_rad": 11.152642626410044,
+          "BH_PSR_1day_Pdot_dip_fs": -3415.0001107236344,
+          "BH_PSR_1day_Pdot_GR_fs": -87.70368377204079,
+          "BH_PSR_1day_dip_over_GR": 38.937932408858615,
+          "current_LVK_O3_SNR": 0.8483953312936705,
+          "nextgen_ET_CE_SNR": 3249.0864197530864
+        }
+      },
+      "gate_outcome": "PASSES GATES 1-4",
+      "measurability_verdict": "STRONGLY MEASURABLE in next-gen GW & BH-pulsar timing: at sqrt(alpha_GB) = 1.0 km (c_14 = 0), d_BH(5 M_sun) = 0.0367, current LVK O3 SNR = 0.85 sigma, ET/CE BH-NS SNR ~ 3249 sigma, and 1-day BH-pulsar dipole/GR = 38.9x."
+    },
+    {
+      "id": "a5a",
+      "family": "a",
+      "name": "Time-Gradient Scalar T with Disformal X-Coupling (g + B(X) u_mu u_nu)",
+      "action": "S = int d^4x sqrt(-g) [ R/(16 pi G_*) + P(X) ] + S_m[g_{mu nu} + B(X) u_mu u_nu, psi], X = -(d T)^2",
+      "new_assumption_vs_old_tal": "YES \u2014 k-essence time-gradient scalar P(X) with disformal X-dependent matter metric.",
+      "validity_conditions": "P_X > 0, P_X + 2 P_XX > 0 (k-essence stability; pure mimetic P_X = 0 fails Gate 1 with c_s^2 = 0).",
+      "gate1_dynamics": {
+        "status": "PASS (k-essence) / FAIL (mimetic)",
+        "equation": "K_pi = P_X + 2 P_XX > 0, c_s^2 = P_X / (P_X + 2 P_XX) > 0."
+      },
+      "gate2_cT_cgamma": {
+        "status": "FAIL",
+        "equation": "(c_T / c_gamma)^2 = 1 / (1 - B(X_0)) => |B(X_0)| <= 2e-15 (GW170817); non-zero B'(1) also shifts c_T/c_gamma in potentials."
+      },
+      "gate3_ea_distinguishability": {
+        "status": "STOPPED AT GATE 2",
+        "equation": "Dropped cleanly at Gate 2."
+      },
+      "gate4_joint_bounds": {
+        "status": "STOPPED AT GATE 2",
+        "deciding_equation": "Dropped cleanly before heavy numerics."
+      },
+      "gate_outcome": "DROPS AT GATE 2 (disformal c_T/c_gamma wall; mimetic subcase also fails Gate 1)",
+      "measurability_verdict": "EXCLUDED / CRUSHED by GW170817."
+    },
+    {
+      "id": "a5b",
+      "family": "a",
+      "name": "Time-Gradient Scalar T with Conformal X-Coupling (A^2(X) g_{mu nu})",
+      "action": "S = int d^4x sqrt(-g) [ R/(16 pi G_*) + P(X) ] + S_m[A^2(X) g_{mu nu}, psi], X = -(d T)^2",
+      "new_assumption_vs_old_tal": "YES \u2014 k-essence time-gradient scalar P(X) with conformal X-dependent matter metric.",
+      "validity_conditions": "P_X > 0, P_X + 2 P_XX > 0.",
+      "gate1_dynamics": {
+        "status": "PASS (k-essence)",
+        "equation": "K_pi = P_X + 2 P_XX > 0, c_s^2 = P_X / (P_X + 2 P_XX) > 0."
+      },
+      "gate2_cT_cgamma": {
+        "status": "PASS",
+        "equation": "(c_T / c_gamma)^2 = 1 (conformal A^2(X) preserves null cones)."
+      },
+      "gate3_ea_distinguishability": {
+        "status": "PASS (weakly)",
+        "equation": "Generates gamma_PPN != 1, BUT SymPy proves X_boost = 1 + 2U + 2(1+gamma) U w^2 -> linear preferred-frame alpha_1, alpha_2, alpha_2_hat != 0!"
+      },
+      "gate4_joint_bounds": {
+        "status": "FAIL (MEASURABILITY CRUSHED)",
+        "deciding_equation": "Shao+2013 |alpha_2_hat| < 1.6e-9 crushes |A'(1)| <= 1.1e-7 -> |1 - gamma_PPN| <= 1.7e-8 (0.022 sigma MORE formal).",
+        "ceiling": {
+          "max_Aprime_shao2013": 1.0666666666666667e-07,
+          "max_1_minus_gamma_approx": 1.6976527263135505e-08,
+          "more_snr_formal": 0.022337535872546718,
+          "verdict": "Crushed below 0.03 sigma MORE by Shao+2013 preferred-frame bound (same structural wall as S_micro)."
+        }
+      },
+      "gate_outcome": "SURVIVES ONLY IN UNMEASURABLE CORNER (< 0.03 sigma MORE; hits same Shao+2013 wall as S_micro)",
+      "measurability_verdict": "UNMEASURABLE (< 0.03 sigma MORE) due to preferred-frame U w^2 term in X."
+    },
+    {
+      "id": "a6",
+      "family": "a",
+      "name": "Disformal-Conformal Cancellation / Non-minimal R phi^2 / phi u^mu u^nu G_{mu nu}",
+      "action": "Variants: (i) g_tilde = C(phi) g + B(phi) u_mu u_nu; (ii) xi R phi^2; (iii) phi u^mu u^nu G_{mu nu}",
+      "new_assumption_vs_old_tal": "YES \u2014 hybrid disformal-conformal or non-minimal curvature-aether couplings.",
+      "validity_conditions": "No ghosts, |c_T/c_gamma - 1| <= 1e-15.",
+      "gate1_dynamics": {
+        "status": "PASS (i, ii) / FAIL (iii mixing)",
+        "equation": "(ii) xi R phi^2 maps via Weyl rescaling directly onto (a2); (iii) introduces higher-derivative tensor-aether mixing."
+      },
+      "gate2_cT_cgamma": {
+        "status": "FAIL (i, iii)",
+        "equation": "(i) (c_T/c_gamma)^2 = 1/((1-c_13)(1-B/C)) fails GW170817 unless B(phi_0)=0; (iii) phi u^mu u^nu G_{mu nu} modifies tensor kinetic term -> c_T/c_gamma != 1."
+      },
+      "gate3_ea_distinguishability": {
+        "status": "STOPPED AT GATE 2 (i, iii) / REDUCES TO (a2) (ii)",
+        "equation": "Conformal C(phi) has alpha_2_hat = 0 so it CANNOT cancel disformal B'(phi_0) alpha_2_hat; EA cancellation is mass-dependent (8.9x-42.9x Shao violation)."
+      },
+      "gate4_joint_bounds": {
+        "status": "STOPPED AT GATE 2/3",
+        "deciding_equation": "Dropped cleanly before heavy numerics."
+      },
+      "gate_outcome": "DROPS AT GATE 2 (i, iii) / REDUNDANT WITH (a2) (ii)",
+      "measurability_verdict": "EXCLUDED / REDUNDANT."
+    },
+    {
+      "id": "b1",
+      "family": "b",
+      "name": "Pure Maxwell-Type Vector Aether (F_{mu nu} F^{mu nu}, c_2 = c_4 = 0, c_13 = 0)",
+      "action": "S = int d^4x sqrt(-g) [ (R - (c_1/2) F_{mu nu} F^{mu nu} + lambda(u^2 + 1))/(16 pi G_*) ] + S_m[g, psi]",
+      "new_assumption_vs_old_tal": "NO (restricts EA to c_2 = 0, c_4 = 0, c_1 = -c_3).",
+      "validity_conditions": "Requires c_s^2 > 0 and finite PPN alpha_2.",
+      "gate1_dynamics": {
+        "status": "FAIL",
+        "equation": "s_0^2 = c_2(2-c_14)/(c_14(3c_2+2)) = 0 identically (spin-0 gradient instability) and |alpha_2| -> oo as c_2 -> 0."
+      },
+      "gate2_cT_cgamma": {
+        "status": "STOPPED AT GATE 1",
+        "equation": "Dropped cleanly at Gate 1."
+      },
+      "gate3_ea_distinguishability": {
+        "status": "STOPPED AT GATE 1",
+        "equation": "Dropped cleanly at Gate 1."
+      },
+      "gate4_joint_bounds": {
+        "status": "STOPPED AT GATE 1",
+        "deciding_equation": "Dropped cleanly at Gate 1."
+      },
+      "gate_outcome": "DROPS AT GATE 1 (degenerate spin-0 mode s_0^2 = 0, singular alpha_2)",
+      "measurability_verdict": "PATHOLOGICAL / EXCLUDED."
+    },
+    {
+      "id": "b2",
+      "family": "b",
+      "name": "Exact alpha_2 = 0 Algebraic Relation (c_2 = c_14 / (1 - 2 c_14) on c_13 = 0)",
+      "action": "S = S_EA(c_13 = 0, c_2 = c_14 / (1 - 2 c_14)) + S_m[g, psi]",
+      "new_assumption_vs_old_tal": "NO (algebraic restriction of generic c_13 = 0 EA; no Weyl/conformal/unimodular symmetry protects it).",
+      "validity_conditions": "0 < c_14 < 1/2, c_1 > 0.",
+      "gate1_dynamics": {
+        "status": "PASS",
+        "equation": "s_0^2 = 1 > 0, s_1^2 = c_1/(2 c_14) > 0, positive kinetic eigenvalues."
+      },
+      "gate2_cT_cgamma": {
+        "status": "PASS",
+        "equation": "(c_T / c_gamma)^2 = 1 / (1 - c_13) = 1."
+      },
+      "gate3_ea_distinguishability": {
+        "status": "FAIL (positive distinguishability)",
+        "equation": "Subspace {alpha_2 = 0} is strictly contained inside generic c_13 = 0 EA; violating alpha_2 = 0 falsifies (b2), while satisfying it NEVER separates (b2) from generic EA."
+      },
+      "gate4_joint_bounds": {
+        "status": "STOPPED AT GATE 3",
+        "deciding_equation": "Dropped cleanly at Gate 3 (no wasted numerics)."
+      },
+      "gate_outcome": "DROPS AT GATE 3 (subset of generic c_13 = 0 EA; narrower falsifiability only)",
+      "measurability_verdict": "INDISTINGUISHABLE from generic c_13 = 0 EA (positively)."
+    },
+    {
+      "id": "b3",
+      "family": "b",
+      "name": "Fixed Proportionality c_2 = kappa c_14 (Single-Parameter Kinetic Invariant)",
+      "action": "S = S_EA(c_13 = 0, c_2 = kappa c_14) + S_m[g, psi]",
+      "new_assumption_vs_old_tal": "NO (1-parameter algebraic restriction of generic c_13 = 0 EA).",
+      "validity_conditions": "kappa > 0, 0 < c_14 < 2, c_1 > 0.",
+      "gate1_dynamics": {
+        "status": "PASS",
+        "equation": "s_0^2 = kappa(2-c_14)/(2 + 3 kappa c_14) > 0, s_1^2 = c_1/(2 c_14) > 0."
+      },
+      "gate2_cT_cgamma": {
+        "status": "PASS",
+        "equation": "(c_T / c_gamma)^2 = 1 / (1 - c_13) = 1."
+      },
+      "gate3_ea_distinguishability": {
+        "status": "FAIL (positive distinguishability)",
+        "equation": "Subspace {c_2 = kappa c_14} is strictly contained inside generic c_13 = 0 EA (alpha_2/alpha_1 -> (kappa-1)/(8 kappa)); narrower falsifiability only."
+      },
+      "gate4_joint_bounds": {
+        "status": "STOPPED AT GATE 3",
+        "deciding_equation": "Dropped cleanly at Gate 3 (no wasted numerics)."
+      },
+      "gate_outcome": "DROPS AT GATE 3 (subset of generic c_13 = 0 EA; narrower falsifiability only)",
+      "measurability_verdict": "INDISTINGUISHABLE from generic c_13 = 0 EA (positively)."
+    },
+    {
+      "id": "b4",
+      "family": "b",
+      "name": "Bumblebee / c_T = 1 Generalized Proca Vector-Tensor (A_mu with V(A^2))",
+      "action": "S = int d^4x sqrt(-g) [ R/(16 pi G_*) - 1/4 F^2 - V(A^2) + G_3(X) nabla.A ] + S_m[g, psi]",
+      "new_assumption_vs_old_tal": "YES \u2014 replaces unit-norm aether with massive/self-interacting vector A_mu.",
+      "validity_conditions": "Bumblebee (G_3=0) requires constrained surface; GP requires G_4 = M_Pl^2/2, G_5 = 0 for c_T = 1.",
+      "gate1_dynamics": {
+        "status": "FAIL (Bumblebee) / PASS (c_T=1 GP)",
+        "equation": "Pure Maxwell Bumblebee has non-dynamical A_0 and reduces to c_2=0 (s_0^2=0) in unit-norm limit; GP preserves primary constraint pi^0 = 0 (5 DoFs)."
+      },
+      "gate2_cT_cgamma": {
+        "status": "PASS (c_T=1 GP)",
+        "equation": "G_4 = const, G_5 = 0, minimal matter coupling => c_T / c_gamma = 1 (non-minimal G^{mu nu} A_mu A_nu breaks c_T = 1)."
+      },
+      "gate3_ea_distinguishability": {
+        "status": "FAIL",
+        "equation": "At A_mu = 0 vacuum with minimal matter coupling, ordinary matter does not source A_mu (zero signal); timelike VEV maps onto EA subset; baryon-number coupling violates MICROSCOPE WEP."
+      },
+      "gate4_joint_bounds": {
+        "status": "STOPPED AT GATE 1/3",
+        "deciding_equation": "Dropped cleanly before heavy numerics."
+      },
+      "gate_outcome": "DROPS AT GATE 1 (Bumblebee) / GATE 3 (c_T=1 GP with minimal coupling)",
+      "measurability_verdict": "PATHOLOGICAL (Bumblebee) / ZERO OR WEP-EXCLUDED SIGNAL (GP)."
+    },
+    {
+      "id": "b5",
+      "family": "b",
+      "name": "Hypersurface-Orthogonal Khronometric (c_1 = c_3 = 0) with Fixed lambda/alpha",
+      "action": "S = S_Khron(beta = 0, lambda = kappa alpha) + S_m[g, psi], u_mu = -d_mu T / sqrt(-(d T)^2)",
+      "new_assumption_vs_old_tal": "NO (boundary limit s_1^2 -> oo of generic c_13 = 0 EA with fixed lambda/alpha).",
+      "validity_conditions": "0 < alpha < 2, lambda > 0.",
+      "gate1_dynamics": {
+        "status": "PASS",
+        "equation": "3 DoFs (2 tensor + 1 scalar, no spin-1); c_s^2 = lambda(2-alpha)/(alpha(3 lambda+2)) > 0."
+      },
+      "gate2_cT_cgamma": {
+        "status": "PASS",
+        "equation": "(c_T / c_gamma)^2 = 1 / (1 - beta) = 1."
+      },
+      "gate3_ea_distinguishability": {
+        "status": "FAIL (positive distinguishability)",
+        "equation": "Strict boundary limit s_1^2 -> oo of generic c_13 = 0 EA (mimicked to <= 0.025 sigma already at s_1^2 = 10 in prior BVP audit); narrower falsifiability only."
+      },
+      "gate4_joint_bounds": {
+        "status": "STOPPED AT GATE 3",
+        "deciding_equation": "Dropped cleanly at Gate 3 (no wasted numerics)."
+      },
+      "gate_outcome": "DROPS AT GATE 3 (boundary limit of generic c_13 = 0 EA)",
+      "measurability_verdict": "INDISTINGUISHABLE from generic c_13 = 0 EA (positively)."
+    }
+  ]
+}

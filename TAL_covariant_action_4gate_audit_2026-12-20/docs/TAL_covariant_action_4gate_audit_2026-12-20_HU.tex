@@ -1,0 +1,196 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.9cm,bottom=2.3cm,top=2.0cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+
+\hypersetup{colorlinks=true,linkcolor=blue!60!black,urlcolor=blue!60!black}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+
+\newcommand{\licHU}{\textcopyright\ 2026 Szabolcsi Dávid (ORCID: 0009-0005-6300-074X) $\cdot$ Licenc: CC BY-NC 4.0 International --- Kereskedelmi hasznosítás kizárólag a szerző engedélyével.}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize TAL kovariáns hatások 4 kapus auditja (2026-12-20)}
+\fancyhead[R]{\footnotesize \thepage.\ oldal}
+\fancyfoot[C]{\scriptsize\textbf{\licHU}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+\begin{document}
+\thispagestyle{fancy}
+
+\begin{center}
+{\Large\bfseries Kovariáns mikroszkopikus TAL-hatások szisztematikus 4 kapus auditja\\
+az általános $c_{13} = 0$ Einstein--éter elméleten túl}\\[6pt]
+{\normalsize Szabolcsi Dávid \quad (ORCID: \texttt{0009-0005-6300-074X}) \quad $\cdot$ \quad Dátum: 2026-12-20}\\[8pt]
+\fbox{\parbox{0.96\textwidth}{\centering\small\textbf{\licHU}}}
+\end{center}
+
+\section{Vizsgálati keret és soros 4 kapus szűrés}
+
+Korábbi auditjaink igazolták, hogy a régi diszformális mikroszkopikus TAL-hatást ($S_{\rm micro}$, Zenodo 25198968) a Shao et al.\ (2013) forgó-MSP korlát ($|\hat{\alpha}_2| < 1{,}6\times 10^{-9}$) $0{,}012\sigma$ alá szorítja a BepiColombo/MORE érzékenységéhez képest, míg a $c_{13}=0$ Einstein--éter realizáció ($S_{\rm TAL\text{-}EA}$) 5 pulzáros jóslatai egybeesnek az általános $c_{13}=0$ EA elmélettel. Jelen munkában 13 konkrét kovariáns hatásjelöltet szűrünk végig két családban --- \textbf{(a) család} (nem-EA csatolási csatornák) és \textbf{(b) család} (közös eredetű algebrai relációk $(c_{14}, c_1, c_2)$ között a $c_{13}=0$ szeleten) --- szigorú soros \textbf{4 kapus szűrővel}, minden jelöltet tisztán kiejtve az első elbukott kapun:
+
+\begin{enumerate}
+\item \textbf{1.\ kapu --- Konzisztens dinamika:} Fizikai terjedő szabadsági fokok (DoF), elsődleges/másodlagos kényszerek, a kinetikus mátrix pozitív sajátértékei (kifejezetten rögzítve, hogy egyetlen kinetikus tag előjele önmagában \emph{nem} elégséges szellemmentességi bizonyítás), valamint gradiens-stabilitás ($c_s^2, c_v^2 > 0$).
+\item \textbf{2.\ kapu --- Megfigyelési (anyaghoz csatolt Jordan-metrika $\tilde{g}_{\mu\nu}$) $c_T / c_\gamma$ arány:} A gravitációs hullámok $c_T$ sebessége a $\tilde{g}_{\mu\nu}$-n terjedő fotonokhoz viszonyítva, a GW170817 korláttal szemben ($|c_T/c_\gamma - 1| \lesssim 10^{-15}$). A pontos $c_T/c_\gamma = 1$ egy e korláttal összhangban álló modellválasztás, nem kényszeríti ki önmagában a GW170817.
+\item \textbf{3.\ kapu --- Valódi pozitív megkülönböztethetőség az általános $c_{13} = 0$ EA-tól (nehéz numerika előtt):} Meg kell nevezni azt a konkrét megfigyelhető jelet, amelyet az általános $c_{13}=0$ EA nem képes előállítani. A $(c_{14}, c_1, c_2)$ közötti bármely csatolási reláció az általános $c_{13}=0$ EA valódi részhalmaza: megsértése falszifikálja a szűkített modellt, de fennállása \emph{soha} nem különíti el az általános EA-tól. Az ilyen jelöltek a 3.\ kapun kiesnek.
+\item \textbf{4.\ kapu --- Együttes korlátok és mérhetőség EGYETLEN konkrét paraméterpontban:} Kizárólag az 1--3.\ kapun átjutott jelöltekre, közvetlenül az adott jelölt saját együttes előrejelzésére számítva (soha nem átvéve automatikusan a tiszta EA pulzárkorlátokat új mező/csatolás jelenlétében), a javított Ding et al.\ (2020) PSR J1012+5307 hibabontással ($\sigma_{\rm obs}=4{,}0$, $\sigma_{\rm astro}=4{,}6054\,\mathrm{fs\,s^{-1}}$) és szétválasztott PSR J0348+0432 ágakkal (\texttt{L-Ant13}, \texttt{L-Fresh-Obs}). A \textbf{kapukon való átjutást} és a \textbf{mérhetőséget (SNR)} külön választjuk szét.
+\end{enumerate}
+
+Mind a 11 SymPy-bizonyítás és mind a 8 fail-hard negatív kontroll PASS (\texttt{code/search\_distinct\_tal\_actions.py}), beleértve az egyvektoros $A^\mu = e^\varphi u^\mu$ szellem detektálását (NC-1), a Maxwell $c_2 \to 0$ degenerációt (NC-2), a GR-határesetet (NC-3), a hitelesített tiszta-EA 95\% CL korlátok $< 4\times 10^{-8}$ pontosságú reprodukálását (NC-4) és a SLy4 TOV sugarak $0{,}39\%$-os egyezését (NC-8).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\textwidth]{../figures/fig1_4gate_survival_matrix.pdf}
+\caption{Soros 4 kapus túlélési mátrix mind a 13 tesztelt kovariáns jelöltre az (a) és (b) családban. A jelöltek az első elbukott kapun tisztán kiesnek.}
+\end{figure}
+
+\section{Jelöltenkénti 4 kapus mérleg (hatás, érvényesség, eldöntő egyenlet)}
+
+\scriptsize
+\begin{longtable}{@{}p{0.85cm}p{4.3cm}p{1.2cm}p{2.3cm}p{6.5cm}@{}}
+\toprule
+\textbf{Az.} & \textbf{Kovariáns hatás és érvényesség (új a régi TAL-hoz képest?)} & \textbf{Kapu-eredmény} & \textbf{Mérhetőség} & \textbf{Pontos eldöntő egyenlet} \\
+\midrule
+\endhead
+\textbf{a1} &
+$\int\sqrt{-g}\frac{R+\mathcal{L}_{\rm EA}(c_{13}=0)-2(\partial\varphi)^2}{16\pi G_*}+S_m[e^{2\alpha_0\varphi}g,\psi]$. Érv.: $0\le c_{14}<2, c_{1,2}>0$. \textbf{Új:} konform $A^2(\varphi)$. &
+\textcolor{green!50!black}{\textbf{PASS 1--4}} &
+\textbf{3,95$\sigma$ MORE} (form.; 1,50$\sigma$ konz.) &
+$K_{\rm spin0}=\mathrm{diag}(K_{\rm ae},\frac{1}{4\pi G_*})>0$; $(c_T/c_\gamma)^2=1$; $1-\gamma_{\rm PPN}=\frac{2\alpha_0^2}{1+\alpha_0^2}\neq 0$, $\hat{\alpha}_2^{\rm sc}=0$. \\
+\addlinespace
+\textbf{a2m} &
+Mint (a1), $A(\varphi)=e^{\frac{1}{2}\beta_0\varphi^2}$, $m_\varphi=0, \alpha_0=0$. \textbf{Új:} kvadratikus $\beta_0\varphi^2$. &
+\textcolor{red!70!black}{\textbf{KIESIK K4}} &
+Kizárt / nulla jel &
+Az 5 pulzáros időmérés kizárja a $\beta_0 < -4{,}35$ tartományt; $\beta_0 \ge -4{,}35$ és $\alpha_0=0$ esetén $\varphi\equiv 0$. \\
+\addlinespace
+\textbf{a2M} &
+Mint (a2m), $-2 m_\varphi^2 \varphi^2/(16\pi G_*)$, $m_\varphi\neq 0$. \textbf{Új:} $\beta_0\varphi^2$ + $m_\varphi$ tömeg. &
+\textcolor{orange!80!black}{\textbf{PASS 1--4*}} &
+Feltételes (BVP kell) &
+$e^{-r_{\rm orb}/\lambda_\varphi}<10^{-180}$ $m_\varphi=10^{-13}\,\mathrm{eV}$ mellett ($\lambda_\varphi=1973\,\mathrm{km}$); $f_{\rm act}=48{,}4\,\mathrm{Hz}$ LVK/ET sávban. \\
+\addlinespace
+\textbf{a3} &
+Gradiens-diszformális $\tilde{g}_{\mu\nu}=g_{\mu\nu}+D\partial_\mu\varphi\partial_\nu\varphi$ ($C=1$). Érv.: $1+D(\partial\varphi)^2>0$. \textbf{Új:} $D$. &
+\textcolor{red!70!black}{\textbf{KIESIK K2/3}} &
+Mérhetetlen &
+$(c_T/c_\gamma)^2=[(1-c_{13})(1-D\dot{\varphi}_0^2)]^{-1}\Rightarrow |D\dot{\varphi}_0^2|\le 2\times 10^{-15}$; forrás $\nabla_\mu(D T^{\mu\nu}\partial_\nu\varphi)=0$ ha $\partial\varphi=0$. \\
+\addlinespace
+\textbf{a4} &
+$\int\sqrt{-g}[\frac{R+\mathcal{L}_{\rm EA}(c_{13}=0)}{16\pi G_*}-\frac{1}{2}(\partial\varphi)^2+\alpha_{\rm GB}\varphi\mathcal{G}]+S_m[g,\psi]$. Érv.: $\sqrt{\alpha_{\rm GB}}/r_H\le 0{,}5$. \textbf{Új:} $\alpha_{\rm GB}\varphi\mathcal{G}$. &
+\textcolor{green!50!black}{\textbf{PASS 1--4}} &
+\textbf{0,85$\sigma$ LVK O3; $\sim 3250\sigma$ ET/CE} &
+Horndeski $G_5$ (másodrendű EOM); $c_T/c_\gamma=1+\mathcal{O}(10^{-46})$; $d_{\rm NS}=0$ (Yagi+2016), $d_{\rm BH}=2\alpha_{\rm GB}/M_{\rm BH}^2\neq 0$. \\
+\addlinespace
+\textbf{a5a} &
+K-essence $P(X)$, $X=-(\partial T)^2$, $\tilde{g}=g+B(X)u_\mu u_\nu$. Érv.: $P_X>0, P_X+2P_{XX}>0$. \textbf{Új:} $P(X), B(X)$. &
+\textcolor{red!70!black}{\textbf{KIESIK K2}} &
+Kizárt (GW170817) &
+$(c_T/c_\gamma)^2=(1-B(X_0))^{-1}\Rightarrow |B(X_0)|\le 2\times 10^{-15}$; mimetikus ($P_X=0$) az 1.\ kapun is bukik ($c_s^2=0$). \\
+\addlinespace
+\textbf{a5b} &
+K-essence $P(X)$ konform $\tilde{g}=A^2(X)g_{\mu\nu}$ csatolással. Érv.: $P_X>0, P_X+2P_{XX}>0$. \textbf{Új:} $P(X), A(X)$. &
+\textcolor{red!70!black}{\textbf{ZÚZVA K4}} &
+$<0{,}03\sigma$ MORE &
+$X_{\rm boost}=1+2U+2(1+\gamma)Uw^2\Rightarrow \hat{\alpha}_2\propto A'(1)$; Shao+2013 korlát: $|1-\gamma|\lesssim 1{,}7\times 10^{-8}$. \\
+\addlinespace
+\textbf{a6} &
+(i) $C(\varphi)g+B(\varphi)u_\mu u_\nu$; (ii) $\xi R\varphi^2$; (iii) $\varphi u^\mu u^\nu G_{\mu\nu}$. \textbf{Új:} hibrid/görbületi tagok. &
+\textcolor{red!70!black}{\textbf{KIESIK K2/3}} &
+Kizárt / redundáns &
+(i,iii) $c_T/c_\gamma\neq 1$; $C(\varphi)$ mellett $\hat{\alpha}_2=0$ (nem oltja ki $B'$-t); (ii) Weyl-átméretezéssel (a2)-re redukálódik. \\
+\midrule
+\textbf{b1} &
+Tiszta Maxwell-típusú éter ($F_{\mu\nu}F^{\mu\nu}, c_2=c_4=0, c_{13}=0$). \textbf{Új:} Nem (EA részhalmaz). &
+\textcolor{red!70!black}{\textbf{KIESIK K1}} &
+Patologikus &
+$s_0^2=\frac{c_2(2-c_{14})}{c_{14}(3c_2+2)}\equiv 0$ (gradiens instabilitás) és $|\alpha_2|\to\infty$, ha $c_2\to 0$. \\
+\addlinespace
+\textbf{b2} &
+Pontos $\alpha_2\equiv 0$ szelet: $c_2=c_{14}/(1-2c_{14})$ ($c_{13}=0$). \textbf{Új:} Nem (EA részhalmaz; nincs Weyl-szimmetria). &
+\textcolor{red!70!black}{\textbf{KIESIK K3}} &
+Nem különül el* &
+Az általános $c_{13}=0$ EA valódi részhalmaza; $\alpha_2\neq 0$ falszifikálja (b2)-t, de $\alpha_2=0$ nem választja el az EA-tól. \\
+\addlinespace
+\textbf{b3} &
+Rögzített arány $c_2=\kappa c_{14}$ ($c_{13}=0$). \textbf{Új:} Nem (1-paraméteres EA részhalmaz). &
+\textcolor{red!70!black}{\textbf{KIESIK K3}} &
+Nem különül el* &
+Az általános $c_{13}=0$ EA valódi részhalmaza ($\alpha_2/\alpha_1\to\frac{\kappa-1}{8\kappa}$); csak szűkebb falszifikálhatóság. \\
+\addlinespace
+\textbf{b4} &
+Bumblebee / $c_T=1$ Generalized Proca ($-F^2/4-V(A^2)+G_3(X)\nabla\cdot A$). \textbf{Új:} $A_\mu$ vektor. &
+\textcolor{red!70!black}{\textbf{KIESIK K1/3}} &
+Patologikus / nulla &
+Bumblebee K1-en bukik ($A_0$ nem dinamikus, $c_2=0$ határ); $c_T=1$ GP $A=0$-nál forrásmentes vagy WEP-kizárt. \\
+\addlinespace
+\textbf{b5} &
+Khronometrikus ($c_1=c_3=0$) rögzített $\lambda/\alpha$ aránnyal. \textbf{Új:} Nem ($s_1^2\to\infty$ EA határeset). &
+\textcolor{red!70!black}{\textbf{KIESIK K3}} &
+Nem különül el* &
+Az általános $c_{13}=0$ EA $s_1^2\to\infty$ határesete ($s_1^2=10$-nél már $\le 0{,}025\sigma$-ra utánozható). \\
+\bottomrule
+\end{longtable}
+\normalsize
+\noindent\textit{*Megjegyzés a (b) családhoz:} A 3.\ kapun való kiesés a \emph{pozitív megkülönböztethetőség} hiányát jelenti az általános $c_{13}=0$ EA-tól; a szűkített részhalmazok továbbra is könnyebben \emph{falszifikálhatók}.
+
+\section{4.\ kapus konkrét közös paraméterpontok (túlélés vs.\ mérhetőség)}
+
+Minden 1--4.\ kapun átjutó jelöltre a \ref{tab:pontok}.\ táblázat EGYETLEN konkrét közös paraméterpontban mutatja be az összes releváns korlátot és a nem-EA jel nagyságát (SLy4 TOV BD-érzékenységek (a1)-hez: $s_{\rm BD}=0{,}1691; 0{,}1731; 0{,}2517; 0{,}3224$ a J0337, J1738, J1012, J0348 rendszerekre).
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{Konkrét közös paraméterpontok mind a 3, az 1--4.\ kapun átjutó jelöltre, elválasztva a kapu-túlélést a mérhetőségtől (SNR).}
+\label{tab:pontok}
+\begin{tabular}{@{}p{2.3cm}p{4.3cm}p{4.5cm}p{4.3cm}@{}}
+\toprule
+\textbf{Mennyiség} & \textbf{(a1) Konform lineáris BD + EA} & \textbf{(a4) Eltolás-szimm.\ sGB + EA} & \textbf{(a2M) Masszív kvadratikus DEF} \\
+\midrule
+Közös pont & $\alpha_0^2=1{,}5\times 10^{-6}$ ($\omega_{\rm BD}=333\,332$), $c_{14}=0, c_{13}=0$ & $\sqrt{\alpha_{\rm GB}}=1{,}0\,\mathrm{km}$, $c_{14}=0, c_{13}=0$ & $\alpha_0=0, \beta_0=-6{,}0, m_\varphi=10^{-13}\,\mathrm{eV}$, $c_{14}=0$ \\
+$c_T/c_\gamma - 1$ & $0$ (pontos konform) & $\sim 5{,}7\times 10^{-47}$ (kozmológiai) & $0$ (pontos konform) \\
+Cassini $|1-\gamma|$ & $3{,}000\times 10^{-6} < 2{,}3\times 10^{-5}$ & $0$ (pontos GR) & $0$ (pontos GR) \\
+MICROSCOPE $\eta$ & $0$ (univerzális konform) & $0$ (minimális csatolás) & $0$ (univerzális konform) \\
+Shao+2013 $|\hat{\alpha}_2|$ & $0 < 1{,}6\times 10^{-9}$ & $0 < 1{,}6\times 10^{-9}$ & $0 < 1{,}6\times 10^{-9}$ \\
+J0337 SEP $\Delta$ & $-5{,}07\times 10^{-7}$ ($-1{,}10\sigma$ eltérés) & $0$ ($d_{\rm NS}=0$) & $0$ ($e^{-r/\lambda}<10^{-180}$) \\
+J1738 / J1012 $\dot{P}_b$ & $-0{,}184$ / $-0{,}225\,\mathrm{fs\,s^{-1}}$ & $0$ / $0$ ($d_{\rm NS}=0$) & $0$ / $0$ ($r_{\rm orb}/\lambda > 870$) \\
+J0348 $\dot{P}_b$ & $-2{,}171\,\mathrm{fs\,s^{-1}}$ ($\Delta\chi^2=1{,}58$ Ant13; $3{,}32$ Fresh) & $0$ ($d_{\rm NS}=0$) & $0$ ($r_{\rm orb}/\lambda = 421$) \\
+J0737 $\dot{P}_b$ & $-0{,}015\,\mathrm{fs\,s^{-1}}$ & $0$ ($d_{\rm NS}=0$) & $0$ ($r_{\rm orb}/\lambda = 445$) \\
+LVK / GW korlát & Megfelel ($c_T=1$) & $1{,}0 < 1{,}18\,\mathrm{km}$ (90\% CL) & Nemlineáris BVP feltételével \\
+\midrule
+\textbf{Kapu-túlélés} & \textbf{ÁTJUT minden korláton (95\% CL)} & \textbf{ÁTJUT minden korláton (90\% CL)} & \textbf{FELTÉTELES ÁTJUTÁS (BVP kell)} \\
+\textbf{Nem-EA jel és SNR} & $1-\gamma=3{,}00\times 10^{-6}$: \textbf{3,95$\sigma$ MORE formális} (1,50$\sigma$ konz.); 95\% max: 4,49$\sigma$ Fresh / 7,81$\sigma$ Ant13 & $d_{\rm BH}(5M_\odot)=0{,}0367$, $\Delta\Psi_{-1\rm PN}(20\mathrm{Hz})=11{,}2\,\mathrm{rad}$: \textbf{0,85$\sigma$ LVK O3}, \textbf{$\sim 3250\sigma$ ET/CE}, \textbf{38,9$\times$ GR} 1n BH--PSR & $f_{\rm act}=48{,}4\,\mathrm{Hz}$ LVK/ET sávban; pontos BNS árapály/inspiral SNR külön nemlineáris masszív-DEF BVP-t igényel \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\textwidth]{../figures/fig2_gate4_joint_signal_snr.pdf}
+\caption{4.\ kapus közös paraméterpontok és mérhetőség: (balra) túlélő $|1-\gamma_{\rm PPN}|$ plafonok a Cassini és BepiColombo/MORE korlátokkal szemben; (jobbra) nem-EA SNR a Naprendszer és GW csatornákon a konkrét túlélő pontokban.}
+\end{figure}
+
+\section{Őszinte keret és javasolt folytatás}
+
+A (b) család egyetlen szűkítése sem képes pozitívan megkülönböztetni egy TAL-realizációt az általános $c_{13}=0$ EA-tól. Valódi, együttesen túlélő és mérhető nem-EA jóslathoz új kovariáns mező vagy csatolás szükséges a régi $S_{\rm micro}$ / $S_{\rm TAL\text{-}EA}$ hatásokhoz képest. Három konkrét irány jut át az 1--4.\ kapun:
+\begin{enumerate}
+\item \textbf{Közeli Naprendszer-teszt (2026--2030):} Az \textbf{(a1)} jelölt (konform lineáris BD + $c_{13}=0$ EA) a legtisztább azonnali célpont, amely túléli mind az \texttt{L-Ant13}, mind az \texttt{L-Fresh-Obs} ágat, és $3{,}95\text{--}7{,}81\sigma$ (formális) tartományban elérhető a BepiColombo/MORE méréseivel.
+\item \textbf{Erős terű GW / BH--pulzár teszt:} Az \textbf{(a4)} jelölt (eltolás-szimmetrikus lineáris sGB + $c_{13}=0$ EA) lecsatolódik a Naprendszer és NS-pulzár korlátokról ($d_{\rm NS}=0$), miközben döntő ($\gg 100\sigma$) SNR-t kínál az ET/CE BH--NS összefolvadásokban és SKA BH--pulzár kettősökben.
+\item \textbf{Dedikált nemlineáris BVP folytatás:} Az \textbf{(a2M)} jelölt (masszív kvadratikus DEF) külön nemlineáris erős terű masszív-DEF BVP-t igényel a GW170817 pontos árapály-korlátjának ($\tilde{\Lambda}$) megállapításához.
+\end{enumerate}
+
+\vspace{8pt}
+\noindent\fbox{\parbox{0.96\textwidth}{\centering\footnotesize\textbf{\licHU}}}
+
+\end{document}
