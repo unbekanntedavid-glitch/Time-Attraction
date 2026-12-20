@@ -1,0 +1,29 @@
+{
+  "meta": {
+    "document": "Pre-Registered Channel Ranking & Step 4 Decision Rule (Locked BEFORE Step 3 Execution)",
+    "date": "2026-12-20",
+    "author": "David Szabolcsi (ORCID: 0009-0005-6300-074X)",
+    "license": "CC BY-NC 4.0 International — Commercial use only with the author's permission."
+  },
+  "parameter_point_statuses": [
+    "ALLOWED",
+    "EXCLUDED",
+    "UNEVALUATED"
+  ],
+  "status_policy": "Non-converging, missing-response, or out-of-domain points MUST be tagged UNEVALUATED with reason; NEVER coerced to ALLOWED or EXCLUDED.",
+  "distinguishability_metric": {
+    "formula": "D = |Delta O_{TAL-GR}(allowed max)| / sqrt(sigma_meas^2 + sigma_model^2 + sigma_degen^2)",
+    "evaluation_domain": "Strictly inside ALLOWED points (Tier A+B surviving boundary, with Tier A-only reported separately as diagnostic).",
+    "tie_breaker": "If two channels have D within 10% of each other, prefer the channel with lower fractional degeneracy (sigma_degen / sigma_total) and wider parameter coverage (independent of s_1^2)."
+  },
+  "cancellation_guard": {
+    "trigger_threshold_K": 2,
+    "definition": "K = sum(|T_i|) / |sum(T_i)|",
+    "requirement": "Whenever K >= 2.0, report individual component magnitudes, K, component uncertainties, and cancellation-locus shift rather than only a net percentage error."
+  },
+  "step4_preregistered_decision_rule": {
+    "positive_signal": "Bayesian ln(B_10) > 3.0 AND profile-likelihood Delta chi^2 < -9.0 (3-sigma preference over GR) surviving full EOS + nuisance marginalization AND agreeing between Method A and Method B.",
+    "new_or_sharpened_bound": "GR consistent (|Delta chi^2| < 4.0, ln(B_10) <= 0) AND two independent strong-field methods yield a verified 95% CL upper bound on c_14 (with EOS + nuisance marginalization) that improves or confirms the Tier B boundary.",
+    "current_non_detectability": "Inside the surviving 95% CL allowed region, D < 3.0 across all current instruments; report exact future-instrument precision threshold (SKA / ngVLA / FAST / ET-CE / LISA) required to reach D >= 3.0."
+  }
+}

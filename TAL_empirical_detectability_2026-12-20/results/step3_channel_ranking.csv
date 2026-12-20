@@ -1,0 +1,10 @@
+rank,channel,observable,provenance,delta_O_TAL_GR,sigma_meas,sigma_model,sigma_degen,sigma_total,D_distinguishability,citation
+1,Triple Pulsar SEP (PSR J0337+1715),Delta_SEP,first_principles_ode,1.6378665994243827e-06,9.18384222464377e-07,2.240513781949167e-07,9.183842224643771e-08,9.497699173711783e-07,1.7244877622127193,"Voisin et al. (2020), A&A 638, A24"
+2,Double Pulsar (PSR J0737-3039A/B),delta(Pdot_b/Pdot_GR),adopted_external_reference,0.00012098185412445783,6.3e-05,3.45041230983556e-05,4e-05,8.221638833460441e-05,1.4715053357985717,Kramer et al. (2021) + Yagi et al. (2014)
+3,WD-NS Binary Dipole (PSR J1738+0333),delta(Pdot_b/Pdot_GR),adopted_external_reference,0.08751568688502775,0.13,0.023867383172019307,0.09,0.1599051343124416,0.547297541516267,Freire et al. (2012) + Yagi et al. (2014)
+4,MSP Preferred-Frame alpha_1_hat (J1738),|alpha_1_hat|,analytic_weak_field_ppn,9.710042518188633e-06,1.7857470992362887e-05,1.456506377728295e-06,7e-06,1.9235661700899326e-05,0.5047937871424854,"Shao & Wex (2012), CQG 29, 215018"
+5,BH Ringdown QNM (ET / CE / LISA proj.),|delta f_220|,adopted_external_reference,6.117326786458839e-07,0.0006079027355623101,1.5293316966147097e-07,0.0003,0.0006778980449099217,0.0009023962869330449,Bhagwat et al. (2022) + Zenodo 25454124
+6,Cosmological G_cosmo/G_N (BBN / CMB),|G_cosmo/G_N - 1|,analytic_weak_field_ppn,4.8550212590943165e-06,0.05,0.02,0.06,0.0806225774829855,6.021912732967282e-05,Oost et al. (2018); Alvey et al. (2020)
+7,BH Static Tidal Love (LISA BBH proj.),|k_2^polar|,adopted_external_reference,3.3256895624796073e-07,0.01,4.988534343719411e-08,0.01,0.014142135623818934,2.3516176417360223e-05,Cardoso et al. (2017) + Zenodo 25454124
+8,BH Ringdown QNM (LVK GW250114),|delta f_220|,adopted_external_reference,6.117326786458839e-07,0.0243161094224924,1.5293316966147097e-07,0.015,0.02857049487618323,2.1411343461041443e-05,LVK (2025) + Zenodo 25454124
+9,EHT BH Shadow / Photon Ring,|delta b_crit/b_crit|,adopted_external_reference,7.903006489252856e-09,0.05,7.903006489252856e-10,0.08,0.09433981132056604,8.377170124284533e-08,EHT Collab. (2022) + BH shadow slope

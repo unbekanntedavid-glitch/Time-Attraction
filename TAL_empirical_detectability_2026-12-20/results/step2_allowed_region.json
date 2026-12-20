@@ -1,0 +1,450 @@
+{
+  "meta": {
+    "step": "Step 2 \u2014 Observationally Allowed Parameter Region (Tier A vs Tier B)",
+    "model": "Pure minimally coupled luminal-tensor TAL-Einstein-Aether (c_13 = 0, x_rel = 0)",
+    "author": "David Szabolcsi (ORCID: 0009-0005-6300-074X)",
+    "license": "CC BY-NC 4.0 International \u2014 Commercial use only with the author's permission."
+  },
+  "observational_inputs": {
+    "tier_a": {
+      "gw170817_cT": {
+        "citation": "Abbott et al. (2017), ApJL 848, L13",
+        "provenance": "analytic_weak_field_ppn",
+        "abs_cT_minus_1_max": 1e-15,
+        "implication": "c_13 = 0 (c_3 = -c_1)"
+      },
+      "solar_llr_alpha1": {
+        "citation": "Mueller et al. (2008); Will (2014), Living Rev. Relativ. 17, 4, Table 4",
+        "provenance": "analytic_weak_field_ppn",
+        "abs_alpha1_95cl": 0.0001
+      },
+      "solar_spin_alpha2": {
+        "citation": "Nordtvedt (1987), ApJ 320, 871; Will (2014), LRR 17, 4",
+        "provenance": "analytic_weak_field_ppn",
+        "abs_alpha2_95cl_conservative": 4e-07,
+        "abs_alpha2_95cl_tight": 2.4e-07
+      },
+      "bbn_Gcosmo": {
+        "citation": "Carroll & Lim (2004), PRD 70, 123525; Oost et al. (2018), PRD 97, 124023",
+        "provenance": "analytic_weak_field_ppn",
+        "abs_Gratio_minus_1_95cl": 0.1
+      }
+    },
+    "tier_b": {
+      "J0337_sep": {
+        "citation": "Voisin et al. (2020), A&A 638, A24 (arXiv:2005.01388)",
+        "provenance": "first_principles_ode",
+        "Delta_mean": 5e-07,
+        "Delta_95cl_halfwidth": 1.8e-06,
+        "Delta_1sigma": 9.18384222464377e-07,
+        "Delta_95cl_upper_positive": 2.3e-06,
+        "M1_Msun": 1.4359,
+        "M2_Msun": 0.197,
+        "M3_Msun": 0.4096
+      },
+      "J1738_dipole": {
+        "citation": "Freire et al. (2012), MNRAS 423, 3328",
+        "provenance": "adopted_external_reference",
+        "field_eq_note": "Yagi et al. (2014, PRD 89, 084067) Eqs. (107)-(116) coupled to first_principles_ode NS sensitivities",
+        "M1_Msun": 1.46,
+        "M2_Msun": 0.181,
+        "Pb_days": 0.3547907398724,
+        "e": 3.4e-07,
+        "ratio_obs": 0.93,
+        "ratio_1sigma": 0.13
+      },
+      "J1012_dipole": {
+        "citation": "Ding et al. (2020), ApJ 896, 85 (arXiv:2004.14668); Mata Sanchez et al. (2020)",
+        "provenance": "adopted_external_reference",
+        "M1_Msun": 1.72,
+        "M2_Msun": 0.174,
+        "Pb_days": 0.60467271355,
+        "e": 1.2e-06,
+        "Pdot_xs_obs": -1.5e-14,
+        "Pdot_xs_1sigma": 1.5e-14
+      },
+      "J0348_dipole": {
+        "citation": "Antoniadis et al. (2013), Science 340, 1233232",
+        "provenance": "adopted_external_reference",
+        "M1_Msun": 2.01,
+        "M2_Msun": 0.172,
+        "Pb_days": 0.102424062722,
+        "e": 2.36e-06,
+        "ratio_obs": 1.05,
+        "ratio_1sigma": 0.18
+      },
+      "J0737_double_pulsar": {
+        "citation": "Kramer et al. (2021), Phys. Rev. X 11, 041050",
+        "provenance": "adopted_external_reference",
+        "M1_Msun": 1.338185,
+        "M2_Msun": 1.248868,
+        "Pb_days": 0.1022515592973,
+        "e": 0.087777023,
+        "ratio_obs": 0.999963,
+        "ratio_1sigma": 6.3e-05
+      },
+      "J1738_alpha1_hat": {
+        "citation": "Shao & Wex (2012), Class. Quantum Grav. 29, 215018 (arXiv:1209.4503)",
+        "provenance": "analytic_weak_field_ppn",
+        "abs_alpha1_hat_95cl": 3.5e-05
+      },
+      "MSP_alpha2_hat": {
+        "citation": "Shao et al. (2013), Class. Quantum Grav. 30, 165019 (arXiv:1307.2552)",
+        "provenance": "adopted_external_reference",
+        "abs_alpha2_hat_95cl": 1.6e-09
+      }
+    }
+  },
+  "tier_a_weak_field_bbn": {
+    "c13_fixed": 0.0,
+    "c14_max_luminal_alpha2_0_95cl": 2.5e-05,
+    "c14_max_untuned_c2_95cl": 8e-07,
+    "c2_max_bbn_95cl": 0.07407407407407411
+  },
+  "tier_b_strong_field_pulsars": {
+    "J0337_sep_by_eos": {
+      "SLy4": {
+        "s_G_fixed_NB": 0.17325682059957764,
+        "S_sf_ode": 0.1851540155365672,
+        "S_wf_binding": 0.108312711958847,
+        "c14_max_95cl_sG": 3.3187802968632074e-06,
+        "c14_max_95cl_sOde": 3.10552985219746e-06,
+        "c14_max_95cl_wf_ref": 5.308715035419955e-06
+      },
+      "BSk24": {
+        "s_G_fixed_NB": 0.15408901659949953,
+        "S_sf_ode": 0.16317361860461388,
+        "S_wf_binding": 0.10174871086543358,
+        "c14_max_95cl_sG": 3.7316178348879752e-06,
+        "c14_max_95cl_sOde": 3.523862052090221e-06,
+        "c14_max_95cl_wf_ref": 5.651190247152145e-06
+      },
+      "DD2": {
+        "s_G_fixed_NB": 0.14560360754934298,
+        "S_sf_ode": 0.15359705994869993,
+        "S_wf_binding": 0.09584520232220753,
+        "c14_max_95cl_sG": 3.949087060278929e-06,
+        "c14_max_95cl_sOde": 3.7435698488961125e-06,
+        "c14_max_95cl_wf_ref": 5.9992707884327015e-06
+      },
+      "APR": {
+        "s_G_fixed_NB": 0.1789667552670049,
+        "S_sf_ode": 0.19175214123693074,
+        "S_wf_binding": 0.11316698899376448,
+        "c14_max_95cl_sG": 3.21289460517504e-06,
+        "c14_max_95cl_sOde": 2.998669630460944e-06,
+        "c14_max_95cl_wf_ref": 5.0809986871235424e-06
+      }
+    },
+    "J0337_c14_max_conservative_DD2": 3.949087060278929e-06,
+    "J0337_c14_max_tight_APR": 2.998669630460944e-06,
+    "J1738_alpha1_hat_c14_max": 8.75e-06,
+    "untuned_c2_msp_alpha2_hat_c14_max": 3.2e-09,
+    "dipole_and_double_pulsar_by_s1_sq": {
+      "1.0": {
+        "s1_sq": 1.0,
+        "per_eos": {
+          "SLy4": {
+            "c14_max_J1738": 1.6497353100682431e-06,
+            "c14_max_J0348": 2.866959422066195e-06,
+            "c14_max_J0737": 4.513314079448124e-07
+          },
+          "BSk24": {
+            "c14_max_J1738": 2.0972478670201498e-06,
+            "c14_max_J0348": 4.985251443564885e-06,
+            "c14_max_J0737": 6.784166071626677e-07
+          },
+          "DD2": {
+            "c14_max_J1738": 2.354035316054985e-06,
+            "c14_max_J0348": 6.126493728426484e-06,
+            "c14_max_J0737": 8.120518347655225e-07
+          },
+          "APR": {
+            "c14_max_J1738": 1.5502988768649612e-06,
+            "c14_max_J0348": 3.373039823579817e-06,
+            "c14_max_J0737": 4.546690086364274e-07
+          }
+        },
+        "c14_max_J1738_conservative_DD2": 2.354035316054985e-06,
+        "c14_max_J1738_tight_APR": 1.5502988768649612e-06,
+        "c14_max_J0348_conservative": 6.126493728426484e-06,
+        "c14_max_J0737_conservative": 8.120518347655225e-07,
+        "c14_max_combined_tierAB_conservative": 8.120518347655225e-07
+      },
+      "1.5": {
+        "s1_sq": 1.5,
+        "per_eos": {
+          "SLy4": {
+            "c14_max_J1738": 2.369558922212009e-06,
+            "c14_max_J0348": 4.1178992381335305e-06,
+            "c14_max_J0737": 6.481363644571173e-07
+          },
+          "BSk24": {
+            "c14_max_J1738": 3.0123330585299133e-06,
+            "c14_max_J0348": 7.160468677587799e-06,
+            "c14_max_J0737": 9.741501495053841e-07
+          },
+          "DD2": {
+            "c14_max_J1738": 3.381163629157082e-06,
+            "c14_max_J0348": 8.799671259755974e-06,
+            "c14_max_J0737": 1.1659738656393626e-06
+          },
+          "APR": {
+            "c14_max_J1738": 2.2267357283891606e-06,
+            "c14_max_J0348": 4.844798299041594e-06,
+            "c14_max_J0737": 6.529284382209197e-07
+          }
+        },
+        "c14_max_J1738_conservative_DD2": 3.381163629157082e-06,
+        "c14_max_J1738_tight_APR": 2.2267357283891606e-06,
+        "c14_max_J0348_conservative": 8.799671259755974e-06,
+        "c14_max_J0737_conservative": 1.1659738656393626e-06,
+        "c14_max_combined_tierAB_conservative": 1.1659738656393626e-06
+      },
+      "2.0": {
+        "s1_sq": 2.0,
+        "per_eos": {
+          "SLy4": {
+            "c14_max_J1738": 2.8991795538090414e-06,
+            "c14_max_J0348": 5.038299457945581e-06,
+            "c14_max_J0737": 7.928908125121447e-07
+          },
+          "BSk24": {
+            "c14_max_J1738": 3.685620110828603e-06,
+            "c14_max_J0348": 8.760922312582379e-06,
+            "c14_max_J0737": 1.191632791073471e-06
+          },
+          "DD2": {
+            "c14_max_J1738": 4.136887935931961e-06,
+            "c14_max_J0348": 1.0766507859080558e-05,
+            "c14_max_J0737": 1.426223011724279e-06
+          },
+          "APR": {
+            "c14_max_J1738": 2.7244339395133995e-06,
+            "c14_max_J0348": 5.927669749290274e-06,
+            "c14_max_J0737": 7.987523341219295e-07
+          }
+        },
+        "c14_max_J1738_conservative_DD2": 4.136887935931961e-06,
+        "c14_max_J1738_tight_APR": 2.7244339395133995e-06,
+        "c14_max_J0348_conservative": 1.0766507859080558e-05,
+        "c14_max_J0737_conservative": 1.426223011724279e-06,
+        "c14_max_combined_tierAB_conservative": 1.426223011724279e-06
+      },
+      "4.0": {
+        "s1_sq": 4.0,
+        "per_eos": {
+          "SLy4": {
+            "c14_max_J1738": 3.9593684170438855e-06,
+            "c14_max_J0348": 6.88075422968398e-06,
+            "c14_max_J0737": 1.0825375000313528e-06
+          },
+          "BSk24": {
+            "c14_max_J1738": 5.033398448676893e-06,
+            "c14_max_J0348": 1.1964706258345048e-05,
+            "c14_max_J0737": 1.6267135008201632e-06
+          },
+          "DD2": {
+            "c14_max_J1738": 5.649687940525065e-06,
+            "c14_max_J0348": 1.4703715463972426e-05,
+            "c14_max_J0737": 1.946794945623156e-06
+          },
+          "APR": {
+            "c14_max_J1738": 3.720720909182119e-06,
+            "c14_max_J0348": 8.09535914560942e-06,
+            "c14_max_J0737": 1.090538045354354e-06
+          }
+        },
+        "c14_max_J1738_conservative_DD2": 5.649687940525065e-06,
+        "c14_max_J1738_tight_APR": 3.720720909182119e-06,
+        "c14_max_J0348_conservative": 1.4703715463972426e-05,
+        "c14_max_J0737_conservative": 1.946794945623156e-06,
+        "c14_max_combined_tierAB_conservative": 1.946794945623156e-06
+      },
+      "10.0": {
+        "s1_sq": 10.0,
+        "per_eos": {
+          "SLy4": {
+            "c14_max_J1738": 4.654814538241498e-06,
+            "c14_max_J0348": 8.08934402141566e-06,
+            "c14_max_J0737": 1.2724477175643237e-06
+          },
+          "BSk24": {
+            "c14_max_J1738": 5.917492620602448e-06,
+            "c14_max_J0348": 1.4066282173276387e-05,
+            "c14_max_J0737": 1.9119129318146664e-06
+          },
+          "DD2": {
+            "c14_max_J1738": 6.642030125986221e-06,
+            "c14_max_J0348": 1.728639164074727e-05,
+            "c14_max_J0737": 2.2879880067722377e-06
+          },
+          "APR": {
+            "c14_max_J1738": 4.3742497266441835e-06,
+            "c14_max_J0348": 9.517292087142657e-06,
+            "c14_max_J0737": 1.281850094302807e-06
+          }
+        },
+        "c14_max_J1738_conservative_DD2": 6.642030125986221e-06,
+        "c14_max_J1738_tight_APR": 4.3742497266441835e-06,
+        "c14_max_J0348_conservative": 1.728639164074727e-05,
+        "c14_max_J0737_conservative": 2.2879880067722377e-06,
+        "c14_max_combined_tierAB_conservative": 2.2879880067722377e-06
+      },
+      "100.0": {
+        "s1_sq": 100.0,
+        "per_eos": {
+          "SLy4": {
+            "c14_max_J1738": 4.939332193038477e-06,
+            "c14_max_J0348": 8.583797699805759e-06,
+            "c14_max_J0737": 1.350122892116131e-06
+          },
+          "BSk24": {
+            "c14_max_J1738": 6.279188970223386e-06,
+            "c14_max_J0348": 1.4926070481671347e-05,
+            "c14_max_J0737": 2.0285472169782183e-06
+          },
+          "DD2": {
+            "c14_max_J1738": 7.048012306772188e-06,
+            "c14_max_J0348": 1.834300531128142e-05,
+            "c14_max_J0737": 2.4275106295471583e-06
+          },
+          "APR": {
+            "c14_max_J1738": 4.641618388115483e-06,
+            "c14_max_J0348": 1.009902785325281e-05,
+            "c14_max_J0737": 1.360098484811795e-06
+          }
+        },
+        "c14_max_J1738_conservative_DD2": 7.048012306772188e-06,
+        "c14_max_J1738_tight_APR": 4.641618388115483e-06,
+        "c14_max_J0348_conservative": 1.834300531128142e-05,
+        "c14_max_J0737_conservative": 2.4275106295471583e-06,
+        "c14_max_combined_tierAB_conservative": 2.4275106295471583e-06
+      }
+    }
+  },
+  "surviving_allowed_summary": {
+    "tier_a_only_luminal_c14_max": 2.5e-05,
+    "tier_a_plus_b_luminal_s1sq_1_c14_max_conservative": 8.120518347655225e-07,
+    "tier_a_plus_b_luminal_s1sq_large_c14_max_conservative": 2.4275106295471583e-06,
+    "tier_a_plus_b_untuned_c2_c14_max": 3.2e-09,
+    "tier_a_plus_b_untuned_c2_max": 0.07407407407407411
+  },
+  "three_state_classification_counts": {
+    "ALLOWED": 4,
+    "EXCLUDED": 2,
+    "UNEVALUATED": 3
+  },
+  "three_state_diagnostic_grid": [
+    {
+      "id": "P01_allowed_luminal",
+      "c14": 5e-07,
+      "s1_sq": 1.0,
+      "c2": null,
+      "status": "ALLOWED",
+      "reason": "Passes Tier A (Solar System + GW170817 + BBN) and Tier B (strong-field pulsars) at 95% CL."
+    },
+    {
+      "id": "P02_allowed_high_s1",
+      "c14": 2e-06,
+      "s1_sq": 100.0,
+      "c2": null,
+      "status": "ALLOWED",
+      "reason": "Passes Tier A (Solar System + GW170817 + BBN) and Tier B (strong-field pulsars) at 95% CL."
+    },
+    {
+      "id": "P03_allowed_untuned_c2",
+      "c14": 1e-09,
+      "s1_sq": 1.0,
+      "c2": 0.01,
+      "status": "ALLOWED",
+      "reason": "Passes Tier A (Solar System + GW170817 + BBN) and Tier B (strong-field pulsars) at 95% CL."
+    },
+    {
+      "id": "P04_excl_J1738_only",
+      "c14": 2e-06,
+      "s1_sq": 1.0,
+      "c2": null,
+      "status": "ALLOWED",
+      "reason": "Passes Tier A (Solar System + GW170817 + BBN) and Tier B (strong-field pulsars) at 95% CL."
+    },
+    {
+      "id": "P05_excl_tierB_all",
+      "c14": 1e-05,
+      "s1_sq": 100.0,
+      "c2": null,
+      "status": "EXCLUDED",
+      "reason": "Tier B J0337 SEP Delta=5.82e-06 > 2.3e-6; Tier B J1738 dipole ratio=1.262 > 1.185"
+    },
+    {
+      "id": "P06_excl_BH_c14_0p10",
+      "c14": 0.1,
+      "s1_sq": 1.0,
+      "c2": null,
+      "status": "EXCLUDED",
+      "reason": "Tier A LLR |alpha_1|=4.00e-01 > 1e-4; Tier A BBN |G_cosmo/G_N - 1|=0.200 > 0.10; Tier B J0337 SEP Delta=5.50e-02 > 2.3e-6; Tier B J1738 dipole ratio=7117.855 > 1.185"
+    },
+    {
+      "id": "P07_uneval_subluminal",
+      "c14": 1e-06,
+      "s1_sq": 0.5,
+      "c2": null,
+      "status": "UNEVALUATED",
+      "reason": "Subluminal mode speed (s0^2=1.000, s1^2=0.500 < 1); Cherenkov regime requires dedicated cosmic-ray bound."
+    },
+    {
+      "id": "P08_uneval_singular_luminal",
+      "c14": 0.6,
+      "s1_sq": 1.0,
+      "c2": null,
+      "status": "UNEVALUATED",
+      "reason": "Luminal alpha_2=0 slice singular for c14=0.6 >= 0.5."
+    },
+    {
+      "id": "P09_uneval_negative_c14",
+      "c14": -1e-06,
+      "s1_sq": 1.0,
+      "c2": null,
+      "status": "UNEVALUATED",
+      "reason": "Out of physical positivity domain (c14=-1e-06, s1_sq=1.0)."
+    }
+  ],
+  "cancellation_guard_audit": {
+    "alpha2_cancellation_locus": {
+      "c14_ref": 2e-06,
+      "c2_star_exact": 2.000008000032e-06,
+      "T_positive_at_0p1pct_offset": 9.98998001995005e-07,
+      "T_negative_at_0p1pct_offset": -9.99996999997e-07,
+      "net_alpha2": -9.989980019950146e-10,
+      "cancellation_factor_K": 2000.9999999999807,
+      "allowed_locus_bandwidth_rel_for_MSP_1p6e9": 0.0016,
+      "physical_note": "Near alpha_2=0, K ~ 2000; maintaining |alpha_2| <= 1.6e-9 at c_14 = 2e-6 requires c_2 tuned within +/-0.16% of c_14/(1-2*c_14)."
+    },
+    "double_pulsar_sA_minus_sB": {
+      "s_A_mid": 0.14918734814500206,
+      "s_B_mid": 0.13779709525344375,
+      "s_A_eos_halfspread": 0.014672246281210458,
+      "s_B_eos_halfspread": 0.013031193799238831,
+      "net_ds": 0.011390252891558317,
+      "cancellation_factor_K": 25.19561647407664,
+      "physical_note": "Near-equal NS masses cause strong cancellation (K ~ 23), suppressing dipolar radiation in PSR J0737-3039A/B."
+    },
+    "triple_pulsar_J0337_sNS_minus_sWD": {
+      "s_NS_mid": 0.16228518140817394,
+      "s_WD": 0.00015,
+      "net_ds": 0.16213518140817393,
+      "cancellation_factor_K": 1.0018503078566567,
+      "physical_note": "Extreme NS-WD binding asymmetry gives K = 1.002 (zero cancellation), making PSR J0337+1715 structurally robust."
+    }
+  },
+  "bh_test_point_c14_0p10_verdict": {
+    "c14_test": 0.1,
+    "s1_sq": 1.0,
+    "c2": 0.125,
+    "status": "EXCLUDED",
+    "tier_a_alpha1_violation_factor": 4000.0,
+    "tier_a_bbn_violation_factor": 2.0000000000000004,
+    "tier_b_J0337_violation_factor": 23928.72316364975,
+    "tier_b_J1738_violation_factor": 38512.09552584281
+  }
+}
