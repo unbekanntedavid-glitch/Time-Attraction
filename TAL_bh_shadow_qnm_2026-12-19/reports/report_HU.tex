@@ -1,0 +1,177 @@
+\documentclass[10.5pt,a4paper]{article}
+\usepackage[margin=1.85cm,bottom=2.3cm,top=2.0cm]{geometry}
+\usepackage{fontspec}
+\setmainfont{DejaVu Serif}
+\setsansfont{DejaVu Sans}
+\setmonofont{DejaVu Sans Mono}
+\usepackage[hungarian]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+
+\definecolor{navy}{RGB}{24,58,98}
+\definecolor{slate}{RGB}{65,78,94}
+\definecolor{boxbg}{RGB}{244,247,251}
+\definecolor{warnbg}{RGB}{253,246,238}
+\definecolor{warnframe}{RGB}{190,105,30}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{slate}\textsf{Luminális TAL--Einstein--éter vákuum fekete lyukak: árnyék, univerzális horizont és QNM ringdown}}
+\fancyhead[R]{\footnotesize\color{slate}\textsf{2026-12-19}}
+\fancyfoot[C]{\scriptsize\color{slate}\textsf{© 2026 Szabolcsi Dávid (ORCID: 0009-0005-6300-074X) · Licenc: CC BY-NC 4.0 International — Kereskedelmi hasznosítás kizárólag a szerző engedélyével. \quad|\quad \thepage/\pageref{LastPage}. oldal}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+\begin{document}
+\thispagestyle{fancy}
+
+\begin{center}
+{\LARGE\bfseries\color{navy}\textsf{Vákuum fekete lyukak, univerzális horizontok, EHT-árnyékok és kvázinormális ringdown módusok a luminális Idővonzás Törvénye (TAL)--Einstein--éter gravitációban}}\\[0.5em]
+{\large\textsf{Szabolcsi Dávid} \quad{\normalsize\color{slate}(ORCID: 0009-0005-6300-074X)}}\\
+{\small\color{slate}\textsf{2026. december 19. \quad$\cdot$\quad Független számításos relativitáselméleti tanulmány (első elvekből levezetett vákuum fekete-lyuk szektor)}}
+\end{center}
+
+\begin{tcolorbox}[colback=boxbg,colframe=navy,boxrule=0.8pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt]
+\centering\small\bfseries
+© 2026 Szabolcsi Dávid (ORCID: 0009-0005-6300-074X) · Licenc: CC BY-NC 4.0 International — Kereskedelmi hasznosítás kizárólag a szerző engedélyével.
+\end{tcolorbox}
+
+\begin{abstract}
+\noindent Első elvekből vezetjük le, oldjuk meg numerikusan és ellenőrizzük független kettős solverrel a luminális Idővonzás Törvénye (TAL)--Einstein--éter gravitáció ($c_{13}=c_1+c_3=0 \implies c_T=1$, $\alpha_2=0 \implies c_2=c_{14}/(1-2c_{14})$) statikus, gömbszimmetrikus vákuum fekete-lyuk szektorát. Szimbolikusan SymPy-ban (18/18 igazolt azonosság) bizonyítjuk, hogy ezen a luminális szeleten (i) a spin-0 éter hullámsebessége azonosan luminális ($s_0^2\equiv 1$), ezért a spin-0 hanghorizont egzaktul egybeesik a metrikus horizonttal ($r_{s0}\equiv r_{\rm MH}$); (ii) a TAL konform skalármező vákuumban a $\Box\phi=0$ egyenletet elégíti ki, amely $\phi=\text{áll.}$ skalár hajmentességet (no-hair) kényszerít ki, így a vákuum fekete-lyuk megfigyelhetők nulla nukleáris állapotegyenlet-bizonytalansággal izolálják az egyetlen $c_{14}\in[0,0.5)$ csatolást; (iii) a gömbszimmetrikus mezőegyenletek függetlenek $c_1$-től; és (iv) a Schwarzschild utáni vezető metrikakorrekció köbös rendben jelenik meg a pontos $-g_{tt}=1-2M/r-(c_{14}/48)(2M/r)^3+O(r^{-4})$ együtthatóval. Az $r_{\rm MH}$-nál reguláris lövészes peremérték-feladatot $c_{14}\in[0,0.45]$ tartományon $|\text{EL}_f|\le 6.0\times 10^{-10}$ Hamilton-kényszermaradékkal megoldva mindkét kemény ellenőrző kapu zöld: a Schwarzschild-határérték $<4.2\times 10^{-8}$ pontossággal adódik vissza, az egzakt linearizált $O(c_{14})$ meredekség ($d(b_{\rm crit}/M)/dc_{14}=-0.016917$) pedig $3.51\times 10^{-5}$ relatív eltéréssel egyezik. A $c_{14}\in[0,0.45]$ tartományon az árnyéksugár $b_{\rm crit}/M$ mindössze $-0.1443\%$-kal csökken ($5.19615\to 5.18866$), míg az univerzális horizont $r_{\rm UH}/M=1.41910$-ről ($r_{\rm UH}/r_{\rm MH}=0.70955$) $1.48454$-re ($0.74854$) nő, a Hawking-hőmérséklet pedig $-8.58\%$-kal csökken ($T_H/T_{H,\rm GR}=0.91418$). Emiatt az EHT Sgr~A* és M87* árnyékkorlátai nem zárnak ki egyetlen $c_{14}\in[0,0.5)$ értéket sem. Ezzel szemben két független kvázinormális módus (QNM) módszerrel---6.-rendű Padé(3,3)-WKB és 1+1D Gundlach--Price--Pullin (GPP) időtartományi Prony-illesztéssel---megmutatjuk, hogy míg $\omega_R$ csak $+0.156\%$-kal tolódik el $c_{14}=0.45$-nél, a csillapodási idő $\tau_{220}=1/|\omega_I|$ $+4.04\%$-kal nő (Padé-WKB: $+4.037\%$, TD-Prony: $+4.049\%$), ami $28\times$ érzékenyebb az árnyéksugárnál. A kettős solveres keresztellenőrzés (\texttt{DOP853} vs \texttt{Radau}) $\le 4.71\times 10^{-8}$ egyezést, a Padé-WKB vs TD-Prony összevetés pedig $\le 0.100\%$ ($\omega_R$) és $\le 0.283\%$ ($\omega_I$) eltérést igazol.
+\end{abstract}
+
+\section{Kovariáns hatás és szimbolikus azonosságok (18/18 SymPy ellenőrzés)}
+Az Einstein-rendszerben ($G_*=c=1$) a TAL--Einstein--éter hatás $A(\phi)=\exp(\alpha_0\phi+\tfrac{1}{2}\beta_0\phi^2)$ konform anyagcsatolással:
+\begin{equation}
+S = \frac{1}{16\pi}\int d^4x\sqrt{-g}\Big[ R - 2g^{\mu\nu}\partial_\mu\phi\partial_\nu\phi - K^{\alpha\beta}{}_{\mu\nu}\nabla_\alpha u^\mu\nabla_\beta u^\nu + \lambda(u_\mu u^\mu+1)\Big] + S_m[\psi_m; A(\phi)^2 g_{\mu\nu}],
+\end{equation}
+ahol $K^{\alpha\beta}{}_{\mu\nu} = c_1 g^{\alpha\beta}g_{\mu\nu} + c_2 \delta^\alpha_\mu \delta^\beta_\nu + c_3 \delta^\alpha_\nu \delta^\beta_\mu - c_4 u^\alpha u^\beta g_{\mu\nu}$. Eddington--Finkelstein koordinátákban
+\begin{equation}
+ds^2 = -e(r)\,dv^2 + 2f(r)\,dv\,dr + r^2(d\theta^2 + \sin^2\theta\,d\varphi^2), \qquad u^\mu = \bigl(a(r),\, b(r),\, 0,\, 0\bigr), \qquad b(r) = \frac{e(r)a(r)^2 - 1}{2f(r)a(r)}.
+\end{equation}
+A \texttt{code/derive\_bh\_aether.py} modul első elvekből számítja ki a 4D Christoffel-szimbólumokat, a Ricci-skalárt, az éter kinematikáját és az Euler--Lagrange-egyenleteket, 18/18 SymPy ellenőrzéssel (\texttt{results/symbolic\_checks.json}):
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+\item \textbf{Luminális paraméterszelet és egzakt $s_0^2\equiv 1$:} A $c_{13}=c_1+c_3=0$ feltétel $c_T^2=1$-et és $\alpha_1=-4c_{14}$-et ad. A kitüntetett vonatkoztatási rendszerhez tartozó $\alpha_2=0$ PPN-feltétel rögzíti $c_2 = c_{14}/(1-2c_{14})$ értékét (pozitív gradiens-/energiatartomány: $c_{14}\in(0,1/2)$). Ezt a spin-0 hangsebességbe helyettesítve egzakt algebrai egyszerűsödés adódik:
+\begin{equation}
+s_0^2 = \frac{c_{123}(2-c_{14})}{c_{14}(1-c_{13})(2+c_{13}+3c_2)} = \frac{\frac{c_{14}}{1-2c_{14}}(2-c_{14})}{c_{14}\left(2+\frac{3c_{14}}{1-2c_{14}}\right)} \equiv 1 \quad \forall\, c_{14}\in(0,1/2).
+\end{equation}
+Így a spin-0 effektív metrika $g^{(0)}_{\mu\nu}=g_{\mu\nu}-(s_0^2-1)u_\mu u_\nu$ azonos $g_{\mu\nu}$-vel, és a spin-0 hanghorizont egybeesik a metrikus horizonttal: $r_{s0}\equiv r_{\rm MH}$.
+\item \textbf{Vákuum skalár hajmentességi tétel:} Vákuumban ($T^{\rm mat}_{\mu\nu}=0$) $\Box\phi = \frac{1}{r^2 f}\partial_r\!\left(r^2\frac{e}{f}\phi'\right)=0$. Ezt $(\phi-\phi_\infty)r^2 f$-fel megszorozva és $[r_{\rm MH},\infty)$-en integrálva $-\int_{r_{\rm MH}}^\infty r^2\frac{e}{f}(\phi')^2\,dr = 0$ adódik (a peremtagok eltűnnek, mivel $e(r_{\rm MH})=0$ és $\phi-\phi_\infty=O(1/r)$), tehát $\phi'\equiv 0$. A vákuum fekete-lyuk megfigyelhetők kizárólag $c_{14}$-től függnek, $(\alpha_0,\beta_0)$-tól és nukleáris EOS-tól függetlenül.
+\item \textbf{Hiperfelület-azonosság, $c_1$-függetlenség és horizont-regularitás:} Gömbszimmetriában $(\nabla_\alpha u_\beta)(\nabla^\alpha u^\beta)-(\nabla_\alpha u_\beta)(\nabla^\beta u^\alpha)+a_\mu a^\mu\equiv 0$, így $\partial\mathcal{L}_{\rm ae}/\partial c_1\equiv 0$. Mindhárom ODE nevezője ($f'$, $a''$, $e''$) $4r^2(c_{14}-2)(2c_{14}-1)a^k e(r)$ alakú, vagyis $e(r_{\rm MH})=0$-nál szinguláris. Az $r_{\rm MH}=1, e=0, f=1$ pontban mindhárom számláló ugyanazt a $P_{\rm reg}(a_0,a_1,e_1;c_{14})=0$ regularitási tényezőt tartalmazza, amely az $\text{EL}_f=0$ Hamilton-kényszerrel együtt egyértelműen meghatározza $(e_1,a_1)$-et és a L'Hôpital-féle második deriváltakat $(f_1,e_2,a_2)$ bármely $a_0=a(r_{\rm MH})$ lövészparaméterre.
+\item \textbf{Univerzális horizont és köbös aszimptotikus metrika:} A $\chi=\partial_v$ Killing-vektorra $u\cdot\chi = u_v = -(ea^2+1)/(2a)$, amely az $e(r_{\rm UH})a(r_{\rm UH})^2 = -1$ univerzális horizonton ($r_{\rm UH}<r_{\rm MH}$) tűnik el. Nagy $r$-re sorbafejtve $e_2=0$, $f_1=0$, $f_2=\tfrac{1}{4}c_{14}M^2$, $f_3=\tfrac{2}{3}c_{14}M^3$ és $e_3=-\tfrac{1}{6}c_{14}M^3$, visszakapva az egzakt Eling--Jacobson / Barausse--Jacobson--Sotiriou köbös együtthatót:
+\begin{equation}
+-g_{tt}(r) = e(r) = 1 - \frac{2M}{r} - \frac{c_{14}}{48}\left(\frac{2M}{r}\right)^3 + O\!\left(\frac{1}{r^4}\right), \qquad g_{rr}(r) = \frac{f(r)^2}{e(r)} = 1 + \frac{2M}{r} + \left(4+\frac{c_{14}}{2}\right)\frac{M^2}{r^2} + O\!\left(\frac{1}{r^3}\right).
+\end{equation}
+\end{itemize}
+
+\section{Egzakt nemlineáris fekete-lyuk megoldások, univerzális horizont és EHT-árnyék}
+A CSE-optimalizált kernelekkel (\texttt{code/tal\_bh\_kernels.py}) a \texttt{code/solve\_bh\_metric\_and\_shadow.py} modul megoldja a horizont-reguláris lövészes feladatot $c_{14}\in[0,0.45]$ mentén (\texttt{DOP853}, $r_{\rm max}=300$, $\text{rtol}=10^{-12}$, $\text{atol}=10^{-14}$), mindenhol $|\text{EL}_f|\le 6.0\times 10^{-10}$ kényszermaradékkal. Mindkét kemény ellenőrző kapu nagy tartalékkal zöld:
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+\item \textbf{1. kapu (Schwarzschild-határérték $c_{14}\to 0$-nál):} $|r_{\rm MH}/M-2|=3.16\times 10^{-8}$, $|r_{\rm ph}/M-3|=7.32\times 10^{-9}$, $|b_{\rm crit}/M-3\sqrt{3}|=1.37\times 10^{-10}$, $|r_{\rm ISCO}/M-6|=1.77\times 10^{-8}$, $|\kappa_{\rm MH}M-1/4|=4.16\times 10^{-8}$ (mind $<10^{-7}$).
+\item \textbf{2. kapu (Egzakt $O(c_{14})$ meredekség-egyezés):} Az egzakt teszt-éter profil ($a_0(0)=1.4539875$, $r_{\rm UH}/M=1.4191006$) által gerjesztett linearizált $O(c_{14})$ egyenlet $d(b_{\rm crit}/M)/dc_{14}=-0.01691661$-et ad, ami a nemlineáris Richardson-meredekséggel ($-0.01691602$) $3.51\times 10^{-5}$ relatív hibával egyezik ($<10^{-4}$).
+\end{itemize}
+
+\begin{table}[h!]
+\centering\small
+\caption{Válogatott egzakt luminális TAL--Einstein--éter vákuum fekete-lyuk megoldások ($c_{13}=0$, $\alpha_2=0$, $s_0^2=1$; a 14 pontos tábla a \texttt{results/bh\_metric\_shadow.json} fájlban).}
+\vspace{2pt}
+\begin{tabular}{@{}ccccccccc@{}}
+\toprule
+$c_{14}$ & $r_{\rm MH}/M$ & $r_{\rm UH}/M$ & $r_{\rm UH}/r_{\rm MH}$ & $r_{\rm ph}/M$ & $b_{\rm crit}/M$ & $\Delta b_{\rm crit}/b_{\rm GR}$ & $r_{\rm ISCO}/M$ & $T_H/T_{H,\rm GR}$ \\
+\midrule
+0.000 & 2.000000 & 1.419101 & 0.70955 & 3.000000 & 5.196152 & $+0.0000\%$ & 6.000000 & 1.000000 \\
+0.010 & 1.999659 & 1.420474 & 0.71036 & 2.999731 & 5.195983 & $-0.0033\%$ & 5.999814 & 0.998262 \\
+0.050 & 1.998281 & 1.426002 & 0.71361 & 2.998651 & 5.195308 & $-0.0163\%$ & 5.999077 & 0.991241 \\
+0.100 & 1.996530 & 1.432990 & 0.71774 & 2.997295 & 5.194465 & $-0.0325\%$ & 5.998175 & 0.982309 \\
+0.200 & 1.992925 & 1.447232 & 0.72618 & 2.994566 & 5.192789 & $-0.0647\%$ & 5.996432 & 0.963891 \\
+0.300 & 1.989174 & 1.461850 & 0.73490 & 2.991812 & 5.191124 & $-0.0968\%$ & 5.994776 & 0.944676 \\
+0.400 & 1.985263 & 1.476868 & 0.74392 & 2.989035 & 5.189475 & $-0.1285\%$ & 5.993213 & 0.924583 \\
+0.450 & 1.983243 & 1.484536 & 0.74854 & 2.987638 & 5.188656 & $-0.1443\%$ & 5.992467 & 0.914178 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.96\linewidth]{../figures/fig1_bh_horizons_and_thermodynamics.png}
+\caption{Balra: Metrikus (= spin-0 hang-) horizont $r_{\rm MH}/M$, univerzális horizont $r_{\rm UH}/M$ és az $r_{\rm UH}/r_{\rm MH}$ arány $c_{14}$ függvényében. Jobbra: A Hawking-hőmérséklet $T_H$, $r_{\rm MH}$, $r_{\rm ph}$ és $r_{\rm ISCO}$ relatív eltolódása az egzakt $O(c_{14})$ érintővel.}
+\end{figure}
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.96\linewidth]{../figures/fig2_eht_shadow_comparison.png}
+\caption{Balra: A luminális TAL--EA árnyéksugár $b_{\rm crit}(c_{14})/M$ az EHT Sgr~A* ($1\sigma$: $[4.55,5.22]$, $2\sigma$: $[4.21,5.56]$) és M87* ($1\sigma$: $[4.31,6.08]$) sávjaival. Jobbra: Kinagyított relatív eltolódás $\Delta b_{\rm crit}/b_{\rm crit,GR}$ az egzakt $O(c_{14})$ meredekséggel.}
+\end{figure}
+
+\noindent\textbf{EHT-árnyék ítélet:} Mivel a Schwarzschild utáni vezető metrikakorrekció kis $-c_{14}/48$ együtthatóval lép be, $b_{\rm crit}/M$ a $c_{14}\in[0,0.45]$ tartományon legfeljebb $-0.1443\%$-kal változik. Minden stabil luminális TAL--EA fekete lyuk szigorúan az $1\sigma$ EHT-tartományon belül marad mind a Sgr~A* ($[4.55,5.22]$, EHT 2022 / Vagnozzi et al.\ 2023), mind az M87* ($[4.31,6.08]$, EHT 2019) esetében, így a jelenlegi árnyékmérések nem szűkítik $c_{14}$-et.
+
+\section{Kvázinormális ringdown módusok (két független módszer) és többtartományos korlátok}
+A statikus $ds^2=-e\,dt^2+(f^2/e)\,dr^2+r^2d\Omega^2$ metrikán (egzakt logaritmikus horizont-szingularitás-kivonással integrált $dr_*/dr=f/e$ teknős-koordinátával) kiszámítjuk az alap ($\ell=2,3$; $n=0$) QNM frekvenciákat $M\omega=M\omega_R-iM\omega_I$ skalár ($s=0$), elektromágneses ($s=1$) és axiális Regge--Wheeler-típusú ($s=2$) perturbációkra két független módszerrel (\texttt{code/solve\_bh\_qnm.py}):
+\begin{enumerate}[leftmargin=1.4em,itemsep=2pt]
+\item \textbf{1. módszer:} 6.-rendű WKB Padé(3,3) közelítővel, Fock-térbeli Rayleigh--Schrödinger perturbációszámítással (Konoplya 2003; Konoplya, Zhidenko \& Zinhailo 2019), a potenciálcsúcs körüli 14.-fokú Csebisev-deriváltakból.
+\item \textbf{2. módszer:} 1+1D Gundlach--Price--Pullin (GPP) karakterisztikus null-rácsos időtartományi integrálás ($h=0.04M$, $r_*^{\rm obs}=15M$) Prony-féle csillapodó szinusz-illesztéssel.
+\end{enumerate}
+
+\begin{tcolorbox}[colback=warnbg,colframe=warnframe,boxrule=0.8pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt]
+\small\textbf{Hitelességi és közelítési megjegyzés ($s=2$ axiális csatorna):} Míg $s=0$ és $s=1$ egzakt minimálisan csatolt tesztmezők a numerikus TAL--EA fekete-lyuk metrikán, az $s=2$ mesterpotenciál $V_2(r)=e[\ell(\ell+1)/r^2 - 2(1-e/f^2)/r^2 - (r f)^{-1}\partial_r(e/f)]$ az axiális Regge--Wheeler egyenletet értékeli ki az egzakt statikus TAL--EA háttéren \emph{lecsatolt} éterperturbációval. A csatolt metrika--éter axiális perturbációk (amelyek a $c_1/c_{14}$-gyel paraméterezett spin-1 csavarási módushoz csatolódnak) további $O(c_{14})$ keveredést hozhatnak be és nyitott továbbfejlesztésként szerepelnek; az alábbi $s=2$ ringdown korlátok kifejezetten erre a lecsatolt éterű tesztmetrika-közelítésre vonatkoznak.
+\end{tcolorbox}
+
+\noindent\textbf{Kemény ÁR ellenőrző kapu (6/6 módus zöld):} $c_{14}=0$-nál a Padé(3,3)-WKB6 legfeljebb $0.017\%$ ($\omega_R$) és $0.022\%$ ($\omega_I$) hibával adja vissza az egzakt Leaver-féle Schwarzschild QNM-eket (kapu $<0.1\%$), míg az 1+1D GPP TD-Prony legfeljebb $0.083\%$ ($\omega_R$) és $0.240\%$ ($\omega_I$) hibával (kapu $<0.5\%$). Az $s=2,\ell=2,n=0$ módusra ($M\omega_{\rm Leaver}=0.373672-0.088962i$): Padé(3,3) $0.373608-0.088975i$, TD-Prony $0.373980-0.088969i$.
+
+\noindent\textbf{Fő fizikai eredmény (csillapodási idő vs frekvencia):} $c_{14}=0.45$-nél $\omega_R$ csak $+0.156\%$-kal nő ($s=2,\ell=2$; $+0.160\%$ $s=0$-ra, $+0.319\%$ $s=1$-re), követve az eikonális árnyékeltolódást ($-\Delta b_{\rm crit}/b_{\rm crit}=+0.144\%$). Ezzel szemben a $\tau=1/|\omega_I|$ csillapodási idő $+4.037\%$-kal nő Padé(3,3)-WKB6-ban ($+4.049\%$ TD-Prony-ban) $s=2,\ell=2$-re, $+3.229\%$-kal ($+3.223\%$) $s=0,\ell=2$-re és $+3.364\%$-kal ($+3.383\%$) $s=1,\ell=2$-re---$28\times$ nagyobb eltolódás, mint az árnyéksugáré vagy a frekvenciáé, mert az instabil fotonpálya Ljapunov-exponense közvetlenül reagál az $f(r_{\rm ph})>1$ tényezőre és a $-8.58\%$-os felszíni gravitációcsökkenésre.
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.96\linewidth]{../figures/fig3_qnm_shifts_and_ringdown.png}
+\caption{Balra: A QNM csillapodási idő $\Delta\tau/\tau$ és frekvencia $\Delta\omega_R/\omega_R$ relatív eltolódása ($\ell=2, n=0$) Padé(3,3)-WKB6 (vonalak) és 1+1D GPP TD-Prony (pontok) összevetésében. Jobbra: 1+1D GPP időtartományi ringdown hullámformák ($s=2,\ell=2$) ÁR és $c_{14}=0.45$ esetén.}
+\end{figure}
+
+\begin{table}[h!]
+\centering\small
+\caption{Egységes többtartományos korlát-összefoglaló a luminális TAL--Einstein--éter elméletre ($c_{13}=0$, $\alpha_2=0$, $s_0^2=1$).}
+\vspace{2pt}
+\begin{tabular}{@{}p{4.3cm}p{4.2cm}p{3.3cm}p{3.4cm}@{}}
+\toprule
+Tartomány / Kísérlet & Fő megfigyelhető & Felső korlát $c_{14}$-re & EOS / modell státusz \\
+\midrule
+EHT-árnyék (M87*, Sgr~A*) & $b_{\rm crit}/M$ ($|\Delta b/b|\le 0.144\%$) & Korlátozatlan $[0,0.5)$-en & Vákuum BH (EOS-független) \\
+LVK Ringdown (GW150914) & $f_{220},\tau_{220}$ ($\sim 10\%$) & Korlátozatlan $[0,0.5)$-en & Vákuum BH (lecsatolt $s=2$) \\
+ET / CE BH Ringdown & $\tau_{220}$ ($\sim 1\%$ pontosság) & $c_{14}\lesssim 0.11$ & Vákuum BH (lecsatolt $s=2$) \\
+LISA SMBH Ringdown & $\tau_{220}$ ($\sim 0.1\%$ pontosság) & $c_{14}\lesssim 0.011$ & Vákuum BH (lecsatolt $s=2$) \\
+GW170817 BNS Inspiral & Dipólfluxus $B_{\rm dip}\le 1.2\times 10^{-5}$ & $<(2.31\text{--}3.42)\times 10^{-2}$ & 4 nukleáris EOS (90\% CL) \\
+ET-D / CE BNS Inspiral & $1.60+1.20\,M_\odot$, $100\text{ Mpc}$ & $<8.58\times 10^{-6}$ (SLy4) / $1.30\times 10^{-5}$ (DD2) & 4 nukleáris EOS (Fisher) \\
+Kettős pulzár J0737--3039 & $\dot{P}_b$ dipólsugárzás (95\% CL) & $<(3.59\text{--}5.14)\times 10^{-6}$ & 4 nukleáris EOS (egzakt $O(V)$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.92\linewidth]{../figures/fig4_multi_regime_c14_constraints.png}
+\caption{Többtartományos felső korlátok $c_{14}$-re a vákuum fekete-lyuk árnyékoktól a ringdownon és BNS inspiralon át a kettős pulzárig.}
+\end{figure}
+
+\clearpage
+\section{Kettős solveres keresztellenőrzés és reprodukálhatóság}
+A független ellenőrző modulok (\texttt{code/crosscheck\_dual\_solver.py} és \texttt{verify\_package.py}) igazolják:
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+\item \textbf{Metrika ODE (\texttt{DOP853} $r_{\rm max}=300$ vs \texttt{Radau} $r_{\rm max}=450$, $c_{14}\in[0.01,0.45]$):} legnagyobb relatív eltérés $r_{\rm MH}/M: 4.70\times 10^{-8}$, $r_{\rm UH}/M: 4.03\times 10^{-8}$, $b_{\rm crit}/M: 4.71\times 10^{-8}$, $\kappa_{\rm MH}M: 4.47\times 10^{-8}$.
+\item \textbf{QNM módszerek (Padé(3,3)-WKB6 vs 1+1D GPP TD-Prony mind a 6 móduson és minden $c_{14}$-re):} legnagyobb relatív eltérés $0.0997\%$ $\omega_R$-ben és $0.2834\%$ $\omega_I$-ben ($s=2,\ell=2$: $0.0997\%$ $\omega_R$, $0.0195\%$ $\omega_I$).
+\item \textbf{Tiszta kicsomagolásos ellenőrzés:} Minden fájlt lefed a \texttt{SHA256SUMS.txt} jegyzék, nulla abszolút helyi útvonallal, és élő futtatással igazolva a \texttt{python3 verify\_package.py} szkripttel.
+\end{itemize}
+
+\begin{tcolorbox}[colback=boxbg,colframe=navy,boxrule=0.8pt,arc=2pt,left=6pt,right=6pt,top=5pt,bottom=5pt]
+\centering\small\bfseries
+Záró megjegyzés és licenc\\[2pt]
+© 2026 Szabolcsi Dávid (ORCID: 0009-0005-6300-074X) · Licenc: CC BY-NC 4.0 International — Kereskedelmi hasznosítás kizárólag a szerző engedélyével.
+\end{tcolorbox}
+
+\end{document}

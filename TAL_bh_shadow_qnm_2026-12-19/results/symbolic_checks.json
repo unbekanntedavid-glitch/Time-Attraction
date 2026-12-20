@@ -1,0 +1,104 @@
+{
+  "passed": 18,
+  "total": 18,
+  "all_passed": true,
+  "elapsed_sec": 48.518,
+  "checks": {
+    "check_01_luminal_cT": {
+      "passed": true,
+      "expr": "1"
+    },
+    "check_02_ppn_alpha1": {
+      "passed": true,
+      "expr": "-4*c14"
+    },
+    "check_03_ppn_alpha2_c2": {
+      "passed": true,
+      "expr": "-c14/(2*c14 - 1)"
+    },
+    "check_04_spin0_speed_unity": {
+      "passed": true,
+      "expr": "1",
+      "stability_domain": "0 < c14 < 1/2 (c2 > 0, G_ae/G_N = 1 - c14/2 > 0)"
+    },
+    "check_05_vacuum_scalar_no_hair": {
+      "passed": true,
+      "box_phi": "(-r*e(r)*Derivative(f(r), r)*Derivative(phi(r), r) + (r*e(r)*Derivative(phi(r), (r, 2)) + r*Derivative(e(r), r)*Derivative(phi(r), r) + 2*e(r)*Derivative(phi(r), r))*f(r))/(r*f(r)**3)",
+      "proof": "Multiplying Box(phi)=0 by (phi-phi_inf)*r^2*f and integrating over [r_MH, inf) gives -int r^2*(e/f)*(phi')^2 dr = 0 (boundary terms vanish since e(r_MH)=0 and phi-phi_inf=O(1/r)), forcing phi'=0 identically."
+    },
+    "check_06_aether_unit_norm": {
+      "passed": true,
+      "u_norm": "-1"
+    },
+    "check_07_hypersurface_identity": {
+      "passed": true,
+      "residual": "0"
+    },
+    "check_08_c1_independence": {
+      "passed": true,
+      "dL_dc1": "0"
+    },
+    "check_09_schwarzschild_recovery": {
+      "passed": true,
+      "residuals": [
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    "check_10_singular_horizon_coincidence": {
+      "passed": true,
+      "den_fp": "4*r*(c14 - 2)*(2*c14 - 1)*a(r)**4*e(r)",
+      "den_app": "4*r**2*(c14 - 2)*(2*c14 - 1)*a(r)**4*e(r)",
+      "den_epp": "4*r**2*(c14 - 2)*(2*c14 - 1)*a(r)**6*e(r)"
+    },
+    "check_11_horizon_regularity_factor": {
+      "passed": true,
+      "P_reg": "a0**6*c14*e1**2*(c14 - 1) + 2*a0**4*c14*e1 - 2*a0**3*a1*e1*(c14**2 - 4*c14 + 2) + 2*a0**2*(c14 - 1) + 2*a0*a1*c14 + a1**2*c14*(c14 - 1)"
+    },
+    "check_12_universal_horizon_condition": {
+      "passed": true,
+      "u_dot_chi": "(-a(r)**2*e(r) - 1)/(2*a(r))"
+    },
+    "check_13_asymptotic_gtt_cubic": {
+      "passed": true,
+      "coefficients": {
+        "f1_a": "0",
+        "a1_a": "M",
+        "e2_a": "0",
+        "f2_a": "M**2*c14/4",
+        "e3_a": "-M**3*c14/6",
+        "f3_a": "2*M**3*c14/3",
+        "a3_a": "M*(M**2*c14 - 6*M**2 + 24*a2_a)/12"
+      },
+      "g_tt_cubic_coeff_of_2M_over_r_cubed": "-c14/48"
+    },
+    "check_14_test_aether_ode": {
+      "passed": true,
+      "qpp": "(-4*r**3*exp(2*q(r))*Derivative(q(r), r) + r**2*exp(4*q(r)) + 2*r**2*exp(2*q(r))*Derivative(q(r), r) - r**2 - 2*r*exp(4*q(r)) + exp(4*q(r)))*exp(-2*q(r))/(2*r**3*(r - 1))"
+    },
+    "check_15_photon_sphere_eq": {
+      "passed": true,
+      "condition": "r*Derivative(e(r), r) - 2*e(r)",
+      "schw_r_ph": "3*M",
+      "schw_b_crit": "3*sqrt(3)*M"
+    },
+    "check_16_isco_eq": {
+      "passed": true,
+      "condition": "r*e(r)*Derivative(e(r), (r, 2)) - 2*r*Derivative(e(r), r)**2 + 3*e(r)*Derivative(e(r), r)",
+      "schw_r_isco": "6*M"
+    },
+    "check_17_surface_gravity": {
+      "passed": true,
+      "kappa_expr": "e'(r_MH) / (2 f(r_MH))",
+      "schw_kappa_M": "1/4"
+    },
+    "check_18_qnm_effective_potentials": {
+      "passed": true,
+      "V_s0": "(ell*(ell + 1)*f(r)**3 + r*(-e(r)*Derivative(f(r), r) + f(r)*Derivative(e(r), r)))*e(r)/(r**2*f(r)**3)",
+      "V_s1": "ell*(ell + 1)*e(r)/r**2",
+      "V_s2_axial_decoupled": "(ell*(ell + 1)*f(r)**3 + r*(e(r)*Derivative(f(r), r) - f(r)*Derivative(e(r), r)) + 2*(e(r) - f(r)**2)*f(r))*e(r)/(r**2*f(r)**3)",
+      "caveat": "s=0 and s=1 are exact minimally coupled test fields on the luminal TAL-EA BH metric; s=2 uses the axial Regge-Wheeler master potential on the exact TAL-EA background with decoupled aether perturbations (full coupled metric-aether axial perturbations require solving the coupled spin-1/spin-2 system)."
+    }
+  }
+}
