@@ -1,0 +1,145 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.1cm,bottom=2.5cm]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[hungarian]{babel}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+\usepackage{caption}
+
+\definecolor{licbg}{RGB}{245,247,250}
+\definecolor{licbd}{RGB}{30,70,130}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\textcolor{gray}{TAL empirikus mérhetőség és nyertes asztrofizikai csatorna (2026-12-20)}}
+\fancyhead[R]{\footnotesize\textcolor{gray}{\thepage.\ oldal}}
+\fancyfoot[C]{\scriptsize\textcopyright{} 2026 Szabolcsi Dávid (ORCID: 0009-0005-6300-074X) $\cdot$ Licenc: CC BY-NC 4.0 International --- Kereskedelmi hasznosítás kizárólag a szerző engedélyével.}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\footrulewidth}{0.3pt}
+
+\begin{document}
+\thispagestyle{fancy}
+
+\begin{center}
+{\Large\bfseries Empirikus mérhetőség és nyertes asztrofizikai csatorna az egységesített Idővonzás Törvényében (Einstein--Aether szektor)}\\[6pt]
+{\normalsize Szabolcsi Dávid \quad (ORCID: \href{https://orcid.org/0009-0005-6300-074X}{0009-0005-6300-074X})}\\[2pt]
+{\small Dátum: 2026.\ december 20. \quad $\cdot$ \quad Koncepció DOI: \texttt{10.5281/zenodo.23680546}}\\[8pt]
+\fcolorbox{licbd}{licbg}{\parbox{0.96\textwidth}{\centering\footnotesize
+\textbf{\textcopyright{} 2026 Szabolcsi Dávid (ORCID: 0009-0005-6300-074X) $\cdot$ Licenc: CC BY-NC 4.0 International --- Kereskedelmi hasznosítás kizárólag a szerző engedélyével.}}}
+\end{center}
+
+\begin{abstract}
+Négy lépéses empirikus mérhetőségi vizsgálatot végzünk az Idővonzás Törvénye (TAL) tiszta, minimálisan csatolt luminális Einstein--Aether ágára ($c_{13}=0$, $x_{\rm rel}=0$) a naprendszeri gyengetérbeli tesztek, az ősrobbanási nukleoszintézis (BBN), az erőstérbeli pulzárok és a fekete lyukak egységes kezelésével. Bármely korlát vagy rangsor előtt lefut a fail-hard \textbf{1.\ ellenőrzőpont} (EOS termodinamikai/barionszám-kapu + kereszt-ágú modellkapu + 11 szigorú hibainjektálásos negatív kontroll). Külön kezeljük a \textbf{Tier~A} gyengetérbeli/kozmológiai korlátokat ($c_{14} \le 2{,}50\times 10^{-5}$ az $\alpha_2=0$ szeleten) és a \textbf{Tier~B} erőstérbeli pulzárkorlátokat ($c_{14} \le 8{,}12\times 10^{-7}$ $s_1^2=1$-nél, ill.\ $2{,}43\times 10^{-6}$ $s_1^2 \gg 1$-nél), igazolva, hogy a feketelyuk-tesztpont ($c_{14}=0{,}10$) $4000\times$-esen (Tier~A) és $>23\,000\times$-esen (Tier~B) kizárt. Kilenc asztrofizikai megfigyelhető előre rögzített $\mathcal{D}$ megkülönböztethetőségi rangsora a \textbf{Hármas pulzár SEP (PSR~J0337+1715)} csatornát adja \#1 nyertesnek ($\mathcal{D}=1{,}724$, degenerációs hányad $9{,}7\%$, kioltási tényező $K=1{,}002$, független $s_1^2$-től), míg minden feketelyuk-csatorna $\mathcal{D} \in [8{,}4\times 10^{-8},\, 9{,}0\times 10^{-4}]$ a megengedett tartományban. A PSR~J0337+1715 két valóban különböző numerikus és statisztikai módszerrel történő lezárása ($r$-koordinátás \texttt{DOP853} + Bayesi evidencia vs.\ Lindblom $h$-koordinátás implicit \texttt{Radau} + profil-$\Delta\chi^2$, $10^{-11}\text{--}10^{-9}$ egyezéssel) a Voisin et al.\ (2020) adatokon GR-konzisztenciát ad ($\Delta\chi^2 = -0{,}293$, $\ln B_{10} = -0{,}172$), $c_{14} \le 3{,}36\times 10^{-6}$ (A) és $3{,}79\times 10^{-6}$ (B) marginalizált 95\%~CL korláttal, valamint pontos jövőbeli műszerküszöbökkel a döntő $\mathcal{D} \ge 3$-hoz ($1{,}8\times$ FAST/MeerKAT+Nan\c{c}ay; $5{,}5\times$ SKA1-Mid/ngVLA).
+\end{abstract}
+
+\section{1.\ lépés: Egységes fizikai modell és kereszt-rezsim audit}
+Egyetlen fizikai hatást rögzítünk a Naprendszer, a BBN, az erőstérbeli pulzárok és a fekete lyukak számára: a TAL tiszta, minimálisan csatolt Einstein--Aether szektorát ($x_{\rm rel}=0$),
+\begin{equation}
+S = \frac{1}{16\pi G_{\rm ae}} \int d^4x \sqrt{-g}\left[R - K^{\alpha\beta}{}_{\mu\nu}\nabla_\alpha u^\mu \nabla_\beta u^\nu + \lambda(g_{\mu\nu}u^\mu u^\nu + 1)\right] + S_{\rm matter}[g_{\mu\nu},\Psi_m],
+\end{equation}
+univerzális Newton-állandóval: $G_N = G_{\rm ae}/(1 - c_{14}/2)$. A GW170817/GRB~170817A luminális tenzorkorlát ($|c_T - 1| \le 10^{-15} \implies c_{13} = 0$) mellett minden gyengetérbeli és kozmológiai mennyiség zárt alakú $(c_{14}, c_-, c_2)$-ben:
+\begin{equation}
+s_2^2 = 1, \quad s_1^2 = \frac{c_-}{2 c_{14}}, \quad s_0^2 = \frac{c_2(2-c_{14})}{c_{14}(2+3c_2)}, \quad \alpha_1 = -4 c_{14}, \quad \alpha_2 = \frac{c_{14}[c_{14} - c_2(1-2c_{14})]}{c_2(2-c_{14})}, \quad \frac{G_{\rm cosmo}}{G_N} = \frac{1 - c_{14}/2}{1 + 3c_2/2}.
+\end{equation}
+Az $\alpha_2 = 0$ feltétel egyértelműen kijelöli a $c_2 = c_{14}/(1 - 2 c_{14})$ szeletet, amely egyszerre ad $s_0^2 = 1$-et és $G_{\rm cosmo}/G_N = 1 - 2 c_{14}$-et. Kereszt-rezsim auditunk négy korábbi inkonzisztenciát tárt fel és javított: (i) a feketelyuk-csomag README-jében szereplő $c_2 = c_{14}/(1-c_{14})$ elírást (a solver a pontos $c_2 = c_{14}/(1-2c_{14})$-et használta); (ii) a skalár-admixtúrás ($x_{\rm rel}\neq 0$) pulzár-ágak és a tiszta EA ($x_{\rm rel}=0$) feketelyuk-ág szétválasztását; (iii) a nyers \texttt{eos\_nuclear.py} hibáját, amely $\varepsilon$-t adott vissza a nyugalmi $\rho_0$ helyén is; (iv) az MSP $|\alpha_2|<2\times 10^{-9}$ korlát különválasztását a naprendszeri PPN-től, valamint a $c_{14}=0{,}10$ tesztpont státuszának tisztázását.
+
+\section{1.\ ellenőrzőpont: Fail-Hard egységes modell- és EOS-kapu}
+Minden további számítás előtt a \texttt{code/verify\_eos\_gate.py} és a \texttt{code/verify\_unified\_model\_gate.py} pozitív mennyiségi referenciapróbákat és szigorú hibainjektálásos negatív kontrollokat futtat. E kapuk sikeres futása megbízható alapot teremt ahhoz, hogy minden korlát ugyanarra a fizikai modellre vonatkozzon --- önmagában nem fizikai bizonyítéka a TAL-nak.
+
+\begin{itemize}
+\item \textbf{EOS termodinamikai és barionszám-kapu:} Négy modern nukleáris EOS-on (\texttt{SLy4}, \texttt{BSk24}, \texttt{DD2}, \texttt{APR}, $m_B = m_u = 1{,}66053906660\times 10^{-24}\,\mathrm{g}$) ellenőrizzük a CGS/SI/geometriai egységkonverziókat ($<10^{-13}$), a tömeg-energia-sűrűség $\varepsilon$ és a nyugalmi tömegsűrűség $\rho_0 = m_B n_B = (\varepsilon+P)e^{-H}$ elválását ($8{,}9\%\text{--}9{,}7\%$ a magban), az első főtétel $d\varepsilon/dn_B = (\varepsilon+P)/n_B$ azonosságát ($2{,}1\times 10^{-9}\text{--}2{,}9\times 10^{-8}$), a monotonitást, a kauzalitást ($0 < c_s^2 \le 0{,}827 \le 1$), a LALSuite CubicSpline vs.\ PCHIP maradékait, valamint a rögzített barionszámú ($N_B$) megmaradást ($|\Delta N_B/N_B| < 10^{-10}$, szembeállítva $s_G(N_B)=0{,}1415\text{--}0{,}1733$-at a hibás rögzített-$h_c$ $1{,}5000$ deriválttal).
+\item \textbf{Kereszt-ágú azonosság és gyenge- vs.\ erőstérbeli elválás:} 55/55 algebrai és kereszt-ágú teszt átment (GR-határ $c_i \to 0$, Naprendszer/pulzár/feketelyuk paraméter-egyezés). A PSR~J0337+1715 ($1{,}4359\,M_\odot$) esetében mindkét relativisztikus erőstérbeli érzékenység ($s_G(N_B)$ és $S_{\rm sf,ode}$) $1{,}51\times\text{--}1{,}71\times$-esen meghaladja a gyengetérbeli $S_{\rm wf}=(M_b-M)/M$ határt, $7{,}4\times 10^{-13}\text{--}3{,}8\times 10^{-9}$ Komar-tömeg-egyezéssel (\ref{fig:eos_hu}.\ ábra).
+\item \textbf{11/11 szigorú negatív kontroll:} Minden hibainjektálás egyaránt ellenőrzi a pontos kivétel-alosztályt, a \texttt{error\_code} attribútumot és az indoklást: \texttt{NC-01} (\texttt{EOSUnitError}/\texttt{E\_UNIT\_MISMATCH}), \texttt{NC-02} (\texttt{MissingBaryonDensityError}/\texttt{E\_MISSING\_NB}), \texttt{NC-03a/b} (\texttt{NonFiniteInputError}/\texttt{E\_NONFINITE\_DATA}), \texttt{NC-04a/b} (\texttt{ForbiddenExtrapolationError}/\texttt{E\_FORBIDDEN\_EXTRAPOLATION}), \texttt{NC-05a/b/c} (\texttt{CrossBranchMismatchError}/\texttt{E\_CROSS\_BRANCH\_MISMATCH}), \texttt{NC-06} és \texttt{NC-07}.
+\end{itemize}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.78\textwidth]{../figures/fig3_weak_vs_strong_field_eos_gate.pdf}
+\caption{1.\ ellenőrzőpont és 4.\ lépés: A gyengetérbeli $S_{\rm wf}$ kötési energia és a két relativisztikus erőstérbeli neutroncsillag-érzékenység ($s_A^{(G)}$ és $S_{\rm sf,ode}$) valós elválása $M = 1{,}4359\,M_\odot$ tömegnél négy nukleáris EOS-on.}
+\label{fig:eos_hu}
+\end{figure}
+
+\section{2.\ lépés: Megengedett paramétertartomány (Tier A vs.\ Tier B)}
+Csak az egységes modellre érvényes, ellenőrzött 95\%~CL korlátokkal (\ref{fig:allowed_hu}.\ ábra):
+\begin{itemize}
+\item \textbf{Tier~A (Naprendszer + GW170817 + BBN, pulzárok nélkül):} LLR $|\alpha_1| \le 1{,}0\times 10^{-4}$ $\implies c_{14} \le 2{,}50\times 10^{-5}$ az $\alpha_2=0$ szeleten. Hangolatlan $c_2 \le 0{,}0741$ (BBN) mellett a napforgási $|\alpha_2| \le 4{,}0\times 10^{-7}$ korlát $c_{14} \le 8{,}00\times 10^{-7}$-et ad.
+\item \textbf{Tier~B (Erőstérbeli pulzárok, konzervatív DD2 EOS):} PSR~J0337+1715 SEP (Voisin et al.\ 2020): $c_{14} \le 3{,}95\times 10^{-6}$ minden $s_1^2 \ge 1$-re ($3{,}00\times 10^{-6}$ APR). PSR~J1738+0333 dipólus (Freire et al.\ 2012): $c_{14} \le 2{,}35\times 10^{-6}$ ($s_1^2=1$) ill.\ $7{,}05\times 10^{-6}$ ($s_1^2 \gg 1$). Kettős Pulzár PSR~J0737-3039A/B (Kramer et al.\ 2021): $c_{14} \le 8{,}12\times 10^{-7}$ ($s_1^2=1$) ill.\ $2{,}43\times 10^{-6}$ ($s_1^2 \gg 1$). Hangolatlan $c_2$-n az izolált MSP-k (Shao et al.\ 2013) $c_{14} \le 3{,}20\times 10^{-9}$-et szabnak.
+\item \textbf{A $c_{14}=0{,}10$ feketelyuk-tesztpont státusza:} Kifejezetten \texttt{EXCLUDED} --- $4000\times$-esen sérti a Tier~A LLR-t, $2{,}0\times$-esen a BBN-t, $23\,929\times$-esen a J0337 SEP-et és $38\,512\times$-esen a J1738 dipólust.
+\item \textbf{Háromállapotú besorolás és kioltásvédelem:} Diagnosztikai rácsunk külön kezeli az \texttt{ALLOWED} (4), \texttt{EXCLUDED} (2) és \texttt{UNEVALUATED} (3: szubluminális $s_1^2<1$ és tartományon kívüli) pontokat. Kioltási tényezők: $K = 2001$ az $\alpha_2=0$ helyen, $K = 25{,}2$ a Kettős Pulzár $s_A-s_B$ különbségében, és $K = 1{,}002$ (kioltásmentes) a PSR~J0337+1715-ben.
+\end{itemize}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.82\textwidth]{../figures/fig1_allowed_region_tierA_vs_tierB.pdf}
+\caption{2.\ lépés: A fennmaradó Tier~A+B megengedett tartomány a $(s_1^2, c_{14})$ síkon ($c_{13}=0, \alpha_2=0$), az \texttt{UNEVALUATED} szubluminális sávval és a $4000\times$-esen kizárt $c_{14}=0{,}10$ feketelyuk-tesztponttal.}
+\label{fig:allowed_hu}
+\end{figure}
+
+\section{3.\ lépés: Előre rögzített csatorna-rangsor}
+A \texttt{code/preregistered\_ranking\_rule.json} előre rögzített szabálya alapján a fennmaradó Tier~A+B megengedett tartományban ($c_{14} = 2{,}43\times 10^{-6}$) rangsoroltuk mind a kilenc asztrofizikai megfigyelhetőt (\ref{tab:rank_hu}.\ táblázat, \ref{fig:rank_hu}.\ ábra).
+
+\begin{table}[h]
+\centering
+\caption{3.\ lépés: Csatorna-rangsor a fennmaradó Tier~A+B megengedett tartományban ($c_{14}=2{,}43\times 10^{-6}$), forrás-címkézéssel (\texttt{fp\_ode}: első elvű ODE; \texttt{wf\_ppn}: analitikus PPN; \texttt{ext\_ref}: átvett külső referencia).}
+\label{tab:rank_hu}
+\footnotesize
+\begin{tabular}{@{}clcccccc@{}}
+\toprule
+Hely & Asztrofizikai csatorna & Forrás & $|\Delta\mathcal{O}|$ & $\sigma_{\rm meas}$ & $\sigma_{\rm model}$ & $\sigma_{\rm degen}$ & $\mathcal{D}$ \\
+\midrule
+1 & \textbf{Hármas pulzár SEP (PSR J0337+1715)} & \texttt{fp\_ode} & $1{,}64\times 10^{-6}$ & $9{,}18\times 10^{-7}$ & $2{,}24\times 10^{-7}$ & $9{,}18\times 10^{-8}$ & \textbf{1,724} \\
+2 & Kettős Pulzár (PSR J0737-3039A/B) & \texttt{ext\_ref} & $1{,}21\times 10^{-4}$ & $6{,}30\times 10^{-5}$ & $3{,}45\times 10^{-5}$ & $4{,}00\times 10^{-5}$ & 1,472 \\
+3 & WD--NS dipólus (PSR J1738+0333) & \texttt{ext\_ref} & $8{,}75\times 10^{-2}$ & $1{,}30\times 10^{-1}$ & $2{,}34\times 10^{-2}$ & $9{,}00\times 10^{-2}$ & 0,547 \\
+4 & MSP preferált rendszer $\hat{\alpha}_1$ (J1738) & \texttt{wf\_ppn} & $9{,}71\times 10^{-6}$ & $1{,}79\times 10^{-5}$ & $1{,}46\times 10^{-6}$ & $7{,}00\times 10^{-6}$ & 0,505 \\
+5 & Feketelyuk QNM (ET / CE / LISA terj.) & \texttt{ext\_ref} & $6{,}12\times 10^{-7}$ & $6{,}08\times 10^{-4}$ & $1{,}53\times 10^{-7}$ & $3{,}00\times 10^{-4}$ & $9{,}02\times 10^{-4}$ \\
+6 & Kozmológiai $G_{\rm cosmo}/G_N$ (BBN/CMB) & \texttt{wf\_ppn} & $4{,}86\times 10^{-6}$ & $5{,}00\times 10^{-2}$ & $2{,}00\times 10^{-2}$ & $6{,}00\times 10^{-2}$ & $6{,}02\times 10^{-5}$ \\
+7 & Feketelyuk Love-szám (LISA BBH terj.) & \texttt{ext\_ref} & $3{,}33\times 10^{-7}$ & $1{,}00\times 10^{-2}$ & $4{,}99\times 10^{-8}$ & $1{,}00\times 10^{-2}$ & $2{,}35\times 10^{-5}$ \\
+8 & Feketelyuk QNM (LVK GW250114) & \texttt{ext\_ref} & $6{,}12\times 10^{-7}$ & $2{,}43\times 10^{-2}$ & $1{,}53\times 10^{-7}$ & $1{,}50\times 10^{-2}$ & $2{,}14\times 10^{-5}$ \\
+9 & EHT feketelyuk-árnyék / fotongyűrű & \texttt{ext\_ref} & $7{,}90\times 10^{-9}$ & $5{,}00\times 10^{-2}$ & $7{,}90\times 10^{-10}$ & $8{,}00\times 10^{-2}$ & $8{,}38\times 10^{-8}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.84\textwidth]{../figures/fig2_channel_ranking_distinguishability.pdf}
+\caption{3.\ lépés: A $\mathcal{D}$ megkülönböztethetőség mind a kilenc vizsgált asztrofizikai csatornára a fennmaradó Tier~A+B megengedett tartományban. Minden feketelyuk-csatorna $>10^3\times$-esen $1\sigma$ alatt marad.}
+\label{fig:rank_hu}
+\end{figure}
+
+\section{4.\ lépés: A PSR~J0337+1715 kétmódszeres lezárása és előre rögzített adatpróba}
+Kizárólag a \#1 nyertes csatornát (PSR~J0337+1715 SEP, $M_1=1{,}4359\,M_\odot$, Voisin et al.\ 2020: $\Delta = (+0{,}5 \pm 1{,}8)\times 10^{-6}$, 95\%~CL) zárjuk le két valóban különböző numerikus és statisztikai módszerrel:
+\begin{itemize}
+\item \textbf{A módszer:} $r$-koordinátás explicit \texttt{DOP853} TOV lövőmódszer + rögzített-$N_B$ $s_A^{(G)}$ + Bayesi marginalizált evidencia ($\ln B_{10}$) négy EOS és a vörös-zaj szisztematika felett.
+\item \textbf{B módszer:} Lindblom (1992) log-entalpia $h$-koordinátás implicit \texttt{Radau} integrálás (pontos rögzített $h=0$ felszín) + független relativisztikus lassú-mozgású Tolman--Komar ODE $S_{\rm sf,ode}$ + frekventista profil-$\Delta\chi^2(c_{14})$.
+\end{itemize}
+A két megoldó $\Delta R/R = (1{,}1\text{--}2{,}1)\times 10^{-11}$, $\Delta M_b/M_b = 4{,}1\times 10^{-12}\text{--}2{,}0\times 10^{-10}$ és $\Delta S_{\rm ode}/S_{\rm ode} = 7{,}6\times 10^{-10}\text{--}5{,}2\times 10^{-9}$ relatív pontossággal egyezik; az $s_G(N_B)$ és $S_{\rm sf,ode}$ közti $5{,}5\%\text{--}7{,}1\%$-os eltérés beépül $\sigma_{\rm model}$-be.
+
+\textbf{Előre rögzített kimenet (\ref{fig:closure_hu}.\ ábra):} A Voisin et al.\ (2020) mérés összhangban áll a GR-rel ($\Delta\chi^2 = -0{,}293$; $\ln B_{10} = -0{,}172$ log-egyenletes, $-2{,}164$ lineáris priorral; nincs pozitív jel). Mindkét módszer egybehangzó, $s_1^2$-től független 95\%~CL felső korlátot ad: $c_{14} \le 3{,}36\times 10^{-6}$ (A módszer, asztrofizikai EOS-súlyok; $3{,}44\times 10^{-6}$ egyenletes) és $c_{14} \le 3{,}79\times 10^{-6}$ (B módszer, profil-$\Delta\chi^2$). A fennmaradó megengedett tartományban a jelenlegi mérhetőség $\mathcal{D} \le 1{,}72 < 3$; a döntő $\mathcal{D} \ge 3$ eléréséhez szükséges pontosság:
+(i) $\sigma_\Delta \le 5{,}00\times 10^{-7}$ ($1{,}8\times$ javulás: \textbf{FAST / MeerKAT + Nan\c{c}ay}) $c_{14}=2{,}43\times 10^{-6}$-nál;
+(ii) $\sigma_\Delta \le 1{,}67\times 10^{-7}$ ($5{,}5\times$ javulás: \textbf{SKA1-Mid / ngVLA}) $c_{14}=8{,}12\times 10^{-7}$-nál;
+(iii) $\sigma_\Delta \le 2{,}06\times 10^{-8}$ ($44{,}6\times$ javulás: \textbf{SKA2}) $c_{14}=1{,}0\times 10^{-7}$-nál.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{../figures/fig4_winning_channel_closure_and_roadmap.pdf}
+\caption{4.\ lépés: (Balra) Profil-$\Delta\chi^2(c_{14})$ az A és B módszerre a Voisin et al.\ (2020) PSR~J0337+1715 adatokon. (Jobbra) Jövőbeli műszer-ütemterv a döntő $\mathcal{D} \ge 3$ eléréséhez.}
+\label{fig:closure_hu}
+\end{figure}
+
+\section*{Hivatkozások}
+{\footnotesize
+\noindent Abbott et al.\ (2017), ApJL 848, L13; Abbott et al.\ (2018), PRL 121, 161101; Akmal, Pandharipande \& Ravenhall (1998), PRC 58, 1804; Antoniadis et al.\ (2013), Science 340, 1233232; Bhagwat et al.\ (2022), PRD 105, 124063; Cardoso et al.\ (2017), PRL 119, 091101; Carroll \& Lim (2004), PRD 70, 123525; Ding et al.\ (2020), ApJ 896, 85; EHT Collab.\ (2022), ApJL 930, L17; Foster (2007), PRD 76, 084033; Foster \& Jacobson (2006), PRD 73, 064015; Freire et al.\ (2012), MNRAS 423, 3328; Gupta et al.\ (2021), CQG 38, 195003; Haensel \& Potekhin (2004), A\&A 428, 191; Kramer et al.\ (2021), PRX 11, 041050; Lindblom (1992), ApJ 398, 569; LVK Collab.\ (2025), arXiv:2509.08099; Nordtvedt (1987), ApJ 320, 871; Oost, Mukohyama \& Wang (2018), PRD 97, 124023; Pearson et al.\ (2018), MNRAS 481, 2994; Shao \& Wex (2012), CQG 29, 215018; Shao et al.\ (2013), CQG 30, 165019; Typel et al.\ (2010), PRC 81, 015803; Voisin et al.\ (2020), A\&A 638, A24; Will (2014), LRR 17, 4; Yagi et al.\ (2014), PRD 89, 084067.
+}
+
+\vspace{10pt}
+\noindent\fcolorbox{licbd}{licbg}{\parbox{0.96\textwidth}{\centering\footnotesize
+\textbf{Licenc közlemény:} \textcopyright{} 2026 Szabolcsi Dávid (ORCID: 0009-0005-6300-074X) $\cdot$ Licenc: CC BY-NC 4.0 International --- Kereskedelmi hasznosítás kizárólag a szerző engedélyével.}}
+
+\end{document}

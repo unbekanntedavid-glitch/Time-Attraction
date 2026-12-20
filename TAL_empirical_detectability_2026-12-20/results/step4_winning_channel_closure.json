@@ -1,0 +1,128 @@
+{
+  "meta": {
+    "step": "Step 4 \u2014 Two-Method Independent Closure & Pre-Registered Data Test",
+    "winning_channel": "Triple Pulsar SEP (PSR J0337+1715)",
+    "dataset": "Voisin et al. (2020), A&A 638, A24 (arXiv:2005.01388): Delta = (+0.5 +/- 1.8)e-6 (95% CL)",
+    "author": "David Szabolcsi (ORCID: 0009-0005-6300-074X)",
+    "license": "CC BY-NC 4.0 International \u2014 Commercial use only with the author's permission."
+  },
+  "two_method_solver_crosscheck": {
+    "SLy4": {
+      "R_km_methodA_DOP853": 11.678578467517799,
+      "R_km_methodB_Radau_h": 11.678578467355702,
+      "rel_diff_R": 1.3879781238769556e-11,
+      "rel_diff_Mb": 6.849839010458323e-11,
+      "S_wf_binding": 0.108312711958847,
+      "S_sf_methodA_fixed_NB": 0.17325682059957764,
+      "S_sf_methodB_ODE_Radau": 0.1851540151905748,
+      "S_pn_analytic_ref": 0.17962448862757502,
+      "rel_diff_ODE_A_vs_B": 1.868673495377998e-09,
+      "rel_diff_sG_vs_ODE_model_spread": 0.06866797249208076
+    },
+    "BSk24": {
+      "R_km_methodA_DOP853": 12.593086034709907,
+      "R_km_methodB_Radau_h": 12.593086034569321,
+      "rel_diff_R": 1.1163761523836245e-11,
+      "rel_diff_Mb": 4.129999037673407e-12,
+      "S_wf_binding": 0.10174871086543358,
+      "S_sf_methodA_fixed_NB": 0.15408901659949953,
+      "S_sf_methodB_ODE_Radau": 0.1631736182894098,
+      "S_pn_analytic_ref": 0.1613816933073169,
+      "rel_diff_ODE_A_vs_B": 1.931709842256512e-09,
+      "rel_diff_sG_vs_ODE_model_spread": 0.0589568412492534
+    },
+    "DD2": {
+      "R_km_methodA_DOP853": 13.206693403664246,
+      "R_km_methodB_Radau_h": 13.206693403937528,
+      "rel_diff_R": 2.069267705759483e-11,
+      "rel_diff_Mb": 3.0819770180091604e-11,
+      "S_wf_binding": 0.09584520232220753,
+      "S_sf_methodA_fixed_NB": 0.14560360754934298,
+      "S_sf_methodB_ODE_Radau": 0.15359705915282598,
+      "S_pn_analytic_ref": 0.15097605422905186,
+      "rel_diff_ODE_A_vs_B": 5.181570209369033e-09,
+      "rel_diff_sG_vs_ODE_model_spread": 0.05489871946183841
+    },
+    "APR": {
+      "R_km_methodA_DOP853": 11.336236570490092,
+      "R_km_methodB_Radau_h": 11.336236570317416,
+      "rel_diff_R": 1.5232224078131984e-11,
+      "rel_diff_Mb": 1.9584213370809142e-10,
+      "S_wf_binding": 0.11316698899376448,
+      "S_sf_methodA_fixed_NB": 0.1789667552670049,
+      "S_sf_methodB_ODE_Radau": 0.19175214138291566,
+      "S_pn_analytic_ref": 0.18747514772699408,
+      "rel_diff_ODE_A_vs_B": 7.613209305323691e-10,
+      "rel_diff_sG_vs_ODE_model_spread": 0.07144000625611126
+    }
+  },
+  "method_a_bayesian_sG_astro_weights": {
+    "ln_B10_log_uniform_prior": -0.17168318682834968,
+    "ln_B10_linear_uniform_prior": -2.1642551974744095,
+    "c14_MAP": 7.450000000000001e-07,
+    "c14_95cl_upper_linear_prior": 3.3602739903741414e-06
+  },
+  "method_a_bayesian_sG_uniform_weights": {
+    "ln_B10_log_uniform_prior": -0.16970681573352514,
+    "ln_B10_linear_uniform_prior": -2.1429642639373885,
+    "c14_MAP": 7.6e-07,
+    "c14_95cl_upper_linear_prior": 3.4402493305173e-06
+  },
+  "method_b_bayesian_ODE_astro_weights": {
+    "ln_B10_log_uniform_prior": -0.1777271834587926,
+    "ln_B10_linear_uniform_prior": -2.2268593075429157,
+    "c14_MAP": 7e-07,
+    "c14_95cl_upper_linear_prior": 3.162919024326714e-06
+  },
+  "method_a_profile_likelihood_sG": {
+    "chi2_GR": 0.2934741184370894,
+    "chi2_min_TAL": 3.9431366434905586e-07,
+    "Delta_chi2_TAL_minus_GR": -0.2934737241234251,
+    "c14_best_fit": 8.575e-07,
+    "c14_95cl_upper_profile": 4e-06
+  },
+  "method_b_profile_likelihood_ODE": {
+    "chi2_GR": 0.2934741184370894,
+    "chi2_min_TAL": 8.355026915602615e-09,
+    "Delta_chi2_TAL_minus_GR": -0.29347411008206253,
+    "c14_best_fit": 6.75e-07,
+    "c14_95cl_upper_profile": 3.7925e-06
+  },
+  "preregistered_outcome": {
+    "verdict": "CONSISTENT_WITH_GR_SHARPENED_BOUND_AND_CURRENT_NON_DETECTABILITY",
+    "positive_signal_detected": false,
+    "Delta_chi2_MethodA": -0.2934737241234251,
+    "Delta_chi2_MethodB": -0.29347411008206253,
+    "ln_B10_logunif_MethodA": -0.17168318682834968,
+    "ln_B10_linunif_MethodA": -2.1642551974744095,
+    "c14_95cl_MethodA_Bayesian": 3.3602739903741414e-06,
+    "c14_95cl_MethodB_Profile": 3.7925e-06,
+    "summary": "Voisin et al. (2020) PSR J0337+1715 data are fully consistent with GR (Delta chi^2 = -0.29, ln B_10 <= 0). Both independent methods agree on a marginalized strong-field bound c_14 <= 3.3e-6 .. 3.8e-6 (95% CL, independent of s_1^2). Inside the surviving Tier A+B region, current detectability is D <= 1.72 (< 3), so decisive 3-sigma discrimination requires 1.8x (FAST/MeerKAT) to 5.4x (SKA1-Mid/ngVLA) timing precision improvement on PSR J0337+1715."
+  },
+  "future_instrument_thresholds_for_D3": [
+    {
+      "target_label": "Surviving general s_1^2 boundary",
+      "c14_target": 2.43e-06,
+      "predicted_Delta": 1.6162575257877661e-06,
+      "required_sigma_Delta_1sigma_for_D3": 5.00135934697218e-07,
+      "improvement_factor_over_Voisin2020": 1.8362692195280195,
+      "instrument_class": "FAST / MeerKAT + Nancay extended timing"
+    },
+    {
+      "target_label": "Surviving luminal s_1^2 = 1 boundary",
+      "c14_target": 8.12e-07,
+      "predicted_Delta": 5.400833429276304e-07,
+      "required_sigma_Delta_1sigma_for_D3": 1.6712379260096815e-07,
+      "improvement_factor_over_Voisin2020": 5.495233252976433,
+      "instrument_class": "SKA1-Mid / ngVLA"
+    },
+    {
+      "target_label": "Deep strong-field target (c_14 = 1e-7)",
+      "c14_target": 1e-07,
+      "predicted_Delta": 6.651275846001883e-08,
+      "required_sigma_Delta_1sigma_for_D3": 2.0581757604177716e-08,
+      "improvement_factor_over_Voisin2020": 44.621272882834944,
+      "instrument_class": "SKA2 / next-gen triple-pulsar timing"
+    }
+  ]
+}
