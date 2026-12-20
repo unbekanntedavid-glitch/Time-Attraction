@@ -1,0 +1,183 @@
+\documentclass[10.5pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[magyar]{babel}
+\usepackage{lmodern}
+\usepackage[margin=1.85cm,bottom=2.3cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!60!black,urlcolor=blue!60!black,citecolor=blue!60!black}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\scriptsize\textcolor{gray}{TAL luminális tenzor EA ($c_{13}=0$): Elérhető ablak és EA-konzisztenciateszt (2026-12-20)}}
+\fancyhead[R]{\scriptsize\textcolor{gray}{\thepage. oldal}}
+\fancyfoot[C]{\scriptsize\textbf{\textcopyright\ 2026 Szabolcsi Dávid (ORCID: 0009-0005-6300-074X) $\cdot$ Licenc: CC BY-NC 4.0 International --- Kereskedelmi hasznosítás kizárólag a szerző engedélyével.}}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\footrulewidth}{0.3pt}
+\fancypagestyle{plain}{\pagestyle{fancy}}
+
+\begin{document}
+\thispagestyle{fancy}
+
+\begin{center}
+{\Large\bfseries Következő generációs elérhetőségi előrejelzés és illesztésből kihagyott EA-konzisztenciateszt a rögzített TAL-megvalósításban ($c_{13}=0$)}\\[6pt]
+{\normalsize Célzott kvantitatív elemzés a fizikailag elérhető $c_{14}\in[10^{-7},\,3{,}03\times 10^{-6}]$ ablakon}\\[6pt]
+{\normalsize\textbf{Szabolcsi Dávid} (ORCID: \texttt{0009-0005-6300-074X}) $\cdot$ 2026.\ december 20.}\\[4pt]
+{\footnotesize Koncepció DOI: \texttt{10.5281/zenodo.23680546} $\cdot$ Előzmény BVP és mérhetőségi DOI-k: \texttt{10.5281/zenodo.25460122}, \texttt{10.5281/zenodo.25461744}}
+\end{center}
+
+\begin{tcolorbox}[colback=blue!4!white,colframe=blue!55!black,boxrule=0.8pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt]
+\centering\footnotesize\bfseries
+\textcopyright\ 2026 Szabolcsi Dávid (ORCID: 0009-0005-6300-074X) $\cdot$ Licenc: CC BY-NC 4.0 International --- Kereskedelmi hasznosítás kizárólag a szerző engedélyével.
+\end{tcolorbox}
+
+\begin{abstract}
+\noindent A \texttt{10.5281/zenodo.25461744} csomag negatív mai mérhetőségi ítéletére (legfeljebb $1{,}45$-ös együttes SNR ma) építve ez a tanulmány a még fizikailag elérhető $c_{14}\in[10^{-7},\,1{,}66\times 10^{-6}]$ ablakot (illetve $s_1^2=100$, APR mellett $3{,}03\times 10^{-6}$-ig) térképezi fel az Idővonzás Törvénye (TAL) luminális tenzor Einstein--Aether ($c_{13}=0$) beágyazásában. Új nagy paraméterrács és paraméterhangolás nélkül minden megfigyelhető mennyiséget ugyanazon közös $(c_{14}, s_1^2, \alpha_2, \mathrm{EOS})$ paraméterpontokon értékelünk ki a \texttt{10.5281/zenodo.25460122} ellenőrzött BVP érzékenységtábláiból. Négy kötelező módszertani javítást építettünk be és igazoltunk 10 szigorú negatív kontrollal: (i) Ding et al.\ (2020) PSR J1012+5307 hibafelbontása ($\sigma_{\rm obs}=4{,}0\,\mathrm{fs\,s^{-1}}$, $\sigma_{\rm astro}=4{,}605\,\mathrm{fs\,s^{-1}}$); (ii) szigorú likelihood--SNR önkonzisztencia három elválasztott J0348+0432 ágon (\texttt{L-Ant13}, \texttt{L-Fresh-Obs}, \texttt{L-Fresh-ZeroOffset}, \texttt{NC-9}); (iii) szivárgásmentes, nyers megfigyelésekből számolt kalibrációs likelihood, $1000\times$ kihagyott-csatorna perturbációval igazolt pontos zérus eltéréssel (\texttt{NC-6b}); és (iv) őszinte tudományos hatókör: a rendszerek közötti pulzár-arányok \textbf{EA-konzisztenciatesztet jelentenek a rögzített TAL-megvalósításban}, nem pedig egyedi megkülönböztetést az általános $c_{13}=0$ EA-tól. A valós megfigyelési eltéréssel számolt \texttt{L-Fresh-Obs} ágon (Saffer et al.\ 2025 CHIME + Antoniadis et al.\ 2013 nem-GR optikai prior, $+42{,}3\pm 10{,}49\,\mathrm{fs\,s^{-1}}$ ellentétes előjelű eltérés) a 95\% CL felső korlát $3{,}0\times$ szigorodik $c_{14}\le 5{,}56\times 10^{-7}$-re (SLy4, $s_1^2=1$). A valódi illesztésből kihagyott $c_{13}=0$ EA-konzisztenciateszt (III.\ zóna) az SKA2/ngVLA + ELT + ngVLA-VLBI korszakban (\texttt{R3}, $\sim 2040$) nyílik meg minden ágon, illetve már \texttt{R2}-ben ($\sim 2035$), ha a J0348 optikai tömegfeszültsége a GR körül feloldódik (\texttt{L-Fresh-ZeroOffset}).
+\end{abstract}
+
+\section{Helyesbítési és módszertani javítási táblázat a \texttt{10.5281/zenodo.25461744} csomaghoz képest}
+Az 1.\ táblázat nyíltan rögzíti a \texttt{10.5281/zenodo.25461744} csomagban feltárt négy lényegi módszertani hiba javítását. Egyik javítás sem hoz létre mai pozitív jelet; a szigorú J0348 likelihood--SNR önkonzisztencia a valós friss CHIME-adaton éppenhogy $3{,}0\times$ szűkíti a megengedett $c_{14}$-plafont.
+
+\begin{table}[h!]
+\centering\scriptsize
+\caption{Helyesbítési és módszertani javítási audit a \texttt{10.5281/zenodo.25461744} kiadáshoz képest.}
+\label{tab:erratum_hu}
+\begin{tabular}{@{}p{2.3cm}p{4.9cm}p{5.5cm}p{2.8cm}@{}}
+\toprule
+\textbf{Javítás / Audit} & \textbf{Hiba a \texttt{25461744} csomagban} & \textbf{Javítás ebben a kiadásban} & \textbf{Kódos védelem} \\
+\midrule
+\textbf{FIX 1:} J1012+5307 hibafelbontás & $\sigma_{\rm obs}=0{,}6\,\mathrm{fs\,s^{-1}}$, $\sigma_{\rm astro}=6{,}070\,\mathrm{fs\,s^{-1}}$ ($\sigma_{\rm tot}=6{,}10\,\mathrm{fs\,s^{-1}}$) szerepelt. & Javítva Ding et al.\ (2020, \textit{ApJ} 896, 85) alapján: $\sigma_{\rm obs}=4{,}0\,\mathrm{fs\,s^{-1}}$, $\sigma_{\rm astro}=\sqrt{6{,}1^2-4{,}0^2}=4{,}605\,\mathrm{fs\,s^{-1}}$. Újraszámolt időzítési fal ($1{,}65\times 10^{-5}$) és 2D $(F_{\rm obs}, F_{\rm astro})$ kontúrok. & Pontos ellenőrzés a \texttt{verify\_package.py}-ban \\
+\midrule
+\textbf{FIX 2:} J0348 likelihood és SNR & A friss J0348 SNR-t a régi Antoniadis+2013 likelihooddal meghatározott megengedett tartományon értékelte ki. & Három szigorúan önkonzisztens ágra bontva (\texttt{L-Ant13}, \texttt{L-Fresh-Obs}, \texttt{L-Fresh-ZeroOffset}), ugyanazzal a J0348 adatsorral/$\sigma$-val a $\Delta\chi^2$-hez és az SNR-hez is. & \texttt{NC-9:} \texttt{LikelihoodSNR\-ConsistencyError} \\
+\midrule
+\textbf{FIX 3:} Kihagyott-csatorna szivárgás & A kihagyott felosztás címke-átfedést tiltott, de az egész hálózaton előszűrt rácsot használta. & Önálló \texttt{compute\_calibration\_only\_likelihood} nyers kalibrációs megfigyelésekből; $1000\times$ kihagyott-csatorna perturbációval igazolt pontos zérus eltérés (\texttt{max\_abs\_diff = 0.0}). & \texttt{NC-6b:} $1000\times$ invariancia-teszt \\
+\midrule
+\textbf{FIX 4:} Tudományos hatókör (III.\ zóna) & A pulzár-arányokat TAL és általános EA megkülönböztetőjeként nevezte meg. & Pontos megnevezés: \textbf{EA-konzisztenciateszt a rögzített TAL-megvalósításban} ($c_{13}=0$). Sérülése csak ezt a rögzített megvalósítást cáfolhatja (paraméter/EOS/tömegfeltevések, $\alpha_2=0$ szelet), nem az egész TAL-keretrendszert; egyezése nem választja el a TAL-t az általános $c_{13}=0$ EA-tól. & Frissítve minden kódban, JSON-ban, ábrán és PDF-ben \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Önkonzisztens megengedett korlátok és szivárgásmentes kalibrációs audit}
+Minden csatorna az $\sigma_{\rm tot} = \sqrt{\sigma_{\rm obs}^2 + \sigma_{\rm astro}^2 + \sigma_{\rm num}^2}$ összhibakerettel van kiértékelve ($\sigma_{\rm num}/\sigma_{\rm tot} < 10^{-3}$). A PSR J0348+0432 esetében a Saffer et al.\ (2025, \textit{ApJL}, \texttt{arXiv:2412.02850}) $M_{\rm NS}=1{,}806(37)\,M_\odot$ tömege GR-pályarövidülésből származik, ezért független priorként szigorúan kizárt (\texttt{NC-5}, \texttt{GRDerivedMassCircularityError}). A független nem-GR optikai tömegpriorral ($2{,}01\,M_\odot$, Antoniadis et al.\ 2013) a mért $+42{,}3\pm 10{,}49\,\mathrm{fs\,s^{-1}}$ eltérés ellentétes előjelű az EA dipólus-csillapodással ($\dot{P}_b^{\rm exc}<0$).
+
+\begin{table}[h!]
+\centering\scriptsize
+\caption{Önkonzisztens 95\% CL ($\Delta\chi^2=3{,}8415$) felső korlátok $c_{14}$-re ($\alpha_2=0$) és szivárgásmentes kalibrációs audit.}
+\label{tab:branches_hu}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Ág / Kalibrációs protokoll} & \textbf{Használt J0348 adat} & \textbf{$c_{14}^{95\%}$ (SLy4, $s_1^2=1$)} & \textbf{$c_{14}^{95\%}$ (APR, $s_1^2=100$)} & \textbf{Audit / Megjegyzés} \\
+\midrule
+\textbf{L-Ant13} (5 pulzár + PPN) & Ant13 ($-13{,}7\pm 45{,}67\,\mathrm{fs\,s^{-1}}$) & $1{,}658\times 10^{-6}$ & $3{,}027\times 10^{-6}$ & Valós adat ($\chi^2_{\rm GR}=4{,}15$) \\
+\textbf{L-Fresh-Obs} (5 pulzár + PPN) & Saffer25+opt ($+42{,}3\pm 10{,}49$) & $\mathbf{5{,}559\times 10^{-7}}$ & $\mathbf{1{,}712\times 10^{-6}}$ & Valós adat ($\chi^2_{\rm GR}=20{,}31$; $3{,}0\times$ szűkebb) \\
+\textbf{L-Fresh-ZeroOffset} (5 p + PPN) & Érzékenységi ($0{,}0\pm 10{,}49$) & $1{,}395\times 10^{-6}$ & $2{,}903\times 10^{-6}$ & Zérus-eltérésű érzékenységi előrejelzés \\
+\midrule
+\textbf{P1 csak-kalibráció} (\{J0337, J1738, J1012\}) & Nincs (J0348 kihagyva) & $2{,}134\times 10^{-6}$ & --- & \texttt{NC-6b} $1000\times$ pert.\ eltérés $=0{,}0$ \\
+\textbf{P2 csak-kalibráció} (\{J0337, J0348\} Ant13) & Csak Ant13 & $3{,}505\times 10^{-6}$ & --- & \texttt{NC-6b} $1000\times$ pert.\ eltérés $=0{,}0$ \\
+\textbf{P2 csak-kalibráció} (\{J0337, J0348\} Friss) & Csak Saffer25+opt & $6{,}795\times 10^{-7}$ & --- & \texttt{NC-6b} $1000\times$ pert.\ eltérés $=0{,}0$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{1.\ pillér: J0337+1715 és jövőbeli hármas pulzárok (a szisztematikus faltól mentes csatorna)}
+A PSR J0337+1715 (Voisin et al.\ 2020, \textit{A\&A} 638, A24; Archibald et al.\ 2018, \textit{Nature} 559, 73; vörös zaj / bolygómodellezés: Voisin et al.\ 2025, \texttt{arXiv:2411.10066}) hibakerete $\sigma_{\rm obs}=9{,}184\times 10^{-7}$ és $\sigma_{\rm astro}\sim 1{,}0\times 10^{-8}$, így $92\times$ tiszta időzítési tartalékkal rendelkezik. A 3.\ táblázat az irodalmi (\texttt{S0}) és a parametrikus forgatókönyveket (\texttt{S1}--\texttt{S3b}, Shao et al.\ 2015 és Weltman et al.\ 2020, \textit{PASA} előrejelzéseihez kötve) foglalja össze.
+
+\begin{table}[h!]
+\centering\scriptsize
+\caption{1.\ pillér: PSR J0337+1715 önálló $3\sigma$ és $5\sigma$ elérési küszöbei $c_{14}$-ben ($\alpha_2=0$).}
+\label{tab:pillar1_hu}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+\textbf{Forgatókönyv (Alap)} & $F_{\rm obs}$ & $\sigma_{\rm tot}$ & \textbf{$3\sigma\,c_{14}$ (SLy4, $s_1^2=1$)} & \textbf{4-EOS sáv} & \textbf{$5\sigma\,c_{14}$ (SLy4)} & \textbf{SNR (Pt~A)} & \textbf{SNR ($10^{-7}$)} \\
+\midrule
+\texttt{S0} Jelenlegi (Irod., 2020--26) & $1\times$ & $9{,}18\times 10^{-7}$ & $6{,}99\times 10^{-6}$ & $[6{,}86;\,7{,}75]\times 10^{-6}$ & $1{,}17\times 10^{-5}$ & 0,78 & 0,04 \\
+\texttt{S1} Hosszabb bázis $\sim 2030$ & $3\times$ & $3{,}06\times 10^{-7}$ & $2{,}33\times 10^{-6}$ & $[2{,}29;\,2{,}59]\times 10^{-6}$ & $3{,}89\times 10^{-6}$ & 2,35 & 0,13 \\
+\texttt{S2a} Korai SKA-Mid (Param.) & $5\times$ & $1{,}84\times 10^{-7}$ & $1{,}40\times 10^{-6}$ & $[1{,}37;\,1{,}55]\times 10^{-6}$ & $2{,}33\times 10^{-6}$ & 3,91 & 0,21 \\
+\texttt{S2} SKA1-Mid/FAST $\sim 2035$ & $10\times$ & $9{,}24\times 10^{-8}$ & $7{,}03\times 10^{-7}$ & $[6{,}90;\,7{,}80]\times 10^{-7}$ & $1{,}17\times 10^{-6}$ & 7,78 & 0,43 \\
+\texttt{S2b} Érett SKA1/ngVLA & $20\times$ & $4{,}70\times 10^{-8}$ & $3{,}58\times 10^{-7}$ & $[3{,}51;\,3{,}97]\times 10^{-7}$ & $5{,}96\times 10^{-7}$ & 15,29 & 0,84 \\
+\texttt{S3a} SKA2/ngVLA $\sim 2040$ & $30\times$ & $3{,}22\times 10^{-8}$ & $2{,}45\times 10^{-7}$ & $[2{,}41;\,2{,}72]\times 10^{-7}$ & $4{,}09\times 10^{-7}$ & 22,32 & 1,22 \\
+\texttt{S3b} Új hármas $\sim 2045+$ & $100\times$ & $1{,}36\times 10^{-8}$ & $1{,}03\times 10^{-7}$ & $[1{,}01;\,1{,}15]\times 10^{-7}$ & $1{,}72\times 10^{-7}$ & 52,94 & 2,90 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{2.\ pillér: Az asztrofizikai szisztematikus fal áttörése NS--WD rendszerekben}
+Az NS--WD rendszerekben az $\sigma_{\rm astro}=\sqrt{\sigma_{\rm GR,opt}^2 + \sigma_{\rm kin,VLBI}^2}$ tag adja az összvariancia 55,5\%-át a friss J0348-ban ($\sigma_{\rm GR,opt}=7{,}80\,\mathrm{fs\,s^{-1}}$, $\sigma_{\rm kin}=0{,}50\,\mathrm{fs\,s^{-1}}$), 57,0\%-át a FIX~1 J1012-ben ($\sigma_{\rm obs}=4{,}00\,\mathrm{fs\,s^{-1}}$, $\sigma_{\rm astro}=4{,}605\,\mathrm{fs\,s^{-1}}$), és 26,9\%-át a J1738-ban ($\sigma_{\rm GR,opt}=1{,}70$, $\sigma_{\rm kin}=0{,}80\,\mathrm{fs\,s^{-1}}$). Az 1.\ ábra és a 4.\ táblázat mutatja a pontos szükséges $(F_{\rm obs}, F_{\rm astro})$ javulásokat, a 2.\ ábra pedig a többcsatornás útitervet (\texttt{S0} $\to$ \texttt{R1} $\to$ \texttt{R2} $\to$ \texttt{R3}).
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig1_2d_reachability_and_astro_wall.pdf}
+\caption{2D $3\sigma$ elérhetőségi kontúrok az $(F_{\rm obs}, F_{\rm astro})$ síkon a J0348 (CHIME + nem-GR optikai), J1738 és FIX~1 J1012 csatornákra (1--3.\ panel), szemben a puszta időzítési skálázással (4.\ panel). A puszta rádióidőzítés mindhárom NS--WD rendszerben falba ütközik, míg a J0337+1715 tisztán lemegy $c_{14}\approx 1{,}0\times 10^{-7}$-ig.}
+\label{fig:fig1_hu}
+\end{figure}
+
+\begin{table}[h!]
+\centering\scriptsize
+\caption{2.\ pillér: Minimális $F_{\rm astro}^{\min}$ (végtelen időzítésnél) és kiegyensúlyozott $(F_{\rm obs}^{\rm bal}, F_{\rm astro}^{\rm bal})$ $3\sigma$-hoz (SLy4, $s_1^2=1$).}
+\label{tab:pillar2_hu}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\textbf{Csatolás $c_{14}$} & \textbf{J0348 $|\dot{P}_b^{\rm exc}|$} & \textbf{J0348 $F_{\rm ast}^{\min}$ / bal} & \textbf{J1738 $|\dot{P}_b^{\rm exc}|$} & \textbf{J1738 $F_{\rm ast}^{\min}$ / bal} & \textbf{J1012 $|\dot{P}_b^{\rm exc}|$} & \textbf{J1012 $F_{\rm ast}^{\min}$ / bal} \\
+\midrule
+$1{,}824\times 10^{-6}$ & $11{,}44\,\mathrm{fs\,s^{-1}}$ & $2{,}1\times$ / $(2{,}6\times;\,2{,}9\times)$ & $1{,}78\,\mathrm{fs\,s^{-1}}$ & $3{,}2\times$ / $(7{,}4\times;\,4{,}5\times)$ & $1{,}53\,\mathrm{fs\,s^{-1}}$ & $9{,}0\times$ / $(11{,}1\times;\,12{,}8\times)$ \\
+$1{,}000\times 10^{-6}$ & $6{,}27\,\mathrm{fs\,s^{-1}}$ & $3{,}7\times$ / $(4{,}7\times;\,5{,}3\times)$ & $0{,}98\,\mathrm{fs\,s^{-1}}$ & $5{,}8\times$ / $(13{,}5\times;\,8{,}2\times)$ & $0{,}84\,\mathrm{fs\,s^{-1}}$ & $16{,}5\times$ / $(20{,}2\times;\,23{,}3\times)$ \\
+$3{,}000\times 10^{-7}$ & $1{,}88\,\mathrm{fs\,s^{-1}}$ & $12{,}5\times$ / $(15{,}8\times;\,17{,}6\times)$ & $0{,}29\,\mathrm{fs\,s^{-1}}$ & $19{,}2\times$ / $(44{,}9\times;\,27{,}2\times)$ & $0{,}25\,\mathrm{fs\,s^{-1}}$ & $55{,}0\times$ / $(67{,}5\times;\,77{,}7\times)$ \\
+$1{,}000\times 10^{-7}$ & $0{,}63\,\mathrm{fs\,s^{-1}}$ & $37{,}4\times$ / $(47{,}4\times;\,52{,}9\times)$ & $0{,}10\,\mathrm{fs\,s^{-1}}$ & $57{,}7\times$ / $(134{,}6\times;\,81{,}6\times)$ & $0{,}08\,\mathrm{fs\,s^{-1}}$ & $164{,}9\times$ / $(202{,}5\times;\,233{,}1\times)$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig2_roadmap_discovery_thresholds.pdf}
+\caption{Önkonzisztens $3\sigma$ és $5\sigma$ felfedezési küszöbök $c_{14}$-ben az \texttt{S0} (2026) $\to$ \texttt{R1} ($\sim 2030$) $\to$ \texttt{R2} ($\sim 2035$) $\to$ \texttt{R3} ($\sim 2040$) útiterv mentén az \texttt{L-Ant13} (bal) és \texttt{L-Fresh-Obs} (jobb) ágon (SLy4, $s_1^2=1$, $\alpha_2=0$).}
+\label{fig:fig2_hu}
+\end{figure}
+
+\section{3.\ pillér: 3-zónás térkép --- GR-eltérés észlelése vs.\ EA-konzisztenciateszt a rögzített TAL-megvalósításban}
+Még ha a kalibrációs csatornákon (\texttt{P1}: \{J0337, J1738, J1012\}) megjelenik is egy $3\sigma$-s GR-eltérés, a rögzített TAL--EA megvalósítás illesztésből kihagyott ellenőrzéséhez legalább egy előre rögzített kihagyott csatornának (\texttt{H1}: J0348, \texttt{H2}: J0737, \texttt{H3}: gyenge terű Naprendszer-PPN $|\alpha_1|=4c_{14}$) is el kell érnie a $3\sigma$-t. A BVP-táblákból közvetlenül adódó szerkezeti aránysávok---$|\dot{P}_{b,\rm J0348}^{\rm exc}|/|\dot{P}_{b,\rm J1738}^{\rm exc}|\in[5{,}06;\,6{,}42]$, $|\dot{P}_{b,\rm J1012}^{\rm exc}|/|\dot{P}_{b,\rm J1738}^{\rm exc}|\in[0{,}763;\,0{,}858]$, $|\Delta_{\rm J0337}|/(|\dot{P}_{b,\rm J1738}^{\rm exc}|/\mathrm{fs\,s^{-1}})\in[3{,}96\times 10^{-7};\,1{,}41\times 10^{-6}]$, $|\alpha_1|=4c_{14}$, $|c_T-1|=0$---a \textbf{rögzített TAL--EA megvalósítás szükséges konzisztenciafeltételei az adott paraméter-, EOS- és tömegfeltevések mellett} (és az $\alpha_2=0$ szeleten). Ezen sávok sérülése \textbf{ezt a konkrét rögzített megvalósítást} cáfolhatja, \textbf{NEM az egész TAL-keretrendszert}; fordítva, fennállásuk és egyezésük \textbf{NEM} különbözteti meg a TAL-t bármely azonos előrejelzést adó általános $c_{13}=0$ EA-modelltől.
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig3_three_zone_ea_consistency_map.pdf}
+\caption{3-zónás besorolás a \texttt{P1} protokollban ($3\sigma$, SLy4, $s_1^2=1$, $\alpha_2=0$) mindhárom önkonzisztens J0348 ágon. A III.\ zóna az illesztésből kihagyott EA-konzisztenciateszt a rögzített TAL-megvalósításban (szükséges a rögzített megvalósításhoz, de nem elégséges az általános $c_{13}=0$ EA ellen).}
+\label{fig:fig3_hu}
+\end{figure}
+
+\begin{table}[h!]
+\centering\scriptsize
+\caption{3.\ pillér: Az I., II.\ és III.\ zóna pontos $3\sigma$ határai ($c_{14}$) a \texttt{P1} protokollban (SLy4, $s_1^2=1$, $\alpha_2=0$).}
+\label{tab:zones_hu}
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+\textbf{Ág} & \textbf{Forgatókönyv} & \textbf{Megengedett $c_{14}^{95\%}$} & \textbf{I/II.\ zóna ($3\sigma$ kal.)} & \textbf{II/III.\ zóna ($3\sigma$ kihagy.)} & \textbf{Első kihagyott} & \textbf{III.\ zóna nyitva?} \\
+\midrule
+\texttt{L-Ant13} & \texttt{S0} / \texttt{R1} & $1{,}66\times 10^{-6}$ & $5{,}71$ / $2{,}01\times 10^{-6}$ & $7{,}66$ / $4{,}31\times 10^{-6}$ & J0737 & Nem / Nem \\
+\texttt{L-Ant13} & \texttt{R2} ($\sim 2035$) & $1{,}66\times 10^{-6}$ & $6{,}30\times 10^{-7}$ & $1{,}95\times 10^{-6}$ & J0737 & \textbf{Nem} (csak II.\ zóna) \\
+\texttt{L-Ant13} & \texttt{R3} ($\sim 2040$) & $1{,}66\times 10^{-6}$ & $2{,}12\times 10^{-7}$ & $7{,}50\times 10^{-7}$ & PPN $\alpha_1$ (J0348 $7{,}60\times 10^{-7}$) & \textbf{Igen} $[7{,}50\times 10^{-7};\,1{,}66\times 10^{-6}]$ \\
+\midrule
+\texttt{L-Fresh-Obs} & \texttt{S0} / \texttt{R1} / \texttt{R2} & $5{,}56\times 10^{-7}$ & $5{,}71$ / $2{,}01$ / $0{,}63\times 10^{-6}$ & $5{,}71$ / $2{,}18$ / $0{,}82\times 10^{-6}$ & J0348 & \textbf{Nem} (csak I.\ zóna) \\
+\texttt{L-Fresh-Obs} & \texttt{R3} ($\sim 2040$) & $5{,}56\times 10^{-7}$ & $2{,}12\times 10^{-7}$ & $2{,}73\times 10^{-7}$ & J0348 & \textbf{Igen} $[2{,}73\times 10^{-7};\,5{,}56\times 10^{-7}]$ \\
+\midrule
+\texttt{L-Fresh-Zero} & \texttt{R2} ($\sim 2035$) & $1{,}40\times 10^{-6}$ & $6{,}30\times 10^{-7}$ & $8{,}19\times 10^{-7}$ & J0348 & \textbf{Igen} $[8{,}19\times 10^{-7};\,1{,}40\times 10^{-6}]$ \\
+\texttt{L-Fresh-Zero} & \texttt{R3} ($\sim 2040$) & $1{,}40\times 10^{-6}$ & $2{,}12\times 10^{-7}$ & $2{,}73\times 10^{-7}$ & J0348 & \textbf{Igen} $[2{,}73\times 10^{-7};\,1{,}40\times 10^{-6}]$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Záró tudományos összegzés és reprodukálhatóság}
+A $c_{14}\to 0$ GR-határ miatt garantált pozitív jel nem ígérhető. A még fizikailag elérhető ablakon belül a J0337+1715 az elsődleges felfedezési csatorna (\texttt{R2}-ben $7{,}0\times 10^{-7}$-ig, \texttt{R3}-ban $2{,}4\times 10^{-7}$-ig, $100\times$ időzítéssel $\sim 1{,}0\times 10^{-7}$-ig), míg a J0348+0432 és J1738+0333 optikai fehér törpe tömeg- és VLBI-távolságfalának áttörése (valamint a következő generációs PPN $\alpha_1$ mérés) elengedhetetlen a III.\ zóna megnyitásához az illesztésből kihagyott EA-konzisztenciateszthez a rögzített TAL-megvalósításban. Minden kód, ellenőrzött BVP-adat, ábra, SHA-256 jegyzék és 10 szigorú negatív kontroll (\texttt{python3 code/verify\_package.py}, 0 hiba) önálló, tiszta környezetben futtatható formában megtalálható a csomagban.
+
+\vspace{6pt}
+\begin{tcolorbox}[colback=gray!8!white,colframe=black!60,boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt]
+\centering\footnotesize\bfseries
+\textcopyright\ 2026 Szabolcsi Dávid (ORCID: 0009-0005-6300-074X) $\cdot$ Licenc: CC BY-NC 4.0 International --- Kereskedelmi hasznosítás kizárólag a szerző engedélyével.
+\end{tcolorbox}
+\end{document}
