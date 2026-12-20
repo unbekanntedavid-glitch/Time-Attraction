@@ -1,0 +1,200 @@
+\documentclass[10.5pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[magyar]{babel}
+\usepackage{lmodern}
+\usepackage[margin=2.0cm,bottom=2.3cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,array,multirow}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  urlcolor=blue!60!black,
+  citecolor=blue!60!black
+}
+
+\definecolor{boxbg}{RGB}{244,247,252}
+\definecolor{boxborder}{RGB}{31,80,145}
+\definecolor{verdictbg}{RGB}{254,246,238}
+\definecolor{verdictborder}{RGB}{190,90,20}
+
+\newcommand{\LicenseLineHU}{\textcopyright\ 2026 Szabolcsi Dávid (ORCID: 0009-0005-6300-074X) $\cdot$ Licenc: CC BY-NC 4.0 International — Kereskedelmi hasznosítás kizárólag a szerző engedélyével.}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{gray} TAL luminális tenzor EA-szektor ($c_{13}=0$): Célzott pulzár-mérhetőségi összevetés}
+\fancyhead[R]{\footnotesize\color{gray} 2026-12-20}
+\fancyfoot[C]{\scriptsize\LicenseLineHU\quad\textbar\quad \thepage. / \pageref{LastPage}. oldal}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+\begin{document}
+\thispagestyle{fancy}
+
+\begin{center}
+  {\Large\bfseries Célzott pulzár-mérhetőségi összevetés és előre rögzített, mintán kívüli TAL-azonosítás a közösen megengedett luminális tenzor Einstein--Aether tartományon ($c_{13}=0$)}\\[6pt]
+  {\normalsize\bfseries Szabolcsi Dávid} (ORCID: \href{https://orcid.org/0009-0005-6300-074X}{0009-0005-6300-074X})\\[2pt]
+  {\small Dátum: 2026. december 20. \quad$\cdot$\quad Koncepció DOI: \texttt{10.5281/zenodo.23680546} \quad$\cdot$\quad Előző BVP-rács DOI: \texttt{10.5281/zenodo.25460122}}
+\end{center}
+
+\noindent\fcolorbox{boxborder}{boxbg}{%
+  \parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
+    \centering\footnotesize\bfseries
+    \LicenseLineHU
+  }%
+}
+
+\vspace{8pt}
+
+\noindent\fcolorbox{verdictborder}{verdictbg}{%
+  \parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
+    \small
+    \textbf{Őszinte tudományos ítélet (a hitelesített BVP-táblákból automatikusan generálva):}
+    A luminális tenzor Einstein--Aether / TAL-szektor ($c_{13}=0$) közösen \texttt{ALLOWED} 5-pulzáros + gyenge terű Naprendszer-PPN nominális 95\% CL tartományán \textbf{egyetlen pulzárcsatorna sem ér el $3\sigma$ elkülönülést az Általános Relativitáselmélettől (GR) a jelenlegi kombinált mérési pontosság mellett}. A maximális egyedi jel-zaj arányok: $\mathrm{SNR}_{\max} = 1{,}32$ (PSR J0337+1715 SEP), $0{,}51$ (PSR J1738+0333), $0{,}25$ (PSR J1012+5307), $0{,}25$ (PSR J0348+0432 Antoniadis+2013 alapérték) és $1{,}09$ (PSR J0348+0432 friss CHIME/Pulsar időzítés + nem-GR optikai tömegprior). A J0337+1715 szabadesési próba és a három aszimmetrikus NS--WD kettős összevonása \textbf{pontosan ugyanazon az optimális közösen megengedett paraméterponton} ($c_{14}=1{,}824\times 10^{-6}$, $s_1^2=1$, $\alpha_2=0$, SLy4, $\Delta\chi^2=3{,}841$) legfeljebb $\mathrm{SNR}_{\mathrm{közös}} = 1{,}45$-öt ad, ami még a 95\% CL határon is legalább $2{,}07\times$ ($3\sigma$), illetve $3{,}45\times$ ($5\sigma$) \emph{kombinált} hibacsökkentést igényel, kisebb $c_{14}$ értékeken pedig arányosan többet. Mivel $c_{14}\to 0$ folyamatosan visszaadja a GR-t, \textbf{garantált pozitív jel nem ígérhető}. Ráadásul a J1012+5307 ($\sigma_{\mathrm{astro}}=6{,}07$ vs.\ $\sigma_{\mathrm{obs}}=0{,}60\,\mathrm{fs\,s^{-1}}$) és a friss CHIME J0348+0432 ($\sigma_{\mathrm{astro}}=7{,}82$ vs.\ $\sigma_{\mathrm{obs}}=7{,}00\,\mathrm{fs\,s^{-1}}$) már ma asztrofizikai szisztematikus korlátba ütközik, így puszta rádióidőzítéssel nem nyitható meg független nem-GR távolság- és fehér törpe (WD) tömegjavítás nélkül.
+  }%
+}
+
+\section{Hatáskör és módszertani fegyelem}
+Ez a vizsgálat célzott mérhetőségi összevetés---nem újabb nagy fizikai rács---, amely a \texttt{10.5281/zenodo.25460122} csomag hitelesített, csatolt mozgó csillag erős terű BVP-érzékenységi tábláit (A és B módszer, 4 közös nukleáris állapotegyenlet: SLy4, BSk24, DD2, APR; 6 neutroncsillag; 180 pontos 3D osztályozási rács) használja újra. Semmilyen paramétert nem hangolunk pozitív jel vadászatára. A munka négy szigorú pillérre épül:
+\begin{enumerate}
+  \item \textbf{1. pillér — Célpont-összevetés és bontott hibaköltségvetés:} PSR J0337+1715, PSR J1738+0333, PSR J1012+5307 és cirkularitásmentes PSR J0348+0432 (Antoniadis et al.\ 2013 alapérték + friss CHIME/Pulsar Saffer et al.\ 2025 időzítés), mindenhol a $\sigma_{\mathrm{tot}} = \sqrt{\sigma_{\mathrm{obs}}^2 + \sigma_{\mathrm{astro}}^2 + \sigma_{\mathrm{num}}^2}$ kombinált hibával szemben.
+  \item \textbf{2. pillér — Pontosan azonos közös paraméterpontok:} Minden többcsatornás összevetés és közös SNR az összes csatornát \emph{pontosan ugyanazon} a közösen \texttt{ALLOWED} $(c_{14}, s_1^2, \alpha_2, \mathrm{EOS})$ ponton értékeli ki (nominális $\Delta\chi^2 \le 3{,}841$, a $c_{14}=0$ határazonosíthatatlanság jelzésével). Különböző pontokról származó egyedi maximumokat soha nem fűzünk össze.
+  \item \textbf{3. pillér — Szükséges pontosság és szisztematikus padló:} Pontos $3\sigma$ és $5\sigma$ pontossági igények ($\sigma_{\mathrm{req}}$), javulási szorzók ($F_{\mathrm{imp}} = \sigma_{\mathrm{tot}}/\sigma_{\mathrm{req}}$), valamint elérhető $c_{14}$ küszöbök az összhiba-csökkentés és a csak-időzítési (rögzített $\sigma_{\mathrm{astro}}$) eset összevetésével.
+  \item \textbf{4. pillér — Előre rögzített, mintán kívüli (held-out) TAL-azonosítás:} Szivárgásmentes kalibrációs/teszt felosztás (P1 elsődleges, P2 fordított) és $c_{14}$-független rendszerek közötti aránysávok, amelyeknek meg kell felelnie egy EA-típusú eltérésnek ahhoz, hogy kifejezetten TAL-bizonyítéknak számítson.
+\end{enumerate}
+
+\section{1. pillér: Célpontok, bontott hibaköltségvetés és J0348+0432 anti-cirkularitás}
+Az \ref{tab:targets_hu}. táblázat összefoglalja az elsődleges irodalmi bemeneteket, a tömeg-provenienciát és a bontott hibaköltségvetést ($\sigma_{\mathrm{obs}}$ rádióidőzítés, $\sigma_{\mathrm{astro}}$ kinematikai + nem-GR tömegmodell, $\sigma_{\mathrm{num}}$ A/B BVP-eltérés + $r_{\max}$-sodródás). Minden csatornában $\sigma_{\mathrm{num}}/\sigma_{\mathrm{tot}} < 10^{-3}$, tehát nem a BVP-numerika a szűk keresztmetszet.
+
+\textbf{Szigorú anti-cirkularitási szabály a friss PSR J0348+0432-re:}
+Saffer et al.\ (2025, \emph{ApJL}, DOI: \texttt{10.3847/2041-8213/adc25e}, \texttt{arXiv:2412.02850}) archív és CHIME/Pulsar adatokból $\dot{P}_b^{\mathrm{obs}} = -2{,}17(7)\times 10^{-13}\,\mathrm{s\,s^{-1}}$ értéket mér ($\sigma_{\mathrm{obs}} = 7{,}0\,\mathrm{fs\,s^{-1}}$, $6{,}4\times$ pontosabb Antoniadis et al.\ 2013 $45{,}0\,\mathrm{fs\,s^{-1}}$-os eredményénél). Ugyanakkor a cikk új tömegei ($M_{\mathrm{NS}} = 1{,}806(37)\,M_\odot$, $M_{\mathrm{WD}} = 0{,}154(3)\,M_\odot$) \emph{GR pályarövidülés feltételezésével} adódnak $\dot{P}_b^{\mathrm{obs}}$-ből. GR-feltételezéssel nyert tömeget tilos független priorként felhasználni egy GR/EA pályarövidülési tesztben (ezt kemény negatív kontroll, NC-5: \texttt{GR\_DERIVED\_MASS\_CIRCULARITY\_ERROR} utasítja el). Kizárólag a nem-GR optikai spektroszkópiai + tömegarányos prior (Antoniadis et al.\ 2013: $M_{\mathrm{NS}} = 2{,}01(4)\,M_\odot$, $M_{\mathrm{WD}} = 0{,}172(3)\,M_\odot$, $\dot{P}_b^{\mathrm{GR}} = -259{,}3(7{,}8)\,\mathrm{fs\,s^{-1}}$) léphet be $\dot{P}_b^{\mathrm{GR}}$-be. Ezzel szemben a friss CHIME mérés $\sigma_{\mathrm{tot}} = 10{,}49\,\mathrm{fs\,s^{-1}}$ hibát és $+42{,}3 \pm 10{,}5\,\mathrm{fs\,s^{-1}}$ ($\sim 4\sigma$) \emph{ellentétes előjelű} eltérést mutat az EA dipólussugárzáshoz ($\dot{P}_b^{\mathrm{exc}} < 0$) képest, igazolva, hogy a nem-GR optikai WD-tömegmodell szisztematikája vált a fő korláttá.
+
+\begin{table}[htbp]
+\centering
+\caption{Megfigyelési célpontok, elsődleges források, tömeg-proveniencia és bontott hibaköltségvetés ($\sigma_{\mathrm{tot}} = \sqrt{\sigma_{\mathrm{obs}}^2 + \sigma_{\mathrm{astro}}^2 + \sigma_{\mathrm{num}}^2}$, $\sigma_{\mathrm{num}}$ az A ponton).}
+\label{tab:targets_hu}
+\footnotesize
+\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{@{}llllcccc@{}}
+\toprule
+Csatorna & Elsődleges forrás & Tömeg-proveniencia & Egység & $\sigma_{\mathrm{obs}}$ & $\sigma_{\mathrm{astro}}$ & $\sigma_{\mathrm{num}}$ (A pt) & $\sigma_{\mathrm{tot}}$ \\
+\midrule
+J0337+1715 & Voisin et al.\ (2020) \emph{A\&A} 638, A24 & Hármas dinamika (nem-$\dot{P}_b$) & dim.nélk. & $9{,}184\times 10^{-7}$ & $1{,}00\times 10^{-8}$ & $1{,}1\times 10^{-10}$ & $9{,}184\times 10^{-7}$ \\
+J1738+0333 & Freire et al.\ (2012) \emph{MNRAS} 423 & Optikai WD + $q$ (nem-GR) & $\mathrm{fs\,s^{-1}}$ & $3{,}100$ & $1{,}879$ & $5{,}3\times 10^{-4}$ & $3{,}625$ \\
+J1012+5307 & Ding et al.\ (2020) \emph{ApJ} 896, 85 & Optikai WD + $q$ (nem-GR) & $\mathrm{fs\,s^{-1}}$ & $0{,}600$ & $6{,}070$ & $4{,}6\times 10^{-4}$ & $6{,}100$ \\
+J0348 (Ant13) & Antoniadis et al.\ (2013) \emph{Science} 340 & Optikai WD + $q$ (nem-GR) & $\mathrm{fs\,s^{-1}}$ & $45{,}00$ & $7{,}816$ & $3{,}5\times 10^{-3}$ & $45{,}67$ \\
+J0348 (Friss+opt) & Saffer et al.\ (2025) \emph{ApJL} + Ant13 opt & Optikai WD + $q$ (nem-GR) & $\mathrm{fs\,s^{-1}}$ & $7{,}000$ & $7{,}816$ & $3{,}5\times 10^{-3}$ & $10{,}49$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{2. pillér: Egyidejű jelek pontosan azonos közösen megengedett pontokon}
+A 39 közösen \texttt{ALLOWED} 3D rácsponton (4 EOS $\Rightarrow$ 156 EOS-felbontott pont) és a folyamatos nominális 95\% CL határon minden csatornát egyidejűleg értékeltünk ki. A gyenge terű Naprendszer-PPN $|\alpha_2| < 2\times 10^{-7}$ korlát (az izolált MSP erős terű forgási $\hat{\alpha}_2$-től szigorúan elválasztva) lezárja a dipólus-kioltási folyosót, így a 95\% CL határ $c_{14} \le 1{,}824\times 10^{-6}$ ($s_1^2=1$) és $c_{14} \le 3{,}198\times 10^{-6}$ ($s_1^2=100$).
+
+A \ref{tab:samepoint_hu}. táblázat mutatja az egyidejű előrejelzéseket: az \textbf{A ponton} ($c_{14}=1{,}824\times 10^{-6}, s_1^2=1, \alpha_2=0$, SLy4) maximális a közös SNR ($1{,}45$) és a J0348 friss+opt jel ($11{,}44\,\mathrm{fs\,s^{-1}}$, $\mathrm{SNR}=1{,}09$), míg a \textbf{B ponton} ($c_{14}=3{,}198\times 10^{-6}, s_1^2=100, \alpha_2=0$, APR) maximális a J0337 jel ($1{,}21\times 10^{-6}$, $\mathrm{SNR}=1{,}32$), viszont az $s_1^2=100$ elnyomja az NS--WD dipólust (közös $\mathrm{SNR}=1{,}43$). A $c_{14}\to 0$ GR-határon minden többletjel pontosan nulla.
+
+\begin{table}[htbp]
+\centering
+\caption{Egyidejű előrejelzések pontosan azonos közösen \texttt{ALLOWED} paraméterpontokon ($c_{14}, s_1^2, \alpha_2=0, \mathrm{EOS}$). Minden sor egyetlen fizikai modellpont.}
+\label{tab:samepoint_hu}
+\footnotesize
+\setlength{\tabcolsep}{3.8pt}
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+Közös pont $(c_{14},\,s_1^2,\,\mathrm{EOS})$ & $\Delta\chi^2$ & J0337 $|\Delta|$ & (SNR) & J1738 $[\mathrm{fs\,s^{-1}}]$ & J1012 $[\mathrm{fs\,s^{-1}}]$ & J0348 $[\mathrm{fs\,s^{-1}}]$ & Közös SNR & $F_{\mathrm{imp}}(3\sigma)$ & $F_{\mathrm{imp}}(5\sigma)$ \\
+\midrule
+A pt: $1{,}824\times 10^{-6},\;1$, SLy4 & $3{,}84$ & $7{,}19\times 10^{-7}$ & $0{,}78$ & $1{,}78$ ($0{,}49$) & $1{,}53$ ($0{,}25$) & $11{,}44$ ($1{,}09$) & \textbf{1,45} & \textbf{2,07$\times$} & \textbf{3,45$\times$} \\
+B pt: $3{,}198\times 10^{-6},\;100$, APR & $3{,}84$ & $1{,}21\times 10^{-6}$ & $1{,}32$ & $0{,}96$ ($0{,}26$) & $0{,}73$ ($0{,}12$) & $4{,}84$ ($0{,}46$) & \textbf{1,43} & \textbf{2,10$\times$} & \textbf{3,51$\times$} \\
+C pt: $1{,}824\times 10^{-6},\;1$, APR & $3{,}84$ & $7{,}33\times 10^{-7}$ & $0{,}80$ & $1{,}85$ ($0{,}51$) & $1{,}52$ ($0{,}25$) & $10{,}65$ ($1{,}02$) & $1{,}41$ & $2{,}13\times$ & $3{,}54\times$ \\
+BM1: $1{,}00\times 10^{-6},\;1$, SLy4 & $1{,}81$ & $3{,}94\times 10^{-7}$ & $0{,}43$ & $0{,}98$ ($0{,}27$) & $0{,}84$ ($0{,}14$) & $6{,}27$ ($0{,}60$) & $0{,}80$ & $3{,}77\times$ & $6{,}29\times$ \\
+BM2: $1{,}00\times 10^{-6},\;100$, SLy4 & $0{,}84$ & $3{,}72\times 10^{-7}$ & $0{,}41$ & $0{,}29$ ($0{,}08$) & $0{,}23$ ($0{,}04$) & $1{,}58$ ($0{,}15$) & $0{,}44$ & $6{,}80\times$ & $11{,}3\times$ \\
+BM3: $3{,}00\times 10^{-7},\;1$, SLy4 & $0{,}47$ & $1{,}18\times 10^{-7}$ & $0{,}13$ & $0{,}29$ ($0{,}08$) & $0{,}25$ ($0{,}04$) & $1{,}88$ ($0{,}18$) & $0{,}24$ & $12{,}6\times$ & $21{,}0\times$ \\
+BM4: $1{,}00\times 10^{-7},\;1$, SLy4 & $0{,}15$ & $3{,}94\times 10^{-8}$ & $0{,}04$ & $0{,}10$ ($0{,}03$) & $0{,}08$ ($0{,}01$) & $0{,}63$ ($0{,}06$) & $0{,}08$ & $37{,}7\times$ & $62{,}9\times$ \\
+BM5: $1{,}00\times 10^{-8},\;1$, SLy4 & $0{,}01$ & $3{,}94\times 10^{-9}$ & $0{,}00$ & $0{,}01$ ($0{,}00$) & $0{,}01$ ($0{,}00$) & $0{,}06$ ($0{,}01$) & $0{,}01$ & $377\times$ & $629\times$ \\
+GR-határ: $0{,}0,\;1$, minden EOS & $0{,}00$ & $0{,}00$ & $0{,}00$ & $0{,}00$ ($0{,}00$) & $0{,}00$ ($0{,}00$) & $0{,}00$ ($0{,}00$) & $0{,}00$ & $\infty$ & $\infty$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/fig1_signal_envelopes_vs_precision.pdf}
+  \caption{(a) Egyidejű SNR az A és B közösen megengedett 95\% CL pontokon. Egyetlen csatorna és a közös teszt sem ér el ma $3\sigma$-t. (b) NS--WD hibaköltségvetés ($\sigma_{\mathrm{obs}}$ vs.\ $\sigma_{\mathrm{astro}}$) az A pont maximális jeléhez viszonyítva.}
+  \label{fig:envelopes_hu}
+\end{figure}
+
+\section{3. pillér: Szükséges pontosság, közös teszt előnye és szisztematikus padló}
+A J0337-szerű szabadesési próba és az aszimmetrikus NS--WD pályarövidülés közös tesztje csökkenti a szükséges javulási szorzót bármely egyedi rendszerhez képest (az A ponton $2{,}07\times$ közösen vs.\ $2{,}75\times$ J0348 friss+opt, $3{,}83\times$ J0337, $6{,}10\times$ J1738, $11{,}97\times$ J1012 egyedül), és feloldja a $(c_{14}, s_1^2)$ degenerációt.
+
+A \ref{tab:thresholds_hu}. táblázat és a \ref{fig:precision_hu}. ábra ugyanakkor megmutatja a döntő különbséget az \textbf{összhiba-csökkentés} és a \textbf{csak-időzítési javulás} (rögzített $\sigma_{\mathrm{astro}}$) között:
+\begin{itemize}
+  \item A \textbf{J1012+5307} még $100\times$ jobb rádióidőzítés mellett is $c_{14}(3\sigma) \approx 2{,}17\times 10^{-5}$-nél beragad ($\sigma_{\mathrm{astro}}=6{,}07\,\mathrm{fs\,s^{-1}}$).
+  \item A \textbf{friss CHIME J0348+0432} $100\times$ jobb időzítésnél $c_{14}(3\sigma) \approx 3{,}74\times 10^{-6}$-nél megáll a nem-GR optikai WD-tömeghiba ($\sigma_{\mathrm{astro}}=7{,}82\,\mathrm{fs\,s^{-1}}$) miatt.
+  \item \textbf{Egyedül a J0337-szerű hármas SEP-próba} skálázódik tisztán időzítéssel $c_{14} \sim 1{,}0\times 10^{-7}$-ig ($100\times$ javulásnál), mert $\sigma_{\mathrm{astro}} \sim 10^{-8}$ kb.\ $90\times$ kisebb a mai $\sigma_{\mathrm{obs}}$-nál.
+\end{itemize}
+
+\begin{table}[htbp]
+\centering
+\caption{Elérhető $3\sigma$ felfedezési küszöb $c_{14}$ (SLy4, $s_1^2=1$, $\alpha_2=0$) az $F$ javulási szorzó függvényében: összhiba-csökkentés (Össz) vs.\ csak időzítés javítása rögzített $\sigma_{\mathrm{astro}}$ mellett (Idő).}
+\label{tab:thresholds_hu}
+\footnotesize
+\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Csatornamód & $F=1\times$ & $2\times$ & $3\times$ & $5\times$ & $10\times$ & $30\times$ & $100\times$ \\
+\midrule
+J0337 SEP (Össz / Idő) & $6{,}99\times 10^{-6}$ & $3{,}50\times 10^{-6}$ & $2{,}33\times 10^{-6}$ & $1{,}40\times 10^{-6}$ & $6{,}99 / 7{,}03\times 10^{-7}$ & $2{,}33 / 2{,}45\times 10^{-7}$ & $6{,}99 / 10{,}3\times 10^{-8}$ \\
+J1738 (Össz) & $1{,}11\times 10^{-5}$ & $5{,}56\times 10^{-6}$ & $3{,}71\times 10^{-6}$ & $2{,}23\times 10^{-6}$ & $1{,}11\times 10^{-6}$ & $3{,}71\times 10^{-7}$ & $1{,}11\times 10^{-7}$ \\
+J1738 (Csak idő) & $1{,}11\times 10^{-5}$ & $7{,}48\times 10^{-6}$ & $6{,}58\times 10^{-6}$ & $6{,}07\times 10^{-6}$ & $5{,}85\times 10^{-6}$ & $5{,}78\times 10^{-6}$ & $5{,}77\times 10^{-6}$ \\
+J1012 (Csak idő) & $2{,}18\times 10^{-5}$ & $2{,}18\times 10^{-5}$ & $2{,}17\times 10^{-5}$ & $2{,}17\times 10^{-5}$ & $2{,}17\times 10^{-5}$ & $2{,}17\times 10^{-5}$ & $2{,}17\times 10^{-5}$ \\
+J0348 Friss+opt (Össz) & $5{,}02\times 10^{-6}$ & $2{,}51\times 10^{-6}$ & $1{,}67\times 10^{-6}$ & $1{,}00\times 10^{-6}$ & $5{,}02\times 10^{-7}$ & $1{,}67\times 10^{-7}$ & $5{,}02\times 10^{-8}$ \\
+J0348 Friss+opt (Idő) & $5{,}02\times 10^{-6}$ & $4{,}10\times 10^{-6}$ & $3{,}90\times 10^{-6}$ & $3{,}80\times 10^{-6}$ & $3{,}75\times 10^{-6}$ & $3{,}74\times 10^{-6}$ & $3{,}74\times 10^{-6}$ \\
+\textbf{Közös Friss (Össz)} & $\mathbf{3{,}77\times 10^{-6}}$ & $\mathbf{1{,}89\times 10^{-6}}$ & $\mathbf{1{,}26\times 10^{-6}}$ & $\mathbf{7{,}54\times 10^{-7}}$ & $\mathbf{3{,}77\times 10^{-7}}$ & $\mathbf{1{,}26\times 10^{-7}}$ & $\mathbf{3{,}77\times 10^{-8}}$ \\
+Közös Friss (Csak idő) & $3{,}77\times 10^{-6}$ & $2{,}49\times 10^{-6}$ & $1{,}91\times 10^{-6}$ & $1{,}28\times 10^{-6}$ & $6{,}86\times 10^{-7}$ & $2{,}44\times 10^{-7}$ & $1{,}03\times 10^{-7}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/fig2_required_precision_and_joint_test.pdf}
+  \caption{(a) Szükséges $3\sigma$ összhiba-javulási szorzó $c_{14}$ függvényében ($s_1^2=1$). (b) Elérhető $3\sigma$ $c_{14}$ küszöb: összhiba-csökkentés vs.\ csak-időzítési asztrofizikai padló.}
+  \label{fig:precision_hu}
+\end{figure}
+
+\section{4. pillér: Előre rögzített, mintán kívüli (held-out) TAL-azonosítás}
+Egyetlen pulzárban észlelt EA-típusú eltérés önmagában \emph{nem} TAL-bizonyíték. Ahhoz, hogy egy eltérés kifejezetten a TAL-t különítse el az általános Einstein--Aether elmélettől, meg kell felelnie az NC-6 (\texttt{HELDOUT\_LEAKAGE\_ERROR}) őrrel védett, \textbf{előre rögzített, mintán kívüli} előrejelzéseknek:
+\begin{enumerate}
+  \item \textbf{P1 protokoll (elsődleges felosztás):} A $(c_{14}, s_1^2, \alpha_2, \mathrm{EOS})$ illesztése \emph{kizárólag} a J0337 SEP + J1738 és J1012 NS--WD csatornákon történik. Az így rögzített paraméterpont az illesztésből kizárt három független csatornára (példaként $c_{14}=1{,}0\times 10^{-6}$-nál, mind a 4 EOS-re és $s_1^2\in[1,100]$-ra) megadja:
+  \begin{itemize}
+    \item \textbf{H1 — PSR J0348+0432 ($2{,}01\,M_\odot$):} Negatív dipólustöbblet $|\dot{P}_b^{\mathrm{exc}}| \in [1{,}23,\; 6{,}27]\,\mathrm{fs\,s^{-1}}$ ($\dot{P}_b^{\mathrm{exc}} < 0$), valamint $c_{14}$-független arány $|\dot{P}_{b,\mathrm{J0348}}^{\mathrm{exc}}| / |\dot{P}_{b,\mathrm{J1738}}^{\mathrm{exc}}| \in [5{,}06,\; 6{,}42]$.
+    \item \textbf{H2 — Kettős pulzár PSR J0737--3039A/B:} Elnyomott sugárzási többlet $|\dot{P}_b^{\mathrm{exc}}| \in [0{,}0046,\; 0{,}0308]\,\mathrm{fs\,s^{-1}}$ (a mai $\sigma_{\mathrm{tot}}=0{,}0786\,\mathrm{fs\,s^{-1}}$ alatt; nagy J0737-eltérés cáfolná a TAL-t).
+    \item \textbf{H3 — Gyenge terű PPN és luminális tenzorsebesség:} Pontos $|\alpha_1| = 4 c_{14} = 4{,}0\times 10^{-6}$, $|\alpha_2| < 2\times 10^{-7}$ (az izolált MSP $\hat{\alpha}_2$-től elkülönítve, NC-7) és $|c_T - 1| = 0$ (GW170817-konzisztencia).
+  \end{itemize}
+  \item \textbf{P2 protokoll (fordított keresztellenőrzés):} Csak a J0337 + J0348 csatornákra illesztve a mintán kívüli J1738 ($[0{,}24,\; 1{,}01]\,\mathrm{fs\,s^{-1}}$) és J1012 ($[0{,}19,\; 0{,}84]\,\mathrm{fs\,s^{-1}}$) előrejelzett aránya $|\dot{P}_{b,\mathrm{J1012}}^{\mathrm{exc}}|/|\dot{P}_{b,\mathrm{J1738}}^{\mathrm{exc}}| \in [0{,}763,\; 0{,}858]$ ($\pm 6\%$ mind a 4 EOS-re!), az erős terű tömegskálázási érzékenységarány pedig $s_{\mathrm{J0348}}(2{,}01\,M_\odot)/s_{\mathrm{J1738}}(1{,}46\,M_\odot) \in [1{,}219,\; 1{,}372]$.
+\end{enumerate}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/fig3_tal_vs_ea_consistency_ratios.pdf}
+  \caption{(a) SEP/dipólus arány ($c_{14}$ kiesik, közvetlenül meghatározza $s_1^2$-t). (b) Előre rögzített TAL-konzisztenciadoboz a mintán kívüli H1 (J0348/J1738 vs.\ J1012/J1738) tesztre mind a 4 nukleáris EOS-re.}
+  \label{fig:ratios_hu}
+\end{figure}
+
+\section{Ellenőrzés, negatív kontrollok és önálló reprodukálhatóság}
+Minden szkript egyetlen közös konfigurációból (\texttt{code/measurability\_config.py}) olvas, és tiszta kicsomagolásból hiba nélkül lefut a \texttt{python3 code/verify\_package.py} (EXIT 0): 8 típusos kivételt váró negatív kontroll (NC-1 GR-határ $\alpha_2\neq 0$, NC-2 $s_1^2$ extrapoláció, NC-3 érvénytelen EOS, NC-4 hibás proveniencia, NC-5 J0348 GR-származtatott tömeg anti-cirkularitás, NC-6 held-out szivárgás, NC-7 $\alpha_2$/$\hat{\alpha}_2$ szétválasztás, NC-8 mértékegység-ellenőrzés), élő újraszámolás $10^{-12}$ pontossággal és SHA-256 jegyzék.
+
+\vfill
+\noindent\fcolorbox{boxborder}{boxbg}{%
+  \parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
+    \centering\footnotesize\bfseries
+    \LicenseLineHU
+  }%
+}
+\end{document}
