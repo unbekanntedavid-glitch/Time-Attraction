@@ -74,5 +74,8 @@ identifiers:
     value: 10.5281/zenodo.25464691
     description: "Zenodo: Strong-Field BH-NS Gravitational-Wave and BH-Pulsar Audit of Shift-Symmetric Linear Scalar-Gauss-Bonnet + c_13 = 0 Einstein-Aether Gravity (TAL Candidate a4) (TAL_sgb_ea_bhns_gw_pulsar_audit_2026-12-20). License CC BY-NC 4.0. Author David Szabolcsi, ORCID 0009-0005-6300-074X. Concept DOI 10.5281/zenodo.23680546."
   - type: doi
+    value: 10.5281/zenodo.25465201
+    description: "Zenodo: Candidate (a1): Conformal Linear Brans-Dicke + c_13 = 0 Einstein-Aether Gravity — Joint Solar-System / 5-Pulsar Audit, BepiColombo MORE & SKA Forecasts, and Orthogonal (a1) vs. (a4) Discriminator (TAL_bd_ea_bepicolombo_pulsar_audit_2026-12-20). License CC BY-NC 4.0. Author David Szabolcsi, ORCID 0009-0005-6300-074X. Concept DOI 10.5281/zenodo.23680546."
+  - type: doi
     value: 10.5281/zenodo.23680546
-    description: "Concept DOI 10.5281/zenodo.23680546 for the TAL 2026-12 series records, including 10.5281/zenodo.25464691."
+    description: "Concept DOI 10.5281/zenodo.23680546 for the TAL 2026-12 series records, including 10.5281/zenodo.25464691 and 10.5281/zenodo.25465201."

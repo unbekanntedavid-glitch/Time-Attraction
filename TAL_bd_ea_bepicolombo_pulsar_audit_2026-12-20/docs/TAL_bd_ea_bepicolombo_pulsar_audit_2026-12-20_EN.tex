@@ -1,0 +1,185 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.65cm,top=1.55cm,bottom=1.85cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{accent}{RGB}{25,85,135}
+\definecolor{boxbg}{RGB}{242,247,252}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{gray} TAL Candidate (a1) Audit — Conformal Linear BD + $c_{13}=0$ EA}
+\fancyhead[R]{\footnotesize\color{gray} 2026-12-20}
+\fancyfoot[C]{\scriptsize\textbf{\textcopyright{} 2026 David Szabolcsi (ORCID: 0009-0005-6300-074X) $\cdot$ License: CC BY-NC 4.0 International — Commercial use only with the author's permission.} \hfill Page \thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\footrulewidth}{0.3pt}
+
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{0pt}
+
+\begin{document}
+\thispagestyle{fancy}
+
+\begin{center}
+{\Large\bfseries\color{accent} Candidate (a1): Conformal Linear Brans--Dicke + $c_{13}=0$ Einstein--Aether Gravity}\\[3pt]
+{\normalsize\bfseries Joint Solar-System / 5-Pulsar Audit, BepiColombo MORE \& SKA Forecasts, and Orthogonal (a1) vs.\ (a4) Discriminator}\\[5pt]
+{\small\textbf{David Szabolcsi} (ORCID: \texttt{0009-0005-6300-074X}) $\cdot$ Date: 2026-12-20}
+\end{center}
+
+\vspace{-2pt}
+\noindent\fcolorbox{accent}{boxbg}{%
+\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{%
+\centering\footnotesize\textbf{\textcopyright{} 2026 David Szabolcsi (ORCID: 0009-0005-6300-074X) $\cdot$ License: CC BY-NC 4.0 International — Commercial use only with the author's permission.}
+}}
+\vspace{4pt}
+
+\textbf{Executive Summary.} We audit \textbf{Candidate (a1)} — conformal linear Brans--Dicke (BD) gravity coupled to the $c_{13}=0$ Einstein--Aether (EA) sector — in a strict four-stage proof order: (0) pure-BD ($c_i=0$) symbolic proofs, exact speed-to-coupling round-trip verification ($<1.1\times 10^{-14}$ across all 16 Cherenkov-safe BVP grid points), real 4-EOS nuclear TOV BD sensitivities (\texttt{SLy4}, \texttt{BSk24}, \texttt{DD2}, \texttt{APR}) verified by two independent methods ($<5.4\times 10^{-5}$), and published bounds; (1) explicit 2D slice $(\alpha_0^2, c_{14})$ with genuine joint log-likelihood combining Cassini, Solar System $\alpha_1$, Shao+2013 isolated MSPs, PSR J0337+1715 (Voisin+2020), and 4 binary pulsars (Ding+2020 J1012 fix, strictly separated \texttt{L-Fresh-Obs} vs.\ \texttt{L-Ant13} J0348 branches); (2) observation-specific forecasts strictly separated from published bounds in the linearly entering physical parameter $\alpha_0^2 \ge 0$; and (3) 12 fail-hard negative controls. The jointly surviving benchmark point $P_{\rm bench}^{\rm a1}$ ($\alpha_0^2 = 1.20\times 10^{-6}$, $\omega_{\rm BD} = 416{,}665$, $1-\gamma_{\rm PPN} = 2.40\times 10^{-6}$, $c_{14} = 1.50\times 10^{-7}$) passes 90\% CL across all 4 EOSs on both \texttt{L-Fresh-Obs} ($\Delta\chi^2_{\rm joint}=3.783$ for SLy4) and \texttt{L-Ant13} ($1.558$), yielding a \textbf{$3.16\sigma$ formal} ($1.20\sigma$ conservative) BepiColombo MORE signal that generic $c_{13}=0$ EA and Candidate (a4) sGB+EA predict to be identically zero.
+
+\section*{Stage 0 — Pure Brans--Dicke ($c_i=0$) Control Gate (6/6 Proofs PASS)}
+
+\textbf{Canonical Action \& Frame Reconciliation (S0.1--S0.3).} In Einstein frame with canonical-kinetic scalar $\varphi_{\rm can} = \varphi_{\rm DEF}/\sqrt{4\pi G_*}$ and dimensionless Damour--Esposito-Far\`ese (DEF) coupling $\alpha_0 = \alpha_{\rm can}/\sqrt{4\pi G_*}$,
+\begin{equation}
+S_{\rm a1} = \int d^4x\sqrt{-g}\left[\frac{R + \mathcal{L}_{\rm EA}(c_{13}=0)}{16\pi G_*} - \frac{1}{2}(\partial\varphi_{\rm can})^2\right] + S_m\!\left[\tilde{g}_{\mu\nu} = e^{2\alpha_0\varphi_{\rm DEF}}g_{\mu\nu},\,\psi\right].
+\end{equation}
+SymPy verifies the exact conformal transformation $\phi_{\rm BD} = e^{-2\alpha_0\varphi_{\rm DEF}}$ to Jordan-frame BD with $\omega_{\rm BD} = \frac{1-3\alpha_0^2}{2\alpha_0^2} \iff \alpha_0^2 = \frac{1}{2\omega_{\rm BD}+3}$ (reconciling the $4\pi G_*$ factor with zero residual), exact pure-BD PPN parameters
+\begin{equation}
+\gamma_{\rm PPN}^{\rm BD} = \frac{1+\omega_{\rm BD}}{2+\omega_{\rm BD}} = 1 - \frac{2\alpha_0^2}{1+\alpha_0^2},\qquad \beta_{\rm PPN}^{\rm BD} = 1,\qquad \alpha_1^{\rm BD}=\alpha_2^{\rm BD}=0,\qquad \eta_{\rm N}^{\rm BD} = \frac{2\alpha_0^2}{1+\alpha_0^2},
+\end{equation}
+exact tensor speed $c_T/c_\gamma = 1$ (since $c_{13}=0$ and conformal scaling preserves null cones $\tilde{g}_{\mu\nu}k^\mu k^\nu = e^{2\alpha_0\varphi_{\rm DEF}}g_{\mu\nu}k^\mu k^\nu = 0$), and positive-definite quadratic kinetic eigenvalues around Minkowski (6 healthy propagating DOFs).
+
+\textbf{Exact Speed-to-Coupling Round-Trip (S0.4).} Using the exact Jacobson--Mattingly / Foster relations on $c_{13}=0$ — $c_1 = s_1^2 c_{14}$, $c_3 = -c_1$, $c_4 = c_{14}-c_1$, $c_2 = c_{14}^2/[(2-c_{14})(\alpha_2+2c_{14})-3c_{14}]$ — and inverting $(c_1,c_2,c_3,c_4)$ via the general (unrestricted $c_{13}$) formulas recovers $(s_0^2, s_1^2, s_2^2, \alpha_1, \alpha_2)$ identically in SymPy and to max relative error $1.04\times 10^{-14}$ across all 16 BVP grid points.
+
+\textbf{Real 4-EOS Nuclear TOV BD Sensitivities \& BH No-Hair (S0.5).} SymPy proves the exact relativistic stellar-structure scaling identity $s_A^{\rm BD} = -\left.\partial\ln M/\partial\ln G\right|_{M_b} = \frac{3}{2}\left(1 - \frac{M_b}{M}\frac{dM}{dM_b}\right)$ with exact barotropic baryon density $\rho_b(H) = (\varepsilon+P)e^{-H}$. Integrating the GR TOV equations across \texttt{SLy4}, \texttt{BSk24}, \texttt{DD2}, and \texttt{APR} by both Method 1 (scaling identity) and Method 2 (direct $G$-perturbation at fixed $M_b$) agrees to $<5.35\times 10^{-5}$ across all 28 EOS$\times$star points: for PSR J0337+1715 ($1.4359\,M_\odot$), $s_{\rm NS}^{\rm BD} = 0.1733$ (\texttt{SLy4}), $0.1790$ (\texttt{APR}), $0.1541$ (\texttt{BSk24}), $0.1456$ (\texttt{DD2}); for PSR J0348+0432 ($2.01\,M_\odot$), $s_{\rm NS}^{\rm BD} = 0.3302, 0.3044, 0.2504, 0.2259$. White dwarfs carry $s_{\rm WD}^{\rm BD} = \frac{6}{7}C_{\rm WD} \approx (1.4\text{--}2.3)\times 10^{-5}$, whereas black holes obey Hawking's no-hair theorem $s_{\rm BH}^{\rm BD} = 1/2 \implies \alpha_{\rm BH}^{\rm BD} = \alpha_0(1-2s_{\rm BH}^{\rm BD}) = 0$.
+
+\textbf{SEP, Dipole Decay, \& Timing Dimensional Scaling (S0.6).} SymPy verifies $\Delta_{\rm BD} = \frac{\alpha_3(\alpha_1-\alpha_2)}{1+\alpha_3\alpha_2} = -2\alpha_0^2(s_{\rm NS}^{\rm BD}-s_{\rm WD}^{\rm BD}) + \mathcal{O}(\alpha_0^4)$ and $\dot{P}_b^{\rm BD,dip} = -\frac{4\pi^2 G_*}{c^3 P_b}\mu\frac{1+e^2/2}{(1-e^2)^{5/2}}\frac{(\alpha_A-\alpha_B)^2}{1+\alpha_A\alpha_B}$, plus the Damour--Taylor Roemer-delay Fisher timing formula $\sigma_{\dot{P}_b,\rm timing} = \frac{\sqrt{360}}{\pi}\frac{\sigma_{\rm TOA}\sqrt{\Delta t_{\rm cad}}\,P_b^2}{x_p T_{\rm obs}^{5/2}}$ (verified dimensionless under arbitrary time rescaling, scaling as $P_b^2$ at fixed $x_p$, $P_b^{4/3}$ at fixed masses, and $T_{\rm obs}^{-5/2}$ at fixed cadence).
+
+\begin{table}[h!]
+\centering\scriptsize
+\caption{Stage 0 Pure-BD ($c_i=0$): Published empirical bounds (strictly separated from local forecasts).}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Experiment / System & Reference & Published Observable & Published / Implied Pure-BD Bound \\
+\midrule
+Cassini Shapiro delay & Bertotti+2003 (Nature 425, 374) & $\gamma_{\rm PPN}-1 = (+2.1\pm 2.3)\times 10^{-5}$ & $\omega_{\rm BD} > 40{,}000$ ($2\sigma$; $\alpha_0^2 < 1.25\times 10^{-5}$) \\
+PSR J0337+1715 (SEP) & Voisin+2020 (A\&A 638, A24) & $\Delta = (+0.5\pm 1.8)\times 10^{-6}$ (95\% CL) & $\omega_{\rm BD} > 140{,}000$ (95\% CL; $\alpha_0^2 < 3.57\times 10^{-6}$) \\
+PSR J1738+0333 & Freire+2012 (MNRAS 423, 3328) & $\dot{P}_b^{\rm exc} = +1.8\pm 3.6\,\mathrm{fs/s}$ & $\alpha_0^2 < 2.0\times 10^{-5}$ ($1\sigma$) \\
+PSR J1012+5307 & Ding+2020 (ApJ 896, 85) & $+10.6\pm 6.1\,\mathrm{fs/s}$ ($\sigma_{\rm obs}=4.0$, astro $4.61$) & Included in joint 5-pulsar likelihood \\
+PSR J0348+0432 & Antoniadis+2013 / Saffer+2025 & \texttt{L-Ant13}: $-13.7\pm 45.7$ $|$ \texttt{L-Fresh}: $+42.3\pm 10.5$ & Strictly separated branches (never mixed) \\
+PSR J2222$-$0137 & Guo+2021 (A\&A 654, A16) & $\dot{P}_b^{\rm exc} = -30\pm 70\,\mathrm{fs/s}$ ($P_b=2.45$ d) & Reference bound (long $P_b$) \\
+PSR J0737$-$3039A/B & Kramer+2021 (PRX 11, 041050) & $\dot{P}_b^{\rm obs}/\dot{P}_b^{\rm GR} = 0.999963\pm 0.000063$ & Included in joint 5-pulsar likelihood \\
+LLR \& MESSENGER & Hofmann+2018; Genova+2018 & $\eta_{\rm N}=(-0.2\pm 1.1)\times 10^{-4}$; $\beta-1=(-1.6\pm 1.8)\times 10^{-5}$ & Satisfied for $\alpha_0^2 \lesssim 10^{-5}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\newpage
+\section*{Stage 1 — Explicit 2D Slice $(\alpha_0^2, c_{14})$, Genuine Joint Likelihood, \& First Decision Gate}
+
+\textbf{Explicit Slice \& Additive Channels.} We evaluate the 2D slice $(\alpha_0^2, c_{14})$ at fixed $c_{13}=0$, $(s_1^2, \alpha_2)$, and asymptotically flat background ($u^\mu\to(1,0,0,0)$, $\varphi\to\varphi_0$) across all 16 Cherenkov-safe BVP points (\texttt{step1\_general\_alpha2\_bvp.json}) and 4 nuclear EOSs. Every $\eta_2\equiv\alpha_2/c_{14}\neq 0$ branch is clamped to $c_{14}\le (3.2\text{--}6.4)\times 10^{-9}$ by Shao+2013 ($|\alpha_2|<1.6\times 10^{-9}$), whereas $\alpha_2=0$ leaves $c_{14}$ bounded by the 5 pulsars ($5.56\text{--}7.70\times 10^{-7}$ on \texttt{L-Fresh-Obs}, $1.66\text{--}3.05\times 10^{-6}$ on \texttt{L-Ant13}). Because the scalar ($\varphi$) and aether ($u^\mu$) radiation channels are orthogonal, their binary-pulsar energy fluxes add positively ($\dot{P}_b^{\rm dip,tot} = \dot{P}_b^{\rm BD,dip} + \dot{P}_b^{\rm EA,exc} \le 0$ — no fine-tuned cancellation is possible), while $1-\gamma_{\rm PPN}^{\rm tot} = 2\alpha_0^2/(1+\alpha_0^2)$ receives zero contribution from $c_{13}=0$ EA.
+
+\textbf{Statistical Labeling \& Prior Audit.} Our joint likelihood $\chi^2_{\rm joint}(\alpha_0^2, c_{14})$ is a Gaussian likelihood surrogate calibrated to the published error budgets (\texttt{published\_bound\_surrogate}), evaluated on the physical one-sided domain $\alpha_0^2\ge 0, c_{14}\ge 0$. On \texttt{SLy4}, exact 1D profile-likelihood and Bayesian posteriors at $c_{14}=0$ yield:
+\begin{itemize}\itemsep1pt
+\item \textbf{\texttt{L-Ant13}:} Bayesian 95\% CL (flat $\alpha_0^2\ge 0$) $\alpha_0^2 \le 3.44\times 10^{-6}$ ($\omega_{\rm BD} > 145{,}526$, matching Voisin+2020's $140{,}000$ to 3.9\%); profile 95\% CL $\alpha_0^2 \le 2.92\times 10^{-6}$ ($\omega_{\rm BD} > 171{,}186$); flat-in-$\alpha_0$ Bayesian 95\% CL $\alpha_0^2 \le 2.52\times 10^{-6}$.
+\item \textbf{\texttt{L-Fresh-Obs}:} The $+4.0\sigma$ positive excess of Saffer+2025 J0348 tightens the 95\% CL ceiling to $\alpha_0^2 \le 2.23\times 10^{-6}$ (flat $\alpha_0^2$, $\omega_{\rm BD}>224{,}416$), $1.66\times 10^{-6}$ (profile, $\omega_{\rm BD}>302{,}068$), and $1.53\times 10^{-6}$ (flat $\alpha_0$, demonstrating a \textbf{31\% prior sensitivity} near the GR boundary!). Across all 4 EOSs (\texttt{SLy4}, \texttt{APR}, \texttt{BSk24}, \texttt{DD2}), the \texttt{L-Fresh-Obs} flat-$\alpha_0^2$ 95\% CL spans $(2.23\text{--}3.27)\times 10^{-6}$.
+\end{itemize}
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.98\linewidth]{../figures/fig1_bd_ea_joint_2d_slice.pdf}
+\caption{(a) \textbf{True 2D joint iso-$\Delta\chi^2_{\rm joint}$ contours} (90\% CL $=4.605$, solid; 95\% CL $=5.991$, dashed) on the $(\alpha_0^2, c_{14})$ slice (\texttt{SLy4}, $c_{13}=0, s_1^2=1, \alpha_2=0$) for \texttt{L-Fresh-Obs} (green) and \texttt{L-Ant13} (blue). The diagonal anti-correlation reflects constructive BD+EA dipole flux addition. Star: jointly allowed benchmark $P_{\rm bench}^{\rm a1}$. (b) 4-EOS 95\% CL upper bounds comparing profile likelihood vs.\ flat-in-$\alpha_0^2$ and flat-in-$\alpha_0$ Bayesian posteriors near the GR boundary.}
+\end{figure}
+
+\textbf{First Decision Gate: YES.} Selecting the concrete benchmark point
+\begin{equation}
+P_{\rm bench}^{\rm a1}:\quad \alpha_0^2 = 1.20\times 10^{-6}\;(\omega_{\rm BD} = 416{,}665,\;1-\gamma_{\rm PPN} = 2.40\times 10^{-6}),\quad c_{14} = 1.50\times 10^{-7},\quad c_{13}=0,\;s_1^2=1,\;\alpha_2=0,
+\end{equation}
+the genuine joint likelihood gives $\Delta\chi^2_{\rm joint} = 3.783$ (\texttt{SLy4}), $3.537$ (\texttt{APR}), $2.708$ (\texttt{BSk24}), $2.392$ (\texttt{DD2}) on \texttt{L-Fresh-Obs}, and $1.558, 1.591, 1.295, 1.196$ on \texttt{L-Ant13} — strictly inside the 2D 90\% CL contour ($4.605$) for every EOS and both J0348 branches.
+
+\newpage
+\section*{Stage 2 — Observation-Specific Forecasts \& Orthogonal (a1) vs.\ (a4) Discriminator}
+
+\textbf{Parameterization Near GR Boundary.} At $\alpha_0=0$, $\left.\partial\gamma_{\rm PPN}/\partial\alpha_0\right|_0 = 0$ (singular Jacobian), whereas in the linearly entering physical observable $u \equiv \alpha_0^2 \ge 0$, $\left.\partial\gamma_{\rm PPN}/\partial u\right|_0 = -2$ is nonsingular. All forecasts below are therefore stated strictly in $\alpha_0^2 \ge 0$ (equivalently $1-\gamma_{\rm PPN} \ge 0$) and kept strictly separate from the published bounds in Stage 0.
+
+\begin{table}[h!]
+\centering\scriptsize
+\caption{Stage 2 observation-specific forecasts at $P_{\rm bench}^{\rm a1}$ ($\alpha_0^2=1.20\times 10^{-6}, c_{14}=1.50\times 10^{-7}$, \texttt{SLy4}) and at the 95\% CL \texttt{L-Fresh-Obs} / \texttt{L-Ant13} ceilings. Formal MORE: $\sigma_\gamma = 7.6\times 10^{-7}$ (Imperi+2018; Iess+2021); conservative MORE: $2.0\times 10^{-6}$.}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Experiment / Channel & Signal at $P_{\rm bench}^{\rm a1}$ & Error Budget ($1\sigma$) & SNR at $P_{\rm bench}^{\rm a1}$ & SNR at 95\% CL Ceiling (\texttt{Fresh} / \texttt{Ant13}) \\
+\midrule
+BepiColombo MORE (formal) & $1-\gamma_{\rm PPN}=2.40\times 10^{-6}$ & $7.6\times 10^{-7}$ & \textbf{$3.16\sigma$} & $5.86\sigma$ / $9.04\sigma$ \\
+BepiColombo MORE (conserv.) & $1-\gamma_{\rm PPN}=2.40\times 10^{-6}$ & $2.0\times 10^{-6}$ & \textbf{$1.20\sigma$} & $2.23\sigma$ / $3.44\sigma$ \\
+SKA J0337+1715 (realistic) & $\Delta_{\rm tot}=-4.75\times 10^{-7}$ (BD: $-4.16$) & $2.5\times 10^{-7}$ (red-noise floor) & $1.90\sigma$ (BD: $1.66\sigma$) & $3.09\sigma$ / $4.76\sigma$ (BD) \\
+SKA J0337+1715 (optimistic) & $\Delta_{\rm tot}=-4.75\times 10^{-7}$ (BD: $-4.16$) & $1.0\times 10^{-7}$ & $4.75\sigma$ (BD: $4.16\sigma$) & $7.72\sigma$ / $11.9\sigma$ (BD) \\
+SKA J1738+0333 (10 yr, $0.2\,\mu\mathrm{s}$) & $\dot{P}_b^{\rm tot}=-0.30\,\mathrm{fs/s}$ (BD: $-0.15$) & $2.28\,\mathrm{fs/s}$ (tim $2.05$, astro $1.00$) & $0.13\sigma$ (BD: $0.07\sigma$) & $0.13\sigma$ / $0.19\sigma$ (BD) \\
+ET-D BH--NS ($3.6+1.4\,M_\odot$, 200 Mpc) & $\delta\hat{\varphi}_{-2}^{\rm BD}=-1.53\times 10^{-8}$ & $1.40\times 10^{-7}$ (7-param Fisher) & $0.11\sigma$ & $0.20\sigma$ / $0.31\sigma$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Astrophysical Floor in SKA J1738+0333.} Even with 10-year SKA timing ($\sigma_{\rm TOA}=0.2\,\mu\mathrm{s}$, 14-day cadence), $\sigma_{\dot{P}_b,\rm timing} = 2.05\,\mathrm{fs/s}$ and the irreducible astrophysical floor $\sigma_{\rm astro} = \sqrt{0.33^2_{\rm Shk,2\%}+0.50^2_{\rm Gal}+0.80^2_{\rm WD\,mass}} = 1.00\,\mathrm{fs/s}$ limit J1738+0333 to $0.13\sigma$ at $P_{\rm bench}^{\rm a1}$. Thus \textbf{BepiColombo MORE} and \textbf{SKA J0337+1715} — not J1738+0333 — are the decisive probes of Candidate (a1).
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.98\linewidth]{../figures/fig2_more_ska_forecasts_and_a1_vs_a4.pdf}
+\caption{(a) Observation-specific SNR forecasts at $P_{\rm bench}^{\rm a1}$ (blue) and at the \texttt{L-Fresh-Obs} 95\% CL Bayesian ceiling (green). (b) \textbf{Smoking-gun orthogonal discriminator:} Candidate (a1) BD+EA ($\alpha_{\rm BH}=0, \alpha_{\rm NS}\neq 0$) lights up BepiColombo MORE ($3.16\sigma$) and SKA J0337+1715 while staying quiet in ET-D BH--NS GW ($0.11\sigma$); Candidate (a4) sGB+EA ($d_{\rm BH}\neq 0, d_{\rm NS}=0$) produces exact zero in MORE and J0337+1715 while lighting up ET-D BH--NS ($6.76\sigma$); generic $c_{13}=0$ EA predicts exact $1-\gamma_{\rm PPN}\equiv 0$.}
+\end{figure}
+
+\textbf{Fixed-Slice vs.\ Profiled Model Comparison Discipline.} Generic $c_{13}=0$ EA predicts exact $1-\gamma_{\rm PPN} \equiv 0$, so on this fixed slice any MORE detection of $1-\gamma_{\rm PPN}>0$ rules out pure $c_{13}=0$ EA and Candidate (a4) simultaneously. We explicitly emphasize that this fixed-slice separation is distinct from a profiled Bayesian model comparison (Bayes factor) marginalized over nuisance parameters and priors.
+
+\newpage
+\section*{Stage 3 — 12 Fail-Hard Negative Controls, Open Conditions, \& Honest Caveats}
+
+\begin{table}[h!]
+\centering\scriptsize
+\caption{Stage 3 automated fail-hard negative controls (\texttt{bd\_ea\_audit.py} + \texttt{verify\_package.py}): 12/12 PASS.}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Control ID & Fault Injected / Guardrail Tested & Typed Exception Caught \\
+\midrule
+NC-01 & Wrong $\omega_{\rm BD}\to\alpha_0^2$ map (missing factor 2 in $2\omega_{\rm BD}+3$) & \texttt{NormalizationConversionError} \\
+NC-02 & Conflating $s_{\rm NS}^{\rm BD}\approx 0.173$ with $s_{\rm NS}^{\rm EA}\sim 10^{-6}$ & \texttt{SensitivityConflationError} \\
+NC-03 & Missing factor of 2 in $1-\gamma_{\rm PPN} = 2\alpha_0^2/(1+\alpha_0^2)$ & \texttt{NormalizationConversionError} \\
+NC-04 & Wrong J1012+5307 $\sigma_{\rm obs}=0.6$ instead of Ding+2020 $4.0\,\mathrm{fs/s}$ & \texttt{DatasetIntegrityError} \\
+NC-05 & Mixing \texttt{L-Ant13} and \texttt{L-Fresh-Obs} J0348 datasets & \texttt{DatasetIntegrityError} \\
+NC-06 & Stitched per-system point rejected by genuine joint $\chi^2_{\rm joint}$ & \texttt{StatisticalDisciplineError} \\
+NC-07 & Singular Gaussian Fisher in $\alpha_0$ at GR boundary ($\partial\gamma/\partial\alpha_0=0$) & \texttt{StatisticalDisciplineError} \\
+NC-08 & Omitting physical one-sided boundary $\alpha_0^2\ge 0$ ($\alpha_0^2=-10^{-6}$) & \texttt{StatisticalDisciplineError} \\
+NC-09 & Claiming generic $c_{13}=0$ EA can mimic $1-\gamma_{\rm PPN}\neq 0$ & \texttt{PhysicsConsistencyError} \\
+NC-10 & Omitting Shklovskii / Galactic / WD-mass floor in SKA J1738 forecast & \texttt{PhysicsConsistencyError} \\
+NC-11 & \textbf{Rule \#1 regression counter-test:} rejected benchmark must refuse \texttt{YES} & \texttt{DecisionGateError} \\
+NC-12 & \textbf{Rule \#3 regression counter-test:} corrupted $c_2$ breaks speed round-trip & \texttt{PhysicsConsistencyError} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Explicit Open Conditions Registry (\texttt{OPEN\_CONDITIONS}).}
+\begin{enumerate}\itemsep2pt
+\item \textbf{OC-1 (Isolated-MSP strong-field $\hat{\alpha}_2$):} On $\eta_2 = \alpha_2/c_{14}\neq 0$ branches, Shao+2013 constrains the strong-field effective parameter $|\hat{\alpha}_2|<1.6\times 10^{-9}$. We use the leading map $\hat{\alpha}_2 = \alpha_2 + \mathcal{O}(s_{\rm NS}^{\rm EA} c_{14})$; a dedicated rotating-NS strong-field $\hat{\alpha}_2$ BVP for general $\alpha_2\neq 0$ remains open (on our primary $\alpha_2=0$ slice, $\hat{\alpha}_{2,\rm wf}=0$ identically).
+\item \textbf{OC-2 (Coupled nonlinear BD+EA strong-field cross-term):} Our combined observables sum the exact pure-BD TOV sensitivity $s_{\rm NS}^{\rm BD}(M)$ and exact pure-EA BVP sensitivity $s_{\rm NS}^{\rm EA}(M)$. The uncomputed nonlinear cross-term scales as $\mathcal{O}(\alpha_0^2 c_{14})\approx 1.8\times 10^{-13}$ at $P_{\rm bench}^{\rm a1}$ — six orders of magnitude below current and SKA precision — yet a coupled BD+EA moving-star BVP has not been integrated.
+\item \textbf{OC-3 (BepiColombo MORE solar-corona systematics):} Reaching the formal $\sigma_\gamma = 7.6\times 10^{-7}$ requires multi-frequency X/Ka-band coronal plasma cancellation across superior solar conjunctions. Under the conservative envelope $\sigma_\gamma = 2.0\times 10^{-6}$, $P_{\rm bench}^{\rm a1}$ drops from $3.16\sigma$ to $1.20\sigma$ (and the \texttt{L-Fresh-Obs} 95\% CL ceiling gives $2.23\sigma$).
+\end{enumerate}
+
+\textbf{Additional Honest Caveats.}
+\begin{itemize}\itemsep2pt
+\item \textbf{New covariant sector:} Candidate (a1) introduces a conformal matter coupling $\tilde{g}_{\mu\nu}=e^{2\alpha_0\varphi_{\rm DEF}}g_{\mu\nu}$ beyond the original \texttt{S\_micro} / \texttt{S\_TAL-EA} actions.
+\item \textbf{J0348+0432 branch sensitivity:} The $+4.0\sigma$ positive $\dot{P}_b^{\rm exc}$ in \texttt{L-Fresh-Obs} (Saffer+2025) tightens the 95\% CL $\alpha_0^2$ ceiling by $35\text{--}43\%$ relative to \texttt{L-Ant13} (Antoniadis+2013). We keep both branches strictly separated.
+\item \textbf{Prior sensitivity near GR:} On $\alpha_0^2\ge 0$, switching from a flat prior in $\alpha_0^2$ to a flat prior in $\alpha_0$ shifts the 95\% CL bound by $31\%$ ($2.23\times 10^{-6}\to 1.53\times 10^{-6}$ on \texttt{SLy4}, \texttt{L-Fresh-Obs}).
+\item \textbf{Surrogate likelihood vs.\ raw TOA fit:} Our joint $\chi^2_{\rm joint}$ is a published-error-budget Gaussian surrogate, not a re-fit of raw Cassini Doppler or pulsar TOA datasets.
+\end{itemize}
+
+\textbf{Clean-Room Verification.} All files in \texttt{TAL\_bd\_ea\_bepicolombo\_pulsar\_audit\_2026-12-20\_EN\_HU.zip} are covered by \texttt{SHA256SUMS.txt}, contain zero local paths, zero forbidden words, and zero metadata \texttt{.txt} files, and pass clean-room extraction in \texttt{/tmp} (\texttt{bd\_ea\_audit.py} + \texttt{verify\_package.py}).
+
+\vfill
+\noindent\fcolorbox{accent}{boxbg}{%
+\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{%
+\centering\footnotesize\textbf{\textcopyright{} 2026 David Szabolcsi (ORCID: 0009-0005-6300-074X) $\cdot$ License: CC BY-NC 4.0 International — Commercial use only with the author's permission.}
+}}
+\end{document}

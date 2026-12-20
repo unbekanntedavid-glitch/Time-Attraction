@@ -1,0 +1,186 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[magyar]{babel}
+\usepackage{lmodern}
+\usepackage[margin=1.75cm,top=1.7cm,bottom=2.0cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{accent}{RGB}{25,85,135}
+\definecolor{boxbg}{RGB}{242,247,252}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{gray} TAL (a1) jel\"olt audit — Konform line\'aris BD + $c_{13}=0$ EA}
+\fancyhead[R]{\footnotesize\color{gray} 2026-12-20}
+\fancyfoot[C]{\scriptsize\textbf{\textcopyright{} 2026 Szabolcsi D\'avid (ORCID: 0009-0005-6300-074X) $\cdot$ Licenc: CC BY-NC 4.0 International — Kereskedelmi hasznos\'it\'as kiz\'ar\'olag a szerz\H{o} enged\'ely\'evel.} \hfill \thepage.\ oldal}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\footrulewidth}{0.3pt}
+
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{0pt}
+
+\begin{document}
+\thispagestyle{fancy}
+
+\begin{center}
+{\Large\bfseries\color{accent} (a1) jel\"olt: Konform line\'aris Brans--Dicke + $c_{13}=0$ Einstein--\'eter gravit\'aci\'o}\\[3pt]
+{\normalsize\bfseries K\"oz\"os Naprendszer / 5-pulz\'aros audit, BepiColombo MORE \'es SKA el\H{o}rejelz\'esek, valamint ortogon\'alis (a1) vs.\ (a4) megk\"ul\"onb\"oztet\'es}\\[5pt]
+{\small\textbf{Szabolcsi D\'avid} (ORCID: \texttt{0009-0005-6300-074X}) $\cdot$ D\'atum: 2026-12-20}
+\end{center}
+
+\vspace{-2pt}
+\noindent\fcolorbox{accent}{boxbg}{%
+\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{%
+\centering\footnotesize\textbf{\textcopyright{} 2026 Szabolcsi D\'avid (ORCID: 0009-0005-6300-074X) $\cdot$ Licenc: CC BY-NC 4.0 International — Kereskedelmi hasznos\'it\'as kiz\'ar\'olag a szerz\H{o} enged\'ely\'evel.}
+}}
+\vspace{4pt}
+
+\textbf{Vezet\H{o}i \"osszefoglal\'o.} Szigor\'u n\'egyszakaszos bizony\'it\'asi rendben audit\'aljuk az \textbf{(a1) jel\"oltet} — a $c_{13}=0$ Einstein--\'eter (EA) szektorhoz csatolt konform line\'aris Brans--Dicke (BD) gravit\'aci\'ot: (0) tiszta BD ($c_i=0$) szimbolikus bizony\'it\'asok, egzakt sebess\'eg--csatol\'as oda-vissza ellen\H{o}rz\'es ($<1{,}1\times 10^{-14}$ mind a 16 Cserenkov-biztos BVP r\'acsponton), val\'os 4-EOS nukle\'aris TOV BD-\'erz\'ekenys\'egek (\texttt{SLy4}, \texttt{BSk24}, \texttt{DD2}, \texttt{APR}) k\'et f\"uggetlen m\'odszerrel ($<5{,}4\times 10^{-5}$) \'es publik\'alt korl\'atok; (1) explicit 2D metszet $(\alpha_0^2, c_{14})$ val\'odi k\"oz\"os log-likelihooddal (Cassini, Naprendszer $\alpha_1$, Shao+2013 izol\'alt MSP-k, PSR J0337+1715 \'es 4 kett\H{o}s pulz\'ar, Ding+2020 J1012-jav\'it\'assal \'es sz\'etv\'alasztott \texttt{L-Fresh-Obs} / \texttt{L-Ant13} J0348 \'agakkal); (2) publik\'alt korl\'atokt\'ol \'elesen elv\'alasztott el\H{o}rejelz\'esek a line\'arisan bel\'ep\H{o} $\alpha_0^2 \ge 0$ param\'eterben; (3) 12 fail-hard negat\'iv kontroll. A k\"oz\"osen megengedett $P_{\rm bench}^{\rm a1}$ referenciapont ($\alpha_0^2 = 1{,}20\times 10^{-6}$, $\omega_{\rm BD} = 416\,665$, $1-\gamma_{\rm PPN} = 2{,}40\times 10^{-6}$, $c_{14} = 1{,}50\times 10^{-7}$) mind a 4 EOS-on 90\% CL-en bel\"ul marad (\texttt{L-Fresh-Obs}: $\Delta\chi^2_{\rm joint}=3{,}783$, \texttt{L-Ant13}: $1{,}558$ SLy4-en), \'es \textbf{$3{,}16\sigma$ form\'alis} ($1{,}20\sigma$ konzervat\'iv) BepiColombo MORE jelet ad, amelyre az \'altal\'anos $c_{13}=0$ EA \'es az (a4) sGB+EA egyar\'ant egzakt null\'at j\'osol.
+
+\section*{0.\ szakasz — Tiszta Brans--Dicke ($c_i=0$) kontrollkapu (6/6 bizony\'it\'as PASS)}
+
+\textbf{Kanonikus hat\'as \'es keretegyeztet\'es (S0.1--S0.3).} Einstein-keretben, a kanonikus kinetikus $\varphi_{\rm can} = \varphi_{\rm DEF}/\sqrt{4\pi G_*}$ skal\'arral \'es a dimenzi\'otlan DEF csatol\'assal ($\alpha_0 = \alpha_{\rm can}/\sqrt{4\pi G_*}$):
+\begin{equation}
+S_{\rm a1} = \int d^4x\sqrt{-g}\left[\frac{R + \mathcal{L}_{\rm EA}(c_{13}=0)}{16\pi G_*} - \frac{1}{2}(\partial\varphi_{\rm can})^2\right] + S_m\!\left[\tilde{g}_{\mu\nu} = e^{2\alpha_0\varphi_{\rm DEF}}g_{\mu\nu},\,\psi\right].
+\end{equation}
+A SymPy egzaktul igazolja a $\phi_{\rm BD} = e^{-2\alpha_0\varphi_{\rm DEF}}$ Jordan-kereti transzform\'aci\'ot ($\omega_{\rm BD} = \frac{1-3\alpha_0^2}{2\alpha_0^2} \iff \alpha_0^2 = \frac{1}{2\omega_{\rm BD}+3}$, nulla marad\'ekkal a $4\pi G_*$ faktorban), a tiszta BD PPN param\'etereket:
+\begin{equation}
+\gamma_{\rm PPN}^{\rm BD} = \frac{1+\omega_{\rm BD}}{2+\omega_{\rm BD}} = 1 - \frac{2\alpha_0^2}{1+\alpha_0^2},\qquad \beta_{\rm PPN}^{\rm BD} = 1,\qquad \alpha_1^{\rm BD}=\alpha_2^{\rm BD}=0,\qquad \eta_{\rm N}^{\rm BD} = \frac{2\alpha_0^2}{1+\alpha_0^2},
+\end{equation}
+a $c_T/c_\gamma = 1$ tenzorsebess\'eget ($c_{13}=0$ \'es a konform sk\'al\'az\'as f\'enyk\'up-invarianci\'aja miatt), valamint a Minkowski k\"or\"uli kvadratikus kinetikus m\'atrix pozitivit\'as\'at (6 eg\'eszs\'eges szabads\'agi fok).
+
+\textbf{Egzakt sebess\'eg--csatol\'as oda-vissza ellen\H{o}rz\'es (S0.4).} A $c_{13}=0$ Jacobson--Mattingly / Foster k\'epletek — $c_1 = s_1^2 c_{14}$, $c_3 = -c_1$, $c_4 = c_{14}-c_1$, $c_2 = c_{14}^2/[(2-c_{14})(\alpha_2+2c_{14})-3c_{14}]$ — \'altal\'anos ($c_{13}$-megszor\'it\'as n\'elk\"uli) visszaforgat\'asa egzaktul visszaadja $(s_0^2, s_1^2, s_2^2, \alpha_1, \alpha_2)$-t SymPy-ban, \'es $1{,}04\times 10^{-14}$ maxim\'alis relat\'iv hib\'aval mind a 16 BVP r\'acsponton.
+
+\textbf{Val\'os 4-EOS nukle\'aris TOV BD-\'erz\'ekenys\'egek \'es BH-hajmentess\'eg (S0.5).} A SymPy bizony\'itja a $s_A^{\rm BD} = -\left.\partial\ln M/\partial\ln G\right|_{M_b} = \frac{3}{2}\left(1 - \frac{M_b}{M}\frac{dM}{dM_b}\right)$ egzakt sk\'al\'az\'asi azonoss\'agot a $\rho_b(H)=(\varepsilon+P)e^{-H}$ barions\H{u}r\H{u}s\'eggel. Az 1.\ m\'odszer (sk\'al\'az\'as) \'es a 2.\ m\'odszer (k\"ozvetlen $G$-perturb\'aci\'o r\"ogz\'itett $M_b$ mellett) $<5{,}35\times 10^{-5}$-re egyezik mind a 28 EOS$\times$csillag ponton: PSR J0337+1715 ($1{,}4359\,M_\odot$) eset\'en $s_{\rm NS}^{\rm BD} = 0{,}1733$ (\texttt{SLy4}), $0{,}1790$ (\texttt{APR}), $0{,}1541$ (\texttt{BSk24}), $0{,}1456$ (\texttt{DD2}); PSR J0348+0432 ($2{,}01\,M_\odot$) eset\'en $0{,}3302, 0{,}3044, 0{,}2504, 0{,}2259$. A feh\'er t\"orp\'ekre $s_{\rm WD}^{\rm BD} = \frac{6}{7}C_{\rm WD}\approx (1{,}4\text{--}2{,}3)\times 10^{-5}$, m\'ig a fekete lyukakra Hawking t\'etele alapj\'an $s_{\rm BH}^{\rm BD}=1/2 \implies \alpha_{\rm BH}^{\rm BD}=0$.
+
+\textbf{SEP, dip\'olus-cs\"okken\'es \'es id\H{o}z\'it\'esi dimenzi\'o-sk\'al\'az\'as (S0.6).} A SymPy igazolja $\Delta_{\rm BD} = -2\alpha_0^2(s_{\rm NS}^{\rm BD}-s_{\rm WD}^{\rm BD})+\mathcal{O}(\alpha_0^4)$ \'es $\dot{P}_b^{\rm BD,dip}$ k\'eplet\'et, valamint a Damour--Taylor Roemer-k\'esleltet\'esi id\H{o}z\'it\'esi hib\'at: $\sigma_{\dot{P}_b,\rm timing} = \frac{\sqrt{360}}{\pi}\frac{\sigma_{\rm TOA}\sqrt{\Delta t_{\rm cad}}\,P_b^2}{x_p T_{\rm obs}^{5/2}}$ (dimenzi\'otlan, $P_b^2$ r\"ogz\'itett $x_p$-n, $P_b^{4/3}$ r\"ogz\'itett t\"omegekn\'el, $T_{\rm obs}^{-5/2}$ r\"ogz\'itett kadenci\'an\'al).
+
+\begin{table}[h!]
+\centering\scriptsize
+\caption{0.\ szakasz Tiszta BD ($c_i=0$): Publik\'alt empirikus korl\'atok (\'elesen elv\'alasztva a lok\'alis el\H{o}rejelz\'esekt\H{o}l).}
+\begin{tabular}{@{}llll@{}}
+\toprule
+K\'is\'erlet / Rendszer & Hivatkoz\'as & Publik\'alt megfigyelhet\H{o} & Publik\'alt / implik\'alt tiszta BD korl\'at \\
+\midrule
+Cassini Shapiro-k\'esleltet\'es & Bertotti+2003 (Nature 425, 374) & $\gamma_{\rm PPN}-1 = (+2{,}1\pm 2{,}3)\times 10^{-5}$ & $\omega_{\rm BD} > 40\,000$ ($2\sigma$; $\alpha_0^2 < 1{,}25\times 10^{-5}$) \\
+PSR J0337+1715 (SEP) & Voisin+2020 (A\&A 638, A24) & $\Delta = (+0{,}5\pm 1{,}8)\times 10^{-6}$ (95\% CL) & $\omega_{\rm BD} > 140\,000$ (95\% CL; $\alpha_0^2 < 3{,}57\times 10^{-6}$) \\
+PSR J1738+0333 & Freire+2012 (MNRAS 423, 3328) & $\dot{P}_b^{\rm exc} = +1{,}8\pm 3{,}6\,\mathrm{fs/s}$ & $\alpha_0^2 < 2{,}0\times 10^{-5}$ ($1\sigma$) \\
+PSR J1012+5307 & Ding+2020 (ApJ 896, 85) & $+10{,}6\pm 6{,}1\,\mathrm{fs/s}$ ($\sigma_{\rm obs}=4{,}0$, asztro $4{,}61$) & K\"oz\"os 5-pulz\'aros likelihoodban \\
+PSR J0348+0432 & Antoniadis+2013 / Saffer+2025 & \texttt{L-Ant13}: $-13{,}7\pm 45{,}7$ $|$ \texttt{L-Fresh}: $+42{,}3\pm 10{,}5$ & Szigor\'uan sz\'etv\'alasztott \'agak \\
+PSR J2222$-$0137 & Guo+2021 (A\&A 654, A16) & $\dot{P}_b^{\rm exc} = -30\pm 70\,\mathrm{fs/s}$ ($P_b=2{,}45$ nap) & Referencia-korl\'at (hossz\'u $P_b$) \\
+PSR J0737$-$3039A/B & Kramer+2021 (PRX 11, 041050) & $\dot{P}_b^{\rm obs}/\dot{P}_b^{\rm GR} = 0{,}999963\pm 0{,}000063$ & K\"oz\"os 5-pulz\'aros likelihoodban \\
+LLR \'es MESSENGER & Hofmann+2018; Genova+2018 & $\eta_{\rm N}=(-0{,}2\pm 1{,}1)\times 10^{-4}$; $\beta-1=(-1{,}6\pm 1{,}8)\times 10^{-5}$ & K\"onnyed\'en fenn\'all $\alpha_0^2 \lesssim 10^{-5}$-re \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\newpage
+\section*{1.\ szakasz — Explicit 2D metszet $(\alpha_0^2, c_{14})$, val\'odi k\"oz\"os likelihood \'es Els\H{o} D\"ont\'esi Kapu}
+
+\textbf{Explicit metszet \'es addit\'iv csatorn\'ak.} A $(\alpha_0^2, c_{14})$ 2D metszetet r\"ogz\'itett $c_{13}=0$, $(s_1^2, \alpha_2)$ \'es aszimptotikusan lapos h\'att\'er mellett vizsg\'aljuk mind a 16 Cserenkov-biztos BVP r\'acsponton (\texttt{step1\_general\_alpha2\_bvp.json}) \'es 4 nukle\'aris EOS-on. Minden $\eta_2\equiv\alpha_2/c_{14}\neq 0$ \'agon a Shao+2013 korl\'at ($|\alpha_2|<1{,}6\times 10^{-9}$) $c_{14}\le (3{,}2\text{--}6{,}4)\times 10^{-9}$-re z\'ar; az $\alpha_2=0$ \'agon az 5 pulz\'ar korl\'atozza $c_{14}$-et ($5{,}56\text{--}7{,}70\times 10^{-7}$ \texttt{L-Fresh-Obs}, $1{,}66\text{--}3{,}05\times 10^{-6}$ \texttt{L-Ant13}). Mivel a skal\'ar ($\varphi$) \'es az \'eter ($u^\mu$) sug\'arz\'asi csatorn\'ai ortogon\'alisak, az energiafluxusaik pozit\'ivan \"osszead\'odnak ($\dot{P}_b^{\rm dip,tot} = \dot{P}_b^{\rm BD,dip} + \dot{P}_b^{\rm EA,exc} \le 0$, finomhangolt kiolt\'as kiz\'art), m\'ig $1-\gamma_{\rm PPN}^{\rm tot} = 2\alpha_0^2/(1+\alpha_0^2)$-hez a $c_{13}=0$ EA egzakt null\'aval j\'arul hozz\'a.
+
+\textbf{Statisztikai c\'imk\'ez\'es \'es prior-audit.} A k\"oz\"os $\chi^2_{\rm joint}(\alpha_0^2, c_{14})$ a publik\'alt hibakeretekre kalibr\'alt Gauss-szurrog\'atum (\texttt{published\_bound\_surrogate}), a fizikai egyoldali $\alpha_0^2\ge 0, c_{14}\ge 0$ tartom\'anyon ki\'ert\'ekelve. \texttt{SLy4}-en, $c_{14}=0$ mellett az egzakt 1D profil- \'es Bayesi posterior-korl\'atok:
+\begin{itemize}\itemsep1pt
+\item \textbf{\texttt{L-Ant13}:} Bayesi 95\% CL (lapos $\alpha_0^2\ge 0$) $\alpha_0^2 \le 3{,}44\times 10^{-6}$ ($\omega_{\rm BD} > 145\,526$, 3{,}9\%-ra egyezve Voisin+2020 $140\,000$-es korl\'at\'aval); profil 95\% CL $2{,}92\times 10^{-6}$ ($\omega_{\rm BD} > 171\,186$); lapos-$\alpha_0$ Bayesi 95\% CL $2{,}52\times 10^{-6}$.
+\item \textbf{\texttt{L-Fresh-Obs}:} A Saffer+2025 J0348 $+4{,}0\sigma$-s pozit\'iv t\"obblete $2{,}23\times 10^{-6}$-ra szor\'itja a lapos-$\alpha_0^2$ Bayesi 95\% CL tet\H{o}t ($\omega_{\rm BD}>224\,416$), $1{,}66\times 10^{-6}$-ra a profil 95\% CL-t ($\omega_{\rm BD}>302\,068$), \'es $1{,}53\times 10^{-6}$-ra a lapos-$\alpha_0$ Bayesi 95\% CL-t (\textbf{31\%-os prior-\'erz\'ekenys\'eg} a GR-hat\'ar k\"ozel\'eben!). Mind a 4 EOS-on a \texttt{L-Fresh-Obs} lapos-$\alpha_0^2$ 95\% CL tartom\'anya $(2{,}23\text{--}3{,}27)\times 10^{-6}$.
+\end{itemize}
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.98\linewidth]{../figures/fig1_bd_ea_joint_2d_slice.pdf}
+\caption{(a) \textbf{Val\'odi 2D k\"oz\"os izo-$\Delta\chi^2_{\rm joint}$ kont\'urok} (90\% CL $=4{,}605$, folytonos; 95\% CL $=5{,}991$, szaggatott) az $(\alpha_0^2, c_{14})$ metszeten (\texttt{SLy4}, $c_{13}=0, s_1^2=1, \alpha_2=0$) \texttt{L-Fresh-Obs} (z\"old) \'es \texttt{L-Ant13} (k\'ek) \'agakra. Az \'atl\'os antikorrel\'aci\'o a BD \'es EA dip\'olusfluxusok konstrukt\'iv \"osszead\'od\'as\'at t\"ukr\"ozi. Csillag: a k\"oz\"osen megengedett $P_{\rm bench}^{\rm a1}$ pont. (b) 4-EOS \'es prior-\'erz\'ekenys\'eg a GR-hat\'ar k\"ozel\'eben.}
+\end{figure}
+
+\textbf{Els\H{o} D\"ont\'esi Kapu: IGEN.} A konkr\'et referenciaponton:
+\begin{equation}
+P_{\rm bench}^{\rm a1}:\quad \alpha_0^2 = 1{,}20\times 10^{-6}\;(\omega_{\rm BD} = 416\,665,\;1-\gamma_{\rm PPN} = 2{,}40\times 10^{-6}),\quad c_{14} = 1{,}50\times 10^{-7},\quad c_{13}=0,\;s_1^2=1,\;\alpha_2=0,
+\end{equation}
+a val\'odi k\"oz\"os likelihood $\Delta\chi^2_{\rm joint} = 3{,}783$ (\texttt{SLy4}), $3{,}537$ (\texttt{APR}), $2{,}708$ (\texttt{BSk24}), $2{,}392$ (\texttt{DD2}) a \texttt{L-Fresh-Obs} \'agon, \'es $1{,}558, 1{,}591, 1{,}295, 1{,}196$ a \texttt{L-Ant13} \'agon — minden EOS-on \'es mindk\'et J0348 \'agon m\'elyen a 2D 90\% CL ($4{,}605$) hat\'aron bel\"ul.
+
+\newpage
+\section*{2.\ szakasz — Megfigyel\'es-specifikus el\H{o}rejelz\'esek \'es ortogon\'alis (a1) vs.\ (a4) megk\"ul\"onb\"oztet\'es}
+
+\textbf{Param\'eterez\'es a GR-hat\'arn\'al.} $\alpha_0=0$-n\'al $\left.\partial\gamma_{\rm PPN}/\partial\alpha_0\right|_0 = 0$ (szingul\'aris Jacobi-m\'atrix), m\'ig a line\'arisan bel\'ep\H{o} fizikai $u \equiv \alpha_0^2 \ge 0$ param\'eterben $\left.\partial\gamma_{\rm PPN}/\partial u\right|_0 = -2$ nemszingul\'aris. Minden el\H{o}rejelz\'est ez\'ert szigor\'uan $\alpha_0^2 \ge 0$-ban (ill.\ $1-\gamma_{\rm PPN}\ge 0$-ban) adunk meg, \'elesen elv\'alasztva a 0.\ szakasz publik\'alt korl\'atait\'ol.
+
+\begin{table}[h!]
+\centering\scriptsize
+\caption{2.\ szakasz megfigyel\'es-specifikus el\H{o}rejelz\'esek $P_{\rm bench}^{\rm a1}$-en ($\alpha_0^2=1{,}20\times 10^{-6}, c_{14}=1{,}50\times 10^{-7}$, \texttt{SLy4}) \'es a 95\% CL \texttt{L-Fresh-Obs} / \texttt{L-Ant13} tet\H{o}k\"on. Form\'alis MORE: $\sigma_\gamma = 7{,}6\times 10^{-7}$ (Imperi+2018; Iess+2021); konzervat\'iv MORE: $2{,}0\times 10^{-6}$.}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+K\'is\'erlet / Csatorna & Jel $P_{\rm bench}^{\rm a1}$-en & Hibakeret ($1\sigma$) & SNR $P_{\rm bench}^{\rm a1}$-en & SNR 95\% CL tet\H{o}n (\texttt{Fresh} / \texttt{Ant13}) \\
+\midrule
+BepiColombo MORE (form\'alis) & $1-\gamma_{\rm PPN}=2{,}40\times 10^{-6}$ & $7{,}6\times 10^{-7}$ & \textbf{$3{,}16\sigma$} & $5{,}86\sigma$ / $9{,}04\sigma$ \\
+BepiColombo MORE (konzerv.) & $1-\gamma_{\rm PPN}=2{,}40\times 10^{-6}$ & $2{,}0\times 10^{-6}$ & \textbf{$1{,}20\sigma$} & $2{,}23\sigma$ / $3{,}44\sigma$ \\
+SKA J0337+1715 (realisztikus) & $\Delta_{\rm tot}=-4{,}75\times 10^{-7}$ (BD: $-4{,}16$) & $2{,}5\times 10^{-7}$ (v\"or\"os zaj) & $1{,}90\sigma$ (BD: $1{,}66\sigma$) & $3{,}09\sigma$ / $4{,}76\sigma$ (BD) \\
+SKA J0337+1715 (optimista) & $\Delta_{\rm tot}=-4{,}75\times 10^{-7}$ (BD: $-4{,}16$) & $1{,}0\times 10^{-7}$ & $4{,}75\sigma$ (BD: $4{,}16\sigma$) & $7{,}72\sigma$ / $11{,}9\sigma$ (BD) \\
+SKA J1738+0333 (10 \'ev, $0{,}2\,\mu\mathrm{s}$) & $\dot{P}_b^{\rm tot}=-0{,}30\,\mathrm{fs/s}$ (BD: $-0{,}15$) & $2{,}28\,\mathrm{fs/s}$ (id\H{o}z.\ $2{,}05$, asztro $1{,}00$) & $0{,}13\sigma$ (BD: $0{,}07\sigma$) & $0{,}13\sigma$ / $0{,}19\sigma$ (BD) \\
+ET-D BH--NS ($3{,}6+1{,}4\,M_\odot$, 200 Mpc) & $\delta\hat{\varphi}_{-2}^{\rm BD}=-1{,}53\times 10^{-8}$ & $1{,}40\times 10^{-7}$ (7-param Fisher) & $0{,}11\sigma$ & $0{,}20\sigma$ / $0{,}31\sigma$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Asztrofizikai hibapadl\'o az SKA J1738+0333 eset\'eben.} M\'eg 10 \'eves SKA-id\H{o}z\'it\'essel ($\sigma_{\rm TOA}=0{,}2\,\mu\mathrm{s}$, k\'etheti kadencia) is $\sigma_{\dot{P}_b,\rm timing} = 2{,}05\,\mathrm{fs/s}$, a nem cs\"okkenthet\H{o} asztrofizikai hibapadl\'o pedig $\sigma_{\rm astro} = \sqrt{0{,}33^2_{\rm Shk,2\%}+0{,}50^2_{\rm Gal}+0{,}80^2_{\rm WD\,t\"omeg}} = 1{,}00\,\mathrm{fs/s}$, \'igy a J1738+0333 csak $0{,}13\sigma$-t \'er el $P_{\rm bench}^{\rm a1}$-en. Az (a1) jel\"olt d\"ont\H{o} pr\'ob\'ai teh\'at a \textbf{BepiColombo MORE} \'es az \textbf{SKA J0337+1715}.
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.98\linewidth]{../figures/fig2_more_ska_forecasts_and_a1_vs_a4.pdf}
+\caption{(a) Megfigyel\'es-specifikus SNR-el\H{o}rejelz\'esek $P_{\rm bench}^{\rm a1}$-en (k\'ek) \'es a \texttt{L-Fresh-Obs} 95\% CL Bayesi tet\H{o}n (z\"old). (b) \textbf{Ortogon\'alis k\'is\'erleti megk\"ul\"onb\"oztet\'es:} az (a1) BD+EA ($\alpha_{\rm BH}=0, \alpha_{\rm NS}\neq 0$) a BepiColombo MORE ($3{,}16\sigma$) \'es az SKA J0337+1715 csatorn\'an vil\'ag\'it, m\'ig az ET-D BH--NS GW-ben csendes ($0{,}11\sigma$); az (a4) sGB+EA ($d_{\rm BH}\neq 0, d_{\rm NS}=0$) egzakt null\'at ad a MORE-ban \'es J0337-ben, viszont $6{,}76\sigma$-t ad az ET-D BH--NS-ben; az \'altal\'anos $c_{13}=0$ EA pedig egzakt $1-\gamma_{\rm PPN}\equiv 0$-t j\'osol.}
+\end{figure}
+
+\textbf{R\"ogz\'itett metszet vs.\ profilozott modell-osszehasonl\'it\'as.} Az \'altal\'anos $c_{13}=0$ EA egzakt $1-\gamma_{\rm PPN}\equiv 0$-t ad, \'igy ezen a r\"ogz\'itett metszeten b\'armilyen $1-\gamma_{\rm PPN}>0$ MORE-detekt\'al\'as egyszerre z\'arja ki a tiszta $c_{13}=0$ EA-t \'es az (a4) jel\"oltet. Kifejezetten hangs\'ulyozzuk, hogy ez a r\"ogz\'itett-metszeti sz\'etv\'alaszt\'as nem azonos a zavar\'o param\'eterek \'es priorok f\"ol\"ott marginaliz\'alt Bayesi modell-osszehasonl\'it\'assal (Bayes-faktor).
+
+\newpage
+\section*{3.\ szakasz — 12 fail-hard negat\'iv kontroll, nyitott felt\'etelek \'es \H{o}szinte fenntart\'asok}
+
+\begin{table}[h!]
+\centering\scriptsize
+\caption{3.\ szakasz automatiz\'alt fail-hard negat\'iv kontrollok (\texttt{bd\_ea\_audit.py} + \texttt{verify\_package.py}): 12/12 PASS.}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Azonos\'it\'o & Befecskendezett hiba / ellen\H{o}rz\"ott v\'ed\H{o}korl\'at & Elkapott t\'ipusos kiv\'etel \\
+\midrule
+NC-01 & Hib\'as $\omega_{\rm BD}\to\alpha_0^2$ \'atsz\'am\'it\'as (hi\'anyz\'o 2-es szorz\'o $2\omega_{\rm BD}+3$-ban) & \texttt{NormalizationConversionError} \\
+NC-02 & $s_{\rm NS}^{\rm BD}\approx 0{,}173$ \'es $s_{\rm NS}^{\rm EA}\sim 10^{-6}$ \"osszemos\'asa & \texttt{SensitivityConflationError} \\
+NC-03 & Hi\'anyz\'o 2-es szorz\'o $1-\gamma_{\rm PPN} = 2\alpha_0^2/(1+\alpha_0^2)$-ben & \texttt{NormalizationConversionError} \\
+NC-04 & Hib\'as J1012+5307 $\sigma_{\rm obs}=0{,}6$ a Ding+2020 $4{,}0\,\mathrm{fs/s}$ helyett & \texttt{DatasetIntegrityError} \\
+NC-05 & \texttt{L-Ant13} \'es \texttt{L-Fresh-Obs} J0348 adathalmazok kever\'ese & \texttt{DatasetIntegrityError} \\
+NC-06 & \"Ossze\"olt\"ott egyedi korl\'atpont elutas\'it\'asa a k\"oz\"os $\chi^2_{\rm joint}$ \'altal & \texttt{StatisticalDisciplineError} \\
+NC-07 & Szingul\'aris Gauss-Fisher $\alpha_0$-ban a GR-hat\'arn\'al ($\partial\gamma/\partial\alpha_0=0$) & \texttt{StatisticalDisciplineError} \\
+NC-08 & Egyoldali fizikai hat\'ar ($\alpha_0^2\ge 0$) elhagy\'asa ($\alpha_0^2=-10^{-6}$) & \texttt{StatisticalDisciplineError} \\
+NC-09 & Hamis \'all\'it\'as, hogy az \'altal\'anos $c_{13}=0$ EA ut\'anozza $1-\gamma_{\rm PPN}\neq 0$-t & \texttt{PhysicsConsistencyError} \\
+NC-10 & Shklovskii / Galaktikus / WD-t\"omeg padl\'o kihagy\'asa SKA J1738-b\'ol & \texttt{PhysicsConsistencyError} \\
+NC-11 & \textbf{1.\ szab\'aly regresszi\'os teszt:} elutas\'itott pont nem kaphat \texttt{YES}-t & \texttt{DecisionGateError} \\
+NC-12 & \textbf{3.\ szab\'aly regresszi\'os teszt:} s\'er\"ult $c_2$ megt\"ori a sebess\'eg oda-vissz\'at & \texttt{PhysicsConsistencyError} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Explicit nyitott felt\'etelek jegyz\'eke (\texttt{OPEN\_CONDITIONS}).}
+\begin{enumerate}\itemsep2pt
+\item \textbf{OC-1 (Izol\'alt MSP er\H{o}s ter\H{u} $\hat{\alpha}_2$):} Az $\eta_2 = \alpha_2/c_{14}\neq 0$ \'agakon Shao+2013 az er\H{o}s ter\H{u} effekt\'iv $|\hat{\alpha}_2|<1{,}6\times 10^{-9}$-t korl\'atozza. Itt a vezet\H{o} rend\H{u} $\hat{\alpha}_2 = \alpha_2 + \mathcal{O}(s_{\rm NS}^{\rm EA} c_{14})$ megfeleltet\'est haszn\'aljuk; az \'altal\'anos $\alpha_2\neq 0$ forg\'o-NS BVP nyitott marad (a f\H{o} $\alpha_2=0$ metszeten $\hat{\alpha}_{2,\rm wf}=0$ azonosan).
+\item \textbf{OC-2 (Csatolt nemline\'aris BD+EA er\H{o}s ter\H{u} kereszttag):} Kombin\'alt megfigyelhet\H{o}ink az egzakt tiszta BD TOV $s_{\rm NS}^{\rm BD}(M)$ \'es tiszta EA BVP $s_{\rm NS}^{\rm EA}(M)$ \'erz\'ekenys\'egeket \"osszegzik. A ki nem sz\'amolt nemline\'aris kereszttag rendje $\mathcal{O}(\alpha_0^2 c_{14})\approx 1{,}8\times 10^{-13}$ $P_{\rm bench}^{\rm a1}$-en — hat nagys\'agrenddel a jelenlegi \'es SKA pontoss\'ag alatt —, de csatolt BD+EA mozg\'o-csillag BVP-t nem integr\'altunk.
+\item \textbf{OC-3 (BepiColombo MORE napkorona-szisztematika):} A form\'alis $\sigma_\gamma = 7{,}6\times 10^{-7}$ pontoss\'ag X/Ka-s\'avos t\"obbfrekvenci\'as plazmakorrekci\'ot ig\'enyel fels\H{o} nap-egy\"utt\'all\'asokn\'al. A konzervat\'iv $\sigma_\gamma = 2{,}0\times 10^{-6}$ burkol\'o alatt $P_{\rm bench}^{\rm a1}$ $3{,}16\sigma$-r\'ol $1{,}20\sigma$-ra cs\"okken (a \texttt{L-Fresh-Obs} 95\% CL tet\H{o} $2{,}23\sigma$).
+\end{enumerate}
+
+\textbf{Tov\'abbi \H{o}szinte fenntart\'asok.}
+\begin{itemize}\itemsep2pt
+\item \textbf{\'Uj kovari\'ans szektor:} Az (a1) jel\"olt konform anyagcsatol\'ast ($\tilde{g}_{\mu\nu}=e^{2\alpha_0\varphi_{\rm DEF}}g_{\mu\nu}$) vezet be az eredeti \texttt{S\_micro} / \texttt{S\_TAL-EA} hat\'asokon t\'ul.
+\item \textbf{J0348+0432 \'ag-\'erz\'ekenys\'eg:} A \texttt{L-Fresh-Obs} (Saffer+2025) $+4{,}0\sigma$-s pozit\'iv $\dot{P}_b^{\rm exc}$ t\"obblete $35\text{--}43\%$-kal szor\'itja meg a 95\% CL $\alpha_0^2$ tet\H{o}t a \texttt{L-Ant13}-hoz (Antoniadis+2013) k\'epest; a k\'et \'agot szigor\'uan k\"ul\"on tartjuk.
+\item \textbf{Prior-\'erz\'ekenys\'eg a GR-hat\'arn\'al:} Az $\alpha_0^2\ge 0$ tartom\'anyon az $\alpha_0^2$-ben lapos priorr\'ol az $\alpha_0$-ban lapos priorra v\'altva a 95\% CL korl\'at $31\%$-kal eltol\'odik ($2{,}23\times 10^{-6}\to 1{,}53\times 10^{-6}$, \texttt{SLy4}, \texttt{L-Fresh-Obs}).
+\item \textbf{Szurrog\'atum-likelihood vs.\ nyers TOA-illeszt\'es:} A k\"oz\"os $\chi^2_{\rm joint}$ a publik\'alt hibakeretekre kalibr\'alt Gauss-szurrog\'atum, nem nyers Cassini Doppler- vagy pulz\'ar-TOA adatb\'azis \'ujrailleszt\'ese.
+\end{itemize}
+
+\textbf{Tiszta-k\"ornyezeti ellen\H{o}rz\'es.} A \texttt{TAL\_bd\_ea\_bepicolombo\_pulsar\_audit\_2026-12-20\_EN\_HU.zip} minden f\'ajlj\'at \texttt{SHA256SUMS.txt} fedi, nulla helyi \'utvonalat, nulla tiltott sz\'ot \'es nulla metaadat \texttt{.txt}-t tartalmaz, \'es hib\'atlanul lefut tiszta \texttt{/tmp} kicsomagol\'asb\'ol (\texttt{bd\_ea\_audit.py} + \texttt{verify\_package.py}).
+
+\vfill
+\noindent\fcolorbox{accent}{boxbg}{%
+\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{%
+\centering\footnotesize\textbf{\textcopyright{} 2026 Szabolcsi D\'avid (ORCID: 0009-0005-6300-074X) $\cdot$ Licenc: CC BY-NC 4.0 International — Kereskedelmi hasznos\'it\'as kiz\'ar\'olag a szerz\H{o} enged\'ely\'evel.}
+}}
+\end{document}
