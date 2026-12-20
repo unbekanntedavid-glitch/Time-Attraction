@@ -1,0 +1,196 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.9cm,bottom=2.3cm,top=2.0cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+
+\hypersetup{colorlinks=true,linkcolor=blue!60!black,urlcolor=blue!60!black}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+
+\newcommand{\licEN}{\textcopyright\ 2026 David Szabolcsi (ORCID: 0009-0005-6300-074X) $\cdot$ License: CC BY-NC 4.0 International --- Commercial use only with the author's permission.}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize TAL Covariant Action 4-Gate Audit (2026-12-20)}
+\fancyhead[R]{\footnotesize Page \thepage}
+\fancyfoot[C]{\scriptsize\textbf{\licEN}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+\begin{document}
+\thispagestyle{fancy}
+
+\begin{center}
+{\Large\bfseries Systematic 4-Gate Audit of Covariant Microscopic TAL Actions\\
+Beyond Generic $c_{13} = 0$ Einstein--Aether Theory}\\[6pt]
+{\normalsize David Szabolcsi \quad (ORCID: \texttt{0009-0005-6300-074X}) \quad $\cdot$ \quad Date: 2026-12-20}\\[8pt]
+\fbox{\parbox{0.96\textwidth}{\centering\small\textbf{\licEN}}}
+\end{center}
+
+\section{Executive Scope and Sequential 4-Gate Filter}
+
+Prior audits established that the earlier disformal microscopic Time Attraction Law action $S_{\rm micro}$ (Zenodo 25198968) is crushed below $0.012\sigma$ for BepiColombo/MORE by the Shao et al.\ (2013) rotating-MSP bound $|\hat{\alpha}_2| < 1.6\times 10^{-9}$, while the luminal-tensor Einstein--Aether realization $S_{\rm TAL\text{-}EA}$ ($c_{13}=0$) shares its five-pulsar predictions with generic $c_{13}=0$ EA. Here we systematically test 13 concrete covariant action candidates across \textbf{Family (a)} (non-EA coupling channels) and \textbf{Family (b)} (single-origin algebraic relations among $(c_{14}, c_1, c_2)$ on $c_{13}=0$) using a strict sequential \textbf{4-gate filter}, dropping every candidate cleanly at the first gate it fails:
+
+\begin{enumerate}
+\item \textbf{Gate 1 --- Consistent dynamics:} Explicit physical propagating degrees of freedom (DoFs), primary/secondary constraints, positive eigenvalues of the kinetic matrix (noting explicitly that checking a single kinetic term sign alone is \emph{not} a sufficient ghost-freedom proof), and gradient stability ($c_s^2, c_v^2 > 0$).
+\item \textbf{Gate 2 --- Observational (matter-coupled Jordan metric $\tilde{g}_{\mu\nu}$) $c_T / c_\gamma$:} Tensor speed $c_T$ relative to photons propagating on $\tilde{g}_{\mu\nu}$, tested against GW170817 ($|c_T/c_\gamma - 1| \lesssim 10^{-15}$). Exact $c_T/c_\gamma = 1$ is a model choice consistent with that bound, not forced to vanish identically by GW170817 alone.
+\item \textbf{Gate 3 --- True positive distinguishability from generic $c_{13} = 0$ EA (before heavy numerics):} State the concrete observational signature generic $c_{13}=0$ EA cannot reproduce. Any coupling relation restricting $(c_{14}, c_1, c_2)$ is a strict subset of generic $c_{13}=0$ EA: violating it falsifies the restricted model, while satisfying it \emph{never} separates it from generic EA. Such candidates drop at Gate 3.
+\item \textbf{Gate 4 --- Joint bounds and measurability at ONE concrete parameter point:} Evaluated only for candidates passing Gates 1--3, using each candidate's own joint prediction (never carrying over pure-EA pulsar bounds when a new field/coupling is present), with corrected Ding et al.\ (2020) PSR J1012+5307 errors ($\sigma_{\rm obs}=4.0$, $\sigma_{\rm astro}=4.6054\,\mathrm{fs\,s^{-1}}$) and anti-circularity separated PSR J0348+0432 branches (\texttt{L-Ant13} and \texttt{L-Fresh-Obs}). \textbf{Gate survival} and \textbf{measurability (SNR)} are reported separately.
+\end{enumerate}
+
+All 11 SymPy symbolic derivations and 8 fail-hard negative controls pass (\texttt{code/search\_distinct\_tal\_actions.py}), including exact ghost detection for single-vector $A^\mu = e^\varphi u^\mu$ unification (NC-1), Maxwell $c_2 \to 0$ degeneracy (NC-2), GR limit (NC-3), reproduction of verified pure-EA 95\% CL bounds to $< 4\times 10^{-8}$ relative difference (NC-4), and SLy4 TOV radius agreement to $0.39\%$ (NC-8).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\textwidth]{../figures/fig1_4gate_survival_matrix.pdf}
+\caption{Sequential 4-gate survival matrix across all 13 tested covariant candidates in Family (a) and Family (b). Candidates stop cleanly at the first gate failed.}
+\end{figure}
+
+\section{Per-Candidate 4-Gate Ledger (Action, Validity, Deciding Equation)}
+
+\scriptsize
+\begin{longtable}{@{}p{0.85cm}p{4.3cm}p{1.2cm}p{2.3cm}p{6.5cm}@{}}
+\toprule
+\textbf{ID} & \textbf{Covariant Action \& Validity (New vs.\ Old TAL?)} & \textbf{Gate Result} & \textbf{Measurability} & \textbf{Exact Deciding Equation} \\
+\midrule
+\endhead
+\textbf{a1} &
+$\int\sqrt{-g}\frac{R+\mathcal{L}_{\rm EA}(c_{13}=0)-2(\partial\varphi)^2}{16\pi G_*}+S_m[e^{2\alpha_0\varphi}g,\psi]$. Valid: $0\le c_{14}<2, c_{1,2}>0$. \textbf{New:} conformal $A^2(\varphi)$. &
+\textcolor{green!50!black}{\textbf{PASS 1--4}} &
+\textbf{3.95$\sigma$ MORE} (formal; 1.50$\sigma$ cons.) &
+$K_{\rm spin0}=\mathrm{diag}(K_{\rm ae},\frac{1}{4\pi G_*})>0$; $(c_T/c_\gamma)^2=1$; $1-\gamma_{\rm PPN}=\frac{2\alpha_0^2}{1+\alpha_0^2}\neq 0$, $\hat{\alpha}_2^{\rm sc}=0$. \\
+\addlinespace
+\textbf{a2m} &
+Same as (a1) with $A(\varphi)=e^{\frac{1}{2}\beta_0\varphi^2}$, $m_\varphi=0, \alpha_0=0$. \textbf{New:} quadratic $\beta_0\varphi^2$. &
+\textcolor{red!70!black}{\textbf{DROP G4}} &
+Excluded / zero signal &
+5-pulsar timing excludes $\beta_0 < -4.35$; for $\beta_0 \ge -4.35$ at $\alpha_0=0$, $\varphi\equiv 0$ identically. \\
+\addlinespace
+\textbf{a2M} &
+Same as (a2m) with $-2 m_\varphi^2 \varphi^2/(16\pi G_*)$, $m_\varphi\neq 0$. \textbf{New:} $\beta_0\varphi^2$ + mass $m_\varphi$. &
+\textcolor{orange!80!black}{\textbf{PASS 1--4*}} &
+Conditional (BVP req.) &
+$e^{-r_{\rm orb}/\lambda_\varphi}<10^{-180}$ at $m_\varphi=10^{-13}\,\mathrm{eV}$ ($\lambda_\varphi=1973\,\mathrm{km}$); $f_{\rm act}=48.4\,\mathrm{Hz}$ in LVK/ET band. \\
+\addlinespace
+\textbf{a3} &
+Gradient-disformal $\tilde{g}_{\mu\nu}=g_{\mu\nu}+D\partial_\mu\varphi\partial_\nu\varphi$ ($C=1$). Valid: $1+D(\partial\varphi)^2>0$. \textbf{New:} $D$. &
+\textcolor{red!70!black}{\textbf{DROP G2/3}} &
+Unmeasurable &
+$(c_T/c_\gamma)^2=[(1-c_{13})(1-D\dot{\varphi}_0^2)]^{-1}\Rightarrow |D\dot{\varphi}_0^2|\le 2\times 10^{-15}$; source $\nabla_\mu(D T^{\mu\nu}\partial_\nu\varphi)=0$ at $\partial\varphi=0$. \\
+\addlinespace
+\textbf{a4} &
+$\int\sqrt{-g}[\frac{R+\mathcal{L}_{\rm EA}(c_{13}=0)}{16\pi G_*}-\frac{1}{2}(\partial\varphi)^2+\alpha_{\rm GB}\varphi\mathcal{G}]+S_m[g,\psi]$. Valid: $\sqrt{\alpha_{\rm GB}}/r_H\le 0.5$. \textbf{New:} $\alpha_{\rm GB}\varphi\mathcal{G}$. &
+\textcolor{green!50!black}{\textbf{PASS 1--4}} &
+\textbf{0.85$\sigma$ LVK O3; $\sim 3250\sigma$ ET/CE} &
+Horndeski $G_5$ (2nd-order EOM); $c_T/c_\gamma=1+\mathcal{O}(10^{-46})$; $d_{\rm NS}=0$ (Yagi+2016), $d_{\rm BH}=2\alpha_{\rm GB}/M_{\rm BH}^2\neq 0$. \\
+\addlinespace
+\textbf{a5a} &
+K-essence $P(X)$, $X=-(\partial T)^2$, $\tilde{g}=g+B(X)u_\mu u_\nu$. Valid: $P_X>0, P_X+2P_{XX}>0$. \textbf{New:} $P(X), B(X)$. &
+\textcolor{red!70!black}{\textbf{DROP G2}} &
+Excluded (GW170817) &
+$(c_T/c_\gamma)^2=(1-B(X_0))^{-1}\Rightarrow |B(X_0)|\le 2\times 10^{-15}$; mimetic ($P_X=0$) also fails G1 ($c_s^2=0$). \\
+\addlinespace
+\textbf{a5b} &
+K-essence $P(X)$ with conformal $\tilde{g}=A^2(X)g_{\mu\nu}$. Valid: $P_X>0, P_X+2P_{XX}>0$. \textbf{New:} $P(X), A(X)$. &
+\textcolor{red!70!black}{\textbf{CRUSH G4}} &
+$<0.03\sigma$ MORE &
+$X_{\rm boost}=1+2U+2(1+\gamma)Uw^2\Rightarrow \hat{\alpha}_2\propto A'(1)$; Shao+2013 bounds $|1-\gamma|\lesssim 1.7\times 10^{-8}$. \\
+\addlinespace
+\textbf{a6} &
+(i) $C(\varphi)g+B(\varphi)u_\mu u_\nu$; (ii) $\xi R\varphi^2$; (iii) $\varphi u^\mu u^\nu G_{\mu\nu}$. \textbf{New:} hybrid/curvature couplings. &
+\textcolor{red!70!black}{\textbf{DROP G2/3}} &
+Excluded / redundant &
+(i,iii) shift $c_T/c_\gamma\neq 1$; $C(\varphi)$ has $\hat{\alpha}_2=0$ (cannot cancel $B'$); (ii) maps via Weyl rescaling onto (a2). \\
+\midrule
+\textbf{b1} &
+Pure Maxwell aether ($F_{\mu\nu}F^{\mu\nu}, c_2=c_4=0, c_{13}=0$). \textbf{New:} No (EA subset). &
+\textcolor{red!70!black}{\textbf{DROP G1}} &
+Pathological &
+$s_0^2=\frac{c_2(2-c_{14})}{c_{14}(3c_2+2)}\equiv 0$ (gradient instability) and $|\alpha_2|\to\infty$ as $c_2\to 0$. \\
+\addlinespace
+\textbf{b2} &
+Exact $\alpha_2\equiv 0$ slice: $c_2=c_{14}/(1-2c_{14})$ on $c_{13}=0$. \textbf{New:} No (EA subset; no Weyl symmetry). &
+\textcolor{red!70!black}{\textbf{DROP G3}} &
+Indistinguishable* &
+Strict subset of generic $c_{13}=0$ EA; violating $\alpha_2=0$ falsifies (b2), satisfying it never separates from EA. \\
+\addlinespace
+\textbf{b3} &
+Fixed proportionality $c_2=\kappa c_{14}$ on $c_{13}=0$. \textbf{New:} No (1-param EA subset). &
+\textcolor{red!70!black}{\textbf{DROP G3}} &
+Indistinguishable* &
+Strict subset of generic $c_{13}=0$ EA ($\alpha_2/\alpha_1\to\frac{\kappa-1}{8\kappa}$); narrower falsifiability only. \\
+\addlinespace
+\textbf{b4} &
+Bumblebee / $c_T=1$ Generalized Proca ($-F^2/4-V(A^2)+G_3(X)\nabla\cdot A$). \textbf{New:} vector $A_\mu$. &
+\textcolor{red!70!black}{\textbf{DROP G1/3}} &
+Pathological / zero &
+Bumblebee fails G1 ($A_0$ non-dynamical, $c_2=0$ limit); $c_T=1$ GP unsourced at $A=0$ or WEP-excluded. \\
+\addlinespace
+\textbf{b5} &
+Khronometric ($c_1=c_3=0$) with fixed $\lambda/\alpha$. \textbf{New:} No ($s_1^2\to\infty$ EA boundary). &
+\textcolor{red!70!black}{\textbf{DROP G3}} &
+Indistinguishable* &
+Boundary limit $s_1^2\to\infty$ of generic $c_{13}=0$ EA (mimicked to $\le 0.025\sigma$ at $s_1^2=10$). \\
+\bottomrule
+\end{longtable}
+\normalsize
+\noindent\textit{*Note on Family (b):} Dropping at Gate 3 means zero \emph{positive distinguishability} from generic $c_{13}=0$ EA; restricted subsets remain narrower and hence easier to \emph{falsify}.
+
+\section{Gate 4 Concrete Joint Parameter Points (Survival vs.\ Measurability)}
+
+For every candidate surviving Gates 1--4, Table~\ref{tab:points} reports ONE concrete joint parameter point evaluated across every relevant observable at that exact same point (SLy4 TOV sensitivities for (a1): $s_{\rm BD}=0.1691, 0.1731, 0.2517, 0.3224$ for J0337, J1738, J1012, J0348).
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{Concrete joint parameter points for all 3 candidates passing Gates 1--4, separating gate survival from measurability (SNR).}
+\label{tab:points}
+\begin{tabular}{@{}p{2.3cm}p{4.3cm}p{4.5cm}p{4.3cm}@{}}
+\toprule
+\textbf{Quantity} & \textbf{(a1) Conformal Linear BD + EA} & \textbf{(a4) Shift-Sym Linear sGB + EA} & \textbf{(a2M) Massive Quadratic DEF} \\
+\midrule
+Joint point & $\alpha_0^2=1.5\times 10^{-6}$ ($\omega_{\rm BD}=333\,332$), $c_{14}=0, c_{13}=0$ & $\sqrt{\alpha_{\rm GB}}=1.0\,\mathrm{km}$, $c_{14}=0, c_{13}=0$ & $\alpha_0=0, \beta_0=-6.0, m_\varphi=10^{-13}\,\mathrm{eV}$, $c_{14}=0$ \\
+$c_T/c_\gamma - 1$ & $0$ (exact conformal) & $\sim 5.7\times 10^{-47}$ (cosmo) & $0$ (exact conformal) \\
+Cassini $|1-\gamma|$ & $3.000\times 10^{-6} < 2.3\times 10^{-5}$ & $0$ (exact GR) & $0$ (exact GR) \\
+MICROSCOPE $\eta$ & $0$ (universal conformal) & $0$ (minimal coupling) & $0$ (universal conformal) \\
+Shao+2013 $|\hat{\alpha}_2|$ & $0 < 1.6\times 10^{-9}$ & $0 < 1.6\times 10^{-9}$ & $0 < 1.6\times 10^{-9}$ \\
+J0337 SEP $\Delta$ & $-5.07\times 10^{-7}$ ($-1.10\sigma$ vs obs) & $0$ ($d_{\rm NS}=0$) & $0$ ($e^{-r/\lambda}<10^{-180}$) \\
+J1738 / J1012 $\dot{P}_b$ & $-0.184$ / $-0.225\,\mathrm{fs\,s^{-1}}$ & $0$ / $0$ ($d_{\rm NS}=0$) & $0$ / $0$ ($r_{\rm orb}/\lambda > 870$) \\
+J0348 $\dot{P}_b$ & $-2.171\,\mathrm{fs\,s^{-1}}$ ($\Delta\chi^2=1.58$ Ant13; $3.32$ Fresh) & $0$ ($d_{\rm NS}=0$) & $0$ ($r_{\rm orb}/\lambda = 421$) \\
+J0737 $\dot{P}_b$ & $-0.015\,\mathrm{fs\,s^{-1}}$ & $0$ ($d_{\rm NS}=0$) & $0$ ($r_{\rm orb}/\lambda = 445$) \\
+LVK / GW bound & Satisfied ($c_T=1$) & $1.0 < 1.18\,\mathrm{km}$ (90\% CL) & Conditional on nonlinear BVP \\
+\midrule
+\textbf{Gate survival} & \textbf{PASSES all bounds (95\% CL)} & \textbf{PASSES all bounds (90\% CL)} & \textbf{CONDITIONAL PASS (BVP req.)} \\
+\textbf{Non-EA signal \& SNR} & $1-\gamma=3.00\times 10^{-6}$: \textbf{3.95$\sigma$ MORE formal} (1.50$\sigma$ cons.); max 95\% CL: 4.49$\sigma$ Fresh / 7.81$\sigma$ Ant13 & $d_{\rm BH}(5M_\odot)=0.0367$, $\Delta\Psi_{-1\rm PN}(20\mathrm{Hz})=11.2\,\mathrm{rad}$: \textbf{0.85$\sigma$ LVK O3}, \textbf{$\sim 3250\sigma$ ET/CE}, \textbf{38.9$\times$ GR} 1d BH--PSR & $f_{\rm act}=48.4\,\mathrm{Hz}$ inside LVK/ET band; exact BNS tidal/inspiral SNR requires nonlinear massive-DEF BVP \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\textwidth]{../figures/fig2_gate4_joint_signal_snr.pdf}
+\caption{Gate 4 joint-point observables and measurability: (left) surviving $|1-\gamma_{\rm PPN}|$ ceilings vs.\ Cassini and BepiColombo/MORE; (right) non-EA SNR across Solar System and GW channels for the concrete surviving points.}
+\end{figure}
+
+\section{Honest Scope and Next-Step Recommendation}
+
+No restriction inside Family (b) can positively distinguish a TAL realization from generic $c_{13}=0$ EA. Any genuine, jointly surviving, measurable non-EA prediction requires adopting a new covariant coupling beyond prior $S_{\rm micro}$ / $S_{\rm TAL\text{-}EA}$. Three concrete paths survive Gates 1--4:
+\begin{enumerate}
+\item \textbf{Near-term Solar System test (2026--2030):} Candidate \textbf{(a1)} (conformal linear BD + $c_{13}=0$ EA) is the cleanest immediate target, surviving both \texttt{L-Ant13} and \texttt{L-Fresh-Obs} while remaining reachable at $3.95\text{--}7.81\sigma$ (formal) by BepiColombo/MORE.
+\item \textbf{Strong-field GW / BH-pulsar test:} Candidate \textbf{(a4)} (shift-symmetric linear sGB + $c_{13}=0$ EA) cleanly decouples from Solar System and NS-pulsar bounds ($d_{\rm NS}=0$) while offering decisive SNR ($\gg 100\sigma$) in ET/CE BH--NS inspirals and SKA BH--pulsar binaries.
+\item \textbf{Dedicated nonlinear BVP follow-up:} Candidate \textbf{(a2M)} (massive quadratic DEF) requires a dedicated nonlinear strong-field massive-DEF BVP to establish exact tidal deformability ($\tilde{\Lambda}$) bounds from GW170817 before claiming an exact SNR.
+\end{enumerate}
+
+\vspace{8pt}
+\noindent\fbox{\parbox{0.96\textwidth}{\centering\footnotesize\textbf{\licEN}}}
+
+\end{document}
