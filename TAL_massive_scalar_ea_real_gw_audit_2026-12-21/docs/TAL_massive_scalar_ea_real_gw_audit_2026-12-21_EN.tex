@@ -1,0 +1,165 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.45cm,top=1.35cm,bottom=1.65cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{accent}{RGB}{25,85,135}
+\definecolor{boxbg}{RGB}{242,247,252}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{gray} TAL Massive-Scalar + $c_{13}=0$ EA Real-LVK/GWOSC Audit}
+\fancyhead[R]{\footnotesize\color{gray} 2026-12-21}
+\fancyfoot[C]{\scriptsize\textbf{\textcopyright{} 2026 David Szabolcsi (ORCID: 0009-0005-6300-074X) $\cdot$ License: CC BY-NC 4.0 International — Commercial use only with the author's permission.} \hfill Page \thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\footrulewidth}{0.3pt}
+
+\setlength{\parskip}{1.8pt}
+\setlength{\parindent}{0pt}
+
+\begin{document}
+\thispagestyle{fancy}
+
+\begin{center}
+{\Large\bfseries\color{accent} Massive-Scalar + $c_{13}=0$ Einstein--Aether Gravity in Time Attraction Law (TAL)}\\[3pt]
+{\normalsize\bfseries Nonlinear 4-EOS Relativistic TOV Closure and Real-Data Bayesian Audit on Public LVK/GWOSC Strains (\texttt{GW170817}, \texttt{GW190425}, \texttt{GW230529\_181500})}\\[5pt]
+{\small\textbf{David Szabolcsi} (ORCID: \texttt{0009-0005-6300-074X}) $\cdot$ Date: 2026-12-21}
+\end{center}
+
+\vspace{-2pt}
+\noindent\fcolorbox{accent}{boxbg}{%
+\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{%
+\centering\footnotesize\textbf{\textcopyright{} 2026 David Szabolcsi (ORCID: 0009-0005-6300-074X) $\cdot$ License: CC BY-NC 4.0 International — Commercial use only with the author's permission.}
+}}
+\vspace{4pt}
+
+\textbf{Executive Summary.} We present a standalone, clean-room verified nonlinear theoretical and real-detector gravitational-wave audit of two massive-scalar extensions coupled to the $c_{13}=0$ Einstein--Aether (EA) sector of the Time Attraction Law (TAL) framework: \textbf{Candidate \texttt{F2A}} (massive quadratic Damour--Esposito-Far\`ese [DEF] spontaneous scalarization + EA) and \textbf{Candidate \texttt{F1}} (massive linear Brans--Dicke [BD] + EA), anchored in the Detweiler black-hole superradiance-free Compton window $\lambda_\phi \in [4.04\times 10^3,\,8.56\times 10^6]\,\mathrm{km}$ (benchmark $\lambda_\phi = 5000\,\mathrm{km}$, Compton cutoff $f_c = c/(\pi\lambda_\phi) = 19.09\,\mathrm{Hz}$). Solving the exact nonlinear Einstein-frame relativistic TOV + massive-scalar boundary-value problem across four nuclear equations of state (\texttt{SLy4}, \texttt{BSk24}, \texttt{DD2}, \texttt{APR}) with two independent solvers (\texttt{DOP853+log\_r} vs.\ \texttt{Radau+lin\_r}, agreement $< 6.25\times 10^{-6}$, energetic stability $\Delta E_b > 0$) reveals saturation scalar charges $|\alpha_{\rm NS}(1.80\,M_\odot)| \approx 0.16\text{--}0.22$ at $\beta_0 = -4.55$. Testing these exact nonlinear predictions directly against 10 SHA-256-verified public LIGO--Virgo--KAGRA (LVK/GWOSC) strain and posterior datasets for \texttt{GW170817}, \texttt{GW190425}, and \texttt{GW230529\_181500} yields a sharp empirical refinement: under the low-spin (LS) prior, \textbf{all 4/4 EOSs exclude the earlier \texttt{F2A} $\beta_0 = -4.55$ point} ($\ln B_{\rm joint} \in [-4.24, -2.41]$, uniform-EOS $\ln B_u = -3.052 < -2.303$), while \textbf{two clean real-data-cleared windows survive all 4 gates}: \texttt{F2A} at $\beta_0 \in [-4.45, -4.40]$ (4/4 EOS pass LS \& HS at $\beta_0 = -4.40$, 3/4 LS \& 4/4 HS at $\beta_0 = -4.45$) and \texttt{F1} at $\alpha_0^2 \le 10^{-3}$ ($\ln B_{\rm joint} = -0.516$ at $5\times 10^{-4}$, $-1.451$ at $10^{-3}$; $\alpha_0^2 \ge 2\times 10^{-3}$ excluded at $-4.129$). Both surviving windows predict clean Gate-3 profiled spectral-cutoff distinguishability SNRs of $15\text{--}222$ in ET-D / CE2 40 km (and $16{,}815\text{--}33{,}629$ for \texttt{F1} IMBH-NS in LISA).
+
+\section*{1. Theoretical Action, Nonlinear 4-EOS TOV Closure, and Exact EA Round-Trip}
+
+In the Einstein frame, the massive-scalar + $c_{13}=0$ EA action combines the canonical scalar $\phi$ with mass $m_\phi = \hbar c/\lambda_\phi$, conformal coupling $A(\phi) = \exp(\alpha_0\phi + \frac{1}{2}\beta_0\phi^2)$ (\texttt{F2A}: $\alpha_0=0, \beta_0<0$; \texttt{F1}: $\alpha_0\neq 0, \beta_0=0$), and the $c_{13}=0$ EA unit-timelike vector $u^\mu$ ($c_T=1$ identically, exact Jacobson--Mattingly / Foster speed-to-coupling round-trip residual $2.22\times 10^{-16}$ across all 16 Cherenkov-safe BVP grid points). At $\lambda_\phi = 5000\,\mathrm{km}$ ($f_c = 19.09\,\mathrm{Hz}$, $m_\phi = 3.947\times 10^{-14}\,\mathrm{eV}$), the Detweiler spin-0 superradiance growth rate stays strictly sub-threshold ($\max e\text{-folds} = 4.90 < 180$), Solar-System Cassini bounds are exponentially Yukawa-screened ($\exp(-r_{\rm AU}/\lambda_\phi) \approx 0$), and all 7 benchmark binary pulsars (including heavy systems \texttt{J0348+0432}, \texttt{J0740+6620}, \texttt{J1614-2230}) are simultaneously Yukawa- and kinematically screened ($f_{\rm orb} \ll f_c$).
+
+Solving the exact nonlinear massive-scalar TOV BVP across \texttt{SLy4}, \texttt{BSk24}, \texttt{DD2}, and \texttt{APR} (bundled official LALSuite/CompOSE tables) gives $M_{\max} \ge 2.048\,M_\odot$ on every EOS and strictly positive binding-energy gain $\Delta E_b > 0$ at fixed baryon mass whenever scalarization activates (e.g., at $\beta_0=-4.55$, $1.80\,M_\odot$: $\Delta E_b = +0.000336$, $+0.000276$, $+0.000081$, $+0.000351\,M_\odot$ for \texttt{SLy4, BSk24, DD2, APR}, respectively). Two independent integrators (\texttt{DOP853} in $\log r$ vs.\ stiff \texttt{Radau} in linear $r$) agree to $< 6.25\times 10^{-6}$ on $|\alpha_{\rm NS}|$.
+
+\section*{2. Per-Event Real-Strain Breakdown (\texttt{GW170817}, \texttt{GW190425}, \texttt{GW230529\_181500})}
+
+We analyze real public 4096 Hz GWOSC HDF5 detector strains using 1024 s off-source Welch PSDs (with the L1 glitch in \texttt{GW170817} cleanly gated) and a 3.5PN TaylorF2 phase model augmented by the exact massive-scalar dipolar radiation phase $\Delta\Psi_{\rm dip}(f; \Delta\alpha^2, f_c)\,\Theta(f - f_c)$. All three events lock cleanly onto the published LVK GR parameters, and none shows evidence for massive-scalar dipole emission ($\max\Delta\ln\mathcal{L} = 0.000$ at $f_c = 19.09\,\mathrm{Hz}$):
+
+\begin{center}
+\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}l l r r r r r r r r@{}}
+\toprule
+Event & Detector(s) & GR SNR & $\mathcal{M}_{c,\rm det}$ & $\eta$ & $\chi_{\rm eff}$ & $|\Delta\alpha|_{90\%}$ ($0$) & $|\Delta\alpha|_{90\%}$ ($19.09$) & $|\Delta\alpha|_{95\%}$ ($19.09$) & $\ln B^{\rm massive}_{\rm GR}$ \\
+\midrule
+\texttt{GW170817} & H1+L1 (gated) & \textbf{32.32} & 1.19789 & 0.2500 & $+0.0222$ & 0.0095 & \textbf{0.0084} & 0.0094 & $-7.988$ \\
+\texttt{GW190425} & L1 & \textbf{12.61} & 1.48707 & 0.2500 & $+0.0210$ & 0.0157 & \textbf{0.0151} & 0.0168 & $-6.464$ \\
+\texttt{GW230529} & L1 & \textbf{11.52} & 2.02582 & 0.1982 & $-0.0951$ & 0.0158 & \textbf{0.0208} & 0.0226 & $-5.793$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Massless LVK TGR Cross-Check.} From the official LVK \texttt{GW170817} TGR posterior (\texttt{phenompnrt\_dchiminus2.dat}, 28,150 samples), the physical one-sided 90\% CL bound is $|\Delta\alpha|_{90\%}^{\rm LVK} = 0.0153$, matching our independent real-strain $f_c = 0$ bound ($0.0095$) within a factor of $0.62$ (expected because our profile likelihood fixes non-chirp extrinsic angles and tidal parameters at the GR maximum).
+
+\begin{figure}[ht!]
+\centering
+\includegraphics[width=0.88\textwidth]{../figures/fig1_real_lvk_bounds_and_eos_bayes.pdf}
+\caption{\textbf{(a)} Real GWOSC 90\% CL upper bounds $|\Delta\alpha|_{90\%}(f_c)$ for \texttt{GW170817}, \texttt{GW190425}, and \texttt{GW230529\_181500} versus the Detweiler BH superradiance exclusion band ($f_c > 23.62\,\mathrm{Hz}$) and LVK \texttt{GW170817} TGR massless anchor. \textbf{(b)} Per-EOS \texttt{F2A} joint real-data Bayes factor $\ln B^{\rm F2A}_{\rm GR}(\beta_0)$ at $\lambda_\phi = 5000\,\mathrm{km}$ under low-spin (solid) and high-spin (dashed) priors; $\beta_0 = -4.55$ is excluded 4/4 LS, leaving the surviving band $\beta_0 \in [-4.45, -4.40]$.}
+\end{figure}
+
+\section*{3. Prior Specification, Importance Reweighting, and Per-EOS Breakdown}
+
+\textbf{Prior \& Importance-Reweighting Procedure.} We draw $N = 2000$ posterior samples per event and spin prior from the official LVK releases: \texttt{GW170817} (\texttt{LIGO-P1800061-v11}, \texttt{IMRPhenomPv2\_NRTidal}, LS $|\chi|\le 0.05$ and HS $|\chi|\le 0.89$, $z=0.0099$), \texttt{GW190425} (\texttt{LIGO-P2000026-v2}, \texttt{PhenomPNRT-LS} and \texttt{PhenomPNRT-HS}), and \texttt{GW230529\_181500} (\texttt{10.5281/zenodo.10845779}, \texttt{Combined\_PHM\_lowSecondarySpin} and \texttt{Combined\_PHM\_highSpin}). Each source-frame mass pair $(m_{1,\rm src}^{(i)}, m_{2,\rm src}^{(i)})$ is mapped through the exact nonlinear TOV curve $\alpha_{\rm NS}(m; \text{EOS}, \beta_0, \lambda_\phi)$ (setting $\alpha=0$ for $m > M_{\max}(\text{EOS})$ and $\alpha_1=0$ for the \texttt{GW230529} BH primary), forming the conservative same-sign dipole charge $|\Delta\alpha|_i = ||\alpha_1| - |\alpha_2||$. The marginalized Bayes factor per event is $B_e = \frac{1}{N}\sum_{i=1}^N w_i$ with $w_i = \exp(\Delta\ln\mathcal{L}_e(\Delta\alpha_i^2; f_c))$, accompanied by the Kish effective sample size $N_{\rm eff} = (\sum w_i)^2 / \sum w_i^2$. Survival requires $\ln B_{\rm joint} = \sum_e \ln B_e \ge -2.3026$ (not excluded at 90\% Bayes odds).
+
+\textbf{Spin-Prior Sensitivity.} Under the HS prior, \texttt{GW190425}'s primary mass extends up to $2.02\,[1.68, 2.60]\,M_\odot$, partially above the upper scalarization cutoff of softer EOSs (\texttt{SLy4}, \texttt{APR}), softening the exclusion by $\sim 1.0\text{--}2.5$ in $\ln B$. Under the astrophysical LS prior, $m_1 \in [1.65, 1.92]\,M_\odot$ squarely overlaps the $\beta_0 \le -4.55$ scalarization peak.
+
+\textbf{Per-EOS Breakdown for \texttt{F2A} ($\lambda_\phi = 5000\,\mathrm{km}$, $f_c = 19.09\,\mathrm{Hz}$):}
+
+\begin{center}
+\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}r l r r r r r r r r c r c@{}}
+\toprule
+$\beta_0$ & EOS & $|\alpha_{1.40}|$ & $|\alpha_{1.80}|$ & $|\alpha_{2.00}|$ & $\ln B_{17}$ & $\ln B_{19}$ & $\ln B_{23}$ & $\ln B_{\rm joint}^{\rm LS}$ & $N_{\rm eff,19}$ & LS & $\ln B_{\rm joint}^{\rm HS}$ & HS \\
+\midrule
+$-4.55$ & \texttt{SLy4}  & 0.0000 & 0.2148 & 0.0000 & $-0.98$ & $-1.66$ & $-0.42$ & \textbf{$-3.06$} & 440  & NO  & $-2.21$ & YES \\
+$-4.55$ & \texttt{BSk24} & 0.0000 & 0.2066 & 0.2119 & $-0.09$ & $-3.95$ & $-0.21$ & \textbf{$-4.24$} & 46   & NO  & $-1.75$ & YES \\
+$-4.55$ & \texttt{DD2}   & 0.0000 & 0.1517 & 0.2244 & $-0.02$ & $-2.17$ & $-0.21$ & \textbf{$-2.41$} & 249  & NO  & $-1.82$ & YES \\
+$-4.55$ & \texttt{APR}   & 0.0000 & 0.2151 & 0.0000 & $-1.15$ & $-1.62$ & $-0.50$ & \textbf{$-3.27$} & 463  & NO  & $-2.57$ & NO  \\
+\midrule
+$-4.50$ & \texttt{SLy4}  & 0.0000 & 0.1790 & 0.0000 & $-0.46$ & $-1.78$ & $-0.27$ & $-2.52$ & 385  & NO  & $-1.68$ & YES \\
+$-4.50$ & \texttt{BSk24} & 0.0000 & 0.1714 & 0.1746 & $-0.08$ & $-3.26$ & $-0.20$ & $-3.55$ & 92   & NO  & $-1.71$ & YES \\
+$-4.50$ & \texttt{DD2}   & 0.0000 & 0.0938 & 0.1931 & $-0.00$ & $-0.63$ & $-0.18$ & $-0.81$ & 1080 & YES & $-1.23$ & YES \\
+$-4.50$ & \texttt{APR}   & 0.0000 & 0.1794 & 0.0000 & $-1.13$ & $-1.54$ & $-0.44$ & $-3.11$ & 490  & NO  & $-2.27$ & YES \\
+\midrule
+\textbf{$-4.45$} & \texttt{SLy4}  & 0.0000 & 0.1297 & 0.0000 & $-0.45$ & $-1.50$ & $-0.22$ & \textbf{$-2.17$} & 482  & \textbf{YES} & $-1.43$ & \textbf{YES} \\
+\textbf{$-4.45$} & \texttt{BSk24} & 0.0000 & 0.1261 & 0.1223 & $-0.01$ & $-1.51$ & $-0.17$ & \textbf{$-1.69$} & 462  & \textbf{YES} & $-1.26$ & \textbf{YES} \\
+\textbf{$-4.45$} & \texttt{DD2}   & 0.0000 & 0.0337 & 0.1557 & $-0.00$ & $-0.53$ & $-0.17$ & \textbf{$-0.70$} & 1204 & \textbf{YES} & $-1.09$ & \textbf{YES} \\
+\textbf{$-4.45$} & \texttt{APR}   & 0.0000 & 0.1327 & 0.0000 & $-0.50$ & $-1.62$ & $-0.27$ & $-2.38$          & 443  & NO           & $-1.66$ & \textbf{YES} \\
+\midrule
+\textbf{$-4.40$} & \texttt{SLy4}  & 0.0000 & 0.0660 & 0.0000 & $-0.19$ & $-1.62$ & $-0.13$ & \textbf{$-1.94$} & 416  & \textbf{YES} & $-1.10$ & \textbf{YES} \\
+\textbf{$-4.40$} & \texttt{BSk24} & 0.0000 & 0.0565 & 0.0546 & $-0.00$ & $-0.52$ & $-0.12$ & \textbf{$-0.64$} & 1202 & \textbf{YES} & $-0.73$ & \textbf{YES} \\
+\textbf{$-4.40$} & \texttt{DD2}   & 0.0000 & 0.0000 & 0.1057 & $-0.00$ & $-0.18$ & $-0.12$ & \textbf{$-0.30$} & 1678 & \textbf{YES} & $-0.74$ & \textbf{YES} \\
+\textbf{$-4.40$} & \texttt{APR}   & 0.0000 & 0.0521 & 0.0000 & $-0.18$ & $-1.32$ & $-0.12$ & \textbf{$-1.61$} & 573  & \textbf{YES} & $-1.01$ & \textbf{YES} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Uniform-EOS averages: $\beta_0 = -4.55$: $\ln B_u = -3.052$ (LS) / $-2.037$ (HS); $\beta_0 = -4.45$: $-1.506$ (LS, 3/4 EOS) / $-1.336$ (HS, 4/4 EOS); $\beta_0 = -4.40$: $-0.910$ (LS, 4/4 EOS) / $-0.882$ (HS, 4/4 EOS). At $\beta_0 \ge -4.35$, scalarization vanishes across all 4 EOSs ($\ln B = 0$).
+
+\textbf{Candidate \texttt{F1} (Massive Linear BD + EA, $\lambda_\phi = 5000\,\mathrm{km}$):} $\alpha_0^2 = 10^{-4}$ ($\ln B_{\rm joint}^{\rm LS} = -0.041$, HS $-0.141$), $\alpha_0^2 = 5\times 10^{-4}$ (LS $-0.516$, HS $-1.090$), and $\alpha_0^2 = 10^{-3}$ (LS $-1.451$, HS $-2.230$) pass all 3 LVK events, Cassini, all 7 pulsars, and BH superradiance, whereas $\alpha_0^2 = 2\times 10^{-3}$ is firmly excluded (LS $-4.129$, HS $-5.078$).
+
+\section*{4. Off-Source Real-Noise Controls, Injection Recovery, and Next-Generation Forecasts}
+
+\textbf{Off-Source Real-Noise Negative Controls (PASS):}
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item \textbf{O3a L1 off-source} (\texttt{GW190425} $-500\,\mathrm{s}$, GPS \texttt{1240215003.01}): GR SNR $= 4.17$, $\max\Delta\ln\mathcal{L} = 0.114$, $\ln B^{\rm massive}_{\rm GR} = -0.725$ (no false detection).
+\item \textbf{O4a L1 off-source} (\texttt{GW230529} $-500\,\mathrm{s}$, GPS \texttt{1369418818.745}): GR SNR $= 3.83$, $\max\Delta\ln\mathcal{L} = 2.597$, $\ln B^{\rm massive}_{\rm GR} = +0.754$ (no false detection).
+\end{itemize}
+
+\textbf{Real-Noise Software Injection \& Recovery (PASS):} Injecting a massive-scalar signal ($|\Delta\alpha|_{\rm inj} = 0.150$, $f_{c,\rm inj} = 19.09\,\mathrm{Hz}$, optimal SNR $= 20.0$) into real O3a L1 off-source noise causes the pure-GR template SNR to collapse to $6.49$, while the massive-scalar pipeline \textbf{recovers the exact injected parameters} $|\Delta\alpha| = 0.150$ and $f_c = 19.09\,\mathrm{Hz}$ with $\max\Delta\ln\mathcal{L} = +165.32$ and $\ln B^{\rm massive}_{\rm GR} = +158.14$ (profiled $f_c$ peak $+190.98$ at $19.09\,\mathrm{Hz}$ vs.\ $+76.47$ at $f_c=0$).
+
+\begin{figure}[ht!]
+\centering
+\includegraphics[width=0.88\textwidth]{../figures/fig2_nonlinear_tov_injection_and_forecasts.pdf}
+\caption{\textbf{(a)} Exact nonlinear relativistic 4-EOS scalarization curves $|\alpha_{\rm NS}(M)|$ at $\beta_0 = -4.45$ (solid) and $-4.40$ (dashed), overlaid with \texttt{GW170817} and \texttt{GW190425} LS mass bands and the real-noise control summary. \textbf{(b)} Gate-3 profiled distinguishability SNR (bars) vs.\ marginalized SNR ($\diamond$) across \texttt{aLIGO A+}, \texttt{ET-D}, \texttt{CE2 40 km}, and \texttt{LISA} for the real-data-cleared \texttt{F2A} and \texttt{F1} benchmarks.}
+\end{figure}
+
+\textbf{Forecasts for Real-Data-Cleared Benchmarks} (official bundled ASDs: \texttt{aLIGO A+} \texttt{LIGO-T1800042-v5}, \texttt{ET-D}, \texttt{CE2 40 km} \texttt{LIGO-P1600143}, and analytic \texttt{LISA SciRDv1}; \texttt{F2A}: $6.0+2.0\,M_\odot$ BH-NS at 300 Mpc; \texttt{F1}: $3.6+1.4\,M_\odot$ BH-NS at 200 Mpc and $1000+1.4\,M_\odot$ IMBH-NS at 100 Mpc, $\lambda_\phi=5\times 10^6\,\mathrm{km}$):
+
+\begin{center}
+\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}l c r r r r r r r@{}}
+\toprule
+Benchmark & LVK Pass & \multicolumn{2}{c}{\texttt{aLIGO A+}} & \multicolumn{2}{c}{\texttt{ET-D}} & \multicolumn{2}{c}{\texttt{CE2 40 km}} & \texttt{LISA} \\
+ & (LS / HS) & Marg & Gate-3 & Marg & Gate-3 & Marg & Gate-3 & Gate-3 \\
+\midrule
+\texttt{F2A} $\beta_0 = -4.40$ & 4/4 / 4/4 & 2.58 & 0.53 & 54.88 & \textbf{33.07} & 88.05 & \textbf{73.73} & --- \\
+\texttt{F2A} $\beta_0 = -4.45$ & 3/4 / 4/4 & 7.75 & 1.58 & 164.97 & \textbf{99.39} & 264.67 & \textbf{221.62} & --- \\
+\texttt{F1} $\alpha_0^2 = 5\times 10^{-4}$ & 4/4 / 4/4 & 1.13 & 0.23 & 22.64 & \textbf{15.10} & 39.77 & \textbf{31.64} & \textbf{16,815} \\
+\texttt{F1} $\alpha_0^2 = 10^{-3}$ & 4/4 / 4/4 & 2.27 & 0.47 & 45.27 & \textbf{30.21} & 79.55 & \textbf{63.28} & \textbf{33,629} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\vspace{-4pt}
+\section*{5. Closed vs.\ Open Conditions and Clean-Room Reproducibility}
+
+\textbf{Closed Conditions (6):} (1) Exact 4-EOS nonlinear relativistic massive-scalar TOV BVP verified by two independent solvers ($< 6.25\times 10^{-6}$); (2) energetic stability ($\Delta E_b > 0$) and $M_{\max} \ge 2.048\,M_\odot$; (3) exact $c_{13}=0$ EA speed--coupling round-trip ($2.22\times 10^{-16}$); (4) Detweiler BH superradiance-free Compton window; (5) 7-pulsar Yukawa + kinematic screening; (6) real public LVK/GWOSC Bayesian audit (10 SHA-256-verified files, off-source noise nulls, exact injection recovery).
+
+\textbf{Open Conditions (3 — Verdict: \texttt{CONDITIONAL\_YES}):} (1) Late-inspiral dynamical scalarization in compact binaries; (2) strong-field $\hat{\alpha}_2$ breaking of weak-field $s_0^2=1$ cancellation in the EA sector; (3) full joint coherent Bayesian parameter estimation simultaneously sampling all GR and massive-scalar parameters (beyond importance reweighting over LVK GR mass posteriors).
+
+\textbf{Reproducibility.} Every script uses strictly relative paths, bundles official LALSuite EOS and detector ASD tables plus \texttt{data/data\_manifest.json} (all 10 LVK/GWOSC URLs and SHA-256 hashes for optional raw-strain re-download via \texttt{code/fetch\_real\_gwdata.py}), and passes offline clean-room verification (\texttt{sha256sum -c SHA256SUMS.txt} and \texttt{python3 code/verify\_package.py}).
+
+\vspace{3pt}
+\noindent\fcolorbox{accent}{boxbg}{%
+\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{%
+\centering\footnotesize\textbf{\textcopyright{} 2026 David Szabolcsi (ORCID: 0009-0005-6300-074X) $\cdot$ License: CC BY-NC 4.0 International — Commercial use only with the author's permission.}
+}}
+
+\end{document}
