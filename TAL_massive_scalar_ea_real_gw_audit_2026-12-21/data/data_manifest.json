@@ -1,0 +1,295 @@
+{
+  "generated_utc": "2026-12-21T14:54:43Z",
+  "files": {
+    "GW170817_H1_strain": {
+      "id": "GW170817_H1_strain",
+      "event": "GW170817",
+      "kind": "strain_hdf5",
+      "detector": "H1",
+      "gps_merger": 1187008882.43,
+      "filename": "H-H1_GWOSC_O2_4KHZ_R1-1187008512-4096.hdf5",
+      "url": "https://osdf-director.osg-htc.org/gwdata/O2/strain.4k/hdf.v1/H1/1186988032/H-H1_GWOSC_O2_4KHZ_R1-1187008512-4096.hdf5",
+      "bytes": 129345626,
+      "sha256": "56cbb619502124202e423a7c3e097e0988693b2a5b35cdd3919a6ed8c32a321e",
+      "strain_meta": {
+        "gps_start": 1187008512.0,
+        "gps_end": 1187012608.0,
+        "dt_s": 0.000244140625,
+        "fs_hz": 4096.0,
+        "n_samples": 16777216,
+        "n_nan": 0,
+        "contains_merger": true
+      }
+    },
+    "GW170817_L1_strain": {
+      "id": "GW170817_L1_strain",
+      "event": "GW170817",
+      "kind": "strain_hdf5",
+      "detector": "L1",
+      "gps_merger": 1187008882.43,
+      "filename": "L-L1_GWOSC_O2_4KHZ_R1-1187008512-4096.hdf5",
+      "url": "https://osdf-director.osg-htc.org/gwdata/O2/strain.4k/hdf.v1/L1/1186988032/L-L1_GWOSC_O2_4KHZ_R1-1187008512-4096.hdf5",
+      "bytes": 129746664,
+      "sha256": "9d550a48d0b24c545c514360ef95981641172ae0268c07a92029b36afcad307f",
+      "strain_meta": {
+        "gps_start": 1187008512.0,
+        "gps_end": 1187012608.0,
+        "dt_s": 0.000244140625,
+        "fs_hz": 4096.0,
+        "n_samples": 16777216,
+        "n_nan": 0,
+        "contains_merger": true
+      }
+    },
+    "GW170817_PE_low_spin": {
+      "id": "GW170817_PE_low_spin",
+      "event": "GW170817",
+      "kind": "posterior_dat_gz",
+      "filename": "GW170817_low_spin_PhenomPNRT.dat.gz",
+      "url": "https://dcc.ligo.org/public/0150/P1800061/011/low_spin_PhenomPNRT_posterior_samples.dat.gz",
+      "bytes": 433240,
+      "sha256": "c641b776bc4a65fc101d84989b8f12597d2936031219c65d69a5c824d69c464a",
+      "n_samples": 3952,
+      "columns": [
+        "costheta_jn",
+        "luminosity_distance_Mpc",
+        "m1_detector_frame_Msun",
+        "m2_detector_frame_Msun",
+        "lambda1",
+        "lambda2",
+        "spin1",
+        "spin2",
+        "costilt1",
+        "costilt2"
+      ]
+    },
+    "GW170817_PE_high_spin": {
+      "id": "GW170817_PE_high_spin",
+      "event": "GW170817",
+      "kind": "posterior_dat_gz",
+      "filename": "GW170817_high_spin_PhenomPNRT.dat.gz",
+      "url": "https://dcc.ligo.org/public/0150/P1800061/011/high_spin_PhenomPNRT_posterior_samples.dat.gz",
+      "bytes": 994634,
+      "sha256": "619c3469e23a3fb324bc6f2cf12229c15cac907e424c2fc4f134294cdca4bb2c",
+      "n_samples": 9117,
+      "columns": [
+        "costheta_jn",
+        "luminosity_distance_Mpc",
+        "m1_detector_frame_Msun",
+        "m2_detector_frame_Msun",
+        "lambda1",
+        "lambda2",
+        "spin1",
+        "spin2",
+        "costilt1",
+        "costilt2"
+      ]
+    },
+    "GW170817_PSDs": {
+      "id": "GW170817_PSDs",
+      "event": "GW170817",
+      "kind": "psd_dat",
+      "filename": "GW170817_PSDs.dat",
+      "url": "https://dcc.ligo.org/public/0150/P1800061/011/GW170817_PSDs.dat",
+      "bytes": 14515336,
+      "sha256": "eedbaf2fbcaaa6b0cf5b5314f6469a745a8b8388dda302fe1b627a8bf717fbae",
+      "header": "# Freq (Hz)\tLIGO_Hanford_PSD (1/Hz)\tLIGO_Livingston_PSD (1/Hz)\tVirgo_PSD (1/Hz)",
+      "n_freq_bins": 259201
+    },
+    "GW170817_TGR_phenompnrt": {
+      "id": "GW170817_TGR_phenompnrt",
+      "event": "GW170817",
+      "kind": "tgr_tar_gz",
+      "filename": "GW170817_TGR_phenompnrt.tar.gz",
+      "url": "https://dcc.ligo.org/public/0150/P1800059/009/phenompnrt_posteriors.tar.gz",
+      "bytes": 6720804,
+      "sha256": "8af6a17ff96cb7da7ce20c63681c845eabdf91b7ad0ae278247c1569181a7292",
+      "members": [
+        "phenompnrt_dchi0.dat",
+        "phenompnrt_dchi1.dat",
+        "phenompnrt_dchi2.dat",
+        "phenompnrt_dchi3.dat",
+        "phenompnrt_dchi4.dat",
+        "phenompnrt_dchi5l.dat",
+        "phenompnrt_dchi6.dat",
+        "phenompnrt_dchi6l.dat",
+        "phenompnrt_dchi7.dat",
+        "phenompnrt_dchiminus2.dat"
+      ]
+    },
+    "GW190425_L1_strain": {
+      "id": "GW190425_L1_strain",
+      "event": "GW190425",
+      "kind": "strain_hdf5",
+      "detector": "L1",
+      "gps_merger": 1240215503.01,
+      "filename": "L-L1_GWOSC_O3a_4KHZ_R1-1240211456-4096.hdf5",
+      "url": "https://osdf-director.osg-htc.org/gwdata/O3a/strain.4k/hdf.v1/L1/1239416832/L-L1_GWOSC_O3a_4KHZ_R1-1240211456-4096.hdf5",
+      "bytes": 129994766,
+      "sha256": "7cacfd11ba1c3d7dee59340bfcb79fd86d3d6350a0b09cec3ba55aba544421eb",
+      "strain_meta": {
+        "gps_start": 1240211456.0,
+        "gps_end": 1240215552.0,
+        "dt_s": 0.000244140625,
+        "fs_hz": 4096.0,
+        "n_samples": 16777216,
+        "n_nan": 0,
+        "contains_merger": true
+      }
+    },
+    "GW190425_PE_P2000026": {
+      "id": "GW190425_PE_P2000026",
+      "event": "GW190425",
+      "kind": "posterior_h5",
+      "filename": "GW190425_P2000026_posterior_samples.h5",
+      "url": "https://dcc.ligo.org/public/0165/P2000026/002/posterior_samples.h5",
+      "bytes": 693185569,
+      "sha256": "19340d2b552e740875eebb2e796980f472fad87fdeab842a3678faddc9941b0d",
+      "h5_top_keys": [
+        "PhenomDNRT-HS",
+        "PhenomDNRT-LS",
+        "PhenomPNRT-HS",
+        "PhenomPNRT-LS",
+        "TaylorF2-HS",
+        "TaylorF2-LS",
+        "version"
+      ],
+      "posterior_groups": {
+        "PhenomDNRT-HS": {
+          "n_samples": 58713,
+          "has_psds": true
+        },
+        "PhenomDNRT-LS": {
+          "n_samples": 53945,
+          "has_psds": true
+        },
+        "PhenomPNRT-HS": {
+          "n_samples": 226598,
+          "has_psds": true
+        },
+        "PhenomPNRT-LS": {
+          "n_samples": 46709,
+          "has_psds": true
+        },
+        "TaylorF2-HS": {
+          "n_samples": 28025,
+          "has_psds": true
+        },
+        "TaylorF2-LS": {
+          "n_samples": 23364,
+          "has_psds": true
+        }
+      }
+    },
+    "GW230529_L1_strain": {
+      "id": "GW230529_L1_strain",
+      "event": "GW230529_181500",
+      "kind": "strain_hdf5",
+      "detector": "L1",
+      "gps_merger": 1369419318.74,
+      "filename": "L-L1_GWOSC_O4a_4KHZ_R1-1369415680-4096.hdf5",
+      "url": "https://osdf-director.osg-htc.org/gwdata/O4a/O4a_4KHZ_R1/STRAIN_HDF/L1/1368391680/L-L1_GWOSC_O4a_4KHZ_R1-1369415680-4096.hdf5",
+      "bytes": 128686889,
+      "sha256": "80a2b0943a1b463cad516b1e721d377c842c84b3ba436784ca6b3b2be0525d73",
+      "strain_meta": {
+        "gps_start": 1369415680.0,
+        "gps_end": 1369419776.0,
+        "dt_s": 0.000244140625,
+        "fs_hz": 4096.0,
+        "n_samples": 16777216,
+        "n_nan": 0,
+        "contains_merger": true
+      }
+    },
+    "GW230529_PE_Zenodo10845779": {
+      "id": "GW230529_PE_Zenodo10845779",
+      "event": "GW230529_181500",
+      "kind": "posterior_h5",
+      "filename": "GW230529_posterior_samples.h5",
+      "url": "https://osdf-director.osg-htc.org/gwdata/zenodo/ligo-virgo-kagra/2024/10845779/posterior_samples.h5",
+      "bytes": 202723587,
+      "sha256": "23b270d4e96a4491fc525a55127d7ab43500f3ae8a454aaa50bbe96f4e20016c",
+      "h5_top_keys": [
+        "Combined_PHM_highSpin",
+        "Combined_PHM_lowSecondarySpin",
+        "IMRPhenomNSBH",
+        "IMRPhenomPv2_NRTidalv2_lowSecondarySpin",
+        "IMRPhenomPv2_NRTidalv2_lowSpin",
+        "IMRPhenomXAS_NSBHSpin",
+        "IMRPhenomXAS_highSpin",
+        "IMRPhenomXHM",
+        "IMRPhenomXP",
+        "IMRPhenomXPHM_highSpin",
+        "IMRPhenomXPHM_lowSecondarySpin",
+        "IMRPhenomXPHM_lowSpin",
+        "SEOBNRv4_ROM_NRTidalv2_NSBH",
+        "SEOBNRv5PHM_highSpin",
+        "SEOBNRv5PHM_lowSecondarySpin",
+        "history",
+        "version"
+      ],
+      "posterior_groups": {
+        "Combined_PHM_highSpin": {
+          "n_samples": 23988,
+          "has_psds": true
+        },
+        "Combined_PHM_lowSecondarySpin": {
+          "n_samples": 22684,
+          "has_psds": true
+        },
+        "IMRPhenomNSBH": {
+          "n_samples": 8348,
+          "has_psds": true
+        },
+        "IMRPhenomPv2_NRTidalv2_lowSecondarySpin": {
+          "n_samples": 10929,
+          "has_psds": true
+        },
+        "IMRPhenomPv2_NRTidalv2_lowSpin": {
+          "n_samples": 9629,
+          "has_psds": true
+        },
+        "IMRPhenomXAS_NSBHSpin": {
+          "n_samples": 8588,
+          "has_psds": true
+        },
+        "IMRPhenomXAS_highSpin": {
+          "n_samples": 8586,
+          "has_psds": true
+        },
+        "IMRPhenomXHM": {
+          "n_samples": 9806,
+          "has_psds": true
+        },
+        "IMRPhenomXP": {
+          "n_samples": 10839,
+          "has_psds": true
+        },
+        "IMRPhenomXPHM_highSpin": {
+          "n_samples": 11994,
+          "has_psds": true
+        },
+        "IMRPhenomXPHM_lowSecondarySpin": {
+          "n_samples": 11342,
+          "has_psds": true
+        },
+        "IMRPhenomXPHM_lowSpin": {
+          "n_samples": 9344,
+          "has_psds": true
+        },
+        "SEOBNRv4_ROM_NRTidalv2_NSBH": {
+          "n_samples": 8092,
+          "has_psds": true
+        },
+        "SEOBNRv5PHM_highSpin": {
+          "n_samples": 12816,
+          "has_psds": true
+        },
+        "SEOBNRv5PHM_lowSecondarySpin": {
+          "n_samples": 11671,
+          "has_psds": true
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,165 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[magyar]{babel}
+\usepackage{lmodern}
+\usepackage[margin=1.50cm,top=1.40cm,bottom=1.70cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{accent}{RGB}{25,85,135}
+\definecolor{boxbg}{RGB}{242,247,252}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{gray} TAL Massz\'iv skal\'ar + $c_{13}=0$ EA val\'os LVK/GWOSC audit}
+\fancyhead[R]{\footnotesize\color{gray} 2026-12-21}
+\fancyfoot[C]{\scriptsize\textbf{\textcopyright{} 2026 Szabolcsi D\'avid (ORCID: 0009-0005-6300-074X) $\cdot$ Licenc: CC BY-NC 4.0 International — Kereskedelmi hasznos\'it\'as kiz\'ar\'olag a szerz\H{o} enged\'ely\'evel.} \hfill \thepage.\ oldal}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\footrulewidth}{0.3pt}
+
+\setlength{\parskip}{1.8pt}
+\setlength{\parindent}{0pt}
+
+\begin{document}
+\thispagestyle{fancy}
+
+\begin{center}
+{\Large\bfseries\color{accent} Massz\'iv skal\'ar + $c_{13}=0$ Einstein--\'eter gravit\'aci\'o az Id\H{o}vonz\'as T\"orv\'enye (TAL) keret\'eben}\\[3pt]
+{\normalsize\bfseries Nemline\'aris 4-EOS relativisztikus TOV-lez\'ar\'as \'es val\'os LVK/GWOSC detektoradaton v\'egzett Bayesi audit (\texttt{GW170817}, \texttt{GW190425}, \texttt{GW230529\_181500})}\\[5pt]
+{\small\textbf{Szabolcsi D\'avid} (ORCID: \texttt{0009-0005-6300-074X}) $\cdot$ D\'atum: 2026-12-21}
+\end{center}
+
+\vspace{-2pt}
+\noindent\fcolorbox{accent}{boxbg}{%
+\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{%
+\centering\footnotesize\textbf{\textcopyright{} 2026 Szabolcsi D\'avid (ORCID: 0009-0005-6300-074X) $\cdot$ Licenc: CC BY-NC 4.0 International — Kereskedelmi hasznos\'it\'as kiz\'ar\'olag a szerz\H{o} enged\'ely\'evel.}
+}}
+\vspace{4pt}
+
+\textbf{Vezet\H{o}i \"osszefoglal\'o.} \"On\'all\'oan futtathat\'o, tiszta k\"ornyezetben ellen\H{o}rz\"ott nemline\'aris elm\'eleti \'es val\'os gravit\'aci\'oshull\'am-detektoradatos auditot mutatunk be az Id\H{o}vonz\'as T\"orv\'enye (TAL) keretrendszer $c_{13}=0$ Einstein--\'eter (EA) szektor\'ahoz csatolt k\'et massz\'iv skal\'ar b\H{o}v\'it\'es\'er\H{o}l: az \textbf{\texttt{F2A} jel\"oltr\H{o}l} (massz\'iv kvadratikus Damour--Esposito-Far\`ese [DEF] spont\'an skalariz\'aci\'o + EA) \'es az \textbf{\texttt{F1} jel\"oltr\H{o}l} (massz\'iv line\'aris Brans--Dicke [BD] + EA), a Detweiler-f\'ele feketelyuk-szuperradiancia-mentes Compton-ablakban ($\lambda_\phi \in [4{,}04\times 10^3,\,8{,}56\times 10^6]\,\mathrm{km}$; referenciapont $\lambda_\phi = 5000\,\mathrm{km}$, $f_c = c/(\pi\lambda_\phi) = 19{,}09\,\mathrm{Hz}$). Az egzakt nemline\'aris Einstein-keret\H{u} TOV + massz\'iv skal\'ar perem\'ert\'ek-feladat megold\'asa n\'egy nukle\'aris \'allapotegyenleten (\texttt{SLy4}, \texttt{BSk24}, \texttt{DD2}, \texttt{APR}) k\'et f\"uggetlen m\'odszerrel (\texttt{DOP853+log\_r} vs.\ \texttt{Radau+lin\_r}, elt\'er\'es $< 6{,}25\times 10^{-6}$, energetikai stabilit\'as $\Delta E_b > 0$) $\beta_0 = -4{,}55$-n\'el $|\alpha_{\rm NS}(1{,}80\,M_\odot)| \approx 0{,}16\text{--}0{,}22$ tel\'it\'esi t\"olt\'est ad. Ezeket k\"ozvetlen\"ul 10 SHA-256-tal igazolt nyilv\'anos LVK/GWOSC detektor-strain \'es poszterior f\'ajlon (\texttt{GW170817}, \texttt{GW190425}, \texttt{GW230529\_181500}) tesztelve \'eles empirikus sz\H{u}r\'est kapunk: alacsony spin\H{u} (LS) prior mellett \textbf{mind a 4/4 EOS kiz\'arja a kor\'abbi \texttt{F2A} $\beta_0 = -4{,}55$ pontot} ($\ln B_{\rm joint} \in [-4{,}24,\,-2{,}41]$, egyenletes EOS-s\'ulyoz\'assal $\ln B_u = -3{,}052 < -2{,}303$), mik\"ozben \textbf{k\'et tiszta, val\'os LIGO-adaton \'atment ablak marad nyitva mind a 4 kapun}: \texttt{F2A} $\beta_0 \in [-4{,}45,\,-4{,}40]$ ($\beta_0 = -4{,}40$-n\'el 4/4 EOS LS \& HS, $-4{,}45$-n\'el 3/4 LS \& 4/4 HS) \'es \texttt{F1} $\alpha_0^2 \le 10^{-3}$ ($\ln B_{\rm joint} = -0{,}516$ $5\times 10^{-4}$-n\'el, $-1{,}451$ $10^{-3}$-n\'el; $\alpha_0^2 \ge 2\times 10^{-3}$ kiz\'arva $-4{,}129$-cel). A t\'ul\'el\H{o} ablakok 3.\ kapus profilozott spektr\'alis-t\"or\'es SNR-je $15\text{--}222$ ET-D / CE2 40 km detektorokban (\texttt{F1} IMBH-NS LISA-ban: $16\,815\text{--}33\,629$).
+
+\section*{1. Elm\'eleti akci\'o, nemline\'aris 4-EOS TOV-lez\'ar\'as \'es egzakt EA oda-vissza ellen\H{o}rz\'es}
+
+Einstein-keretben a massz\'iv skal\'ar + $c_{13}=0$ EA akci\'o a kanonikus $m_\phi = \hbar c/\lambda_\phi$ t\"omeg\H{u} $\phi$ mez\H{o}t az $A(\phi) = \exp(\alpha_0\phi + \frac{1}{2}\beta_0\phi^2)$ konform csatol\'assal (\texttt{F2A}: $\alpha_0=0, \beta_0<0$; \texttt{F1}: $\alpha_0\neq 0, \beta_0=0$) \'es a $c_{13}=0$ egys\'eg-id\H{o}szer\H{u} $u^\mu$ \'etervektorral egyes\'iti ($c_T=1$ azonosan; egzakt Jacobson--Mattingly / Foster sebess\'eg--csatol\'as oda-vissza hiba $2{,}22\times 10^{-16}$ mind a 16 Cserenkov-biztos BVP r\'acsponton). $\lambda_\phi = 5000\,\mathrm{km}$-n\'el ($f_c = 19{,}09\,\mathrm{Hz}$, $m_\phi = 3{,}947\times 10^{-14}\,\mathrm{eV}$) a Detweiler spin-0 szuperradiancia k\"usz\"ob alatt marad ($\max e\text{-folds} = 4{,}90 < 180$), a Cassini Naprendszer-korl\'at exponenci\'alisan Yukawa-\'arny\'ekolt, \'es mind a 7 referenciapulz\'ar (k\"ozt\"uk a neh\'ez \texttt{J0348+0432}, \texttt{J0740+6620}, \texttt{J1614-2230}) egyszerre Yukawa- \'es kinematikailag \'arny\'ekolt ($f_{\rm orb} \ll f_c$).
+
+A hivatalos LALSuite/CompOSE nukle\'aris t\'abl\'azatokon (\texttt{SLy4}, \texttt{BSk24}, \texttt{DD2}, \texttt{APR}) megoldott nemline\'aris TOV BVP minden EOS-on $M_{\max} \ge 2{,}048\,M_\odot$ maxim\'alis t\"omeget \'es r\"ogz\'itett bariont\"omegn\'el szigor\'uan pozit\'iv k\"ot\'esienergia-nyeres\'eget ($\Delta E_b > 0$) ad (pl.\ $\beta_0=-4{,}55$, $1{,}80\,M_\odot$: $\Delta E_b = +0{,}000336$; $+0{,}000276$; $+0{,}000081$; $+0{,}000351\,M_\odot$). A k\'et f\"uggetlen integr\'ator (\texttt{DOP853+log\_r} vs.\ merev \texttt{Radau+lin\_r}) $< 6{,}25\times 10^{-6}$ pontoss\'aggal egyezik $|\alpha_{\rm NS}|$-re.
+
+\section*{2. Esem\'enyenk\'enti val\'os-strain bont\'as (\texttt{GW170817}, \texttt{GW190425}, \texttt{GW230529\_181500})}
+
+A val\'os nyilv\'anos 4096 Hz GWOSC HDF5 straineket 1024 s-os off-source Welch PSD-vel (a \texttt{GW170817} L1 glitch-et kapuzva) \'es a massz\'iv skal\'ar dip\'olus-f\'azissal ($\Delta\Psi_{\rm dip}(f; \Delta\alpha^2, f_c)\,\Theta(f - f_c)$) kieg\'esz\'itett 3.5PN TaylorF2 modellel illesztett\"uk. Mindh\'arom esem\'eny \'elesen r\'az\'ar a publik\'alt GR-param\'eterekre, \'es egyikn\'el sincs massz\'iv skal\'ar elt\'er\'es ($\max\Delta\ln\mathcal{L} = 0{,}000$ $f_c = 19{,}09\,\mathrm{Hz}$-n\'el):
+
+\begin{center}
+\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}l l r r r r r r r r@{}}
+\toprule
+Esem\'eny & Detektor & GR SNR & $\mathcal{M}_{c,\rm det}$ & $\eta$ & $\chi_{\rm eff}$ & $|\Delta\alpha|_{90\%}$ ($0$) & $|\Delta\alpha|_{90\%}$ ($19{,}09$) & $|\Delta\alpha|_{95\%}$ ($19{,}09$) & $\ln B^{\rm massive}_{\rm GR}$ \\
+\midrule
+\texttt{GW170817} & H1+L1 (kapuzva) & \textbf{32,32} & 1,19789 & 0,2500 & $+0{,}0222$ & 0,0095 & \textbf{0,0084} & 0,0094 & $-7{,}988$ \\
+\texttt{GW190425} & L1 & \textbf{12,61} & 1,48707 & 0,2500 & $+0{,}0210$ & 0,0157 & \textbf{0,0151} & 0,0168 & $-6{,}464$ \\
+\texttt{GW230529} & L1 & \textbf{11,52} & 2,02582 & 0,1982 & $-0{,}0951$ & 0,0158 & \textbf{0,0208} & 0,0226 & $-5{,}793$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{T\"omegtelen LVK TGR keresztellen\H{o}rz\'es.} A hivatalos LVK \texttt{GW170817} TGR poszterior (\texttt{phenompnrt\_dchiminus2.dat}, 28\,150 minta) egyoldali fizikai 90\% CL korl\'atja $|\Delta\alpha|_{90\%}^{\rm LVK} = 0{,}0153$, amely 0,62-es faktoron bel\"ul egyezik a saj\'at f\"uggetlen $f_c = 0$ val\'os-strain korl\'atunkkal ($0{,}0095$).
+
+\begin{figure}[ht!]
+\centering
+\includegraphics[width=0.94\textwidth]{../figures/fig1_real_lvk_bounds_and_eos_bayes.pdf}
+\caption{\textbf{(a)} Val\'os GWOSC 90\% CL fels\H{o} korl\'atok $|\Delta\alpha|_{90\%}(f_c)$ a \texttt{GW170817}, \texttt{GW190425} \'es \texttt{GW230529\_181500} esem\'enyekre, a Detweiler BH-szuperradiancia kiz\'ar\'asi s\'avval ($f_c > 23{,}62\,\mathrm{Hz}$) \'es az LVK \texttt{GW170817} TGR t\"omegtelen horgonnyal. \textbf{(b)} EOS-onk\'enti \texttt{F2A} k\"oz\"os val\'os-adat\'u Bayes-faktor $\ln B^{\rm F2A}_{\rm GR}(\beta_0)$ $\lambda_\phi = 5000\,\mathrm{km}$-n\'el, alacsony (folytonos) \'es magas (szaggatott) spin-priorral; $\beta_0 = -4{,}55$ 4/4 LS kiz\'arva, a t\'ul\'el\H{o} s\'av $\beta_0 \in [-4{,}45,\,-4{,}40]$.}
+\end{figure}
+
+\section*{3. Prior- \'es \'ujras\'ulyoz\'asi elj\'ar\'as, valamint EOS-onk\'enti bont\'as}
+
+\textbf{Prior- \'es fontoss\'agi \'ujras\'ulyoz\'as.} Esem\'enyenk\'ent \'es spin-prioronk\'ent $N = 2000$ mint\'at vesz\"unk a hivatalos LVK kiad\'asokb\'ol: \texttt{GW170817} (\texttt{LIGO-P1800061-v11}, \texttt{IMRPhenomPv2\_NRTidal}, LS $|\chi|\le 0{,}05$ \'es HS $|\chi|\le 0{,}89$, $z=0{,}0099$), \texttt{GW190425} (\texttt{LIGO-P2000026-v2}, \texttt{PhenomPNRT-LS} \'es \texttt{PhenomPNRT-HS}) \'es \texttt{GW230529\_181500} (\texttt{10.5281/zenodo.10845779}, \texttt{Combined\_PHM\_lowSecondarySpin} \'es \texttt{Combined\_PHM\_highSpin}). Minden forr\'as-t\"omegp\'art $(m_{1,\rm src}^{(i)}, m_{2,\rm src}^{(i)})$ az adott EOS egzakt nemline\'aris TOV-g\"orb\'ej\'en k\'epez\"unk le ($m > M_{\max}$ eset\'en \'es a \texttt{GW230529} BH-komponensn\'el $\alpha=0$), konzervat\'iv azonos el\H{o}jel\H{u} $|\Delta\alpha|_i = ||\alpha_1| - |\alpha_2||$ dip\'olussal. A marginaliz\'alt Bayes-faktor $B_e = \frac{1}{N}\sum_{i=1}^N w_i$, $w_i = \exp(\Delta\ln\mathcal{L}_e(\Delta\alpha_i^2; f_c))$, a Kish-f\'ele effekt\'iv mintasz\'am pedig $N_{\rm eff} = (\sum w_i)^2 / \sum w_i^2$. A t\'ul\'el\'esi k\"usz\"ob $\ln B_{\rm joint} = \sum_e \ln B_e \ge -2{,}3026$ (90\%-os Bayesi es\'elyar\'any).
+
+\textbf{Spin-prior \'erz\'ekenys\'eg.} HS prior alatt a \texttt{GW190425} nehezebb komponense $2{,}02\,[1{,}68,\,2{,}60]\,M_\odot$-ig ny\'ulik (r\'eszben \texttt{SLy4}/\texttt{APR} fels\H{o} skalariz\'aci\'os hat\'ara f\"ol\'e), ami $\sim 1{,}0\text{--}2{,}5$-tel gyeng\'iti a kiz\'ar\'ast $\ln B$-ben; LS prior alatt viszont $m_1 \in [1{,}65,\,1{,}92]\,M_\odot$ pontosan a $\beta_0 \le -4{,}55$ cs\'ucsra esik.
+
+\textbf{EOS-onk\'enti bont\'as \texttt{F2A}-ra ($\lambda_\phi = 5000\,\mathrm{km}$, $f_c = 19{,}09\,\mathrm{Hz}$):}
+
+\begin{center}
+\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}r l r r r r r r r r c r c@{}}
+\toprule
+$\beta_0$ & EOS & $|\alpha_{1,40}|$ & $|\alpha_{1,80}|$ & $|\alpha_{2,00}|$ & $\ln B_{17}$ & $\ln B_{19}$ & $\ln B_{23}$ & $\ln B_{\rm joint}^{\rm LS}$ & $N_{\rm eff,19}$ & LS & $\ln B_{\rm joint}^{\rm HS}$ & HS \\
+\midrule
+$-4{,}55$ & \texttt{SLy4}  & 0,0000 & 0,2148 & 0,0000 & $-0{,}98$ & $-1{,}66$ & $-0{,}42$ & \textbf{$-3{,}06$} & 440  & NEM  & $-2{,}21$ & IGEN \\
+$-4{,}55$ & \texttt{BSk24} & 0,0000 & 0,2066 & 0,2119 & $-0{,}09$ & $-3{,}95$ & $-0{,}21$ & \textbf{$-4{,}24$} & 46   & NEM  & $-1{,}75$ & IGEN \\
+$-4{,}55$ & \texttt{DD2}   & 0,0000 & 0,1517 & 0,2244 & $-0{,}02$ & $-2{,}17$ & $-0{,}21$ & \textbf{$-2{,}41$} & 249  & NEM  & $-1{,}82$ & IGEN \\
+$-4{,}55$ & \texttt{APR}   & 0,0000 & 0,2151 & 0,0000 & $-1{,}15$ & $-1{,}62$ & $-0{,}50$ & \textbf{$-3{,}27$} & 463  & NEM  & $-2{,}57$ & NEM  \\
+\midrule
+$-4{,}50$ & \texttt{SLy4}  & 0,0000 & 0,1790 & 0,0000 & $-0{,}46$ & $-1{,}78$ & $-0{,}27$ & $-2{,}52$ & 385  & NEM  & $-1{,}68$ & IGEN \\
+$-4{,}50$ & \texttt{BSk24} & 0,0000 & 0,1714 & 0,1746 & $-0{,}08$ & $-3{,}26$ & $-0{,}20$ & $-3{,}55$ & 92   & NEM  & $-1{,}71$ & IGEN \\
+$-4{,}50$ & \texttt{DD2}   & 0,0000 & 0,0938 & 0,1931 & $-0{,}00$ & $-0{,}63$ & $-0{,}18$ & $-0{,}81$ & 1080 & IGEN & $-1{,}23$ & IGEN \\
+$-4{,}50$ & \texttt{APR}   & 0,0000 & 0,1794 & 0,0000 & $-1{,}13$ & $-1{,}54$ & $-0{,}44$ & $-3{,}11$ & 490  & NEM  & $-2{,}27$ & IGEN \\
+\midrule
+\textbf{$-4{,}45$} & \texttt{SLy4}  & 0,0000 & 0,1297 & 0,0000 & $-0{,}45$ & $-1{,}50$ & $-0{,}22$ & \textbf{$-2{,}17$} & 482  & \textbf{IGEN} & $-1{,}43$ & \textbf{IGEN} \\
+\textbf{$-4{,}45$} & \texttt{BSk24} & 0,0000 & 0,1261 & 0,1223 & $-0{,}01$ & $-1{,}51$ & $-0{,}17$ & \textbf{$-1{,}69$} & 462  & \textbf{IGEN} & $-1{,}26$ & \textbf{IGEN} \\
+\textbf{$-4{,}45$} & \texttt{DD2}   & 0,0000 & 0,0337 & 0,1557 & $-0{,}00$ & $-0{,}53$ & $-0{,}17$ & \textbf{$-0{,}70$} & 1204 & \textbf{IGEN} & $-1{,}09$ & \textbf{IGEN} \\
+\textbf{$-4{,}45$} & \texttt{APR}   & 0,0000 & 0,1327 & 0,0000 & $-0{,}50$ & $-1{,}62$ & $-0{,}27$ & $-2{,}38$          & 443  & NEM           & $-1{,}66$ & \textbf{IGEN} \\
+\midrule
+\textbf{$-4{,}40$} & \texttt{SLy4}  & 0,0000 & 0,0660 & 0,0000 & $-0{,}19$ & $-1{,}62$ & $-0{,}13$ & \textbf{$-1{,}94$} & 416  & \textbf{IGEN} & $-1{,}10$ & \textbf{IGEN} \\
+\textbf{$-4{,}40$} & \texttt{BSk24} & 0,0000 & 0,0565 & 0,0546 & $-0{,}00$ & $-0{,}52$ & $-0{,}12$ & \textbf{$-0{,}64$} & 1202 & \textbf{IGEN} & $-0{,}73$ & \textbf{IGEN} \\
+\textbf{$-4{,}40$} & \texttt{DD2}   & 0,0000 & 0,0000 & 0,1057 & $-0{,}00$ & $-0{,}18$ & $-0{,}12$ & \textbf{$-0{,}30$} & 1678 & \textbf{IGEN} & $-0{,}74$ & \textbf{IGEN} \\
+\textbf{$-4{,}40$} & \texttt{APR}   & 0,0000 & 0,0521 & 0,0000 & $-0{,}18$ & $-1{,}32$ & $-0{,}12$ & \textbf{$-1{,}61$} & 573  & \textbf{IGEN} & $-1{,}01$ & \textbf{IGEN} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Egyenletes EOS-s\'ulyoz\'as: $\beta_0 = -4{,}55$: $\ln B_u = -3{,}052$ (LS) / $-2{,}037$ (HS); $\beta_0 = -4{,}45$: $-1{,}506$ (LS, 3/4 EOS) / $-1{,}336$ (HS, 4/4 EOS); $\beta_0 = -4{,}40$: $-0{,}910$ (LS, 4/4 EOS) / $-0{,}882$ (HS, 4/4 EOS). $\beta_0 \ge -4{,}35$-n\'el mind a 4 EOS-on elt\H{u}nik a skalariz\'aci\'o ($\ln B = 0$).
+
+\textbf{\texttt{F1} jel\"olt (massz\'iv line\'aris BD + EA, $\lambda_\phi = 5000\,\mathrm{km}$):} $\alpha_0^2 = 10^{-4}$ ($\ln B_{\rm joint}^{\rm LS} = -0{,}041$, HS $-0{,}141$), $\alpha_0^2 = 5\times 10^{-4}$ (LS $-0{,}516$, HS $-1{,}090$) \'es $\alpha_0^2 = 10^{-3}$ (LS $-1{,}451$, HS $-2{,}230$) tiszt\'an \'atmegy mind a 3 LVK esem\'enyen, a Cassinin, mind a 7 pulz\'aron \'es a szuperradianci\'an, m\'ig $\alpha_0^2 = 2\times 10^{-3}$ kiz\'arva (LS $-4{,}129$, HS $-5{,}078$).
+
+\section*{4. Off-source val\'os-zaj kontrollok, injekci\'o-visszanyer\'es \'es el\H{o}rejelz\'esek}
+
+\textbf{Off-source val\'os-zaj negat\'iv kontrollok (PASS):}
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item \textbf{O3a L1 off-source} (\texttt{GW190425} $-500\,\mathrm{s}$, GPS \texttt{1240215003.01}): GR SNR $= 4{,}17$, $\max\Delta\ln\mathcal{L} = 0{,}114$, $\ln B^{\rm massive}_{\rm GR} = -0{,}725$ (nincs hamis jel).
+\item \textbf{O4a L1 off-source} (\texttt{GW230529} $-500\,\mathrm{s}$, GPS \texttt{1369418818.745}): GR SNR $= 3{,}83$, $\max\Delta\ln\mathcal{L} = 2{,}597$, $\ln B^{\rm massive}_{\rm GR} = +0{,}754$ (nincs hamis jel).
+\end{itemize}
+
+\textbf{Val\'os-zajos szoftver-injekci\'o \'es visszanyer\'es (PASS):} Val\'os O3a L1 zajba injekt\'alt massz\'iv skal\'ar jel ($|\Delta\alpha|_{\rm inj} = 0{,}150$, $f_{c,\rm inj} = 19{,}09\,\mathrm{Hz}$, optim\'alis SNR $= 20{,}0$) eset\'en a tiszta GR sablon SNR-je $6{,}49$-re esik vissza, a massz\'iv cs\H{o}vezet\'ek pedig \textbf{egzaktul visszanyeri} a $|\Delta\alpha| = 0{,}150$ \'es $f_c = 19{,}09\,\mathrm{Hz}$ \'ert\'ekeket $\max\Delta\ln\mathcal{L} = +165{,}32$ \'es $\ln B^{\rm massive}_{\rm GR} = +158{,}14$ mellett (profilozott $f_c$ cs\'ucs $+190{,}98$ $19{,}09\,\mathrm{Hz}$-n\'el vs.\ $+76{,}47$ $f_c=0$-n\'al).
+
+\begin{figure}[ht!]
+\centering
+\includegraphics[width=0.94\textwidth]{../figures/fig2_nonlinear_tov_injection_and_forecasts.pdf}
+\caption{\textbf{(a)} Egzakt nemline\'aris relativisztikus 4-EOS skalariz\'aci\'os g\"orb\'ek $|\alpha_{\rm NS}(M)|$ $\beta_0 = -4{,}45$ (folytonos) \'es $-4{,}40$ (szaggatott) mellett, a \texttt{GW170817} \'es \texttt{GW190425} LS t\"omegs\'avokkal \'es a val\'os-zaj kontrollokkal. \textbf{(b)} 3.\ kapus profilozott megk\"ul\"onb\"oztet\'esi SNR (oszlopok) vs.\ marginaliz\'alt SNR ($\diamond$) az \texttt{aLIGO A+}, \texttt{ET-D}, \texttt{CE2 40 km} \'es \texttt{LISA} detektorokban a val\'os adaton \'atment \texttt{F2A} \'es \texttt{F1} pontokra.}
+\end{figure}
+
+\textbf{El\H{o}rejelz\'esek a val\'os adaton \'atment referenciapontokra} (hivatalos ASD t\'abl\'ak: \texttt{aLIGO A+} \texttt{LIGO-T1800042-v5}, \texttt{ET-D}, \texttt{CE2 40 km} \texttt{LIGO-P1600143} \'es analitikus \texttt{LISA SciRDv1}; \texttt{F2A}: $6{,}0+2{,}0\,M_\odot$ BH-NS, 300 Mpc; \texttt{F1}: $3{,}6+1{,}4\,M_\odot$ BH-NS, 200 Mpc \'es $1000+1{,}4\,M_\odot$ IMBH-NS, 100 Mpc, $\lambda_\phi=5\times 10^6\,\mathrm{km}$):
+
+\begin{center}
+\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}l c r r r r r r r@{}}
+\toprule
+Referenciapont & LVK \'atmegy & \multicolumn{2}{c}{\texttt{aLIGO A+}} & \multicolumn{2}{c}{\texttt{ET-D}} & \multicolumn{2}{c}{\texttt{CE2 40 km}} & \texttt{LISA} \\
+ & (LS / HS) & Marg & 3.\ kapu & Marg & 3.\ kapu & Marg & 3.\ kapu & 3.\ kapu \\
+\midrule
+\texttt{F2A} $\beta_0 = -4{,}40$ & 4/4 / 4/4 & 2,58 & 0,53 & 54,88 & \textbf{33,07} & 88,05 & \textbf{73,73} & --- \\
+\texttt{F2A} $\beta_0 = -4{,}45$ & 3/4 / 4/4 & 7,75 & 1,58 & 164,97 & \textbf{99,39} & 264,67 & \textbf{221,62} & --- \\
+\texttt{F1} $\alpha_0^2 = 5\times 10^{-4}$ & 4/4 / 4/4 & 1,13 & 0,23 & 22,64 & \textbf{15,10} & 39,77 & \textbf{31,64} & \textbf{16\,815} \\
+\texttt{F1} $\alpha_0^2 = 10^{-3}$ & 4/4 / 4/4 & 2,27 & 0,47 & 45,27 & \textbf{30,21} & 79,55 & \textbf{63,28} & \textbf{33\,629} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section*{5. Lez\'art \'es nyitott felt\'etelek, tiszta k\"ornyezetes reproduk\'alhat\'os\'ag}
+
+\textbf{Lez\'art felt\'etelek (6):} (1) Egzakt 4-EOS nemline\'aris relativisztikus massz\'iv skal\'ar TOV BVP k\'et f\"uggetlen megold\'oval ($< 6{,}25\times 10^{-6}$); (2) energetikai stabilit\'as ($\Delta E_b > 0$) \'es $M_{\max} \ge 2{,}048\,M_\odot$; (3) egzakt $c_{13}=0$ EA sebess\'eg--csatol\'as oda-vissza ellen\H{o}rz\'es ($2{,}22\times 10^{-16}$); (4) Detweiler BH-szuperradiancia-mentes Compton-ablak; (5) 7-pulz\'aros Yukawa + kinematikai \'arny\'ekol\'as; (6) val\'os nyilv\'anos LVK/GWOSC Bayesi audit (10 SHA-256-tal igazolt f\'ajl, off-source zajkontrollok, egzakt injekci\'o-visszanyer\'es).
+
+\textbf{Nyitott felt\'etelek (3 — \'It\'elet: \texttt{CONDITIONAL\_YES}):} (1) K\'es\H{o}i inspir\'al dinamikus skalariz\'aci\'o kompakt kett\H{o}s\"okben; (2) er\H{o}s-ter\H{u} $\hat{\alpha}_2$ a gyenge-ter\H{u} $s_0^2=1$ kiolt\'od\'as megt\"or\'es\'en\'el az EA-szektorban; (3) k\"oz\"os koherens Bayesi param\'eterbecsl\'es, amely egyszerre mintav\'etelezi az \"osszes GR- \'es massz\'iv skal\'ar param\'etert (az LVK GR t\"omegposzteriorokon v\'egzett fontoss\'agi \'ujras\'ulyoz\'ason t\'ul).
+
+\textbf{Reproduk\'alhat\'os\'ag.} Minden szkript szigor\'uan relat\'iv \'utvonalakat haszn\'al, tartalmazza a hivatalos LALSuite EOS \'es detektor ASD t\'abl\'akat, valamint a \texttt{data/data\_manifest.json} jegyz\'eket (mind a 10 nyilv\'anos LVK/GWOSC URL \'es SHA-256 hash a \texttt{code/fetch\_real\_gwdata.py} seg\'its\'eg\'evel t\"ort\'en\H{o} opcion\'alis \'ujralet\"olt\'eshez), \'es offline tiszta k\"ornyezetben ellen\H{o}rizhet\H{o} (\texttt{sha256sum -c SHA256SUMS.txt} \'es \texttt{python3 code/verify\_package.py}).
+
+\vspace{6pt}
+\noindent\fcolorbox{accent}{boxbg}{%
+\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{%
+\centering\footnotesize\textbf{\textcopyright{} 2026 Szabolcsi D\'avid (ORCID: 0009-0005-6300-074X) $\cdot$ Licenc: CC BY-NC 4.0 International — Kereskedelmi hasznos\'it\'as kiz\'ar\'olag a szerz\H{o} enged\'ely\'evel.}
+}}
+
+\end{document}
