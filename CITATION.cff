@@ -80,5 +80,8 @@ identifiers:
     value: 10.5281/zenodo.25499278
     description: "Zenodo: Massive-scalar + c_13 = 0 Einstein-Aether nonlinear 4-EOS TOV closure and real public LVK/GWOSC Bayesian audit of Candidates F2A and F1 (TAL_massive_scalar_ea_real_gw_audit_2026-12-21). License CC BY-NC 4.0. Author David Szabolcsi, ORCID 0009-0005-6300-074X. Concept DOI 10.5281/zenodo.23680546."
   - type: doi
+    value: 10.5281/zenodo.25645001
+    description: "Zenodo: TAL Stellar Response — Multi-Star SGR v3 (R1–R3) + SG01–SG06 Revision: Second-Order Psi_2 BVP, Single-Counted C_h2 Contact Term, FD4 Profile Residuals, and Fixed-M_b (beta_A, kappa_A) / G03 (TAL_csillagvalasz_sigma2_BVP_G03_SGR_javitas_v2_2026-12-26). License CC BY-NC 4.0. Author David Szabolcsi, ORCID 0009-0005-6300-074X. Concept DOI 10.5281/zenodo.22983681."
+  - type: doi
     value: 10.5281/zenodo.23680546
     description: "Concept DOI 10.5281/zenodo.23680546 for the TAL 2026-12 series records, including 10.5281/zenodo.25464691, 10.5281/zenodo.25465201, and 10.5281/zenodo.25499278."

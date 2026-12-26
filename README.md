@@ -1,3 +1,4 @@
+[![DOI TAL multi-star SGR v3 stellar-response revision 2026-12-26](https://zenodo.org/badge/DOI/10.5281/zenodo.25645001.svg)](https://doi.org/10.5281/zenodo.25645001)
 [![DOI TAL massive-scalar + c_13 = 0 EA nonlinear 4-EOS & real LVK/GWOSC audit 2026-12-21](https://zenodo.org/badge/DOI/10.5281/zenodo.25499278.svg)](https://doi.org/10.5281/zenodo.25499278)
 [![DOI TAL Candidate a1 conformal linear BD + c_13 = 0 EA joint Solar-System / 5-pulsar audit 2026-12-20](https://zenodo.org/badge/DOI/10.5281/zenodo.25465201.svg)](https://doi.org/10.5281/zenodo.25465201)
 [![DOI TAL Candidate a4 sGB + c_13 = 0 EA BH-NS GW and BH-pulsar audit 2026-12-20](https://zenodo.org/badge/DOI/10.5281/zenodo.25464691.svg)](https://doi.org/10.5281/zenodo.25464691)
@@ -99,6 +100,23 @@ This record applies published Eöt-Wash Yukawa limits as an external constraint,
 Numerical cross-checks with Academia Co-scientist (AI-assisted); not peer review.
 
 Verification: `cd TimeFieldMass_2026-11-06 && sha256sum -c SHA256SUMS`.
+
+## TAL multi-star SGR v3 stellar-response revision — 2026-12-26
+
+**TAL Stellar Response — Multi-Star SGR v3 (R1–R3) + SG01–SG06 Revision: Second-Order Psi_2 BVP, Single-Counted C_h2 Contact Term, FD4 Profile Residuals, and Fixed-M_b (beta_A, kappa_A) / G03** (2026-12-26)  
+Folder: [`TAL_csillagvalasz_sigma2_BVP_G03_SGR_javitas_v2_2026-12-26/`](TAL_csillagvalasz_sigma2_BVP_G03_SGR_javitas_v2_2026-12-26/) · License: CC BY-NC 4.0 · Zenodo DOI: [10.5281/zenodo.25645001](https://doi.org/10.5281/zenodo.25645001) · Concept DOI: [10.5281/zenodo.22983681](https://doi.org/10.5281/zenodo.22983681).
+
+The ZIP stores its 12 files at archive root, so the tree is placed under [`TAL_csillagvalasz_sigma2_BVP_G03_SGR_javitas_v2_2026-12-26/`](TAL_csillagvalasz_sigma2_BVP_G03_SGR_javitas_v2_2026-12-26/). The 2026-12-26 revision ports the accepted single-star SGR v3 fixes (R1–R3 + SGR01–SGR04) across the SG01–SG06 polytropic grid in the joint massless Brown/disformal TAL + `c_13 = 0` Einstein-aether (`m_phi = 0`, `G_Cav = 1`) model. On every star the second-order stellar-response `sigma_A^(2)` boundary-value problem reports signed `L_4^direct`, `Delta L_4^(ell=0)`, `Delta L_4^(ell=2)`, the single-counted fluid-elimination contact term `C_h2 >= 0`, and `L_4^on-shell`, together with separate algebraic constraint-variable and FD4 `K`-profile residuals. The reference `G2_hc0.25` star matches the accepted single-star SGR v3 benchmark bit-for-bit (`L_4^on-shell = +3.464690384128465e-7 km`, `sigma_A^(2),on-shell = -6.372269448623888e-6`, `C_h2 = +2.6037331010392377e-16 km`). Fixed-`M_b` two-route extraction on the polytropic grid gives `beta_A = -1.7987e-06` and `kappa_A = +1.8882e-03` for `Poly_Gamma2_K100`, and `beta_A = -1.5504e-06` and `kappa_A = +2.0811e-03` for `Poly_Gamma1p8_K30`. Symbolic Gate 1 records 13/13 exact rational SGR R1–R3 checks; numerical gates record 24/24 G03, 34/34 SGR v3 benchmark, and 32/32 multi-star SGR grid checks, with 23/23 built-in negative controls and 17/17 combined scratch mutations rejected. The Zenodo deposit archive is [`zenodo_deposit/TAL_csillagvalasz_sigma2_BVP_G03_SGR_javitas_v2_2026-12-26_EN_HU.zip`](zenodo_deposit/TAL_csillagvalasz_sigma2_BVP_G03_SGR_javitas_v2_2026-12-26_EN_HU.zip) (255754 bytes, SHA-256 `25c40de6c4f120b5a2a2488f6cf57420d29d8aafa00b1247a9917e2aeb6cbb7a`, MD5 `215a4972a3a9e8df93effcc5f8acb0b1`). The EN PDF is 83264 bytes (SHA-256 `8dd8c3d1bf6c6970b507805831acde23fcb7d0eacea86ab59676cf7e4ce9d51f`, MD5 `41e150fef2ee9c36112a4d9d0a502224`); the HU PDF is 84196 bytes (SHA-256 `0afb4b00fac01b26d130c12a2e4d084a0cf6df946b1a7ec7d7fd2702beac3ece`, MD5 `b8a7dfcc828390330f36002d8859d6dc`). `ZENODO_ACADEMIA_METADATA_EN_HU.txt` is not in the repository folder. Author: David Szabolcsi (ORCID [0009-0005-6300-074X](https://orcid.org/0009-0005-6300-074X)).
+
+**Magyar:** A ZIP a 12 fájlt az archívum gyökerében tárolja, ezért a fa a [`TAL_csillagvalasz_sigma2_BVP_G03_SGR_javitas_v2_2026-12-26/`](TAL_csillagvalasz_sigma2_BVP_G03_SGR_javitas_v2_2026-12-26/) mappába kerül. A 2026-12-26-i javítókör az elfogadott egycsillagos SGR v3 javításokat (R1–R3 + SGR01–SGR04) vezeti át az SG01–SG06 poltróp rács minden csillagára a közös tömegtelen Brown/diszformális TAL + `c_13 = 0` Einstein-éter modellben. Minden csillagon a másodrendű csillagválasz `sigma_A^(2)` peremérték-feladata előjelesen közli az `L_4` szektorokat, az egyszeresen könyvelt `C_h2 >= 0` kontaktustagot, valamint külön az algebrai kényszer- és az FD4 `K`-profilmaradékokat. A `G2_hc0.25` referencia bitről bitre egyezik az elfogadott egycsillagos SGR v3 futással. A rögzített `M_b` melletti kétutas `beta_A`, `kappa_A` kinyerés a poltróp rácson, G03 kapukkal együtt, a `Poly_Gamma2_K100` és `Poly_Gamma1p8_K30` állapotegyenleteken szerepel. A Zenodo-archívum 255754 bájt, SHA-256 `25c40de6c4f120b5a2a2488f6cf57420d29d8aafa00b1247a9917e2aeb6cbb7a`. Szerző: Szabolcsi Dávid (ORCID [0009-0005-6300-074X](https://orcid.org/0009-0005-6300-074X)).
+
+Research computation, not peer reviewed.
+
+© 2026 David Szabolcsi (ORCID: 0009-0005-6300-074X) · License: CC BY-NC 4.0 International — Commercial use only with the author's permission.
+
+© 2026 Szabolcsi Dávid (ORCID: 0009-0005-6300-074X) · Licenc: CC BY-NC 4.0 International — Kereskedelmi hasznosítás kizárólag a szerző engedélyével.
+
+Verification: `cd TAL_csillagvalasz_sigma2_BVP_G03_SGR_javitas_v2_2026-12-26 && sha256sum -c SHA256SUMS && python3 derive_and_verify_sigma2_bvp_g03.py`.
 
 ## TAL massive-scalar + c_13 = 0 EA nonlinear 4-EOS & real LVK/GWOSC audit — 2026-12-21
 
