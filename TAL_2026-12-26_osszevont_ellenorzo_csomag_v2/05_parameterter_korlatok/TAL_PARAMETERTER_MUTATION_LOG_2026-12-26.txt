@@ -1,0 +1,14 @@
+TAL Parameter-Space Constraints (Direct BVP) -- Isolated /tmp Mutation Audit Log
+License: CC BY-NC 4.0 International -- (c) 2026 David Szabolcsi (ORCID: 0009-0005-6300-074X)
+==============================================================================
+M01_wrong_alpha1_factor: REJECTED_OK | rc=1 | all_passed=False | failed_gates=['G1_c13_zero_ppn_and_speeds'] | Change alpha1 = -4*c14 to -2*c14 (breaks G1 alpha2 identity)
+M02_corrupt_cT2: REJECTED_OK | rc=1 | all_passed=False | failed_gates=['G1_c13_zero_ppn_and_speeds'] | Perturb cT2 from 1.0 to 1.0 + 1e-6 (breaks G1 GW170817 identity)
+M03_break_gr_null: REJECTED_OK | rc=1 | all_passed=False | failed_gates=['G2_gr_null_dipole'] | Add constant 1e-12 offset to d2_S (breaks G2 GR-null)
+M04_corrupt_quadratic_sA_scaling: REJECTED_OK | rc=1 | all_passed=False | failed_gates=['G3_dipole_quadratic_scaling_sA'] | Perturb delta_s**2 with cubic term in d2_EA (breaks G3 quadratic scaling)
+M05_corrupt_fisher_repro: REJECTED_OK | rc=1 | all_passed=False | failed_gates=['G4_fisher_benchmark_reproduction'] | Perturb c1_1sig_avg_calc by 5% (breaks G4 Fisher benchmark reproduction)
+M06_disable_cherenkov_cV2: REJECTED_OK | rc=1 | all_passed=False | failed_gates=['G6_cherenkov_and_stability_rejection'] | Allow cV2 < 1 in stability predicate (breaks G6 Cherenkov rejection)
+M07_corrupt_bvp_input_all_passed: REJECTED_OK | rc=1 | all_passed=False | failed_gates=['G7_upstream_inputs_all_passed'] | Flip all_passed to false in scratch direct-BVP diagnostic input JSON (breaks G7 input gate)
+M08_corrupt_contour_root_check: REJECTED_OK | rc=1 | all_passed=False | failed_gates=['G8_direct_bvp_contour_roots_and_heldout'] | Scale d2_chk by 1.01 in contour root verification (breaks G8 root residual)
+M09_production_runtime_error_stale_json: REJECTED_OK | rc=1 | all_passed=False | failed_gates=[] | Pre-seed stale all_passed=True JSON and inject early RuntimeError in _main_impl; verify real CLI overwrites JSON with all_passed=False and error
+==============================================================================
+Summary: 9/9 isolated mutations rejected cleanly.

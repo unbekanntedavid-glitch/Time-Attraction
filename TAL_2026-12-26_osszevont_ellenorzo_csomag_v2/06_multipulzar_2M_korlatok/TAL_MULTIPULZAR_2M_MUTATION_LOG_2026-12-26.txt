@@ -1,0 +1,23 @@
+TAL 2.01 M_sun Multi-Pulsar & 3G GW Mutation Audit Log (2026-12-26)
+License: CC BY-NC 4.0 International -- (c) 2026 David Szabolcsi (ORCID: 0009-0005-6300-074X)
+Summary: 9/9 isolated /tmp mutations rejected (non-zero exit + fresh all_passed=False JSON)
+========================================================================================
+[REJECTED] M01_uncached_tov_2p01_support_broken (uncached_TOV): exit=1 all_passed=False fresh_json=True runtime=284.19s | error=RuntimeError: Gate 1 uncached TOV M_max check failed
+    Uncached Gate 1: corrupt 2.01 M_sun existence check to require M_max >= 2.25 M_sun (fails SLy4/APR4/H4 uncached)
+[REJECTED] M02_grid_doubling_2p01_corrupted (isolated_replay): exit=1 all_passed=False fresh_json=True runtime=139.69s | failed_gates=['gate_3_grid_doubling_2p01']
+    Gate 3: perturb N=1600 refined sigma_A by +1% so grid-doubling convergence fails
+[REJECTED] M03_regression_1p46_1p20_perturbed (isolated_replay): exit=1 all_passed=False fresh_json=True runtime=140.8s | failed_gates=['gate_4_regression_1p46_1p20']
+    Gate 4: perturb 1.46/1.20 M_sun regression sigma_A by +1e-5 so machine-precision regression fails
+[REJECTED] M04_gr_null_spurious_floor (isolated_replay): exit=1 all_passed=False fresh_json=True runtime=140.45s | failed_gates=['gate_5_gr_null_and_decoupling']
+    Gate 5: inject spurious 1e-12 floor into scalar dipole d2_S so exact GR-null fails
+[REJECTED] M05_j0348_orbital_period_corrupted (isolated_replay): exit=1 all_passed=False fresh_json=True runtime=141.03s | failed_gates=['gate_6_pulsar_gr_pdot_reproduction', 'gate_8_surviving_benchmark_allowed']
+    Gate 6: corrupt PSR J0348+0432 orbital period by +5% so GR Pdot_b reproduction fails
+[REJECTED] M06_joint_likelihood_additivity_broken (isolated_replay): exit=1 all_passed=False fresh_json=True runtime=142.79s | failed_gates=['gate_7_joint_likelihood_tighter']
+    Gate 7: drop PSR J0348+0432 term from chi2_joint so joint likelihood additivity fails
+[REJECTED] M07_excluded_old_benchmark_as_surviving (isolated_replay): exit=1 all_passed=False fresh_json=True runtime=140.01s | failed_gates=['gate_8_surviving_benchmark_allowed']
+    Gate 8: substitute excluded (5.0e-6, 4.0e-6) point as surviving benchmark so pulsar 95% CL audit fails
+[REJECTED] M09_production_runtime_error_stale_json (isolated_replay): exit=1 all_passed=False fresh_json=True runtime=0.71s | error=RuntimeError: injected_production_failure_M09
+    B03: pre-seed stale all_passed=True JSON and inject early RuntimeError in run_pipeline; verify real CLI overwrites JSON with all_passed=False and error
+[REJECTED] M08_fisher_2pn_basis_sign_broken (isolated_replay): exit=1 all_passed=False fresh_json=True runtime=141.13s | failed_gates=['gate_10_fisher_old_benchmark_repro']
+    Gate 10: flip sign of dpsi_dlnMc 1PN term in 4x4 Fisher basis so the old Fisher benchmark reproduction fails
+========================================================================================

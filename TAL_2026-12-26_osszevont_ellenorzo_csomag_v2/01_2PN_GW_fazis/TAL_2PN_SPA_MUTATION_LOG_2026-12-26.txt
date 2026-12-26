@@ -1,0 +1,96 @@
+TAL 2PN SPA PHASE ASSEMBLY -- ISOLATED SCRATCH-MUTATION AUDIT LOG (2026-12-26)
+License: CC BY-NC 4.0 International -- (c) 2026 David Szabolcsi (ORCID: 0009-0005-6300-074X)
+====================================================================================
+
+[M01_sign_flip_e4_in_dE] PASS (REJECTED CLEANLY)
+  Description      : Flip sign of 2PN energy term (+ 3 * e4_p * x**2 -> - 3 * e4_p * x**2)
+  Exit code        : 1 (expected 1)
+  Stderr empty     : True
+  Fresh JSON       : all_passed=False, stale_overwritten=True
+  Expected gate hit: G28_GR_limit_phi4_BIOPS09 -> True
+  Failed gates (4): G18_QD_matches_upstream_j1_j2_j3_formulas, G23_DD_rho_matches_j3_exact, G28_GR_limit_phi4_BIOPS09, G40_R4_sensitivity_T07_T08_exact
+  Runtime          : 4.461 s
+
+[M02_sign_flip_f2_in_Fnd] PASS (REJECTED CLEANLY)
+  Description      : Flip sign of 1PN non-dipole flux term (+ f2_p * x -> - f2_p * x)
+  Exit code        : 1 (expected 1)
+  Stderr empty     : True
+  Fresh JSON       : all_passed=False, stale_overwritten=True
+  Expected gate hit: G26_GR_limit_phi2_BIOPS09 -> True
+  Failed gates (5): G18_QD_matches_upstream_j1_j2_j3_formulas, G26_GR_limit_phi2_BIOPS09, G28_GR_limit_phi4_BIOPS09, G41_R4_sensitivity_R08_R10_exact, G42_R4_sensitivity_D09_D10_exact
+  Runtime          : 4.464 s
+
+[M03_sign_flip_d2_in_Fdip] PASS (REJECTED CLEANLY)
+  Description      : Flip sign of -1PN dipole flux term ((d2_p / f0_p) / x -> -(d2_p / f0_p) / x)
+  Exit code        : 1 (expected 1)
+  Stderr empty     : True
+  Fresh JSON       : all_passed=False, stale_overwritten=True
+  Expected gate hit: G29_ST_limit_m1PN_SMB16 -> True
+  Failed gates (4): G18_QD_matches_upstream_j1_j2_j3_formulas, G29_ST_limit_m1PN_SMB16, G30_ST_limit_0p5PN_tail_SMB16, G32_EA_c13zero_limit_m1PN_YBBY14
+  Runtime          : 4.86 s
+
+[M04_corrupt_GR_phi2_BIOPS09] PASS (REJECTED CLEANLY)
+  Description      : Corrupt GR 1PN SPA coefficient (3715/756 -> 3717/756)
+  Exit code        : 1 (expected 1)
+  Stderr empty     : True
+  Fresh JSON       : all_passed=False, stale_overwritten=True
+  Expected gate hit: G26_GR_limit_phi2_BIOPS09 -> True
+  Failed gates (2): G26_GR_limit_phi2_BIOPS09, G36_1PN_jacobian_exact_formula
+  Runtime          : 4.381 s
+
+[M05_double_count_Delta_d4_qd] PASS (REJECTED CLEANLY)
+  Description      : Double-count quadrupole-dipole bridge (1/6 -> 1/3 in qd_bridge_from_def)
+  Exit code        : 1 (expected 1)
+  Stderr empty     : True
+  Fresh JSON       : all_passed=False, stale_overwritten=True
+  Expected gate hit: G02_qd_bridge_zero_double_counting -> True
+  Failed gates (1): G02_qd_bridge_zero_double_counting
+  Runtime          : 4.589 s
+
+[M06_break_routeA_vs_routeB_QD] PASS (REJECTED CLEANLY)
+  Description      : Break QD Route B Legendre combination (2 * x^(3/2) -> 3 * x^(3/2))
+  Exit code        : 1 (expected 1)
+  Stderr empty     : True
+  Fresh JSON       : all_passed=False, stale_overwritten=True
+  Expected gate hit: G07_QD_B0_routeA_vs_routeB_0PN -> True
+  Failed gates (11): G07_QD_B0_routeA_vs_routeB_0PN, G08_QD_B0_routeA_vs_routeB_1PN, G09_QD_B0_routeA_vs_routeB_1p5PN, G10_QD_B0_routeA_vs_routeB_2PN, G11_QD_B1_routeA_vs_routeB_m1PN, G12_QD_B1_routeA_vs_routeB_0PN, G13_QD_B1_routeA_vs_routeB_0p5PN, G14_QD_B1_routeA_vs_routeB_1PN, G15_QD_B1_routeA_vs_routeB_1p5PN, G16_QD_B1_routeA_vs_routeB_2PN, G17_QD_B2_routeA_vs_routeB_m2PN_to_0PN
+  Runtime          : 4.946 s
+
+[M07_break_routeA_vs_routeB_DD_log] PASS (REJECTED CLEANLY)
+  Description      : Break DD Route B phase coefficient (- 2 * phi_part -> - 3 * phi_part in spa_DD_route_B)
+  Exit code        : 1 (expected 1)
+  Stderr empty     : True
+  Fresh JSON       : all_passed=False, stale_overwritten=True
+  Expected gate hit: G21_DD_routeA_vs_routeB_1p5PN_log -> True
+  Failed gates (5): G19_DD_routeA_vs_routeB_leading_m1p5, G20_DD_routeA_vs_routeB_1PN, G21_DD_routeA_vs_routeB_1p5PN_log, G22_DD_routeA_vs_routeB_2PN, G24_DD_derivative_identity_routeA_vs_routeB
+  Runtime          : 4.573 s
+
+[M08_corrupt_degeneracy_R4_null_test] PASS (REJECTED CLEANLY)
+  Description      : Corrupt 0PN flux scaling weight in DPhi4_x (-4/5 -> -3/5)
+  Exit code        : 1 (expected 1)
+  Stderr empty     : True
+  Fresh JSON       : all_passed=False, stale_overwritten=True
+  Expected gate hit: G38_R3_R4_exact_null_test_on_pure_Mc_nu_shift -> True
+  Failed gates (1): G38_R3_R4_exact_null_test_on_pure_Mc_nu_shift
+  Runtime          : 4.384 s
+
+[M09_false_correspondence_closure_in_provenance] PASS (REJECTED CLEANLY)
+  Description      : Flip correspondence_determined=False to True (falsely claiming closure)
+  Exit code        : 1 (expected 1)
+  Stderr empty     : True
+  Fresh JSON       : all_passed=False, stale_overwritten=True
+  Expected gate hit: G44_provenance_and_conditional_status_audit -> True
+  Failed gates (1): G44_provenance_and_conditional_status_audit
+  Runtime          : 4.33 s
+
+[M10_float_atom_injection_and_stale_json_overwrite] PASS (REJECTED CLEANLY)
+  Description      : Inject a Float atom (0.5 * e2_p) into symbolic registry + pre-seed stale all_passed=True JSON
+  Exit code        : 1 (expected 1)
+  Stderr empty     : True
+  Fresh JSON       : all_passed=False, stale_overwritten=True
+  Expected gate hit: G43_zero_float_atoms_in_symbolic_expressions -> True
+  Failed gates (1): G43_zero_float_atoms_in_symbolic_expressions
+  Runtime          : 4.722 s
+
+====================================================================================
+SUMMARY: 10/10 isolated scratch mutations rejected cleanly (exit 1, empty stderr, fresh all_passed=False JSON, total runtime=45.719 s)

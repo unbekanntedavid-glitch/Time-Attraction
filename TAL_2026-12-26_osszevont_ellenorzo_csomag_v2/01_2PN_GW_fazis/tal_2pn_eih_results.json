@@ -1,0 +1,305 @@
+{
+  "model": "TAL_2PN_EIH_conservative_circular_2026-12-26",
+  "license": "CC BY-NC 4.0 International \u2014 (c) 2026 David Szabolcsi (ORCID: 0009-0005-6300-074X)",
+  "all_passed": true,
+  "runtime_seconds": 24.638,
+  "methodological_scope": {
+    "internal_dynamical_consistency_note": "Gate 6 (Route A Ostrogradsky Euler-Lagrange vs. Route B contact-transformed canonical 2PN Hamiltonian + First Law dE/dx = omega dJ/dx) verifies internal dynamical consistency starting from the same 2PN reduced Lagrangian. It is NOT an independent 4D bulk field-elimination proof.",
+    "closed_vs_open_scope": "Closed sectors: exact 0PN+1PN TAL, exact 1PNx1PN cross-couplings and 1PN CM shift, exact 2PN GR harmonic-gauge sector, exact 2PN Einstein-frame ST harmonic-gauge sector (Mirshekari-Will 2013 / Julie-Deruelle 2017), and exact O(eps^6) TAL worldline expansion (K_A^(6) and sigma_A, sigma_A^(2), kappa_A couplings). Explicitly open/parameterized sectors: 3rd-order stellar sensitivities (betap_A, sigma3_A, kppg_A, kpgg_A) and O(c_i) nonlinear 2PN Einstein-aether bulk Fokker integrals (Delta_c2_v4r_ae_bulk, Delta_c2_v2r2_ae_bulk, Delta_c2_r3_ae_bulk).",
+    "nonzero_denominator_conditions": [
+      "1 - c14/2 != 0",
+      "c1 != 0",
+      "c2 != 0",
+      "1 + sigma_1 != 0",
+      "1 + sigma_2 != 0",
+      "G_eff = G_E/((1+sigma_1)(1+sigma_2)) + G*q1*q2 != 0",
+      "M != 0",
+      "X1 = 1 - X2 != 0",
+      "X2 != 0"
+    ],
+    "sgr_v2_benchmark_source_sha256": "437f7964954e81ae2272dc0bfeb8659a9b99e26b43dd51b2da7578aedf73b960"
+  },
+  "provenance_ledger": [
+    {
+      "id": "T01_L0_L1_TAL",
+      "sector": "0PN + 1PN conservative TAL Lagrangian (metric + scalar + c_13=0 aether)",
+      "status": "derived_from_4d_action_in_script",
+      "gauge_and_convention": "Harmonic/PN gauge, c=1, signature (-,+,+,+), inertial mass m_A = m_A^0(1+sigma_A), q_A = alpha_A/(1+sigma_A)",
+      "reference": "Exact match to accepted 1PN EIH package (verify_1pn_common_action.py, 2026-12-24)"
+    },
+    {
+      "id": "T02_L1x1_cross_and_CM_shift",
+      "sector": "2PN quadratic 1PNx1PN cross-couplings (rho_1^2, rho_1*L_1) and 1PN CM velocity shift dv_cm^(1PN)",
+      "status": "derived_from_4d_action_in_script",
+      "gauge_and_convention": "Exact perturbative circular-orbit reduction from L_0 + eps^2 L_1^TAL with P_tot = 0 at O(eps^2)",
+      "reference": "Derived directly in this script from accepted L_0 + L_1^TAL"
+    },
+    {
+      "id": "T03_Delta_L2PN_worldline_pp",
+      "sector": "2PN O(eps^6) worldline expansion of -m_A(phi_A, gamma_A) dtau_A/dt minus G_eff-dressed ST worldline (K_A^(6) and sigma_A, sigma_A^(2), sigma_A^(3), kappa_A, kppg_A, kpgg_A couplings)",
+      "status": "derived_from_4d_action_in_script",
+      "gauge_and_convention": "Static 1PN harmonic worldline metric -g_00 = 1 - 2U + 2U^2, g_ij = (1+2U)delta_ij, u_0 = -sqrt(-g_00); zero double counting verified symbolically (dL6_pp|_ST == 0, d(dL6_pp)/d(betap_A) == 0)",
+      "reference": "Derived directly in this script from the adiabatic point-particle skeleton action"
+    },
+    {
+      "id": "T04_contact_transform_Ostrogradsky",
+      "sector": "2PN harmonic-gauge acceleration-term reduction (L_2,acc) via contact transformation delta_r = +(1/8)(7+4*gbar_TAL)*G_eff*M*nu*r^2*Omega^2",
+      "status": "derived_from_4d_action_in_script",
+      "gauge_and_convention": "Harmonic-gauge circular-orbit Ostrogradsky EL (Route A) matched to contact-transformed canonical 2PN Hamiltonian H(r, p_phi) (Route B); internal dynamical consistency only, not an independent 4D field elimination",
+      "reference": "Damour-Schaefer / Julie-Deruelle (2017) contact transformation verified symbolically in this script"
+    },
+    {
+      "id": "T05_L2PN_GR_harmonic",
+      "sector": "2PN GR two-body metric Lagrangian (including nonlinear 2PN bulk metric Fokker integrals)",
+      "status": "matched_published_2pn_harmonic_result",
+      "gauge_and_convention": "Harmonic coordinates, circular-orbit limit reproducing e_4^GR = -27/8 + 19*nu/8 - nu^2/24 and j_4^GR = -e_4^GR with 0 residual",
+      "reference": "Damour & Deruelle (1981); Blanchet, Faye & Ponsot (1998), PRD 58, 124002"
+    },
+    {
+      "id": "T06_L2PN_ST_harmonic_dressed",
+      "sector": "2PN Einstein-frame massless scalar-tensor Lagrangian (gbar_TAL, bA_TAL, dA_TAL, eA_TAL, z_TAL)",
+      "status": "matched_published_2pn_harmonic_result",
+      "gauge_and_convention": "Einstein-frame harmonic gauge (S_phi = -2 g^{mu nu} d_mu phi d_nu phi / (16 pi G)); exact DEF <-> MW2013 dictionary verified against MW2013 Eq. (5a)-(5b) and JD2017 Appendix C H_2PK with 0 residual",
+      "reference": "Mirshekari & Will (2013), PRD 87, 084070; Julie & Deruelle (2017), PRD 95, 124054"
+    },
+    {
+      "id": "T07_third_order_sensitivities",
+      "sector": "Uncomputed 3rd-order adiabatic stellar sensitivities: betap_A (beta'_A), sigma3_A (sigma_A^(3)), kppg_A (kappa_A^(phi phi gamma)), kpgg_A (kappa_A^(phi gamma gamma))",
+      "status": "open_parameterized_unclosed_2pn_term",
+      "gauge_and_convention": "Kept as explicit symbolic parameters with exact proven partial derivatives d(e_4)/d(...) in the analytical formula; set to 0 only in the explicitly labeled closed-sector numerical column",
+      "reference": "Requires 3rd-order stellar BVP / perturbed-star calculation (not yet computed)"
+    },
+    {
+      "id": "T08_nonlinear_2pn_aether_bulk_fokker",
+      "sector": "Unclosed O(c_i) 2PN nonlinear Einstein-aether bulk Fokker integrals (O(eps^8) cubic aether-metric/aether-aether bulk self-interactions and 2PN w_i, h_i, Psi bulk fields)",
+      "status": "open_parameterized_unclosed_2pn_term",
+      "gauge_and_convention": "Explicitly parameterized on circular orbits by Delta_c2_v4r_ae_bulk, Delta_c2_v2r2_ae_bulk, Delta_c2_r3_ae_bulk (all vanish identically at c_1=c_2=c_14=0; exact virial derivative d(e_4)/d(Delta_c2) = -2)",
+      "reference": "Requires 4D O(eps^8) Einstein-aether bulk Fokker integration (not yet closed in literature or this script)"
+    }
+  ],
+  "symbolic_gates_summary": {
+    "passed_checks": 47,
+    "total_checks": 47,
+    "all_symbolic_passed": true,
+    "by_gate": {
+      "gate1_worldline_2pn_and_zero_double_counting": {
+        "passed": 10,
+        "total": 10
+      },
+      "gate2_gr_2pn_limit": {
+        "passed": 6,
+        "total": 6
+      },
+      "gate3_scalar_tensor_2pn_mw2013_jd2017": {
+        "passed": 3,
+        "total": 3
+      },
+      "gate4_1pn_tal_regression": {
+        "passed": 4,
+        "total": 4
+      },
+      "gate5_pure_ea_and_2pn_open_derivatives": {
+        "passed": 11,
+        "total": 11
+      },
+      "gate6_two_route_internal_consistency_and_first_law": {
+        "passed": 11,
+        "total": 11
+      },
+      "gate7_spa_2pn_phase_coupling": {
+        "passed": 2,
+        "total": 2
+      }
+    }
+  },
+  "symbolic_gates": {
+    "gate1_worldline_2pn_and_zero_double_counting": {
+      "K6_formula_exact": true,
+      "K6_gr_limit_is_1": true,
+      "K6_sigma2_linear_coeff": true,
+      "K6_sigma3_coeff": true,
+      "L2_worldline_tal_minus_st_body1_zero": true,
+      "L2_worldline_tal_minus_st_body2_zero": true,
+      "dL6_pp_vanishes_in_ST_limit": true,
+      "dL6_pp_zero_betap1_double_counting": true,
+      "dL6_pp_zero_betap2_double_counting": true,
+      "dL6_pp_coefficient_reconstruction": true
+    },
+    "gate2_gr_2pn_limit": {
+      "L2_st_coefficient_reconstruction": true,
+      "e2_GR_exact_match": true,
+      "e4_GR_exact_match": true,
+      "j2_GR_exact_match": true,
+      "j4_GR_exact_match": true,
+      "rho1_GR_harmonic_exact_match": true
+    },
+    "gate3_scalar_tensor_2pn_mw2013_jd2017": {
+      "mw2013_circular_eom_1pn_exact_zero": true,
+      "mw2013_circular_eom_2pn_exact_zero": true,
+      "jd2017_H_2PK_exact_hamiltonian_match": true
+    },
+    "gate4_1pn_tal_regression": {
+      "d_e2_d_sigma2_1_exact": true,
+      "d_e2_d_beta_1_exact": true,
+      "d_e2_d_kappa_1_exact": true,
+      "e2_TAL_ST_limit_matches_e2_ST": true
+    },
+    "gate5_pure_ea_and_2pn_open_derivatives": {
+      "pure_ea_1pn_test_particle_ppn_match": true,
+      "e4_TAL_ST_limit_matches_e4_ST": true,
+      "e4_TAL_GR_limit_exact": true,
+      "virial_de4_d_c2_v6_equals_minus_2": true,
+      "virial_de4_d_c2_v4r_equals_minus_2": true,
+      "virial_de4_d_c2_v2r2_equals_minus_2": true,
+      "virial_de4_d_c2_r3_equals_minus_2": true,
+      "de4_d_betap1_exact": true,
+      "de4_d_sigma3_1_exact": true,
+      "de4_d_kppg1_exact": true,
+      "de4_d_kpgg1_exact": true
+    },
+    "gate6_two_route_internal_consistency_and_first_law": {
+      "L01_cm_shift_compact_reconstruction": true,
+      "contact_transformation_eliminates_rdd": true,
+      "routeA_minus_routeB_E_0pn_1pn_2pn_zero": true,
+      "routeA_minus_routeB_J_0pn_1pn_2pn_zero": true,
+      "routeA_minus_routeB_e2_zero": true,
+      "routeA_minus_routeB_e4_zero": true,
+      "routeA_minus_routeB_rho1_zero": true,
+      "radius_contact_shift_identity": true,
+      "first_law_dE_dv_minus_Om_dJ_dv_zero": true,
+      "first_law_j2_equals_minus_2_e2": true,
+      "first_law_j4_equals_minus_e4": true
+    },
+    "gate7_spa_2pn_phase_coupling": {
+      "d_phi4_B0_d_e4_equals_30": true,
+      "d_phi2_B1_d_e4_equals_minus_20_over_3": true
+    }
+  },
+  "exact_symbolic_formulas": {
+    "K_A_6_kinetic": "(3*s2_A*s_A - 3*s2_A + s3_A + s_A**3 - 3*s_A**2 - s_A + 3)/(3*s_A + 3)",
+    "K_A_6_kinetic_latex": "\\frac{3 s_{2 A} s_{A} - 3 s_{2 A} + s_{3 A} + s_{A}^{3} - 3 s_{A}^{2} - s_{A} + 3}{3 s_{A} + 3}",
+    "dv_cm_1pn_abstract": "2*A1s*Gp*M*Omega*X2**3 - 2*A1s*Gp*M*Omega*X2**2 + 2*A2s*Gp*M*Omega*X2**3 - 4*A2s*Gp*M*Omega*X2**2 + 2*A2s*Gp*M*Omega*X2 + 2*Bvs*Gp*M*Omega*X2**3 - 3*Bvs*Gp*M*Omega*X2**2 + Bvs*Gp*M*Omega*X2 + K1s*Omega**3*X2**4*r**3/2 - K1s*Omega**3*X2**3*r**3/2 - K2s*Omega**3*X2**4*r**3/2 + 3*K2s*Omega**3*X2**3*r**3/2 - 3*K2s*Omega**3*X2**2*r**3/2 + K2s*Omega**3*X2*r**3/2",
+    "e2_ST_exact": "X2**2/12 + 2*X2*b1_s/3 - 2*X2*b2_s/3 - X2/12 + 2*b2_s/3 - 2*gbar_s/3 - 3/4",
+    "e4_ST_exact": "-X2**4/24 + X2**3*b1_s/3 - X2**3*b2_s/3 + X2**3/12 + 4*X2**2*b1_s**2/3 - 8*X2**2*b1_s*b2_s/3 + 8*X2**2*b1_s/3 + 4*X2**2*b2_s**2/3 + 11*X2**2*b2_s/3 - 2*X2**2*d1_s/3 - 2*X2**2*d2_s/3 - X2**2*e1_s/3 - X2**2*e2_s/3 - X2**2*gbar_s**2/3 - 11*X2**2*gbar_s/3 + 2*X2**2*z_s - 29*X2**2/12 + 8*X2*b1_s*b2_s/3 + 4*X2*b1_s*gbar_s/3 - 2*X2*b1_s - 8*X2*b2_s**2/3 - 4*X2*b2_s*gbar_s/3 - 13*X2*b2_s/3 + X2*d1_s/3 + X2*d2_s + 2*X2*e2_s/3 + X2*gbar_s**2/3 + 11*X2*gbar_s/3 - 2*X2*z_s + 19*X2/8 + 4*b2_s**2/3 + 4*b2_s*gbar_s/3 + b2_s + d1_s/3 - e2_s/3 - 19*gbar_s**2/12 - 14*gbar_s/3 - 27/8",
+    "rho1_ST_harmonic_exact": "-X2**2/3 - 2*X2*b1_s/3 + 2*X2*b2_s/3 + X2/3 - 2*b2_s/3 - gbar_s/3 - 1",
+    "rho2_ST_harmonic_exact": "X2**4/9 + 7*X2**3*b1_s/9 - 7*X2**3*b2_s/9 - 2*X2**3/9 - 8*X2**2*b1_s**2/9 + 16*X2**2*b1_s*b2_s/9 - 16*X2**2*b1_s/9 - 8*X2**2*b2_s**2/9 + 5*X2**2*b2_s/9 + X2**2*d1_s/3 + X2**2*d2_s/3 + X2**2*e1_s/6 + X2**2*e2_s/6 + X2**2*gbar_s**2/6 - 19*X2**2*gbar_s/9 - X2**2*z_s - 167*X2**2/36 - 16*X2*b1_s*b2_s/9 - 2*X2*b1_s*gbar_s/9 + X2*b1_s + 16*X2*b2_s**2/9 + 2*X2*b2_s*gbar_s/9 + 2*X2*b2_s/9 - 2*X2*d1_s/3 - X2*e2_s/3 - X2*gbar_s**2/6 + 19*X2*gbar_s/9 + X2*z_s + 19*X2/4 - 8*b2_s**2/9 - 2*b2_s*gbar_s/9 + d1_s/3 + e2_s/6 + 7*gbar_s**2/36 + gbar_s/3",
+    "e2_TAL_abstract": "c1_r2/3 - 2*c1_v2/3 - c1_v4/12",
+    "e4_TAL_abstract": "c1_r2**2/3 + 2*c1_r2*c1_v2/3 + c1_r2*c1_v4/3 + c1_v2**2/3 + c1_v2*c1_v4/3 + c1_v4**2/12 + 2*c2_acc - 2*c2_r3 - 2*c2_v2r2 - 2*c2_v4r - 2*c2_v6",
+    "d_e4_TAL_d_betap_1": "(-X2**2*c14**3*q2**3*sigma_1**2*sigma_2**3 - 3*X2**2*c14**3*q2**3*sigma_1**2*sigma_2**2 - 3*X2**2*c14**3*q2**3*sigma_1**2*sigma_2 - X2**2*c14**3*q2**3*sigma_1**2 - 2*X2**2*c14**3*q2**3*sigma_1*sigma_2**3 - 6*X2**2*c14**3*q2**3*sigma_1*sigma_2**2 - 6*X2**2*c14**3*q2**3*sigma_1*sigma_2 - 2*X2**2*c14**3*q2**3*sigma_1 - X2**2*c14**3*q2**3*sigma_2**3 - 3*X2**2*c14**3*q2**3*sigma_2**2 - 3*X2**2*c14**3*q2**3*sigma_2 - X2**2*c14**3*q2**3 + 6*X2**2*c14**2*q2**3*sigma_1**2*sigma_2**3 + 18*X2**2*c14**2*q2**3*sigma_1**2*sigma_2**2 + 18*X2**2*c14**2*q2**3*sigma_1**2*sigma_2 + 6*X2**2*c14**2*q2**3*sigma_1**2 + 12*X2**2*c14**2*q2**3*sigma_1*sigma_2**3 + 36*X2**2*c14**2*q2**3*sigma_1*sigma_2**2 + 36*X2**2*c14**2*q2**3*sigma_1*sigma_2 + 12*X2**2*c14**2*q2**3*sigma_1 + 6*X2**2*c14**2*q2**3*sigma_2**3 + 18*X2**2*c14**2*q2**3*sigma_2**2 + 18*X2**2*c14**2*q2**3*sigma_2 + 6*X2**2*c14**2*q2**3 - 12*X2**2*c14*q2**3*sigma_1**2*sigma_2**3 - 36*X2**2*c14*q2**3*sigma_1**2*sigma_2**2 - 36*X2**2*c14*q2**3*sigma_1**2*sigma_2 - 12*X2**2*c14*q2**3*sigma_1**2 - 24*X2**2*c14*q2**3*sigma_1*sigma_2**3 - 72*X2**2*c14*q2**3*sigma_1*sigma_2**2 - 72*X2**2*c14*q2**3*sigma_1*sigma_2 - 24*X2**2*c14*q2**3*sigma_1 - 12*X2**2*c14*q2**3*sigma_2**3 - 36*X2**2*c14*q2**3*sigma_2**2 - 36*X2**2*c14*q2**3*sigma_2 - 12*X2**2*c14*q2**3 + 8*X2**2*q2**3*sigma_1**2*sigma_2**3 + 24*X2**2*q2**3*sigma_1**2*sigma_2**2 + 24*X2**2*q2**3*sigma_1**2*sigma_2 + 8*X2**2*q2**3*sigma_1**2 + 16*X2**2*q2**3*sigma_1*sigma_2**3 + 48*X2**2*q2**3*sigma_1*sigma_2**2 + 48*X2**2*q2**3*sigma_1*sigma_2 + 16*X2**2*q2**3*sigma_1 + 8*X2**2*q2**3*sigma_2**3 + 24*X2**2*q2**3*sigma_2**2 + 24*X2**2*q2**3*sigma_2 + 8*X2**2*q2**3)/(3*c14**3*q1**3*q2**3*sigma_1**3*sigma_2**3 + 9*c14**3*q1**3*q2**3*sigma_1**3*sigma_2**2 + 9*c14**3*q1**3*q2**3*sigma_1**3*sigma_2 + 3*c14**3*q1**3*q2**3*sigma_1**3 + 9*c14**3*q1**3*q2**3*sigma_1**2*sigma_2**3 + 27*c14**3*q1**3*q2**3*sigma_1**2*sigma_2**2 + 27*c14**3*q1**3*q2**3*sigma_1**2*sigma_2 + 9*c14**3*q1**3*q2**3*sigma_1**2 + 9*c14**3*q1**3*q2**3*sigma_1*sigma_2**3 + 27*c14**3*q1**3*q2**3*sigma_1*sigma_2**2 + 27*c14**3*q1**3*q2**3*sigma_1*sigma_2 + 9*c14**3*q1**3*q2**3*sigma_1 + 3*c14**3*q1**3*q2**3*sigma_2**3 + 9*c14**3*q1**3*q2**3*sigma_2**2 + 9*c14**3*q1**3*q2**3*sigma_2 + 3*c14**3*q1**3*q2**3 - 18*c14**2*q1**3*q2**3*sigma_1**3*sigma_2**3 - 54*c14**2*q1**3*q2**3*sigma_1**3*sigma_2**2 - 54*c14**2*q1**3*q2**3*sigma_1**3*sigma_2 - 18*c14**2*q1**3*q2**3*sigma_1**3 - 54*c14**2*q1**3*q2**3*sigma_1**2*sigma_2**3 - 162*c14**2*q1**3*q2**3*sigma_1**2*sigma_2**2 - 162*c14**2*q1**3*q2**3*sigma_1**2*sigma_2 - 54*c14**2*q1**3*q2**3*sigma_1**2 - 54*c14**2*q1**3*q2**3*sigma_1*sigma_2**3 - 162*c14**2*q1**3*q2**3*sigma_1*sigma_2**2 - 162*c14**2*q1**3*q2**3*sigma_1*sigma_2 - 54*c14**2*q1**3*q2**3*sigma_1 - 18*c14**2*q1**3*q2**3*sigma_2**3 - 54*c14**2*q1**3*q2**3*sigma_2**2 - 54*c14**2*q1**3*q2**3*sigma_2 - 18*c14**2*q1**3*q2**3 - 18*c14**2*q1**2*q2**2*sigma_1**2*sigma_2**2 - 36*c14**2*q1**2*q2**2*sigma_1**2*sigma_2 - 18*c14**2*q1**2*q2**2*sigma_1**2 - 36*c14**2*q1**2*q2**2*sigma_1*sigma_2**2 - 72*c14**2*q1**2*q2**2*sigma_1*sigma_2 - 36*c14**2*q1**2*q2**2*sigma_1 - 18*c14**2*q1**2*q2**2*sigma_2**2 - 36*c14**2*q1**2*q2**2*sigma_2 - 18*c14**2*q1**2*q2**2 + 36*c14*q1**3*q2**3*sigma_1**3*sigma_2**3 + 108*c14*q1**3*q2**3*sigma_1**3*sigma_2**2 + 108*c14*q1**3*q2**3*sigma_1**3*sigma_2 + 36*c14*q1**3*q2**3*sigma_1**3 + 108*c14*q1**3*q2**3*sigma_1**2*sigma_2**3 + 324*c14*q1**3*q2**3*sigma_1**2*sigma_2**2 + 324*c14*q1**3*q2**3*sigma_1**2*sigma_2 + 108*c14*q1**3*q2**3*sigma_1**2 + 108*c14*q1**3*q2**3*sigma_1*sigma_2**3 + 324*c14*q1**3*q2**3*sigma_1*sigma_2**2 + 324*c14*q1**3*q2**3*sigma_1*sigma_2 + 108*c14*q1**3*q2**3*sigma_1 + 36*c14*q1**3*q2**3*sigma_2**3 + 108*c14*q1**3*q2**3*sigma_2**2 + 108*c14*q1**3*q2**3*sigma_2 + 36*c14*q1**3*q2**3 + 72*c14*q1**2*q2**2*sigma_1**2*sigma_2**2 + 144*c14*q1**2*q2**2*sigma_1**2*sigma_2 + 72*c14*q1**2*q2**2*sigma_1**2 + 144*c14*q1**2*q2**2*sigma_1*sigma_2**2 + 288*c14*q1**2*q2**2*sigma_1*sigma_2 + 144*c14*q1**2*q2**2*sigma_1 + 72*c14*q1**2*q2**2*sigma_2**2 + 144*c14*q1**2*q2**2*sigma_2 + 72*c14*q1**2*q2**2 + 36*c14*q1*q2*sigma_1*sigma_2 + 36*c14*q1*q2*sigma_1 + 36*c14*q1*q2*sigma_2 + 36*c14*q1*q2 - 24*q1**3*q2**3*sigma_1**3*sigma_2**3 - 72*q1**3*q2**3*sigma_1**3*sigma_2**2 - 72*q1**3*q2**3*sigma_1**3*sigma_2 - 24*q1**3*q2**3*sigma_1**3 - 72*q1**3*q2**3*sigma_1**2*sigma_2**3 - 216*q1**3*q2**3*sigma_1**2*sigma_2**2 - 216*q1**3*q2**3*sigma_1**2*sigma_2 - 72*q1**3*q2**3*sigma_1**2 - 72*q1**3*q2**3*sigma_1*sigma_2**3 - 216*q1**3*q2**3*sigma_1*sigma_2**2 - 216*q1**3*q2**3*sigma_1*sigma_2 - 72*q1**3*q2**3*sigma_1 - 24*q1**3*q2**3*sigma_2**3 - 72*q1**3*q2**3*sigma_2**2 - 72*q1**3*q2**3*sigma_2 - 24*q1**3*q2**3 - 72*q1**2*q2**2*sigma_1**2*sigma_2**2 - 144*q1**2*q2**2*sigma_1**2*sigma_2 - 72*q1**2*q2**2*sigma_1**2 - 144*q1**2*q2**2*sigma_1*sigma_2**2 - 288*q1**2*q2**2*sigma_1*sigma_2 - 144*q1**2*q2**2*sigma_1 - 72*q1**2*q2**2*sigma_2**2 - 144*q1**2*q2**2*sigma_2 - 72*q1**2*q2**2 - 72*q1*q2*sigma_1*sigma_2 - 72*q1*q2*sigma_1 - 72*q1*q2*sigma_2 - 72*q1*q2 - 24)",
+    "d_e4_TAL_d_sigma3_1": "-X2**5/(24*sigma_1 + 24)",
+    "d_e4_TAL_d_kppg_1": "(-X2**3*c14**2*q2**2*sigma_1*sigma_2**2 - 2*X2**3*c14**2*q2**2*sigma_1*sigma_2 - X2**3*c14**2*q2**2*sigma_1 - X2**3*c14**2*q2**2*sigma_2**2 - 2*X2**3*c14**2*q2**2*sigma_2 - X2**3*c14**2*q2**2 + 4*X2**3*c14*q2**2*sigma_1*sigma_2**2 + 8*X2**3*c14*q2**2*sigma_1*sigma_2 + 4*X2**3*c14*q2**2*sigma_1 + 4*X2**3*c14*q2**2*sigma_2**2 + 8*X2**3*c14*q2**2*sigma_2 + 4*X2**3*c14*q2**2 - 4*X2**3*q2**2*sigma_1*sigma_2**2 - 8*X2**3*q2**2*sigma_1*sigma_2 - 4*X2**3*q2**2*sigma_1 - 4*X2**3*q2**2*sigma_2**2 - 8*X2**3*q2**2*sigma_2 - 4*X2**3*q2**2)/(2*c14**2*q1**2*q2**2*sigma_1**2*sigma_2**2 + 4*c14**2*q1**2*q2**2*sigma_1**2*sigma_2 + 2*c14**2*q1**2*q2**2*sigma_1**2 + 4*c14**2*q1**2*q2**2*sigma_1*sigma_2**2 + 8*c14**2*q1**2*q2**2*sigma_1*sigma_2 + 4*c14**2*q1**2*q2**2*sigma_1 + 2*c14**2*q1**2*q2**2*sigma_2**2 + 4*c14**2*q1**2*q2**2*sigma_2 + 2*c14**2*q1**2*q2**2 - 8*c14*q1**2*q2**2*sigma_1**2*sigma_2**2 - 16*c14*q1**2*q2**2*sigma_1**2*sigma_2 - 8*c14*q1**2*q2**2*sigma_1**2 - 16*c14*q1**2*q2**2*sigma_1*sigma_2**2 - 32*c14*q1**2*q2**2*sigma_1*sigma_2 - 16*c14*q1**2*q2**2*sigma_1 - 8*c14*q1**2*q2**2*sigma_2**2 - 16*c14*q1**2*q2**2*sigma_2 - 8*c14*q1**2*q2**2 - 8*c14*q1*q2*sigma_1*sigma_2 - 8*c14*q1*q2*sigma_1 - 8*c14*q1*q2*sigma_2 - 8*c14*q1*q2 + 8*q1**2*q2**2*sigma_1**2*sigma_2**2 + 16*q1**2*q2**2*sigma_1**2*sigma_2 + 8*q1**2*q2**2*sigma_1**2 + 16*q1**2*q2**2*sigma_1*sigma_2**2 + 32*q1**2*q2**2*sigma_1*sigma_2 + 16*q1**2*q2**2*sigma_1 + 8*q1**2*q2**2*sigma_2**2 + 16*q1**2*q2**2*sigma_2 + 8*q1**2*q2**2 + 16*q1*q2*sigma_1*sigma_2 + 16*q1*q2*sigma_1 + 16*q1*q2*sigma_2 + 16*q1*q2 + 8)",
+    "d_e4_TAL_d_kpgg_1": "(-X2**4*c14*q2*sigma_2 - X2**4*c14*q2 + 2*X2**4*q2*sigma_2 + 2*X2**4*q2)/(4*c14*q1*q2*sigma_1*sigma_2 + 4*c14*q1*q2*sigma_1 + 4*c14*q1*q2*sigma_2 + 4*c14*q1*q2 - 8*q1*q2*sigma_1*sigma_2 - 8*q1*q2*sigma_1 - 8*q1*q2*sigma_2 - 8*q1*q2 - 8)",
+    "d_e4_TAL_d_Delta_c2_ae_bulk": "-2",
+    "phi4_B0_spa": "-20*e2_p*p2_p + 30*e4_p + 10*p2_p**2 - 10*p4_p"
+  },
+  "benchmark_numerical_evaluations": [
+    {
+      "binary": "G2_hc0.25 + G2_hc0.25",
+      "star_1": "G2_hc0.25",
+      "star_2": "G2_hc0.25",
+      "X1": 0.5,
+      "X2": 0.5,
+      "nu": 0.25,
+      "q1": -0.0016367175076722295,
+      "q2": -0.0016367175076722295,
+      "e2_GR": -0.7708333333333334,
+      "e2_TAL": -0.7708320011776257,
+      "Delta_e2_TAL": 1.3321557076340085e-06,
+      "e4_GR": -2.7838541666666665,
+      "e4_TAL_closed_sector": -2.783823582768859,
+      "Delta_e4_TAL_closed_sector": 3.0583897807634486e-05,
+      "Delta_e4_from_sigma2_alone": 1.6596396701373806e-08,
+      "rho1_GR_harmonic": -0.9166666666666666,
+      "rho1_TAL_harmonic": -0.916667244854851,
+      "Delta_rho1_TAL_harmonic": -5.781881843303083e-07,
+      "rho2_GR_harmonic": 1.1944444444444444,
+      "rho2_TAL_closed_sector_harmonic": 1.1944391354698085,
+      "Delta_rho2_TAL_closed_sector_harmonic": -5.3089746359091805e-06,
+      "partial_derivatives_Delta_e4": {
+        "d_Delta_e4_d_sigma2_1": -0.0013022524040424699,
+        "d_Delta_e4_d_sigma2_2": -0.001302252404043133,
+        "d_Delta_e4_d_betap_1": 3.653748781600641e-10,
+        "d_Delta_e4_d_betap_2": 3.653748781600642e-10,
+        "d_Delta_e4_d_sigma3_1": -0.0013020804301857203,
+        "d_Delta_e4_d_sigma3_2": -0.0013020804301857203,
+        "d_Delta_e4_d_kppg_1": -1.674273156579301e-07,
+        "d_Delta_e4_d_kpgg_1": 2.557364842157165e-05,
+        "d_Delta_e4_d_Delta_c2_v4r_ae_bulk": -2.0,
+        "d_Delta_e4_d_Delta_c2_v2r2_ae_bulk": -2.0,
+        "d_Delta_e4_d_Delta_c2_r3_ae_bulk": -2.0
+      }
+    },
+    {
+      "binary": "G2_hc0.25 + G1p8_hc0.20",
+      "star_1": "G2_hc0.25",
+      "star_2": "G1p8_hc0.20",
+      "X1": 0.4898219470801879,
+      "X2": 0.5101780529198121,
+      "nu": 0.2498964072387615,
+      "q1": -0.0016367175076722295,
+      "q2": -0.0017056705013163472,
+      "e2_GR": -0.7708247006032302,
+      "e2_TAL": -0.7708230960216296,
+      "Delta_e2_TAL": 1.6045816005894054e-06,
+      "e4_GR": -2.7840980417392265,
+      "e4_TAL_closed_sector": -2.7840673480008733,
+      "Delta_e4_TAL_closed_sector": 3.0693738353182454e-05,
+      "Delta_e4_from_sigma2_alone": 1.3486117556027466e-08,
+      "rho1_GR_harmonic": -0.9167011975870795,
+      "rho1_TAL_harmonic": -0.9167015711250084,
+      "Delta_rho1_TAL_harmonic": -3.7353792892158566e-07,
+      "rho2_GR_harmonic": 1.193946624867544,
+      "rho2_TAL_closed_sector_harmonic": 1.1939412209133267,
+      "Delta_rho2_TAL_closed_sector_harmonic": -5.4039542174422195e-06,
+      "partial_derivatives_Delta_e4": {
+        "d_Delta_e4_d_sigma2_1": 0.0011478454974642588,
+        "d_Delta_e4_d_sigma2_2": -0.003469603015646928,
+        "d_Delta_e4_d_betap_1": 4.3053250573674744e-10,
+        "d_Delta_e4_d_betap_2": 3.5065074874145897e-10,
+        "d_Delta_e4_d_sigma3_1": -0.0014401132623571432,
+        "d_Delta_e4_d_sigma3_2": -0.0011748410440905633,
+        "d_Delta_e4_d_kppg_1": -1.9316307151360972e-07,
+        "d_Delta_e4_d_kpgg_1": 2.8888234685649656e-05,
+        "d_Delta_e4_d_Delta_c2_v4r_ae_bulk": -2.0,
+        "d_Delta_e4_d_Delta_c2_v2r2_ae_bulk": -2.0,
+        "d_Delta_e4_d_Delta_c2_r3_ae_bulk": -2.0
+      }
+    },
+    {
+      "binary": "G1p8_hc0.20 + G1p8_hc0.20",
+      "star_1": "G1p8_hc0.20",
+      "star_2": "G1p8_hc0.20",
+      "X1": 0.5,
+      "X2": 0.5,
+      "nu": 0.25,
+      "q1": -0.0017056705013163472,
+      "q2": -0.0017056705013163472,
+      "e2_GR": -0.7708333333333334,
+      "e2_TAL": -0.7708314433866097,
+      "Delta_e2_TAL": 1.8899467236765943e-06,
+      "e4_GR": -2.7838541666666665,
+      "e4_TAL_closed_sector": -2.7838233537881276,
+      "Delta_e4_TAL_closed_sector": 3.081287853889947e-05,
+      "Delta_e4_from_sigma2_alone": 1.561421170137578e-08,
+      "rho1_GR_harmonic": -0.9166666666666666,
+      "rho1_TAL_harmonic": -0.9166668257820734,
+      "Delta_rho1_TAL_harmonic": -1.5911540673929636e-07,
+      "rho2_GR_harmonic": 1.1944444444444444,
+      "rho2_TAL_closed_sector_harmonic": 1.1944389401405577,
+      "Delta_rho2_TAL_closed_sector_harmonic": -5.504303886683104e-06,
+      "partial_derivatives_Delta_e4": {
+        "d_Delta_e4_d_sigma2_1": -0.001302258072893081,
+        "d_Delta_e4_d_sigma2_2": -0.0013022580728929852,
+        "d_Delta_e4_d_betap_1": 4.1352523807251145e-10,
+        "d_Delta_e4_d_betap_2": 4.135252380725115e-10,
+        "d_Delta_e4_d_sigma3_1": -0.0013020807868278843,
+        "d_Delta_e4_d_sigma3_2": -0.0013020807868278843,
+        "d_Delta_e4_d_kppg_1": -1.8183127268795247e-07,
+        "d_Delta_e4_d_kpgg_1": 2.665102286656807e-05,
+        "d_Delta_e4_d_Delta_c2_v4r_ae_bulk": -2.0,
+        "d_Delta_e4_d_Delta_c2_v2r2_ae_bulk": -2.0,
+        "d_Delta_e4_d_Delta_c2_r3_ae_bulk": -2.0
+      }
+    }
+  ]
+}
