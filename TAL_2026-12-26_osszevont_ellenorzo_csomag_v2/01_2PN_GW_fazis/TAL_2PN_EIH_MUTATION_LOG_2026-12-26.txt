@@ -1,0 +1,20 @@
+TAL 2PN Conservative EIH — Isolated Scratch Mutation Log (2026-12-26)
+Workers: 8 | Total wall time: 44.34 s | Rejected: 8/8
+========================================================================================
+[REJECTED] M1_GR_2PN_coeff: Perturb 2PN GR kinetic coefficient 1/16 -> 3/32 in L2_st_half_circ | exit=1 stderr_empty=True all_passed=False wall=43.24s
+   failed_gates (5): gate2_gr_2pn_limit.e4_GR_exact_match, gate2_gr_2pn_limit.j4_GR_exact_match, gate3_scalar_tensor_2pn_mw2013_jd2017.mw2013_circular_eom_2pn_exact_zero, gate3_scalar_tensor_2pn_mw2013_jd2017.jd2017_H_2PK_exact_hamiltonian_match, gate5_pure_ea_and_2pn_open_derivatives.e4_TAL_GR_limit_exact
+[REJECTED] M2_ST_beta_sign: Flip sign of b1_TAL (+1/2 -> -1/2) | exit=1 stderr_empty=True all_passed=False wall=41.78s
+   failed_gates (1): gate5_pure_ea_and_2pn_open_derivatives.e4_TAL_ST_limit_matches_e4_ST
+[REJECTED] M3_drop_sigma2_worldline: Drop sigma2_A term from worldline ln_m expansion | exit=1 stderr_empty=True all_passed=False wall=43.76s
+   failed_gates (2): gate1_worldline_2pn_and_zero_double_counting.K6_formula_exact, gate1_worldline_2pn_and_zero_double_counting.K6_sigma2_linear_coeff
+[REJECTED] M4_drop_1PN_CM_shift: Zero out 1PN center-of-mass velocity shift dv1_sol | exit=1 stderr_empty=True all_passed=False wall=36.79s
+   failed_gates (1): gate3_scalar_tensor_2pn_mw2013_jd2017.jd2017_H_2PK_exact_hamiltonian_match
+[REJECTED] M5_broken_contact_Ostrogradsky: Flip sign of 2PN contact transformation delta_r_contact | exit=1 stderr_empty=True all_passed=False wall=40.72s
+   failed_gates (6): gate3_scalar_tensor_2pn_mw2013_jd2017.jd2017_H_2PK_exact_hamiltonian_match, gate6_two_route_internal_consistency_and_first_law.contact_transformation_eliminates_rdd, gate6_two_route_internal_consistency_and_first_law.routeA_minus_routeB_E_0pn_1pn_2pn_zero, gate6_two_route_internal_consistency_and_first_law.routeA_minus_routeB_J_0pn_1pn_2pn_zero, gate6_two_route_internal_consistency_and_first_law.routeA_minus_routeB_e4_zero, gate6_two_route_internal_consistency_and_first_law.radius_contact_shift_identity
+[REJECTED] M6_broken_RouteB_Hamiltonian: Flip sign of quadratic Legendre term in canonical 2PN Hamiltonian H_red | exit=1 stderr_empty=True all_passed=False wall=44.31s
+   failed_gates (5): gate3_scalar_tensor_2pn_mw2013_jd2017.jd2017_H_2PK_exact_hamiltonian_match, gate6_two_route_internal_consistency_and_first_law.routeA_minus_routeB_E_0pn_1pn_2pn_zero, gate6_two_route_internal_consistency_and_first_law.routeA_minus_routeB_J_0pn_1pn_2pn_zero, gate6_two_route_internal_consistency_and_first_law.routeA_minus_routeB_e4_zero, gate6_two_route_internal_consistency_and_first_law.radius_contact_shift_identity
+[REJECTED] M7_broken_first_law: Corrupt Noether energy definition Om * dL/dOm - L -> 2 * Om * dL/dOm - L | exit=1 stderr_empty=True all_passed=False wall=42.97s
+   failed_gates (21): gate2_gr_2pn_limit.e2_GR_exact_match, gate2_gr_2pn_limit.e4_GR_exact_match, gate4_1pn_tal_regression.d_e2_d_sigma2_1_exact, gate4_1pn_tal_regression.d_e2_d_beta_1_exact, gate4_1pn_tal_regression.d_e2_d_kappa_1_exact, gate5_pure_ea_and_2pn_open_derivatives.pure_ea_1pn_test_particle_ppn_match
+[REJECTED] M8_NaN_overwrite_guard: Inject NaN into G2_hc0.25 sigma2 benchmark with pre-existing passing JSON | exit=1 stderr_empty=True all_passed=False wall=40.72s
+   error: FloatingPointError: Non-finite numerical value for 'G2_hc0.25 + G2_hc0.25:e2_TAL': nan
+========================================================================================

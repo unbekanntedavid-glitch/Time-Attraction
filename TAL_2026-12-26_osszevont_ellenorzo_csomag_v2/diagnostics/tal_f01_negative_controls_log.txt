@@ -1,0 +1,23 @@
+F01 negative controls: B01 diagnostic --verify-json CLI and 06 --use-bvp-from CLI
+License: CC BY-NC 4.0 International -- (c) 2026 David Szabolcsi (ORCID: 0009-0005-6300-074X)
+[OK] comparator case 1_rounding_within_1e-15: got=True expected=True
+[OK] comparator case 2_finite_rel_err_gt_1e-12: got=False expected=False
+[OK] comparator case 3_exact_zero: got=True expected=True
+[OK] comparator case 4_zero_vs_tiny_nonzero: got=False expected=False
+[OK] comparator case 5_bool_vs_int: got=True expected=True
+[OK] comparator case 6_nan_rejected: got=True expected=True
+[OK] comparator case 7_inf_rejected: got=True expected=True
+[OK] comparator case 8_tiny_scale_rel_err: got=True expected=True
+Comparator unit tests passed: 8/8
+[OK] intact diagnostic: exit=0 gates=5/5 (expected exit 0, 5/5)
+[REJECTED_OK] diagnostic corruption 1: raw surviving benchmark star SLy4 2.01 M_sun: kappa_A -> NaN || exit=1 failed_gates=['G1_grid_and_solver_accuracy', 'G5_all_5_sensitivities_coupling_transfer']
+[REJECTED_OK] diagnostic corruption 2: all 20 raw surviving benchmark stars: sigma_A -> 0 || exit=1 failed_gates=['G1_grid_and_solver_accuracy', 'G3_b01_three_controls', 'G5_all_5_sensitivities_coupling_transfer']
+[REJECTED_OK] diagnostic corruption 3: 20 transfer rows replaced by the same single row (SLy4 1.20 M_sun) 20 times || exit=1 failed_gates=['G5_all_5_sensitivities_coupling_transfer']
+[REJECTED_OK] diagnostic corruption 4: grid slice #20 (MPA1 1.46 M_sun, c14=4e-06): M_Msun -> 99 and rows[3] (ratio 2.2) sigma_A_shooting -> 99; stored summary maxima unchanged || exit=1 failed_gates=['G1_grid_and_solver_accuracy']
+[REJECTED_OK] diagnostic corruption 5: stored surviving control APR4 J1738 pdot_D_over_pdot_GR -> 100; stored passes_* unchanged || exit=1 failed_gates=['G3_b01_three_controls']
+[REJECTED_OK] diagnostic corruption 6: transfer row #4 (SLy4 2.01 M_sun): raw new kappa_A -> 123 || exit=1 failed_gates=['G5_all_5_sensitivities_coupling_transfer']
+[REJECTED_OK] diagnostic corruption 7: all 16 raw excluded control stars: sigma_A -> 0; derived stored controls unchanged || exit=1 failed_gates=['G1_grid_and_solver_accuracy', 'G3_b01_three_controls']
+Diagnostic corruptions rejected: 7/7
+[OK] intact 06 replay: exit=0 all_passed=True gates=10/10 (expected exit 0, 10/10)
+[REJECTED_OK] 06 finite production corruption 8: SLy4 2.01 M_sun surviving benchmark star sigma_A 2.506733051655043e-06 -> 2.506733051655043e-05; stored checks/controls untouched || exit=1 fresh all_passed=False gates=9/10 gate_8_surviving_benchmark_allowed=False recomputed_from_raw ratio_0348=6.3617172165047275 ratio_1738=0.14293900056447922
+SUMMARY: ALL F01 NEGATIVE CONTROLS BEHAVE AS REQUIRED

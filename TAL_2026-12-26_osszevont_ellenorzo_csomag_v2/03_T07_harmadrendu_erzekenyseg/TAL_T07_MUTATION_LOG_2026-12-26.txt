@@ -1,0 +1,26 @@
+TAL T07 Third-Order Sensitivity Isolated Scratch-Mutation Audit Log
+License: CC BY-NC 4.0 International -- (c) 2026 David Szabolcsi (ORCID: 0009-0005-6300-074X)
+Summary: 7/7 mutations rejected cleanly in 443.94 s
+----------------------------------------------------------------------------------------
+[M01_stencil_order_corrupt] rejected=True exit_code=1 json_all_passed=False elapsed=148.33s
+  desc:   Corrupt 5-point second-derivative stencil center weight (-30.0 -> -28.0) in _d2_5pt
+  stdout: M_STAR all_passed=False t07_ok=False mass_ok=True bp_rel=7.500e-01
+[M02_betap_sign_flip] rejected=True exit_code=1 json_all_passed=False elapsed=148.56s
+  desc:   Flip sign of fine-step betap_A in _solve_t07_for_star (breaks fixed-Mb step-halving gate)
+  stdout: M_STAR all_passed=False t07_ok=False mass_ok=True bp_rel=2.000e+00
+[M03_polytrope_regression_corrupt] rejected=True exit_code=1 json_all_passed=False elapsed=146.64s
+  desc:   Corrupt polytropic benchmark K (100.0 -> 105.0) in _solve_t07_for_star
+  stdout: M_STAR all_passed=False t07_ok=True mass_ok=True bp_rel=1.004e-04
+[M04_t07_kppg_spa_sign_flip] rejected=True exit_code=1 json_all_passed=False elapsed=35.09s
+  desc:   Flip sign of mixed 3rd-order sensitivity kppg_A (-kppg1, -kppg2) in EIH/SPA propagation
+  stdout: M_SPA all_passed=False e4_rel=1.601e+00
+[M05_step_halving_gate_corrupt] rejected=True exit_code=1 json_all_passed=False elapsed=147.44s
+  desc:   Inject +5% bias into fine-step kppg_fine to break step-halving convergence gate
+  stdout: M_STAR all_passed=False t07_ok=False mass_ok=True bp_rel=5.817e-05
+[M06_mass_deriv_step_halving_corrupt] rejected=True exit_code=1 json_all_passed=False elapsed=148.96s
+  desc:   Corrupt fine mass-step denominator (2.0 -> 1.9) in _mass_deriv to break mass step-halving gate
+  stdout: M_STAR all_passed=False t07_ok=True mass_ok=False bp_rel=5.817e-05
+[M07_production_runtime_error_stale_json] rejected=True exit_code=1 json_all_passed=False elapsed=0.69s
+  desc:   Pre-seed stale all_passed=True JSON, inject early RuntimeError in run_pipeline, invoke real CLI entry point
+  stdout: M07_PRODUCTION_STALE_JSON_OVERWRITTEN_OK
+----------------------------------------------------------------------------------------

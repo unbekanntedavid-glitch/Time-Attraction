@@ -1,0 +1,358 @@
+{
+  "model": "TAL_dipole_radiation_d2_d4_d5_d6_2PN_2026-12-26",
+  "license": "CC BY-NC 4.0 International -- (c) 2026 David Szabolcsi (ORCID: 0009-0005-6300-074X)",
+  "all_passed": true,
+  "passed_gates_count": 71,
+  "total_gates_count": 71,
+  "runtime_seconds": 53.47,
+  "methodological_scope": {
+    "internal_radiative_consistency_note": "Gate 4 (Route A 3D Cartesian radiative multipole tensors I_{S,i}, I_{S,ij}, I_{S,ijk}, Sigma_i with EL circular-orbit reduction vs. Route B direct m=1,2 complex Fourier harmonic Parseval decomposition and algebraic omega^2(r) inversion) is a strong internal consistency test of the radiative circular-orbit reduction. It is NOT an independent proof of 4D near-zone / wave-zone field elimination.",
+    "closed_vs_open_scope": "Closed sectors: exact 0PN TAL scalar dipole d_{2,S}^TAL and c_13=0 EA spin-1/spin-0 dipole d_{2,EA}^TAL (Foster 2006 / YBBY 2014), exact 1PN orbital-radius reduction 2*rho_1^TAL across all dipole channels, exact 1PN beta_A scalar dipole source, exact wave-zone retardation m=1 octupole-dipole interference (-1/5) and quadrupole-dipole bridge Delta_d4_qd_interf (zero double counting with accepted f_0^TAL(q_bar)), exact pure-ST d_4^ST and 1.5PN scalar dipole tail d_5^ST (Lang 2015 / SMB16 Eqs. B2/B8), exact pole-free pure-ST 2PN-relative dipole d_{6,ST,reg} (zero double counting with accepted f_2^TAL_nondip), and exact 2PN orbital-radius reduction (2*rho_2^TAL + rho_1^2). Explicitly open/parameterized sectors: Delta_d4_S_disf_ae_open, Delta_d4_EA_S1_open, Delta_d4_EA_S0_open, Delta_d4_cross_open, Delta_d5_EA_tail_open, Delta_d6_S_nz_open, Delta_d6_EA_nz_open, and Delta_d6_cross_open.",
+    "nonzero_denominator_conditions": [
+      "1 - c14/2 != 0",
+      "c1 != 0",
+      "c2 != 0",
+      "c14 != 0 (in pure EA mode expressions; smooth decoupling limit c_i -> 0 verified)",
+      "2 + 3*c2 != 0",
+      "c_V > 0, c_S > 0",
+      "1 + sigma_1 != 0",
+      "1 + sigma_2 != 0",
+      "G_eff = G_E/((1+sigma_1)(1+sigma_2)) + G*q1*q2 != 0",
+      "f0_TAL != 0 (in QD SPA phase expansion)",
+      "d2_TAL != 0 (in DD SPA phase expansion)",
+      "M != 0, X1 != 0, X2 != 0"
+    ],
+    "sgr_v2_benchmark_source_sha256": "437f7964954e81ae2272dc0bfeb8659a9b99e26b43dd51b2da7578aedf73b960"
+  },
+  "provenance_ledger": [
+    {
+      "id": "D01_TAL_scalar_0pn_dipole_d2S",
+      "sector": "0PN massless TAL scalar dipole flux d_{2,S}^TAL = (5/96)*(G/G_eff)*(Delta q)^2",
+      "status": "derived_from_4d_action_in_script",
+      "gauge_and_convention": "Einstein-frame action S_phi = -(1/(8 pi G)) int sqrt(-g) (d phi)^2 - sum_A int m_A(phi, gamma_A) d tau_A; I_{S,i} = mu*(q1 - q2)*x_i, normalized to (32/5)*(nu^2/G_eff)*x^4",
+      "reference": "Derived in this script via both Route A (Cartesian I_{S,i}) and Route B (m=1 Fourier harmonic); matches Lang (2015) and Sennett-Marsat-Buonanno (2016) with 0 residual"
+    },
+    {
+      "id": "D02_1PN_EIH_orbital_radius_reduction_2rho1",
+      "sector": "1PN circular-orbit radius reduction r^2(x) -> 1 + 2*rho_1^TAL*x feeding into scalar and EA dipole channels",
+      "status": "derived_from_4d_action_in_script",
+      "gauge_and_convention": "Harmonic/PN gauge circular-orbit EOM derived directly from L_0 + L_1^TAL (exact match to accepted 1PN EIH, 2PN conservative EIH, and 1PN non-dipole packages)",
+      "reference": "Derived in this script via Route A (EL dL/dr=0) and Route B (algebraic Omega^2(r) inversion)"
+    },
+    {
+      "id": "D03_1PN_beta_scalar_dipole_source",
+      "sector": "1PN beta_A-induced scalar dipole source shift -2*(5/96)*(G/G_eff)^2*Delta_q*(X2*be1*q2/(1+sig1) - X1*be2*q1/(1+sig2))",
+      "status": "derived_from_4d_action_in_script",
+      "gauge_and_convention": "From q_A^eff = q_A + beta_A * phi_A / (1 + sigma_A) with phi_1 = -G*m_2*q_2/r, phi_2 = -G*m_1*q_1/r on circular orbit",
+      "reference": "Derived directly from adiabatic point-particle skeleton action; matches SMB16 f_2^d beta-sector with 0 residual"
+    },
+    {
+      "id": "D04_wavezone_retardation_octupole_dipole_interference",
+      "sector": "Wave-zone retardation m=1 scalar octupole-dipole interference (-1/5 factor) and exact quadrupole-dipole bridge Delta d_{4,S,qd-interf} = (1/6)*(G/G_eff)*(q_+^2 - q_bar^2)",
+      "status": "derived_from_4d_action_in_script",
+      "gauge_and_convention": "Spherical-average interference 2*<dot_phi_1*dot_phi_3> via Route A and Route B; exact bridge between physical q_bar-quadrupole f_{0,S}^TAL and SMB16 q_+-quadrupole split ensuring zero double counting",
+      "reference": "Derived in this script via Route A and Route B; exact identity f0_ST(q_bar) + d4_ST_pure + Delta_d4_qd == F_0PN^ST_tot verified"
+    },
+    {
+      "id": "D05_2PN_EIH_orbital_radius_reduction_2rho2_plus_rho1sq",
+      "sector": "2PN circular-orbit radius reduction r^2(x) -> (2*rho_2^TAL + (rho_1^TAL)^2)*x^2 feeding into d_6^TAL",
+      "status": "derived_from_4d_action_in_script",
+      "gauge_and_convention": "Exact expansion of (1 + rho_1*x + rho_2*x^2)^2 to O(x^2) using accepted 2PN conservative EIH harmonic rho_2^TAL",
+      "reference": "Derived in this script; linked to accepted 2PN conservative EIH package (2026-12-26)"
+    },
+    {
+      "id": "D06_EA_c13zero_0pn_dipole_d2EA",
+      "sector": "0PN c_13 = 0 Einstein-aether spin-1 (c_V) and spin-0 (c_S) dipole flux d_{2,EA}^TAL = (5/24)*(G/G_eff)*(Delta s)^2*[1/(c14*c_V^3) + 1/(c14*(2-c14)*c_S^3)]",
+      "status": "matched_published_dipole_flux_result",
+      "gauge_and_convention": "c_13 = 0 slice (c_3 = -c_1, c_4 = c_14 - c_1), V_CM = 0, s_A = sigma_A/(1+sigma_A), Delta s = s_1 - s_2; smooth c_i -> 0 decoupling limit verified symbolically",
+      "reference": "Foster (2006), PRD 73, 104012; Yagi, Blas, Barausse & Yunes (2014), PRD 89, 084067 Eqs. (107)-(114) and Erratum PRD 90, 069901"
+    },
+    {
+      "id": "D07_ST_1PN_dipole_d4_and_1p5PN_tail_d5",
+      "sector": "1PN-relative pure-ST scalar dipole flux d_4^ST (exact match to f_2^d) and 1.5PN-relative scalar dipole tail d_5^ST = (2 + bar_gamma)*pi*d_{2,S}^ST (exact match to f_3^d)",
+      "status": "matched_published_dipole_flux_result",
+      "gauge_and_convention": "Massless Einstein-frame harmonic gauge; exact cancellation of all Jordan-frame a0 dependence and all 1/S_- and 1/gamma poles verified symbolically",
+      "reference": "Lang (2015), PRD 91, 084027; Sennett, Marsat & Buonanno (2016), PRD 94, 084003 Eqs. (B2) and (B8)"
+    },
+    {
+      "id": "D08_ST_2PN_dipole_d6_regular_zero_double_counting",
+      "sector": "2PN-relative (1PN GR order) pure-ST dipole residual d_{6,ST,reg} = F_{1PN}^{ST,tot} - f_2^{ST,nondip}",
+      "status": "matched_published_dipole_flux_result",
+      "gauge_and_convention": "Regularized against accepted 1PN non-dipole f_2^ST_nondip: artificial 1/(q1^2 q2^2) split-pole cancels identically, denominator is 4032*(1+q1*q2)^5, divisible by (q1-q2), zero double counting",
+      "reference": "Lang (2015), PRD 91, 084027; Sennett, Marsat & Buonanno (2016), PRD 94, 084003 Eq. (B2) f_4^DD"
+    },
+    {
+      "id": "D09_open_1PN_EA_and_disformal_dipole_sources",
+      "sector": "Unclosed 1PN disformal/aether scalar dipole source, 1PN EA spin-1/spin-0 dipole radiative sources, scalar-EA cross term, and 1.5PN EA dipole tail",
+      "status": "open_parameterized_unclosed_dipole_term",
+      "gauge_and_convention": "Parameterized by Delta_d4_S_disf_ae_open, Delta_d4_EA_S1_open, Delta_d4_EA_S0_open, Delta_d4_cross_open, Delta_d5_EA_tail_open with exact partial derivatives; vanish identically for symmetric binaries",
+      "reference": "Open 4D wave-zone / near-zone field-elimination terms; not invented or absorbed into closed sector"
+    },
+    {
+      "id": "D10_open_2PN_nearzone_dipole_integrals_and_cross_terms",
+      "sector": "Unclosed 2PN near-zone nonlinear dipole field integrals and EA-scalar cross terms in d_6^TAL",
+      "status": "open_parameterized_unclosed_dipole_term",
+      "gauge_and_convention": "Parameterized by Delta_d6_S_nz_open, Delta_d6_EA_nz_open, Delta_d6_cross_open with exact partial derivatives; vanish identically for symmetric binaries",
+      "reference": "Open 4D 2PN near-zone dipole field-elimination terms; not invented or absorbed into closed sector"
+    }
+  ],
+  "gates": {
+    "gate1_0pn_dipole_EA_and_smooth_decoupling": {
+      "d2_S_exact_5_over_96_G_over_Geff_dq2": true,
+      "d2_EA_exact_YBBY_5_over_32_C_EA": true,
+      "d2_EA_exact_5_over_24_spin1_plus_spin0": true,
+      "d2_EA_smooth_ci_to_0_limit_is_zero": true,
+      "d2_EA_smooth_ci_to_0_O_eps_finite": true
+    },
+    "gate2_orbital_reduction_beta_source_and_retardation": {
+      "rho1_TAL_routeA_equals_routeB": true,
+      "r2_2pn_orbital_coeff_equals_2rho2_plus_rho1sq": true,
+      "dipole_quadrupole_sphere_orthogonality_is_zero": true,
+      "octupole_dipole_retardation_interference_is_minus_1_over_5": true,
+      "quadrupole_dipole_bridge_exact_delta_expansion": true,
+      "quadrupole_dipole_bridge_vanishes_at_equal_charges": true
+    },
+    "gate3_pure_ST_SMB16_Lang15_match_and_zero_double_counting": {
+      "pure_ST_d2_matches_SMB16": true,
+      "pure_ST_d4_pure_matches_SMB16_f2d": true,
+      "pure_ST_f0_qbar_plus_d4_total_matches_SMB16_f2DD_zero_double_counting": true,
+      "pure_ST_d5_matches_SMB16_f3d_tail": true,
+      "pure_ST_f2_nondip_plus_d6_reg_matches_SMB16_f4DD_zero_double_counting": true,
+      "pure_ST_d4_independent_of_jordan_a0": true,
+      "pure_ST_d6_reg_independent_of_jordan_a0": true,
+      "pure_ST_d4_pole_free_at_q1_q2_zero": true,
+      "pure_ST_d6_reg_pole_free_at_q1_q2_zero": true,
+      "pure_ST_d6_reg_vanishes_at_equal_charges_q1_eq_q2": true
+    },
+    "gate4_two_route_radiative_consistency": {
+      "routeA_vs_routeB_c_S_dip0": true,
+      "routeA_vs_routeB_cross_12": true,
+      "routeA_vs_routeB_c_S_interf_13": true,
+      "routeA_vs_routeB_c_EA_dip_norm": true,
+      "routeA_vs_routeB_d2_TAL": true,
+      "routeA_vs_routeB_d4_TAL_pure": true,
+      "routeA_vs_routeB_d4_TAL_total": true,
+      "routeA_vs_routeB_d5_TAL": true,
+      "routeA_vs_routeB_d6_TAL": true
+    },
+    "gate5_exact_physical_limits_and_symmetries": {
+      "GR_limit_d2_is_zero": true,
+      "GR_limit_d4_is_zero": true,
+      "GR_limit_d5_is_zero": true,
+      "GR_limit_d6_is_zero": true,
+      "symmetric_binary_d2_is_zero": true,
+      "symmetric_binary_d4_pure_is_zero": true,
+      "symmetric_binary_d4_total_is_zero": true,
+      "symmetric_binary_d5_is_zero": true,
+      "symmetric_binary_d6_is_zero": true,
+      "pure_EA_d2_matches_Foster_YBBY": true,
+      "pure_EA_d4_closed_is_2rho1_d2EA": true,
+      "exchange_symmetry_1_2_d2_TAL": true,
+      "exchange_symmetry_1_2_d4_TAL_pure": true,
+      "exchange_symmetry_1_2_d4_TAL_total": true,
+      "exchange_symmetry_1_2_d5_TAL": true,
+      "exchange_symmetry_1_2_d6_TAL": true,
+      "test_mass_BH_NS_ST_d2_exact": true,
+      "test_mass_BH_NS_ST_d4_pure_exact": true,
+      "test_mass_BH_NS_ST_d4_total_exact": true,
+      "test_mass_BH_NS_ST_d5_exact": true
+    },
+    "gate6_spa_phase_coupling_and_open_derivatives": {
+      "spa_QD_d_phi_m2_d_d2_equals_minus_4_over_7_f0": true,
+      "spa_QD_d_phi_0_d_d2_equals_2_f2_minus_e2_over_f0": true,
+      "spa_QD_d_phi_0_d_d4_equals_minus_1_over_f0": true,
+      "spa_QD_d_phi_1_d_d5_equals_minus_10_over_7_f0": true,
+      "spa_QD_d_phi_2_d_d4_equals_minus_40_over_9_e2_minus_f2_over_f0": true,
+      "spa_QD_d_phi_2_d_d6_equals_minus_20_over_9_f0": true,
+      "spa_DD_rho2_exact": true,
+      "spa_DD_rho3_exact": true,
+      "spa_DD_rho4_exact": true,
+      "open_deriv_dd4_d_S_disf_ae_exact": true,
+      "open_deriv_dd4_d_EA_S1_exact": true,
+      "open_deriv_dd4_d_EA_S0_exact": true,
+      "open_deriv_dd4_d_cross_exact": true,
+      "open_deriv_dd5_d_EA_tail_exact": true,
+      "open_deriv_dd6_d_S_nz_exact": true,
+      "open_deriv_dd6_d_EA_nz_exact": true,
+      "open_deriv_dd6_d_cross_exact": true
+    },
+    "gate7_provenance_ledger_and_zero_float_audit": {
+      "ledger_has_10_entries_D01_to_D10": true,
+      "ledger_all_statuses_valid": true,
+      "ledger_all_ids_unique": true,
+      "zero_float_atoms_across_all_symbolic_expressions": true
+    }
+  },
+  "exact_symbolic_formulas": {
+    "d2_S_TAL": "5*G*(q1 - q2)**2/(96*(G*q1*q2 + G/((1 - c14/2)*(sigma_1 + 1)*(sigma_2 + 1))))",
+    "d2_EA_TAL": "5*G*(sigma_1/(sigma_1 + 1) - sigma_2/(sigma_2 + 1))**2/(24*c14*c_V**3*(G*q1*q2 + G/((1 - c14/2)*(sigma_1 + 1)*(sigma_2 + 1)))) + 5*G*(sigma_1/(sigma_1 + 1) - sigma_2/(sigma_2 + 1))**2/(24*c14*c_S**3*(2 - c14)*(G*q1*q2 + G/((1 - c14/2)*(sigma_1 + 1)*(sigma_2 + 1))))",
+    "d2_TAL": "5*G*(q1 - q2)**2/(96*(G*q1*q2 + G/((1 - c14/2)*(sigma_1 + 1)*(sigma_2 + 1)))) + 5*G*(sigma_1/(sigma_1 + 1) - sigma_2/(sigma_2 + 1))**2/(24*c14*c_V**3*(G*q1*q2 + G/((1 - c14/2)*(sigma_1 + 1)*(sigma_2 + 1)))) + 5*G*(sigma_1/(sigma_1 + 1) - sigma_2/(sigma_2 + 1))**2/(24*c14*c_S**3*(2 - c14)*(G*q1*q2 + G/((1 - c14/2)*(sigma_1 + 1)*(sigma_2 + 1))))",
+    "c_S_interf_13_ratio": "-1/5",
+    "Delta_d4_qd_interf": "-(2*X2 - 1)*(c14 - 2)*(q1 - q2)*(sigma_1 + 1)*(sigma_2 + 1)*(2*X2*q1 - 2*X2*q2 + q1 + 3*q2)/(24*(c14*q1*q2*sigma_1*sigma_2 + c14*q1*q2*sigma_1 + c14*q1*q2*sigma_2 + c14*q1*q2 - 2*q1*q2*sigma_1*sigma_2 - 2*q1*q2*sigma_1 - 2*q1*q2*sigma_2 - 2*q1*q2 - 2))",
+    "d4_ST_SMB16_beta_zero": "(q1 - q2)**2*(10*X2**2*q1*q2 + 10*X2**2 - 10*X2*q1*q2 - 10*X2 - 11*q1*q2 - 21)/(144*(q1*q2 + 1)**2)",
+    "d5_S_TAL": "5*pi*G*(q1 - q2)**2*(-2*G*q1*q2/(G*q1*q2 + G/((1 - c14/2)*(sigma_1 + 1)*(sigma_2 + 1))) + 2)/(96*(G*q1*q2 + G/((1 - c14/2)*(sigma_1 + 1)*(sigma_2 + 1))))",
+    "r2_2pn_orbital_factor": "r1**2 + 2*r2",
+    "spa_QD_phi_m2_dip1": "-4*d2_p/(7*f0_p)",
+    "spa_QD_phi_0_dip1": "(-2*d2_p*e2_p + 2*d2_p*f2_p - d4_p)/f0_p",
+    "spa_QD_phi_1_dip1": "-10*d5_p/(7*f0_p)",
+    "spa_QD_phi_2_dip1": "(80*d2_p*e2_p*f2_p - 60*d2_p*e4_p - 60*d2_p*f2_p**2 + 40*d2_p*f4_p - 40*d4_p*e2_p + 40*d4_p*f2_p - 20*d6_p)/(9*f0_p)",
+    "spa_DD_rho2": "(2*d2_p*e2_p - d4_p - f0_p)/d2_p",
+    "spa_DD_rho3": "-d5_p/d2_p",
+    "spa_DD_rho4": "(3*d2_p**2*e4_p - 2*d2_p*d4_p*e2_p - d2_p*d6_p - 2*d2_p*e2_p*f0_p - d2_p*f0_p*f2_p + d4_p**2 + 2*d4_p*f0_p + f0_p**2)/d2_p**2"
+  },
+  "benchmark_numerical_evaluations": [
+    {
+      "binary": "G2_hc0.25 + G2_hc0.25",
+      "star_1": "G2_hc0.25",
+      "star_2": "G2_hc0.25",
+      "is_symmetric_binary": true,
+      "X1": 0.5,
+      "X2": 0.5,
+      "nu": 0.25,
+      "c_V": 1.118033988749895,
+      "c_S": 1.000124990439012,
+      "q1": -0.0016367175076722295,
+      "q2": -0.0016367175076722295,
+      "Delta_q": 0.0,
+      "Delta_s": 0.0,
+      "f0_TAL": 1.0000005869649857,
+      "rho1_TAL": -0.9166672448548511,
+      "d2_TAL": 0.0,
+      "d2_channel_breakdown": {
+        "scalar_d2_S": 0.0,
+        "ea_spin1_d2_EA_S1": 0.0,
+        "ea_spin0_d2_EA_S0": 0.0,
+        "ea_total_d2_EA": 0.0
+      },
+      "B_eff_d2_over_f0": 0.0,
+      "d4_TAL_pure_closed_sector": -0.0,
+      "Delta_d4_qd_interf": 0.0,
+      "d4_TAL_total_closed_sector": 0.0,
+      "d4_channel_breakdown": {
+        "scalar_pure_d4_S": -0.0,
+        "quadrupole_dipole_bridge": 0.0,
+        "ea_orbital_d4_EA": -0.0
+      },
+      "b2_pure_d4_over_d2": null,
+      "b2_total_d4_over_d2": null,
+      "d5_TAL_tail_closed_sector": 0.0,
+      "d6_TAL_closed_sector_betap_zero": 0.0,
+      "d6_channel_breakdown": {
+        "pure_ST_regular_d6_ST": -0.0,
+        "orbital_2pn_shift_d6_orb": 0.0
+      },
+      "open_parameter_linear_sensitivities": {
+        "d_d4_d_Delta_d4_S_disf_ae_open": 0.0,
+        "d_d4_d_Delta_d4_EA_S1_open": 0.0,
+        "d_d4_d_Delta_d4_EA_S0_open": 0.0,
+        "d_d4_d_Delta_d4_cross_open": 0.0,
+        "d_d5_d_Delta_d5_EA_tail_open": 0.0,
+        "d_d6_d_Delta_d6_S_nz_open": 0.0,
+        "d_d6_d_Delta_d6_EA_nz_open": 0.0,
+        "d_d6_d_Delta_d6_cross_open": 0.0
+      }
+    },
+    {
+      "binary": "G2_hc0.25 + G1p8_hc0.20",
+      "star_1": "G2_hc0.25",
+      "star_2": "G1p8_hc0.20",
+      "is_symmetric_binary": false,
+      "X1": 0.4898219470801879,
+      "X2": 0.5101780529198121,
+      "nu": 0.2498964072387615,
+      "c_V": 1.118033988749895,
+      "c_S": 1.000124990439012,
+      "q1": -0.0016367175076722295,
+      "q2": -0.0017056705013163472,
+      "Delta_q": 6.895299364411767e-05,
+      "Delta_s": 2.739011820245312e-07,
+      "f0_TAL": 1.0000001736715667,
+      "rho1_TAL": -0.9167015711250085,
+      "d2_TAL": 4.996493246373287e-09,
+      "d2_channel_breakdown": {
+        "scalar_d2_S": 2.476308567450668e-10,
+        "ea_spin1_d2_EA_S1": 2.7958978580022312e-09,
+        "ea_spin0_d2_EA_S0": 1.952964531625989e-09,
+        "ea_total_d2_EA": 4.74886238962822e-09
+      },
+      "B_eff_d2_over_f0": 4.996492378624628e-09,
+      "d4_TAL_pure_closed_sector": -9.48245754115258e-09,
+      "Delta_d4_qd_interf": 3.9086967926625185e-10,
+      "d4_TAL_total_closed_sector": -9.091587861886329e-09,
+      "d4_channel_breakdown": {
+        "scalar_pure_d4_S": -7.758783138952765e-10,
+        "quadrupole_dipole_bridge": 3.9086967926625185e-10,
+        "ea_orbital_d4_EA": -8.706579227257303e-09
+      },
+      "b2_pure_d4_over_d2": -1.8978225474507422,
+      "b2_total_d4_over_d2": -1.819593745770691,
+      "d5_TAL_tail_closed_sector": 1.5559062170708171e-09,
+      "d6_TAL_closed_sector_betap_zero": 1.5017886428813787e-08,
+      "d6_channel_breakdown": {
+        "pure_ST_regular_d6_ST": -3.1250445658851217e-10,
+        "orbital_2pn_shift_d6_orb": 1.53303908854023e-08
+      },
+      "open_parameter_linear_sensitivities": {
+        "d_d4_d_Delta_d4_S_disf_ae_open": 2.476308567450668e-10,
+        "d_d4_d_Delta_d4_EA_S1_open": 2.7958978580022312e-09,
+        "d_d4_d_Delta_d4_EA_S0_open": 1.952964531625989e-09,
+        "d_d4_d_Delta_d4_cross_open": 1.888630646325382e-11,
+        "d_d5_d_Delta_d5_EA_tail_open": 4.74886238962822e-09,
+        "d_d6_d_Delta_d6_S_nz_open": 2.476308567450668e-10,
+        "d_d6_d_Delta_d6_EA_nz_open": 4.74886238962822e-09,
+        "d_d6_d_Delta_d6_cross_open": 1.888630646325382e-11
+      }
+    },
+    {
+      "binary": "G1p8_hc0.20 + G1p8_hc0.20",
+      "star_1": "G1p8_hc0.20",
+      "star_2": "G1p8_hc0.20",
+      "is_symmetric_binary": true,
+      "X1": 0.5,
+      "X2": 0.5,
+      "nu": 0.25,
+      "c_V": 1.118033988749895,
+      "c_S": 1.000124990439012,
+      "q1": -0.0017056705013163472,
+      "q2": -0.0017056705013163472,
+      "Delta_q": 0.0,
+      "Delta_s": 0.0,
+      "f0_TAL": 0.9999997608516317,
+      "rho1_TAL": -0.9166668257820736,
+      "d2_TAL": 0.0,
+      "d2_channel_breakdown": {
+        "scalar_d2_S": 0.0,
+        "ea_spin1_d2_EA_S1": 0.0,
+        "ea_spin0_d2_EA_S0": 0.0,
+        "ea_total_d2_EA": 0.0
+      },
+      "B_eff_d2_over_f0": 0.0,
+      "d4_TAL_pure_closed_sector": -0.0,
+      "Delta_d4_qd_interf": 0.0,
+      "d4_TAL_total_closed_sector": 0.0,
+      "d4_channel_breakdown": {
+        "scalar_pure_d4_S": -0.0,
+        "quadrupole_dipole_bridge": 0.0,
+        "ea_orbital_d4_EA": -0.0
+      },
+      "b2_pure_d4_over_d2": null,
+      "b2_total_d4_over_d2": null,
+      "d5_TAL_tail_closed_sector": 0.0,
+      "d6_TAL_closed_sector_betap_zero": 0.0,
+      "d6_channel_breakdown": {
+        "pure_ST_regular_d6_ST": 0.0,
+        "orbital_2pn_shift_d6_orb": 0.0
+      },
+      "open_parameter_linear_sensitivities": {
+        "d_d4_d_Delta_d4_S_disf_ae_open": 0.0,
+        "d_d4_d_Delta_d4_EA_S1_open": 0.0,
+        "d_d4_d_Delta_d4_EA_S0_open": 0.0,
+        "d_d4_d_Delta_d4_cross_open": 0.0,
+        "d_d5_d_Delta_d5_EA_tail_open": 0.0,
+        "d_d6_d_Delta_d6_S_nz_open": 0.0,
+        "d_d6_d_Delta_d6_EA_nz_open": 0.0,
+        "d_d6_d_Delta_d6_cross_open": 0.0
+      }
+    }
+  ]
+}

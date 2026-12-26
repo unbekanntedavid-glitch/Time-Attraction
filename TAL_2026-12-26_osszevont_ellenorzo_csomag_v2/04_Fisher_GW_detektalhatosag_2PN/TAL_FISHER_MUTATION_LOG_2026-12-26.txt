@@ -1,0 +1,14 @@
+TAL 2PN + T07 Fisher-Matrix Detectability -- Isolated Scratch Mutation Audit
+License: CC BY-NC 4.0 International -- (c) 2026 David Szabolcsi (ORCID: 0009-0005-6300-074X)
+==================================================================================
+[REJECTED_OK] M01_gr_null_corruption (5.74s) -- Inject 1e-8 rad phase offset into GR-null test (Delta_psi == 0) || exit=1 | fresh_json=True | stale_gone=True | all_passed=False | gate_1_gr_null.passed=False
+[REJECTED_OK] M02_pure_1pn_basis_leakage (5.61s) -- Drop 1PN f^(-1) term from basis_1pn to induce pure-(t_c,phi_c,M_c,nu) leakage || exit=1 | fresh_json=True | stale_gone=True | all_passed=False | gate_2_pure_1pn_basis_null.passed=False
+[REJECTED_OK] M03_pure_2pn_gr_basis_leakage (5.54s) -- Corrupt dpsi_dnu in 2PN GR Fisher basis by +2% on test vector || exit=1 | fresh_json=True | stale_gone=True | all_passed=False | gate_3_pure_2pn_gr_basis_null.passed=False
+[REJECTED_OK] M04_psd_corruption (5.50s) -- Inject negative noise PSD into aLIGO analytic fit || exit=1 | fresh_json=True | stale_gone=True | all_passed=False | gate_0_psd_positivity_and_finiteness.passed=False
+[REJECTED_OK] M05_distance_scaling_break (5.52s) -- Break 1/D_L amplitude scaling (D_m -> D_m**1.05) || exit=1 | fresh_json=True | stale_gone=True | all_passed=False | gate_4_distance_and_orientation_scaling.passed=False
+[REJECTED_OK] M06_t07_sign_flip (5.51s) -- Flip sign of Delta_R4_T07_full in T07 propagation || exit=1 | fresh_json=True | stale_gone=True | all_passed=False | gate_8_t07_sign_and_directional_consistency.passed=False
+[REJECTED_OK] M07_quadrature_convergence_break (4.78s) -- Degrade main quadrature grid from N=2000 to N=12 || exit=1 | fresh_json=True | stale_gone=True | all_passed=False | gate_5_quadrature_grid_doubling_N2000_vs_N4000.passed=False
+[REJECTED_OK] M08_stale_passing_json_overwrite (5.56s) -- Pre-seed stale all_passed=True JSON and verify M02 overwrites it with fresh all_passed=False || exit=1 | fresh_json=True | stale_gone=True | all_passed=False | gate_2_pure_1pn_basis_null.passed=False
+[REJECTED_OK] M09_production_runtime_error_stale_json (0.08s) -- Pre-seed stale all_passed=True JSON and inject early RuntimeError in run_study(); verify real CLI overwrites JSON with all_passed=False and error || exit=1 | fresh_json=True | stale_gone=True | all_passed=False | __RUNTIME_ERROR__.passed=None
+==================================================================================
+SUMMARY: 9/9 isolated scratch mutations rejected cleanly (43.84s).

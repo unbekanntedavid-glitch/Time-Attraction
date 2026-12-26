@@ -1,0 +1,15 @@
+TAL 0PN/1PN Non-Dipole Radiation Flux Isolated Mutation Log (2026-12-26)
+License: CC BY-NC 4.0 International — (c) 2026 David Szabolcsi (ORCID: 0009-0005-6300-074X)
+==============================================================================
+M01_routeB_rho1_sign_flip: PASS_REJECTED | exit=1 | stderr_empty=True | json_all_passed_false=True | stale_cleared=True | time=16.35s | stdout=TAL 0PN/1PN non-dipole radiation flux verification: 53/57 symbolic checks passed, all_passed=False (15.751 s)
+M02_gr_f2_coeff_corrupt: PASS_REJECTED | exit=1 | stderr_empty=True | json_all_passed_false=True | stale_cleared=True | time=14.72s | stdout=TAL 0PN/1PN non-dipole radiation flux verification: 53/57 symbolic checks passed, all_passed=False (14.19 s)
+M03_st_scalar_quad_coeff_corrupt: PASS_REJECTED | exit=1 | stderr_empty=True | json_all_passed_false=True | stale_cleared=True | time=15.59s | stdout=TAL 0PN/1PN non-dipole radiation flux verification: 53/57 symbolic checks passed, all_passed=False (15.084 s)
+M04_st_beta_dipole_sign_flip: PASS_REJECTED | exit=1 | stderr_empty=True | json_all_passed_false=True | stale_cleared=True | time=11.48s | stdout=TAL 0PN/1PN non-dipole radiation flux verification: 52/57 symbolic checks passed, all_passed=False (11.051 s)
+M05_ea_sum_of_squares_sign_corrupt: PASS_REJECTED | exit=1 | stderr_empty=True | json_all_passed_false=True | stale_cleared=True | time=11.61s | stdout=TAL 0PN/1PN non-dipole radiation flux verification: 56/57 symbolic checks passed, all_passed=False (11.155 s)
+M06_sigma2_double_counting: PASS_REJECTED | exit=1 | stderr_empty=True | json_all_passed_false=True | stale_cleared=True | time=11.44s | stdout=TAL 0PN/1PN non-dipole radiation flux verification: 51/57 symbolic checks passed, all_passed=False (11.022 s)
+M07_provenance_ledger_omission: PASS_REJECTED | exit=1 | stderr_empty=True | json_all_passed_false=True | stale_cleared=True | time=11.06s | stdout=TAL 0PN/1PN non-dipole radiation flux verification: 56/57 symbolic checks passed, all_passed=False (10.647 s)
+M08_provenance_ledger_invalid_status: PASS_REJECTED | exit=1 | stderr_empty=True | json_all_passed_false=True | stale_cleared=True | time=10.96s | stdout=TAL 0PN/1PN non-dipole radiation flux verification: 56/57 symbolic checks passed, all_passed=False (10.577 s)
+M09_spa_phase_coupling_corrupt: PASS_REJECTED | exit=1 | stderr_empty=True | json_all_passed_false=True | stale_cleared=True | time=10.92s | stdout=TAL 0PN/1PN non-dipole radiation flux verification: 56/57 symbolic checks passed, all_passed=False (10.55 s)
+M10_float_atom_and_stale_json_overwrite: PASS_REJECTED | exit=1 | stderr_empty=True | json_all_passed_false=True | stale_cleared=True | time=5.68s | stdout=VERIFICATION_FAILED: ValueError: Float atom found in symbolic expression 'cT2': {1.00000000000000}
+==============================================================================
+SUMMARY: 10/10 mutations cleanly rejected (exit=1, empty stderr, all_passed=False JSON).

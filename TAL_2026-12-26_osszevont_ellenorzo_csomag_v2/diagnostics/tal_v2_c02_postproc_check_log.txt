@@ -1,0 +1,32 @@
+V2-C02 generator postprocessing verification on existing raw BVP grid arrays (no new BVP solve)
+License: CC BY-NC 4.0 International -- (c) 2026 David Szabolcsi (ORCID: 0009-0005-6300-074X)
+Python warnings mode: -W error::RuntimeWarning (0 warnings raised)
+[OK] n_nonpositive_sigma_rows_full_grid = 34 (expected 34)
+[OK] n_nonpositive_sigma_rows_smooth_domain = 0 (expected 0)
+[OK] full_grid sigma_A_rel_err_max = 0.14945162695446682 == diagnostic 0.14945162695446682
+[OK] smooth_domain sigma_A_rel_err_max = 0.00098623524077966337 == diagnostic 0.00098623524077966337
+[OK] strict JSON serialization (allow_nan=False) passed
+{
+  "max_mass_err": 1.8983836724828507e-10,
+  "max_colloc_shoot_rel_diff": 5.393551654707756e-07,
+  "n_nonpositive_sigma_rows_full_grid": 34,
+  "n_nonpositive_sigma_rows_smooth_domain": 0,
+  "full_grid_including_low_c14_pole": {
+    "min_c14": 0.0,
+    "used_log_sigma_spline": false,
+    "n_heldout_points": 16,
+    "sigma_A_rel_err_min": 0.001394103959228014,
+    "sigma_A_rel_err_max": 0.14945162695446682,
+    "alpha_A_rel_err_min": 8.543085404571538e-13,
+    "alpha_A_rel_err_max": 2.1532629685520818e-10
+  },
+  "smooth_domain_c14_ge_2e-6": {
+    "min_c14": 2e-06,
+    "used_log_sigma_spline": true,
+    "n_heldout_points": 16,
+    "sigma_A_rel_err_min": 2.9127420728459498e-05,
+    "sigma_A_rel_err_max": 0.0009862352407796634,
+    "alpha_A_rel_err_min": 5.649554871025829e-12,
+    "alpha_A_rel_err_max": 4.581328698573683e-09
+  }
+}
