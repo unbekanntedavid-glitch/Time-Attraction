@@ -1,0 +1,97 @@
+TAL sigma_A^(3) Reference-Star Negative-Control Mutation Suite (2026-12-27, javitott v2)
+License: Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)
+Parallel workers: 2 (PYTHON_CPU_COUNT)
+Total wall time: 2544.55 s
+Controls passed: 10/10
+------------------------------------------------------------------------------
+[M01_corrupt_logged_G0_reporting]
+  scope          : Corrupts only the logged G0_val variable (tests G0 reporting audit, not actual coupling retuning).
+  expected_gate  : G02_fixed_G0_across_all_stencil_points
+  returncode     : 1 (required: 1)
+  has_traceback  : False (required: False)
+  failed_gates   : G02_fixed_G0_across_all_stencil_points
+  control_status : PASS (513.15 s)
+  stdout_summary : sigma_A^(3) = 1.05485364e-05 +/- 5.39e-09 (rel 5.11e-04)
+
+[M02_corrupt_faa_di_bruno_sign]
+  scope          : Flips the sign of the -6*s2 term in the symbolic worldline/Faa di Bruno target identity.
+  expected_gate  : G01_symbolic_worldline_and_K6_exact
+  returncode     : 1 (required: 1)
+  has_traceback  : False (required: False)
+  failed_gates   : G01_symbolic_worldline_and_K6_exact
+  control_status : PASS (513.35 s)
+  stdout_summary : sigma_A^(3) = 1.05485364e-05 +/- 5.39e-09 (rel 5.11e-04)
+
+[M03_corrupt_6pt_stencil_weight]
+  scope          : Perturbs a 6-point third-derivative stencil weight from 71.0 to 70.5.
+  expected_gate  : G06_stencil_plateau_and_richardson
+  returncode     : 1 (required: 1)
+  has_traceback  : False (required: False)
+  failed_gates   : G05_lower_order_regression_sigma1_sigma2, G06_stencil_plateau_and_richardson, G11_route1_vs_route2_on_shell_cross_check, G12_route1_vs_route2_direct_cross_check, G14_total_relative_error_below_1e3
+  control_status : PASS (452.37 s)
+  stdout_summary : sigma_A^(3) = -6.82358891e+00 +/- 6.82e+00 (rel 1.00e+00)
+
+[M04_omit_Psi3_l1_in_route1]
+  scope          : Drops the O(v^3) l=1 odd-parity aether backreaction dL6_31_f1 in Route 1.
+  expected_gate  : G11_route1_vs_route2_on_shell_cross_check
+  returncode     : 1 (required: 1)
+  has_traceback  : False (required: False)
+  failed_gates   : G11_route1_vs_route2_on_shell_cross_check
+  control_status : PASS (515.19 s)
+  stdout_summary : sigma_A^(3) = 1.05485364e-05 +/- 5.39e-09 (rel 5.11e-04)
+
+[M05_inject_sympy_float_atom]
+  scope          : Injects an explicit SymPy Float atom into the symbolic boost-rapidity expansion.
+  expected_gate  : G03_zero_symbolic_float_atoms
+  returncode     : 1 (required: 1)
+  has_traceback  : False (required: False)
+  failed_gates   : G01_symbolic_worldline_and_K6_exact, G03_zero_symbolic_float_atoms
+  control_status : PASS (509.93 s)
+  stdout_summary : sigma_A^(3) = 1.05485364e-05 +/- 5.39e-09 (rel 5.11e-04)
+
+[M06_corrupt_m0_normalization]
+  scope          : Corrupts the reference mass m0 denominator normalization by +0.5% (does not vary Brown baryon number).
+  expected_gate  : G05_lower_order_regression_sigma1_sigma2
+  returncode     : 1 (required: 1)
+  has_traceback  : False (required: False)
+  failed_gates   : G05_lower_order_regression_sigma1_sigma2, G11_route1_vs_route2_on_shell_cross_check
+  control_status : PASS (510.71 s)
+  stdout_summary : sigma_A^(3) = 1.04960559e-05 +/- 5.37e-09 (rel 5.11e-04)
+
+[M07_drop_lower_order_faa_di_bruno_term]
+  scope          : Drops the lower-order derivative terms 3*f''(0)*u'(0)*u''(0) + f'(0)*u'''(0) from the third-order chain rule.
+  expected_gate  : G01_symbolic_worldline_and_K6_exact
+  returncode     : 1 (required: 1)
+  has_traceback  : False (required: False)
+  failed_gates   : G01_symbolic_worldline_and_K6_exact
+  control_status : PASS (508.37 s)
+  stdout_summary : sigma_A^(3) = 1.05485364e-05 +/- 5.39e-09 (rel 5.11e-04)
+
+[M08_real_retune_fem_cp_G]
+  scope          : Retunes the frozen Couplings.G via object.__setattr__ before solve(), testing real point-by-point coupling retuning (plain assignment raises FrozenInstanceError).
+  expected_gate  : G02_fixed_G0_across_all_stencil_points
+  returncode     : 1 (required: 1)
+  has_traceback  : False (required: False)
+  failed_gates   : G02_fixed_G0_across_all_stencil_points, G06_stencil_plateau_and_richardson, G07_radial_mesh_convergence, G08_outer_boundary_rmax_convergence, G09_angular_gauss_legendre_convergence, G10_solver_tolerance_convergence, G12_route1_vs_route2_direct_cross_check, G14_total_relative_error_below_1e3
+  control_status : PASS (494.87 s)
+  stdout_summary : sigma_A^(3) = 1.05598433e-05 +/- 1.98e-08 (rel 1.88e-03)
+
+[M09_fem_solve_constant_grad_max_iter]
+  scope          : Runs the real NonlinearBoostFEM.solve() on a constant-gradient test double hitting max_iter without convergence.
+  expected_gate  : G15_all_fem_solves_converged_and_finite
+  returncode     : 1 (required: 1)
+  has_traceback  : False (required: False)
+  failed_gates   : G15_all_fem_solves_converged_and_finite
+  control_status : PASS (510.62 s)
+  stdout_summary : sigma_A^(3) = 1.05485364e-05 +/- 5.39e-09 (rel 5.11e-04)
+
+[M10_fem_solve_nan_grad]
+  scope          : Runs the real NonlinearBoostFEM.solve() on a NaN-gradient test double triggering immediate non-finite rejection.
+  expected_gate  : G15_all_fem_solves_converged_and_finite
+  returncode     : 1 (required: 1)
+  has_traceback  : False (required: False)
+  failed_gates   : G15_all_fem_solves_converged_and_finite
+  control_status : PASS (510.41 s)
+  stdout_summary : sigma_A^(3) = 1.05485364e-05 +/- 5.39e-09 (rel 5.11e-04)
+
+

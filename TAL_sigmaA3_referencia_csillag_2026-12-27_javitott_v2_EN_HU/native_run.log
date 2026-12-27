@@ -1,0 +1,2 @@
+sigma_A^(3) = 1.05485364e-05 +/- 5.39e-09 (rel 5.11e-04)
+Gates: 15/15 PASS | symbolic_float_atoms = 0 | runtime = 1283.45 s
