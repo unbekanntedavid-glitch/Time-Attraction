@@ -86,5 +86,8 @@ identifiers:
     value: 10.5281/zenodo.25665974
     description: "Zenodo: Unified Six-Module Direct-BVP Verification Archive (v2) for Massless Disformal Time Attraction Law (TAL) + c_13 = 0 Einstein–Aether Gravity: 2PN Inspiral Phase, Realistic EOS Grid, T07 Third-Order Sensitivities, 3G GW Fisher Detectability, and Multi-Pulsar Constraints (TAL_2026-12-26_osszevont_ellenorzo_csomag_v2). License CC BY-NC 4.0. Author David Szabolcsi, ORCID 0009-0005-6300-074X. Concept DOI 10.5281/zenodo.22983681."
   - type: doi
+    value: 10.5281/zenodo.25698304
+    description: "Zenodo: TAL Third-Order Boost Sensitivity sigma_{A,red}^(3) — Corrected v2 (S3-R02 + S3-R03 + Option A Wording + Option B Assessment) (TAL_sigmaA3_referencia_csillag_2026-12-27_javitott_v2_EN_HU). Reduced-model reference on one SLy4 1.40 M_sun star. License CC BY-NC 4.0. Author David Szabolcsi, ORCID 0009-0005-6300-074X. Concept DOI 10.5281/zenodo.22983681."
+  - type: doi
     value: 10.5281/zenodo.23680546
     description: "Concept DOI 10.5281/zenodo.23680546 for the TAL 2026-12 series records, including 10.5281/zenodo.25464691, 10.5281/zenodo.25465201, and 10.5281/zenodo.25499278."

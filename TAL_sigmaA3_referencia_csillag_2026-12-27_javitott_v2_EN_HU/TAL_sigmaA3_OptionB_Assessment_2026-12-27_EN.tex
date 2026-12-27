@@ -1,0 +1,60 @@
+\documentclass[9.5pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage[a4paper,top=15mm,bottom=17mm,left=15mm,right=15mm]{geometry}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\definecolor{accent}{RGB}{22,64,112}
+\definecolor{boxbg}{RGB}{242,246,252}
+\hypersetup{colorlinks=true,linkcolor=accent,urlcolor=accent}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2.5pt}
+\usepackage[english]{babel}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\textcolor{accent}{TAL S3-R01 Option B Assessment (SLy4, $1.40\,M_\odot$) --- 2026-12-27}}
+\fancyhead[R]{\footnotesize\thepage}
+\fancyfoot[C]{\scriptsize\textbf{\textcopyright\ 2026 David Szabolcsi (ORCID: 0009-0005-6300-074X) $\cdot$ License: CC BY-NC 4.0 International --- Commercial use only with the author's permission.}}
+\renewcommand{\headrulewidth}{0.4pt}\renewcommand{\footrulewidth}{0.4pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyhead[L]{\footnotesize\textcolor{accent}{TAL S3-R01 Option B Assessment (SLy4, $1.40\,M_\odot$) --- 2026-12-27}}\fancyhead[R]{\footnotesize\thepage}\fancyfoot[C]{\scriptsize\textbf{\textcopyright\ 2026 David Szabolcsi (ORCID: 0009-0005-6300-074X) $\cdot$ License: CC BY-NC 4.0 International --- Commercial use only with the author's permission.}}\renewcommand{\headrulewidth}{0.4pt}\renewcommand{\footrulewidth}{0.4pt}}
+\begin{document}
+{\large\bfseries\textcolor{accent}{S3-R01 Option B Assessment: Physical $\sigma_A^{(3)}$ Verification on SLy4 ($M = 1.40\,M_\odot$)}}\\[3pt]
+{\small \textbf{Author:} David Szabolcsi (ORCID: 0009-0005-6300-074X) \quad$\cdot$\quad \textbf{Date:} 2026-12-27}\\[4pt]
+\noindent\fcolorbox{accent}{boxbg}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{\footnotesize\textbf{\textcopyright\ 2026 David Szabolcsi (ORCID: 0009-0005-6300-074X) $\cdot$ License: CC BY-NC 4.0 International --- Commercial use only with the author's permission.}}}
+\vspace{2pt}
+\section*{1. Exact Inventory of Omitted Backreactions (SLy4, $1.40\,M_\odot$)}
+No Option B computation has been started; this assessment prepares the execution decision. In \newline \texttt{NonlinearBoostFEM.L\_density\_q} and \texttt{run\_route1\_perturbative}, 6 fields $(W_1,B_1,W_3,B_3,\delta\phi_0,\delta\phi_2)$ are extremised on the frozen static metric and frozen Brown current $J^\mu=(J^0,0,0,0)$.
+\begin{center}\scriptsize\begin{tabular}{p{1.0cm}p{5.5cm}p{2.2cm}p{3.0cm}p{3.8cm}}\toprule \# & Omitted sector / term & Order & Enters $L_2,L_4,L_6$? & Required method \\\midrule
+\textbf{B1a} & $O(v^2)$ even-parity metric $\delta\nu_0,\delta\lambda_0$ ($l=0$) and $\delta\nu_2,\delta\lambda_2,K_2$ ($l=2$) & $O(v^2\epsilon_c)$ & Yes: $L_4, L_6$ at $O(\epsilon_c^2)$ & \textbf{Compute} ($l=0,2$ coupled BVP + variational integrals) \\
+\textbf{B1b} & $O(v^2)$ Brown fluid enthalpy/density $\delta h_2^{(l=0,2)}$ at fixed $M_b$ & $O(v^2\epsilon_c)$ & Yes: coupled to B1a in $L_4, L_6$ & \textbf{Compute} (inside B1a $l=0,2$ equilibrium BVP) \\
+\textbf{B2} & $O(v^3)$ $l=3$ gravitomagnetic shift $A_3(r)Q_3(\theta)$ ($A_1$ cyclic for $c_{13}=0$) & $O(v^3 c_1)$ & Yes: coupled to $\Psi_3^{(l=3)}$ in $L_6$ & \textbf{Compute} ($l=3$ 6-ODE BVP for $W_3,B_3,A_3$) \\
+\textbf{B3a} & 3rd+ order Taylor terms in Brown $\epsilon(n)$ (\texttt{L\_density\_q} cuts at $(\delta n)^2$) & $O(y^3)\sim O(\alpha_Y^3)$ & Yes: $L_6$ at $O(\alpha_Y^3)\sim 10^{-14}$ & \textbf{Analytical bound} + 1-line quadrature ($<10^{-8}$ rel.) \\
+\textbf{B3b} & $O(v^4)$ even metric $\delta g_4$, fluid $\delta h_4$, scalar $\delta\phi_4^{(l=0,2,4)}$ & $O(v^4\epsilon_c)$ & \textbf{No} (0 in $L_6$ on-shell; enters $L_8$) & \textbf{Analytical proof} (variational theorem) \\
+\textbf{B3c} & $O(v^5)$ odd aether $l=5$ ($W_5,B_5$) & $O(v^5\epsilon_c)$ & \textbf{No} in $L_6$ ($L_{10}$); $O(v^{10})$ at finite $h_x$ & \textbf{Analytical bound} ($O(v_{\max}^{10})\sim 10^{-11}$) \\\bottomrule
+\end{tabular}\end{center}
+
+\section*{2. Propagation Through the Third-Order Chain Rule \& Cancellations}
+From $\sigma_3 = 48L_6/m_0 - \sigma_1^3 - 6\sigma_1^2 - 3\sigma_1\sigma_2 - 8\sigma_1 - 6\sigma_2$ at the calibrated SLy4 state ($m_0=2.06727505\,$km, $\sigma_1=2.182997e-06$, $\sigma_2=-5.513045e-06$, $\sigma_3=1.054854e-05$):
+\begin{itemize}\setlength{\itemsep}{1.5pt}
+\item $\partial\sigma_3/\partial L_6 = +48/m_0 = +23.218971\,\text{km}^{-1}$; \textbf{total $\partial\sigma_3/\partial L_4 = +23.218997\,\text{km}^{-1}$} (same $+48/m_0$ weight as $L_6$!).
+\item Total $\partial\sigma_3/\partial L_2 = +3.869857\,\text{km}^{-1}$ ($+8/m_0$, partial cancellation $-8\delta\sigma_1 + 12\delta\sigma_1 = +4\delta\sigma_1$); partial $\partial\sigma_3/\partial\sigma_1 = -8.000010$, $\partial\sigma_3/\partial\sigma_2 = -6.000007$.
+\item \textbf{Two cancellations:} $L_{6,\mathrm{direct}}=-9.1522e-07$ cancels \textbf{4.19x} against $\Delta L_6[\Psi_3^{(l=1)}]=+6.8993e-07$ ($L_{6,\mathrm{tot}}=-2.1823e-07$); $-6\sigma_2=+3.3078e-05$ cancels \textbf{3.14x} against $-8\sigma_1+48L_6/m_0=-2.2531e-05$. If Option B yields a controlled physical error $>10^{-4}$ relative, it will be reported honestly.
+\end{itemize}
+
+\section*{3. Convergence Tests, Realistic Runtime Estimates, and Feasibility}
+Grounded in measured timings (\texttt{Route 1 solve\_bvp}: 5.36 s; \texttt{Route 2 P2-FEM}: $\sim 3.4$ s/solve):
+\begin{itemize}\setlength{\itemsep}{1.5pt}
+\item \textbf{B1 ($l=0,2$ metric+fluid+scalar BVP):} test $n_{\text{quad}}=800,1600$, $r_{\max}/R=600,1200,2400$, $M_b$ conservation, Form 1 vs Form 2 $\to$ \textbf{60--120 s} (high feasibility).
+\item \textbf{B2 ($l=3$ shift $A_3$ coupled to $W_3,B_3$):} test mesh + $r_{\max}/R=600,2400$, Form 1 vs Form 2 $\to$ \textbf{15--30 s} (high feasibility).
+\item \textbf{B3 (exact Brown $\epsilon(n)$ + $l=5$ bound):} quadrature + single-$h_x^*$ check $\to$ \textbf{10--20 s} (trivial).
+\item \textbf{B4 (optional single-$h_x^*$ FEM cross-check with $l=0,2$ metric/fluid DOFs):} mesh 200/240 vs 400/480, $h_x=0.004,0.008,0.016$ $\to$ \textbf{12--15 min} (moderate feasibility).
+\end{itemize}
+
+\vspace{4pt}
+\noindent\fcolorbox{accent}{boxbg}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{\footnotesize\textbf{\textcopyright\ 2026 David Szabolcsi (ORCID: 0009-0005-6300-074X) $\cdot$ License: CC BY-NC 4.0 International --- Commercial use only with the author's permission.}}}
+\end{document}

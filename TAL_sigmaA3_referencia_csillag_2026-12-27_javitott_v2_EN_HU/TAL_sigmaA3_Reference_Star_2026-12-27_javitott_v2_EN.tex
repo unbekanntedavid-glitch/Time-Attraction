@@ -1,0 +1,80 @@
+\documentclass[9.5pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage[a4paper,top=15mm,bottom=17mm,left=15mm,right=15mm]{geometry}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\definecolor{accent}{RGB}{22,64,112}
+\definecolor{boxbg}{RGB}{242,246,252}
+\hypersetup{colorlinks=true,linkcolor=accent,urlcolor=accent}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2.5pt}
+\usepackage[english]{babel}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\textcolor{accent}{TAL $\sigma_{A,\mathrm{red}}^{(3)}$ Reference Star (SLy4, $1.40\,M_\odot$, Corrected v2) --- 2026-12-27}}
+\fancyhead[R]{\footnotesize\thepage}
+\fancyfoot[C]{\scriptsize\textbf{\textcopyright\ 2026 David Szabolcsi (ORCID: 0009-0005-6300-074X) $\cdot$ License: CC BY-NC 4.0 International --- Commercial use only with the author's permission.}}
+\renewcommand{\headrulewidth}{0.4pt}\renewcommand{\footrulewidth}{0.4pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyhead[L]{\footnotesize\textcolor{accent}{TAL $\sigma_{A,\mathrm{red}}^{(3)}$ Reference Star (SLy4, $1.40\,M_\odot$, Corrected v2) --- 2026-12-27}}\fancyhead[R]{\footnotesize\thepage}\fancyfoot[C]{\scriptsize\textbf{\textcopyright\ 2026 David Szabolcsi (ORCID: 0009-0005-6300-074X) $\cdot$ License: CC BY-NC 4.0 International --- Commercial use only with the author's permission.}}\renewcommand{\headrulewidth}{0.4pt}\renewcommand{\footrulewidth}{0.4pt}}
+\begin{document}
+{\large\bfseries\textcolor{accent}{TAL Third-Order Boost Sensitivity ($\sigma_{A,\mathrm{red}}^{(3)}$) --- Reduced-Model Reference Star (SLy4, $M = 1.40\,M_\odot$, Corrected v2)}}\\[3pt]
+{\small \textbf{Author:} David Szabolcsi (ORCID: 0009-0005-6300-074X) \quad$\cdot$\quad \textbf{Date:} 2026-12-27}\\[4pt]
+\noindent\fcolorbox{accent}{boxbg}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{\footnotesize\textbf{\textcopyright\ 2026 David Szabolcsi (ORCID: 0009-0005-6300-074X) $\cdot$ License: CC BY-NC 4.0 International --- Commercial use only with the author's permission.}}}
+\vspace{2pt}
+\section*{1. Scope (S3-R02 + S3-R03 + Option A Intermediate Reference)}
+This isolated corrected v2 release implements audit fixes \textbf{S3-R02} (central fail-closed FEM convergence/finiteness gate \texttt{G15} across every solve path and accurately labelled negative controls \texttt{M01..M10}) and \textbf{S3-R03} (dynamic JSON-driven headline formatting with automatic parsed verification), presenting the result as an \textbf{Option A reduced-model intermediate reference}. \textbf{Option B} (physical $\sigma_A^{(3)}$ verification on this same star) is the chosen scientific goal, pending a separate execution decision based on the accompanying Option B assessment. No 24-star grid or waveform/likelihood run was performed.
+\begin{itemize}\setlength{\itemsep}{1.5pt}
+\item \textbf{Reduced functional:} 6 active boost/scalar fields $(W_1,B_1,W_3,B_3,\delta\phi_0,\delta\phi_2)$ extremised on the frozen static calibrated metric and frozen Brown current $J^\mu=(J^0,0,0,0)$. ``Nonlinear''/``exact'' refer strictly to this reduced functional.
+\item \textbf{EOS \& reference star:} SLy4 (Read et al.\ 2009), $M=1.40\,M_\odot$; $h_c=0.2416620366$, $m_0=2.06727505\,$km, $M_b=1.5462367087\,M_\odot$, $R=11.706074\,$km, $C=0.17659783$, $\phi_\infty=0$.
+\item \textbf{Benchmark \& fixed calibration:} $c_1=1.0e-05$, $c_{14}=4.0e-06$, $c_2=4.001032000256002e-06$, $c_{13}=0$, $\alpha_Y=4.6993913360149166e-05$; $G_N/G_0=1.0000057396608033$ ($+5.739661\,$ppm), $G_0=0.9999942603721402$ (never re-tuned; \texttt{max\_G0\_drift = 0.0} across 110 evaluations, \texttt{G02}).
+\item \textbf{Definition (T07 \texttt{javitott\_v2}):} $\sigma_A^{(3)}\equiv -d^3(\ln m_A)/d(\ln\gamma_A)^3\big|_{M_b,\phi_\infty=0,\text{EOS},\text{coupl.},G_0}$, $x=\ln\gamma_A=\frac{1}{2}\ln(1+v^2)$, matching 2PN SPA $K_A^{(6)}$ identically (\texttt{G01}).
+\end{itemize}
+
+\section*{2. Headline Result (S3-R03 Fixed) and Separated Error Budget}
+\noindent\fcolorbox{accent}{boxbg}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{\small\centering $\displaystyle \sigma_{A,\mathrm{red}}^{(3)} = (+1.054854 \pm 0.000529)\times 10^{-5} \quad (\text{empirical numerical rel.: } 0.0501\% = 5.014e-04)$}}
+
+The $10^{-4}$ relative ($1.055\times 10^{-9}$) truncation entry is an \textbf{unverified assumption} (not a derived bound); combined RSS with this assumption is $(+1.054854 \pm 0.000539)\times 10^{-5}$ (rel.\ 0.0511\% = 5.113e-04). Gate \texttt{G14} does \textbf{not} certify physical accuracy of omitted backreaction.
+\begin{align*}g'''(0) &= f'''(0)[u'(0)]^3 + 3f''(0)u'(0)u''(0) + f'(0)u'''(0) = 8f'''(0) + 24f''(0) + 8f'(0),\\\sigma_A^{(3)} &= \frac{48 L_6}{m_0} - \sigma_A^3 - 6\sigma_A^2 - 3\sigma_A\sigma_A^{(2)} - 8\sigma_A - 6\sigma_A^{(2)}.\end{align*}
+\begin{center}\footnotesize\begin{tabular}{lrrl}\toprule Error component & Absolute & Relative & Status \\\midrule
+Stencil truncation (6-pt vs 5-pt, $h_x^*=0.008$) & 5.227e-09 & 4.955e-04 & Empirical (reduced) \\
+Richardson diagnostic (not in RSS) & 3.109e-10 & 2.947e-05 & Diagnostic \\
+Radial FEM mesh (400/480 vs 200/240) & 2.946e-10 & 2.793e-05 & Empirical (reduced) \\
+Outer boundary ($6000R$ vs $2400R$) & 6.728e-10 & 6.378e-05 & Empirical (reduced) \\
+Angular Gauss--Legendre (16 vs 12) & 3.364e-10 & 3.189e-05 & Empirical (reduced) \\
+Newton gradient tolerance ($10^{-15}$ vs $10^{-13}$) & 5.566e-12 & 5.276e-07 & Empirical (reduced) \\\midrule
+\textbf{Empirical numerical error (RSS)} & \textbf{5.289e-09} & \textbf{5.014e-04} & \textbf{Verified (reduced)} \\
+Unverified $O(\epsilon_c^2)$ truncation assumption & 1.055e-09 & 1.000e-04 & Unverified (Option B) \\
+RSS (empirical + unverified assumption) & 5.393e-09 & 5.113e-04 & Not physical cert. \\\bottomrule
+\end{tabular}\end{center}
+\newpage
+\section*{3. Step-Size Convergence, Two Routes, and Fail-Closed Audit}
+\begin{center}\scriptsize\begin{tabular}{rrrrrr}\toprule $h_x=\Delta(\ln\gamma_A)$ & $v_{\max}$ & 4-pt $O(h_x)$ & 5-pt $O(h_x^2)$ & 6-pt $O(h_x^3)$ & $|6\text{pt}-5\text{pt}|/|6\text{pt}|$ \\\midrule
+2e-05 & 0.01414 & 2.474944e-03 & 4.412484e-03 & 2.680919e-03 & 6.459e-01 \\
+5e-05 & 0.02236 & 3.638168e-04 & 1.069101e-03 & 2.226576e-03 & 5.198e-01 \\
+0.0001 & 0.03163 & 3.912801e-05 & 9.726248e-05 & 1.955643e-04 & 5.027e-01 \\
+0.0002 & 0.04474 & 1.285238e-05 & 1.225933e-05 & 1.261158e-06 & 8.721e+00 \\
+0.0005 & 0.07080 & 1.089547e-05 & 1.150383e-05 & 1.249341e-05 & 7.921e-02 \\
+0.001 & 0.10025 & 1.061116e-05 & 1.065784e-05 & 1.079173e-05 & 1.241e-02 \\
+0.002 & 0.14213 & 1.060556e-05 & 1.055847e-05 & 1.056637e-05 & 7.472e-04 \\
+0.004 & 0.20202 & 1.065603e-05 & 1.054952e-05 & 1.055538e-05 & 5.550e-04 \\
+\textbf{0.008*} & 0.28859 & 1.076440e-05 & 1.054331e-05 & 1.054854e-05 & 4.955e-04 \\
+0.016 & 0.41655 & 1.098768e-05 & 1.052854e-05 & 1.054849e-05 & 1.891e-03 \\
+0.032 & 0.61411 & 1.145544e-05 & 1.046611e-05 & 1.055632e-05 & 8.546e-03 \\
+\bottomrule\end{tabular}\end{center}
+\begin{center}\includegraphics[width=0.96\linewidth]{tal_sigmaA3_convergence.png}\end{center}
+\begin{itemize}\setlength{\itemsep}{1.5pt}
+\item \textbf{Two-route cross-check (reduced model):} Route 2 P2-FEM $1.05485364e-05$ vs Route 1 SymPy $O(v^6)$ BVP $1.05491394e-05$ (rel.\ 5.717e-05 = 0.0057\%, \texttt{G11}). Direct (no $\Psi_3$): $-9.83077909e-06$ vs $-9.82961814e-06$ (\texttt{G12}). Both routes share \texttt{tal\_sgr\_bvp\_core.py} and the same frozen-metric/fluid truncation.
+\item \textbf{S3-R02 fail-closed FEM convergence (\texttt{G15} PASS):} 102/102 solves converged, 0 failed, \texttt{max\_gnorm = 3.775e-12}, \texttt{max\_nit = 5}. Native run: \textbf{15/15 PASS} (0 Float atoms across 43 expressions).
+\item \textbf{Negative-control mutations (10/10 PASS, all \texttt{exit 1}, 0 tracebacks):} \texttt{M01\_corrupt\_logged\_G0\_reporting} (\texttt{G02}), \texttt{M02} (\texttt{G01}), \texttt{M03} (\texttt{G06}), \texttt{M04} (\texttt{G11}), \texttt{M05} (\texttt{G03}), \texttt{M06\_corrupt\_m0\_normalization} (\texttt{G05}), \texttt{M07} (\texttt{G01}), \newline \texttt{M08\_real\_retune\_fem\_cp\_G} (\texttt{G02}), \texttt{M09\_fem\_solve\_constant\_grad\_max\_iter} (\texttt{G15}), \texttt{M10\_fem\_solve\_nan\_grad} (\texttt{G15}). \texttt{M08} retunes the frozen \texttt{Couplings} dataclass field \texttt{G} through \texttt{object.\_\_setattr\_\_}, because a plain assignment raises \texttt{FrozenInstanceError} before any gate runs. The rerun rejects \texttt{M08} with exit 1, no traceback, and \texttt{G02} false.
+\item \textbf{4D gate editorial notes:} (a) ``Euler--Lagrange check gives zero'' means the difference between raw EL and derived covariant coefficient is zero; (b) $c_2 \ge c_{14}/(1-2c_{14})$ applies to $c_2>0, c_{14}<1/2$.
+\end{itemize}
+
+\vspace{4pt}
+\noindent\fcolorbox{accent}{boxbg}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{\footnotesize\textbf{\textcopyright\ 2026 David Szabolcsi (ORCID: 0009-0005-6300-074X) $\cdot$ License: CC BY-NC 4.0 International --- Commercial use only with the author's permission.}}}
+\end{document}

@@ -1,0 +1,60 @@
+\documentclass[9.5pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage[a4paper,top=15mm,bottom=17mm,left=15mm,right=15mm]{geometry}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\definecolor{accent}{RGB}{22,64,112}
+\definecolor{boxbg}{RGB}{242,246,252}
+\hypersetup{colorlinks=true,linkcolor=accent,urlcolor=accent}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2.5pt}
+\usepackage[magyar]{babel}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\textcolor{accent}{TAL S3-R01 B opci\'o felm\'er\'es (SLy4, $1{,}40\,M_\odot$) --- 2026-12-27}}
+\fancyhead[R]{\footnotesize\thepage}
+\fancyfoot[C]{\scriptsize\textbf{\textcopyright\ 2026 Szabolcsi D\'avid (ORCID: 0009-0005-6300-074X) $\cdot$ Licenc: CC BY-NC 4.0 International --- Kereskedelmi hasznos\'it\'as kiz\'ar\'olag a szerz\H{o} enged\'ely\'evel.}}
+\renewcommand{\headrulewidth}{0.4pt}\renewcommand{\footrulewidth}{0.4pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyhead[L]{\footnotesize\textcolor{accent}{TAL S3-R01 B opci\'o felm\'er\'es (SLy4, $1{,}40\,M_\odot$) --- 2026-12-27}}\fancyhead[R]{\footnotesize\thepage}\fancyfoot[C]{\scriptsize\textbf{\textcopyright\ 2026 Szabolcsi D\'avid (ORCID: 0009-0005-6300-074X) $\cdot$ Licenc: CC BY-NC 4.0 International --- Kereskedelmi hasznos\'it\'as kiz\'ar\'olag a szerz\H{o} enged\'ely\'evel.}}\renewcommand{\headrulewidth}{0.4pt}\renewcommand{\footrulewidth}{0.4pt}}
+\begin{document}
+{\large\bfseries\textcolor{accent}{S3-R01 B opci\'o felm\'er\'es: A fizikai $\sigma_A^{(3)}$ igazol\'asa SLy4 ($M = 1{,}40\,M_\odot$) csillagon}}\\[3pt]
+{\small \textbf{Szerz\H{o}:} Szabolcsi D\'avid (ORCID: 0009-0005-6300-074X) \quad$\cdot$\quad \textbf{D\'atum:} 2026-12-27}\\[4pt]
+\noindent\fcolorbox{accent}{boxbg}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{\footnotesize\textbf{\textcopyright\ 2026 Szabolcsi D\'avid (ORCID: 0009-0005-6300-074X) $\cdot$ Licenc: CC BY-NC 4.0 International --- Kereskedelmi hasznos\'it\'as kiz\'ar\'olag a szerz\H{o} enged\'ely\'evel.}}}
+\vspace{2pt}
+\section*{1. Kihagyott visszahatások pontos leltára (SLy4, $1{,}40\,M_\odot$)}
+B opciós számítás még nem indult; ez a felmérés a külön indítási döntést készíti elő. A \texttt{NonlinearBoostFEM.L\_density\_q} és a \texttt{run\_route1\_perturbative} 6 mezőt $(W_1,B_1,W_3,B_3,\delta\phi_0,\delta\phi_2)$ stacionarizál a befagyasztott statikus metrikán és befagyasztott Brown-áramon $J^\mu=(J^0,0,0,0)$.
+\begin{center}\scriptsize\begin{tabular}{p{1.0cm}p{5.5cm}p{2.2cm}p{3.0cm}p{3.8cm}}\toprule \# & Kihagyott szektor / tag & Rend & Belép $L_2,L_4,L_6$-ba? & Szükséges eljárás \\\midrule
+\textbf{B1a} & $O(v^2)$ páros metrika $\delta\nu_0,\delta\lambda_0$ ($l=0$) és $\delta\nu_2,\delta\lambda_2,K_2$ ($l=2$) & $O(v^2\epsilon_c)$ & Igen: $L_4, L_6$ ($O(\epsilon_c^2)$) & \textbf{Számítás} ($l=0,2$ csatolt BVP + variációs integrálok) \\
+\textbf{B1b} & $O(v^2)$ Brown-folyadék $\delta h_2^{(l=0,2)}$ rögzített $M_b$ mellett & $O(v^2\epsilon_c)$ & Igen: B1a-val $L_4, L_6$-ban & \textbf{Számítás} (B1a $l=0,2$ egyensúlyi BVP-ben) \\
+\textbf{B2} & $O(v^3)$ $l=3$ gravitomágneses eltolás $A_3(r)Q_3(\theta)$ ($A_1$ ciklikus $c_{13}=0$-nál) & $O(v^3 c_1)$ & Igen: $\Psi_3^{(l=3)}$-mal $L_6$-ban & \textbf{Számítás} ($l=3$ 6-ODE BVP $W_3,B_3,A_3$-ra) \\
+\textbf{B3a} & 3.+ rendű Taylor-tagok a Brown $\epsilon(n)$-ben (\texttt{L\_density\_q} $(\delta n)^2$-nél vág) & $O(y^3)\sim O(\alpha_Y^3)$ & Igen: $L_6$-ban $O(\alpha_Y^3)\sim 10^{-14}$ & \textbf{Analitikus korlát} + 1 soros kvadratúra ($<10^{-8}$ rel.) \\
+\textbf{B3b} & $O(v^4)$ páros metrika $\delta g_4$, folyadék $\delta h_4$, skalár $\delta\phi_4^{(l=0,2,4)}$ & $O(v^4\epsilon_c)$ & \textbf{Nem} (0 az $L_6$-ban on-shell; $L_8$-tól) & \textbf{Analitikus bizonyítás} (variációs tétel) \\
+\textbf{B3c} & $O(v^5)$ páratlan éter $l=5$ ($W_5,B_5$) & $O(v^5\epsilon_c)$ & \textbf{Nem} $L_6$-ban ($L_{10}$); $O(v^{10})$ véges $h_x$ & \textbf{Analitikus korlát} ($O(v_{\max}^{10})\sim 10^{-11}$) \\\bottomrule
+\end{tabular}\end{center}
+
+\section*{2. Hibaterjedés a harmadrendű láncszabályon át és kioltások}
+A $\sigma_3 = 48L_6/m_0 - \sigma_1^3 - 6\sigma_1^2 - 3\sigma_1\sigma_2 - 8\sigma_1 - 6\sigma_2$ képletből a kalibrált SLy4 csillagon ($m_0=2.06727505\,$km, $\sigma_1=2.182997e-06$, $\sigma_2=-5.513045e-06$, $\sigma_3=1.054854e-05$):
+\begin{itemize}\setlength{\itemsep}{1.5pt}
+\item $\partial\sigma_3/\partial L_6 = +48/m_0 = +23.218971\,\text{km}^{-1}$; \textbf{össz-derivált $\partial\sigma_3/\partial L_4 = +23.218997\,\text{km}^{-1}$} (ugyanaz a $+48/m_0$ súly, mint $L_6$-nál!).
+\item Össz-derivált $\partial\sigma_3/\partial L_2 = +3.869857\,\text{km}^{-1}$ ($+8/m_0$, részleges kioltás $-8\delta\sigma_1 + 12\delta\sigma_1 = +4\delta\sigma_1$); parciális $\partial\sigma_3/\partial\sigma_1 = -8.000010$, $\partial\sigma_3/\partial\sigma_2 = -6.000007$.
+\item \textbf{Két kioltás:} $L_{6,\mathrm{direct}}=-9.1522e-07$ \textbf{4.19x} mértékben kioltja $\Delta L_6[\Psi_3^{(l=1)}]=+6.8993e-07$ értékét ($L_{6,\mathrm{tot}}=-2.1823e-07$); $-6\sigma_2=+3.3078e-05$ \textbf{3.14x} mértékben kioltja $-8\sigma_1+48L_6/m_0=-2.2531e-05$ értékét. Ha a B opció $10^{-4}$-nél nagyobb kontrollált fizikai hibát ad, azt őszintén közöljük.
+\end{itemize}
+
+\section*{3. Konvergenciapróbák, reális futásidő és megvalósíthatóság}
+A mért futásidők alapján (\texttt{1.\ út solve\_bvp}: 5{,}36 s; \texttt{2.\ út P2-FEM}: $\sim 3{,}4$ s/megoldás):
+\begin{itemize}\setlength{\itemsep}{1.5pt}
+\item \textbf{B1 ($l=0,2$ metrika+folyadék+skalár BVP):} $n_{\text{quad}}=800,1600$, $r_{\max}/R=600,1200,2400$, $M_b$-megmaradás, Form 1 vs Form 2 $\to$ \textbf{60--120 s} (magas megvalósíthatóság).
+\item \textbf{B2 ($l=3$ eltolás $A_3$ csatolva $W_3,B_3$-hoz):} háló + $r_{\max}/R=600,2400$, Form 1 vs Form 2 $\to$ \textbf{15--30 s} (magas megvalósíthatóság).
+\item \textbf{B3 (egzakt Brown $\epsilon(n)$ + $l=5$ korlát):} kvadratúra + egyetlen $h_x^*$ próba $\to$ \textbf{10--20 s} (triviális).
+\item \textbf{B4 (opcionális egy-$h_x^*$-os FEM-keresztellenőrzés $l=0,2$ metrika-/folyadék-DOF-okkal):} 200/240 vs 400/480, $h_x=0{,}004,0{,}008,0{,}016$ $\to$ \textbf{12--15 perc} (közepes megvalósíthatóság).
+\end{itemize}
+
+\vspace{4pt}
+\noindent\fcolorbox{accent}{boxbg}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{\footnotesize\textbf{\textcopyright\ 2026 Szabolcsi D\'avid (ORCID: 0009-0005-6300-074X) $\cdot$ Licenc: CC BY-NC 4.0 International --- Kereskedelmi hasznos\'it\'as kiz\'ar\'olag a szerz\H{o} enged\'ely\'evel.}}}
+\end{document}
