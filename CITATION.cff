@@ -98,5 +98,8 @@ identifiers:
     value: 10.5281/zenodo.25842593
     description: "Zenodo: TAL R02a DE7: Combined KA-2 Level-2 x eps2 Bulk and GHY Bookkeeping and Level-1 O(v^6, eps2^2) Extension (v1.0) (TAL_l2_R02a_DE7_kombinalt_l2_eps2_v1_0_2026-12-31). Extends 10.5281/zenodo.25841114. Internal control on prescribed off-shell test fields; DE6 and DE7 remain not closed; G03 remains FAIL. License CC BY-NC 4.0. Author David Szabolcsi, ORCID 0009-0005-6300-074X. Concept DOI 10.5281/zenodo.22983681."
   - type: doi
+    value: 10.5281/zenodo.25843281
+    description: "Zenodo: TAL R02a — DE7 O(v^6) Einstein-Hilbert + Aether + GHY Bulk and Boundary Action Bookkeeping for Both KA-2 Levels (v1.1, narrow correction) (TAL_l2_R02a_DE7_v6_konyveles_pub_v1_1_2026-12-31 and TAL_l2_R02a_DE7_v6_konyveles_v1_1_2026-12-31). Documentation and verifier correction of v1.0. Internal control; DE6 and DE7 remain not closed; G03 remains FAIL. License CC BY-NC 4.0. Author David Szabolcsi, ORCID 0009-0005-6300-074X. Concept DOI 10.5281/zenodo.22983681."
+  - type: doi
     value: 10.5281/zenodo.23680546
     description: "Concept DOI 10.5281/zenodo.23680546 for the TAL 2026-12 series records, including 10.5281/zenodo.25464691, 10.5281/zenodo.25465201, and 10.5281/zenodo.25499278."

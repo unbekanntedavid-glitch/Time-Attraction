@@ -1,0 +1,317 @@
+{
+  "script": "scripts/run_de7_v6_bookkeeping.py",
+  "version": "v1.1",
+  "date": "2026-12-31",
+  "status_hu": "javítva, célzott auditra vár",
+  "role": "belső kontroll (A módszer: szimbolikus GHY hiperfelületi divergencia; B módszer: csak GHY Christoffel-nyom keresztellenőrzés; egyetlen bulk-függvény: compute_4d_bulk_eh_and_aether, gömbi háttér; C útvonal: numerikus GHY FD/kvadratúra, bulkot nem számol), nem független validáció",
+  "author": "Szabolcsi Dávid (ORCID: 0009-0005-6300-074X)",
+  "license": "CC BY-NC 4.0 International — Kereskedelmi hasznosítás kizárólag a szerző engedélyével.",
+  "branch_selection_performed": false,
+  "ranking_performed": false,
+  "new_D_number_created": false,
+  "de6_status_hu": "részben elvégzett, nem lezárt (nyitott: K3 mezőosztály, P15, D3–D5, δ_q B_rem fizikai értéke)",
+  "de7_status_hu": "részben elvégzett, nem lezárt (a v1.1 szűk javítás célzott auditra vár; a DE7 egészének lezárása nem állított)",
+  "g03_status_hu": "változatlanul FAIL (küszöb nem módosult)",
+  "source_m5d_v1_1": {
+    "G0_calibrated": 0.9999942603721402,
+    "m0_km": 2.0672750532683444,
+    "M_metric_km": 2.0672673224134996,
+    "R_km": 11.706074277470979,
+    "a_km": -7.571084262974212e-11,
+    "Pi_w0_tot": 2.3211363152273296e-07
+  },
+  "level1_ghy_and_boundary": {
+    "checks": {
+      "actual_dr_sqrt_gamma_exact_match_tilde": true,
+      "actual_dr_sqrt_gamma_exact_match_naive": true,
+      "full_ghy_radial_plus_tangential_exact_invariant_method_A": true,
+      "full_ghy_exact_invariant_method_B_christoffel": true,
+      "method_A_vs_B_exact_agreement_orig": true,
+      "method_A_vs_B_exact_agreement_naive_Ov6": true,
+      "naive_tangential_theta_nonzero_at_Ov4_and_Ov6": true,
+      "naive_s2_integrated_tangential_nonzero_when_H2_nonzero": true,
+      "naive_s2_integrated_radial_Ov6_exact": true,
+      "K0_isometric_3d_boundary_diffeo_exact": true,
+      "aether_normal_projection_n_dot_u_exact_invariant": true,
+      "hayward_corner_sum_cancels_and_single_slice_s2_vanishes": true,
+      "metric_tilde_exact_degree_6_in_v": true
+    },
+    "all_pass": true,
+    "exact_formulas": {
+      "tilde_tangential_t_ratio": "v**3*P3(theta)*Derivative(chi(r), r)",
+      "tilde_tangential_theta_ratio": "0",
+      "tilde_tangential_phi_ratio": "0",
+      "naive_g_theta_r_over_g_rr_Ov6": "v**4*(v**2*(A3(r) - chi(r))*Derivative(P3(theta), theta) - A1(r)*Q1(theta))*A(r, theta)*P3(theta)*Derivative(chi(r), r)/B(r, theta)",
+      "naive_s2_radial_Ov6_eps2_0": "chip**2*eN**3*r*(-nup*r - 2)/(7*eL**3)",
+      "naive_s2_tangential_Ov4_eps2_1": "-6*A1*H2*chip*eN**3/(35*eL)",
+      "naive_s2_tangential_Ov6_eps2_1": "4*A3mchi*H2*chip*eN**3/(35*eL)",
+      "hayward_corner_m_dot_n_Ov3": "-v**3*P3(theta)*Derivative(chi(r), r)/(sqrt(1/(A(r, theta)*L2(r, theta)**2))*L2(r, theta)**2)"
+    }
+  },
+  "level1_bulk_eh_and_aether": {
+    "checks": {
+      "bulk_EH_invariant_Ov0_to_Ov6": true,
+      "bulk_aether_general_c1c2c3c4_invariant_Ov0_to_Ov6": true,
+      "naive_metric_inverse_exact_Ov6": true,
+      "naive_bulk_EH_spurious_remainder_nonzero_Ov4_and_Ov6": true,
+      "special_sqrt_1_plus_Sigma2_v2_v8_coeff_exact": true
+    },
+    "all_pass": true,
+    "eh_order_by_order": {
+      "Ov0": true,
+      "Ov1": true,
+      "Ov2": true,
+      "Ov3": true,
+      "Ov4": true,
+      "Ov5": true,
+      "Ov6": true
+    },
+    "aether_order_by_order": {
+      "Ov0": true,
+      "Ov1": true,
+      "Ov2": true,
+      "Ov3": true,
+      "Ov4": true,
+      "Ov5": true,
+      "Ov6": true
+    },
+    "special_sqrt_1_plus_Sigma2_v2_v8_coeff": "-5*Sigma_2**4/128",
+    "special_sqrt_1_plus_Sigma2_v2_v8_coeff_scope": "A -5*Sigma_2**4/128 a speciális sqrt(1 + Sigma_2*v**2) gyökfüggvény v**8-együtthatója, nem a tényleges, v és v**3 tagokat is tartalmazó Sigma v**8-együtthatója. A tényleges Sigma O(v**8) csonkítása nyitott.",
+    "naive_bulk_eh_v4_nonzero": true,
+    "naive_bulk_eh_v6_nonzero": true
+  },
+  "level2_direct_K_and_boundary": {
+    "checks": {
+      "level2_direct_K_method_A_vs_B_exact_Os2": true,
+      "level2_linear_Delta_thth_radial_K_exact": true,
+      "level2_linear_eps_tangential_theta_K_exact": true,
+      "level2_quadratic_eps_radial_K_exact": true,
+      "level2_RefMink_K0_linear_shift_exact": true,
+      "level2_aether_n_dot_u_shifts_at_Oeps2": true,
+      "level2_hayward_corner_nonzero_at_Oeps1_cancels_stationary": true
+    },
+    "all_pass": true,
+    "exact_formulas": {
+      "K_lin_Delta_thth_radial": "sqrt(L2^{-2}) * d_r[sqrt(A*B*Cphi) * Delta_thth / (2*B)]",
+      "K_lin_eps_tangential_theta": "sqrt(L2^{-2}) * d_theta[-(calA*eps_r + eps_rth)/B * sqrt(A*B*Cphi)]",
+      "K_quad_eps_radial": "[A*(calA*eps_r + eps_rth)^2 - B*eps_r^2]/(2*A*B*L2^3) * d_r[sqrt(A*B*Cphi)]",
+      "K0_RefMink_lin_shift": "(2/r) * sqrt(A*B*Cphi) * Delta_thth / (2*B)",
+      "n_dot_u_quad_shift": "-ur*((calA(r, theta)**2*eps_r(r, theta)**2 + 2*calA(r, theta)*eps_r(r, theta)*eps_rth(r, theta) + eps_rth(r, theta)**2)*A(r, theta) - B(r, theta)*eps_r(r, theta)**2)/(2*sqrt(L2(r, theta)**(-2))*A(r, theta)*B(r, theta)*L2(r, theta)**2)",
+      "hayward_corner_m_dot_n_lin": "sqrt((-A(r, theta)*calA(r, theta)**2 + B(r, theta))/(A(r, theta)*B(r, theta)*L2(r, theta)**2))*((calA(r, theta)*eps_r(r, theta) + eps_rth(r, theta))*A(r, theta)*calA(r, theta) - B(r, theta)*eps_r(r, theta))/(-A(r, theta)*calA(r, theta)**2 + B(r, theta))"
+    },
+    "de6_status": "részben elvégzett, nem lezárt (nyitott: K3 mezőosztály, P15, D3–D5, δ_q B_rem fizikai értéke)"
+  },
+  "numerical_sly4_method_C": {
+    "checks": {
+      "star_R_M_m0_match_m5d_v1_1": true,
+      "interior_Sigma_j_C1_israel_jump_lt_1e_8": true,
+      "level1_FD_consistent_diffeo_invariance_lt_1e_10": true,
+      "level1_naive_Ov6_analytic_matches_FD_quad_rel_lt_1e_5": true
+    },
+    "all_pass": true,
+    "star_verification": {
+      "R_km": 11.706074277470979,
+      "M_metric_km": 2.0672673224134996,
+      "m0_km": 2.0672750532683444,
+      "eN_rm": 0.9999264148631909,
+      "eL_rm": 1.0000735905519782,
+      "R_abs_err": 0.0,
+      "M_abs_err": 0.0,
+      "m0_abs_err": 0.0
+    },
+    "interior_Sigma_j_jumps": [
+      {
+        "surface": "Sigma_EOS_1",
+        "r_km": 11.689733353711244,
+        "jump_K_sqrt_gamma_over_sin": 3.552713678800501e-15,
+        "jump_nu_prime": -3.469446951953614e-18,
+        "jump_lambda_prime": 1.932481952238163e-15
+      },
+      {
+        "surface": "Sigma_EOS_2",
+        "r_km": 11.304430234645286,
+        "jump_K_sqrt_gamma_over_sin": 1.9895196601282805e-13,
+        "jump_nu_prime": -4.85722573273506e-17,
+        "jump_lambda_prime": 1.6531706559241854e-12
+      },
+      {
+        "surface": "Sigma_EOS_3",
+        "r_km": 11.230336995566187,
+        "jump_K_sqrt_gamma_over_sin": -5.076827847005916e-12,
+        "jump_nu_prime": 6.479886072163765e-14,
+        "jump_lambda_prime": -5.254822271760773e-11
+      },
+      {
+        "surface": "Sigma_EOS_4",
+        "r_km": 10.756843663351901,
+        "jump_K_sqrt_gamma_over_sin": -3.397282455352979e-11,
+        "jump_nu_prime": 5.071533470957235e-13,
+        "jump_lambda_prime": -2.8969533803074876e-11
+      },
+      {
+        "surface": "Sigma_EOS_5",
+        "r_km": 8.47908682864691,
+        "jump_K_sqrt_gamma_over_sin": 1.0658141036401503e-14,
+        "jump_nu_prime": -1.734723475976807e-17,
+        "jump_lambda_prime": 1.249000902703301e-16
+      },
+      {
+        "surface": "Sigma_R_surface",
+        "r_km": 11.706074277470979,
+        "jump_K_sqrt_gamma_over_sin": -1.0658141036401503e-14,
+        "jump_nu_prime": 2.7755575615628914e-17,
+        "jump_lambda_prime": 1.070844801720483e-14
+      }
+    ],
+    "max_israel_jump": 3.397282455352979e-11,
+    "level1_rmax_table": [
+      {
+        "eta": 0.0,
+        "r_max_km": 28094.578265930348,
+        "chi_prime_rm": -0.0,
+        "max_abs_diff_tilde_vs_orig_FD": 0.0,
+        "s2_naive_rad_Ov6_analytic": -0.0,
+        "s2_naive_rad_Ov6_quad_num": 0.0,
+        "s2_naive_rad_Ov6_quad_num_label": "felbontási korlát: a referencia-a-hoz kötött kis eta-mintán a float64 FD/kvadratúra nem oldja fel a 1e-26 nagyságrendű maradékot; nem kvantitatív validálás, és nem cáfolja az analitikus nem nulla értéket",
+        "B_GHY_naive_rad_Ov6_shift_1_over_4Gs": -0.0,
+        "naive_tangential_Ov4_local_scale": 0.0,
+        "naive_tangential_Ov4_local_scale_label": "dimenziósan nem rendezett mintaérték, nem közölt csillagérték (A1_v = -M/r dimenziótlan minta; SI v4 szerint A1 hosszúságdimenziójú; a csillagérték-értelmezés visszavonva)",
+        "hayward_corner_single_slice_amp": 0.0
+      },
+      {
+        "eta": 0.5,
+        "r_max_km": 28094.578265930348,
+        "chi_prime_rm": -1.3474279968380043e-15,
+        "max_abs_diff_tilde_vs_orig_FD": 0.0,
+        "s2_naive_rad_Ov6_analytic": -1.4567661252871132e-26,
+        "s2_naive_rad_Ov6_quad_num": 0.0,
+        "s2_naive_rad_Ov6_quad_num_label": "felbontási korlát: a referencia-a-hoz kötött kis eta-mintán a float64 FD/kvadratúra nem oldja fel a 1e-26 nagyságrendű maradékot; nem kvantitatív validálás, és nem cáfolja az analitikus nem nulla értéket",
+        "B_GHY_naive_rad_Ov6_shift_1_over_4Gs": -3.641936216576355e-27,
+        "naive_tangential_Ov4_local_scale": 9.911784571076721e-20,
+        "naive_tangential_Ov4_local_scale_label": "dimenziósan nem rendezett mintaérték, nem közölt csillagérték (A1_v = -M/r dimenziótlan minta; SI v4 szerint A1 hosszúságdimenziójú; a csillagérték-értelmezés visszavonva)",
+        "hayward_corner_single_slice_amp": 1.347229702787047e-15
+      },
+      {
+        "eta": 1.0,
+        "r_max_km": 28094.578265930348,
+        "chi_prime_rm": -2.6948559936760087e-15,
+        "max_abs_diff_tilde_vs_orig_FD": 0.0,
+        "s2_naive_rad_Ov6_analytic": -5.827064501148453e-26,
+        "s2_naive_rad_Ov6_quad_num": 0.0,
+        "s2_naive_rad_Ov6_quad_num_label": "felbontási korlát: a referencia-a-hoz kötött kis eta-mintán a float64 FD/kvadratúra nem oldja fel a 1e-26 nagyságrendű maradékot; nem kvantitatív validálás, és nem cáfolja az analitikus nem nulla értéket",
+        "B_GHY_naive_rad_Ov6_shift_1_over_4Gs": -1.456774486630542e-26,
+        "naive_tangential_Ov4_local_scale": 1.9823569142153442e-19,
+        "naive_tangential_Ov4_local_scale_label": "dimenziósan nem rendezett mintaérték, nem közölt csillagérték (A1_v = -M/r dimenziótlan minta; SI v4 szerint A1 hosszúságdimenziójú; a csillagérték-értelmezés visszavonva)",
+        "hayward_corner_single_slice_amp": 2.694459405574094e-15
+      }
+    ],
+    "artificial_radial_ghy_subtest": {
+      "label": "mesterséges radiális GHY-alteszt: a t-theta és r-theta keverés minden sugáron nulla, miközben C_r = chi'_test*P3(theta); nem az egész 1. szintű diffeomorfizmus feloldható amplitúdójú keresztellenőrzése, és a tangenciális maradékot sem teszteli",
+      "chip_test": 0.001,
+      "max_abs_diff_tilde_vs_orig": 0.0,
+      "s2_naive_rad_Ov6_analytic": -0.008023774233353011,
+      "s2_naive_rad_Ov6_FD_quad": -0.00802377220713367,
+      "rel_err": 2.5252696333278844e-07
+    },
+    "special_sqrt_unit_amplitude_Ov8_illustration": {
+      "label": "egységamplitúdós illusztráció: (5/128)*v^8 a speciális sqrt(1 + Sigma_2*v^2) gyökfüggvény v^8-tagjának nagysága Sigma_2 = 1 feltételezéssel; nem olvas ki csillagprofilból Sigma_2-t, nem a tényleges Sigma v^8-együtthatója, és nem csillagra igazolt O(v^8)-hibakorlát",
+      "v_0p01_unit_amplitude_illustration": 3.906250000000001e-18,
+      "v_0p1_unit_amplitude_illustration": 3.906250000000002e-10,
+      "assumed_Sigma_2": 1.0,
+      "g_rr_Ov6_amp_at_rmax_eta1": -7.261180078828032e-30,
+      "metric_Ov8_exact_remainder_metric_polynomial_degree_le_6": 0.0,
+      "actual_Sigma_Ov8_truncation": "nyitott"
+    },
+    "level2_geometric_response": {
+      "r_max_km": 28094.578265930348,
+      "K_sqrt_gamma_over_sin_bg_rm": 56182.954729893536,
+      "K0_RefMink_sqrt_gamma_over_sin_bg_rm": 56185.021845090116,
+      "two_r_max_asymptotic_weight_km": 56189.156531860695,
+      "B_GHY_bg_RefMink_rm": -1.033563530559952,
+      "d_B_GHY_bare_d_delta_h_const": 14045.819300249153,
+      "d_B_GHY_RefMink_d_delta_h_const": -0.516781765279976,
+      "quadratic_taylor_coeff_B_GHY_eps_r": -14045.819300249203,
+      "quadratic_taylor_coeff_B_GHY_eps_rth": 1.77925471323987e-05,
+      "quadratic_taylor_coeff_definition": "c, ahol B_GHY = B_0 + c*eps^2 + ... ; a második derivált d^2 B_GHY / d eps^2 = 2c. A szimbolikus kód a kvadratikus radiális részt (1/2)*d^2/ds^2 alakban emeli ki (s a könyvelési paraméter), ezért a szám kvadratikus Taylor-együttható, nem második derivált. A számértékek a v1.0-hoz képest változatlanok.",
+      "interpretation_note": "Geometriai variációs válaszegyütthatók (Ref-Mink / csupasz K mellett); NEM levezetett fizikai δ_q B_rem. A 2*r_max csak vezető aszimptotikus geometriai súly."
+    }
+  },
+  "part_C_G03": {
+    "unmodified_g03_acceptance": {
+      "source": "inputs/tal_sgr_bvp_core.py:G03_THRESHOLDS (unmodified)",
+      "checks": {
+        "shooting_pointwise_ode_defect": {
+          "value": 0.0006336400706937403,
+          "threshold": 1e-08,
+          "pass": false
+        },
+        "shooting_surface_match_residual": {
+          "value": 0.0,
+          "threshold": 1e-11,
+          "pass": true
+        },
+        "max_bc_residual": {
+          "value": 0.0,
+          "threshold": 1e-11,
+          "pass": true
+        },
+        "action_vs_gauss_rel_diff": {
+          "value": 0.00011282871729939071,
+          "threshold": 0.0002,
+          "pass": true
+        }
+      },
+      "overall_g03_pass": false
+    },
+    "knot_aware_informational_only": {
+      "eos_knot_radii_km": [
+        8.479086828646905,
+        10.756843663351901,
+        11.230336995566184,
+        11.304430234645286,
+        11.689733353711244
+      ],
+      "core_grid_peak_defect": 0.0006336400706937403,
+      "core_grid_peak_radius_km": 10.75958631788137,
+      "nearest_eos_knot_km": 10.756843663351901,
+      "distance_to_nearest_knot_m": 2.7426545294684246,
+      "smooth_interior_defect_ht1e3": 1.6776598152357103e-08,
+      "smooth_interior_defect_ht1e5": 2.17542095448664e-11,
+      "smooth_exterior_defect_ht1e5": 4.0669245748858884e-11,
+      "quadrature_n2000_action_vs_gauss_rel_diff": 5.987973062732553e-07,
+      "quadrature_n2000_sigma": 2.183171248187335e-06,
+      "quadrature_n2000_a_km": -7.571084262974212e-11,
+      "piecewise_knot_split_dop853": {
+        "surface_match_residual": 0.0,
+        "sigma": 2.1831712482282326e-06,
+        "B1_km": 2.5549434750807483,
+        "a_km": -7.57108426440203e-11,
+        "delta_B1_rel_vs_ref": 1.15797736966151e-11,
+        "delta_a_km_vs_ref": 1.427817134843095e-20,
+        "delta_a_rel_vs_ref": 1.8858819757504503e-10
+      }
+    },
+    "note": "A G03 küszöb (1e-8) változatlan; a belső Sigma_j szakaszonkénti integrálás nem változtatja meg a G03 FAIL ítéletet."
+  },
+  "summary_checks": {
+    "level1_ghy_all_pass": true,
+    "level1_bulk_all_pass": true,
+    "level2_direct_K_all_pass": true,
+    "numerical_sly4_all_pass": true,
+    "de7_all_checks_pass": true,
+    "unmodified_g03_pass": false
+  },
+  "elapsed_sec": 54.815,
+  "exit_code_policy": {
+    "0": "minden DE7 szimbolikus/numerikus ellenőrzés ÉS a módosítatlan G03 is PASS",
+    "2": "minden DE7 szimbolikus/numerikus ellenőrzés PASS, de a módosítatlan G03 FAIL (őszinte propagálás)",
+    "1": "bármely DE7 ellenőrzés sikertelen"
+  },
+  "scope_separation_BK03": {
+    "1_explicit_GHY_computation_A_B": "1. szint: K*sqrt(|gamma|) radiális + t, theta, phi tangenciális tagok és a metrikából differenciált d_r sqrt(|gamma|), A módszerrel és B módszerrel (Christoffel-nyom); a kettő GHY-keresztellenőrzés. 2. szint: közvetlen K_ext*sqrt(|gamma_ext|) O(s^2)-ig, A és B módszerrel.",
+    "2_spherical_background_bulk_EH_aether_subtask": "1. szintű bulk EH + éter gömbi háttéren (B = r^2, C_phi = r^2 sin^2 theta, e^nu(r), e^lambda(r)); nincs benne H0, H2, K_RW, eps2. Az O(v^6, eps2^1) bulk nyitott. A bulkot egyetlen függvény, a compute_4d_bulk_eh_and_aether számolja; a B módszer csak GHY-keresztellenőrzés, nem második bulk-implementáció; a C útvonal nem számol bulkot.",
+    "3_conditional_from_covariance": "1. szinten a rögzített, kovariáns K0- és éter-peremfunkcionál invarianciája feltételes elméleti következtetés. A (Ref-kov) csak akkor használható, ha az érintett 3-geometriákon létezik és rögzítve van egy izometria-/diffeomorfizmus-kovariáns K0[gamma] előírás (M1 v2 3.3; D4 szerzői döntés). Az n.u megőrzése nem minden lehetséges ellentag tételes könyvelése.",
+    "4_not_yet_computed": "2. szinten nincs explicit bulk-akció-összevetés; a 2. szintű K0-válasz csak Ref-Minkre készült, a két D4 opcióra tett általános következtetés nem igazolt (visszavonva). A sarokpár-kiejtés asinh(mn) + (-asinh(mn)) előjeles párosítási érv, nem az időperem-akció közvetlen kiszámítása. Az interfész-tábla a gömbi háttér K-nyomának extrapolált ugrásait adja, nem a perturbált Izrael-feltételt és nem az A3 illeszkedésének lezárását. A tényleges Sigma O(v^8) csonkítása nyitott.",
+    "stored_flag_note": "A 13 + 5 + 7 + 4 = 29 érték tárolt belső ellenőrzésflag. A verifier kiválasztott képletsztringeket, flageket és értékeket ellenőriz, nem építi újra a számítást."
+  }
+}
