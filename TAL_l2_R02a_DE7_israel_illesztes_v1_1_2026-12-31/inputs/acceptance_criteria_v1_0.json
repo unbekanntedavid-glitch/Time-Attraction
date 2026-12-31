@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0",
+  "package": "TAL_l2_R02a_DE7_israel_illesztes_v1_0_2026-12-31",
+  "fixed_at_utc_plus_1": "2026-12-31T19:25:00+01:00",
+  "policy": "Fixed and SHA-256 logged before any evaluation script for the perturbed Israel junction quantities existed or ran; never tuned to results.",
+  "order_bookkeeping": {
+    "level1_max_v": 6,
+    "level1_max_eps2": 2,
+    "level2_max_v": 6,
+    "level2_max_eps2": 1,
+    "level2_max_s": 2,
+    "quadratic_convention": "Taylor coefficient c (second partial derivative is 2c)"
+  },
+  "exact_rational_checks": {
+    "metric_inverse_defect": "0 (exact)",
+    "aether_unit_norm_defect": "0 (exact, solved directly on combined metric)",
+    "normal_unit_norm_defect": "0 (exact, g^{ab} n_a n_b - 1 == 0)",
+    "normal_tangent_orthogonality_defect": "0 (exact, n_mu e^mu_a == 0)",
+    "extrinsic_curvature_symmetry_defect": "0 (exact, K_ab - K_ba == 0)",
+    "extrinsic_trace_vs_div_n_defect": "0 (exact, gamma^{ab} K_ab - nabla_mu n^mu == 0)",
+    "gauss_codazzi_bulk_boundary_identity": "0 (exact, no double counting between bulk divergence and GHY)",
+    "level1_consistent_scalar_invariance": "0 (exact, orig == tilde)",
+    "level1_consistent_tensor_covariance": "0 (exact, pullback(tilde) == orig)",
+    "level2_consistent_scalar_invariance": "0 (exact, orig == tilde)",
+    "level2_consistent_tensor_covariance": "0 (exact, pullback(tilde) == orig)",
+    "flat_limit_all_jumps": "0 (exact)",
+    "schwarzschild_limit_all_jumps": "0 (exact)",
+    "spherical_thin_shell_analytic_match": "0 (exact)",
+    "reduction_s0_to_level1": "0 (exact; necessary boundary check, does not verify mixed terms)",
+    "reduction_eps2_0_to_spherical_level2": "0 (exact; necessary boundary check, does not verify mixed terms)"
+  },
+  "numeric_crosscheck_tolerances": {
+    "level1_2d_fft_float64_max_scaled_err": 1e-7,
+    "level2_float64_baseline_max_scaled_err": 1e-7,
+    "level2_float64_higher_samples_max_scaled_err": 1e-8,
+    "level2_float64_shifted_radii_max_scaled_err": 1e-7,
+    "level2_mpmath_wp30_max_scaled_err": 1e-12,
+    "level2_mpmath_wp40_max_scaled_err": 1e-14,
+    "level2_mpmath_wp60_max_scaled_err": 1e-14,
+    "inter_setting_sample_sweep_max_scaled_diff": 1e-7,
+    "inter_setting_radius_sweep_max_scaled_diff": 1e-7,
+    "inter_setting_isolated_precision_sweep_max_scaled_diff": 1e-12,
+    "finiteness_before_max": "mandatory on every numeric path"
+  },
+  "negative_controls": {
+    "stored_data_mutations_required": 10,
+    "running_numeric_injections_required": 10,
+    "all_must_be_detected": true,
+    "unmodified_numeric_paths_must_pass_after_restore": true
+  },
+  "inherited_gate": {
+    "G03_tracked_separately": true,
+    "G03_shooting_ode_defect_threshold": 1e-8,
+    "G03_expected_status": "FAIL",
+    "run_all_expected_exit_code": 2
+  }
+}

@@ -101,5 +101,8 @@ identifiers:
     value: 10.5281/zenodo.25843281
     description: "Zenodo: TAL R02a — DE7 O(v^6) Einstein-Hilbert + Aether + GHY Bulk and Boundary Action Bookkeeping for Both KA-2 Levels (v1.1, narrow correction) (TAL_l2_R02a_DE7_v6_konyveles_pub_v1_1_2026-12-31 and TAL_l2_R02a_DE7_v6_konyveles_v1_1_2026-12-31). Documentation and verifier correction of v1.0. Internal control; DE6 and DE7 remain not closed; G03 remains FAIL. License CC BY-NC 4.0. Author David Szabolcsi, ORCID 0009-0005-6300-074X. Concept DOI 10.5281/zenodo.22983681."
   - type: doi
+    value: 10.5281/zenodo.25844705
+    description: "Zenodo: TAL R02a, DE7: Perturbed Israel and Einstein-Aether Junction Bookkeeping on l=2 and KA-2 Backgrounds (v1.1) (TAL_l2_R02a_DE7_israel_illesztes_v1_1_2026-12-31). Separate corrected copy of the DE7 Israel junction package v1.0. Extends 10.5281/zenodo.25842593. Internal control on prescribed off-shell test fields; DE6 and DE7 remain not closed; G03 remains FAIL. License CC BY-NC 4.0. Author David Szabolcsi, ORCID 0009-0005-6300-074X. Concept DOI 10.5281/zenodo.22983681."
+  - type: doi
     value: 10.5281/zenodo.23680546
     description: "Concept DOI 10.5281/zenodo.23680546 for the TAL 2026-12 series records, including 10.5281/zenodo.25464691, 10.5281/zenodo.25465201, and 10.5281/zenodo.25499278."
