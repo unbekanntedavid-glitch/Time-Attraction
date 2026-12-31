@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.2",
+  "package": "TAL_l2_R02a_DE7_israel_illesztes_v1_2_2026-12-31",
+  "purpose": "Verifier comparison criteria for v1.2: tolerance-based comparison of floating-point numeric results against the unchanged stored reference. The v1.0 acceptance criteria (inputs/acceptance_criteria_v1_0.json, SHA-256 152831944b8e977ca9980ef16ef13be0949d52d3dd3738a63fb6634842b1e7df) stay unchanged and keep governing the scientific checks and physics tolerances.",
+  "fixed_before": "Written and SHA-256 logged before the v1.2 verifier comparison code was changed.",
+  "float_comparison": {
+    "applies_to": "Leaves of type float whose path starts with numeric_crosscheck/ and whose key is one of max_abs_err, max_scaled_err, max_abs_diff, max_scaled_diff. All other leaves, including exact rational strings, labels, keys, booleans, integers, float settings (contour radii), and gate/inherited_G03 floats, are compared exactly.",
+    "rule": "abs(fresh - stored) <= abs_tol + rel_tol * abs(stored)",
+    "abs_tol": 1e-09,
+    "rel_tol": 1e-06,
+    "finiteness": "Both stored and fresh floating-point values must be finite; NaN, +Inf and -Inf are rejected on either side.",
+    "justification": "Observed cross-environment deviation of the float64 FFT error summaries between the stored reference (Python 3.13.5, NumPy 2.5.4) and a recomputation with Python 3.12.16, NumPy 1.26.4: 18 differing float leaves, all under numeric_crosscheck, maximum absolute deviation 5.119e-10 (contour_radius_A_vs_C). abs_tol = 1e-9 is about 1.95 times this observed maximum and 10 times smaller than the tightest float64 physics tolerance of the v1.0 criteria (1e-8, level2_float64_higher_samples_max_scaled_err); it is 100 times smaller than the 1e-7 float64 tolerances. rel_tol = 1e-6 covers values larger than 1e-3, where a fixed absolute tolerance would be below rounding scale; all compared float64 summaries here are below 1e-7, so for them the absolute term dominates."
+  },
+  "exit_codes": {
+    "0": "reproduction successful and inherited G03 PASS (not expected)",
+    "1": "execution, structural, manifest, criteria-hash or negative-control failure",
+    "2": "reproduction successful (exact and tolerance-based comparisons agree) and inherited G03 FAIL",
+    "3": "result comparison failure: exact mismatch outside the floating-point numeric results, or floating-point deviation beyond tolerance, or non-finite floating-point value"
+  }
+}
