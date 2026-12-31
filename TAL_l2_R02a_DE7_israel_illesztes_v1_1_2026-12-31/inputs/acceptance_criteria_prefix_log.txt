@@ -1,0 +1,12 @@
+Pre-fixing log for TAL_l2_R02a_DE7_israel_illesztes_v1_0_2026-12-31
+Timestamp (box local Europe/Zurich): 2026-12-31T19:23:19+01:00
+SHA-256 of inputs/acceptance_criteria_v1_0.json:
+152831944b8e977ca9980ef16ef13be0949d52d3dd3738a63fb6634842b1e7df  inputs/acceptance_criteria_v1_0.json
+Contents of scripts/ at pre-fixing time (must be empty):
+total 8
+drwxr-xr-x 2 box box 4096 Dec 31 19:23 .
+drwxr-xr-x 5 box box 4096 Dec 31 19:23 ..
+Contents of results/ at pre-fixing time (must be empty):
+total 8
+drwxr-xr-x 2 box box 4096 Dec 31 19:23 .
+drwxr-xr-x 5 box box 4096 Dec 31 19:23 ..
