@@ -1,0 +1,15 @@
+Pre-change log for inputs/acceptance_criteria_v1_2_verifier.json (TAL_l2_R02a_DE7_israel_illesztes_v1_2_2026-12-31)
+Timestamp (box local Europe/Zurich): 2026-12-31T20:54:41+01:00
+SHA-256 of inputs/acceptance_criteria_v1_2_verifier.json:
+7bc1c3274bef8872b5192d5e0d55ef9be27bb2d414310b791be7809a4f3daf7f  inputs/acceptance_criteria_v1_2_verifier.json
+SHA-256 of scripts/verify_results.py at log time (still the v1.1 verifier, not yet changed for v1.2):
+89a7364e9c3d59489f509c06afc8edbbc8dd1db91e63837859115c4fbd405881  scripts/verify_results.py
+SHA-256 of the unchanged inputs/acceptance_criteria_v1_0.json:
+152831944b8e977ca9980ef16ef13be0949d52d3dd3738a63fb6634842b1e7df  inputs/acceptance_criteria_v1_0.json
+
+Revision before any verifier comparison change: the scope sentence was narrowed so that float settings (contour radii) are compared exactly and only the four floating-point result keys are tolerance-compared. Tolerances unchanged.
+Timestamp (box local Europe/Zurich): 2026-12-31T20:54:56+01:00
+SHA-256 of inputs/acceptance_criteria_v1_2_verifier.json:
+37ac9ef1571547f8c65dc33161ddf7601f2e3e589ab4f6e2a5c90022ae4a90cb  inputs/acceptance_criteria_v1_2_verifier.json
+SHA-256 of scripts/verify_results.py at log time (still the v1.1 verifier):
+89a7364e9c3d59489f509c06afc8edbbc8dd1db91e63837859115c4fbd405881  scripts/verify_results.py
