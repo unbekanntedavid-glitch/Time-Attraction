@@ -95,5 +95,8 @@ identifiers:
     value: 10.5281/zenodo.25841114
     description: "Zenodo: TAL R02a DE7: Linear ell=2 Bulk Terms, Aether Normalization and Boundary Tests at Both KA-2 Levels (v1.1) (TAL_l2_R02a_DE7_l2_bulk_v1_1_2026-12-31). Separate corrected copy of 10.5281/zenodo.25699893. Internal control on prescribed test fields; DE6 and DE7 remain not closed; G03 remains FAIL. License CC BY-NC 4.0. Author David Szabolcsi, ORCID 0009-0005-6300-074X. Concept DOI 10.5281/zenodo.22983681."
   - type: doi
+    value: 10.5281/zenodo.25842593
+    description: "Zenodo: TAL R02a DE7: Combined KA-2 Level-2 x eps2 Bulk and GHY Bookkeeping and Level-1 O(v^6, eps2^2) Extension (v1.0) (TAL_l2_R02a_DE7_kombinalt_l2_eps2_v1_0_2026-12-31). Extends 10.5281/zenodo.25841114. Internal control on prescribed off-shell test fields; DE6 and DE7 remain not closed; G03 remains FAIL. License CC BY-NC 4.0. Author David Szabolcsi, ORCID 0009-0005-6300-074X. Concept DOI 10.5281/zenodo.22983681."
+  - type: doi
     value: 10.5281/zenodo.23680546
     description: "Concept DOI 10.5281/zenodo.23680546 for the TAL 2026-12 series records, including 10.5281/zenodo.25464691, 10.5281/zenodo.25465201, and 10.5281/zenodo.25499278."

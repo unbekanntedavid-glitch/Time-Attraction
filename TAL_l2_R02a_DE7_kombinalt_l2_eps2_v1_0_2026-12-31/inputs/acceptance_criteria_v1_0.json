@@ -1,0 +1,87 @@
+{
+  "document": "Pre-fixed acceptance criteria for TAL R02a DE7 combined level-2 x eps2 (v1.0)",
+  "version": "1.0",
+  "fixed_at_utc_plus_1": "2026-12-31T18:30:00+01:00",
+  "author": "Szabolcsi D\u00e1vid (ORCID: 0009-0005-6300-074X)",
+  "policy": "Criteria fixed before running the combined evaluation and multi-setting stability suite; tolerances are not tuned to computed outputs. Inherited G03 FAIL is tracked separately from this subtask's checks.",
+  "exact_rational_checks": {
+    "metric_inverse_residual": "exact_zero",
+    "aether_unit_norm_residual": "exact_zero",
+    "consistent_coordinate_invariance_orig_vs_tilde": "exact_zero",
+    "reduction_s0_to_v11_level1": "exact_match",
+    "reduction_eps2_0_to_v11_level2": "exact_match",
+    "linear_s_superposition_at_e0_and_e1": "exact_zero",
+    "limiting_flat_and_schwarzschild": "exact_match"
+  },
+  "numeric_crosscheck_settings": {
+    "level1_float64_baseline": {
+      "arithmetic": "float64",
+      "nv": 16,
+      "ne": 8,
+      "rv": 0.25,
+      "re": 0.15,
+      "max_scaled_deviation": 1e-06,
+      "require_finite_before_max": true
+    },
+    "level2_float64_A_baseline": {
+      "arithmetic": "float64",
+      "nv": 16,
+      "ne": 6,
+      "ns": 6,
+      "rv": 0.25,
+      "re": 0.08,
+      "rs": 0.2,
+      "max_scaled_deviation": 1e-06,
+      "require_finite_before_max": true
+    },
+    "level2_float64_B_higher_samples": {
+      "arithmetic": "float64",
+      "nv": 20,
+      "ne": 8,
+      "ns": 8,
+      "rv": 0.25,
+      "re": 0.08,
+      "rs": 0.2,
+      "max_scaled_deviation": 1e-06,
+      "require_finite_before_max": true
+    },
+    "level2_float64_C_shifted_radii": {
+      "arithmetic": "float64",
+      "nv": 16,
+      "ne": 6,
+      "ns": 6,
+      "rv": 0.2,
+      "re": 0.06,
+      "rs": 0.15,
+      "max_scaled_deviation": 1e-06,
+      "require_finite_before_max": true
+    },
+    "level2_mpmath40_D_high_precision": {
+      "arithmetic": "mpmath_40dps",
+      "dps": 40,
+      "nv": 10,
+      "ne": 4,
+      "ns": 4,
+      "rv": "0.01",
+      "re": "0.0001",
+      "rs": "0.001",
+      "max_scaled_deviation": 1e-12,
+      "require_finite_before_max": true
+    }
+  },
+  "stability_between_settings": {
+    "float64_A_vs_B_max_scaled_difference": 1e-06,
+    "float64_A_vs_C_max_scaled_difference": 1e-06,
+    "float64_A_vs_mpmath40_D_max_scaled_difference": 1e-06
+  },
+  "negative_controls": {
+    "stored_data_controls_required": 10,
+    "running_numeric_controls_required": 10,
+    "all_must_be_detected": true
+  },
+  "inherited_g03_separation": {
+    "tracked_separately": true,
+    "expected_inherited_g03_pass": false,
+    "expected_exit_code_when_subtask_passes_and_g03_fails": 2
+  }
+}
