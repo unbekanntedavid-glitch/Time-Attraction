@@ -1,0 +1,210 @@
+{
+  "changed": 25607,
+  "direct_exit_code": 2,
+  "discrete_values_compared": 84492,
+  "end": "2027-01-01T04:03:43+01:00",
+  "environment": "py3123_np1264",
+  "float_count": 72344,
+  "groups": {
+    "inherited_g03": {
+      "changed": 0,
+      "count": 8,
+      "max_abs": 0.0,
+      "max_abs_path": "",
+      "max_rel": 0.0,
+      "max_rel_path": "",
+      "max_tolerance_fraction": 0.0,
+      "violations": 0
+    },
+    "level1_float64": {
+      "changed": 840,
+      "count": 956,
+      "max_abs": 1.5851999999999993e-12,
+      "max_abs_path": "/numerical_crosscheck/level1_2d_fft/records/case1_xi0_all/naive/bulk/EH/max_absolute_difference",
+      "max_rel": 0.9607963016635167,
+      "max_rel_path": "/mixed_term_coverage/rows/2311/numeric/float64_tilde/I1/abs_err",
+      "max_tolerance_fraction": 0.01,
+      "violations": 0
+    },
+    "level2_A": {
+      "changed": 4366,
+      "count": 4404,
+      "max_abs": 8.002987572887422e-11,
+      "max_abs_path": "/mixed_term_coverage/rows/377/numeric/float64_A/GHY/abs_err",
+      "max_rel": 0.9771168594119989,
+      "max_rel_path": "/mixed_term_coverage/rows/1826/numeric/float64_A/I4/abs_err",
+      "max_tolerance_fraction": 0.018717811705696103,
+      "violations": 0
+    },
+    "level2_B": {
+      "changed": 4376,
+      "count": 4376,
+      "max_abs": 3.923493387191027e-11,
+      "max_abs_path": "/mixed_term_coverage/rows/503/numeric/float64_B/EH/abs_err",
+      "max_rel": 0.9787059057394496,
+      "max_rel_path": "/mixed_term_coverage/rows/809/numeric/float64_B/I1/abs_err",
+      "max_tolerance_fraction": 0.017060743860952753,
+      "violations": 0
+    },
+    "level2_C_EH": {
+      "changed": 632,
+      "count": 632,
+      "max_abs": 6.440933442981351e-10,
+      "max_abs_path": "/mixed_term_coverage/summary/blocks/level2_eps2^2_s^2_combined/float64_C/max_abs_err",
+      "max_rel": 0.9198565402897351,
+      "max_rel_path": "/mixed_term_coverage/rows/5/numeric/float64_C/EH/abs_err",
+      "max_tolerance_fraction": 0.0329616310724864,
+      "violations": 0
+    },
+    "level2_C_aether": {
+      "changed": 2482,
+      "count": 2496,
+      "max_abs": 1.7127711374307855e-11,
+      "max_abs_path": "/mixed_term_coverage/rows/853/numeric/float64_C/I4/abs_err",
+      "max_rel": 0.9627082264115285,
+      "max_rel_path": "/mixed_term_coverage/rows/1594/numeric/float64_C/I1/abs_err",
+      "max_tolerance_fraction": 0.010000006640884563,
+      "violations": 0
+    },
+    "level2_C_boundary": {
+      "changed": 1228,
+      "count": 1248,
+      "max_abs": 1.0271199999999999e-09,
+      "max_abs_path": "/numerical_crosscheck/level2_3d_fft_and_mpmath/settings_results/C_shifted_radii/records/case0_xi1_4_all/boundary/GHY/max_absolute_difference",
+      "max_rel": 0.954446759038153,
+      "max_rel_path": "/mixed_term_coverage/rows/89/numeric/float64_C/GHY_ref_kov_diag/abs_err",
+      "max_tolerance_fraction": 0.09999999999999999,
+      "violations": 0
+    },
+    "level2_float64_raw": {
+      "changed": 784,
+      "count": 784,
+      "max_abs": 4.275599999999998e-11,
+      "max_abs_path": "/numerical_crosscheck/level2_3d_fft_and_mpmath/settings_results/A_baseline/raw_deviations_e2_s_ge_1/case0_xi1_4_all/boundary/GHY_ref_kov_diag/v6_e2_s2/abs_err",
+      "max_rel": 0.9665661205988565,
+      "max_rel_path": "/numerical_crosscheck/level2_3d_fft_and_mpmath/settings_results/A_baseline/raw_deviations_e2_s_ge_1/case1_xi1_4_all/bulk/I4/v4_e2_s2/abs_err",
+      "max_tolerance_fraction": 0.01,
+      "violations": 0
+    },
+    "mpmath_deviations": {
+      "changed": 0,
+      "count": 6576,
+      "max_abs": 0.0,
+      "max_abs_path": "",
+      "max_rel": 0.0,
+      "max_rel_path": "",
+      "max_tolerance_fraction": 0.0,
+      "violations": 0
+    },
+    "precision_wp30_wp40": {
+      "changed": 0,
+      "count": 2192,
+      "max_abs": 0.0,
+      "max_abs_path": "",
+      "max_rel": 0.0,
+      "max_rel_path": "",
+      "max_tolerance_fraction": 0.0,
+      "violations": 0
+    },
+    "precision_wp40_wp60": {
+      "changed": 0,
+      "count": 2192,
+      "max_abs": 0.0,
+      "max_abs_path": "",
+      "max_rel": 0.0,
+      "max_rel_path": "",
+      "max_tolerance_fraction": 0.0,
+      "violations": 0
+    },
+    "scales": {
+      "changed": 0,
+      "count": 17864,
+      "max_abs": 0.0,
+      "max_abs_path": "",
+      "max_rel": 0.0,
+      "max_rel_path": "",
+      "max_tolerance_fraction": 0.0,
+      "violations": 0
+    },
+    "settings": {
+      "changed": 0,
+      "count": 17672,
+      "max_abs": 0.0,
+      "max_abs_path": "",
+      "max_rel": 0.0,
+      "max_rel_path": "",
+      "max_tolerance_fraction": 0.0,
+      "violations": 0
+    },
+    "stability_A_B": {
+      "changed": 4373,
+      "count": 4376,
+      "max_abs": 7.89388458084753e-11,
+      "max_abs_path": "/mixed_term_coverage/rows/1063/numeric/stability_A_vs_B/GHY/abs_err",
+      "max_rel": 0.979301463731179,
+      "max_rel_path": "/mixed_term_coverage/rows/1568/numeric/stability_A_vs_B/EH/abs_err",
+      "max_tolerance_fraction": 0.02117231139590048,
+      "violations": 0
+    },
+    "stability_A_C_EH": {
+      "changed": 632,
+      "count": 632,
+      "max_abs": 6.870795797345543e-10,
+      "max_abs_path": "/mixed_term_coverage/summary/blocks/level2_eps2^2_s^2_combined/stability_A_vs_C/max_abs_err",
+      "max_rel": 0.8916918327858364,
+      "max_rel_path": "/mixed_term_coverage/rows/2064/numeric/stability_A_vs_C/EH/abs_err",
+      "max_tolerance_fraction": 0.03868865600559453,
+      "violations": 0
+    },
+    "stability_A_C_aether": {
+      "changed": 2492,
+      "count": 2496,
+      "max_abs": 1.6399599999999998e-11,
+      "max_abs_path": "/numerical_crosscheck/level2_3d_fft_and_mpmath/inter_setting_stability/A_vs_C_radius_sweep/case0_xi1_4_all/bulk/I4/max_absolute_difference",
+      "max_rel": 0.9802690230126169,
+      "max_rel_path": "/mixed_term_coverage/rows/753/numeric/stability_A_vs_C/I4/abs_err",
+      "max_tolerance_fraction": 0.01,
+      "violations": 0
+    },
+    "stability_A_C_boundary": {
+      "changed": 1230,
+      "count": 1248,
+      "max_abs": 1.051202690307531e-09,
+      "max_abs_path": "/mixed_term_coverage/rows/867/numeric/stability_A_vs_C/GHY/abs_err",
+      "max_rel": 0.9411971889887977,
+      "max_rel_path": "/mixed_term_coverage/rows/267/numeric/stability_A_vs_C/GHY/abs_err",
+      "max_tolerance_fraction": 0.10000025592727654,
+      "violations": 0
+    },
+    "stability_A_mpmath40": {
+      "changed": 2172,
+      "count": 2192,
+      "max_abs": 8.002987572887425e-11,
+      "max_abs_path": "/mixed_term_coverage/rows/377/numeric/stability_A_vs_mpmath40/GHY/abs_err",
+      "max_rel": 0.9490579046794029,
+      "max_rel_path": "/mixed_term_coverage/rows/1033/numeric/stability_A_vs_mpmath40/I3/abs_err",
+      "max_tolerance_fraction": 0.01871781170569611,
+      "violations": 0
+    }
+  },
+  "logged_groups_match": true,
+  "max_abs": 1.051202690307531e-09,
+  "max_rel": 0.9802690230126169,
+  "max_tolerance_fraction": 0.10000025592727654,
+  "mixed_count": 20286,
+  "mixed_passed": 20286,
+  "negative_controls": [
+    26,
+    26
+  ],
+  "original_count": 1002,
+  "original_passed": 1002,
+  "problem_count": 0,
+  "problems": [],
+  "start": "2027-01-01T03:23:59+01:00",
+  "validated_maximum_location_differences": [
+    "/mixed_term_coverage/summary/blocks/level2_eps2^2_s^1_combined/stability_A_vs_C/max_scaled_at: discrete mismatch",
+    "/mixed_term_coverage/summary/blocks/level2_eps2^2_s^1_component_or_sector/stability_A_vs_B/max_scaled_at: discrete mismatch",
+    "/mixed_term_coverage/summary/blocks/level2_eps2^2_s^2_component_or_sector/stability_A_vs_C/max_scaled_at: discrete mismatch"
+  ]
+}

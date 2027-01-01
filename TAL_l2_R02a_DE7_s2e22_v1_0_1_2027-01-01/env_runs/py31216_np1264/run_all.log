@@ -1,0 +1,131 @@
+[run_all] versions: Python 3.12.16; NumPy 1.26.4; SymPy 1.14.0; mpmath 1.3.0
+[level 1] s=0, O(v^6, eps2^2) on xi2=0 and xi2=1/4 done
+[level 2] O(v^6, s^2, eps2^2) mixed terms on xi2=0 and xi2=1/4 done
+[numeric] level-1 2D FFT crosscheck done
+[numeric] level-2 3D FFT + mpmath (wp=30/40/60) stability sweeps done
+[mixed] added per-monomial checks: 20286 passed of 20286
+[compute] checks: 1002/1002; failed: []
+[compute] added per-monomial checks: 20286/20286; failed: []
+[compute] warnings in normal computation: 0
+[verify] float deviations, recomputed vs stored (relative = abs(a-b)/max(abs(a),abs(b)), 0 if both zero):
+[verify] {"changed": 840, "count": 956, "group": "level1_float64", "max_abs": 1.5851999999999993e-12, "max_abs_path": "/numerical_crosscheck/level1_2d_fft/records/case1_xi0_all/naive/bulk/EH/max_absolute_difference", "max_rel": 0.9607963016635167, "max_rel_path": "/mixed_term_coverage/rows/2311/numeric/float64_tilde/I1/abs_err"}
+[verify] {"changed": 4366, "count": 4404, "group": "level2_A", "max_abs": 8.002987572887422e-11, "max_abs_path": "/mixed_term_coverage/rows/377/numeric/float64_A/GHY/abs_err", "max_rel": 0.9771168594119989, "max_rel_path": "/mixed_term_coverage/rows/1826/numeric/float64_A/I4/abs_err"}
+[verify] {"changed": 4376, "count": 4376, "group": "level2_B", "max_abs": 3.923493387191027e-11, "max_abs_path": "/mixed_term_coverage/rows/503/numeric/float64_B/EH/abs_err", "max_rel": 0.9787059057394496, "max_rel_path": "/mixed_term_coverage/rows/809/numeric/float64_B/I1/abs_err"}
+[verify] {"changed": 632, "count": 632, "group": "level2_C_EH", "max_abs": 6.440933442981351e-10, "max_abs_path": "/mixed_term_coverage/summary/blocks/level2_eps2^2_s^2_combined/float64_C/max_abs_err", "max_rel": 0.9198565402897351, "max_rel_path": "/mixed_term_coverage/rows/5/numeric/float64_C/EH/abs_err"}
+[verify] {"changed": 2482, "count": 2496, "group": "level2_C_aether", "max_abs": 1.7127711374307855e-11, "max_abs_path": "/mixed_term_coverage/rows/853/numeric/float64_C/I4/abs_err", "max_rel": 0.9627082264115285, "max_rel_path": "/mixed_term_coverage/rows/1594/numeric/float64_C/I1/abs_err"}
+[verify] {"changed": 1228, "count": 1248, "group": "level2_C_boundary", "max_abs": 1.0271199999999999e-09, "max_abs_path": "/numerical_crosscheck/level2_3d_fft_and_mpmath/settings_results/C_shifted_radii/records/case0_xi1_4_all/boundary/GHY/max_absolute_difference", "max_rel": 0.954446759038153, "max_rel_path": "/mixed_term_coverage/rows/89/numeric/float64_C/GHY_ref_kov_diag/abs_err"}
+[verify] {"changed": 784, "count": 784, "group": "level2_float64_raw", "max_abs": 4.275599999999998e-11, "max_abs_path": "/numerical_crosscheck/level2_3d_fft_and_mpmath/settings_results/A_baseline/raw_deviations_e2_s_ge_1/case0_xi1_4_all/boundary/GHY_ref_kov_diag/v6_e2_s2/abs_err", "max_rel": 0.9665661205988565, "max_rel_path": "/numerical_crosscheck/level2_3d_fft_and_mpmath/settings_results/A_baseline/raw_deviations_e2_s_ge_1/case1_xi1_4_all/bulk/I4/v4_e2_s2/abs_err"}
+[verify] {"changed": 4373, "count": 4376, "group": "stability_A_B", "max_abs": 7.89388458084753e-11, "max_abs_path": "/mixed_term_coverage/rows/1063/numeric/stability_A_vs_B/GHY/abs_err", "max_rel": 0.979301463731179, "max_rel_path": "/mixed_term_coverage/rows/1568/numeric/stability_A_vs_B/EH/abs_err"}
+[verify] {"changed": 632, "count": 632, "group": "stability_A_C_EH", "max_abs": 6.870795797345543e-10, "max_abs_path": "/mixed_term_coverage/summary/blocks/level2_eps2^2_s^2_combined/stability_A_vs_C/max_abs_err", "max_rel": 0.8916918327858364, "max_rel_path": "/mixed_term_coverage/rows/2064/numeric/stability_A_vs_C/EH/abs_err"}
+[verify] {"changed": 2492, "count": 2496, "group": "stability_A_C_aether", "max_abs": 1.6399599999999998e-11, "max_abs_path": "/numerical_crosscheck/level2_3d_fft_and_mpmath/inter_setting_stability/A_vs_C_radius_sweep/case0_xi1_4_all/bulk/I4/max_absolute_difference", "max_rel": 0.9802690230126169, "max_rel_path": "/mixed_term_coverage/rows/753/numeric/stability_A_vs_C/I4/abs_err"}
+[verify] {"changed": 1230, "count": 1248, "group": "stability_A_C_boundary", "max_abs": 1.051202690307531e-09, "max_abs_path": "/mixed_term_coverage/rows/867/numeric/stability_A_vs_C/GHY/abs_err", "max_rel": 0.9411971889887977, "max_rel_path": "/mixed_term_coverage/rows/267/numeric/stability_A_vs_C/GHY/abs_err"}
+[verify] {"changed": 2172, "count": 2192, "group": "stability_A_mpmath40", "max_abs": 8.002987572887425e-11, "max_abs_path": "/mixed_term_coverage/rows/377/numeric/stability_A_vs_mpmath40/GHY/abs_err", "max_rel": 0.9490579046794029, "max_rel_path": "/mixed_term_coverage/rows/1033/numeric/stability_A_vs_mpmath40/I3/abs_err"}
+[verify] {"changed": 0, "count": 6576, "group": "mpmath_deviations", "max_abs": 0.0, "max_abs_path": "", "max_rel": 0.0, "max_rel_path": ""}
+[verify] {"changed": 0, "count": 2192, "group": "precision_wp30_wp40", "max_abs": 0.0, "max_abs_path": "", "max_rel": 0.0, "max_rel_path": ""}
+[verify] {"changed": 0, "count": 2192, "group": "precision_wp40_wp60", "max_abs": 0.0, "max_abs_path": "", "max_rel": 0.0, "max_rel_path": ""}
+[verify] {"changed": 0, "count": 17864, "group": "scales", "max_abs": 0.0, "max_abs_path": "", "max_rel": 0.0, "max_rel_path": ""}
+[verify] {"changed": 0, "count": 17672, "group": "settings", "max_abs": 0.0, "max_abs_path": "", "max_rel": 0.0, "max_rel_path": ""}
+[verify] {"changed": 0, "count": 8, "group": "inherited_g03", "max_abs": 0.0, "max_abs_path": "", "max_rel": 0.0, "max_rel_path": ""}
+[verify] exit-code control baseline (unmodified stored data): exit 2
+[verify] exit-code negative control stored_float_beyond_tolerance: exit 3; detected=True
+[verify] exit-code negative control stored_float_NaN: exit 3; detected=True
+[verify] exit-code negative control stored_float_positive_Inf: exit 3; detected=True
+[verify] exit-code negative control stored_float_negative_Inf: exit 3; detected=True
+[verify] exit-code negative control compute_failure_with_G03_fail: exit 1; detected=True
+[verify] exit-code negative control missing_manifest: baseline exit 2; exit 1; detected=True
+[verify] float comparison self-test: small finite difference accepted=True; excess/non-finite differences rejected=4/4
+[verify] suppressed injection-only warning: l1_scaled_Fourier_overflow: numeric_crosscheck.py:599: overflow encountered in divide
+[verify] suppressed injection-only warning: l1_individual_error_overflow: numeric_crosscheck.py:609: overflow encountered in scalar subtract
+[verify] suppressed injection-only warning: l2_Fourier_Inf: numeric_crosscheck.py:670: invalid value encountered in divide
+[verify] injection-only RuntimeWarnings suppressed: 3
+[verify] warnings in restored normal path: 0
+[verify] post-restoration guard: abs and scaled errors checked against tolerances; errors=0
+[verify] negative controls: 10/10 stored + 10/10 running numeric + 6/6 exit-code; total 26/26
+[verify] PASS: 1002/1002 original checks, 20286/20286 added per-monomial checks, match with recomputed result (exact for rational, boolean and other discrete data, except validated mixed-summary maximum locations; tolerance-based for floats); inherited G03 overall_g03_pass=False
+[ghy-density] symbolic jacobian_determinant_is_1: True
+[ghy-density] symbolic adapted_inverse_rho_rho_equals_norm_grad_F_squared: True
+[ghy-density] symbolic det_g_times_norm_grad_F_squared_equals_det_gamma: True
+[ghy-density] symbolic sample_lorentzian_signature: True
+[ghy-density] symbolic sample_sqrt_gamma_equals_norm_grad_F_times_sqrt_minus_g: True
+[ghy-density] symbolic sample_norm_grad_F_not_1: True
+[ghy-density] symbolic sample_divided_volume_relation_fails: True
+[ghy-density] symbolic sample: {'sample_norm_grad_F': '4*sqrt(1093591297273195)/192864911', 'sample_det_g': '-192864911/1587600', 'sample_det_gamma': '-162007/2835'}
+[ghy-density] level1_case0_xi0_orig_all: multiplicative=True divided=False sqrt_gamma=norm_F*sqrt(-g):True ||grad F||_const=3/4 ok=True
+[ghy-density] level1_case0_xi0_orig_H0: multiplicative=True divided=False sqrt_gamma=norm_F*sqrt(-g):True ||grad F||_const=3/4 ok=True
+[ghy-density] level1_case0_xi0_orig_H2: multiplicative=True divided=False sqrt_gamma=norm_F*sqrt(-g):True ||grad F||_const=3/4 ok=True
+[ghy-density] level1_case0_xi0_orig_KRW: multiplicative=True divided=False sqrt_gamma=norm_F*sqrt(-g):True ||grad F||_const=3/4 ok=True
+[ghy-density] level1_case0_xi0_tilde_all: multiplicative=True divided=False sqrt_gamma=norm_F*sqrt(-g):True ||grad F||_const=3/4 ok=True
+[ghy-density] level1_case0_xi0_tilde_H0: multiplicative=True divided=False sqrt_gamma=norm_F*sqrt(-g):True ||grad F||_const=3/4 ok=True
+[ghy-density] level1_case0_xi0_tilde_H2: multiplicative=True divided=False sqrt_gamma=norm_F*sqrt(-g):True ||grad F||_const=3/4 ok=True
+[ghy-density] level1_case0_xi0_tilde_KRW: multiplicative=True divided=False sqrt_gamma=norm_F*sqrt(-g):True ||grad F||_const=3/4 ok=True
+[ghy-density] level1_case0_xi0_naive_all: multiplicative=True divided=False sqrt_gamma=norm_F*sqrt(-g):True ||grad F||_const=3/4 ok=True
+[ghy-density] level1_case0_xi0_naive_H0: multiplicative=True divided=False sqrt_gamma=norm_F*sqrt(-g):True ||grad F||_const=3/4 ok=True
+[ghy-density] level1_case0_xi0_naive_H2: multiplicative=True divided=False sqrt_gamma=norm_F*sqrt(-g):True ||grad F||_const=3/4 ok=True
+[ghy-density] level1_case0_xi0_naive_KRW: multiplicative=True divided=False sqrt_gamma=norm_F*sqrt(-g):True ||grad F||_const=3/4 ok=True
+[ghy-density] level2_case0_xi0_orig_all: multiplicative=True divided=False sqrt_gamma=norm_F*sqrt(-g):True ||grad F||_const=3/4 ok=True
+[ghy-density] level2_case0_xi0_tilde_all: multiplicative=True divided=False sqrt_gamma=norm_F*sqrt(-g):True ||grad F||_const=3/4 ok=True
+[ghy-density] level2_case0_xi0_orig_Delta_thth: multiplicative=True divided=False sqrt_gamma=norm_F*sqrt(-g):True ||grad F||_const=3/4 ok=True
+[ghy-density] level2_case0_xi0_orig_eps_r: multiplicative=True divided=False sqrt_gamma=norm_F*sqrt(-g):True ||grad F||_const=3/4 ok=True
+[ghy-density] level2_case0_xi0_orig_eps_rth: multiplicative=True divided=False sqrt_gamma=norm_F*sqrt(-g):True ||grad F||_const=3/4 ok=True
+[ghy-density] level1_case0_xi1/4_orig_all: multiplicative=True divided=False sqrt_gamma=norm_F*sqrt(-g):True ||grad F||_const=3/4 ok=True
+[ghy-density] level1_case0_xi1/4_orig_H0: multiplicative=True divided=False sqrt_gamma=norm_F*sqrt(-g):True ||grad F||_const=3/4 ok=True
+[ghy-density] level1_case0_xi1/4_orig_H2: multiplicative=True divided=False sqrt_gamma=norm_F*sqrt(-g):True ||grad F||_const=3/4 ok=True
+[ghy-density] level1_case0_xi1/4_orig_KRW: multiplicative=True divided=False sqrt_gamma=norm_F*sqrt(-g):True ||grad F||_const=3/4 ok=True
+[ghy-density] level1_case0_xi1/4_tilde_all: multiplicative=True divided=False sqrt_gamma=norm_F*sqrt(-g):True ||grad F||_const=3/4 ok=True
+[ghy-density] level1_case0_xi1/4_tilde_H0: multiplicative=True divided=False sqrt_gamma=norm_F*sqrt(-g):True ||grad F||_const=3/4 ok=True
+[ghy-density] level1_case0_xi1/4_tilde_H2: multiplicative=True divided=False sqrt_gamma=norm_F*sqrt(-g):True ||grad F||_const=3/4 ok=True
+[ghy-density] level1_case0_xi1/4_tilde_KRW: multiplicative=True divided=False sqrt_gamma=norm_F*sqrt(-g):True ||grad F||_const=3/4 ok=True
+[ghy-density] level1_case0_xi1/4_naive_all: multiplicative=True divided=False sqrt_gamma=norm_F*sqrt(-g):True ||grad F||_const=3/4 ok=True
+[ghy-density] level1_case0_xi1/4_naive_H0: multiplicative=True divided=False sqrt_gamma=norm_F*sqrt(-g):True ||grad F||_const=3/4 ok=True
+[ghy-density] level1_case0_xi1/4_naive_H2: multiplicative=True divided=False sqrt_gamma=norm_F*sqrt(-g):True ||grad F||_const=3/4 ok=True
+[ghy-density] level1_case0_xi1/4_naive_KRW: multiplicative=True divided=False sqrt_gamma=norm_F*sqrt(-g):True ||grad F||_const=3/4 ok=True
+[ghy-density] level2_case0_xi1/4_orig_all: multiplicative=True divided=False sqrt_gamma=norm_F*sqrt(-g):True ||grad F||_const=3/4 ok=True
+[ghy-density] level2_case0_xi1/4_tilde_all: multiplicative=True divided=False sqrt_gamma=norm_F*sqrt(-g):True ||grad F||_const=3/4 ok=True
+[ghy-density] level2_case0_xi1/4_orig_Delta_thth: multiplicative=True divided=False sqrt_gamma=norm_F*sqrt(-g):True ||grad F||_const=3/4 ok=True
+[ghy-density] level2_case0_xi1/4_orig_eps_r: multiplicative=True divided=False sqrt_gamma=norm_F*sqrt(-g):True ||grad F||_const=3/4 ok=True
+[ghy-density] level2_case0_xi1/4_orig_eps_rth: multiplicative=True divided=False sqrt_gamma=norm_F*sqrt(-g):True ||grad F||_const=3/4 ok=True
+[ghy-density] level2_case0_xi0_orig_all_H0: multiplicative=True divided=False sqrt_gamma=norm_F*sqrt(-g):True ||grad F||_const=3/4 ok=True
+[ghy-density] level2_case0_xi0_orig_all_H2: multiplicative=True divided=False sqrt_gamma=norm_F*sqrt(-g):True ||grad F||_const=3/4 ok=True
+[ghy-density] level2_case0_xi0_orig_all_KRW: multiplicative=True divided=False sqrt_gamma=norm_F*sqrt(-g):True ||grad F||_const=3/4 ok=True
+[ghy-density] level1_case1_xi0_orig_all: multiplicative=True divided=False sqrt_gamma=norm_F*sqrt(-g):True ||grad F||_const=4/5 ok=True
+[ghy-density] level1_case1_xi0_orig_H0: multiplicative=True divided=False sqrt_gamma=norm_F*sqrt(-g):True ||grad F||_const=4/5 ok=True
+[ghy-density] level1_case1_xi0_orig_H2: multiplicative=True divided=False sqrt_gamma=norm_F*sqrt(-g):True ||grad F||_const=4/5 ok=True
+[ghy-density] level1_case1_xi0_orig_KRW: multiplicative=True divided=False sqrt_gamma=norm_F*sqrt(-g):True ||grad F||_const=4/5 ok=True
+[ghy-density] level1_case1_xi0_tilde_all: multiplicative=True divided=False sqrt_gamma=norm_F*sqrt(-g):True ||grad F||_const=4/5 ok=True
+[ghy-density] level1_case1_xi0_tilde_H0: multiplicative=True divided=False sqrt_gamma=norm_F*sqrt(-g):True ||grad F||_const=4/5 ok=True
+[ghy-density] level1_case1_xi0_tilde_H2: multiplicative=True divided=False sqrt_gamma=norm_F*sqrt(-g):True ||grad F||_const=4/5 ok=True
+[ghy-density] level1_case1_xi0_tilde_KRW: multiplicative=True divided=False sqrt_gamma=norm_F*sqrt(-g):True ||grad F||_const=4/5 ok=True
+[ghy-density] level1_case1_xi0_naive_all: multiplicative=True divided=False sqrt_gamma=norm_F*sqrt(-g):True ||grad F||_const=4/5 ok=True
+[ghy-density] level1_case1_xi0_naive_H0: multiplicative=True divided=False sqrt_gamma=norm_F*sqrt(-g):True ||grad F||_const=4/5 ok=True
+[ghy-density] level1_case1_xi0_naive_H2: multiplicative=True divided=False sqrt_gamma=norm_F*sqrt(-g):True ||grad F||_const=4/5 ok=True
+[ghy-density] level1_case1_xi0_naive_KRW: multiplicative=True divided=False sqrt_gamma=norm_F*sqrt(-g):True ||grad F||_const=4/5 ok=True
+[ghy-density] level2_case1_xi0_orig_all: multiplicative=True divided=False sqrt_gamma=norm_F*sqrt(-g):True ||grad F||_const=4/5 ok=True
+[ghy-density] level2_case1_xi0_tilde_all: multiplicative=True divided=False sqrt_gamma=norm_F*sqrt(-g):True ||grad F||_const=4/5 ok=True
+[ghy-density] level2_case1_xi0_orig_Delta_thth: multiplicative=True divided=False sqrt_gamma=norm_F*sqrt(-g):True ||grad F||_const=4/5 ok=True
+[ghy-density] level2_case1_xi0_orig_eps_r: multiplicative=True divided=False sqrt_gamma=norm_F*sqrt(-g):True ||grad F||_const=4/5 ok=True
+[ghy-density] level2_case1_xi0_orig_eps_rth: multiplicative=True divided=False sqrt_gamma=norm_F*sqrt(-g):True ||grad F||_const=4/5 ok=True
+[ghy-density] level1_case1_xi1/4_orig_all: multiplicative=True divided=False sqrt_gamma=norm_F*sqrt(-g):True ||grad F||_const=4/5 ok=True
+[ghy-density] level1_case1_xi1/4_orig_H0: multiplicative=True divided=False sqrt_gamma=norm_F*sqrt(-g):True ||grad F||_const=4/5 ok=True
+[ghy-density] level1_case1_xi1/4_orig_H2: multiplicative=True divided=False sqrt_gamma=norm_F*sqrt(-g):True ||grad F||_const=4/5 ok=True
+[ghy-density] level1_case1_xi1/4_orig_KRW: multiplicative=True divided=False sqrt_gamma=norm_F*sqrt(-g):True ||grad F||_const=4/5 ok=True
+[ghy-density] level1_case1_xi1/4_tilde_all: multiplicative=True divided=False sqrt_gamma=norm_F*sqrt(-g):True ||grad F||_const=4/5 ok=True
+[ghy-density] level1_case1_xi1/4_tilde_H0: multiplicative=True divided=False sqrt_gamma=norm_F*sqrt(-g):True ||grad F||_const=4/5 ok=True
+[ghy-density] level1_case1_xi1/4_tilde_H2: multiplicative=True divided=False sqrt_gamma=norm_F*sqrt(-g):True ||grad F||_const=4/5 ok=True
+[ghy-density] level1_case1_xi1/4_tilde_KRW: multiplicative=True divided=False sqrt_gamma=norm_F*sqrt(-g):True ||grad F||_const=4/5 ok=True
+[ghy-density] level1_case1_xi1/4_naive_all: multiplicative=True divided=False sqrt_gamma=norm_F*sqrt(-g):True ||grad F||_const=4/5 ok=True
+[ghy-density] level1_case1_xi1/4_naive_H0: multiplicative=True divided=False sqrt_gamma=norm_F*sqrt(-g):True ||grad F||_const=4/5 ok=True
+[ghy-density] level1_case1_xi1/4_naive_H2: multiplicative=True divided=False sqrt_gamma=norm_F*sqrt(-g):True ||grad F||_const=4/5 ok=True
+[ghy-density] level1_case1_xi1/4_naive_KRW: multiplicative=True divided=False sqrt_gamma=norm_F*sqrt(-g):True ||grad F||_const=4/5 ok=True
+[ghy-density] level2_case1_xi1/4_orig_all: multiplicative=True divided=False sqrt_gamma=norm_F*sqrt(-g):True ||grad F||_const=4/5 ok=True
+[ghy-density] level2_case1_xi1/4_tilde_all: multiplicative=True divided=False sqrt_gamma=norm_F*sqrt(-g):True ||grad F||_const=4/5 ok=True
+[ghy-density] level2_case1_xi1/4_orig_Delta_thth: multiplicative=True divided=False sqrt_gamma=norm_F*sqrt(-g):True ||grad F||_const=4/5 ok=True
+[ghy-density] level2_case1_xi1/4_orig_eps_r: multiplicative=True divided=False sqrt_gamma=norm_F*sqrt(-g):True ||grad F||_const=4/5 ok=True
+[ghy-density] level2_case1_xi1/4_orig_eps_rth: multiplicative=True divided=False sqrt_gamma=norm_F*sqrt(-g):True ||grad F||_const=4/5 ok=True
+[ghy-density] level2_case1_xi0_orig_all_H0: multiplicative=True divided=False sqrt_gamma=norm_F*sqrt(-g):True ||grad F||_const=4/5 ok=True
+[ghy-density] level2_case1_xi0_orig_all_H2: multiplicative=True divided=False sqrt_gamma=norm_F*sqrt(-g):True ||grad F||_const=4/5 ok=True
+[ghy-density] level2_case1_xi0_orig_all_KRW: multiplicative=True divided=False sqrt_gamma=norm_F*sqrt(-g):True ||grad F||_const=4/5 ok=True
+[ghy-density] symbolic checks: 7/7; jet evaluations: 74/74
+[ghy-density] implemented and correct form of the GHY density identity: K*sqrt(|gamma|) = ||nabla F|| * d_mu(sqrt(-g) n^mu); the criteria text d_mu(sqrt(-g) n^mu)/||nabla F|| is not satisfied on these surfaces.
+[ghy-density] scope: GHY trace/divergence and density consistency only; not a Gauss-Codazzi or EH decomposition check.
+[run_all] verify_results.py exit 2; check_ghy_density_identity.py exit 0
+DIRECT_EXIT_CODE=2

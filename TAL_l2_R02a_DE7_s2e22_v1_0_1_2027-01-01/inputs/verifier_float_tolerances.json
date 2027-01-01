@@ -1,0 +1,540 @@
+{
+  "document": "Verifier comparison tolerances for floating-point stored results, added after the original acceptance criteria as portability hardening. The original acceptance criteria remain unchanged.",
+  "status": "Added after the original acceptance criteria (2026-12-31T19:56:56+01:00) as portability hardening. Calibrated from full recomputations and fixed before the subsequent verifier run. This file supersedes the provisional, insufficiently justified tolerance values used in the first hardening build.",
+  "fixed_at_europe_zurich": "2026-12-31T21:40:36+01:00",
+  "original_acceptance_criteria": {
+    "file": "inputs/acceptance_criteria_v1_0.json",
+    "sha256": "ea00ba87e559e1be2370f0768af9669799b3b35c3a4f64d0c031714fe849324f"
+  },
+  "calibration": {
+    "reference_result_sha256": "e4c08d690acb0cc8725111ad431f36581687dc035f18fbc9d724b6fc0871a96b",
+    "environments": {
+      "numpy_1.26.4": {
+        "Python": "3.12.16",
+        "NumPy": "1.26.4",
+        "SymPy": "1.14.0",
+        "mpmath": "1.3.0",
+        "recomputed_sha256": "163872bb962539d6590a340420491bd19b4ee7ca31d1d080793b1389f4ec49d2"
+      },
+      "numpy_2.5.4": {
+        "Python": "3.13.5",
+        "NumPy": "2.5.4",
+        "SymPy": "1.14.0",
+        "mpmath": "1.3.0",
+        "recomputed_sha256": "e4c08d690acb0cc8725111ad431f36581687dc035f18fbc9d724b6fc0871a96b"
+      }
+    },
+    "definitions": "Absolute deviation |a-b|. Reported relative deviation |a-b|/max(|a|,|b|), defined as 0 when both are zero. The two maxima are taken independently over all floats in a group.",
+    "scope": "Measurements cover the two tested environments only; they are calibration data, not independent validation."
+  },
+  "rule": "finite(a), finite(b), and abs(a-b) <= max(abs_tol, rel_tol*max(abs(a),abs(b))); strings (including rational coefficients), symbolic data, booleans, integers and null require exact type and value equality.",
+  "why_relative_tolerance_is_zero": "The varying float64 values are near-zero residuals of the numerical crosschecks. Their relative deviations between environments reach 0.97, while their absolute deviations remain small. A relative tolerance large enough to cover them would be loose, and multiplying the observed relative deviation by 100 or 1000 would be meaningless. Therefore every group uses an absolute tolerance and rel_tol = 0.",
+  "selection_rule": "abs_tol = safety_factor * maximum absolute deviation over both environments against the stored reference. Choose 1000 if the result is <= 1/100 of the group's strictest original acceptance limit; otherwise choose 100 if the result is below that limit; otherwise, only for the shifted-radius boundary groups, choose 10. If the measured maximum is zero, require exact equality.",
+  "independent_acceptance": "Stored and recomputed numerical summaries must independently satisfy the unchanged original acceptance criteria. These tolerances do not relax any physical or numerical acceptance criterion.",
+  "groups": {
+    "level1_float64": {
+      "description": "Level-1 float64 absolute and scaled residuals",
+      "abs_tol": 1.5851999999999993e-10,
+      "rel_tol": 0.0,
+      "safety_factor": 100,
+      "max_measured_abs": 1.5851999999999993e-12,
+      "acceptance_limit": 1e-07,
+      "acceptance_to_verifier_ratio": 630.8352258390111,
+      "measured": {
+        "numpy_1.26.4": {
+          "count": 168,
+          "changed": 91,
+          "max_abs": 1.5851999999999993e-12,
+          "max_rel": 0.4691820867196228,
+          "max_abs_path": "/numerical_crosscheck/level1_2d_fft/records/case1_xi0_all/naive/bulk/EH/max_absolute_difference",
+          "max_rel_path": "/numerical_crosscheck/level1_2d_fft/records/case1_xi0_all/naive/boundary/GHY/max_absolute_difference"
+        },
+        "numpy_2.5.4": {
+          "count": 168,
+          "changed": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "max_abs_path": "",
+          "max_rel_path": ""
+        }
+      },
+      "justification": "Factor 1000 would reach or exceed 1/100 of the original acceptance limit. Factor 100 still gives two orders of magnitude for rounding and remains below that limit."
+    },
+    "level2_A": {
+      "description": "Level-2 float64 residuals, setting A (baseline)",
+      "abs_tol": 4.275599999999998e-09,
+      "rel_tol": 0.0,
+      "safety_factor": 100,
+      "max_measured_abs": 4.275599999999998e-11,
+      "acceptance_limit": 1e-07,
+      "acceptance_to_verifier_ratio": 23.388530264758174,
+      "measured": {
+        "numpy_1.26.4": {
+          "count": 84,
+          "changed": 68,
+          "max_abs": 4.275599999999998e-11,
+          "max_rel": 0.49578402288217593,
+          "max_abs_path": "/numerical_crosscheck/level2_3d_fft_and_mpmath/settings_results/A_baseline/records/case0_xi1_4_all/boundary/GHY_ref_kov_diag/max_absolute_difference",
+          "max_rel_path": "/numerical_crosscheck/level2_3d_fft_and_mpmath/settings_results/A_baseline/records/case1_xi0_all/bulk/I3/max_absolute_difference"
+        },
+        "numpy_2.5.4": {
+          "count": 84,
+          "changed": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "max_abs_path": "",
+          "max_rel_path": ""
+        }
+      },
+      "justification": "Factor 1000 would reach or exceed 1/100 of the original acceptance limit. Factor 100 still gives two orders of magnitude for rounding and remains below that limit."
+    },
+    "level2_B": {
+      "description": "Level-2 float64 residuals, setting B (more samples)",
+      "abs_tol": 2.2997200000000004e-09,
+      "rel_tol": 0.0,
+      "safety_factor": 100,
+      "max_measured_abs": 2.2997200000000004e-11,
+      "acceptance_limit": 1e-08,
+      "acceptance_to_verifier_ratio": 4.348355451968065,
+      "measured": {
+        "numpy_1.26.4": {
+          "count": 56,
+          "changed": 56,
+          "max_abs": 2.2997200000000004e-11,
+          "max_rel": 0.6218426043514017,
+          "max_abs_path": "/numerical_crosscheck/level2_3d_fft_and_mpmath/settings_results/B_higher_samples/records/case0_xi1_4_all/boundary/GHY/max_absolute_difference",
+          "max_rel_path": "/numerical_crosscheck/level2_3d_fft_and_mpmath/settings_results/B_higher_samples/records/case0_xi0_all/bulk/EH/max_absolute_difference"
+        },
+        "numpy_2.5.4": {
+          "count": 56,
+          "changed": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "max_abs_path": "",
+          "max_rel_path": ""
+        }
+      },
+      "justification": "Factor 1000 would reach or exceed 1/100 of the original acceptance limit. Factor 100 still gives two orders of magnitude for rounding and remains below that limit."
+    },
+    "level2_C_EH": {
+      "description": "Level-2 float64 residuals, setting C (shifted radii), bulk EH",
+      "abs_tol": 1.9540700000000003e-08,
+      "rel_tol": 0.0,
+      "safety_factor": 100,
+      "max_measured_abs": 1.9540700000000003e-10,
+      "acceptance_limit": 1e-07,
+      "acceptance_to_verifier_ratio": 5.117523937218215,
+      "measured": {
+        "numpy_1.26.4": {
+          "count": 8,
+          "changed": 8,
+          "max_abs": 1.9540700000000003e-10,
+          "max_rel": 0.34470198675496694,
+          "max_abs_path": "/numerical_crosscheck/level2_3d_fft_and_mpmath/settings_results/C_shifted_radii/records/case0_xi1_4_all/bulk/EH/max_absolute_difference",
+          "max_rel_path": "/numerical_crosscheck/level2_3d_fft_and_mpmath/settings_results/C_shifted_radii/records/case0_xi0_all/bulk/EH/max_absolute_difference"
+        },
+        "numpy_2.5.4": {
+          "count": 8,
+          "changed": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "max_abs_path": "",
+          "max_rel_path": ""
+        }
+      },
+      "justification": "Factor 1000 would reach or exceed 1/100 of the original acceptance limit. Factor 100 still gives two orders of magnitude for rounding and remains below that limit."
+    },
+    "level2_C_aether": {
+      "description": "Level-2 float64 residuals, setting C, bulk I1-I4",
+      "abs_tol": 1.71277e-09,
+      "rel_tol": 0.0,
+      "safety_factor": 100,
+      "max_measured_abs": 1.71277e-11,
+      "acceptance_limit": 1e-07,
+      "acceptance_to_verifier_ratio": 58.38495536470162,
+      "measured": {
+        "numpy_1.26.4": {
+          "count": 32,
+          "changed": 32,
+          "max_abs": 1.71277e-11,
+          "max_rel": 0.41254049354615335,
+          "max_abs_path": "/numerical_crosscheck/level2_3d_fft_and_mpmath/settings_results/C_shifted_radii/records/case0_xi1_4_all/bulk/I4/max_absolute_difference",
+          "max_rel_path": "/numerical_crosscheck/level2_3d_fft_and_mpmath/settings_results/C_shifted_radii/records/case1_xi1_4_all/bulk/I1/max_absolute_difference"
+        },
+        "numpy_2.5.4": {
+          "count": 32,
+          "changed": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "max_abs_path": "",
+          "max_rel_path": ""
+        }
+      },
+      "justification": "Factor 1000 would reach or exceed 1/100 of the original acceptance limit. Factor 100 still gives two orders of magnitude for rounding and remains below that limit."
+    },
+    "level2_C_boundary": {
+      "description": "Level-2 float64 residuals, setting C, boundary GHY and GHY_ref_kov_diag",
+      "abs_tol": 1.0271199999999999e-08,
+      "rel_tol": 0.0,
+      "safety_factor": 10,
+      "max_measured_abs": 1.0271199999999999e-09,
+      "acceptance_limit": 1e-07,
+      "acceptance_to_verifier_ratio": 9.735960744606277,
+      "measured": {
+        "numpy_1.26.4": {
+          "count": 16,
+          "changed": 16,
+          "max_abs": 1.0271199999999999e-09,
+          "max_rel": 0.4925549923511837,
+          "max_abs_path": "/numerical_crosscheck/level2_3d_fft_and_mpmath/settings_results/C_shifted_radii/records/case0_xi1_4_all/boundary/GHY/max_absolute_difference",
+          "max_rel_path": "/numerical_crosscheck/level2_3d_fft_and_mpmath/settings_results/C_shifted_radii/records/case0_xi1_4_all/boundary/GHY/max_absolute_difference"
+        },
+        "numpy_2.5.4": {
+          "count": 16,
+          "changed": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "max_abs_path": "",
+          "max_rel_path": ""
+        }
+      },
+      "justification": "Documented exception: 100 times the measured deviation would exceed the original acceptance limit, because the smaller shifted-radius contours amplify float64 rounding. Factor 10 retains a margin for rounding while keeping the comparison tolerance below the original limit. The original limit is also enforced independently."
+    },
+    "level2_float64_raw": {
+      "description": "Level-2 float64 raw per-coefficient residuals, setting A",
+      "abs_tol": 4.275599999999998e-09,
+      "rel_tol": 0.0,
+      "safety_factor": 100,
+      "max_measured_abs": 4.275599999999998e-11,
+      "acceptance_limit": 1e-07,
+      "acceptance_to_verifier_ratio": 23.388530264758174,
+      "measured": {
+        "numpy_1.26.4": {
+          "count": 784,
+          "changed": 784,
+          "max_abs": 4.275599999999998e-11,
+          "max_rel": 0.9665661205988565,
+          "max_abs_path": "/numerical_crosscheck/level2_3d_fft_and_mpmath/settings_results/A_baseline/raw_deviations_e2_s_ge_1/case0_xi1_4_all/boundary/GHY_ref_kov_diag/v6_e2_s2/abs_err",
+          "max_rel_path": "/numerical_crosscheck/level2_3d_fft_and_mpmath/settings_results/A_baseline/raw_deviations_e2_s_ge_1/case1_xi1_4_all/bulk/I4/v4_e2_s2/abs_err"
+        },
+        "numpy_2.5.4": {
+          "count": 784,
+          "changed": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "max_abs_path": "",
+          "max_rel_path": ""
+        }
+      },
+      "justification": "Factor 1000 would reach or exceed 1/100 of the original acceptance limit. Factor 100 still gives two orders of magnitude for rounding and remains below that limit."
+    },
+    "stability_A_B": {
+      "description": "Stability residuals between A and B",
+      "abs_tol": 3.728399999999998e-09,
+      "rel_tol": 0.0,
+      "safety_factor": 100,
+      "max_measured_abs": 3.728399999999998e-11,
+      "acceptance_limit": 1e-07,
+      "acceptance_to_verifier_ratio": 26.821156528269512,
+      "measured": {
+        "numpy_1.26.4": {
+          "count": 56,
+          "changed": 53,
+          "max_abs": 3.728399999999998e-11,
+          "max_rel": 0.5800627966411099,
+          "max_abs_path": "/numerical_crosscheck/level2_3d_fft_and_mpmath/inter_setting_stability/A_vs_B_sample_sweep/case0_xi1_4_all/boundary/GHY_ref_kov_diag/max_absolute_difference",
+          "max_rel_path": "/numerical_crosscheck/level2_3d_fft_and_mpmath/inter_setting_stability/A_vs_B_sample_sweep/case0_xi0_all/bulk/EH/max_absolute_difference"
+        },
+        "numpy_2.5.4": {
+          "count": 56,
+          "changed": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "max_abs_path": "",
+          "max_rel_path": ""
+        }
+      },
+      "justification": "Factor 1000 would reach or exceed 1/100 of the original acceptance limit. Factor 100 still gives two orders of magnitude for rounding and remains below that limit."
+    },
+    "stability_A_C_EH": {
+      "description": "Stability residuals between A and C, bulk EH",
+      "abs_tol": 1.7759199999999998e-08,
+      "rel_tol": 0.0,
+      "safety_factor": 100,
+      "max_measured_abs": 1.7759199999999997e-10,
+      "acceptance_limit": 1e-07,
+      "acceptance_to_verifier_ratio": 5.6308842740664,
+      "measured": {
+        "numpy_1.26.4": {
+          "count": 8,
+          "changed": 8,
+          "max_abs": 1.7759199999999997e-10,
+          "max_rel": 0.4107449824749403,
+          "max_abs_path": "/numerical_crosscheck/level2_3d_fft_and_mpmath/inter_setting_stability/A_vs_C_radius_sweep/case0_xi1_4_all/bulk/EH/max_absolute_difference",
+          "max_rel_path": "/numerical_crosscheck/level2_3d_fft_and_mpmath/inter_setting_stability/A_vs_C_radius_sweep/case0_xi0_all/bulk/EH/max_absolute_difference"
+        },
+        "numpy_2.5.4": {
+          "count": 8,
+          "changed": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "max_abs_path": "",
+          "max_rel_path": ""
+        }
+      },
+      "justification": "Factor 1000 would reach or exceed 1/100 of the original acceptance limit. Factor 100 still gives two orders of magnitude for rounding and remains below that limit."
+    },
+    "stability_A_C_aether": {
+      "description": "Stability residuals between A and C, bulk I1-I4",
+      "abs_tol": 1.6399599999999998e-09,
+      "rel_tol": 0.0,
+      "safety_factor": 100,
+      "max_measured_abs": 1.6399599999999998e-11,
+      "acceptance_limit": 1e-07,
+      "acceptance_to_verifier_ratio": 60.977097002365916,
+      "measured": {
+        "numpy_1.26.4": {
+          "count": 32,
+          "changed": 28,
+          "max_abs": 1.6399599999999998e-11,
+          "max_rel": 0.2986186728625483,
+          "max_abs_path": "/numerical_crosscheck/level2_3d_fft_and_mpmath/inter_setting_stability/A_vs_C_radius_sweep/case0_xi1_4_all/bulk/I4/max_absolute_difference",
+          "max_rel_path": "/numerical_crosscheck/level2_3d_fft_and_mpmath/inter_setting_stability/A_vs_C_radius_sweep/case0_xi1_4_all/bulk/I4/max_absolute_difference"
+        },
+        "numpy_2.5.4": {
+          "count": 32,
+          "changed": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "max_abs_path": "",
+          "max_rel_path": ""
+        }
+      },
+      "justification": "Factor 1000 would reach or exceed 1/100 of the original acceptance limit. Factor 100 still gives two orders of magnitude for rounding and remains below that limit."
+    },
+    "stability_A_C_boundary": {
+      "description": "Stability residuals between A and C, boundary GHY and GHY_ref_kov_diag",
+      "abs_tol": 1.0511999999999998e-08,
+      "rel_tol": 0.0,
+      "safety_factor": 10,
+      "max_measured_abs": 1.0511999999999998e-09,
+      "acceptance_limit": 1e-07,
+      "acceptance_to_verifier_ratio": 9.512937595129378,
+      "measured": {
+        "numpy_1.26.4": {
+          "count": 16,
+          "changed": 16,
+          "max_abs": 1.0511999999999998e-09,
+          "max_rel": 0.44814701157102377,
+          "max_abs_path": "/numerical_crosscheck/level2_3d_fft_and_mpmath/inter_setting_stability/A_vs_C_radius_sweep/case0_xi1_4_all/boundary/GHY/max_absolute_difference",
+          "max_rel_path": "/numerical_crosscheck/level2_3d_fft_and_mpmath/inter_setting_stability/A_vs_C_radius_sweep/case0_xi1_4_all/boundary/GHY/max_scaled_difference"
+        },
+        "numpy_2.5.4": {
+          "count": 16,
+          "changed": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "max_abs_path": "",
+          "max_rel_path": ""
+        }
+      },
+      "justification": "Documented exception: 100 times the measured deviation would exceed the original acceptance limit, because the smaller shifted-radius contours amplify float64 rounding. Factor 10 retains a margin for rounding while keeping the comparison tolerance below the original limit. The original limit is also enforced independently."
+    },
+    "stability_A_mpmath40": {
+      "description": "Stability residuals between A and mpmath 40 digits",
+      "abs_tol": 4.275599999999998e-09,
+      "rel_tol": 0.0,
+      "safety_factor": 100,
+      "max_measured_abs": 4.275599999999998e-11,
+      "acceptance_limit": 1e-07,
+      "acceptance_to_verifier_ratio": 23.388530264758174,
+      "measured": {
+        "numpy_1.26.4": {
+          "count": 28,
+          "changed": 22,
+          "max_abs": 4.275599999999998e-11,
+          "max_rel": 0.2137262677241048,
+          "max_abs_path": "/numerical_crosscheck/level2_3d_fft_and_mpmath/inter_setting_stability/A_vs_mpmath40/case0_xi1_4_all/boundary/GHY_ref_kov_diag/max_absolute_difference",
+          "max_rel_path": "/numerical_crosscheck/level2_3d_fft_and_mpmath/inter_setting_stability/A_vs_mpmath40/case0_xi0_all/bulk/I3/max_absolute_difference"
+        },
+        "numpy_2.5.4": {
+          "count": 28,
+          "changed": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "max_abs_path": "",
+          "max_rel_path": ""
+        }
+      },
+      "justification": "Factor 1000 would reach or exceed 1/100 of the original acceptance limit. Factor 100 still gives two orders of magnitude for rounding and remains below that limit."
+    },
+    "mpmath_deviations": {
+      "description": "mpmath residuals, 30/40/60 digits",
+      "abs_tol": 0.0,
+      "rel_tol": 0.0,
+      "safety_factor": 0,
+      "max_measured_abs": 0.0,
+      "acceptance_limit": 1e-13,
+      "acceptance_to_verifier_ratio": null,
+      "measured": {
+        "numpy_1.26.4": {
+          "count": 84,
+          "changed": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "max_abs_path": "",
+          "max_rel_path": ""
+        },
+        "numpy_2.5.4": {
+          "count": 84,
+          "changed": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "max_abs_path": "",
+          "max_rel_path": ""
+        }
+      },
+      "justification": "Both environments reproduced every value exactly. Exact equality is enforced; multiplying zero by a safety factor still gives zero, and no arbitrary nonzero allowance is introduced."
+    },
+    "precision_wp30_wp40": {
+      "description": "Isolated precision residuals, 30 vs 40 digits",
+      "abs_tol": 0.0,
+      "rel_tol": 0.0,
+      "safety_factor": 0,
+      "max_measured_abs": 0.0,
+      "acceptance_limit": 1e-15,
+      "acceptance_to_verifier_ratio": null,
+      "measured": {
+        "numpy_1.26.4": {
+          "count": 28,
+          "changed": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "max_abs_path": "",
+          "max_rel_path": ""
+        },
+        "numpy_2.5.4": {
+          "count": 28,
+          "changed": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "max_abs_path": "",
+          "max_rel_path": ""
+        }
+      },
+      "justification": "Both environments reproduced every value exactly. Exact equality is enforced; multiplying zero by a safety factor still gives zero, and no arbitrary nonzero allowance is introduced."
+    },
+    "precision_wp40_wp60": {
+      "description": "Isolated precision residuals, 40 vs 60 digits",
+      "abs_tol": 0.0,
+      "rel_tol": 0.0,
+      "safety_factor": 0,
+      "max_measured_abs": 0.0,
+      "acceptance_limit": 1e-20,
+      "acceptance_to_verifier_ratio": null,
+      "measured": {
+        "numpy_1.26.4": {
+          "count": 28,
+          "changed": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "max_abs_path": "",
+          "max_rel_path": ""
+        },
+        "numpy_2.5.4": {
+          "count": 28,
+          "changed": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "max_abs_path": "",
+          "max_rel_path": ""
+        }
+      },
+      "justification": "Both environments reproduced every value exactly. Exact equality is enforced; multiplying zero by a safety factor still gives zero, and no arbitrary nonzero allowance is introduced."
+    },
+    "scales": {
+      "description": "Normalization scales",
+      "abs_tol": 0.0,
+      "rel_tol": 0.0,
+      "safety_factor": 0,
+      "max_measured_abs": 0.0,
+      "acceptance_limit": null,
+      "acceptance_to_verifier_ratio": null,
+      "measured": {
+        "numpy_1.26.4": {
+          "count": 224,
+          "changed": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "max_abs_path": "",
+          "max_rel_path": ""
+        },
+        "numpy_2.5.4": {
+          "count": 224,
+          "changed": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "max_abs_path": "",
+          "max_rel_path": ""
+        }
+      },
+      "justification": "Both environments reproduced every value exactly. Exact equality is enforced; multiplying zero by a safety factor still gives zero, and no arbitrary nonzero allowance is introduced."
+    },
+    "settings": {
+      "description": "Prescribed contour radii and numerical settings",
+      "abs_tol": 0.0,
+      "rel_tol": 0.0,
+      "safety_factor": 0,
+      "max_measured_abs": 0.0,
+      "acceptance_limit": null,
+      "acceptance_to_verifier_ratio": null,
+      "measured": {
+        "numpy_1.26.4": {
+          "count": 20,
+          "changed": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "max_abs_path": "",
+          "max_rel_path": ""
+        },
+        "numpy_2.5.4": {
+          "count": 20,
+          "changed": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "max_abs_path": "",
+          "max_rel_path": ""
+        }
+      },
+      "justification": "Both environments reproduced every value exactly. Exact equality is enforced; multiplying zero by a safety factor still gives zero, and no arbitrary nonzero allowance is introduced."
+    },
+    "inherited_g03": {
+      "description": "Inherited G03 record, copied from input",
+      "abs_tol": 0.0,
+      "rel_tol": 0.0,
+      "safety_factor": 0,
+      "max_measured_abs": 0.0,
+      "acceptance_limit": null,
+      "acceptance_to_verifier_ratio": null,
+      "measured": {
+        "numpy_1.26.4": {
+          "count": 8,
+          "changed": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "max_abs_path": "",
+          "max_rel_path": ""
+        },
+        "numpy_2.5.4": {
+          "count": 8,
+          "changed": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "max_abs_path": "",
+          "max_rel_path": ""
+        }
+      },
+      "justification": "Both environments reproduced every value exactly. Exact equality is enforced; multiplying zero by a safety factor still gives zero, and no arbitrary nonzero allowance is introduced."
+    }
+  }
+}

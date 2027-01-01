@@ -1,0 +1,11 @@
+Portability-hardening log for TAL_l2_R02a_DE7_s2e22_v1_0_2026-12-31
+Timestamp (box local Europe/Zurich): 2026-12-31T21:40:36+01:00
+4c9c6893791128a7c14c9b37c53ce136241032467fecf1f409a6a62e7c4090c4  inputs/verifier_float_tolerances.json
+This tolerance file was added after the original acceptance criteria as portability hardening.
+The original acceptance criteria remain unchanged:
+ea00ba87e559e1be2370f0768af9669799b3b35c3a4f64d0c031714fe849324f  inputs/acceptance_criteria_v1_0.json
+Fixed after calibration measurements and before the subsequent verifier run.
+The hash is a content anchor; temporal order is an author statement, verifiable only via file mtimes.
+Wording correction (before the subsequent verifier run): 2026-12-31T21:44:53+01:00
+Previous SHA-256: d1b1bf943099a98c2a04ae2d686b5d8ae582cf1fe583b33d550a0f9bd6998767
+Only the wording of the status text changed; all measured values, groups and tolerances are unchanged.

@@ -1,0 +1,206 @@
+{
+  "changed": 0,
+  "direct_exit_code": 2,
+  "discrete_values_compared": 84492,
+  "end": "2027-01-01T04:00:43+01:00",
+  "environment": "py3135_np254",
+  "float_count": 72344,
+  "groups": {
+    "inherited_g03": {
+      "changed": 0,
+      "count": 8,
+      "max_abs": 0.0,
+      "max_abs_path": "",
+      "max_rel": 0.0,
+      "max_rel_path": "",
+      "max_tolerance_fraction": 0.0,
+      "violations": 0
+    },
+    "level1_float64": {
+      "changed": 0,
+      "count": 956,
+      "max_abs": 0.0,
+      "max_abs_path": "",
+      "max_rel": 0.0,
+      "max_rel_path": "",
+      "max_tolerance_fraction": 0.0,
+      "violations": 0
+    },
+    "level2_A": {
+      "changed": 0,
+      "count": 4404,
+      "max_abs": 0.0,
+      "max_abs_path": "",
+      "max_rel": 0.0,
+      "max_rel_path": "",
+      "max_tolerance_fraction": 0.0,
+      "violations": 0
+    },
+    "level2_B": {
+      "changed": 0,
+      "count": 4376,
+      "max_abs": 0.0,
+      "max_abs_path": "",
+      "max_rel": 0.0,
+      "max_rel_path": "",
+      "max_tolerance_fraction": 0.0,
+      "violations": 0
+    },
+    "level2_C_EH": {
+      "changed": 0,
+      "count": 632,
+      "max_abs": 0.0,
+      "max_abs_path": "",
+      "max_rel": 0.0,
+      "max_rel_path": "",
+      "max_tolerance_fraction": 0.0,
+      "violations": 0
+    },
+    "level2_C_aether": {
+      "changed": 0,
+      "count": 2496,
+      "max_abs": 0.0,
+      "max_abs_path": "",
+      "max_rel": 0.0,
+      "max_rel_path": "",
+      "max_tolerance_fraction": 0.0,
+      "violations": 0
+    },
+    "level2_C_boundary": {
+      "changed": 0,
+      "count": 1248,
+      "max_abs": 0.0,
+      "max_abs_path": "",
+      "max_rel": 0.0,
+      "max_rel_path": "",
+      "max_tolerance_fraction": 0.0,
+      "violations": 0
+    },
+    "level2_float64_raw": {
+      "changed": 0,
+      "count": 784,
+      "max_abs": 0.0,
+      "max_abs_path": "",
+      "max_rel": 0.0,
+      "max_rel_path": "",
+      "max_tolerance_fraction": 0.0,
+      "violations": 0
+    },
+    "mpmath_deviations": {
+      "changed": 0,
+      "count": 6576,
+      "max_abs": 0.0,
+      "max_abs_path": "",
+      "max_rel": 0.0,
+      "max_rel_path": "",
+      "max_tolerance_fraction": 0.0,
+      "violations": 0
+    },
+    "precision_wp30_wp40": {
+      "changed": 0,
+      "count": 2192,
+      "max_abs": 0.0,
+      "max_abs_path": "",
+      "max_rel": 0.0,
+      "max_rel_path": "",
+      "max_tolerance_fraction": 0.0,
+      "violations": 0
+    },
+    "precision_wp40_wp60": {
+      "changed": 0,
+      "count": 2192,
+      "max_abs": 0.0,
+      "max_abs_path": "",
+      "max_rel": 0.0,
+      "max_rel_path": "",
+      "max_tolerance_fraction": 0.0,
+      "violations": 0
+    },
+    "scales": {
+      "changed": 0,
+      "count": 17864,
+      "max_abs": 0.0,
+      "max_abs_path": "",
+      "max_rel": 0.0,
+      "max_rel_path": "",
+      "max_tolerance_fraction": 0.0,
+      "violations": 0
+    },
+    "settings": {
+      "changed": 0,
+      "count": 17672,
+      "max_abs": 0.0,
+      "max_abs_path": "",
+      "max_rel": 0.0,
+      "max_rel_path": "",
+      "max_tolerance_fraction": 0.0,
+      "violations": 0
+    },
+    "stability_A_B": {
+      "changed": 0,
+      "count": 4376,
+      "max_abs": 0.0,
+      "max_abs_path": "",
+      "max_rel": 0.0,
+      "max_rel_path": "",
+      "max_tolerance_fraction": 0.0,
+      "violations": 0
+    },
+    "stability_A_C_EH": {
+      "changed": 0,
+      "count": 632,
+      "max_abs": 0.0,
+      "max_abs_path": "",
+      "max_rel": 0.0,
+      "max_rel_path": "",
+      "max_tolerance_fraction": 0.0,
+      "violations": 0
+    },
+    "stability_A_C_aether": {
+      "changed": 0,
+      "count": 2496,
+      "max_abs": 0.0,
+      "max_abs_path": "",
+      "max_rel": 0.0,
+      "max_rel_path": "",
+      "max_tolerance_fraction": 0.0,
+      "violations": 0
+    },
+    "stability_A_C_boundary": {
+      "changed": 0,
+      "count": 1248,
+      "max_abs": 0.0,
+      "max_abs_path": "",
+      "max_rel": 0.0,
+      "max_rel_path": "",
+      "max_tolerance_fraction": 0.0,
+      "violations": 0
+    },
+    "stability_A_mpmath40": {
+      "changed": 0,
+      "count": 2192,
+      "max_abs": 0.0,
+      "max_abs_path": "",
+      "max_rel": 0.0,
+      "max_rel_path": "",
+      "max_tolerance_fraction": 0.0,
+      "violations": 0
+    }
+  },
+  "logged_groups_match": true,
+  "max_abs": 0.0,
+  "max_rel": 0.0,
+  "max_tolerance_fraction": 0.0,
+  "mixed_count": 20286,
+  "mixed_passed": 20286,
+  "negative_controls": [
+    26,
+    26
+  ],
+  "original_count": 1002,
+  "original_passed": 1002,
+  "problem_count": 0,
+  "problems": [],
+  "start": "2027-01-01T03:23:59+01:00",
+  "validated_maximum_location_differences": []
+}
