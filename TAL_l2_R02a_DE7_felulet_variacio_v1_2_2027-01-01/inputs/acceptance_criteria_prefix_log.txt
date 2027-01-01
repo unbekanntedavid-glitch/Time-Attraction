@@ -1,0 +1,5 @@
+TAL R02a DE7 surface variation v1.2 — pre-fixed acceptance criteria log
+recorded_before_verification: 2027-01-01T18:03:18Z
+file: inputs/acceptance_criteria_v1_2.json
+sha256: ac2e886b63f8a4d34bcbab4b1b874d8e4c4b28b99ee5b6883352920358dcd6b9
+policy: criteria locked before executing v1.2 verification; no post-hoc threshold relaxation.
