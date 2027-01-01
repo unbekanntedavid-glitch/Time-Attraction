@@ -128,5 +128,8 @@ identifiers:
     value: 10.5281/zenodo.25876122
     description: "Zenodo: TAL R02a, DE7: Surface Variation and Junction Conditions to the Retained Order O(v^6, s^2, eps2^2) (v1.3.2) (TAL_l2_R02a_DE7_felulet_variacio_v1_3_2_2027-01-01). Documentation-only correction of v1.3.1; no code change and no re-run. Scripts, inputs and stored results are byte-identical to v1.3 and v1.3.1 by SHA-256. The frozen runner retains the v1.3 manifest filename, so it is not directly replayable in the v1.3.x documentation-only copies. The accepted DE7-C01, DE7-C02 and DE7-C03 scope is retained; local ranks are not global BVP closure. G03 remains FAIL. License CC BY-NC 4.0. Author David Szabolcsi, ORCID 0009-0005-6300-074X. Concept DOI 10.5281/zenodo.22983681."
   - type: doi
+    value: 10.5281/zenodo.25879680
+    description: "Zenodo: TAL R02a — G03-SC Candidate Computation (v1.1.1): Documentation Correction of the Tightened Background-Tolerance Test (TAL_R02a_G03_SC_jeloltszamitas_v1_1_1_2027-01-01). Documentation-only correction of the G03-SC v1.1 package; no new computation. P01-P08 pass in three shared-code environments (same-author internal checking, not independent validation). P06 dM/M = 5.26e-11 against 1e-10. P07 is a heuristic with no proven global error bound. Status: P06 resolved; closure of the whole G03 is not yet established. Original G03 remains FAIL. License CC BY-NC 4.0. Author David Szabolcsi, ORCID 0009-0005-6300-074X. Concept DOI 10.5281/zenodo.22983681."
+  - type: doi
     value: 10.5281/zenodo.23680546
     description: "Concept DOI 10.5281/zenodo.23680546 for the TAL 2026-12 series records, including 10.5281/zenodo.25464691, 10.5281/zenodo.25465201, and 10.5281/zenodo.25499278."

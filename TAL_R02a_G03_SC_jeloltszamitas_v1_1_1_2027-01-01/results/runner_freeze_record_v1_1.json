@@ -1,0 +1,44 @@
+{
+  "schema": "TAL_R02a_G03_SC_runner_freeze_record_v1_1",
+  "version": "1.1",
+  "date": "2027-01-01",
+  "freeze_timestamp_local": "2027-01-01T22:00:02+0100 (Europe/Zurich, UTC+1)",
+  "freeze_timestamp_utc": "2027-01-01T21:00:02Z",
+  "frozen_before_any_v1_1_run": true,
+  "author": "David Szabolcsi (ORCID: 0009-0005-6300-074X)",
+  "license": "CC BY-NC 4.0 International — Commercial use only with the author's permission.",
+  "runner_file": "scripts/run_g03_sc_candidate_v1_1.py",
+  "runner_sha256": "8c6b61ad9ca9a7665a043cc6fb3456edcee6ea48246c90d78f18da7c3ae4e055",
+  "v1_0_to_v1_1_diff_file": "scripts/run_g03_sc_candidate_v1_0_to_v1_1.diff",
+  "v1_0_to_v1_1_diff_sha256": "3d3b616ae91eb1edfd584bc8c8ab19a132619f78f8e150e21c580ce99b032848",
+  "preserved_v1_0_runner_file": "scripts/run_g03_sc_candidate.py",
+  "preserved_v1_0_runner_sha256": "2e8f7e9e789dbb39f4ee6acfa66e72dc6a348a63d3dadc1b2ab44c8ea2f32674",
+  "spec_v1_2_file": "spec/g03_sc_spec_and_criteria_v1_2.json",
+  "spec_v1_2_sha256": "7cb6f0b0f754a64286c8cd67a2ea99b29a432f2d1eaa01656c5221b29e556bc7",
+  "frozen_inputs_sha256": {
+    "inputs/tal_sgr_bvp_core.py": "e05e8cf7e71900b84fbdc98594c93e12e8fccf45ab1665e5cc92da555289c207",
+    "inputs/m5d_reference_star_v1_1.json": "25cfb5c25ebe4cfe190ae0d5ac984d7aa5501bf70dc40e30f175ca22fa170240",
+    "inputs/g03_diagnozis_results.json": "bc092e8d575f9a3cea3e5f0bf4efce9e70656c289c218343c025bc7d2f882630",
+    "inputs/acceptance_criteria_g03_diagnozis_v1_0.json": "c713bc9655399c7c291c3296b85fd1e02a0b31d80bd4515e4ef5a392e7de0f86",
+    "spec/g03_sc_spec_and_criteria_v1_0.json": "7cdc45484005342b1d46de84850d80fed174a8abaed5f433aaa143b7d8d6e488",
+    "spec/g03_sc_spec_and_criteria_v1_1.json": "2031fbf52f866273619e5ec418eed7bbd4acaf8e4cd09c0fb93d43458f2b77e9",
+    "spec/g03_sc_spec_and_criteria_v1_2.json": "7cb6f0b0f754a64286c8cd67a2ea99b29a432f2d1eaa01656c5221b29e556bc7"
+  },
+  "primary_decision_parameters": {
+    "base_bg_rtol": 3e-13,
+    "base_boost_tol": 1e-12,
+    "base_boost_max_step": 0.005,
+    "fd4_ht": 0.00001,
+    "p07_bg_rtols": [
+      3e-10,
+      3e-11,
+      3e-12,
+      1e-12,
+      3e-13,
+      1e-13,
+      3e-14,
+      1e-14
+    ]
+  },
+  "note": "Frozen prior to executing any v1.1 computation. The author's 21:57 CET closure proposal is NOT part of this frozen plan and will be evaluated in a separate post-freeze section."
+}

@@ -1,0 +1,609 @@
+--- scripts/run_g03_sc_candidate.py	2027-01-01 21:00:00.000000000 +0100
++++ scripts/run_g03_sc_candidate_v1_1.py	2027-01-01 21:59:41.416225051 +0100
+@@ -1,9 +1,10 @@
+ #!/usr/bin/env python3
+ # © 2026 David Szabolcsi (ORCID: 0009-0005-6300-074X) · License: CC BY-NC 4.0 International — Commercial use only with the author's permission.
+ """
+-Frozen candidate computation runner for TAL R02a G03-SC (v1.0).
+-Implements G03-SC specification v1.1 (preserved P01-P09 + operative supplement
+-dated 18:58 CET = 17:58 UTC, sections 3.1-3.5) on the existing M5-d benchmark.
++Frozen candidate computation runner for TAL R02a G03-SC (v1.1).
++Implements G03-SC specification v1.2 (tightened base_bg_rtol=3e-13 test with
++all spec v1.1 thresholds and gate definitions P01-P08 unchanged, plus
++pre-registered 8-level diagnostic convergence ladder) on the existing M5-d benchmark.
+ 
+ Original G03 remains FAIL (0.0006336400706937403 > 1e-8).
+ G03-SC is a proposed replacement gate; a PASS means the candidate criteria were
+@@ -41,7 +42,7 @@
+ from scipy.optimize import brentq
+ 
+ ROOT = Path(__file__).resolve().parent.parent
+-MANIFEST_NAME = "SHA256SUMS_G03_SC_jeloltszamitas_v1_0"
++MANIFEST_NAME = "SHA256SUMS_G03_SC_jeloltszamitas_v1_1"
+ 
+ EXPECTED_INPUT_HASHES = {
+     "inputs/tal_sgr_bvp_core.py": "e05e8cf7e71900b84fbdc98594c93e12e8fccf45ab1665e5cc92da555289c207",
+@@ -50,18 +51,20 @@
+     "inputs/acceptance_criteria_g03_diagnozis_v1_0.json": "c713bc9655399c7c291c3296b85fd1e02a0b31d80bd4515e4ef5a392e7de0f86",
+     "spec/g03_sc_spec_and_criteria_v1_0.json": "7cdc45484005342b1d46de84850d80fed174a8abaed5f433aaa143b7d8d6e488",
+     "spec/g03_sc_spec_and_criteria_v1_1.json": "2031fbf52f866273619e5ec418eed7bbd4acaf8e4cd09c0fb93d43458f2b77e9",
++    "spec/g03_sc_spec_and_criteria_v1_2.json": "7cb6f0b0f754a64286c8cd67a2ea99b29a432f2d1eaa01656c5221b29e556bc7",
++    "scripts/run_g03_sc_candidate.py": "2e8f7e9e789dbb39f4ee6acfa66e72dc6a348a63d3dadc1b2ab44c8ea2f32674",
+ }
+ 
+ RUNNER_CONFIG = {
+-    "runner_version": "1.0",
+-    "spec_version": "1.1",
++    "runner_version": "1.1",
++    "spec_version": "1.2",
+     "operative_supplement_timestamp": "18:58 CET = 17:58 UTC",
+     "benchmark": "M5-d (SLy4, 1.4 Msun, G0_calibrated)",
+     "r0_km": 1e-3,
+     "rmax_mult": 2400.0,
+     "n_quad_ext": 1000,
+     "n_seg_interior_pts_each": 999,
+-    "base_bg_rtol": 3e-12,
++    "base_bg_rtol": 3e-13,
+     "base_boost_tol": 1e-12,
+     "base_boost_max_step": 0.005,
+     "fd4_ht": 1e-5,
+@@ -71,7 +74,7 @@
+     "p05_step_sweep_fixed_tol": 1e-12,
+     "p05_step_sweep_ref": 0.005,
+     "p06_knot_perturb_dt": 1e-12,
+-    "p07_bg_rtols": [3e-10, 3e-11, 3e-12, 3e-13],
++    "p07_bg_rtols": [3e-10, 3e-11, 3e-12, 1e-12, 3e-13, 1e-13, 3e-14, 1e-14],
+     "p07_boost_tols": [1e-10, 1e-11, 1e-12],
+     "thresholds": {
+         "p02_defect": 1e-8,
+@@ -186,6 +189,23 @@
+     }
+ 
+ 
++def bg_tol_mapping_info(bg_rtol: float) -> Dict[str, Any]:
++    req_rtol = float(bg_rtol)
++    req_atol = float(bg_rtol * 1e-3)
++    eps_100 = float(100.0 * np.finfo(float).eps)
++    with warnings.catch_warnings():
++        warnings.simplefilter("ignore", UserWarning)
++        app_rtol, app_atol = validate_tol(req_rtol, req_atol, 6)
++    return {
++        "requested_rtol": req_rtol,
++        "requested_atol": req_atol,
++        "library_rtol_floor_100eps": eps_100,
++        "applied_rtol": float(app_rtol),
++        "applied_atol": float(app_atol),
++        "rtol_clamped_by_floor": bool(req_rtol < eps_100),
++    }
++
++
+ def eval_ode_sol_and_deriv(ode_sol: Any, t_arr: np.ndarray) -> Tuple[np.ndarray, np.ndarray]:
+     """Exact evaluation of DOP853 dense polynomial and its analytic dY/dt."""
+     t_arr = np.atleast_1d(np.asarray(t_arr, dtype=float))
+@@ -285,10 +305,12 @@
+                 return y_val[2] - ht
+             ev.terminal = True
+             ev.direction = -1
+-            sol_s = solve_ivp(
+-                make_rhs(seg_idx), (r_curr, 500.0), y_curr, method="DOP853",
+-                rtol=rtol, atol=rtol * 1e-3, events=ev, dense_output=True, max_step=0.5,
+-            )
++            with warnings.catch_warnings():
++                warnings.simplefilter("ignore", UserWarning)
++                sol_s = solve_ivp(
++                    make_rhs(seg_idx), (r_curr, 500.0), y_curr, method="DOP853",
++                    rtol=rtol, atol=rtol * 1e-3, events=ev, dense_output=True, max_step=0.5,
++                )
+             if not sol_s.success or not len(sol_s.t_events[0]):
+                 raise RuntimeError(f"Piecewise background failed at h_target={h_target}")
+             r_end = float(sol_s.t_events[0][0])
+@@ -329,10 +351,29 @@
+             H = 1.0 + y + self.A * y * y
+             return [-y * H, -y]
+ 
+-        self.ext = solve_ivp(
+-            erhs, (math.log(self.R), math.log(rmax * 1.00001)), [self.yR, self.I_R],
+-            rtol=3e-13, atol=1e-15, method="DOP853", dense_output=True, max_step=0.1,
+-        )
++        ext_rtol = min(3e-13, self.rtol)
++        ext_atol = min(1e-15, self.rtol * 1e-3)
++        with warnings.catch_warnings():
++            warnings.simplefilter("ignore", UserWarning)
++            self.ext = solve_ivp(
++                erhs, (math.log(self.R), math.log(rmax * 1.00001)), [self.yR, self.I_R],
++                rtol=ext_rtol, atol=ext_atol, method="DOP853", dense_output=True, max_step=0.1,
++            )
++
++    def state_on_grid(self, r_grid: np.ndarray) -> np.ndarray:
++        """Evaluate 6-component background state [nu, n, h, phi, psi, mb] on common interior grid."""
++        rr = np.asarray(r_grid, dtype=float)
++        out = np.empty((6, rr.size), dtype=float)
++        for seg_idx_pos, (ra, rb, _, sol_s) in enumerate(self.segs):
++            if seg_idx_pos == 0:
++                mask = rr <= rb
++            elif seg_idx_pos == len(self.segs) - 1:
++                mask = rr > ra
++            else:
++                mask = (rr > ra) & (rr <= rb)
++            if np.any(mask):
++                out[:, mask] = sol_s.sol(rr[mask])
++        return out
+ 
+     def fields_in_seg(self, r: np.ndarray, seg_pos: int):
+         rr = np.atleast_1d(np.asarray(r, dtype=float))
+@@ -757,14 +798,14 @@
+ 
+ def _endpoint_integrate_interior_worker(args):
+     """Worker: separate DOP853 native endpoint integration across 6 interior segments."""
+-    y_init, seg_nodes_list, t_edges, tol_info, max_step, bench_params, bg_phic = args
++    y_init, seg_nodes_list, t_edges, tol_info, max_step, bench_params, bg_phic, bg_rtol = args
+     bvp_mod = load_core()
+     eos = bvp_mod.PiecewisePolytropeEOS.from_read2009(bench_params["eos"])
+     cp = bvp_mod.Couplings(
+         c1=bench_params["c1"], c2=bench_params["c2"], c14=bench_params["c14"],
+         alphaY=bench_params["alphaY"], G=bench_params["G0_calibrated"],
+     )
+-    bg = PiecewiseBackground(bvp_mod, eos, bench_params["hc_calibrated"], bg_phic, cp, r0=1e-3, rtol=3e-12)
++    bg = PiecewiseBackground(bvp_mod, eos, bench_params["hc_calibrated"], bg_phic, cp, r0=1e-3, rtol=bg_rtol)
+     sys_d = build_boost_data(bvp_mod, bg, rmax_mult=2400.0)
+ 
+     yc = y_init.copy()
+@@ -824,14 +865,14 @@
+ 
+ def _endpoint_integrate_exterior_worker(args):
+     """Worker: separate DOP853 native endpoint integration backwards across exterior."""
+-    y_init, u_nodes_desc, t_start, t_end, tol_info, max_step, bench_params, bg_phic = args
++    y_init, u_nodes_desc, t_start, t_end, tol_info, max_step, bench_params, bg_phic, bg_rtol = args
+     bvp_mod = load_core()
+     eos = bvp_mod.PiecewisePolytropeEOS.from_read2009(bench_params["eos"])
+     cp = bvp_mod.Couplings(
+         c1=bench_params["c1"], c2=bench_params["c2"], c14=bench_params["c14"],
+         alphaY=bench_params["alphaY"], G=bench_params["G0_calibrated"],
+     )
+-    bg = PiecewiseBackground(bvp_mod, eos, bench_params["hc_calibrated"], bg_phic, cp, r0=1e-3, rtol=3e-12)
++    bg = PiecewiseBackground(bvp_mod, eos, bench_params["hc_calibrated"], bg_phic, cp, r0=1e-3, rtol=bg_rtol)
+     sys_d = build_boost_data(bvp_mod, bg, rmax_mult=2400.0)
+ 
+     f_ext = sys_d["fun_ext"]
+@@ -894,6 +935,7 @@
+     max_step: float,
+     bench_params: Dict[str, Any],
+     bg_phic: float,
++    bg_rtol: float,
+     n_workers: int = 5,
+ ) -> Dict[str, Any]:
+     """
+@@ -914,11 +956,11 @@
+     ext_nodes_desc = ext_plan["unique_nodes"][::-1].tolist()
+     t_edges = pt_set["t_edges"]
+ 
+-    int_args_1 = (sys_d["ic1"], seg_nodes_list, t_edges, t_info, max_step, bench_params, bg_phic)
+-    int_args_2 = (sys_d["ic2"], seg_nodes_list, t_edges, t_info, max_step, bench_params, bg_phic)
+-    ext_args_0 = (sys_d["v0"], ext_nodes_desc, pt_set["ext_b"], pt_set["ext_a"], t_info, max_step, bench_params, bg_phic)
+-    ext_args_b = (sys_d["vb"], ext_nodes_desc, pt_set["ext_b"], pt_set["ext_a"], t_info, max_step, bench_params, bg_phic)
+-    ext_args_3 = (sys_d["v3"], ext_nodes_desc, pt_set["ext_b"], pt_set["ext_a"], t_info, max_step, bench_params, bg_phic)
++    int_args_1 = (sys_d["ic1"], seg_nodes_list, t_edges, t_info, max_step, bench_params, bg_phic, bg_rtol)
++    int_args_2 = (sys_d["ic2"], seg_nodes_list, t_edges, t_info, max_step, bench_params, bg_phic, bg_rtol)
++    ext_args_0 = (sys_d["v0"], ext_nodes_desc, pt_set["ext_b"], pt_set["ext_a"], t_info, max_step, bench_params, bg_phic, bg_rtol)
++    ext_args_b = (sys_d["vb"], ext_nodes_desc, pt_set["ext_b"], pt_set["ext_a"], t_info, max_step, bench_params, bg_phic, bg_rtol)
++    ext_args_3 = (sys_d["v3"], ext_nodes_desc, pt_set["ext_b"], pt_set["ext_a"], t_info, max_step, bench_params, bg_phic, bg_rtol)
+ 
+     if n_workers > 1:
+         with concurrent.futures.ProcessPoolExecutor(max_workers=min(n_workers, 5)) as ex:
+@@ -1014,14 +1056,14 @@
+ 
+ def _sweep_point_worker(args):
+     """Worker for one (tau, max_step) point in P05 sweeps."""
+-    tau, max_step, bench_params, bg_phic, knot_t = args
++    tau, max_step, bench_params, bg_phic, knot_t, bg_rtol = args
+     bvp_mod = load_core()
+     eos = bvp_mod.PiecewisePolytropeEOS.from_read2009(bench_params["eos"])
+     cp = bvp_mod.Couplings(
+         c1=bench_params["c1"], c2=bench_params["c2"], c14=bench_params["c14"],
+         alphaY=bench_params["alphaY"], G=bench_params["G0_calibrated"],
+     )
+-    bg = PiecewiseBackground(bvp_mod, eos, bench_params["hc_calibrated"], bg_phic, cp, r0=1e-3, rtol=3e-12)
++    bg = PiecewiseBackground(bvp_mod, eos, bench_params["hc_calibrated"], bg_phic, cp, r0=1e-3, rtol=bg_rtol)
+     sys_d = build_boost_data(bvp_mod, bg, rmax_mult=2400.0)
+     pt_set = build_point_set(sys_d["r0"], sys_d["R"], sys_d["rm"], knot_t)
+     dense = solve_dense_piecewise_boost(sys_d, knot_t, tol=tau, max_step=max_step)
+@@ -1048,6 +1090,7 @@
+     base_tol_info: Dict[str, Any],
+     base_p02: Dict[str, Any],
+     base_b1: float,
++    bg_rtol: float,
+     n_workers: int = 8,
+ ) -> Dict[str, Any]:
+     """Section 3.4 P05 tolerance and step sweeps on the fixed background and fixed point set."""
+@@ -1066,7 +1109,7 @@
+         if not math.isclose(s_val, 0.005, rel_tol=0.0, abs_tol=1e-30):
+             tasks.append(("step", tau_fixed, s_val))
+ 
+-    worker_args = [(tau, sv, bench_params, bg_phic, knot_t) for _, tau, sv in tasks]
++    worker_args = [(tau, sv, bench_params, bg_phic, knot_t, bg_rtol) for _, tau, sv in tasks]
+     results_map: Dict[Tuple[float, float], Dict[str, Any]] = {}
+     if n_workers > 1:
+         with concurrent.futures.ProcessPoolExecutor(max_workers=min(n_workers, len(tasks))) as ex:
+@@ -1208,6 +1251,17 @@
+         and db1_rel <= 1e-8
+         and all(v["defect_ok"] and v["shift_ok"] for v in probe_results.values())
+     )
++    def _obs_cmp(pw_val: float, uns_val: float) -> Dict[str, float]:
++        sdiff = float(pw_val - uns_val)
++        adiff = float(abs(sdiff))
++        rdiff = float(adiff / abs(uns_val))
++        return {
++            "piecewise": float(pw_val),
++            "unsplit": float(uns_val),
++            "signed_diff": sdiff,
++            "abs_diff": adiff,
++            "rel_diff": rdiff,
++        }
+     return {
+         "pass": bool(ok),
+         "dR_rel_vs_unsplit": float(dR_rel),
+@@ -1219,29 +1273,39 @@
+         "unsplit_R_km": float(unsplit_ref["R_km"]),
+         "unsplit_M_metric_km": float(unsplit_ref["M_metric_km"]),
+         "unsplit_b1": float(unsplit_ref["b1"]),
++        "observable_comparisons": {
++            "R_km": _obs_cmp(bg_pw.R, unsplit_ref["R_km"]),
++            "M_metric_km": _obs_cmp(bg_pw.Mmetric, unsplit_ref["M_metric_km"]),
++            "b1": _obs_cmp(base_dense["b1"], unsplit_ref["b1"]),
++        },
+         "knot_sensitivity_probe": probe_results,
+     }
+ 
+ 
+ def _p07_bg_worker(args):
+-    bg_rtol, bench_params = args
++    bg_rtol, bench_params, common_r_grid = args
+     bvp_mod = load_core()
+     eos = bvp_mod.PiecewisePolytropeEOS.from_read2009(bench_params["eos"])
+     cp = bvp_mod.Couplings(
+         c1=bench_params["c1"], c2=bench_params["c2"], c14=bench_params["c14"],
+         alphaY=bench_params["alphaY"], G=bench_params["G0_calibrated"],
+     )
++    tol_info = bg_tol_mapping_info(bg_rtol)
+     bg = solve_piecewise_phiinf_zero(bvp_mod, eos, bench_params["hc_calibrated"], cp, r0=1e-3, rtol=bg_rtol)
++    state_grid = bg.state_on_grid(common_r_grid)
+     sys_d = build_boost_data(bvp_mod, bg, rmax_mult=2400.0)
+     knot_t = [math.log(r) for r in bg.knot_radii]
+     dense = solve_dense_piecewise_boost(sys_d, knot_t, tol=1e-12, max_step=0.005)
+     sigma = bvp_mod.sigma_from_b1(dense["b1"], bg.Mmetric, cp.c1, cp.c2, cp.c14)
+     return {
+         "bg_rtol": float(bg_rtol),
++        "bg_tol_info": tol_info,
+         "R_km": float(bg.R),
+         "M_metric_km": float(bg.Mmetric),
+         "b1": float(dense["b1"]),
+         "sigma": float(sigma),
++        "phic": float(bg.phic),
++        "state_grid": state_grid,
+     }
+ 
+ 
+@@ -1250,35 +1314,121 @@
+     base_dense: Dict[str, Any],
+     base_p02: Dict[str, Any],
+     p05_res: Dict[str, Any],
+-    n_workers: int = 4,
++    unsplit_ref: Dict[str, float],
++    base_bg_rtol: float,
++    base_R_km: float,
++    n_workers: int = 8,
+ ) -> Dict[str, Any]:
+     """
+-    P07: Global error estimate (Richardson-type background + boost refinement)
+-    combined with linear BVP conditioning / stability factor.
+-    Explicitly labelled as an estimate with a stability argument, not an exact proof.
++    P07: Pre-registered diagnostic convergence ladder + linear BVP conditioning.
++    Explicitly labelled as a finite heuristic estimate with a stability argument,
++    NOT a proven global error bound.
+     """
+     t0 = time.perf_counter()
+     rtols = RUNNER_CONFIG["p07_bg_rtols"]
+-    args = [(rt, bench_params) for rt in rtols]
++    # Common interior radial grid inside [r0, R_common_max] for direct state comparison
++    r_common_max = float(base_R_km * (1.0 - 1e-6))
++    common_r_grid = np.linspace(1e-3, r_common_max, 500)
++    args = [(rt, bench_params, common_r_grid) for rt in rtols]
+     if n_workers > 1:
+         with concurrent.futures.ProcessPoolExecutor(max_workers=min(n_workers, len(rtols))) as ex:
+-            bg_rows = list(ex.map(_p07_bg_worker, args))
++            raw_rows = list(ex.map(_p07_bg_worker, args))
+     else:
+-        bg_rows = [_p07_bg_worker(a) for a in args]
++        raw_rows = [_p07_bg_worker(a) for a in args]
+ 
+-    ref = bg_rows[-1]  # finest bg_rtol = 3e-13
+-    base_row = [r for r in bg_rows if math.isclose(r["bg_rtol"], 3e-12)][0]
++    def _obs_cmp(pw_val: float, uns_val: float) -> Dict[str, float]:
++        sdiff = float(pw_val - uns_val)
++        adiff = float(abs(sdiff))
++        rdiff = float(adiff / abs(uns_val))
++        return {
++            "piecewise": float(pw_val),
++            "unsplit": float(uns_val),
++            "signed_diff": sdiff,
++            "abs_diff": adiff,
++            "rel_diff": rdiff,
++        }
++
++    bg_rows = []
++    states = []
++    for r in raw_rows:
++        states.append(r["state_grid"])
++        r_cmp = _obs_cmp(r["R_km"], unsplit_ref["R_km"])
++        m_cmp = _obs_cmp(r["M_metric_km"], unsplit_ref["M_metric_km"])
++        b1_cmp = _obs_cmp(r["b1"], unsplit_ref["b1"])
++        bg_rows.append({
++            "bg_rtol": r["bg_rtol"],
++            "bg_tol_info": r["bg_tol_info"],
++            "R_km": r["R_km"],
++            "M_metric_km": r["M_metric_km"],
++            "b1": r["b1"],
++            "sigma": r["sigma"],
++            "phic": r["phic"],
++            "p06_vs_unsplit": {
++                "R_km": r_cmp,
++                "M_metric_km": m_cmp,
++                "b1": b1_cmp,
++                "dR_rel_ok": bool(r_cmp["rel_diff"] <= 1e-9),
++                "dM_rel_ok": bool(m_cmp["rel_diff"] <= 1e-10),
++                "db1_rel_ok": bool(b1_cmp["rel_diff"] <= 1e-8),
++                "all_observable_thresholds_ok": bool(
++                    r_cmp["rel_diff"] <= 1e-9 and m_cmp["rel_diff"] <= 1e-10 and b1_cmp["rel_diff"] <= 1e-8
++                ),
++            },
++        })
+ 
+-    bg_diffs = []
++    ref = bg_rows[-1]  # finest requested bg_rtol in ladder
++    bg_diffs_vs_finest = []
+     for r in bg_rows[:-1]:
+-        bg_diffs.append({
++        bg_diffs_vs_finest.append({
+             "bg_rtol": r["bg_rtol"],
++            "applied_rtol": r["bg_tol_info"]["applied_rtol"],
+             "dR_rel_vs_finest": abs(r["R_km"] - ref["R_km"]) / abs(ref["R_km"]),
+             "dM_rel_vs_finest": abs(r["M_metric_km"] - ref["M_metric_km"]) / abs(ref["M_metric_km"]),
+             "db1_rel_vs_finest": abs(r["b1"] - ref["b1"]) / abs(ref["b1"]),
+             "dsigma_rel_vs_finest": abs(r["sigma"] - ref["sigma"]) / abs(ref["sigma"]),
+         })
+ 
++    # Successive-level state and observable differences (Point B)
++    comp_names = ["nu", "n", "h", "phi", "psi", "mb"]
++    successive_diffs = []
++    for idx in range(len(bg_rows) - 1):
++        ra = bg_rows[idx]
++        rb = bg_rows[idx + 1]
++        st_diff = np.abs(states[idx + 1] - states[idx])
++        st_scale = np.maximum(np.maximum(np.abs(states[idx + 1]), np.abs(states[idx])), 1e-30)
++        per_comp_abs = {comp_names[c]: float(np.max(st_diff[c])) for c in range(6)}
++        per_comp_rel = {comp_names[c]: float(np.max(st_diff[c] / st_scale[c])) for c in range(6)}
++        successive_diffs.append({
++            "from_bg_rtol": ra["bg_rtol"],
++            "to_bg_rtol": rb["bg_rtol"],
++            "from_applied_rtol": ra["bg_tol_info"]["applied_rtol"],
++            "to_applied_rtol": rb["bg_tol_info"]["applied_rtol"],
++            "max_abs_state_diff_common_grid": float(np.max(st_diff)),
++            "max_rel_state_diff_common_grid": float(np.max(st_diff / st_scale)),
++            "per_component_max_abs_diff": per_comp_abs,
++            "per_component_max_rel_diff": per_comp_rel,
++            "dR_abs": float(abs(rb["R_km"] - ra["R_km"])),
++            "dR_rel": float(abs(rb["R_km"] - ra["R_km"]) / abs(rb["R_km"])),
++            "dM_abs": float(abs(rb["M_metric_km"] - ra["M_metric_km"])),
++            "dM_rel": float(abs(rb["M_metric_km"] - ra["M_metric_km"]) / abs(rb["M_metric_km"])),
++            "db1_abs": float(abs(rb["b1"] - ra["b1"])),
++            "db1_rel": float(abs(rb["b1"] - ra["b1"]) / abs(rb["b1"])),
++            "dsigma_abs": float(abs(rb["sigma"] - ra["sigma"])),
++            "dsigma_rel": float(abs(rb["sigma"] - ra["sigma"]) / abs(rb["sigma"])),
++            "p06_dM_rel_from": ra["p06_vs_unsplit"]["M_metric_km"]["rel_diff"],
++            "p06_dM_rel_to": rb["p06_vs_unsplit"]["M_metric_km"]["rel_diff"],
++        })
++
++    state_abs_seq = [d["max_abs_state_diff_common_grid"] for d in successive_diffs]
++    dM_rel_seq = [d["dM_rel"] for d in successive_diffs]
++    monotonicity = {
++        "state_max_abs_diff_strictly_decreasing": bool(all(state_abs_seq[i + 1] < state_abs_seq[i] for i in range(len(state_abs_seq) - 1))),
++        "state_max_abs_diff_non_increasing": bool(all(state_abs_seq[i + 1] <= state_abs_seq[i] for i in range(len(state_abs_seq) - 1))),
++        "dM_rel_diff_strictly_decreasing": bool(all(dM_rel_seq[i + 1] < dM_rel_seq[i] for i in range(len(dM_rel_seq) - 1))),
++        "dM_rel_diff_non_increasing": bool(all(dM_rel_seq[i + 1] <= dM_rel_seq[i] for i in range(len(dM_rel_seq) - 1))),
++        "caveat": "A smaller solver rtol alone does not guarantee a smaller global error; actual successive state and observable differences are reported above.",
++    }
++
+     # Linear BVP conditioning & stability metrics from base shooting matrix MM
+     MM = base_dense["MM"]
+     MM_norm = base_dense["MM_norm"]
+@@ -1287,7 +1437,6 @@
+     cond2_MM_raw = float(np.linalg.cond(MM, p=2))
+     inv_MM_norm_inf = float(np.linalg.norm(np.linalg.inv(MM_norm), ord=np.inf))
+ 
+-    # Fundamental solution amplification factor across interior + exterior
+     max_basis_norm_int = max(
+         float(np.max(np.abs(s.y)))
+         for seg_list in (base_dense["s1_segs"], base_dense["s2_segs"])
+@@ -1297,8 +1446,7 @@
+         float(np.max(np.abs(s.y)))
+         for s in (base_dense["se0"], base_dense["seb"], base_dense["se3"])
+     )
+-    t_span = float(math.log(2400.0 * base_row["R_km"]) - math.log(1e-3))
+-    # Linear BVP stability amplification heuristic: K_stab = t_span * cond_inf(MM_norm) * max_basis_norm / min_norm
++    t_span = float(math.log(2400.0 * base_R_km) - math.log(1e-3))
+     K_stab_estimate = float(t_span * condinf_MM_norm * max(1.0, max_basis_norm_int / max(float(np.min(base_dense["norms"])), 1e-30)))
+     est_state_err_from_defect = float(K_stab_estimate * base_p02["D_overall"])
+     est_b1_err_from_matching = float(inv_MM_norm_inf * base_p02["surface_match_res"] / max(float(base_dense["norms"][2]), 1e-30))
+@@ -1312,8 +1460,17 @@
+     return {
+         "pass": bool(finite_ok),
+         "epistemological_label": "ESTIMATE_WITH_STABILITY_ARGUMENT_NOT_EXACT_PROOF",
++        "historical_pass_flag_caveat": "pass=true checks finiteness of heuristic diagnostics only; it is NOT a proven global error bound.",
++        "common_grid_info": {
++            "n_points": int(common_r_grid.size),
++            "r_min_km": float(common_r_grid[0]),
++            "r_max_km": float(common_r_grid[-1]),
++            "state_components": comp_names,
++        },
+         "background_refinement_table": bg_rows,
+-        "background_refinement_diffs_vs_3e13": bg_diffs,
++        "background_refinement_diffs_vs_finest": bg_diffs_vs_finest,
++        "successive_level_diffs": successive_diffs,
++        "convergence_monotonicity_summary": monotonicity,
+         "linear_bvp_conditioning": {
+             "cond2_MM_normalized": cond2_MM_norm,
+             "condinf_MM_normalized": condinf_MM_norm,
+@@ -1332,7 +1489,7 @@
+ 
+ 
+ def run_p08_negative_controls(
+-    base_p02_to_p06_passed: bool,
++    prereq_map: Dict[str, bool],
+     canonical_knot_t: List[float],
+     pt_set: Dict[str, Any],
+     sys_d: Dict[str, Any],
+@@ -1341,12 +1498,16 @@
+     """
+     Section 3.5 P08 targeted negative controls.
+     Evaluated as discrimination evidence ONLY if base run passed P02-P06;
+-    otherwise marked 'not evaluable'.
++    otherwise marked 'not evaluable'. Being evaluable is NOT a PASS.
+     An arbitrary Exception or ValueError is NOT a control success.
+     """
+-    if not base_p02_to_p06_passed:
++    failed_prereqs = [k for k in ("P02", "P03", "P04", "P05", "P06") if not prereq_map.get(k, False)]
++    if failed_prereqs:
+         return {
+             "evaluable": False,
++            "evaluable_is_not_pass": True,
++            "prerequisites": prereq_map,
++            "failed_prerequisites": failed_prereqs,
+             "status": "NOT_EVALUABLE_BASE_P02_P06_FAILED",
+             "pass": False,
+             "controls": [],
+@@ -1431,6 +1592,9 @@
+     all_ok = all(c["triggered_expected_guard"] for c in controls_out)
+     return {
+         "evaluable": True,
++        "evaluable_is_not_pass": True,
++        "prerequisites": prereq_map,
++        "failed_prerequisites": [],
+         "status": "EVALUATED_AFTER_POSITIVE_P02_P06",
+         "pass": bool(all_ok),
+         "controls": controls_out,
+@@ -1616,9 +1780,10 @@
+ 
+ 
+ def main() -> int:
+-    ap = argparse.ArgumentParser(description="TAL R02a G03-SC candidate computation runner (v1.0).")
++    ap = argparse.ArgumentParser(description="TAL R02a G03-SC candidate computation runner (v1.1).")
+     ap.add_argument("--mode", choices=["recompute", "verify-stored"], default="recompute")
+     ap.add_argument("--env-label", default="primary")
++    ap.add_argument("--bg-rtol", type=float, default=RUNNER_CONFIG["base_bg_rtol"], help="Piecewise background DOP853 rtol (default 3e-13 per spec v1.2).")
+     ap.add_argument("--output", default=None, help="Path to write results JSON (recompute mode).")
+     ap.add_argument("--stored-results", default=None, help="Path to stored results JSON (verify-stored mode).")
+     ap.add_argument("--reference-results", default=None, help="Optional primary results JSON for tolerance comparison.")
+@@ -1628,7 +1793,7 @@
+ 
+     try:
+         if args.mode == "verify-stored":
+-            sp = Path(args.stored_results) if args.stored_results else (ROOT / "results/g03_sc_results_primary.json")
++            sp = Path(args.stored_results) if args.stored_results else (ROOT / "results/g03_sc_v1_1_results_primary_py3135.json")
+             return run_verify_stored(sp, args.skip_manifest)
+ 
+         t_start_wall = time.perf_counter()
+@@ -1665,11 +1830,16 @@
+             "timestamp_local": now_local.isoformat(timespec="seconds"),
+             "timestamp_utc": now_utc.isoformat(timespec="seconds"),
+         }
+-        print(f"=== G03-SC Candidate Runner v1.0 [{args.env_label}] ===")
++        base_bg_rtol = float(args.bg_rtol)
++        base_bg_tol_info = bg_tol_mapping_info(base_bg_rtol)
++        run_config = dict(RUNNER_CONFIG)
++        run_config["base_bg_rtol"] = base_bg_rtol
++        run_config["base_bg_tol_info"] = base_bg_tol_info
++        print(f"=== G03-SC Candidate Runner v1.1 [{args.env_label}] (base_bg_rtol={base_bg_rtol:.3e}) ===")
+         print(f"Environment: Python {env_info['python']} / NumPy {env_info['numpy']} / SciPy {env_info['scipy']}")
+ 
+         # Stage 2: Base configuration (P01, P02, P03, P04)
+-        print("[Stage 2] Computing unsplit reference (P01) and piecewise background (rtol=3e-12)...")
++        print(f"[Stage 2] Computing unsplit reference (P01, rtol=3e-12) and piecewise background (rtol={base_bg_rtol:.3e})...")
+         unsplit_ref = compute_unsplit_reference(bvp_mod, eos, cp, hc)
+         recorded_orig = float(m5d["reference_calibrated"]["shooting_pointwise_ode_defect"])
+         p01_out = {
+@@ -1683,7 +1853,7 @@
+         }
+         print(f"  P01 original G03 recorded={recorded_orig:.16g} (FAIL), repro={unsplit_ref['original_g03_repro_defect']:.16g}")
+ 
+-        bg_pw = solve_piecewise_phiinf_zero(bvp_mod, eos, hc, cp, r0=1e-3, rtol=RUNNER_CONFIG["base_bg_rtol"])
++        bg_pw = solve_piecewise_phiinf_zero(bvp_mod, eos, hc, cp, r0=1e-3, rtol=base_bg_rtol)
+         canonical_knot_t = [math.log(r) for r in bg_pw.knot_radii]
+         validated_knots = validate_partition_guards(canonical_knot_t, canonical_knot_t)
+         sys_d = build_boost_data(bvp_mod, bg_pw, rmax_mult=RUNNER_CONFIG["rmax_mult"])
+@@ -1737,6 +1907,7 @@
+             tol=RUNNER_CONFIG["base_boost_tol"],
+             max_step=RUNNER_CONFIG["base_boost_max_step"],
+             bench_params=bm, bg_phic=bg_pw.phic,
++            bg_rtol=base_bg_rtol,
+             n_workers=min(args.workers, 5),
+         )
+         p03_pass = bool(
+@@ -1754,6 +1925,7 @@
+             bm, bg_pw.phic, validated_knots,
+             p02_full["all_R"], p02_full["D_overall"],
+             base_dense["tol_info"], p02_full, base_dense["b1"],
++            bg_rtol=base_bg_rtol,
+             n_workers=args.workers,
+         )
+         print(f"  P05 ({'PASS' if p05_out['pass'] else 'FAIL'}): mono={p05_out['tolerance_sweep']['monotonic_non_increasing']}, 100x={p05_out['tolerance_sweep']['reduction_100x_ok']}, D(1e-8)={p05_out['tolerance_sweep']['D_1e8']:.3e}, D(1e-11)={p05_out['tolerance_sweep']['D_1e11']:.3e}, step_max_diff={p05_out['step_sweep']['max_pointwise_diff_vs_ref']:.3e} ({p05_out['elapsed_sec']:.1f}s)")
+@@ -1763,13 +1935,24 @@
+         print(f"  P06 ({'PASS' if p06_out['pass'] else 'FAIL'}): dR/R={p06_out['dR_rel_vs_unsplit']:.3e}, dM/M={p06_out['dM_rel_vs_unsplit']:.3e}, db1/b1={p06_out['db1_rel_vs_unsplit']:.3e}")
+ 
+         print("[Stage 3] Running P07 global error estimate + linear BVP conditioning...")
+-        p07_out = run_p07_global_error_estimate(bm, base_dense, p02_full, p05_out, n_workers=min(args.workers, 4))
++        p07_out = run_p07_global_error_estimate(
++            bm, base_dense, p02_full, p05_out, unsplit_ref,
++            base_bg_rtol=base_bg_rtol, base_R_km=bg_pw.R,
++            n_workers=min(args.workers, 8),
++        )
+         print(f"  P07 ({'PASS' if p07_out['pass'] else 'FAIL'}): cond2(MM_norm)={p07_out['linear_bvp_conditioning']['cond2_MM_normalized']:.3e}, est_err={p07_out['linear_bvp_conditioning']['estimated_global_state_error_from_defect']:.3e} ({p07_out['elapsed_sec']:.1f}s)")
+ 
+         # Stage 4: P08 controls ONLY after positive P02-P06
+-        p02_to_p06_ok = bool(p02_pass and p03_pass and p04_pass and p05_out["pass"] and p06_out["pass"])
++        p08_prereqs = {
++            "P02": p02_pass,
++            "P03": p03_pass,
++            "P04": p04_pass,
++            "P05": p05_out["pass"],
++            "P06": p06_out["pass"],
++        }
++        p02_to_p06_ok = all(p08_prereqs.values())
+         print(f"[Stage 4] P02-P06 aggregate: {'PASS' if p02_to_p06_ok else 'FAIL'} -> running P08...")
+-        p08_out = run_p08_negative_controls(p02_to_p06_ok, canonical_knot_t, pt_set, sys_d, base_dense)
++        p08_out = run_p08_negative_controls(p08_prereqs, canonical_knot_t, pt_set, sys_d, base_dense)
+         print(f"  P08 ({'PASS' if p08_out['pass'] else 'FAIL'}): status={p08_out['status']}")
+ 
+         gate_summary = {
+@@ -1785,10 +1968,10 @@
+         overall_pass = all(gate_summary.values())
+ 
+         result = {
+-            "schema": "TAL_R02a_G03_SC_candidate_results_v1_0",
+-            "runner_version": RUNNER_CONFIG["runner_version"],
++            "schema": "TAL_R02a_G03_SC_candidate_results_v1_1",
++            "runner_version": run_config["runner_version"],
+             "runner_sha256": sha256_file(Path(__file__).resolve()),
+-            "spec_version": RUNNER_CONFIG["spec_version"],
++            "spec_version": run_config["spec_version"],
+             "operative_supplement_timestamp": RUNNER_CONFIG["operative_supplement_timestamp"],
+             "status_statement": {
+                 "original_g03": "FAIL",
+@@ -1799,7 +1982,7 @@
+             },
+             "environment": env_info,
+             "input_hashes": inp_check["actual"],
+-            "config": RUNNER_CONFIG,
++            "config": run_config,
+             "canonical_knots_t": canonical_knot_t,
+             "canonical_knots_r_km": [float(r) for r in bg_pw.knot_radii],
+             "P01": p01_out,
