@@ -1,0 +1,14 @@
+# Environment: py313_np254
+# Python: 3.13.5, SymPy: 1.14.0, NumPy: 2.5.4, SciPy: 1.18.1
+# Pre-log archive SHA-256: 88cb79579be1ad545af5411cab970dcfc39e483aa9d1a678a1804e2bc0e1a773
+# Exit code: 2
+--- STDOUT ---
+[verify] manifest OK (22/22 files)
+[verify] criteria hash OK (b1416eae3fa327f5...)
+[verify] tolerance-aware JSON comparison OK (139/139 checks)
+[verify] negative control neg_09_missing_manifest_exits_1: DETECTED
+[verify] negative control neg_10_corrupted_manifest_exits_1: DETECTED
+[verify] negative control neg_11_build_skip_manifest_enforced_when_manifest_exists: DETECTED
+[verify] negative control neg_12_corrupted_criteria_hash_hits_prefix_branch_exits_1: DETECTED
+[verify] negative control neg_13_comparison_mismatch_exits_3_not_masked_by_g03: DETECTED
+[verify] inherited G03 status: FAIL (defect=0.0006336400706937403 > 1e-08)

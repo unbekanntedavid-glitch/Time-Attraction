@@ -1,0 +1,120 @@
+{
+  "schema": "TAL_R02a_G03_SC_runner_freeze_record_v1_0",
+  "runner_version": "1.0",
+  "status": "FROZEN_BEFORE_FIRST_BASE_RUN",
+  "freeze_timestamp": {
+    "local_cet_utc_plus_1": "2027-01-01T19:49:31+01:00",
+    "timezone": "CET, UTC+1",
+    "utc": "2027-01-01T18:49:31+00:00",
+    "label": "2027-01-01 19:49:31 CET (UTC+1) = 18:49:31 UTC"
+  },
+  "author_approval_timestamp": "2027-01-01 19:40 CET (UTC+1) = 18:40 UTC",
+  "operative_supplement_timestamp": "18:58 CET = 17:58 UTC",
+  "runner_source": {
+    "path": "scripts/run_g03_sc_candidate.py",
+    "sha256": "2e8f7e9e789dbb39f4ee6acfa66e72dc6a348a63d3dadc1b2ab44c8ea2f32674",
+    "bytes": 82528
+  },
+  "runner_config": {
+    "runner_version": "1.0",
+    "spec_version": "1.1",
+    "operative_supplement_timestamp": "18:58 CET = 17:58 UTC",
+    "benchmark": "M5-d (SLy4, 1.4 Msun, G0_calibrated)",
+    "r0_km": 0.001,
+    "rmax_mult": 2400.0,
+    "n_quad_ext": 1000,
+    "n_seg_interior_pts_each": 999,
+    "base_bg_rtol": 3e-12,
+    "base_boost_tol": 1e-12,
+    "base_boost_max_step": 0.005,
+    "fd4_ht": 1e-05,
+    "p05_tol_sweep": [
+      1e-08,
+      1e-09,
+      1e-10,
+      1e-11,
+      1e-12
+    ],
+    "p05_tol_sweep_fixed_max_step": 0.005,
+    "p05_step_sweep": [
+      0.08,
+      0.04,
+      0.02,
+      0.01,
+      0.005
+    ],
+    "p05_step_sweep_fixed_tol": 1e-12,
+    "p05_step_sweep_ref": 0.005,
+    "p06_knot_perturb_dt": 1e-12,
+    "p07_bg_rtols": [
+      3e-10,
+      3e-11,
+      3e-12,
+      3e-13
+    ],
+    "p07_boost_tols": [
+      1e-10,
+      1e-11,
+      1e-12
+    ],
+    "thresholds": {
+      "p02_defect": 1e-08,
+      "p03_fd4_defect": 1e-08,
+      "p03_pointwise_agreement": 5e-10,
+      "p04_knot_continuity": 1e-14,
+      "p04_surface_matching": 1e-11,
+      "p05_tol_reduction_factor": 100.0,
+      "p05_step_stability": 1e-09,
+      "p06_dR_rel": 1e-09,
+      "p06_dM_rel": 1e-10,
+      "p06_db1_rel": 1e-08,
+      "p06_knot_perturb_defect": 1e-08,
+      "p06_knot_perturb_shift": 1e-09
+    },
+    "comparison_tolerances": {
+      "defect_abs": 1e-10,
+      "defect_rel": 0.25,
+      "observable_rel": 1e-09,
+      "observable_abs": 1e-12
+    }
+  },
+  "frozen_input_hashes": {
+    "inputs/tal_sgr_bvp_core.py": "e05e8cf7e71900b84fbdc98594c93e12e8fccf45ab1665e5cc92da555289c207",
+    "inputs/m5d_reference_star_v1_1.json": "25cfb5c25ebe4cfe190ae0d5ac984d7aa5501bf70dc40e30f175ca22fa170240",
+    "inputs/g03_diagnozis_results.json": "bc092e8d575f9a3cea3e5f0bf4efce9e70656c289c218343c025bc7d2f882630",
+    "inputs/acceptance_criteria_g03_diagnozis_v1_0.json": "c713bc9655399c7c291c3296b85fd1e02a0b31d80bd4515e4ef5a392e7de0f86",
+    "spec/g03_sc_spec_and_criteria_v1_0.json": "7cdc45484005342b1d46de84850d80fed174a8abaed5f433aaa143b7d8d6e488",
+    "spec/g03_sc_spec_and_criteria_v1_1.json": "2031fbf52f866273619e5ec418eed7bbd4acaf8e4cd09c0fb93d43458f2b77e9"
+  },
+  "known_results_at_freeze_time": {
+    "statement": "This freeze record fixes the runner source, config, and input hashes before the first base run. It does NOT make the criteria or runner independent of the previously known results listed below.",
+    "g03_diagnosis_v1_0_1": {
+      "source_file": "inputs/g03_diagnozis_results.json",
+      "source_sha256": "bc092e8d575f9a3cea3e5f0bf4efce9e70656c289c218343c025bc7d2f882630",
+      "original_g03_fd4_fail": 0.0006336400706937403,
+      "smooth_region_fd4_ht1e3_truncation": 1.6776598152357103e-08,
+      "knot_split_exact_dense_defect": 3.105776746892275e-11,
+      "knot_split_onesided_fd4_ht1e5_int": 2.7695179483089305e-11,
+      "dR_km_vs_unsplit": 1.226183599101205e-10,
+      "dM_km_vs_unsplit": 4.720668300706166e-13,
+      "three_env_result": "0 / 3 / 3 (primary 3.13.5/2.5.4/1.18.1 exit 0; two secondary 1.26.4/1.17.1 exit 3 on recompute with 5.54e-11 repro diff and 2.57e-3 straddling diff, exit 0 on stored-data verify)"
+    },
+    "crust_width_finding": {
+      "outermost_crust_segment_width_t": 0.0013969106504787554,
+      "fd4_ht1e3_required_4ht": 0.004,
+      "fits_ht1e3": false,
+      "fits_ht1e5": true
+    },
+    "pre_scope_change_aborted_trial": {
+      "window": "2027-01-01 18:00-18:06 CET (UTC+1)",
+      "summary": "6 invocations of an unapproved draft script before the 18:05 CET scope change; 4 immediate syntax/API errors, 1 ValueError on crust width, 1 aborted; zero candidate results JSON written."
+    },
+    "unapproved_scratch_archive": {
+      "preserved_unchanged_outside_package": true,
+      "archive_label": "unapproved_scratch/TAL_R02a_G03_szegmens_jelolt_v1_0_2027-01-01",
+      "inventory_sha256": "fe5da8051ddd623c427464b62f7b1bf5a750ec260d66c637f7364efdbd3e812a",
+      "draft_script_sha256": "f086e12a4c170223f23f079c3248d60c7fd80b5d8960ad2b4e108a8cc22d7c0d",
+      "superseded_criteria_sha256": "3692c1e2df3a5c15f3f6d3d66fdb5061d3c6f3d63da9e453995addc71fb7cc6e"
+    }
+  }
+}

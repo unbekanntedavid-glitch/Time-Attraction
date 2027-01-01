@@ -1,0 +1,161 @@
+=== G03-SC Candidate Computation v1.0 — Clean-Extraction Raw Logs ===
+Delivered ZIP: TAL_R02a_G03_SC_jeloltszamitas_v1_0_2027-01-01.zip
+Delivered ZIP SHA-256: 3c0a1b8db19316da941acef3c002df10293ebdc4529ffd9405aa0e48b9e92672
+Timestamp local (CET, UTC+1): 2027-01-01T20:16:24+01:00
+Timestamp UTC: 2027-01-01T19:16:24+00:00
+
+--- [1/4] Primary (Python 3.13.5 / NumPy 2.5.4 / SciPy 1.18.1) verify-stored + manifest ---
+[PASS] manifest: 18/18 files verified
+[PASS] stored:P01_original_g03_fail
+[PASS] stored:P02_thresholds
+[PASS] stored:P03_thresholds
+[PASS] stored:P04_thresholds
+[PASS] stored:P05_verdict_consistent
+[PASS] stored:P06_verdict_consistent
+[PASS] stored:P07_label
+[PASS] stored:P08_evaluable_rule
+Stored-data verification in Python 3.13.5 / NumPy 2.5.4 / SciPy 1.18.1: 8/8 structural checks passed.
+Stored candidate gate outcome: FAIL (original G03 remains FAIL).
+EXIT_CODE: 3
+
+--- [2/4] Secondary 1 (s2e22_np126: Python 3.12.16 / NumPy 1.26.4 / SciPy 1.17.1) verify-stored + manifest ---
+[PASS] manifest: 18/18 files verified
+[PASS] stored:P01_original_g03_fail
+[PASS] stored:P02_thresholds
+[PASS] stored:P03_thresholds
+[PASS] stored:P04_thresholds
+[PASS] stored:P05_verdict_consistent
+[PASS] stored:P06_verdict_consistent
+[PASS] stored:P07_label
+[PASS] stored:P08_evaluable_rule
+Stored-data verification in Python 3.12.16 / NumPy 1.26.4 / SciPy 1.17.1: 8/8 structural checks passed.
+Stored candidate gate outcome: FAIL (original G03 remains FAIL).
+EXIT_CODE: 3
+
+--- [3/4] Secondary 2 (s2e22_py3123: Python 3.12.3 / NumPy 1.26.4 / SciPy 1.17.1) verify-stored + manifest ---
+[PASS] manifest: 18/18 files verified
+[PASS] stored:P01_original_g03_fail
+[PASS] stored:P02_thresholds
+[PASS] stored:P03_thresholds
+[PASS] stored:P04_thresholds
+[PASS] stored:P05_verdict_consistent
+[PASS] stored:P06_verdict_consistent
+[PASS] stored:P07_label
+[PASS] stored:P08_evaluable_rule
+Stored-data verification in Python 3.12.3 / NumPy 1.26.4 / SciPy 1.17.1: 8/8 structural checks passed.
+Stored candidate gate outcome: FAIL (original G03 remains FAIL).
+EXIT_CODE: 3
+
+--- [4/4] Primary (Python 3.13.5 / NumPy 2.5.4 / SciPy 1.18.1) full recompute + manifest + reference comparison ---
+[PASS] manifest: 18/18 files verified
+=== G03-SC Candidate Runner v1.0 [clean_extract_primary_py3135] ===
+Environment: Python 3.13.5 / NumPy 2.5.4 / SciPy 1.18.1
+[Stage 2] Computing unsplit reference (P01) and piecewise background (rtol=3e-12)...
+  P01 original G03 recorded=0.0006336400706937403 (FAIL), repro=0.0006336400706937403
+[Stage 2] Solving base piecewise dense boost (tol=1e-12, max_step=0.005) and evaluating P02 & P04...
+  P02 (PASS): int=9.698e-11, knots=1.443e-15, ext=7.772e-14
+  P04 (PASS): knot_cont=0.000e+00, surf_match=5.551e-17, orig_bc=6.159e-19, asym_bc=4.170e-17
+[Stage 2] Running P03 separate DOP853 endpoint-integration FD4 cross-check (h_t=1e-5)...
+  P03 (PASS): fd4=1.036e-10, agree=1.036e-10, dropped=0 (105.5s)
+[Stage 3] Running P05 tolerance and max_step sweeps...
+  P05 (PASS): mono=True, 100x=True, D(1e-8)=1.040e-07, D(1e-11)=1.889e-10, step_max_diff=1.282e-10 (27.1s)
+[Stage 3] Running P06 observable & +/-1e-12 knot stability checks...
+  P06 (FAIL): dR/R=3.190e-11, dM/M=5.731e-10, db1/b1=2.759e-10
+[Stage 3] Running P07 global error estimate + linear BVP conditioning...
+  P07 (PASS): cond2(MM_norm)=5.663e+00, est_err=2.988e-05 (25.9s)
+[Stage 4] P02-P06 aggregate: FAIL -> running P08...
+  P08 (FAIL): status=NOT_EVALUABLE_BASE_P02_P06_FAILED
+  Comparison vs reference: PASS
+=== Outcome [clean_extract_primary_py3135]: FAIL | total 240.6s ===
+EXIT_CODE: 3
+
+=== Appendix: Other pre-packaging raw logs ===
+--- run_primary_prepkg.log ---
+=== G03-SC Candidate Runner v1.0 [primary_py3135_np254_sp1181] ===
+Environment: Python 3.13.5 / NumPy 2.5.4 / SciPy 1.18.1
+[Stage 2] Computing unsplit reference (P01) and piecewise background (rtol=3e-12)...
+  P01 original G03 recorded=0.0006336400706937403 (FAIL), repro=0.0006336400706937403
+[Stage 2] Solving base piecewise dense boost (tol=1e-12, max_step=0.005) and evaluating P02 & P04...
+  P02 (PASS): int=9.698e-11, knots=1.443e-15, ext=7.772e-14
+  P04 (PASS): knot_cont=0.000e+00, surf_match=5.551e-17, orig_bc=6.159e-19, asym_bc=4.170e-17
+[Stage 2] Running P03 separate DOP853 endpoint-integration FD4 cross-check (h_t=1e-5)...
+  P03 (PASS): fd4=1.036e-10, agree=1.036e-10, dropped=0 (104.4s)
+[Stage 3] Running P05 tolerance and max_step sweeps...
+  P05 (PASS): mono=True, 100x=True, D(1e-8)=1.040e-07, D(1e-11)=1.889e-10, step_max_diff=1.282e-10 (26.1s)
+[Stage 3] Running P06 observable & +/-1e-12 knot stability checks...
+  P06 (FAIL): dR/R=3.190e-11, dM/M=5.731e-10, db1/b1=2.759e-10
+[Stage 3] Running P07 global error estimate + linear BVP conditioning...
+  P07 (PASS): cond2(MM_norm)=5.663e+00, est_err=2.988e-05 (26.1s)
+[Stage 4] P02-P06 aggregate: FAIL -> running P08...
+  P08 (FAIL): status=NOT_EVALUABLE_BASE_P02_P06_FAILED
+Wrote results JSON: results/g03_sc_results_primary_py3135.json (SHA-256 4838604e088703d0169f2aaff45e9b11209460737f7a9f442ddad2ef7c8be9d6)
+=== Outcome [primary_py3135_np254_sp1181]: FAIL | total 238.8s ===
+
+--- verify_sec1_np126_prepkg.log ---
+[PASS] stored:P01_original_g03_fail
+[PASS] stored:P02_thresholds
+[PASS] stored:P03_thresholds
+[PASS] stored:P04_thresholds
+[PASS] stored:P05_verdict_consistent
+[PASS] stored:P06_verdict_consistent
+[PASS] stored:P07_label
+[PASS] stored:P08_evaluable_rule
+Stored-data verification in Python 3.12.16 / NumPy 1.26.4 / SciPy 1.17.1: 8/8 structural checks passed.
+Stored candidate gate outcome: FAIL (original G03 remains FAIL).
+
+--- verify_sec2_py3123_prepkg.log ---
+[PASS] stored:P01_original_g03_fail
+[PASS] stored:P02_thresholds
+[PASS] stored:P03_thresholds
+[PASS] stored:P04_thresholds
+[PASS] stored:P05_verdict_consistent
+[PASS] stored:P06_verdict_consistent
+[PASS] stored:P07_label
+[PASS] stored:P08_evaluable_rule
+Stored-data verification in Python 3.12.3 / NumPy 1.26.4 / SciPy 1.17.1: 8/8 structural checks passed.
+Stored candidate gate outcome: FAIL (original G03 remains FAIL).
+
+=== Appendix: Pre-packaging secondary recomputation raw logs ===
+--- Secondary 1 recompute (Python 3.12.16 / NumPy 1.26.4 / SciPy 1.17.1) ---
+=== G03-SC Candidate Runner v1.0 [secondary_py31216_np1264_sp1171] ===
+Environment: Python 3.12.16 / NumPy 1.26.4 / SciPy 1.17.1
+[Stage 2] Computing unsplit reference (P01) and piecewise background (rtol=3e-12)...
+  P01 original G03 recorded=0.0006336400706937403 (FAIL), repro=0.000633639993895093
+[Stage 2] Solving base piecewise dense boost (tol=1e-12, max_step=0.005) and evaluating P02 & P04...
+  P02 (PASS): int=9.693e-11, knots=1.416e-15, ext=7.377e-14
+  P04 (PASS): knot_cont=0.000e+00, surf_match=1.388e-17, orig_bc=4.512e-17, asym_bc=6.512e-17
+[Stage 2] Running P03 separate DOP853 endpoint-integration FD4 cross-check (h_t=1e-5)...
+  P03 (PASS): fd4=1.126e-10, agree=1.126e-10, dropped=0 (112.1s)
+[Stage 3] Running P05 tolerance and max_step sweeps...
+  P05 (PASS): mono=True, 100x=True, D(1e-8)=1.040e-07, D(1e-11)=1.889e-10, step_max_diff=1.280e-10 (29.3s)
+[Stage 3] Running P06 observable & +/-1e-12 knot stability checks...
+  P06 (FAIL): dR/R=4.355e-11, dM/M=5.746e-10, db1/b1=2.951e-10
+[Stage 3] Running P07 global error estimate + linear BVP conditioning...
+  P07 (PASS): cond2(MM_norm)=5.663e+00, est_err=2.986e-05 (28.5s)
+[Stage 4] P02-P06 aggregate: FAIL -> running P08...
+  P08 (FAIL): status=NOT_EVALUABLE_BASE_P02_P06_FAILED
+  Comparison vs reference: PASS
+Wrote results JSON: results/g03_sc_results_sec1_py31216_np1264.json (SHA-256 e3418f1d4d09449b22f9f9ef88d945412cf94fba5fcd62ee35834de60df3b7b6)
+=== Outcome [secondary_py31216_np1264_sp1171]: FAIL | total 259.1s ===
+
+--- Secondary 2 recompute (Python 3.12.3 / NumPy 1.26.4 / SciPy 1.17.1) ---
+=== G03-SC Candidate Runner v1.0 [secondary_py3123_np1264_sp1171] ===
+Environment: Python 3.12.3 / NumPy 1.26.4 / SciPy 1.17.1
+[Stage 2] Computing unsplit reference (P01) and piecewise background (rtol=3e-12)...
+  P01 original G03 recorded=0.0006336400706937403 (FAIL), repro=0.000633639993895093
+[Stage 2] Solving base piecewise dense boost (tol=1e-12, max_step=0.005) and evaluating P02 & P04...
+  P02 (PASS): int=9.693e-11, knots=1.416e-15, ext=7.377e-14
+  P04 (PASS): knot_cont=0.000e+00, surf_match=1.388e-17, orig_bc=4.512e-17, asym_bc=6.512e-17
+[Stage 2] Running P03 separate DOP853 endpoint-integration FD4 cross-check (h_t=1e-5)...
+  P03 (PASS): fd4=1.126e-10, agree=1.126e-10, dropped=0 (108.5s)
+[Stage 3] Running P05 tolerance and max_step sweeps...
+  P05 (PASS): mono=True, 100x=True, D(1e-8)=1.040e-07, D(1e-11)=1.889e-10, step_max_diff=1.280e-10 (34.7s)
+[Stage 3] Running P06 observable & +/-1e-12 knot stability checks...
+  P06 (FAIL): dR/R=4.355e-11, dM/M=5.746e-10, db1/b1=2.951e-10
+[Stage 3] Running P07 global error estimate + linear BVP conditioning...
+  P07 (PASS): cond2(MM_norm)=5.663e+00, est_err=2.986e-05 (27.2s)
+[Stage 4] P02-P06 aggregate: FAIL -> running P08...
+  P08 (FAIL): status=NOT_EVALUABLE_BASE_P02_P06_FAILED
+  Comparison vs reference: PASS
+Wrote results JSON: results/g03_sc_results_sec2_py3123_np1264.json (SHA-256 86733e3a5296729b22848fc8c9ffc694e9e9d34e5c44bcea5a22d784f0694afc)
+=== Outcome [secondary_py3123_np1264_sp1171]: FAIL | total 258.1s ===

@@ -1,0 +1,2035 @@
+{
+  "author": "Szabolcsi D\u00e1vid (ORCID: 0009-0005-6300-074X)",
+  "checks": {
+    "neg_math__neg_01_gauss_codazzi_sign_flip_detected": true,
+    "neg_math__neg_02_ghy_half_prefactor_non_cancellation_detected": true,
+    "neg_math__neg_03_aether_c4_sign_flip_detected": true,
+    "neg_math__neg_04_omit_unit_norm_projection_spurious_c3_detected": true,
+    "neg_math__neg_05_scalar_flux_sign_flip_detected": true,
+    "neg_math__neg_06_invented_D9_rejected": true,
+    "neg_math__neg_07_invalid_three_way_tag_rejected": true,
+    "neg_math__neg_08_unc_ae_gna_sign_flip_detected": true,
+    "step1__inv_D1_to_D8_present": true,
+    "step1__inv_K1_to_K12_present": true,
+    "step1__inv_KA1_KA2_P15_SI_G03_present": true,
+    "step1__inv_all_have_valid_three_way_tag": true,
+    "step1__inv_no_D9_or_invented_D": true,
+    "step1__inv_no_branch_selected": true,
+    "step1__inv_unique_ids": true,
+    "step1__inv_v11_new_items_present": true,
+    "step2a__aether_Pi_g_exact_40_comps_fixed_sample": true,
+    "step2a__aether_Pi_u_exact_16_comps_fixed_sample": true,
+    "step2a__brown_disformal_impermeable_eq_minus_exp_maphi_Ptilde": true,
+    "step2a__brown_gr_impermeable_reduces_to_minus_jump_P": true,
+    "step2a__brown_gr_moving_boundary_eq_minus_jump_Tnn": true,
+    "step2a__brown_onshell_lagrangian_eq_sqgt_P": true,
+    "step2a__brown_potential_ibp_divergence_exact": true,
+    "step2a__disformal_brown_zero_ibp_for_g_u_phi": true,
+    "step2a__disformal_det_ratio_exp_minus_2a_phi": true,
+    "step2a__eh_ghy_brown_york_00_exact": true,
+    "step2a__eh_ghy_brown_york_01_exact": true,
+    "step2a__eh_ghy_brown_york_11_exact": true,
+    "step2a__eh_ghy_brown_york_22_exact": true,
+    "step2a__gc_4d_to_3d_defect_zero": true,
+    "step2a__gc_an_dot_n_zero": true,
+    "step2a__gc_an_r_zero": true,
+    "step2a__gc_inverse_ok": true,
+    "step2a__ghy_no_d_r_delta_Nr": true,
+    "step2a__ghy_no_d_r_delta_beta_t": true,
+    "step2a__ghy_no_d_r_delta_beta_th": true,
+    "step2a__gr_continuous_K_implies_jump_Lgrav_zero": true,
+    "step2a__gr_hamiltonian_constraint_links_jump_Lgrav_to_jump_Tnn": true,
+    "step2a__gr_israel_algebraic_identity_jump_Lgrav_eq_Kbar_dot_S": true,
+    "step2a__jc_all_ingredients_three_way_tagged": true,
+    "step2a__radial_aether_B_eff_rr_leading_order_v2": true,
+    "step2a__radial_aether_B_eff_rr_nonzero": true,
+    "step2a__radial_aether_B_eff_rt_leading_order_v3": true,
+    "step2a__radial_aether_B_eff_rt_nonzero": true,
+    "step2a__scalar_Pi_phi_exact_4_comps_fixed_sample": true,
+    "step2a__static_sph_B_eff_phph_zero": true,
+    "step2a__static_sph_B_eff_rr_zero": true,
+    "step2a__static_sph_B_eff_rt_zero": true,
+    "step2a__static_sph_B_eff_thth_zero": true,
+    "step2a__static_sph_B_eff_tt_c14_coeff_consistency": true,
+    "step2a__unc_ae_gna_exact_4d_identity_all_4_comps": true,
+    "step2b__de7_ansatz_unc_ae_gna_exact_orders_v2_v3_and_zero_at_v1": true,
+    "step2b__israel_v1_2_crosscheck_l1_mm_Jn": true,
+    "step2b__israel_v1_2_crosscheck_l1_mm_K": true,
+    "step2b__israel_v1_2_crosscheck_l1_mm_Ktr": true,
+    "step2b__israel_v1_2_crosscheck_l1_mm_gamma": true,
+    "step2b__israel_v1_2_crosscheck_l1_sph_Jn": true,
+    "step2b__israel_v1_2_crosscheck_l1_sph_K": true,
+    "step2b__israel_v1_2_crosscheck_l1_sph_Ktr": true,
+    "step2b__israel_v1_2_crosscheck_l1_sph_gamma": true,
+    "step2b__israel_v1_2_crosscheck_l2_eps_r_e1_subset_Jn": true,
+    "step2b__israel_v1_2_crosscheck_l2_eps_r_e1_subset_K": true,
+    "step2b__israel_v1_2_crosscheck_l2_eps_r_e1_subset_Ktr": true,
+    "step2b__israel_v1_2_crosscheck_l2_eps_r_e1_subset_gamma": true,
+    "step2b__l1_mm_xi0_orig_minus_gauss_codazzi_zero": true,
+    "step2b__l1_mm_xi0_orig_minus_geometry_ok": true,
+    "step2b__l1_mm_xi0_orig_minus_two_way_B_christoffel_exact": true,
+    "step2b__l1_mm_xi0_orig_minus_two_way_J_component_EL_exact": true,
+    "step2b__l1_mm_xi0_orig_minus_unc_ae_gna_identity_exact": true,
+    "step2b__l1_mm_xi0_orig_plus_gauss_codazzi_zero": true,
+    "step2b__l1_mm_xi0_orig_plus_geometry_ok": true,
+    "step2b__l1_mm_xi0_orig_plus_two_way_B_christoffel_exact": true,
+    "step2b__l1_mm_xi0_orig_plus_two_way_J_component_EL_exact": true,
+    "step2b__l1_mm_xi0_orig_plus_unc_ae_gna_identity_exact": true,
+    "step2b__l1_mm_xi14_orig_minus_gauss_codazzi_zero": true,
+    "step2b__l1_mm_xi14_orig_minus_geometry_ok": true,
+    "step2b__l1_mm_xi14_orig_minus_two_way_B_christoffel_exact": true,
+    "step2b__l1_mm_xi14_orig_minus_two_way_J_component_EL_exact": true,
+    "step2b__l1_mm_xi14_orig_minus_unc_ae_gna_identity_exact": true,
+    "step2b__l1_mm_xi14_orig_plus_gauss_codazzi_zero": true,
+    "step2b__l1_mm_xi14_orig_plus_geometry_ok": true,
+    "step2b__l1_mm_xi14_orig_plus_two_way_B_christoffel_exact": true,
+    "step2b__l1_mm_xi14_orig_plus_two_way_J_component_EL_exact": true,
+    "step2b__l1_mm_xi14_orig_plus_unc_ae_gna_identity_exact": true,
+    "step2b__l1_mm_xi14_tilde_plus_gauss_codazzi_zero": true,
+    "step2b__l1_mm_xi14_tilde_plus_geometry_ok": true,
+    "step2b__l1_mm_xi14_tilde_plus_two_way_B_christoffel_exact": true,
+    "step2b__l1_mm_xi14_tilde_plus_two_way_J_component_EL_exact": true,
+    "step2b__l1_mm_xi14_tilde_plus_unc_ae_gna_identity_exact": true,
+    "step2b__l1_sph_minus_gauss_codazzi_zero": true,
+    "step2b__l1_sph_minus_geometry_ok": true,
+    "step2b__l1_sph_minus_two_way_B_christoffel_exact": true,
+    "step2b__l1_sph_minus_two_way_J_component_EL_exact": true,
+    "step2b__l1_sph_minus_unc_ae_gna_identity_exact": true,
+    "step2b__l1_sph_plus_gauss_codazzi_zero": true,
+    "step2b__l1_sph_plus_geometry_ok": true,
+    "step2b__l1_sph_plus_two_way_B_christoffel_exact": true,
+    "step2b__l1_sph_plus_two_way_J_component_EL_exact": true,
+    "step2b__l1_sph_plus_unc_ae_gna_identity_exact": true,
+    "step2b__l2_Delta_tt_xi14_plus_gauss_codazzi_zero": true,
+    "step2b__l2_Delta_tt_xi14_plus_geometry_ok": true,
+    "step2b__l2_Delta_tt_xi14_plus_two_way_B_christoffel_exact": true,
+    "step2b__l2_Delta_tt_xi14_plus_two_way_J_component_EL_exact": true,
+    "step2b__l2_Delta_tt_xi14_plus_unc_ae_gna_identity_exact": true,
+    "step2b__l2_all_xi14_plus_gauss_codazzi_zero": true,
+    "step2b__l2_all_xi14_plus_geometry_ok": true,
+    "step2b__l2_all_xi14_plus_two_way_B_christoffel_exact": true,
+    "step2b__l2_all_xi14_plus_two_way_J_component_EL_exact": true,
+    "step2b__l2_all_xi14_plus_unc_ae_gna_identity_exact": true,
+    "step2b__l2_eps_r_xi0_minus_gauss_codazzi_zero": true,
+    "step2b__l2_eps_r_xi0_minus_geometry_ok": true,
+    "step2b__l2_eps_r_xi0_minus_two_way_B_christoffel_exact": true,
+    "step2b__l2_eps_r_xi0_minus_two_way_J_component_EL_exact": true,
+    "step2b__l2_eps_r_xi0_minus_unc_ae_gna_identity_exact": true,
+    "step2b__l2_eps_r_xi0_plus_gauss_codazzi_zero": true,
+    "step2b__l2_eps_r_xi0_plus_geometry_ok": true,
+    "step2b__l2_eps_r_xi0_plus_two_way_B_christoffel_exact": true,
+    "step2b__l2_eps_r_xi0_plus_two_way_J_component_EL_exact": true,
+    "step2b__l2_eps_r_xi0_plus_unc_ae_gna_identity_exact": true,
+    "step2b__l2_eps_r_xi14_minus_gauss_codazzi_zero": true,
+    "step2b__l2_eps_r_xi14_minus_geometry_ok": true,
+    "step2b__l2_eps_r_xi14_minus_two_way_B_christoffel_exact": true,
+    "step2b__l2_eps_r_xi14_minus_two_way_J_component_EL_exact": true,
+    "step2b__l2_eps_r_xi14_minus_unc_ae_gna_identity_exact": true,
+    "step2b__l2_eps_r_xi14_plus_gauss_codazzi_zero": true,
+    "step2b__l2_eps_r_xi14_plus_geometry_ok": true,
+    "step2b__l2_eps_r_xi14_plus_two_way_B_christoffel_exact": true,
+    "step2b__l2_eps_r_xi14_plus_two_way_J_component_EL_exact": true,
+    "step2b__l2_eps_r_xi14_plus_unc_ae_gna_identity_exact": true,
+    "step2b__l2_eps_rt_xi14_plus_gauss_codazzi_zero": true,
+    "step2b__l2_eps_rt_xi14_plus_geometry_ok": true,
+    "step2b__l2_eps_rt_xi14_plus_two_way_B_christoffel_exact": true,
+    "step2b__l2_eps_rt_xi14_plus_two_way_J_component_EL_exact": true,
+    "step2b__l2_eps_rt_xi14_plus_unc_ae_gna_identity_exact": true,
+    "step3__closure_all_five_orders_covered": true,
+    "step3__closure_all_missing_items_tagged": true,
+    "step3__closure_all_orders_have_ode_accounting": true,
+    "step3__closure_bvp_honestly_marked_open": true,
+    "step3__closure_jacobian_rank_honestly_unproved": true,
+    "step3__closure_l2_six_listed_relations_balance_not_established": true,
+    "step3__l2_conditional_gr_sublimit_rank_5_with_xi2_retained": true,
+    "step3__l2_neg_drop_xi2_eq_drops_rank_to_4": true,
+    "step3__r1_branch_S1_rank_5_on_constraint": true,
+    "step3__r1_branch_S2a_prescribed_shell_rank_5_on_constraint": true,
+    "step3__r1_branch_S2c_indep_P0_inconsistent_rank_6_aug": true,
+    "step3__r1_exact_radial_hamiltonian_syzygy_all_S_and_c14": true,
+    "step3__r1_gauge_quotient_rank_4_preserves_balance_1": true,
+    "step3__r1_metric_jump_det_nonzero_for_c14_neq_2": true,
+    "step3__r1_neg_drop_R4_or_R3_and_R6_rank_drops_to_4": true,
+    "step3__r1_neg_off_constraint_rank_jumps_to_6": true,
+    "step3__r1_neg_singular_c14_eq_2_rank_drops_to_4": true,
+    "step3__r1_route1_canonical_matches_route2_covariant": true,
+    "step3__r2_A3p_is_redundant_rank_stays_6": true,
+    "step3__r2_global_n1_branch_G1_5_unknowns_rank_5_zero_row_E4": true,
+    "step3__r2_global_n1_branch_G2_unfixed_chi_rank_5_nullspace_1": true,
+    "step3__r2_global_n1_branch_G3_free_C1_rank_6": true,
+    "step3__r2_local_6x6_rank_6_and_exact_det": true,
+    "step3__r2_neg_c1_or_c2_zero_rank_drops_to_5": true,
+    "step3__r2_neg_drop_any_one_local_eq_rank_drops_to_5": true,
+    "step3__r2_route2_inverted_jumps_and_d_cancellation_in_A3p": true
+  },
+  "date": "2027-01-01",
+  "inherited_g03_gate": {
+    "overall_g03_pass": false,
+    "shooting_pointwise_ode_defect": 0.0006336400706937403,
+    "source": "inputs/m5d_reference_star_v1_1.json",
+    "status": "FAIL",
+    "threshold": 1e-08
+  },
+  "input_hashes": {
+    "acceptance_criteria_v1_3.json": "93d4ed5b88f65fe1b21ef28cad269be1858906a9ba34a6d23e4bff3039df4f23",
+    "israel_v1_2_reference_summary.json": "61a69b596fdeb9e22c8a101b50e11a9b6c33cf61ecf35c2b6a01f5e47a44dd56",
+    "m5d_reference_star_v1_1.json": "25cfb5c25ebe4cfe190ae0d5ac984d7aa5501bf70dc40e30f175ca22fa170240"
+  },
+  "license": "CC BY-NC 4.0 International",
+  "mathematical_negative_controls": {
+    "neg_01_gauss_codazzi_sign_flip_detected": true,
+    "neg_02_ghy_half_prefactor_non_cancellation_detected": true,
+    "neg_03_aether_c4_sign_flip_detected": true,
+    "neg_04_omit_unit_norm_projection_spurious_c3_detected": true,
+    "neg_05_scalar_flux_sign_flip_detected": true,
+    "neg_06_invented_D9_rejected": true,
+    "neg_07_invalid_three_way_tag_rejected": true,
+    "neg_08_unc_ae_gna_sign_flip_detected": true
+  },
+  "package": "TAL_l2_R02a_DE7_felulet_variacio_v1_3_2027-01-01",
+  "scope_flags": {
+    "branch_selection": false,
+    "eos_grid_performed": false,
+    "g03_closed_by_this_work": false,
+    "gw_fit_performed": false,
+    "new_D_number_invented": false,
+    "ranking_or_recommendation": false,
+    "role": "same-author internal control (covariant + direct component-level EL derivation), NOT external independent validation",
+    "stellar_solution_performed": false
+  },
+  "step1_decision_inventory": {
+    "checks": {
+      "inv_D1_to_D8_present": true,
+      "inv_K1_to_K12_present": true,
+      "inv_KA1_KA2_P15_SI_G03_present": true,
+      "inv_all_have_valid_three_way_tag": true,
+      "inv_no_D9_or_invented_D": true,
+      "inv_no_branch_selected": true,
+      "inv_unique_ids": true,
+      "inv_v11_new_items_present": true
+    },
+    "counts_by_category": {
+      "a_follows_from_action": 8,
+      "b_requires_author_choice": 28,
+      "c_still_unclarified": 6
+    },
+    "items": [
+      {
+        "category": "a_follows_from_action",
+        "category_en": "follows from the action",
+        "category_hu": "a hat\u00e1sb\u00f3l k\u00f6vetkezik",
+        "derivation_need": "Cancels delta(partial_n gamma_ab) and yields Brown-York momentum (1/(16*pi*G_s)) sqrt(|gamma|) (K^{ab} - K gamma^{ab}).",
+        "id": "ACT-01",
+        "question": "Gauss-Codazzi 4D/3D decomposition and GHY normal-derivative cancellation on Sigma",
+        "quote_or_derivation_ref": "S_4D = (1/(16*pi*G_s)) int (R + K_ae + lambda_ae(u^2+1)) sqrt(-g) + B_GHY; R4 = R3 + K^2 - K_ab K^ab - 2 div(n K - a_n)",
+        "source_file": "LEVEZETES_R02a_M1_peremfunkcional_v2_HU.md",
+        "source_location": "\u00a73.1 (lines 83-90); covariant_variation.py",
+        "source_sha256": "798d9a8c42f0efd8c164af0431dda5b518f727e2a24763db57328bbc8d92e8e0",
+        "status": "FIXED (mathematical consequence of locked S_EH + B_GHY)"
+      },
+      {
+        "category": "a_follows_from_action",
+        "category_en": "follows from the action",
+        "category_hu": "a hat\u00e1sb\u00f3l k\u00f6vetkezik",
+        "derivation_need": "Determines aether jump flux -2 J^n_mu and aether metric boundary tensor B_ae^{n rho sigma} = -(J^{n(rho} u^{sigma)} + (n.u) J^{(rho sigma)} - J^{(rho|n|} u^{sigma)}).",
+        "id": "ACT-02",
+        "question": "Einstein-aether normal flux J^n_mu and Christoffel-variation metric boundary term B_ae^{n rho sigma}",
+        "quote_or_derivation_ref": "K_ae = -c1*I1 - c2*I2 - c3*I3 + c4*I4; J^alpha_mu = c1 nabla^alpha u_mu + c2 delta^alpha_mu (nabla.u) + c3 nabla_mu u^alpha - c4 u^alpha a_mu",
+        "source_file": "TAL_4D_Foundational_Gate_2026-12-27_javitott_v2_EN.md",
+        "source_location": "\u00a71.1 (lines 16-31); M1_v2 \u00a73.4; covariant_variation.py",
+        "source_sha256": "d4c1fad6c3f1726374f2d9df7feb98a43d9634223807ae66749254c23511d15d",
+        "status": "FIXED (mathematical consequence of locked S_ae)"
+      },
+      {
+        "category": "a_follows_from_action",
+        "category_en": "follows from the action",
+        "category_hu": "a hat\u00e1sb\u00f3l k\u00f6vetkezik",
+        "derivation_need": "Projects aether junction onto P_perp^nu_mu J^n_nu and shifts metric boundary tensor to B_ae_eff^{n rho sigma} = B_ae^{n rho sigma} - (J^n_mu u^mu) u^rho u^sigma.",
+        "id": "ACT-03",
+        "question": "Unit-norm constraint projection u_mu delta u^mu + (1/2) u^rho u^sigma delta g_{rho sigma} = 0",
+        "quote_or_derivation_ref": "delta u^mu = delta u_perp^mu + (1/2) u^mu u^rho u^sigma delta g_{rho sigma}, u_mu delta u_perp^mu = 0",
+        "source_file": "TAL_4D_Foundational_Gate_2026-12-27_javitott_v2_EN.md",
+        "source_location": "\u00a71.1 (lines 16-31); covariant_variation.py",
+        "source_sha256": "d4c1fad6c3f1726374f2d9df7feb98a43d9634223807ae66749254c23511d15d",
+        "status": "FIXED (mathematical consequence of lambda_ae(g_{mu nu} u^mu u^nu + 1))"
+      },
+      {
+        "category": "a_follows_from_action",
+        "category_en": "follows from the action",
+        "category_hu": "a hat\u00e1sb\u00f3l k\u00f6vetkezik",
+        "derivation_need": "Fixes scalar jump coefficient (1/(4*pi*G_s))[partial_n phi] and proves algebraic g_tilde(g,u,phi) adds no IBP term for delta g, delta u, delta phi.",
+        "id": "ACT-04",
+        "question": "Scalar boundary flux [partial_n phi]/(4*pi*G_s) and zero bulk-to-boundary IBP term from algebraic disformal map for (delta g, delta u, delta phi)",
+        "quote_or_derivation_ref": "S_phi = -(1/(8*pi*G_s)) int sqrt(-g) (nabla phi)^2; g_tilde_{ab} = g_{ab} + (1 - exp(-2 a phi)) u_a u_b",
+        "source_file": "TAL_4D_Foundational_Gate_2026-12-27_javitott_v2_EN.md",
+        "source_location": "\u00a71.1 (lines 16-20); M3_v2 \u00a73.2 (line 109)",
+        "source_sha256": "d4c1fad6c3f1726374f2d9df7feb98a43d9634223807ae66749254c23511d15d",
+        "status": "FIXED (narrow claim for delta g, delta u, delta phi; independent Brown potentials handled in ACT-07 & SURF-BROWN)"
+      },
+      {
+        "category": "a_follows_from_action",
+        "category_en": "follows from the action",
+        "category_hu": "a hat\u00e1sb\u00f3l k\u00f6vetkezik",
+        "derivation_need": "Consistency check for bare GHY density; does not replace Gauss-Codazzi accounting.",
+        "id": "ACT-05",
+        "question": "Bare GHY density identities K sqrt(|gamma|) = (1/L) d_r sqrt(|gamma|) (static/shift) and K sqrt(|gamma|) = ||nabla F|| d_mu(sqrt(-g) n^mu)",
+        "quote_or_derivation_ref": "K sqrt(|gamma|) = ||nabla F|| d_mu(sqrt(-g) n^mu) with sqrt(|gamma|) = ||nabla F|| sqrt(-g)",
+        "source_file": "ERRATUM_S22-01_EN_HU.md",
+        "source_location": "ERRATUM_S22-01; M3_v2 \u00a70 R02a-M3-01 & \u00a73.2",
+        "source_sha256": "edad09788cebf85f312374782decd8bcc9cdf82b6564287863067d2357d07cbb",
+        "status": "FIXED (verified identities)"
+      },
+      {
+        "category": "a_follows_from_action",
+        "category_en": "follows from the action",
+        "category_hu": "a hat\u00e1sb\u00f3l k\u00f6vetkezik",
+        "derivation_need": "Specialises general (c1,c2,c3,c4) aether flux J^n_mu and B_ae_eff^{n rho sigma} to the TAL c3=-c1 slice; general c1..c4 kept symbolic first.",
+        "id": "ACT-06",
+        "question": "TAL c3 = -c1 vorticity slice (c_13 = 0, d = 2 c1 - 1 != 0)",
+        "quote_or_derivation_ref": "c3 = -c1, c4 = c_14 - c1, d := 2 c1 - 1 != 0",
+        "source_file": "LEVEZETES_R02a_M3_feluleti_ugrasok_v2_HU.md",
+        "source_location": "\u00a71.2 (line 44); 4D_FG_v2 \u00a71.1",
+        "source_sha256": "57fd9fb8188727b527b42d8bbec682e0844fc0030430ccf8b36061ce6170b2ea",
+        "status": "FIXED in locked TAL 4D action"
+      },
+      {
+        "category": "a_follows_from_action",
+        "category_en": "follows from the action",
+        "category_hu": "a hat\u00e1sb\u00f3l k\u00f6vetkezik",
+        "derivation_need": "Fixes the exact Brown boundary term and GR moving-boundary identities (using bulk J^mu-EOM and Hamiltonian constraint); which variational class holds on Sigma is SURF-BROWN.",
+        "id": "ACT-07",
+        "question": "Brown potential boundary divergence d_mu{J^mu(delta phi_B + s delta theta_B + beta_A delta alpha^A)}, on-shell L_Brown = sqrt(-g_tilde) P_tilde, and GR moving-boundary reduction",
+        "quote_or_derivation_ref": "delta_pot S_Brown|_Sigma = -int_Sigma sqrt(|gamma|) [j_n(delta phi_B + s delta theta_B + beta_A delta alpha^A)]; det(g_tilde)/det(g) = exp(-2 a phi); on-shell L_Brown = sqrt(-g_tilde) P_tilde",
+        "source_file": "TAL_4D_Foundational_Gate_2026-12-27_javitott_v2_EN.md",
+        "source_location": "\u00a71.2/4; covariant_variation.py (v1.1 FV01 derivation)",
+        "source_sha256": "d4c1fad6c3f1726374f2d9df7feb98a43d9634223807ae66749254c23511d15d",
+        "status": "FIXED (derived in v1.1 from 4D_FG_v2 \u00a71.2/4; choice of Brown variational class stays in SURF-BROWN)"
+      },
+      {
+        "category": "a_follows_from_action",
+        "category_en": "follows from the action",
+        "category_hu": "a hat\u00e1sb\u00f3l k\u00f6vetkezik",
+        "derivation_need": "Produces NO independent junction condition when n.u is continuous and [(P_perp J^n)_mu]=0; nonzero only when aether surface source j_perp^{surf} != 0, [n.u] != 0, or D3/M1-ct is chosen.",
+        "id": "UNC-AE-GNA",
+        "question": "Normal-tangential (delta g_na) and normal-normal (delta g_nn) aether metric boundary terms when n.u != 0",
+        "quote_or_derivation_ref": "Exact 4D non-perturbative identity: n_rho B_ae_eff^{n rho sigma} = -(n.u)(P_perp J^n)^sigma; leading orders O(v^2) for nn/n_theta and O(v^3) for n_t, identically zero at O(v^1).",
+        "source_file": "TAL_4D_Foundational_Gate_2026-12-27_javitott_v2_EN.md",
+        "source_location": "Derived in v1.1 covariant_variation.py & ansatz_verification.py (FV02-B)",
+        "source_sha256": "d4c1fad6c3f1726374f2d9df7feb98a43d9634223807ae66749254c23511d15d",
+        "status": "RECLASSIFIED in v1.1 (exact identity derived; source/counterterm/gauge choices remain in D3, D5, SURF-SRC, SURF-DATA)"
+      },
+      {
+        "category": "b_requires_author_choice",
+        "category_en": "requires an author choice",
+        "category_hu": "szerz\u0151i v\u00e1laszt\u00e1st ig\u00e9nyel",
+        "derivation_need": "Determines whether outer boundary variations delta w3, delta b3 at r_m are Dirichlet (W1) or free/natural (W2).",
+        "id": "D1",
+        "question": "Exterior (w3, b3) variational class (W1 vs W2)",
+        "quote_or_derivation_ref": "D1: K\u00fcls\u0151 (w3, b3) vari\u00e1ci\u00f3s oszt\u00e1ly (W1 vs. W2) \u2014 nyitott, nincs kiv\u00e1lasztva",
+        "source_file": "LEVEZETES_R02a_DE_dontes_elokeszites_v2_1_HU.md",
+        "source_location": "\u00a73.1 (lines 114-141); M4_v2 \u00a73.1",
+        "source_sha256": "b0407004ea63a6e0d34e3f6004fc345d30d6b2363a6305b74f1842b42ddc3c43",
+        "status": "OPEN"
+      },
+      {
+        "category": "b_requires_author_choice",
+        "category_en": "requires an author choice",
+        "category_hu": "szerz\u0151i v\u00e1laszt\u00e1st ig\u00e9nyel",
+        "derivation_need": "Determines whether delta A3(r_m) is free (2A, needing beta_A=0), Dirichlet (2B), or Robin/mixed (2C).",
+        "id": "D2",
+        "question": "Exterior A3 variational class (2A / 2B / 2C)",
+        "quote_or_derivation_ref": "D2: K\u00fcls\u0151 A3 vari\u00e1ci\u00f3s oszt\u00e1ly (2A / 2B / 2C); M4 audit R02a-M4-01: minimal boundary choice leading to 2A is sufficient, not proven necessary",
+        "source_file": "LEVEZETES_R02a_DE_dontes_elokeszites_v2_1_HU.md",
+        "source_location": "\u00a73.2 (lines 142-172); M4_v2 \u00a73.2 & R02a-M4-01",
+        "source_sha256": "b0407004ea63a6e0d34e3f6004fc345d30d6b2363a6305b74f1842b42ddc3c43",
+        "status": "OPEN"
+      },
+      {
+        "category": "b_requires_author_choice",
+        "category_en": "requires an author choice",
+        "category_hu": "szerz\u0151i v\u00e1laszt\u00e1st ig\u00e9nyel",
+        "derivation_need": "Determines whether an explicit aether boundary counterterm B_ae_ct is added to B_4D on Sigma and outer cylinder.",
+        "id": "D3",
+        "question": "Minimal vs non-minimal 4D aether boundary functional (M1-min vs M1-ct)",
+        "quote_or_derivation_ref": "D3: Minim\u00e1lis vs. nem-minim\u00e1lis 4D \u00e9ter-peremfunkcion\u00e1l (M1-min vs. M1-ct)",
+        "source_file": "LEVEZETES_R02a_DE_dontes_elokeszites_v2_1_HU.md",
+        "source_location": "\u00a73.3 (lines 173-197); M4_v2 \u00a73.3",
+        "source_sha256": "b0407004ea63a6e0d34e3f6004fc345d30d6b2363a6305b74f1842b42ddc3c43",
+        "status": "OPEN"
+      },
+      {
+        "category": "b_requires_author_choice",
+        "category_en": "requires an author choice",
+        "category_hu": "szerz\u0151i v\u00e1laszt\u00e1st ig\u00e9nyel",
+        "derivation_need": "Determines whether -K0[gamma] enters the GHY boundary term and whether two-sided K0 cancels on Sigma; governs whether UNC-REF-K0 is needed.",
+        "id": "D4",
+        "question": "K0 reference prescription and 4D Minkowski embedding (Ref-kov vs Ref-Mink)",
+        "quote_or_derivation_ref": "D4: K0-referencia-el\u0151\u00edr\u00e1s \u00e9s 4D Minkowski-be\u00e1gyaz\u00e1s (Ref-kov vs. Ref-Mink)",
+        "source_file": "LEVEZETES_R02a_DE_dontes_elokeszites_v2_1_HU.md",
+        "source_location": "\u00a73.4 (lines 198-224); M4_v2 \u00a73.4",
+        "source_sha256": "b0407004ea63a6e0d34e3f6004fc345d30d6b2363a6305b74f1842b42ddc3c43",
+        "status": "OPEN"
+      },
+      {
+        "category": "b_requires_author_choice",
+        "category_en": "requires an author choice",
+        "category_hu": "szerz\u0151i v\u00e1laszt\u00e1st ig\u00e9nyel",
+        "derivation_need": "Selects shell-free matching (S_ab=0, j_surf=0, sigma_phi=0) vs thin-shell matching with nonzero surface sources; both carried in parallel.",
+        "id": "D5",
+        "question": "Physical thin-shell / surface action on interior interfaces Sigma (S1 vs S2)",
+        "quote_or_derivation_ref": "D5: Bels\u0151 hat\u00e1rfel\u00fcleti fizikai fel\u00fcleti akci\u00f3 (S1: B_surf=0 vs. S2: B_surf!=0)",
+        "source_file": "LEVEZETES_R02a_DE_dontes_elokeszites_v2_1_HU.md",
+        "source_location": "\u00a73.5 (lines 225-253); M3_v2 \u00a75.4",
+        "source_sha256": "b0407004ea63a6e0d34e3f6004fc345d30d6b2363a6305b74f1842b42ddc3c43",
+        "status": "OPEN"
+      },
+      {
+        "category": "b_requires_author_choice",
+        "category_en": "requires an author choice",
+        "category_hu": "szerz\u0151i v\u00e1laszt\u00e1st ig\u00e9nyel",
+        "derivation_need": "Determines whether interior density/sound-speed interfaces r_k require additional internal junction surfaces beyond r = R.",
+        "id": "D6",
+        "question": "EOS class and interior interface/node treatment (E-I vs E-II)",
+        "quote_or_derivation_ref": "D6: EOS-oszt\u00e1ly \u00e9s bels\u0151 csom\u00f3pontok k\u00e9s\u0151bbi numerikus kezel\u00e9se (E-I vs. E-II)",
+        "source_file": "LEVEZETES_R02a_DE_dontes_elokeszites_v2_1_HU.md",
+        "source_location": "\u00a73.6 (lines 254-280)",
+        "source_sha256": "b0407004ea63a6e0d34e3f6004fc345d30d6b2363a6305b74f1842b42ddc3c43",
+        "status": "OPEN"
+      },
+      {
+        "category": "b_requires_author_choice",
+        "category_en": "requires an author choice",
+        "category_hu": "szerz\u0151i v\u00e1laszt\u00e1st ig\u00e9nyel",
+        "derivation_need": "Needed for exterior BVP closure at r = r_m (not for local Sigma variation, but required in Step 3 global closure count).",
+        "id": "D7",
+        "question": "Finite outer radius r_m l=3 BVP boundary condition (7A / 7B / 7C)",
+        "quote_or_derivation_ref": "D7: V\u00e9ges k\u00fcls\u0151 r_m sug\u00e1rn\u00e1l alkalmazott l=3 BVP-peremfelt\u00e9tel (7A / 7B / 7C)",
+        "source_file": "LEVEZETES_R02a_DE_dontes_elokeszites_v2_1_HU.md",
+        "source_location": "\u00a73.7 (lines 281-313)",
+        "source_sha256": "b0407004ea63a6e0d34e3f6004fc345d30d6b2363a6305b74f1842b42ddc3c43",
+        "status": "OPEN"
+      },
+      {
+        "category": "b_requires_author_choice",
+        "category_en": "requires an author choice",
+        "category_hu": "szerz\u0151i v\u00e1laszt\u00e1st ig\u00e9nyel",
+        "derivation_need": "Required for global BVP uniqueness/solvability after junction conditions are fixed.",
+        "id": "D8",
+        "question": "Curved reference-star det(W_{l=3}) != 0 proof strategy (8A / 8B / 8C)",
+        "quote_or_derivation_ref": "D8: A g\u00f6rb\u00fclt referencia-csillagbeli det(W_{l=3}) != 0 igazol\u00e1si strat\u00e9gi\u00e1ja (8A / 8B / 8C)",
+        "source_file": "LEVEZETES_R02a_DE_dontes_elokeszites_v2_1_HU.md",
+        "source_location": "\u00a73.8 (lines 314-342)",
+        "source_sha256": "b0407004ea63a6e0d34e3f6004fc345d30d6b2363a6305b74f1842b42ddc3c43",
+        "status": "OPEN"
+      },
+      {
+        "category": "b_requires_author_choice",
+        "category_en": "requires an author choice",
+        "category_hu": "szerz\u0151i v\u00e1laszt\u00e1st ig\u00e9nyel",
+        "derivation_need": "Controls residual shift gauge freedom chi = const on g_tr = 0 and enters D2/2B and A3-dependent D5/S2 surface actions.",
+        "id": "KA-1",
+        "question": "A3(0)=0 vs A_{3,inf} calibration and unnumbered status (Opci\u00f3 1a/1b/1c)",
+        "quote_or_derivation_ref": "KA-1: A3(0) = 0 vs. A_{3,inf}; sorsz\u00e1mozatlan nyitott t\u00e9tel, nincs D9",
+        "source_file": "LEVEZETES_R02a_KA_koordinata_ansatz_hatokor_v2_HU.md",
+        "source_location": "\u00a78/1; DE_v2_1 \u00a75.1 (lines 375-390)",
+        "source_sha256": "1eebf06b79d05a4c7f2d0442f6d80cccf08dda311f31a16721501a707102df8e",
+        "status": "OPEN (unnumbered, no D9)"
+      },
+      {
+        "category": "b_requires_author_choice",
+        "category_en": "requires an author choice",
+        "category_hu": "szerz\u0151i v\u00e1laszt\u00e1st ig\u00e9nyel",
+        "derivation_need": "Determines admissible metric variations on Sigma (Level 1: g_tr=g_{r theta}=0 vs Level 2: non-zero off-diagonal radial components).",
+        "id": "KA-2",
+        "question": "Retaining g_tr = 0 ansatz (Level 1) vs extending to g_tr, g_{r theta}, delta g_{theta theta} (Level 2)",
+        "quote_or_derivation_ref": "Both KA-2 levels worked in parallel without choosing; physical branch choice remains open and unnumbered.",
+        "source_file": "LEVEZETES_R02a_KA_koordinata_ansatz_hatokor_v2_HU.md",
+        "source_location": "\u00a71.2 & \u00a78/2; DE_v2_1 \u00a75.2; author chat 2026-12-31 01:05 CET & 18:28 UTC",
+        "source_sha256": "1eebf06b79d05a4c7f2d0442f6d80cccf08dda311f31a16721501a707102df8e",
+        "status": "PARTIAL (parallel work on both levels permitted 2026-12-31 01:05 CET & 18:28 UTC; physical branch choice OPEN)"
+      },
+      {
+        "category": "b_requires_author_choice",
+        "category_en": "requires an author choice",
+        "category_hu": "szerz\u0151i v\u00e1laszt\u00e1st ig\u00e9nyel",
+        "derivation_need": "Controls asymptotic coordinate class coupled to KA-1 and KA-2.",
+        "id": "P15",
+        "question": "Admissibility of exterior g_{t theta}^{(3)} = O(1) or O(log r) in physical asymptotic coordinates",
+        "quote_or_derivation_ref": "A12 perem v2 \u00a76 P15: nyitott fizikai koordin\u00e1ta-specifik\u00e1ci\u00f3",
+        "source_file": "LEVEZETES_R02a_KA_koordinata_ansatz_hatokor_v2_HU.md",
+        "source_location": "\u00a71.2, \u00a77 (lines 88, 307); KA2_megb \u00a74 K2",
+        "source_sha256": "1eebf06b79d05a4c7f2d0442f6d80cccf08dda311f31a16721501a707102df8e",
+        "status": "OPEN"
+      },
+      {
+        "category": "b_requires_author_choice",
+        "category_en": "requires an author choice",
+        "category_hu": "szerz\u0151i v\u00e1laszt\u00e1st ig\u00e9nyel",
+        "derivation_need": "Maps geometric c=1 junction quantities to physical SI units; does not alter dimensionless c=1 identities.",
+        "id": "SI-conv",
+        "question": "SI time normalisation (Convention I vs II) and x^0 vs t_SI shift coordinate",
+        "quote_or_derivation_ref": "sorsz\u00e1mozatlan SI-konvenci\u00f3d\u00f6nt\u00e9s (I. vs. II. id\u0151normaliz\u00e1l\u00e1s \u00e9s x^0 vs. t_SI shift-koordin\u00e1ta)",
+        "source_file": "LEVEZETES_R02a_SI_egysegszotar_v4_HU.md",
+        "source_location": "line 11; \u00a71.3, \u00a73.5-3.6",
+        "source_sha256": "3d6e517417b631181e5ff7a64a72b1ffbccd8f607265ab87d17dd8f9c65b6bf6",
+        "status": "OPEN (unnumbered)"
+      },
+      {
+        "category": "b_requires_author_choice",
+        "category_en": "requires an author choice",
+        "category_hu": "szerz\u0151i v\u00e1laszt\u00e1st ig\u00e9nyel",
+        "derivation_need": "Clarifies which sub-decisions KA-2 encompasses.",
+        "id": "K1",
+        "question": "KA-2 decision scope (P15 vs Level-1 vs Level-2 vs status/numbering)",
+        "quote_or_derivation_ref": "K1 \u2014 A KA-2 d\u00f6nt\u00e9si \u00e9rtelme",
+        "source_file": "LEVEZETES_R02a_KA2_megbeszeles_v1_HU.md",
+        "source_location": "\u00a74 item 1 (line 268)",
+        "source_sha256": "88e1f341debfd2c7d684dd23ed229dd725150db9f4fedb22424be96a3181a561",
+        "status": "OPEN"
+      },
+      {
+        "category": "b_requires_author_choice",
+        "category_en": "requires an author choice",
+        "category_hu": "szerz\u0151i v\u00e1laszt\u00e1st ig\u00e9nyel",
+        "derivation_need": "Coupled to P15 and exterior asymptotics.",
+        "id": "K2",
+        "question": "P15 asymptotic coordinate admissibility",
+        "quote_or_derivation_ref": "K2 \u2014 P15: O(1) vagy O(log r) viselked\u00e9s megengedetts\u00e9ge",
+        "source_file": "LEVEZETES_R02a_KA2_megbeszeles_v1_HU.md",
+        "source_location": "\u00a74 item 2 (line 269)",
+        "source_sha256": "88e1f341debfd2c7d684dd23ed229dd725150db9f4fedb22424be96a3181a561",
+        "status": "OPEN"
+      },
+      {
+        "category": "b_requires_author_choice",
+        "category_en": "requires an author choice",
+        "category_hu": "szerz\u0151i v\u00e1laszt\u00e1st ig\u00e9nyel",
+        "derivation_need": "Determines whether Level 1 and Level 2 are exclusive or nested.",
+        "id": "K3",
+        "question": "Logical relation between KA-2 Level 1 and Level 2",
+        "quote_or_derivation_ref": "K3 \u2014 Az 1. \u00e9s 2. szint viszonya",
+        "source_file": "LEVEZETES_R02a_KA2_megbeszeles_v1_HU.md",
+        "source_location": "\u00a74 item 3 (line 270)",
+        "source_sha256": "88e1f341debfd2c7d684dd23ed229dd725150db9f4fedb22424be96a3181a561",
+        "status": "OPEN"
+      },
+      {
+        "category": "b_requires_author_choice",
+        "category_en": "requires an author choice",
+        "category_hu": "szerz\u0151i v\u00e1laszt\u00e1st ig\u00e9nyel",
+        "derivation_need": "Administrative authorial numbering decision.",
+        "id": "K4",
+        "question": "Registry status and numbering of KA-1 and KA-2 (no invented D-number)",
+        "quote_or_derivation_ref": "K4 \u2014 St\u00e1tusz \u00e9s sz\u00e1moz\u00e1s (Opci\u00f3 1a/1b/1c, 2a/2b/2c)",
+        "source_file": "LEVEZETES_R02a_KA2_megbeszeles_v1_HU.md",
+        "source_location": "\u00a74 item 4 (line 271)",
+        "source_sha256": "88e1f341debfd2c7d684dd23ed229dd725150db9f4fedb22424be96a3181a561",
+        "status": "OPEN"
+      },
+      {
+        "category": "b_requires_author_choice",
+        "category_en": "requires an author choice",
+        "category_hu": "szerz\u0151i v\u00e1laszt\u00e1st ig\u00e9nyel",
+        "derivation_need": "Work-sequencing choice by author.",
+        "id": "K5",
+        "question": "Whether a separate preliminary 4D manual phase precedes D1-D8 selection",
+        "quote_or_derivation_ref": "K5 \u2014 El\u0151zetes 4D f\u00e1zis",
+        "source_file": "LEVEZETES_R02a_KA2_megbeszeles_v1_HU.md",
+        "source_location": "\u00a74 item 5 (line 272)",
+        "source_sha256": "88e1f341debfd2c7d684dd23ed229dd725150db9f4fedb22424be96a3181a561",
+        "status": "OPEN"
+      },
+      {
+        "category": "b_requires_author_choice",
+        "category_en": "requires an author choice",
+        "category_hu": "szerz\u0151i v\u00e1laszt\u00e1st ig\u00e9nyel",
+        "derivation_need": "Coupled to shift-invariance of A3(r) - A3(0).",
+        "id": "K6",
+        "question": "Sequencing of KA-1 relative to KA-2",
+        "quote_or_derivation_ref": "K6 \u2014 KA-1 \u00e9s KA-2 sorrendje",
+        "source_file": "LEVEZETES_R02a_KA2_megbeszeles_v1_HU.md",
+        "source_location": "\u00a74 item 6 (line 273)",
+        "source_sha256": "88e1f341debfd2c7d684dd23ed229dd725150db9f4fedb22424be96a3181a561",
+        "status": "OPEN"
+      },
+      {
+        "category": "b_requires_author_choice",
+        "category_en": "requires an author choice",
+        "category_hu": "szerz\u0151i v\u00e1laszt\u00e1st ig\u00e9nyel",
+        "derivation_need": "Needed if D2/2B is selected.",
+        "id": "K7",
+        "question": "Interpretation of exterior Dirichlet datum A3* under D2/2B and Level 1",
+        "quote_or_derivation_ref": "K7 \u2014 D2/2B k\u00fcls\u0151 A3* adat \u00e9rtelmez\u00e9se",
+        "source_file": "LEVEZETES_R02a_KA2_megbeszeles_v1_HU.md",
+        "source_location": "\u00a74 item 7 (line 274)",
+        "source_sha256": "88e1f341debfd2c7d684dd23ed229dd725150db9f4fedb22424be96a3181a561",
+        "status": "OPEN"
+      },
+      {
+        "category": "b_requires_author_choice",
+        "category_en": "requires an author choice",
+        "category_hu": "szerz\u0151i v\u00e1laszt\u00e1st ig\u00e9nyel",
+        "derivation_need": "Affects whether shift gauge chi enters the surface junction.",
+        "id": "K8",
+        "question": "Whether D5/S2 surface action depends directly on A3(r_j)",
+        "quote_or_derivation_ref": "K8 \u2014 D5/S2 A3-f\u00fcgg\u00e9se",
+        "source_file": "LEVEZETES_R02a_KA2_megbeszeles_v1_HU.md",
+        "source_location": "\u00a74 item 8 (line 275)",
+        "source_sha256": "88e1f341debfd2c7d684dd23ed229dd725150db9f4fedb22424be96a3181a561",
+        "status": "OPEN"
+      },
+      {
+        "category": "b_requires_author_choice",
+        "category_en": "requires an author choice",
+        "category_hu": "szerz\u0151i v\u00e1laszt\u00e1st ig\u00e9nyel",
+        "derivation_need": "Determines whether Level-2 boundary remainder is closed jointly or tracked separately.",
+        "id": "K9",
+        "question": "Treatment of Level-2 delta_q B_rem alongside D1/W2, D2/2A, D3, D4, D5/S1",
+        "quote_or_derivation_ref": "K9 \u2014 2. szint \u00e9s peremfelt\u00e9telek",
+        "source_file": "LEVEZETES_R02a_KA2_megbeszeles_v1_HU.md",
+        "source_location": "\u00a74 item 9 (line 276)",
+        "source_sha256": "88e1f341debfd2c7d684dd23ed229dd725150db9f4fedb22424be96a3181a561",
+        "status": "OPEN"
+      },
+      {
+        "category": "b_requires_author_choice",
+        "category_en": "requires an author choice",
+        "category_hu": "szerz\u0151i v\u00e1laszt\u00e1st ig\u00e9nyel",
+        "derivation_need": "Unit-tracking workflow choice.",
+        "id": "K10",
+        "question": "Whether SI convention must be fixed before KA-2 or carried in parallel",
+        "quote_or_derivation_ref": "K10 \u2014 SI-konvenci\u00f3 sorrendje",
+        "source_file": "LEVEZETES_R02a_KA2_megbeszeles_v1_HU.md",
+        "source_location": "\u00a74 item 10 (line 277)",
+        "source_sha256": "88e1f341debfd2c7d684dd23ed229dd725150db9f4fedb22424be96a3181a561",
+        "status": "OPEN"
+      },
+      {
+        "category": "b_requires_author_choice",
+        "category_en": "requires an author choice",
+        "category_hu": "szerz\u0151i v\u00e1laszt\u00e1st ig\u00e9nyel",
+        "derivation_need": "Determines exterior log-branch status.",
+        "id": "K11",
+        "question": "Coupling of M5-d stellar a-parameter determination to KA-2",
+        "quote_or_derivation_ref": "K11 \u2014 M5-d \u00e9s az a \u00e9rt\u00e9k\u00e9nek tiszt\u00e1z\u00e1sa",
+        "source_file": "LEVEZETES_R02a_KA2_megbeszeles_v1_HU.md",
+        "source_location": "\u00a74 item 11 (line 278)",
+        "source_sha256": "88e1f341debfd2c7d684dd23ed229dd725150db9f4fedb22424be96a3181a561",
+        "status": "OPEN"
+      },
+      {
+        "category": "b_requires_author_choice",
+        "category_en": "requires an author choice",
+        "category_hu": "szerz\u0151i v\u00e1laszt\u00e1st ig\u00e9nyel",
+        "derivation_need": "Milestone definition for sigma_A^(3).",
+        "id": "K12",
+        "question": "Separation of narrow-ansatz conditional closure vs broad 4D closure for sigma_A^(3)",
+        "quote_or_derivation_ref": "K12 \u2014 Hat\u00f3k\u00f6r a m\u00e9rf\u00f6ldk\u0151h\u00f6z",
+        "source_file": "LEVEZETES_R02a_KA2_megbeszeles_v1_HU.md",
+        "source_location": "\u00a74 item 12 (line 279)",
+        "source_sha256": "88e1f341debfd2c7d684dd23ed229dd725150db9f4fedb22424be96a3181a561",
+        "status": "OPEN"
+      },
+      {
+        "category": "b_requires_author_choice",
+        "category_en": "requires an author choice",
+        "category_hu": "szerz\u0151i v\u00e1laszt\u00e1st ig\u00e9nyel",
+        "derivation_need": "Directly determines which boundary-variation coefficients become junction equations vs Dirichlet/kinematic continuity conditions.",
+        "id": "SURF-DATA",
+        "question": "Which surface data on Sigma are held fixed vs freely varied (delta gamma_ab, delta g_na, delta g_nn, delta u_perp^mu, delta phi, delta l)",
+        "quote_or_derivation_ref": "Unnumbered author choice: which surface data on Sigma are fixed vs varied (not left to numerical solver).",
+        "source_file": "TAL_l2_R02a_DE7_s2e22_v1_0_1_2027-01-01.zip",
+        "source_location": "Author prompt 2027-01-01 15:44 CET",
+        "source_sha256": "bae144a6a8cc967fd727cf3f230fec4907de3a6018ca62922927900e0eb2792c",
+        "status": "OPEN (unnumbered, no invented D-number)"
+      },
+      {
+        "category": "b_requires_author_choice",
+        "category_en": "requires an author choice",
+        "category_hu": "szerz\u0151i v\u00e1laszt\u00e1st ig\u00e9nyel",
+        "derivation_need": "Enters RHS of metric, aether, and scalar junction conditions; carried in parallel for zero and nonzero sources.",
+        "id": "SURF-SRC",
+        "question": "Surface stress-energy S_ab, aether surface source j_perp_mu^{surf}, and scalar surface charge sigma_phi on Sigma",
+        "quote_or_derivation_ref": "GR shell-free Israel conditions do not automatically replace general aether matching; depends on surface stress and aether-source assumptions.",
+        "source_file": "TAL_l2_R02a_DE7_israel_illesztes_v1_2_2026-12-31.zip",
+        "source_location": "Author chat 2026-12-31 18:28 UTC; DE_v2_1 \u00a73.5 D5",
+        "source_sha256": "95348ac979f28081261b153388428733083265cc9ee9a929ec17133e3f2d89de",
+        "status": "OPEN (unnumbered, coupled to D5)"
+      },
+      {
+        "category": "b_requires_author_choice",
+        "category_en": "requires an author choice",
+        "category_hu": "szerz\u0151i v\u00e1laszt\u00e1st ig\u00e9nyel",
+        "derivation_need": "Physically fixed by surface-position equation (e.g. P^-|_Sigma = 0 for an impermeable fluid star) once stellar interior is solved; open here.",
+        "id": "SURF-XI2",
+        "question": "Surface deformation amplitude xi2 in Sigma: r = R + eps2 * xi2 * P2(cos theta) (physical surface definition vs prescribed parameter)",
+        "quote_or_derivation_ref": "xi2_selection=False; both xi2=0 and xi2=1/4 carried in parallel on off-shell test profiles.",
+        "source_file": "TAL_l2_R02a_DE7_s2e22_v1_0_1_2027-01-01.zip",
+        "source_location": "scripts/compute.py & README_HU.md; Israel_v1_2",
+        "source_sha256": "bae144a6a8cc967fd727cf3f230fec4907de3a6018ca62922927900e0eb2792c",
+        "status": "OPEN (unnumbered; xi2=0 and xi2=1/4 carried in parallel)"
+      },
+      {
+        "category": "b_requires_author_choice",
+        "category_en": "requires an author choice",
+        "category_hu": "szerz\u0151i v\u00e1laszt\u00e1st ig\u00e9nyel",
+        "derivation_need": "Determines how d_mu{J^mu(delta phi_B + s delta theta_B + beta_A delta alpha^A)} vanishes or yields flux-transfer equations on the moving surface.",
+        "id": "SURF-BROWN",
+        "question": "Admissible Brown-fluid variational class on Sigma (B1 impermeable j_n=0, B2 fixed potentials, B3 continuous potentials / flux transfer, B4 Brown surface action) and on interior EOS interfaces r_k",
+        "quote_or_derivation_ref": "Four admissible variational classes derived in covariant_variation.py; selecting among B1-B4 on Sigma (and r_k under D6) is an author decision.",
+        "source_file": "TAL_R02a_DE7_felulet_variacio_v1_0_celzott_audit_HU.md",
+        "source_location": "\u00a73 FV01; 4D_FG_v2 \u00a71.2/4",
+        "source_sha256": "6ee1649f750b08b046d39c06ac2ba7806cb1be5a23ae116be62091fc796569e1",
+        "status": "OPEN (unnumbered, added in v1.1 for FV01; no invented D-number, no class selected)"
+      },
+      {
+        "category": "c_still_unclarified",
+        "category_en": "still unclarified",
+        "category_hu": "m\u00e9g tiszt\u00e1zatlan",
+        "derivation_need": "Mathematical/numerical gate; not an author convention choice. Must be resolved separately before calibrated reference star and sigma_A^(3).",
+        "id": "G03",
+        "question": "Reference-star shooting ODE pointwise defect (0.0006336400706937403 > 1e-8)",
+        "quote_or_derivation_ref": "shooting_pointwise_ode_defect = 0.0006336400706937403 > 1e-8 (overall_g03_pass = false)",
+        "source_file": "m5d_reference_star_v1_1.json",
+        "source_location": "g03_acceptance.checks.shooting_pointwise_ode_defect",
+        "source_sha256": "25cfb5c25ebe4cfe190ae0d5ac984d7aa5501bf70dc40e30f175ca22fa170240",
+        "status": "OPEN / FAIL (separate parallel numerical track, NOT touched or closed by this derivation)"
+      },
+      {
+        "category": "c_still_unclarified",
+        "category_en": "still unclarified",
+        "category_hu": "m\u00e9g tiszt\u00e1zatlan",
+        "derivation_need": "Needed ONLY if author chooses D4/Ref-kov, to evaluate beta_A^{GHY} and check two-sided K0 cancellation on a perturbed Sigma.",
+        "id": "UNC-REF-K0",
+        "question": "Explicit diffeomorphism-covariant K0[gamma] construction \u2014 conditional on D4",
+        "quote_or_derivation_ref": "Ref-kov requires a separate differential-geometric derivation of concrete (Ref-K0); sharpened in v1.1 as D4-conditional.",
+        "source_file": "LEVEZETES_R02a_M4_dontesi_dosszie_v2_HU.md",
+        "source_location": "\u00a73.4 & \u00a75 (lines 171-180, 300, 350)",
+        "source_sha256": "68b748c1f75600c621105d35d62e84d78b90d8c2df9319702d1a9d2b84d04ff6",
+        "status": "OPEN (conditional on D4/Ref-kov; absent if D4/Ref-Mink is chosen)"
+      },
+      {
+        "category": "c_still_unclarified",
+        "category_en": "still unclarified",
+        "category_hu": "m\u00e9g tiszt\u00e1zatlan",
+        "derivation_need": "Conditional on D5/S2 or l=1 aether matching allowing nonzero l=1 charge C1^{(2)} != 0.",
+        "id": "UNC-C1-NEQ-0",
+        "question": "General C1^{(2)} != 0 (l=1 charged) source branch for l=3 jump inversion \u2014 conditional on D5 / l=1 matching",
+        "quote_or_derivation_ref": "Substituted A10 sources and p_{1,0}^{(6)} hold only on C1^{(2)} = 0; Delta p_{1,0}^{(6),(C1)} != 0.",
+        "source_file": "LEVEZETES_R02a_M3_feluleti_ugrasok_v2_HU.md",
+        "source_location": "\u00a70 R02a-M3-02 & \u00a75.3 (lines 192-198)",
+        "source_sha256": "57fd9fb8188727b527b42d8bbec682e0844fc0030430ccf8b36061ce6170b2ea",
+        "status": "OPEN (conditional: A10 sources hold on C1^{(2)}=0 branch; re-derivation needed only if C1^{(2)} != 0 is admitted)"
+      },
+      {
+        "category": "c_still_unclarified",
+        "category_en": "still unclarified",
+        "category_hu": "m\u00e9g tiszt\u00e1zatlan",
+        "derivation_need": "Required for Level-2 global boundary accounting (STOP-R02a-2) only if KA-2 Level 2 is chosen.",
+        "id": "UNC-L2-BREM",
+        "question": "Explicit 4D form of Level-2 boundary remainder delta_q B_rem outside g_tr = 0 \u2014 conditional on KA-2 Level 2 & K9",
+        "quote_or_derivation_ref": "Level-2 delta_q B_rem remains open outside the narrow g_tr = 0 ansatz; conditional dependency sharpened in v1.1.",
+        "source_file": "LEVEZETES_R02a_M4_dontesi_dosszie_v2_HU.md",
+        "source_location": "\u00a75 (lines 304, 400); KA_v2 \u00a71.2",
+        "source_sha256": "68b748c1f75600c621105d35d62e84d78b90d8c2df9319702d1a9d2b84d04ff6",
+        "status": "OPEN (conditional: absent on KA-2 Level 1 g_tr=g_{r theta}=0; needed only if KA-2 Level 2 is selected)"
+      },
+      {
+        "category": "c_still_unclarified",
+        "category_en": "still unclarified",
+        "category_hu": "m\u00e9g tiszt\u00e1zatlan",
+        "derivation_need": "Determines whether exterior l=3 solution has logarithmic tail; evaluated during M5-d, not required prior to it.",
+        "id": "UNC-M5D-A",
+        "question": "Calibrated stellar a-parameter value determining exterior logarithmic branch (NOT a prerequisite before stellar computation)",
+        "quote_or_derivation_ref": "M5-d not started; output of the calibrated stellar computation once surface variation and G03 prerequisites are resolved.",
+        "source_file": "LEVEZETES_R02a_KA2_megbeszeles_v1_HU.md",
+        "source_location": "\u00a74 K11 (line 278); M4_v2 \u00a75; author clarification 2027-01-01 17:55 CET",
+        "source_sha256": "88e1f341debfd2c7d684dd23ed229dd725150db9f4fedb22424be96a3181a561",
+        "status": "OPEN (M5-d not started; NOT a pre-stellar prerequisite \u2014 requiring it beforehand would be circular)"
+      },
+      {
+        "category": "c_still_unclarified",
+        "category_en": "still unclarified",
+        "category_hu": "m\u00e9g tiszt\u00e1zatlan",
+        "derivation_need": "Requires combining bulk TAL normal-normal constraint with aether/scalar boundary terms once D3, D4, D5, SURF-BROWN are chosen.",
+        "id": "UNC-SHAPE-TAL",
+        "question": "Coupled nonlinear TAL moving-boundary shape-variation equation (disformal + aether B_{ae,eff} + scalar + K0)",
+        "quote_or_derivation_ref": "GR normal equation K_bar^{ab} S_ab = [T_nn] and disformal Brown term -[exp(-a phi)(P_tilde + (rho_tilde+P_tilde)(n.U_tilde)(n^nu U_tilde_nu))] derived; coupled TAL normal balance with B_{ae,eff} and K0[gamma] stays open.",
+        "source_file": "TAL_R02a_DE7_felulet_variacio_v1_0_celzott_audit_HU.md",
+        "source_location": "\u00a73 FV01; covariant_variation.py (v1.1)",
+        "source_sha256": "6ee1649f750b08b046d39c06ac2ba7806cb1be5a23ae116be62091fc796569e1",
+        "status": "OPEN (added in v1.1 for FV01: GR limit and disformal Brown term derived; coupled TAL equation remains open)"
+      }
+    ],
+    "reclassifications_v1_1": [
+      {
+        "from": "c_still_unclarified",
+        "id": "UNC-AE-GNA",
+        "justification": "Exact 4D non-perturbative identity n_rho B_ae_eff^{n rho sigma} = -(n.u)(P_perp J^n)^sigma proved in covariant_variation.py and verified on all 14 DE7 ansatz profiles; leading orders are O(v^2) (nn, n_theta) and O(v^3) (n_t), identically zero at O(v^1); no independent junction condition on continuous-u, source-free branches. Remaining source/counterterm/gauge choices stay in D3, D5, SURF-SRC, SURF-DATA.",
+        "to": "a_follows_from_action"
+      }
+    ],
+    "sources": {
+      "4D_FG_v2": {
+        "file": "TAL_4D_Foundational_Gate_2026-12-27_javitott_v2_EN.md",
+        "sha256": "d4c1fad6c3f1726374f2d9df7feb98a43d9634223807ae66749254c23511d15d"
+      },
+      "DE7_fv_v1_0_audit": {
+        "file": "TAL_R02a_DE7_felulet_variacio_v1_0_celzott_audit_HU.md",
+        "sha256": "6ee1649f750b08b046d39c06ac2ba7806cb1be5a23ae116be62091fc796569e1"
+      },
+      "DE7_s2e22_erratum": {
+        "file": "ERRATUM_S22-01_EN_HU.md",
+        "sha256": "edad09788cebf85f312374782decd8bcc9cdf82b6564287863067d2357d07cbb"
+      },
+      "DE7_s2e22_v1_0_1": {
+        "file": "TAL_l2_R02a_DE7_s2e22_v1_0_1_2027-01-01.zip",
+        "sha256": "bae144a6a8cc967fd727cf3f230fec4907de3a6018ca62922927900e0eb2792c"
+      },
+      "DE_v2_1": {
+        "file": "LEVEZETES_R02a_DE_dontes_elokeszites_v2_1_HU.md",
+        "sha256": "b0407004ea63a6e0d34e3f6004fc345d30d6b2363a6305b74f1842b42ddc3c43"
+      },
+      "Israel_v1_2": {
+        "file": "TAL_l2_R02a_DE7_israel_illesztes_v1_2_2026-12-31.zip",
+        "sha256": "95348ac979f28081261b153388428733083265cc9ee9a929ec17133e3f2d89de"
+      },
+      "KA2_megb": {
+        "file": "LEVEZETES_R02a_KA2_megbeszeles_v1_HU.md",
+        "sha256": "88e1f341debfd2c7d684dd23ed229dd725150db9f4fedb22424be96a3181a561"
+      },
+      "KA_v2": {
+        "file": "LEVEZETES_R02a_KA_koordinata_ansatz_hatokor_v2_HU.md",
+        "sha256": "1eebf06b79d05a4c7f2d0442f6d80cccf08dda311f31a16721501a707102df8e"
+      },
+      "M1_v2": {
+        "file": "LEVEZETES_R02a_M1_peremfunkcional_v2_HU.md",
+        "sha256": "798d9a8c42f0efd8c164af0431dda5b518f727e2a24763db57328bbc8d92e8e0"
+      },
+      "M3_v2": {
+        "file": "LEVEZETES_R02a_M3_feluleti_ugrasok_v2_HU.md",
+        "sha256": "57fd9fb8188727b527b42d8bbec682e0844fc0030430ccf8b36061ce6170b2ea"
+      },
+      "M4_v1": {
+        "file": "LEVEZETES_R02a_M4_dontesi_dosszie_HU.md",
+        "sha256": "99203fd7524cb0c282f2703324c07565d0bec5ac2fb67b2ba11dbb26d227448a"
+      },
+      "M4_v2": {
+        "file": "LEVEZETES_R02a_M4_dontesi_dosszie_v2_HU.md",
+        "sha256": "68b748c1f75600c621105d35d62e84d78b90d8c2df9319702d1a9d2b84d04ff6"
+      },
+      "M5d_ref": {
+        "file": "m5d_reference_star_v1_1.json",
+        "sha256": "25cfb5c25ebe4cfe190ae0d5ac984d7aa5501bf70dc40e30f175ca22fa170240"
+      },
+      "SI_v4": {
+        "file": "LEVEZETES_R02a_SI_egysegszotar_v4_HU.md",
+        "sha256": "3d6e517417b631181e5ff7a64a72b1ffbccd8f607265ab87d17dd8f9c65b6bf6"
+      }
+    },
+    "tag_labels": {
+      "a_follows_from_action": {
+        "en": "follows from the action",
+        "hu": "a hat\u00e1sb\u00f3l k\u00f6vetkezik"
+      },
+      "b_requires_author_choice": {
+        "en": "requires an author choice",
+        "hu": "szerz\u0151i v\u00e1laszt\u00e1st ig\u00e9nyel"
+      },
+      "c_still_unclarified": {
+        "en": "still unclarified",
+        "hu": "m\u00e9g tiszt\u00e1zatlan"
+      }
+    },
+    "total_items": 42
+  },
+  "step2a_covariant_variation": {
+    "aether_and_scalar": {
+      "checked_class_limits": {
+        "aether_momentum_checks": "fixed non-diagonal rational (g, u) sample with symbolic derivatives (dg, D) and symbolic (c1, c2, c3, c4) \u2014 not an abstract index-algebra proof on free g, u",
+        "static_sph_c14_check": "consistency check of static-spherical B_eff^{tt} coefficient -(c1+c4)N'/(L N^3) against fixed base-gate c_14=c1+c4 normalisation \u2014 not a new weak-field Poisson/mass derivation",
+        "unc_ae_gna_identity": "verified for arbitrary symbolic 16-component J^{al be}, symbolic u^al, symbolic n_al on fixed non-diagonal rational g (index contraction does not depend on metric values)"
+      },
+      "checks": {
+        "aether_Pi_g_exact_40_comps_fixed_sample": true,
+        "aether_Pi_u_exact_16_comps_fixed_sample": true,
+        "disformal_brown_zero_ibp_for_g_u_phi": true,
+        "radial_aether_B_eff_rr_leading_order_v2": true,
+        "radial_aether_B_eff_rr_nonzero": true,
+        "radial_aether_B_eff_rt_leading_order_v3": true,
+        "radial_aether_B_eff_rt_nonzero": true,
+        "scalar_Pi_phi_exact_4_comps_fixed_sample": true,
+        "static_sph_B_eff_phph_zero": true,
+        "static_sph_B_eff_rr_zero": true,
+        "static_sph_B_eff_rt_zero": true,
+        "static_sph_B_eff_thth_zero": true,
+        "static_sph_B_eff_tt_c14_coeff_consistency": true,
+        "unc_ae_gna_exact_4d_identity_all_4_comps": true
+      },
+      "radial_aether_nonzero_sample": {
+        "B_eff_rr_flat_radial": "ur0*(-c1*urp - c2*(2*ur0 + urp) - c3*urp + c4*ur0**2*urp - ur0**2*(c2*(2*ur0 + urp) + c3*urp))",
+        "B_eff_rr_leading_v_order": 2,
+        "B_eff_rt_flat_radial": "ur0**2*(-urp*(c1 - c4*ur0**2) - (ur0**2 + 1)*(c2*(2*ur0 + urp) + c3*urp))/sqrt(ur0**2 + 1)",
+        "B_eff_rt_leading_v_order": 3,
+        "unc_ae_gna_identity": "n_rho B_ae_eff^{n rho sigma} == -(n.u) (P_perp J^n)^sigma (exact non-perturbative 4D identity)",
+        "unc_ae_gna_independence_result": "NO independent junction condition when n.u is continuous and [(P_perp J^n)_mu] == 0; nonzero only with aether surface source j_perp^{surf} != 0, [n.u] != 0, or D3/M1-ct counterterm."
+      },
+      "static_spherical_results": {
+        "B_eff_rr": "0",
+        "B_eff_rt": "0",
+        "B_eff_thth": "0",
+        "B_eff_tt": "-(c1 + c4)*Derivative(N(r_s), r_s)/(L(r_s)*N(r_s)**3)",
+        "Jn_dot_u": "c3*Derivative(N(r_s), r_s)/(L(r_s)*N(r_s))",
+        "Jn_mu": [
+          "c3*Derivative(N(r_s), r_s)/L(r_s)",
+          "0",
+          "0",
+          "0"
+        ],
+        "static_sph_B_eff_tt_c14_coeff_consistency": true
+      }
+    },
+    "brown_and_moving_boundary": {
+      "brown_variational_classes": [
+        {
+          "boundary_divergence_result": "-[j_n(delta phi_B + s delta theta_B + beta_A delta alpha^A)] == 0 identically for free potential variations",
+          "bulk_eom_used": "Bulk J^mu-EOM (for L_Brown = sqrt(-g_tilde)*P_tilde); no normal-flux momentum shift since j_n = 0",
+          "class_id": "B1_impermeable_comoving",
+          "condition": "j_n^+ = j_n^- = 0 on Sigma (no fluid crosses the moving surface Sigma)",
+          "ref": "SURF-BROWN (selecting B1 vs B2 vs B3 vs B4 is an author decision)",
+          "shape_variation_brown_term": "GR: -[P] (vacuum exterior => P^-|_Sigma = 0); Disformal TAL: -[exp(-a*phi)*P_tilde]",
+          "tag": "b_requires_author_choice"
+        },
+        {
+          "boundary_divergence_result": "Boundary term vanishes by Dirichlet restriction; j_n^+/- remain unconstrained by potential variation",
+          "bulk_eom_used": "Bulk J^mu-EOM (and d_nu psi = -mu U_nu for the Delta psi -> delta psi shift)",
+          "class_id": "B2_fixed_potentials_dirichlet",
+          "condition": "Fixed Brown potentials on Sigma (Lagrangian-surface Delta phi_B = Delta theta_B = Delta alpha^A = 0, or Eulerian delta phi_B = delta theta_B = delta alpha^A = 0)",
+          "ref": "SURF-BROWN, SURF-DATA",
+          "shape_variation_brown_term": "Under Delta psi = 0 (GR): -[P + (rho+P) U_n^2] = -[T_nn^fluid]; under Eulerian delta psi = 0 (GR): -[P] only",
+          "tag": "b_requires_author_choice"
+        },
+        {
+          "boundary_divergence_result": "Yields three flux-continuity junction conditions: [j_n] = 0, [s j_n] = 0, [beta_A j_n] = 0 (particle, entropy, Lin-coordinate transfer across Sigma)",
+          "bulk_eom_used": "Bulk J^mu-EOM",
+          "class_id": "B3_continuous_potentials_flux_transfer",
+          "condition": "Continuous potentials across Sigma ([Delta phi_B] = [Delta theta_B] = [Delta alpha^A] = 0) with free common variation",
+          "ref": "SURF-BROWN (relevant e.g. for interior EOS interfaces r_k under D6 if fluid crosses r_k)",
+          "shape_variation_brown_term": "GR: -[P + (rho+P) U_n^2] = -[T_nn^fluid]; Disformal TAL: -[exp(-a*phi)(P_tilde + (rho_tilde+P_tilde)(n.U_tilde)(n^nu U_tilde_nu))]",
+          "tag": "b_requires_author_choice"
+        },
+        {
+          "boundary_divergence_result": "Yields sourced flux jumps: [j_n] = sigma_J^{surf}, [s j_n] = sigma_S^{surf}, [beta_A j_n] = sigma_alpha_A^{surf}",
+          "bulk_eom_used": "Bulk J^mu-EOM + explicit B_{surf,Brown} specification",
+          "class_id": "B4_brown_surface_action_transfer",
+          "condition": "Nonzero Brown surface action B_{surf,Brown} on Sigma (phase transition / surface particle or entropy source)",
+          "ref": "SURF-BROWN, D5 (S2), SURF-SRC",
+          "shape_variation_brown_term": "Adds F_{surf,Brown} to the shape-variation balance",
+          "tag": "b_requires_author_choice"
+        }
+      ],
+      "checks": {
+        "brown_disformal_impermeable_eq_minus_exp_maphi_Ptilde": true,
+        "brown_gr_impermeable_reduces_to_minus_jump_P": true,
+        "brown_gr_moving_boundary_eq_minus_jump_Tnn": true,
+        "brown_onshell_lagrangian_eq_sqgt_P": true,
+        "brown_potential_ibp_divergence_exact": true,
+        "disformal_det_ratio_exp_minus_2a_phi": true,
+        "gr_continuous_K_implies_jump_Lgrav_zero": true,
+        "gr_hamiltonian_constraint_links_jump_Lgrav_to_jump_Tnn": true,
+        "gr_israel_algebraic_identity_jump_Lgrav_eq_Kbar_dot_S": true
+      },
+      "explicit_bulk_eom_dependencies": {
+        "brown_onshell_L": "Uses bulk J^mu-EOM: mu_tilde * U_tilde_mu + d_mu phi_B + s d_mu theta_B + beta_A d_mu alpha^A = 0",
+        "gr_Tnn_normal_equation": "Uses bulk Hamiltonian constraint G_nn = (1/2)(K^2 - K_ab K^ab - R^(3)) = 8*pi*G_s*T_nn together with [gamma_ab] = 0 (=> [R^(3)] = 0) and Israel definition of S_ab",
+        "gr_fluid_P_eq_0": "Uses shell-free K^+_{ab} = K^-_{ab} (=> [T_nn] = 0), impermeable boundary j_n = 0 (=> U_n = 0, [T_nn] = [P]), and vacuum exterior P^+ = 0",
+        "tal_coupled_shape_equation": "STILL UNCLARIFIED (UNC-SHAPE-TAL): full coupled TAL moving-boundary normal equation combining disformal Brown, aether B_{ae,eff}, scalar, and K0[gamma] remains open."
+      },
+      "formulas": {
+        "brown_boundary_term": "delta_pot S_Brown|_Sigma = -int_Sigma d^3y sqrt(|gamma|) [ j_n (delta phi_B + s delta theta_B + beta_A delta alpha^A) ]_-^+",
+        "brown_onshell_lagrangian": "L_Brown|_{on-shell} = sqrt(-g_tilde) P_tilde = sqrt(-g) exp(-a*phi) P_tilde",
+        "disformal_brown_shape_term": "coeff(delta l)|_{Brown} = -[ exp(-a*phi) ( P_tilde + (rho_tilde + P_tilde) (n_mu U_tilde^mu) (n^nu U_tilde_nu) ) ]",
+        "gr_shell_free_impermeable_eom": "[P] = 0 (vacuum exterior => P^-|_Sigma = 0)",
+        "gr_thin_shell_normal_eom": "K_bar^{ab} S_{ab} = [T_{nn}] (uses bulk Hamiltonian constraint G_nn = 8*pi*G_s*T_nn and [gamma_ab] = 0)"
+      }
+    },
+    "checks": {
+      "aether_Pi_g_exact_40_comps_fixed_sample": true,
+      "aether_Pi_u_exact_16_comps_fixed_sample": true,
+      "brown_disformal_impermeable_eq_minus_exp_maphi_Ptilde": true,
+      "brown_gr_impermeable_reduces_to_minus_jump_P": true,
+      "brown_gr_moving_boundary_eq_minus_jump_Tnn": true,
+      "brown_onshell_lagrangian_eq_sqgt_P": true,
+      "brown_potential_ibp_divergence_exact": true,
+      "disformal_brown_zero_ibp_for_g_u_phi": true,
+      "disformal_det_ratio_exp_minus_2a_phi": true,
+      "eh_ghy_brown_york_00_exact": true,
+      "eh_ghy_brown_york_01_exact": true,
+      "eh_ghy_brown_york_11_exact": true,
+      "eh_ghy_brown_york_22_exact": true,
+      "gc_4d_to_3d_defect_zero": true,
+      "gc_an_dot_n_zero": true,
+      "gc_an_r_zero": true,
+      "gc_inverse_ok": true,
+      "ghy_no_d_r_delta_Nr": true,
+      "ghy_no_d_r_delta_beta_t": true,
+      "ghy_no_d_r_delta_beta_th": true,
+      "gr_continuous_K_implies_jump_Lgrav_zero": true,
+      "gr_hamiltonian_constraint_links_jump_Lgrav_to_jump_Tnn": true,
+      "gr_israel_algebraic_identity_jump_Lgrav_eq_Kbar_dot_S": true,
+      "jc_all_ingredients_three_way_tagged": true,
+      "radial_aether_B_eff_rr_leading_order_v2": true,
+      "radial_aether_B_eff_rr_nonzero": true,
+      "radial_aether_B_eff_rt_leading_order_v3": true,
+      "radial_aether_B_eff_rt_nonzero": true,
+      "scalar_Pi_phi_exact_4_comps_fixed_sample": true,
+      "static_sph_B_eff_phph_zero": true,
+      "static_sph_B_eff_rr_zero": true,
+      "static_sph_B_eff_rt_zero": true,
+      "static_sph_B_eff_thth_zero": true,
+      "static_sph_B_eff_tt_c14_coeff_consistency": true,
+      "unc_ae_gna_exact_4d_identity_all_4_comps": true
+    },
+    "gauss_codazzi_and_ghy": {
+      "checked_class_limits": "fixed-base two-coordinate (r, theta) block radial-ADM metric with two shift components (beta^t, beta^theta) \u2014 not an arbitrary 10-component 4D metric family",
+      "checks": {
+        "eh_ghy_brown_york_00_exact": true,
+        "eh_ghy_brown_york_01_exact": true,
+        "eh_ghy_brown_york_11_exact": true,
+        "eh_ghy_brown_york_22_exact": true,
+        "gc_4d_to_3d_defect_zero": true,
+        "gc_an_dot_n_zero": true,
+        "gc_an_r_zero": true,
+        "gc_inverse_ok": true,
+        "ghy_no_d_r_delta_Nr": true,
+        "ghy_no_d_r_delta_beta_t": true,
+        "ghy_no_d_r_delta_beta_th": true
+      },
+      "formulas": {
+        "gauss_codazzi": "R^(4) = R^(3) + K^2 - K_{ab} K^{ab} - 2 nabla_mu (n^mu K - a_n^mu)",
+        "gr_israel_limit": "[K_{ab} - K gamma_{ab}] = -8*pi*G_s S_{ab}",
+        "one_sided_eh_ghy_boundary": "delta(S_EH + B_GHY)|_{Sigma, M^-} = -(1/(16*pi*G_s)) int_Sigma sqrt(|gamma|) (K^{ab} - K gamma^{ab})^- delta gamma_{ab} d^3y",
+        "two_sided_eh_ghy_boundary": "delta(S_EH + B_GHY)|_{Sigma, M^- + M^+} = +(1/(16*pi*G_s)) int_Sigma sqrt(|gamma|) [K^{ab} - K gamma^{ab}] delta gamma_{ab} d^3y"
+      }
+    },
+    "junction_conditions_tagged": [
+      {
+        "equation": "[K^{ab} - K gamma^{ab} - B_{ae,eff}^{n ab}] + delta B_{K0,ct}^{ab} = -8*pi*G_s S^{ab}",
+        "ingredients": [
+          {
+            "category": "a_follows_from_action",
+            "ref": "ACT-01",
+            "term": "[K^{ab} - K gamma^{ab}] (EH+GHY Brown-York momentum)"
+          },
+          {
+            "category": "a_follows_from_action",
+            "ref": "ACT-02, ACT-03, ACT-06",
+            "term": "-[B_{ae,eff}^{n ab}] (aether Christoffel + unit-norm shift)"
+          },
+          {
+            "category": "b_requires_author_choice",
+            "ref": "D4 (conditional UNC-REF-K0 if Ref-kov)",
+            "term": "delta B_{K0}^{ab} (K0 reference subtraction)"
+          },
+          {
+            "category": "b_requires_author_choice",
+            "ref": "D3 (M1-min vs M1-ct)",
+            "term": "delta B_{ae,ct}^{ab} (non-minimal aether counterterm)"
+          },
+          {
+            "category": "b_requires_author_choice",
+            "ref": "D5 (S1 vs S2), SURF-SRC",
+            "term": "-8*pi*G_s S^{ab} (surface stress-energy tensor)"
+          },
+          {
+            "category": "b_requires_author_choice",
+            "ref": "SURF-DATA",
+            "term": "Free vs fixed delta gamma_{ab} on Sigma"
+          }
+        ],
+        "options_carried_in_parallel": [
+          "D5/S1 (shell-free: S^{ab} = 0) vs D5/S2 (thin shell: S^{ab} != 0)",
+          "D3/M1-min (B_{ae,ct} = 0) vs D3/M1-ct (B_{ae,ct} != 0)",
+          "D4/Ref-kov vs D4/Ref-Mink (K0 subtraction)",
+          "KA-2 Level 1 (g_tr = g_{r theta} = 0) vs KA-2 Level 2 (general off-diagonal)"
+        ],
+        "sector": "metric_tangential",
+        "variation": "delta gamma_{ab} (induced 3-metric on Sigma)"
+      },
+      {
+        "equation": "-[B_{ae,eff}^{n na}] = [(n.u) e_a^mu (P_perp J^n)_mu] (+ delta B_{ct}^{na} = 8*pi*G_s S^{na}); -[B_{ae,eff}^{n nn}] = [(n.u) n^mu (P_perp J^n)_mu] (+ delta B_{ct}^{nn} = 8*pi*G_s S^{nn})",
+        "ingredients": [
+          {
+            "category": "a_follows_from_action",
+            "ref": "ACT-01",
+            "term": "Zero EH+GHY contribution to delta g_{na}, delta g_{nn}"
+          },
+          {
+            "category": "a_follows_from_action",
+            "ref": "UNC-AE-GNA (reclassified in v1.1)",
+            "term": "Exact 4D identity n_rho B_{ae,eff}^{n rho sigma} = -(n.u)(P_perp J^n)^sigma; leading orders O(v^2) (nn, n_theta) and O(v^3) (n_t), zero at O(v^1); no independent condition when n.u continuous and [(P_perp J^n)_mu]=0"
+          },
+          {
+            "category": "b_requires_author_choice",
+            "ref": "SURF-DATA, SURF-SRC, D3, D5, KA-2",
+            "term": "Gauge fixing vs free delta g_{na}, delta g_{nn}, surface sources, and non-minimal counterterm"
+          }
+        ],
+        "options_carried_in_parallel": [
+          "Continuous n.u and source-free aether [(P_perp J^n)_mu] = 0 => BOTH jumps vanish identically at all orders (no independent junction condition)",
+          "Nonzero aether surface source j_perp^{surf} != 0, discontinuous n.u, or D3/M1-ct counterterm => compatibility relation with surface sources"
+        ],
+        "sector": "metric_normal",
+        "variation": "delta g_{na}, delta g_{nn} (normal-tangential and normal-normal metric components on Sigma)"
+      },
+      {
+        "equation": "[P_perp^nu_mu J^n_nu] + delta B_{ae,ct,mu} = 8*pi*G_s j_{perp,mu}^{surf}",
+        "ingredients": [
+          {
+            "category": "a_follows_from_action",
+            "ref": "ACT-02, ACT-03, ACT-06",
+            "term": "[P_perp^nu_mu J^n_nu] (projected normal aether flux)"
+          },
+          {
+            "category": "b_requires_author_choice",
+            "ref": "D3",
+            "term": "delta B_{ae,ct,mu} (non-minimal aether counterterm)"
+          },
+          {
+            "category": "b_requires_author_choice",
+            "ref": "D5 (S1 vs S2), SURF-SRC",
+            "term": "j_{perp,mu}^{surf} (aether surface source)"
+          },
+          {
+            "category": "b_requires_author_choice",
+            "ref": "SURF-DATA",
+            "term": "Free vs fixed delta u_perp^mu on Sigma"
+          }
+        ],
+        "options_carried_in_parallel": [
+          "D5/S1 (j_{perp,mu}^{surf} = 0) vs D5/S2 (j_{perp,mu}^{surf} != 0)",
+          "D3/M1-min vs D3/M1-ct",
+          "General (c1,c2,c3,c4) vs locked TAL c3 = -c1 slice"
+        ],
+        "sector": "aether_field",
+        "variation": "delta u_perp^mu (unit-norm-orthogonal aether variation, u_mu delta u_perp^mu = 0)"
+      },
+      {
+        "equation": "[partial_n phi] = 4*pi*G_s sigma_phi",
+        "ingredients": [
+          {
+            "category": "a_follows_from_action",
+            "ref": "ACT-04",
+            "term": "(1/(4*pi*G_s)) sqrt(|gamma|) [partial_n phi]"
+          },
+          {
+            "category": "a_follows_from_action",
+            "ref": "ACT-04 (narrow claim)",
+            "term": "Zero bulk-to-boundary IBP contribution from algebraic g_tilde(g, u, phi) for (delta g, delta u, delta phi)"
+          },
+          {
+            "category": "b_requires_author_choice",
+            "ref": "D5 (S1 vs S2), SURF-SRC",
+            "term": "sigma_phi (scalar surface charge)"
+          },
+          {
+            "category": "b_requires_author_choice",
+            "ref": "SURF-DATA",
+            "term": "Free vs fixed delta phi on Sigma"
+          }
+        ],
+        "options_carried_in_parallel": [
+          "D5/S1 (sigma_phi = 0 => [partial_n phi] = 0) vs D5/S2 (sigma_phi != 0)"
+        ],
+        "sector": "scalar_field",
+        "variation": "delta phi (scalar field on Sigma)"
+      },
+      {
+        "equation": "delta_pot S_Brown|_Sigma = -int_Sigma sqrt(|gamma|) [ j_n (delta phi_B + s delta theta_B + beta_A delta alpha^A) ]_-^+  (+ delta B_{surf,Brown})",
+        "ingredients": [
+          {
+            "category": "a_follows_from_action",
+            "ref": "ACT-07 (v1.1 FV01)",
+            "term": "Exact boundary divergence d_mu{J^mu(delta phi_B + s delta theta_B + beta_A delta alpha^A)} and on-shell L_Brown = sqrt(-g_tilde) P_tilde"
+          },
+          {
+            "category": "b_requires_author_choice",
+            "ref": "SURF-BROWN, D5, D6",
+            "term": "Selection of admissible Brown variational class (B1 vs B2 vs B3 vs B4) on Sigma and on any interior EOS interface r_k"
+          }
+        ],
+        "options_carried_in_parallel": [
+          "B1: impermeable/comoving boundary j_n^+ = j_n^- = 0",
+          "B2: fixed potential data (Delta psi = 0 or delta psi = 0)",
+          "B3: continuous potentials => flux continuity [j_n]=0, [s j_n]=0, [beta_A j_n]=0",
+          "B4: nonzero Brown surface action B_{surf,Brown} => sourced flux jumps"
+        ],
+        "sector": "brown_fluid_potentials",
+        "variation": "delta phi_B, delta theta_B, delta alpha^A (independent Brown fluid potentials on Sigma)"
+      },
+      {
+        "equation": "GR limit (using bulk Hamiltonian constraint & J^mu-EOM): K_bar^{ab} S_{ab} = [T_{nn}], shell-free impermeable: [P] = 0; TAL coupled equation: -[L_grav_eff + L_ae + L_phi + L_Brown] + boundary-shift + F_surf = 0 (open: UNC-SHAPE-TAL)",
+        "ingredients": [
+          {
+            "category": "a_follows_from_action",
+            "ref": "ACT-01, ACT-07 (v1.1 FV01)",
+            "term": "GR normal equation K_bar^{ab} S_{ab} = [T_{nn}] and shell-free impermeable [P] = 0 (using bulk Hamiltonian constraint, [gamma_ab]=0, and bulk J^mu-EOM); disformal Brown term -[exp(-a*phi)(P_tilde + (rho_tilde+P_tilde)(n.U_tilde)(n^nu U_tilde_nu))]"
+          },
+          {
+            "category": "c_still_unclarified",
+            "ref": "UNC-SHAPE-TAL (v1.1 FV01)",
+            "term": "Full coupled nonlinear TAL moving-boundary shape equation including B_{ae,eff}, scalar, and K0[gamma]"
+          },
+          {
+            "category": "b_requires_author_choice",
+            "ref": "D5 (S1 vs S2), SURF-SRC, SURF-BROWN",
+            "term": "F_surf (normal variation of physical surface action B_surf)"
+          },
+          {
+            "category": "b_requires_author_choice",
+            "ref": "SURF-XI2, SURF-DATA",
+            "term": "Surface deformation parameter xi2 / physical stellar surface definition"
+          },
+          {
+            "category": "b_requires_author_choice",
+            "ref": "D6 (E-I vs E-II)",
+            "term": "Interior EOS node interfaces r_k (whether extra surfaces exist inside r < R)"
+          }
+        ],
+        "options_carried_in_parallel": [
+          "Shell-free impermeable fluid boundary (F_surf = 0, j_n = 0, GR: [P] = 0 => P^-|_Sigma = 0) vs thin-shell surface (F_surf != 0)",
+          "Prescribed off-shell xi2 = 0 and xi2 = 1/4 vs dynamically determined xi2"
+        ],
+        "sector": "surface_position",
+        "variation": "delta l = n_mu delta x^mu (normal displacement of Sigma: r = R + eps2 xi2 P2(cos theta))"
+      }
+    ]
+  },
+  "step2b_ansatz_verification": {
+    "checked_class_limits": {
+      "israel_level2_subset": "Level-2 Israel v1.2 cross-check is restricted to eps2-degree <= 1 (_enc_l2_e1 common subset); eps2^2 ansatz control is a separate internal check",
+      "profiles": "14 specific prescribed off-shell DE7 test profiles at a fixed surface jet point (not full Cartesian product of profiles/options)"
+    },
+    "checks": {
+      "de7_ansatz_unc_ae_gna_exact_orders_v2_v3_and_zero_at_v1": true,
+      "israel_v1_2_crosscheck_l1_mm_Jn": true,
+      "israel_v1_2_crosscheck_l1_mm_K": true,
+      "israel_v1_2_crosscheck_l1_mm_Ktr": true,
+      "israel_v1_2_crosscheck_l1_mm_gamma": true,
+      "israel_v1_2_crosscheck_l1_sph_Jn": true,
+      "israel_v1_2_crosscheck_l1_sph_K": true,
+      "israel_v1_2_crosscheck_l1_sph_Ktr": true,
+      "israel_v1_2_crosscheck_l1_sph_gamma": true,
+      "israel_v1_2_crosscheck_l2_eps_r_e1_subset_Jn": true,
+      "israel_v1_2_crosscheck_l2_eps_r_e1_subset_K": true,
+      "israel_v1_2_crosscheck_l2_eps_r_e1_subset_Ktr": true,
+      "israel_v1_2_crosscheck_l2_eps_r_e1_subset_gamma": true,
+      "l1_mm_xi0_orig_minus_gauss_codazzi_zero": true,
+      "l1_mm_xi0_orig_minus_geometry_ok": true,
+      "l1_mm_xi0_orig_minus_two_way_B_christoffel_exact": true,
+      "l1_mm_xi0_orig_minus_two_way_J_component_EL_exact": true,
+      "l1_mm_xi0_orig_minus_unc_ae_gna_identity_exact": true,
+      "l1_mm_xi0_orig_plus_gauss_codazzi_zero": true,
+      "l1_mm_xi0_orig_plus_geometry_ok": true,
+      "l1_mm_xi0_orig_plus_two_way_B_christoffel_exact": true,
+      "l1_mm_xi0_orig_plus_two_way_J_component_EL_exact": true,
+      "l1_mm_xi0_orig_plus_unc_ae_gna_identity_exact": true,
+      "l1_mm_xi14_orig_minus_gauss_codazzi_zero": true,
+      "l1_mm_xi14_orig_minus_geometry_ok": true,
+      "l1_mm_xi14_orig_minus_two_way_B_christoffel_exact": true,
+      "l1_mm_xi14_orig_minus_two_way_J_component_EL_exact": true,
+      "l1_mm_xi14_orig_minus_unc_ae_gna_identity_exact": true,
+      "l1_mm_xi14_orig_plus_gauss_codazzi_zero": true,
+      "l1_mm_xi14_orig_plus_geometry_ok": true,
+      "l1_mm_xi14_orig_plus_two_way_B_christoffel_exact": true,
+      "l1_mm_xi14_orig_plus_two_way_J_component_EL_exact": true,
+      "l1_mm_xi14_orig_plus_unc_ae_gna_identity_exact": true,
+      "l1_mm_xi14_tilde_plus_gauss_codazzi_zero": true,
+      "l1_mm_xi14_tilde_plus_geometry_ok": true,
+      "l1_mm_xi14_tilde_plus_two_way_B_christoffel_exact": true,
+      "l1_mm_xi14_tilde_plus_two_way_J_component_EL_exact": true,
+      "l1_mm_xi14_tilde_plus_unc_ae_gna_identity_exact": true,
+      "l1_sph_minus_gauss_codazzi_zero": true,
+      "l1_sph_minus_geometry_ok": true,
+      "l1_sph_minus_two_way_B_christoffel_exact": true,
+      "l1_sph_minus_two_way_J_component_EL_exact": true,
+      "l1_sph_minus_unc_ae_gna_identity_exact": true,
+      "l1_sph_plus_gauss_codazzi_zero": true,
+      "l1_sph_plus_geometry_ok": true,
+      "l1_sph_plus_two_way_B_christoffel_exact": true,
+      "l1_sph_plus_two_way_J_component_EL_exact": true,
+      "l1_sph_plus_unc_ae_gna_identity_exact": true,
+      "l2_Delta_tt_xi14_plus_gauss_codazzi_zero": true,
+      "l2_Delta_tt_xi14_plus_geometry_ok": true,
+      "l2_Delta_tt_xi14_plus_two_way_B_christoffel_exact": true,
+      "l2_Delta_tt_xi14_plus_two_way_J_component_EL_exact": true,
+      "l2_Delta_tt_xi14_plus_unc_ae_gna_identity_exact": true,
+      "l2_all_xi14_plus_gauss_codazzi_zero": true,
+      "l2_all_xi14_plus_geometry_ok": true,
+      "l2_all_xi14_plus_two_way_B_christoffel_exact": true,
+      "l2_all_xi14_plus_two_way_J_component_EL_exact": true,
+      "l2_all_xi14_plus_unc_ae_gna_identity_exact": true,
+      "l2_eps_r_xi0_minus_gauss_codazzi_zero": true,
+      "l2_eps_r_xi0_minus_geometry_ok": true,
+      "l2_eps_r_xi0_minus_two_way_B_christoffel_exact": true,
+      "l2_eps_r_xi0_minus_two_way_J_component_EL_exact": true,
+      "l2_eps_r_xi0_minus_unc_ae_gna_identity_exact": true,
+      "l2_eps_r_xi0_plus_gauss_codazzi_zero": true,
+      "l2_eps_r_xi0_plus_geometry_ok": true,
+      "l2_eps_r_xi0_plus_two_way_B_christoffel_exact": true,
+      "l2_eps_r_xi0_plus_two_way_J_component_EL_exact": true,
+      "l2_eps_r_xi0_plus_unc_ae_gna_identity_exact": true,
+      "l2_eps_r_xi14_minus_gauss_codazzi_zero": true,
+      "l2_eps_r_xi14_minus_geometry_ok": true,
+      "l2_eps_r_xi14_minus_two_way_B_christoffel_exact": true,
+      "l2_eps_r_xi14_minus_two_way_J_component_EL_exact": true,
+      "l2_eps_r_xi14_minus_unc_ae_gna_identity_exact": true,
+      "l2_eps_r_xi14_plus_gauss_codazzi_zero": true,
+      "l2_eps_r_xi14_plus_geometry_ok": true,
+      "l2_eps_r_xi14_plus_two_way_B_christoffel_exact": true,
+      "l2_eps_r_xi14_plus_two_way_J_component_EL_exact": true,
+      "l2_eps_r_xi14_plus_unc_ae_gna_identity_exact": true,
+      "l2_eps_rt_xi14_plus_gauss_codazzi_zero": true,
+      "l2_eps_rt_xi14_plus_geometry_ok": true,
+      "l2_eps_rt_xi14_plus_two_way_B_christoffel_exact": true,
+      "l2_eps_rt_xi14_plus_two_way_J_component_EL_exact": true,
+      "l2_eps_rt_xi14_plus_unc_ae_gna_identity_exact": true
+    },
+    "configs_tested": [
+      "l1_sph_plus",
+      "l1_sph_minus",
+      "l1_mm_xi14_orig_plus",
+      "l1_mm_xi14_orig_minus",
+      "l1_mm_xi14_tilde_plus",
+      "l1_mm_xi0_orig_plus",
+      "l1_mm_xi0_orig_minus",
+      "l2_eps_r_xi14_plus",
+      "l2_eps_r_xi14_minus",
+      "l2_eps_rt_xi14_plus",
+      "l2_Delta_tt_xi14_plus",
+      "l2_all_xi14_plus",
+      "l2_eps_r_xi0_plus",
+      "l2_eps_r_xi0_minus"
+    ],
+    "israel_v1_2_reference_sha256": "c3311e4ef0e90515167b167b1c9cb3d792133064d97e4eedba1347b1c6f58d31",
+    "role": "same-author two-way internal control (Method 1 covariant vs Method 2 direct component-level EL derivative from I1..I4), NOT external independent validation",
+    "summary_by_config": {
+      "l1_mm_xi0_orig_minus": {
+        "B_nn_and_B_na_vanish_at_v0_and_v1": true,
+        "gauss_codazzi_zero": true,
+        "min_v_order_B_nn": 2,
+        "min_v_order_B_nph": null,
+        "min_v_order_B_nt": 3,
+        "min_v_order_B_nth": 2,
+        "two_way_B_diff_count": 0,
+        "two_way_J_component_EL_diff_count": 0,
+        "unc_ae_gna_identity_diff_count": 0
+      },
+      "l1_mm_xi0_orig_plus": {
+        "B_nn_and_B_na_vanish_at_v0_and_v1": true,
+        "gauss_codazzi_zero": true,
+        "min_v_order_B_nn": 2,
+        "min_v_order_B_nph": null,
+        "min_v_order_B_nt": 3,
+        "min_v_order_B_nth": 2,
+        "two_way_B_diff_count": 0,
+        "two_way_J_component_EL_diff_count": 0,
+        "unc_ae_gna_identity_diff_count": 0
+      },
+      "l1_mm_xi14_orig_minus": {
+        "B_nn_and_B_na_vanish_at_v0_and_v1": true,
+        "gauss_codazzi_zero": true,
+        "min_v_order_B_nn": 2,
+        "min_v_order_B_nph": null,
+        "min_v_order_B_nt": 3,
+        "min_v_order_B_nth": 2,
+        "two_way_B_diff_count": 0,
+        "two_way_J_component_EL_diff_count": 0,
+        "unc_ae_gna_identity_diff_count": 0
+      },
+      "l1_mm_xi14_orig_plus": {
+        "B_nn_and_B_na_vanish_at_v0_and_v1": true,
+        "gauss_codazzi_zero": true,
+        "min_v_order_B_nn": 2,
+        "min_v_order_B_nph": null,
+        "min_v_order_B_nt": 3,
+        "min_v_order_B_nth": 2,
+        "two_way_B_diff_count": 0,
+        "two_way_J_component_EL_diff_count": 0,
+        "unc_ae_gna_identity_diff_count": 0
+      },
+      "l1_mm_xi14_tilde_plus": {
+        "B_nn_and_B_na_vanish_at_v0_and_v1": true,
+        "gauss_codazzi_zero": true,
+        "min_v_order_B_nn": 2,
+        "min_v_order_B_nph": null,
+        "min_v_order_B_nt": 3,
+        "min_v_order_B_nth": 2,
+        "two_way_B_diff_count": 0,
+        "two_way_J_component_EL_diff_count": 0,
+        "unc_ae_gna_identity_diff_count": 0
+      },
+      "l1_sph_minus": {
+        "B_nn_and_B_na_vanish_at_v0_and_v1": true,
+        "gauss_codazzi_zero": true,
+        "min_v_order_B_nn": null,
+        "min_v_order_B_nph": null,
+        "min_v_order_B_nt": null,
+        "min_v_order_B_nth": null,
+        "two_way_B_diff_count": 0,
+        "two_way_J_component_EL_diff_count": 0,
+        "unc_ae_gna_identity_diff_count": 0
+      },
+      "l1_sph_plus": {
+        "B_nn_and_B_na_vanish_at_v0_and_v1": true,
+        "gauss_codazzi_zero": true,
+        "min_v_order_B_nn": null,
+        "min_v_order_B_nph": null,
+        "min_v_order_B_nt": null,
+        "min_v_order_B_nth": null,
+        "two_way_B_diff_count": 0,
+        "two_way_J_component_EL_diff_count": 0,
+        "unc_ae_gna_identity_diff_count": 0
+      },
+      "l2_Delta_tt_xi14_plus": {
+        "B_nn_and_B_na_vanish_at_v0_and_v1": true,
+        "gauss_codazzi_zero": true,
+        "min_v_order_B_nn": 2,
+        "min_v_order_B_nph": null,
+        "min_v_order_B_nt": 3,
+        "min_v_order_B_nth": 2,
+        "two_way_B_diff_count": 0,
+        "two_way_J_component_EL_diff_count": 0,
+        "unc_ae_gna_identity_diff_count": 0
+      },
+      "l2_all_xi14_plus": {
+        "B_nn_and_B_na_vanish_at_v0_and_v1": true,
+        "gauss_codazzi_zero": true,
+        "min_v_order_B_nn": 2,
+        "min_v_order_B_nph": null,
+        "min_v_order_B_nt": 3,
+        "min_v_order_B_nth": 2,
+        "two_way_B_diff_count": 0,
+        "two_way_J_component_EL_diff_count": 0,
+        "unc_ae_gna_identity_diff_count": 0
+      },
+      "l2_eps_r_xi0_minus": {
+        "B_nn_and_B_na_vanish_at_v0_and_v1": true,
+        "gauss_codazzi_zero": true,
+        "min_v_order_B_nn": 2,
+        "min_v_order_B_nph": null,
+        "min_v_order_B_nt": 3,
+        "min_v_order_B_nth": 2,
+        "two_way_B_diff_count": 0,
+        "two_way_J_component_EL_diff_count": 0,
+        "unc_ae_gna_identity_diff_count": 0
+      },
+      "l2_eps_r_xi0_plus": {
+        "B_nn_and_B_na_vanish_at_v0_and_v1": true,
+        "gauss_codazzi_zero": true,
+        "min_v_order_B_nn": 2,
+        "min_v_order_B_nph": null,
+        "min_v_order_B_nt": 3,
+        "min_v_order_B_nth": 2,
+        "two_way_B_diff_count": 0,
+        "two_way_J_component_EL_diff_count": 0,
+        "unc_ae_gna_identity_diff_count": 0
+      },
+      "l2_eps_r_xi14_minus": {
+        "B_nn_and_B_na_vanish_at_v0_and_v1": true,
+        "gauss_codazzi_zero": true,
+        "min_v_order_B_nn": 2,
+        "min_v_order_B_nph": null,
+        "min_v_order_B_nt": 3,
+        "min_v_order_B_nth": 2,
+        "two_way_B_diff_count": 0,
+        "two_way_J_component_EL_diff_count": 0,
+        "unc_ae_gna_identity_diff_count": 0
+      },
+      "l2_eps_r_xi14_plus": {
+        "B_nn_and_B_na_vanish_at_v0_and_v1": true,
+        "gauss_codazzi_zero": true,
+        "min_v_order_B_nn": 2,
+        "min_v_order_B_nph": null,
+        "min_v_order_B_nt": 3,
+        "min_v_order_B_nth": 2,
+        "two_way_B_diff_count": 0,
+        "two_way_J_component_EL_diff_count": 0,
+        "unc_ae_gna_identity_diff_count": 0
+      },
+      "l2_eps_rt_xi14_plus": {
+        "B_nn_and_B_na_vanish_at_v0_and_v1": true,
+        "gauss_codazzi_zero": true,
+        "min_v_order_B_nn": 2,
+        "min_v_order_B_nph": null,
+        "min_v_order_B_nt": 3,
+        "min_v_order_B_nth": 2,
+        "two_way_B_diff_count": 0,
+        "two_way_J_component_EL_diff_count": 0,
+        "unc_ae_gna_identity_diff_count": 0
+      }
+    }
+  },
+  "step3_closure_analysis": {
+    "checks": {
+      "closure_all_five_orders_covered": true,
+      "closure_all_missing_items_tagged": true,
+      "closure_all_orders_have_ode_accounting": true,
+      "closure_bvp_honestly_marked_open": true,
+      "closure_jacobian_rank_honestly_unproved": true,
+      "closure_l2_six_listed_relations_balance_not_established": true,
+      "l2_conditional_gr_sublimit_rank_5_with_xi2_retained": true,
+      "l2_neg_drop_xi2_eq_drops_rank_to_4": true,
+      "r1_branch_S1_rank_5_on_constraint": true,
+      "r1_branch_S2a_prescribed_shell_rank_5_on_constraint": true,
+      "r1_branch_S2c_indep_P0_inconsistent_rank_6_aug": true,
+      "r1_exact_radial_hamiltonian_syzygy_all_S_and_c14": true,
+      "r1_gauge_quotient_rank_4_preserves_balance_1": true,
+      "r1_metric_jump_det_nonzero_for_c14_neq_2": true,
+      "r1_neg_drop_R4_or_R3_and_R6_rank_drops_to_4": true,
+      "r1_neg_off_constraint_rank_jumps_to_6": true,
+      "r1_neg_singular_c14_eq_2_rank_drops_to_4": true,
+      "r1_route1_canonical_matches_route2_covariant": true,
+      "r2_A3p_is_redundant_rank_stays_6": true,
+      "r2_global_n1_branch_G1_5_unknowns_rank_5_zero_row_E4": true,
+      "r2_global_n1_branch_G2_unfixed_chi_rank_5_nullspace_1": true,
+      "r2_global_n1_branch_G3_free_C1_rank_6": true,
+      "r2_local_6x6_rank_6_and_exact_det": true,
+      "r2_neg_c1_or_c2_zero_rank_drops_to_5": true,
+      "r2_neg_drop_any_one_local_eq_rank_drops_to_5": true,
+      "r2_route2_inverted_jumps_and_d_cancellation_in_A3p": true
+    },
+    "rank_analysis_v1_3": {
+      "checks": {
+        "l2_conditional_gr_sublimit_rank_5_with_xi2_retained": true,
+        "l2_neg_drop_xi2_eq_drops_rank_to_4": true,
+        "r1_branch_S1_rank_5_on_constraint": true,
+        "r1_branch_S2a_prescribed_shell_rank_5_on_constraint": true,
+        "r1_branch_S2c_indep_P0_inconsistent_rank_6_aug": true,
+        "r1_exact_radial_hamiltonian_syzygy_all_S_and_c14": true,
+        "r1_gauge_quotient_rank_4_preserves_balance_1": true,
+        "r1_metric_jump_det_nonzero_for_c14_neq_2": true,
+        "r1_neg_drop_R4_or_R3_and_R6_rank_drops_to_4": true,
+        "r1_neg_off_constraint_rank_jumps_to_6": true,
+        "r1_neg_singular_c14_eq_2_rank_drops_to_4": true,
+        "r1_route1_canonical_matches_route2_covariant": true,
+        "r2_A3p_is_redundant_rank_stays_6": true,
+        "r2_global_n1_branch_G1_5_unknowns_rank_5_zero_row_E4": true,
+        "r2_global_n1_branch_G2_unfixed_chi_rank_5_nullspace_1": true,
+        "r2_global_n1_branch_G3_free_C1_rank_6": true,
+        "r2_local_6x6_rank_6_and_exact_det": true,
+        "r2_neg_c1_or_c2_zero_rank_drops_to_5": true,
+        "r2_neg_drop_any_one_local_eq_rank_drops_to_5": true,
+        "r2_route2_inverted_jumps_and_d_cancellation_in_A3p": true
+      },
+      "l2_conditional_nonclosure": {
+        "checks": {
+          "l2_conditional_gr_sublimit_rank_5_with_xi2_retained": true,
+          "l2_neg_drop_xi2_eq_drops_rank_to_4": true
+        },
+        "conditional_gr_sublimit_rank": 5,
+        "neg_drop_xi2_eq_rank": 4,
+        "note": "In the specialized GR continuous-background sub-limit where K_RW is algebraically tied to (H0, H0') and E6 fixes xi2, the 6x5 Jacobian has rank 5 and dropping E6 drops rank to 4 (proving E6 cannot be dropped). This GR syzygy is NOT proved in coupled TAL because UNC-SHAPE-TAL, D4, D5/SURF-SRC, SURF-XI2, and SURF-BROWN remain open.",
+        "tal_status": "NON-CLOSURE MAP: net condition balance NOT ESTABLISHED in coupled TAL; independent_conditions = null (unknown); xi2 equation RETAINED; UNC-SHAPE-TAL OPEN."
+      },
+      "method_note": "Same-author internal symbolic (SymPy) controls via two distinct derivation routes plus negative controls; NOT external independent validation and NOT numerical BVP/stellar validation.",
+      "new_r1_static_spherical": {
+        "checks": {
+          "r1_branch_S1_rank_5_on_constraint": true,
+          "r1_branch_S2a_prescribed_shell_rank_5_on_constraint": true,
+          "r1_branch_S2c_indep_P0_inconsistent_rank_6_aug": true,
+          "r1_exact_radial_hamiltonian_syzygy_all_S_and_c14": true,
+          "r1_gauge_quotient_rank_4_preserves_balance_1": true,
+          "r1_metric_jump_det_nonzero_for_c14_neq_2": true,
+          "r1_neg_drop_R4_or_R3_and_R6_rank_drops_to_4": true,
+          "r1_neg_off_constraint_rank_jumps_to_6": true,
+          "r1_neg_singular_c14_eq_2_rank_drops_to_4": true,
+          "r1_route1_canonical_matches_route2_covariant": true
+        },
+        "metric_jump_det": "(c14 - 2)/(N0**2*R0**3)",
+        "ranks": {
+          "S1_GR_limit_c14_0": 5,
+          "S1_shell_free_on_Crad": 5,
+          "S2a_prescribed_shell_on_Crad": 5,
+          "S2c_indep_P0_augmented_rank": 6,
+          "gauge_quotiented_rank": 4,
+          "neg_drop_R3_and_R6_rank": 4,
+          "neg_drop_R3_only_rank": 5,
+          "neg_drop_R4_rank": 4,
+          "neg_off_constraint_rank": 6,
+          "neg_singular_c14_eq_2_rank": 4
+        },
+        "syzygy_identity": "[e^{-a phi} P_tilde] + bar(d_n phi) sigma_phi - bar(K^{ab}) S_{ab} == (1/(16 pi G_s)) ([C_rad] + 2 N^2 bar(K^t_t)(J_tt + 8 pi G_s S^{tt}) - 4 R^2 bar(K^th_th)(J_thth + 8 pi G_s S^{thth}) - 4 bar(d_n phi)([d_n phi] - 4 pi G_s sigma_phi))",
+        "three_way_classification": {
+          "a_follows_from_action": [
+            "Route 1 (1D reduced canonical action) and Route 2 (direct 4D tensor components K^{ab}-K gamma^{ab}-B_{ae,eff}^{n ab}) agree identically.",
+            "Metric jump sub-matrix (R2=[K^{tt}-K gamma^{tt}-B^{n tt}], R3=[K^{thth}-K gamma^{thth}]) w.r.t. ([1/L], [N'/(LN)]) has det = (c14 - 2)/(N^2 R^3), invertible for all 0 <= c14 < 2.",
+            "Exact syzygy on [C_rad]=0 holds for BOTH S_ab=0 AND S_ab!=0 (and all c14!=2): the 6th relation R6 (normal balance [P_eff]+bar(d_n phi) sigma_phi = bar(K^{ab}) S_{ab}) is an exact linear combination of R2, R3, R5 modulo [C_rad]=0. Thus {R1..R6} has exact local Jacobian rank 5 (not 6), correcting the v1.1/v1.2 note that restricted the link to S_ab=0.",
+            "Gauge invariance of the count: keeping interior N_c and R1=[N]=0 gives 6 params and rank 5 (6-5=1); quotienting N->lambda N first removes N_c and R1 together, giving 5 params and rank 4 (5-4=1). Never double-subtract."
+          ],
+          "b_requires_author_choice": [
+            "Branch S1 (D5/S1: S_ab=0, sigma_phi=0; SURF-BROWN B1 impermeable j_n=0): 6 bulk/surface params, local rank 5 -> formal local balance 6-5=1 (1-param family in P_c).",
+            "Branch S2a (D5/S2: S_ab!=0 with prescribed/fixed-action S^{tt}, S^{thth}, sigma_phi and thin-shell normal balance R6): 6 params, local rank 5 -> formal local balance 6-5=1.",
+            "Branch S2b (D5/S2: S_ab!=0 with unprescribed free shell parameters sigma_s, p_s): 6+2=8 params, local rank 5 -> formal local balance 8-5=3 until a surface EOS/action fixes them.",
+            "Branch S2c (D5/S2: S_ab!=0 with independent dP=0 instead of thin-shell normal balance): augmented rank 6 > 5 -> inconsistent unless bar(K^{ab}) S_{ab} = bar(d_n phi) sigma_phi.",
+            "SURF-BROWN B2/B3/B4 (j_n != 0) modifies P_eff and adds Brown potential jump conditions; D6 adds interior EOS nodes."
+          ],
+          "c_still_unclarified": [
+            "Global shooting Jacobian invertibility det(d(R1..R5)/d(N_c, phi_c, R, M_ext, Q_phi)) != 0 on a physical neutron-star EOS solution is NOT proved here.",
+            "Inherited G03 gate remains FAIL (0.0006336400706937403 > 1e-8)."
+          ]
+        }
+      },
+      "new_r2_l3_odd_parity": {
+        "checks": {
+          "r2_A3p_is_redundant_rank_stays_6": true,
+          "r2_global_n1_branch_G1_5_unknowns_rank_5_zero_row_E4": true,
+          "r2_global_n1_branch_G2_unfixed_chi_rank_5_nullspace_1": true,
+          "r2_global_n1_branch_G3_free_C1_rank_6": true,
+          "r2_local_6x6_rank_6_and_exact_det": true,
+          "r2_neg_c1_or_c2_zero_rank_drops_to_5": true,
+          "r2_neg_drop_any_one_local_eq_rank_drops_to_5": true,
+          "r2_route2_inverted_jumps_and_d_cancellation_in_A3p": true
+        },
+        "explicit_6_local_relations": [
+          {
+            "equation": "[w3]_R = 0",
+            "id": "C1",
+            "kind": "continuity"
+          },
+          {
+            "equation": "[b3]_R = 0",
+            "id": "C2",
+            "kind": "continuity"
+          },
+          {
+            "equation": "[A3]_R = 0",
+            "id": "C3",
+            "kind": "continuity"
+          },
+          {
+            "equation": "[Pi_{w3}^{tot}]_R = sigma_{w3,R} (equiv. [w3'] jump)",
+            "id": "F1",
+            "kind": "canonical-momentum flux"
+          },
+          {
+            "equation": "[Pi_{b3}^{tot}]_R = sigma_{b3,R} (equiv. [b3'] jump)",
+            "id": "F2",
+            "kind": "canonical-momentum flux"
+          },
+          {
+            "equation": "[Pi_{A3}^{tot}]_R = [C3^{(6)}]_R = C1 - C0 = sigma_{A3,R}",
+            "id": "F3",
+            "kind": "canonical-momentum flux"
+          }
+        ],
+        "local_6x6_det": "-3*R_s**4*c1*c2*exp(-2*lam)*exp(2*nu)/(49*Gs**2*(2*c1 - 1))",
+        "ranks": {
+          "global_n1_G1_5_unknowns_rank_given_detW_neq_0": 5,
+          "global_n1_G2_unfixed_chi_6_unknowns_rank_given_detW_neq_0": 5,
+          "global_n1_G3_free_C1_6_unknowns_rank_given_detW_neq_0": 6,
+          "local_6x6_rank": 6,
+          "local_with_redundant_A3p_7x6_rank": 6,
+          "neg_c1_0_rank": 5,
+          "neg_c2_0_rank": 5,
+          "neg_drop_each_local_eq_ranks": [
+            5,
+            5,
+            5,
+            5,
+            5,
+            5
+          ]
+        },
+        "redundant_7th_relation_from_v1_2_parenthetical": "[A3']_R is NOT an independent 4th flux condition; it is an exact algebraic consequence of (C1, C2, F2, F3) with exact d = 2*c1 - 1 cancellation.",
+        "three_way_classification": {
+          "a_follows_from_action": [
+            "Explicit 3 continuity + 3 canonical-momentum flux assignment: C1 [w3]=0, C2 [b3]=0, C3 [A3]=0, F1 [Pi_{w3}^{tot}]=sigma_{w3}, F2 [Pi_{b3}^{tot}]=sigma_{b3}, F3 [C3^{(6)}]=C1-C0=sigma_{A3}.",
+            "Local 6x6 Jacobian has exact rank 6 with det = -3 R^4 c1 c2 exp(2(nu-lam)) / (49 G_s^2 (2 c1 - 1)) (invertible for c1!=0, c2!=0, 2c1-1!=0).",
+            "Redundancy of [A3']: Route 2 inversion proves [A3']_R is algebraically determined by (C1, C2, F2, F3) with exact d = 2c1-1 cancellation; adding [A3'] keeps rank 6.",
+            "Exact bulk constant count (n=1, Level 1): 6 interior + 6 exterior = 12 bulk constants (4 homogeneous (w3,b3) + 1 charge C_j + 1 shift A_{3,j}^{int} per side).",
+            "Normal-metric aether terms B_{ae,eff}^{n nt} add NO independent junction condition on continuous-(n.u), source-free branches (UNC-AE-GNA v1.1)."
+          ],
+          "b_requires_author_choice": [
+            "Branch G1 (KA-1: A3(0)=0 fixes constant shift gauge chi; D1/W1 + D2/2A fix C0=C1=0): 12 - 4(interior) - 3(exterior) = 5 unknowns (a2, a4, d3, d5, A_{3,1}^{int}) vs 6 eqs; global 6x5 Jacobian has rank = rank(W_{l=3}) + 1 <= 5, with zero row F3 = global telescopic charge-compatibility E4 (C1 - C0 = sigma_{A3,R}). Under D5/S1 (sigma_{A3,R}=0), E4 is 0=0 identically (effective 5 vs 5); under D5/S2 (sigma_{A3,R}!=0) with C0=C1=0, E4 is inconsistent unless D2/2C sets C1 = sigma_{A3,R}.",
+            "Branch G2 (KA-1 leaves chi unfixed; C0=C1=0): 6 unknowns vs 6 eqs; rank <= 5 with 1D gauge nullspace (0,0,0,0,1,1)^T and zero row E4.",
+            "Branch G3 (KA-1 fixes A3(0)=0; D2/2B leaves C1 free; C0=0): 6 unknowns vs 6 eqs; F3 fixes C1 = sigma_{A3,R}, giving rank = rank(W_{l=3}) + 2 <= 6.",
+            "Branch G4 (KA-1 fixes both A3(0)=0 and A_{3,inf}=0): adds 1 extra global integral constraint int_0^inf A3'(s) ds = 0.",
+            "Multi-surface n>=2 (D6) gives 6n-1 unknowns vs 6n eqs with 1 telescopic E4 constraint; KA-2 Level 2 adds off-diagonal metric variables (g_tr, g_{r th}) and delta_q B_rem."
+          ],
+          "c_still_unclarified": [
+            "Global Wronskian invertibility det(W_{l=3}) != 0 on a physical neutron-star background (open author choice D8 + physical stellar solution).",
+            "Conditional UNC-REF-K0, UNC-C1-NEQ-0, UNC-L2-BREM, driven endpoint compatibility E2-in, and inherited G03 FAIL."
+          ]
+        }
+      }
+    },
+    "sectors_by_order": [
+      {
+        "fields_each_side": "Interior: N(r), L(r), phi(r), P(r) [EOS rho(P)]; Exterior: N(r), L(r), phi(r) [vacuum P=0]; u^mu=(1/N,0,0,0) fixed by unit norm & spherical symmetry",
+        "missing_items": [
+          {
+            "category": "b_requires_author_choice",
+            "id": "D5 / SURF-SRC"
+          },
+          {
+            "category": "b_requires_author_choice",
+            "id": "D6"
+          },
+          {
+            "category": "b_requires_author_choice",
+            "id": "SURF-BROWN"
+          },
+          {
+            "category": "c_still_unclarified",
+            "id": "G03"
+          }
+        ],
+        "ode_accounting": {
+          "conditional_branches": {
+            "S1_shell_free_impermeable": "D5/S1 (S_ab=0, sigma_phi=0), SURF-BROWN B1 (j_n=0): 6 params, local rank 5 -> formal local balance 6-5=1 (5-4=1 gauge-quotiented).",
+            "S2a_shell_prescribed_sources": "D5/S2 (S_ab!=0 prescribed or fixed by surface action without new free params) + thin-shell normal balance R6: 6 params, local rank 5 -> formal local balance 6-5=1.",
+            "S2b_shell_free_parameters": "D5/S2 (S_ab!=0 with unprescribed free sigma_s, p_s): 6+2=8 params, local rank 5 -> formal local balance 8-5=3 until surface EOS/action fixes them.",
+            "S2c_shell_with_independent_P0": "D5/S2 (S_ab!=0) with independent dP=0 instead of thin-shell normal balance: augmented rank 6 > 5 -> inconsistent unless bar(K^{ab}) S_{ab} = bar(d_n phi) sigma_phi."
+          },
+          "exact_syzygy_identity": "[e^{-a phi} P_tilde] + bar(d_n phi) sigma_phi - bar(K^{ab}) S_{ab} == (1/(16 pi G_s)) ([C_rad] + 2 N^2 bar(K^t_t)(J_tt + 8 pi G_s S^{tt}) - 4 R^2 bar(K^th_th)(J_thth + 8 pi G_s S^{thth}) - 4 bar(d_n phi)([d_n phi] - 4 pi G_s sigma_phi))",
+          "exterior_asymptotic_breakdown": "N(inf)=1 (time-scale normalisation), phi(inf)=phi_inf (fixed asymptotic scalar); leaves 2 free exterior parameters (M_ext, Q_phi)",
+          "exterior_asymptotic_conditions": 2,
+          "exterior_ode_breakdown": "N'(r) [via C_rad=0], L'(r) [1st], phi''(r) [2nd]; total 4 integration constants",
+          "exterior_ode_order": 4,
+          "free_parameters_before_matching": 6,
+          "free_parameters_list": [
+            "N_c",
+            "phi_c",
+            "P_c (central pressure, 1-parameter family)",
+            "R (surface radius)",
+            "M_ext",
+            "Q_phi"
+          ],
+          "gauge_redundancy": 1,
+          "gauge_redundancy_treatment": "Interior time rescaling N -> lambda N: keeping N_c (6 params) AND keeping R1=[N]=0 gives local rank 5 (6-5=1); quotienting N->lambda N first removes N_c (5 params) AND drops R1=[N]=0 together, giving local rank 4 (5-4=1). Both give the same gauge-invariant local balance; never double-subtract.",
+          "global_shooting_jacobian_rank_proved": false,
+          "interior_ode_breakdown": "N'(r) [fixed algebraically by radial Hamiltonian constraint C_rad=0], L'(r) [1st], phi''(r) [2nd], P'(r) [1st, TOV/Brown]; total 5 integration constants",
+          "interior_ode_order": 5,
+          "interior_regularity_at_r0": 2,
+          "interior_regularity_breakdown": "L(0)=1 (local flatness), phi'(0)=0 (scalar regularity); leaves 3 free interior parameters (N_c, phi_c, P_c) + unknown surface radius R (4 total)",
+          "jacobian_rank_proved": false,
+          "listed_relations": 6,
+          "listed_relations_items": [
+            {
+              "id": "R1",
+              "kind": "induced-metric continuity",
+              "relation": "[N]=0"
+            },
+            {
+              "id": "R2",
+              "kind": "tangential metric+aether jump",
+              "relation": "[K^{tt}-K gamma^{tt}-B_{ae,eff}^{n tt}] = -8*pi*G_s*S^{tt}"
+            },
+            {
+              "id": "R3",
+              "kind": "tangential metric jump",
+              "relation": "[K^{th th}-K gamma^{th th}] = -8*pi*G_s*S^{th th}"
+            },
+            {
+              "id": "R4",
+              "kind": "scalar value",
+              "relation": "[phi]=0"
+            },
+            {
+              "id": "R5",
+              "kind": "scalar flux",
+              "relation": "[d_n phi] = 4*pi*G_s*sigma_phi"
+            },
+            {
+              "id": "R6",
+              "kind": "surface-position/normal balance",
+              "relation": "[P_eff] + bar(d_n phi)*sigma_phi = bar(K^{ab})*S_{ab} (normal balance / surface-position; reduces to [e^{-a phi} P_tilde]=0 when S_ab=0, sigma_phi=0, j_n=0)"
+            }
+          ],
+          "local_jacobian_rank_gauge_quotiented": 4,
+          "local_jacobian_rank_on_Crad": 5,
+          "metric_jump_submatrix_det": "(c14 - 2)/(N0**2*R0**3)",
+          "three_way_classification": {
+            "a_follows_from_action": [
+              "Route 1 (1D reduced canonical action) and Route 2 (direct 4D tensor components K^{ab}-K gamma^{ab}-B_{ae,eff}^{n ab}) agree identically.",
+              "Metric jump sub-matrix (R2=[K^{tt}-K gamma^{tt}-B^{n tt}], R3=[K^{thth}-K gamma^{thth}]) w.r.t. ([1/L], [N'/(LN)]) has det = (c14 - 2)/(N^2 R^3), invertible for all 0 <= c14 < 2.",
+              "Exact syzygy on [C_rad]=0 holds for BOTH S_ab=0 AND S_ab!=0 (and all c14!=2): the 6th relation R6 (normal balance [P_eff]+bar(d_n phi) sigma_phi = bar(K^{ab}) S_{ab}) is an exact linear combination of R2, R3, R5 modulo [C_rad]=0. Thus {R1..R6} has exact local Jacobian rank 5 (not 6), correcting the v1.1/v1.2 note that restricted the link to S_ab=0.",
+              "Gauge invariance of the count: keeping interior N_c and R1=[N]=0 gives 6 params and rank 5 (6-5=1); quotienting N->lambda N first removes N_c and R1 together, giving 5 params and rank 4 (5-4=1). Never double-subtract."
+            ],
+            "b_requires_author_choice": [
+              "Branch S1 (D5/S1: S_ab=0, sigma_phi=0; SURF-BROWN B1 impermeable j_n=0): 6 bulk/surface params, local rank 5 -> formal local balance 6-5=1 (1-param family in P_c).",
+              "Branch S2a (D5/S2: S_ab!=0 with prescribed/fixed-action S^{tt}, S^{thth}, sigma_phi and thin-shell normal balance R6): 6 params, local rank 5 -> formal local balance 6-5=1.",
+              "Branch S2b (D5/S2: S_ab!=0 with unprescribed free shell parameters sigma_s, p_s): 6+2=8 params, local rank 5 -> formal local balance 8-5=3 until a surface EOS/action fixes them.",
+              "Branch S2c (D5/S2: S_ab!=0 with independent dP=0 instead of thin-shell normal balance): augmented rank 6 > 5 -> inconsistent unless bar(K^{ab}) S_{ab} = bar(d_n phi) sigma_phi.",
+              "SURF-BROWN B2/B3/B4 (j_n != 0) modifies P_eff and adds Brown potential jump conditions; D6 adds interior EOS nodes."
+            ],
+            "c_still_unclarified": [
+              "Global shooting Jacobian invertibility det(d(R1..R5)/d(N_c, phi_c, R, M_ext, Q_phi)) != 0 on a physical neutron-star EOS solution is NOT proved here.",
+              "Inherited G03 gate remains FAIL (0.0006336400706937403 > 1e-8)."
+            ]
+          },
+          "v1_2_correction_note": "Corrects v1.1/v1.2 wording that restricted the [C_rad]=0 link to S_ab=0: exact CAS proves R6 is linearly dependent on (R2, R3, R5) modulo [C_rad]=0 for BOTH S_ab=0 AND S_ab!=0 (for all c14 != 2)."
+        },
+        "order": "O(v^0, eps2^0, s^0) \u2014 static spherical background (NEW-R1 clarified in v1.3)",
+        "status_if_sources_and_D5_fixed": "Local Jacobian rank 5 (4 gauge-quotiented) proved symbolically on [C_rad]=0 for c14 != 2 in both S_ab=0 and S_ab!=0 branches; net balance depends conditionally on D5/SURF-SRC and SURF-BROWN. Global shooting Jacobian rank on a physical star is NOT proved, and inherited G03 remains FAIL (0.0006336400706937403 > 1e-8)."
+      },
+      {
+        "fields_each_side": "w1(r), b1(r), A1(r) [with C1^{(2)} first integral on each side; note B_{ae,eff}^{n nn}=B_{ae,eff}^{n na}=0 identically at O(v^1) by v1.1 UNC-AE-GNA theorem]",
+        "missing_items": [
+          {
+            "category": "b_requires_author_choice",
+            "id": "D3"
+          },
+          {
+            "category": "b_requires_author_choice",
+            "id": "D5 / SURF-SRC"
+          },
+          {
+            "category": "b_requires_author_choice",
+            "id": "SURF-DATA"
+          },
+          {
+            "category": "c_still_unclarified",
+            "id": "UNC-C1-NEQ-0"
+          }
+        ],
+        "ode_accounting": {
+          "exterior_asymptotic_or_rm_conditions": 3,
+          "free_parameters_before_matching": 6,
+          "gauge_redundancy": "1 residual shift/time-reparameterisation mode (if g_tr=0); handled by asymptotic frame choice",
+          "interior_regularity_at_r0": 3,
+          "jacobian_rank_proved": false,
+          "local_junction_breakdown": "3 continuity conditions ([w1], [b1], [A1]) + 3 flux jumps ([P_perp J^n_r], [P_perp J^n_th], [K^{t th}-B_{ae,eff}^{n t th}]); normal-metric terms B_{ae,eff}^{n na}, B_{ae,eff}^{n nn} vanish identically at O(v^1) (UNC-AE-GNA v1.1)",
+          "local_junction_conditions": 6,
+          "net_balance_if_choices_fixed": "6 - 6 = 0 (conditional formal count once D3, D5, SURF-SRC, SURF-DATA are fixed; first-integral reduction unquantified; rank not proved here)",
+          "ode_breakdown_per_side": "Three coupled 2nd-order ODEs for (w1, b1, A1) -> 6 constants interior + 6 constants exterior = 12 constants (reduced by C1^{(2)} first integral on each side; reduction not quantified here)",
+          "ode_order_per_side": 6
+        },
+        "order": "O(v^1, eps2^0, s^0) \u2014 l=1 odd-parity aether & shift sector",
+        "status": "NOT CLOSED: conditional formal count (6 vs 6) at O(v^1) after v1.1 UNC-AE-GNA proof (zero at O(v^1)), with unquantified first-integral reduction and residual gauge mode noted; requires D3, D5/SURF-SRC, SURF-DATA, and conditional check of UNC-C1-NEQ-0."
+      },
+      {
+        "fields_each_side": "H0(r), H2(r), K_RW(r), delta_phi_2(r), surface amplitude xi2 [H2 algebraically tied to H0 via Einstein/aether constraint]",
+        "missing_items": [
+          {
+            "category": "b_requires_author_choice",
+            "id": "D4"
+          },
+          {
+            "category": "b_requires_author_choice",
+            "id": "D5 / SURF-SRC"
+          },
+          {
+            "category": "b_requires_author_choice",
+            "id": "SURF-XI2"
+          },
+          {
+            "category": "b_requires_author_choice",
+            "id": "SURF-BROWN"
+          },
+          {
+            "category": "c_still_unclarified",
+            "id": "UNC-REF-K0"
+          },
+          {
+            "category": "c_still_unclarified",
+            "id": "UNC-SHAPE-TAL"
+          }
+        ],
+        "ode_accounting": {
+          "closure_row_role": "non-closure map, not a closure proof",
+          "conditional_gr_sublimit_note": "In the specialized GR continuous-background sub-limit where K_RW is algebraically tied to (H0, H0') and E6 fixes xi2, the 6x5 Jacobian has rank 5 and dropping E6 drops rank to 4 (proving E6 cannot be dropped). This GR syzygy is NOT proved in coupled TAL because UNC-SHAPE-TAL, D4, D5/SURF-SRC, SURF-XI2, and SURF-BROWN remain open.",
+          "exterior_asymptotic_breakdown": "Prescribed external tidal field amplitude E_2 (1) + decaying/fixed scalar tidal mode (1) -> leaves 2 free exterior response constants (k_2, k_phi2)",
+          "exterior_asymptotic_conditions": 2,
+          "free_parameters_before_matching": 5,
+          "free_parameters_list": [
+            "2 interior regular amplitudes",
+            "2 exterior response constants (k_2, k_phi2)",
+            "1 surface amplitude xi2"
+          ],
+          "free_parameters_note": "5 free parameters listed in the present formal parametrisation",
+          "independent_conditions": null,
+          "independent_conditions_status": "unknown: independence of the equations is not proved in coupled TAL",
+          "interior_regularity_at_r0": 2,
+          "jacobian_rank_proved": false,
+          "listed_relations": 6,
+          "listed_relations_items": [
+            {
+              "kind": "induced-metric continuity",
+              "relation": "[gamma_{tt}]_e1 = [H0 + 2 xi2 N'/N] = 0"
+            },
+            {
+              "kind": "induced-metric continuity",
+              "relation": "[gamma_{th th}]_e1 = [K_RW + 2 xi2/R] = 0"
+            },
+            {
+              "kind": "tangential extrinsic+aether jump",
+              "relation": "tangential extrinsic+aether jump at O(eps2^1)"
+            },
+            {
+              "kind": "scalar value",
+              "relation": "[delta_phi_2]=0"
+            },
+            {
+              "kind": "scalar flux",
+              "relation": "[d_n delta_phi_2]=4*pi*G_s*sigma_{phi,2}"
+            },
+            {
+              "kind": "surface-position/pressure",
+              "relation": "O(eps2^1) surface-position equation [delta P_2 + xi2 P']=0 (or thin-shell normal balance) for xi2"
+            }
+          ],
+          "local_junction_breakdown": "[gamma_{tt}]_e1 = [H0 + 2 xi2 N'/N] = 0 (1); [gamma_{th th}]_e1 = [K_RW + 2 xi2/R] = 0 (1); tangential extrinsic+aether jump at O(eps2^1) (1); [delta_phi_2]=0 (1); [d_n delta_phi_2]=4*pi*G_s*sigma_{phi,2} (1); O(eps2^1) surface-position equation [delta P_2 + xi2 P']=0 (or thin-shell normal balance) for xi2 (1); 6 listed relations",
+          "net_balance_if_choices_fixed": "NOT ESTABLISHED: the v1.1 l=2 balance claim remains withdrawn (author choice, 2027-01-01 18:58 CET). No redundancy, substitution, or overdetermination is claimed in coupled TAL; xi2 equation is retained and UNC-SHAPE-TAL is NOT assumed closed.",
+          "net_balance_status": "not_established",
+          "ode_breakdown_per_side": "2nd-order metric tidal master ODE (H0, K_RW) + 2nd-order scalar ODE (delta_phi_2) -> 4 constants interior + 4 constants exterior + 1 surface amplitude xi2 = 9 total",
+          "ode_order_per_side": 4,
+          "row_statement": "5 free parameters listed in the present formal parametrisation; 6 listed junction/surface-position relations: 2 induced-metric continuity relations, 1 tangential extrinsic+aether jump, 2 scalar value/flux relations, and 1 surface-position/pressure equation for xi2. Neither the independence of the equations, nor any substitution, nor the Jacobian rank is proved in coupled TAL; the number of independent conditions is unknown. Therefore the l=2 net condition balance is not established. This row is a non-closure map, not a closure proof.",
+          "substitution_status": "any substitution is not proved in coupled TAL"
+        },
+        "order": "O(v^0, eps2^1, s^0) \u2014 l=2 even-parity Regge-Wheeler tidal sector",
+        "status": "NOT CLOSED (non-closure map, not a closure proof; net condition balance not established): requires D4 (K0 reference), D5/SURF-SRC, SURF-XI2, SURF-BROWN, and conditional UNC-REF-K0 (if D4/Ref-kov) & UNC-SHAPE-TAL."
+      },
+      {
+        "fields_each_side": "w3(r), b3(r), A3(r) [Level 1: g_tr=0; Level 2 adds g_tr^{(3)} = s*eps_r*P3*v^3, g_{r th}^{(3)} = s*eps_rt*Q3*v^3]",
+        "missing_items": [
+          {
+            "category": "b_requires_author_choice",
+            "id": "D1, D2, D3, D4, D5, D7, D8"
+          },
+          {
+            "category": "b_requires_author_choice",
+            "id": "KA-1, KA-2, P15, K1-K12"
+          },
+          {
+            "category": "b_requires_author_choice",
+            "id": "SURF-DATA, SURF-SRC"
+          },
+          {
+            "category": "c_still_unclarified",
+            "id": "UNC-REF-K0, UNC-C1-NEQ-0, UNC-L2-BREM"
+          }
+        ],
+        "ode_accounting": {
+          "determinant_condition": "det(W_{l=3}) != 0 on a physical neutron-star background is open (author choice D8 + physical stellar solution)",
+          "explicit_6_local_relations": [
+            {
+              "equation": "[w3]_R = 0",
+              "id": "C1",
+              "kind": "continuity"
+            },
+            {
+              "equation": "[b3]_R = 0",
+              "id": "C2",
+              "kind": "continuity"
+            },
+            {
+              "equation": "[A3]_R = 0",
+              "id": "C3",
+              "kind": "continuity"
+            },
+            {
+              "equation": "[Pi_{w3}^{tot}]_R = sigma_{w3,R} (equiv. [w3'] jump)",
+              "id": "F1",
+              "kind": "canonical-momentum flux"
+            },
+            {
+              "equation": "[Pi_{b3}^{tot}]_R = sigma_{b3,R} (equiv. [b3'] jump)",
+              "id": "F2",
+              "kind": "canonical-momentum flux"
+            },
+            {
+              "equation": "[Pi_{A3}^{tot}]_R = [C3^{(6)}]_R = C1 - C0 = sigma_{A3,R}",
+              "id": "F3",
+              "kind": "canonical-momentum flux"
+            }
+          ],
+          "exterior_endpoint_conditions_branch_G1": "3: exclude growing modes sigma=-2,-4 (2, D1/W1) + fix exterior charge C1=0 or Q_{3,inf} (1, D2/2A or 2C)",
+          "free_parameters_before_matching_by_branch": {
+            "G1_KA1_A3_0_and_C0_C1_fixed": 5,
+            "G2_KA1_chi_unfixed_C0_C1_fixed": 6,
+            "G3_KA1_A3_0_and_C1_free": 6
+          },
+          "global_n1_conditional_branches": {
+            "G1a_D5_S1_source_free": "5 unknowns (a2,a4,d3,d5,A_{3,1}^{int}) vs 6 eqs; F3 is zero row E4 (C1-C0=sigma_{A3,R}=0 -> 0=0 identically); effective 5 vs 5; rank = rank(W_{l=3}) + 1 <= 5.",
+            "G1b_D5_S2_nonzero_sigma_A3_with_C0_C1_0": "Inconsistent (E4 requires C1 - C0 = sigma_{A3,R}); requires D2/2C (C1 = sigma_{A3,R}).",
+            "G2_chi_unfixed": "6 unknowns vs 6 eqs; rank = rank(W_{l=3}) + 1 <= 5 with 1D gauge nullspace (0,0,0,0,1,1)^T and zero row E4.",
+            "G3_D2_2B_free_C1": "6 unknowns (a2,a4,d3,d5,A_{3,1}^{int},C1) vs 6 eqs; F3 fixes C1 = sigma_{A3,R}; rank = rank(W_{l=3}) + 2 <= 6.",
+            "G4_both_A3_0_and_A3_inf_fixed": "Adds 1 extra global integral constraint int_0^inf A3'(s) ds = 0.",
+            "multi_surface_n_ge_2_D6": "6(n+1) - 7 = 6n - 1 unknowns vs 6n eqs with 1 telescopic E4 constraint sum_j sigma_{A3,j} = C_n - C_0."
+          },
+          "global_wronskian_rank_proved": false,
+          "interior_endpoint_conditions_branch_G1": "4: exclude singular modes s=-3,-5 (2) + charge regularity C0=0 (1) + 4D smoothness A3(0)=0 fixing constant shift gauge chi (1, governed by KA-1)",
+          "jacobian_rank_proved": false,
+          "level1_breakdown": "Three coupled 2nd-order ODEs for (w3, b3, A3) with cyclic A3 -> 6 interior (4 homogeneous (w3,b3) + 1 charge C0 + 1 shift A_{3,0}^{int}) + 6 exterior (4 homogeneous + 1 charge C1 + 1 shift A_{3,1}^{int}) = 12 bulk constants (n=1 single surface)",
+          "level1_ode_order_per_side": 6,
+          "level2_extension": "Additional off-diagonal metric variables (g_tr, g_{r th}) and Level-2 boundary remainder delta_q B_rem (conditional on KA-2 Level 2 & K9)",
+          "listed_local_relations_level1": 6,
+          "local_6x6_jacobian_det": "-3*R_s**4*c1*c2*exp(-2*lam)*exp(2*nu)/(49*Gs**2*(2*c1 - 1))",
+          "local_6x6_jacobian_rank": 6,
+          "redundant_relation_clarification": "[A3']_R is NOT an independent 4th flux condition; it is an exact algebraic consequence of (C1, C2, F2, F3) with exact d = 2*c1 - 1 cancellation.",
+          "three_way_classification": {
+            "a_follows_from_action": [
+              "Explicit 3 continuity + 3 canonical-momentum flux assignment: C1 [w3]=0, C2 [b3]=0, C3 [A3]=0, F1 [Pi_{w3}^{tot}]=sigma_{w3}, F2 [Pi_{b3}^{tot}]=sigma_{b3}, F3 [C3^{(6)}]=C1-C0=sigma_{A3}.",
+              "Local 6x6 Jacobian has exact rank 6 with det = -3 R^4 c1 c2 exp(2(nu-lam)) / (49 G_s^2 (2 c1 - 1)) (invertible for c1!=0, c2!=0, 2c1-1!=0).",
+              "Redundancy of [A3']: Route 2 inversion proves [A3']_R is algebraically determined by (C1, C2, F2, F3) with exact d = 2c1-1 cancellation; adding [A3'] keeps rank 6.",
+              "Exact bulk constant count (n=1, Level 1): 6 interior + 6 exterior = 12 bulk constants (4 homogeneous (w3,b3) + 1 charge C_j + 1 shift A_{3,j}^{int} per side).",
+              "Normal-metric aether terms B_{ae,eff}^{n nt} add NO independent junction condition on continuous-(n.u), source-free branches (UNC-AE-GNA v1.1)."
+            ],
+            "b_requires_author_choice": [
+              "Branch G1 (KA-1: A3(0)=0 fixes constant shift gauge chi; D1/W1 + D2/2A fix C0=C1=0): 12 - 4(interior) - 3(exterior) = 5 unknowns (a2, a4, d3, d5, A_{3,1}^{int}) vs 6 eqs; global 6x5 Jacobian has rank = rank(W_{l=3}) + 1 <= 5, with zero row F3 = global telescopic charge-compatibility E4 (C1 - C0 = sigma_{A3,R}). Under D5/S1 (sigma_{A3,R}=0), E4 is 0=0 identically (effective 5 vs 5); under D5/S2 (sigma_{A3,R}!=0) with C0=C1=0, E4 is inconsistent unless D2/2C sets C1 = sigma_{A3,R}.",
+              "Branch G2 (KA-1 leaves chi unfixed; C0=C1=0): 6 unknowns vs 6 eqs; rank <= 5 with 1D gauge nullspace (0,0,0,0,1,1)^T and zero row E4.",
+              "Branch G3 (KA-1 fixes A3(0)=0; D2/2B leaves C1 free; C0=0): 6 unknowns vs 6 eqs; F3 fixes C1 = sigma_{A3,R}, giving rank = rank(W_{l=3}) + 2 <= 6.",
+              "Branch G4 (KA-1 fixes both A3(0)=0 and A_{3,inf}=0): adds 1 extra global integral constraint int_0^inf A3'(s) ds = 0.",
+              "Multi-surface n>=2 (D6) gives 6n-1 unknowns vs 6n eqs with 1 telescopic E4 constraint; KA-2 Level 2 adds off-diagonal metric variables (g_tr, g_{r th}) and delta_q B_rem."
+            ],
+            "c_still_unclarified": [
+              "Global Wronskian invertibility det(W_{l=3}) != 0 on a physical neutron-star background (open author choice D8 + physical stellar solution).",
+              "Conditional UNC-REF-K0, UNC-C1-NEQ-0, UNC-L2-BREM, driven endpoint compatibility E2-in, and inherited G03 FAIL."
+            ]
+          }
+        },
+        "order": "O(v^3, eps2^0, s^0) \u2014 l=3 odd-parity sector (sigma_A^(3) target; NEW-R2 clarified in v1.3)",
+        "status": "NOT CLOSED: local 6x6 junction rank 6, [A3'] redundancy, and conditional global n=1 branch ranks proved symbolically; global det(W_{l=3}) != 0 and author choices D1-D5, D7, D8, KA-1, KA-2, P15, K1-K12, SURF-DATA, SURF-SRC plus conditional UNC-REF-K0, UNC-C1-NEQ-0, UNC-L2-BREM remain OPEN (UNC-M5D-A is an output of M5-d, NOT a pre-stellar prerequisite)."
+      },
+      {
+        "fields_each_side": "Cross-couplings of l=1, l=2, l=3 and Level-2 s-variations on Sigma: r = R + eps2 xi2 P2(theta)",
+        "missing_items": [
+          {
+            "category": "b_requires_author_choice",
+            "id": "All open items from O(v^0)..O(v^3) + SI-conv + SURF-BROWN"
+          },
+          {
+            "category": "c_still_unclarified",
+            "id": "G03 + conditional UNC-* + UNC-SHAPE-TAL"
+          }
+        ],
+        "ode_accounting": {
+          "global_ode_count": "Inherits every lower-order ODE system as inhomogeneous source; no independent global rank count is possible before lower-order author decisions are fixed.",
+          "jacobian_rank_proved": false,
+          "local_identities_verified": "Gauss-Codazzi 4D/3D decomposition, two-way aether boundary tensor B_{ae,eff}^{n rho sigma} (covariant vs component EL), and exact UNC-AE-GNA identity n_rho B_{ae,eff}^{n rho sigma} = -(n.u)(P_perp J^n)^sigma verified through O(v^6, s^2, eps2^2) on 14 specific off-shell DE7 profiles."
+        },
+        "order": "O(v^6, s^2, eps2^2) \u2014 mixed nonlinear accounting sector",
+        "status": "NOT CLOSED (non-closure map): local variational algebra is verified on the 14 off-shell profiles, but global interior-exterior BVP is open."
+      }
+    ],
+    "summary": {
+      "artifact_role": "conditional ODE-constant accounting, exact local CAS rank analysis (v1.3 NEW-R1/NEW-R2), and non-closure map (NOT a global physical-star Jacobian-rank proof)",
+      "interior_exterior_bvp_closed": false,
+      "jacobian_rank_proved_at_any_order": false,
+      "reason": "v1.3 clarifies NEW-R1 (O(v^0)) and NEW-R2 (O(v^3) l=3) by exact CAS Jacobian/rank computation via two distinct internal routes: (1) At O(v^0), {R1..R6} has exact local rank 5 on [C_rad]=0 (4 when gauge-quotiented) for BOTH S_ab=0 and S_ab!=0 (c14 != 2), with net balance depending conditionally on D5/SURF-SRC and SURF-BROWN; (2) At O(v^3) l=3 Level 1, the explicit 6 equations (3 continuity C1..C3 + 3 canonical flux F1..F3) have local rank 6, [A3'] is algebraically redundant, and global n=1 balances depend conditionally on KA-1, D1, D2, D5 (yielding 5 unknowns vs 6 eqs with global charge constraint E4 on Branch G1, or 6 vs 6 on G2/G3) plus open det(W_{l=3})!=0; (3) At l=2 (O(eps2^1)), the xi2 equation is retained, UNC-SHAPE-TAL remains open, and the row stays a non-closure map with net balance NOT established in coupled TAL. No physical branch is chosen. Closing the global interior-exterior BVP requires author choices and resolution of G03 FAIL plus conditional UNC-* gates.",
+      "work_order_recorded_by_author_2027_01_01": [
+        "1. Surface variation, FV01-FV03, FV01-R1, and NEW-R1/NEW-R2 exact local rank clarification (this v1.3 package, no stellar solution)",
+        "2. G03 resolved separately in parallel (currently FAIL: 0.0006336400706937403 > 1e-8)",
+        "3. Calibrated reference star (yielding UNC-M5D-A) and sigma_A^(3) only after both (1) and (2)"
+      ]
+    }
+  },
+  "summary": {
+    "failed_checks": [],
+    "passed_checks": 160,
+    "total_checks": 160
+  },
+  "version": "1.3"
+}
