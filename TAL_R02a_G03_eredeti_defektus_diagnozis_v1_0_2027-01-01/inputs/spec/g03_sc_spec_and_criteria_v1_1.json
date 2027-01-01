@@ -1,0 +1,241 @@
+{
+  "schema": "TAL_R02a_G03_SC_spec_and_criteria_v1_1",
+  "version": "1.1",
+  "date": "2027-01-01",
+  "author": "David Szabolcsi (ORCID: 0009-0005-6300-074X)",
+  "license": "CC BY-NC 4.0 International",
+  "document_role": "Separate v1.1 specification copy. SC-R1 and SC-M1 corrections plus a dated operative supplement. No ODE, BVP, shooting, reference-star, EOS-grid or sigma_A^(3) computation.",
+  "package_written": {
+    "local": "2027-01-01T19:01:07+01:00",
+    "timezone": "CET, UTC+1",
+    "utc": "2027-01-01T18:01:07+00:00"
+  },
+  "decision_time": {
+    "local": "2027-01-01T18:58:00+01:00",
+    "label": "18:58 CET = 17:58 UTC",
+    "utc": "2027-01-01T17:58:00+00:00",
+    "note": "The SC-R1, SC-M1 and SC-R2 items are new methodological decisions announced at 18:58 CET. They are not presented as already fixed in v1.0, and this package does not claim that the conditions will be met.",
+    "operative_supplement_timestamp_label": "18:58 CET = 17:58 UTC"
+  },
+  "preserved_v1_0": {
+    "json_file": "spec/g03_sc_spec_and_criteria_v1_0.json",
+    "json_sha256": "7cdc45484005342b1d46de84850d80fed174a8abaed5f433aaa143b7d8d6e488",
+    "earlier_1811_json_sha256": "058c4187a76f0ad786be226f7ca829b1912a28c3dd641eeeb95f87808f528bde",
+    "p01_p09_text_preserved": true,
+    "note": "The v1.0 JSON, including the P01-P09 text, is copied unchanged into this package. The v1.0 tree and delivery remain separate and unchanged."
+  },
+  "status": {
+    "original_g03": "FAIL",
+    "original_g03_value": 0.0006336400706937403,
+    "threshold": 1e-08,
+    "g03_sc": "proposed replacement gate, not accepted",
+    "candidate_computation": "not run, needs separate author approval",
+    "this_package_is_not_execution_permission": true,
+    "candidate_computation_started": false
+  },
+  "known_results_at_decision_time": {
+    "decision_time": "18:58 CET = 17:58 UTC",
+    "statement": "The 18:58 CET methodological decisions were formed with knowledge of the results listed here. Recording them does not make those decisions independent of these known results.",
+    "g03_diagnosis_v1_0_1_accepted_results": {
+      "source_file": "inputs/g03_diagnozis_results.json",
+      "source_sha256": "bc092e8d575f9a3cea3e5f0bf4efce9e70656c289c218343c025bc7d2f882630",
+      "original_g03_fd4_fail": 0.0006336400706937403,
+      "smooth_region_fd4_ht1e3_truncation": 1.6776598152357103e-08,
+      "knot_split_exact_dense_defect": 3.105776746892275e-11,
+      "knot_split_onesided_fd4_ht1e5_int": 2.7695179483089305e-11,
+      "dR_km_vs_unsplit": 1.226183599101205e-10,
+      "dM_km_vs_unsplit": 4.720668300706166e-13,
+      "three_env_exit_codes": {
+        "py3135_np254_sp1181": 0,
+        "py31216_np1264_sp1171_recompute": 3,
+        "py3123_np1264_sp1171_recompute": 3,
+        "secondary_stored_data_verify": 0,
+        "secondary_repro_abs_diff": 5.542600059471603e-11,
+        "secondary_straddling_rel_diff_tol1e8": 0.002566
+      }
+    },
+    "pre_scope_change_aborted_trial": {
+      "window_cet": "2027-01-01 18:00-18:06 CET (UTC+1)",
+      "summary": "Before the 18:05 CET scope-change instruction, a draft candidate compute script was invoked 6 times: 4 immediate syntax/API failures, 1 run terminated after 64s with ValueError because the outermost SLy4 crust segment width (0.001397 in t) is smaller than 4*1e-3 = 0.004 for a 5-point one-sided FD4 stencil at h_t=1e-3, and 1 run aborted upon the scope change. Zero candidate results JSON files were written. All scratch artifacts were moved unchanged to a separate archive outside this package with their own SHA-256 and timestamp record.",
+      "candidate_results_json_written": false,
+      "included_in_this_deliverable": false
+    },
+    "aborted_trial_crust_segment_width": {
+      "known_before_freeze": "2027-01-01T18:11:29+01:00",
+      "known_after_superseded_freeze": "2027-01-01T18:00:11+01:00",
+      "source": "ValueError raised by aborted unapproved trial, 2027-01-01 18:05 CET (UTC+1)",
+      "segment": "outermost SLy4 crust segment (interior segment 6)",
+      "segment_width_t": 0.0013969106504787554,
+      "fd4_ht": 0.001,
+      "required_4ht": 0.004,
+      "five_point_onesided_fd4_fits": false,
+      "informed_specification": true,
+      "affected_specification_parts": [
+        "section3_2_regularity_statement.at_interior_eos_knots.outermost_crust_width_note",
+        "section4 P03: h_t=1e-5 cross-check fits all 6 segments",
+        "section4: no undocumented dropping of points or narrow segments"
+      ],
+      "description_en": "A further result known before the 18:11:29 CET freeze came from the aborted trial: at 18:05 CET the trial stopped with ValueError (segment width 0.0013969106504787554 < 4*ht = 0.004). The outermost SLy4 crust segment, of width 0.001397 in t, cannot hold the 5-point one-sided FD4 stencil at h_t = 1e-3. This finding informed the specification: the regularity statement records this width constraint, P03 requires the h_t = 1e-5 cross-check to fit inside all 6 segments (width >= 4*h_t = 4e-5), and the specification forbids undocumented dropping of points or narrow segments. A 5-point one-sided FD4 check at h_t = 1e-3 covering all six segments proved impossible.",
+      "description_hu": "A 18:11:29 CET befagyasztás előtt a megszakadt próbafuttatásból egy további eredmény is ismertté vált: 18:05 CET-kor a próba ValueError hibával leállt (szegmensszélesség 0.0013969106504787554 < 4*ht = 0.004). A legkülső, t-ben 0,001397 széles SLy4 kéregszegmensbe nem fér bele a h_t = 1e-3 lépésközű, 5 pontos egyoldali FD4 sablon. Ez a felismerés befolyásolta a specifikációt: a regularitási állítás rögzíti ezt a szélességi korlátot, a P03 megköveteli, hogy a h_t = 1e-5 keresztellenőrzés mind a 6 szegmensbe beleférjen (szélesség >= 4*h_t = 4e-5), és a specifikáció tiltja a pontok vagy keskeny szegmensek dokumentálatlan elhagyását. Kiderült, hogy a h_t = 1e-3 lépésközű, 5 pontos egyoldali FD4 ellenőrzés nem végezhető el mind a hat szegmensen."
+    },
+    "v1_0_audit": {
+      "audit_md_sha256": "b83f5d4b3f49a215892918d87afe12aa4f8d794a9821988ca88bc82dc82111e5",
+      "joint_audit_json_sha256": "31e0e9f05749af0a645ddbba28585b4932f1ec8bf4e49fa2a0a1a26ca966c052",
+      "items": [
+        "SC-R1",
+        "SC-R2",
+        "SC-M1"
+      ]
+    }
+  },
+  "sc_r1_direct_fixes": {
+    "core_derivatives": "In inputs/tal_sgr_bvp_core.py the background state is [nu, n, h, phi, psi, ...]. The right-hand side returns [n, npp, ...], so nu' = n and n' = npp. The name npp denotes n', not n''.",
+    "guaranteed_background": "Guaranteed: n in C^1 and nu in C^2. Extra smoothness is not excluded.",
+    "v1_0_shift": "The v1.0 JSON classes nu in C^3\\C^4 and n in C^2\\C^3, and the Markdown wording that listed n'' among quantities in C^0\\C^1, identified npp as n''. That identification is shifted by one derivative order.",
+    "other_components": "For the other components, guaranteed regularity is separated from sharpness. A nonzero jump in a component requires the corresponding component of [M']Y(t_k) to be actually nonzero. This is not inferred automatically from the EOS kink.",
+    "jump_identity": "[Y'']_{t_k} = [M']_{t_k} Y(t_k), using continuity of M and Y.",
+    "straddling_leading_term": "A nonzero O(h) leading coefficient of a knot-straddling stencil requires that component jump to be nonzero, and depends on the stencil position relative to the knot. The statement that the smooth O(h^4) formula is not generally applicable across a knot remains.",
+    "verifier_scope": "The read-only verifier checks the EOS thermodynamic identities, SLy4 table continuity of p and eps, the sound-speed jump, and stored segment widths, together with hashes, JSON consistency and the manifest. It does not prove the background-to-M-to-component-jump chain, the nu/n class statement, or an FD4 remainder theorem. Section 3.2 as a whole is not described as symbolically verified."
+  },
+  "sc_m1": {
+    "issue": "On page 5 of both v1.0 PDFs, long filenames in the file list ran off the right edge.",
+    "fix": "The v1.1 PDF file lists are set as one breakable filename per line."
+  },
+  "operative_supplement_2027-01-01_1858CET": {
+    "dated": "18:58 CET = 17:58 UTC",
+    "new_methodological_decisions": true,
+    "not_already_fixed_in_v1_0": true,
+    "conditions_not_claimed_to_be_met": true,
+    "point_set": {
+      "interior_rule": "On each segment I_s = (a_s, b_s): t_{s,j} = a_s + (j/1000)*(b_s - a_s), j = 1..999.",
+      "interior_count": 5994,
+      "interior_count_formula": "6*999 = 5994",
+      "segments_covered": 6,
+      "exterior_rule": "Existing 1001-point exterior grid, slice [4:-4].",
+      "exterior_count": 993,
+      "knot_limits": "The 10 one-sided limits at the 5 interior EOS knots are listed separately. They are not replaced by arbitrary t_k +/- delta samples.",
+      "limit_readout": "For interior knot t_k, the left limit uses the dense interpolant and EOS branch of the segment ending at t_k, evaluated at t_k. The right limit uses the dense interpolant and EOS branch of the segment starting at t_k, evaluated at t_k.",
+      "boundary_channel": "Origin, surface and asymptotic boundary data stay in a separate channel.",
+      "new_candidate_grid": true,
+      "original_g03_points_untouched": "Original G03 keeps its 993+993 points and its FAIL.",
+      "dropping_points_afterwards_forbidden": true
+    },
+    "fd4": {
+      "h_t": 1e-05,
+      "selection_order": [
+        "central 5-point stencil if every node lies strictly in the segment",
+        "otherwise the 5-point forward stencil if it fits",
+        "otherwise the 5-point backward stencil if it fits",
+        "otherwise a named stencil-coverage rejection, never a silent skip"
+      ],
+      "central": "(-Y(t+2*h) + 8*Y(t+h) - 8*Y(t-h) + Y(t-2*h)) / (12*h)",
+      "forward": "(-25*Y(t) + 48*Y(t+h) - 36*Y(t+2*h) + 16*Y(t+3*h) - 3*Y(t+4*h)) / (12*h)",
+      "backward": "(25*Y(t) - 48*Y(t-h) + 36*Y(t-2*h) - 16*Y(t-3*h) + 3*Y(t-4*h)) / (12*h)",
+      "exterior_same_rule": true,
+      "knot_limits_are_not_segment_fd4_points": true,
+      "p03_coverage_reported_without_mixing_sets": true,
+      "pointwise_agreement": "max_{t,j} |R_FD4,j(t) - R_dense,j(t)| <= 5e-10, on the same points",
+      "each_defect_bound": 1e-08,
+      "no_relative_normalisation": true,
+      "no_other_component_or_unit": true
+    },
+    "fd4_y_values": {
+      "source": "Separate endpoint-integration sampling, not the boost interpolant under test.",
+      "nodes": "The ordered union of stencil nodes is known in advance. The states at the actual integration endpoints of a separate boost integration provide the samples.",
+      "tested_dense_solution_not_called": true,
+      "initial_data": "From the fixed boundary and normalisation construction.",
+      "dense_output_false_or_t_eval_not_proof": "dense_output=False or t_eval alone does not prove that the samples are not interpolated. The later implementation must really integrate to each endpoint and read the native endpoint value.",
+      "independence_limit": "This is sampling independent of the tested interpolant, not a fully independent physical/BVP validation: the equation core, background, EOS and boundary construction can be shared.",
+      "integrator": "DOP853",
+      "tolerance_mapping": "rtol = 0.02*tol, atol = 1e-5*tol, tol = 1e-12",
+      "requested_rtol": 2e-14,
+      "requested_atol": 1e-17,
+      "library_rtol_floor": "SciPy validate_tol raises rtol below 100*eps. For float64, 100*eps = 2.220446049250313e-14.",
+      "applied_rtol_if_floor_applies": 2.220446049250313e-14,
+      "applied_atol": 1e-17,
+      "floor_source": "Read from the SciPy 1.18.1 and SciPy 1.17.1 source of validate_tol. No integration was run. The later implementation must log the rtol and atol actually applied."
+    },
+    "p05": {
+      "background_and_knots": "Background and EOS knots are shared and fixed during the sweeps. Background error is handled separately by P07.",
+      "D_definition": "D(tau, s) is the four-component absolute residual maximum over all P02 locations: smooth interior points, the 10 one-sided knot values, and exterior points. tau is the core tol, s is max_step.",
+      "tolerance_sweep": {
+        "s_fixed": 0.005,
+        "tau": [
+          1e-08,
+          1e-09,
+          1e-10,
+          1e-11,
+          1e-12
+        ],
+        "rule": "D must be non-increasing and D(1e-11, 0.005) <= D(1e-8, 0.005)/100.",
+        "raw_endpoints_and_zeros_reported": true,
+        "zero_over_zero_not_evidence": true
+      },
+      "step_sweep": {
+        "tau_fixed": 1e-12,
+        "s": [
+          0.08,
+          0.04,
+          0.02,
+          0.01,
+          0.005
+        ],
+        "reference": 0.005,
+        "rule": "The largest absolute component of the pointwise difference of residual vectors must be <= 1e-9 at every sweep value."
+      },
+      "same_prefixed_point_set": true,
+      "actual_rtol_atol_logged": true,
+      "failure_rule": "If monotonicity, the 100x reduction, or the stability bound fails, P05 fails. No relaxation afterwards.",
+      "no_promise_conditions_will_be_met": true
+    },
+    "p08": {
+      "controls": [
+        {
+          "id": "P08-a",
+          "control": "EOS-knot integration partition omitted",
+          "expected_guard": "PARTITION_STRUCTURE_GUARD",
+          "future_runner_error_category": "STRUCTURAL_PARTITION_REJECTION",
+          "can_show": "absence of the prescribed procedure; not a guaranteed 1e-8 numerical failure"
+        },
+        {
+          "id": "P08-b",
+          "control": "FD4 step h_t = 1e-3",
+          "expected_guard": "STENCIL_COVERAGE_GUARD",
+          "future_runner_error_category": "STENCIL_COVERAGE_REJECTION",
+          "can_show": "rejection of a stencil unsuitable for the narrow segment"
+        },
+        {
+          "id": "P08-c",
+          "control": "second interior knot shifted by +1e-3 in t",
+          "expected_guard": "PARTITION_TRUE_KNOT_GUARD",
+          "future_runner_error_category": "PARTITION_KNOT_MISMATCH",
+          "can_show": "recognition of the wrong knot, not a promised residual size",
+          "comparison": "partition check against the true knot from canonical EOS knot generation"
+        },
+        {
+          "id": "P08-d",
+          "control": "+5e-8 added to the raw residual of the q_t equation at the first evaluation point of the first interior segment",
+          "expected_guard": "P02_RESIDUAL_THRESHOLD_GUARD",
+          "future_runner_error_category": "P02_THRESHOLD_REJECTION",
+          "can_show": "genuine numerical threshold rejection"
+        }
+      ],
+      "sensitivity_probe": {
+        "name": "KNOT_SENSITIVITY_PROBE_PM_1E-12",
+        "note": "The permitted +/-1e-12 sensitivity probe is a separate named case, not a general exception to the partition check."
+      },
+      "arbitrary_exception_or_ValueError_is_not_success": true,
+      "discrimination_only_after_positive_base_P02_P06": true,
+      "not_four_independent_numerical_failure_proofs": true
+    }
+  },
+  "planned_minimal_computation_list": {
+    "execution_status": "NOT_RUN_REQUIRES_SEPARATE_AUTHOR_APPROVAL",
+    "future_runner": "NOT_RUN_REQUIRES_SEPARATE_AUTHOR_APPROVAL",
+    "note": "M1-M6 and the future runner are not run. This specification is not an execution permission."
+  },
+  "verifier_logs_statement": {
+    "en": "The fresh read-only verifier logs are NOT a G03-SC numerical validation. Original G03 remains FAIL. No candidate computation is started.",
+    "hu": "A friss, csak olvasó ellenőrző naplói NEM a G03-SC numerikus validációja. Az eredeti G03 továbbra is FAIL. Jelöltszámítás nem indul."
+  }
+}

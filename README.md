@@ -1,3 +1,4 @@
+[![DOI TAL R02a diagnostic note on the original G03 defect v1.0 2027-01-01](https://zenodo.org/badge/DOI/10.5281/zenodo.25881461.svg)](https://doi.org/10.5281/zenodo.25881461)
 [![DOI TAL R02a G03-SC candidate computation v1.1.1 2027-01-01](https://zenodo.org/badge/DOI/10.5281/zenodo.25879680.svg)](https://doi.org/10.5281/zenodo.25879680)
 [![DOI TAL R02a DE7 surface variation and junction conditions v1.3.2 2027-01-01](https://zenodo.org/badge/DOI/10.5281/zenodo.25876122.svg)](https://doi.org/10.5281/zenodo.25876122)
 [![DOI TAL R02a DE7 surface variation and junction conditions v1.3.1 2027-01-01](https://zenodo.org/badge/DOI/10.5281/zenodo.25875846.svg)](https://doi.org/10.5281/zenodo.25875846)
@@ -116,6 +117,23 @@ This record applies published Eöt-Wash Yukawa limits as an external constraint,
 Numerical cross-checks with Academia Co-scientist (AI-assisted); not peer review.
 
 Verification: `cd TimeFieldMass_2026-11-06 && sha256sum -c SHA256SUMS`.
+
+## TAL R02a diagnostic note on the original G03 defect v1.0 — 2027-01-01
+
+**TAL R02a — Diagnostic Note on the Original G03 Defect (v1.0)** (v1.0, 2027-01-01)  
+Folder: [`TAL_R02a_G03_eredeti_defektus_diagnozis_v1_0_2027-01-01/`](TAL_R02a_G03_eredeti_defektus_diagnozis_v1_0_2027-01-01/) · License: CC BY-NC 4.0 · Zenodo DOI: [10.5281/zenodo.25881461](https://doi.org/10.5281/zenodo.25881461) · Concept DOI: [10.5281/zenodo.22983681](https://doi.org/10.5281/zenodo.22983681).
+
+The ZIP stores its 21 files under the inner folder `TAL_R02a_G03_eredeti_defektus_diagnozis_v1_0_2027-01-01/`, so the tree keeps that name. This record is Zenodo version index 64 (v65). This is a read-only, decision-free diagnostic note on the original G03 FAIL (0.0006336400706937403 > 1e-8), which remains historical. No solver, ODE or BVP run was made. The original G03 uses central FD4 on the DOP853 dense output with h_t = 1e-3 in t = ln r. The stored maximum is at interior index 987, 2.7427 m beyond EOS knot 2. Its stencil straddles the knot. This is a strong lead, not a proven cause. The signed residual is not stored. A separate, non-straddling point (index 992, 1.763e-6) remains unexplained. Segments 5–6 have no original interior samples. The note includes a plan for the next step that awaits approval and has not been executed. This is same-author internal analysis, not independent validation. It does not close G03. Related G03-SC v1.1.1 is [10.5281/zenodo.25879680](https://doi.org/10.5281/zenodo.25879680) and stays unchanged in this repository. An audited documentation correction (v1.0.1) is in preparation. The Zenodo record is classified as a Preprint; the work is a Report / Technical note, not peer-reviewed. The Zenodo deposit archive is [`zenodo_deposit/TAL_R02a_G03_eredeti_defektus_diagnozis_v1_0_2027-01-01.zip`](zenodo_deposit/TAL_R02a_G03_eredeti_defektus_diagnozis_v1_0_2027-01-01.zip) (389047 bytes, SHA-256 `5323e7d423cbf7be4eb661a258262937674522c1edace5cd3c87d4a819b1f3db`, MD5 `7bfd0668bbcaa2069d64f3d11e792f26`). The record also publishes the EN/HU PDFs and `SHA256SUMS_G03_eredeti_defektus_diagnozis_v1_0` as standalone files matching the ZIP members. Only the ZIP is kept in `zenodo_deposit/`. No `ZENODO_ACADEMIA_METADATA` file is in this record or placed in the repository folder. Author: David Szabolcsi (ORCID [0009-0005-6300-074X](https://orcid.org/0009-0005-6300-074X)).
+
+**Magyar:** **TAL R02a — Diagnosztikai jegyzet az eredeti G03-defektusról (v1.0)**. A ZIP a 21 fájlt a `TAL_R02a_G03_eredeti_defektus_diagnozis_v1_0_2027-01-01/` belső mappában tárolja, ezért a fa ezt a nevet kapja. Ez a rekord a Zenodo 64. verzióindexe (v65). Ez csak olvasásra épülő, döntésmentes diagnosztikai jegyzet az eredeti G03 FAIL-ről (0.0006336400706937403 > 1e-8), amely történeti marad. Nem készült megoldó-, ODE- vagy BVP-futtatás. Az eredeti G03 centrális FD4-et használ a DOP853 sűrű kimenetén, h_t = 1e-3 lépéssel, t = ln r szerint. A tárolt maximum a 987-es belső indexen van, 2.7427 m-rel az EOS 2. csomópontja után. A sablonja átlépi a csomópontot. Ez erős nyom, nem bizonyított ok. Az előjeles reziduum nincs tárolva. Egy külön, a csomópontot át nem lépő pont (992-es index, 1.763e-6) továbbra is magyarázatlan. Az 5–6. szegmensnek nincs eredeti belső mintája. A jegyzet a következő lépés tervét tartalmazza, amely jóváhagyásra vár, és nem lett végrehajtva. Ez azonos szerzői belső elemzés, nem független validáció. A G03-at nem zárja le. A kapcsolódó G03-SC v1.1.1 rekord ([10.5281/zenodo.25879680](https://doi.org/10.5281/zenodo.25879680)) ebben a tárolóban változatlan marad. Auditált dokumentációs javítás (v1.0.1) készül. A Zenodo-rekord Preprint besorolású. A Zenodo-archívum 389047 bájt, SHA-256 `5323e7d423cbf7be4eb661a258262937674522c1edace5cd3c87d4a819b1f3db`, MD5 `7bfd0668bbcaa2069d64f3d11e792f26`. Szerző: Szabolcsi Dávid (ORCID [0009-0005-6300-074X](https://orcid.org/0009-0005-6300-074X)).
+
+Research computation, not peer reviewed.
+
+© 2026 David Szabolcsi (ORCID: 0009-0005-6300-074X) · License: CC BY-NC 4.0 International — Commercial use only with the author's permission.
+
+© 2026 Szabolcsi Dávid (ORCID: 0009-0005-6300-074X) · Licenc: CC BY-NC 4.0 International — Kereskedelmi hasznosítás kizárólag a szerző engedélyével.
+
+Verification: `cd TAL_R02a_G03_eredeti_defektus_diagnozis_v1_0_2027-01-01 && sha256sum -c SHA256SUMS_G03_eredeti_defektus_diagnozis_v1_0`. This checks the integrity of the v1.0 files. The read-only analysis script reads packaged stored inputs only. Original G03 remains FAIL.
 
 ## TAL R02a G03-SC candidate computation v1.1.1 — 2027-01-01
 

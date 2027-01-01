@@ -131,5 +131,8 @@ identifiers:
     value: 10.5281/zenodo.25879680
     description: "Zenodo: TAL R02a — G03-SC Candidate Computation (v1.1.1): Documentation Correction of the Tightened Background-Tolerance Test (TAL_R02a_G03_SC_jeloltszamitas_v1_1_1_2027-01-01). Documentation-only correction of the G03-SC v1.1 package; no new computation. P01-P08 pass in three shared-code environments (same-author internal checking, not independent validation). P06 dM/M = 5.26e-11 against 1e-10. P07 is a heuristic with no proven global error bound. Status: P06 resolved; closure of the whole G03 is not yet established. Original G03 remains FAIL. License CC BY-NC 4.0. Author David Szabolcsi, ORCID 0009-0005-6300-074X. Concept DOI 10.5281/zenodo.22983681."
   - type: doi
+    value: 10.5281/zenodo.25881461
+    description: "Zenodo: TAL R02a — Diagnostic Note on the Original G03 Defect (v1.0) (TAL_R02a_G03_eredeti_defektus_diagnozis_v1_0_2027-01-01). Read-only, decision-free diagnostic note on the original G03 FAIL (0.0006336400706937403 > 1e-8), which remains historical. No solver, ODE or BVP run was made. The stored maximum at interior index 987 straddles EOS knot 2; this is a strong lead, not a proven cause. Same-author internal analysis, not independent validation. Does not close G03. Related G03-SC v1.1.1 is 10.5281/zenodo.25879680. License CC BY-NC 4.0. Author David Szabolcsi, ORCID 0009-0005-6300-074X. Concept DOI 10.5281/zenodo.22983681."
+  - type: doi
     value: 10.5281/zenodo.23680546
     description: "Concept DOI 10.5281/zenodo.23680546 for the TAL 2026-12 series records, including 10.5281/zenodo.25464691, 10.5281/zenodo.25465201, and 10.5281/zenodo.25499278."

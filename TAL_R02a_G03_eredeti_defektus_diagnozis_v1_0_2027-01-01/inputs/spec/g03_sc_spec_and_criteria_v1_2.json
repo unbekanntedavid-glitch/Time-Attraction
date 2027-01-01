@@ -1,0 +1,164 @@
+{
+  "schema": "TAL_R02a_G03_SC_spec_and_criteria_v1_2",
+  "version": "1.2",
+  "date": "2027-01-01",
+  "pre_registration_timestamp_local": "2027-01-01T21:56:52+0100 (Europe/Zurich, UTC+1)",
+  "pre_registration_timestamp_utc": "2027-01-01T20:56:52Z",
+  "author": "David Szabolcsi (ORCID: 0009-0005-6300-074X)",
+  "license": "CC BY-NC 4.0 International — Commercial use only with the author's permission.",
+  "document_type": "Report / Technical note (not peer-reviewed)",
+  "role": "Pre-registered specification and decision plan for G03-SC candidate computation v1.1 (tightened background tolerance test), frozen before any v1.1 computation run.",
+  "supersedes_for_v1_1_run_only": "spec/g03_sc_spec_and_criteria_v1_1.json (preserved unchanged; all thresholds and gate definitions P01-P08 inherited verbatim)",
+  "author_approval_record": {
+    "approved_by": "David Szabolcsi",
+    "timestamp_local": "2027-01-01T21:52:00+01:00 (Europe/Zurich, UTC+1)",
+    "scope": "Approved pre-registered tightened background-tolerance run (v1.1) with unchanged thresholds and criteria, keeping v1.0.1 unchanged and leaving G03 closure and residual definition as authorial decisions."
+  },
+  "separation_of_claims": {
+    "original_g03": {
+      "status": "FAIL",
+      "metric": "shooting_pointwise_ode_defect",
+      "recorded_value": 0.0006336400706937403,
+      "threshold": 1e-8,
+      "peak_location_r_km": 10.75958631788137,
+      "distance_to_sly4_knot2_m": 2.7426545294684246,
+      "source_files": [
+        "inputs/tal_sgr_bvp_core.py:62,1882-1900",
+        "inputs/m5d_reference_star_v1_1.json",
+        "inputs/acceptance_criteria_g03_diagnozis_v1_0.json",
+        "inputs/g03_diagnozis_results.json"
+      ],
+      "statement": "Original G03 remains FAIL and is never relabelled. Even if G03-SC v1.1 passes all candidate gates (including P06 and P08), that does NOT close original G03. Closure of G03 and residual definition remain David Szabolcsi's separate authorial decisions."
+    },
+    "g03_sc_candidate_gate": {
+      "status": "PROPOSED_NOT_ACCEPTED",
+      "p06_pass_is_not_g03_closure": true
+    }
+  },
+  "known_results_at_freeze_time": {
+    "disclosure": "This v1.1 run plan was formulated AFTER inspecting the stored G03-SC v1.0 / v1.0.1 outcomes and the 21:47 CET P07 diagnostic observation. That prior knowledge is explicitly recorded here.",
+    "v1_0_1_zenodo_doi": "10.5281/zenodo.25875487",
+    "v1_0_1_zip_sha256": "bc1a6ba37cae164dc6f71edcd07d673d9576d392ab4339b6889f47e73a4e7bd7",
+    "v1_0_1_outcome": "FAIL (exit code 3 in all three environments)",
+    "v1_0_1_base_bg_rtol": 3e-12,
+    "v1_0_1_p06_dM_rel_primary_py3135": 5.731006742200448e-10,
+    "v1_0_1_p06_dM_rel_sec1_py31216_np1264": 5.74565098346125e-10,
+    "v1_0_1_p06_dM_rel_sec2_py3123_np1264": 5.74565098346125e-10,
+    "v1_0_1_p06_threshold_dM_rel": 1e-10,
+    "v1_0_1_p08_status": "NOT_EVALUABLE_BASE_P02_P06_FAILED",
+    "observation_21_47_cet_p07_bg_refinement_dM_rel_vs_3e13": {
+      "3e-10": 3.284739621136094e-11,
+      "3e-11": 3.0656452736178836e-11,
+      "3e-12": 5.204980526378404e-10,
+      "monotonic": false,
+      "note": "P07 is a finite heuristic diagnostic with no proven global error bound; the non-monotonic series is a signal, not a proof."
+    }
+  },
+  "primary_decision_run": {
+    "base_bg_rtol": 3e-13,
+    "base_bg_atol": 3e-16,
+    "base_boost_tol": 1e-12,
+    "base_boost_max_step": 0.005,
+    "fd4_ht": 0.00001,
+    "unsplit_reference_bg_rtol": 3e-12,
+    "unsplit_reference_note": "Unsplit M5-d reference stays at its original rtol=3e-12 (R=11.706074277470979 km, M=2.0672673224134996 km, b1=2.554943475110334) and is never silently replaced."
+  },
+  "unchanged_thresholds_from_spec_v1_1": {
+    "p02_defect": 1e-8,
+    "p03_fd4_defect": 1e-8,
+    "p03_pointwise_agreement": 5e-10,
+    "p04_knot_continuity": 1e-14,
+    "p04_surface_matching": 1e-11,
+    "p05_tol_reduction_factor": 100,
+    "p05_step_stability": 1e-9,
+    "p06_dR_rel": 1e-9,
+    "p06_dM_rel": 1e-10,
+    "p06_db1_rel": 1e-8,
+    "p06_knot_perturb_dt": 1e-12,
+    "p06_knot_perturb_defect": 1e-8,
+    "p06_knot_perturb_shift": 1e-9
+  },
+  "unchanged_comparison_tolerances_from_spec_v1_1": {
+    "defect_abs": 1e-10,
+    "defect_rel": 0.25,
+    "observable_rel": 1e-9,
+    "observable_abs": 1e-12
+  },
+  "diagnostic_convergence_ladder": {
+    "role": "Pre-registered diagnostic study reported alongside the primary decision run; NOT used to move or relax any acceptance threshold.",
+    "bg_rtol_levels": [
+      3e-10,
+      3e-11,
+      3e-12,
+      1e-12,
+      3e-13,
+      1e-13,
+      3e-14,
+      1e-14
+    ],
+    "library_rtol_floor_check": {
+      "formula": "100 * eps (IEEE-754 float64) = 2.220446049250313e-14",
+      "record_clamping_per_level": true
+    },
+    "successive_level_comparisons": {
+      "common_interior_radial_grid_points": 500,
+      "state_components": [
+        "nu",
+        "n",
+        "h",
+        "phi",
+        "psi",
+        "mb"
+      ],
+      "metrics": [
+        "max_abs_state_diff_common_grid",
+        "max_rel_state_diff_common_grid",
+        "per_component_max_abs_diff",
+        "R_km_diff_abs_and_rel",
+        "M_metric_km_diff_abs_and_rel",
+        "b1_diff_abs_and_rel",
+        "sigma_diff_abs_and_rel",
+        "p06_quantities_at_each_level"
+      ],
+      "caveat": "A smaller solver tolerance alone does not guarantee a smaller global error; actual successive state and observable differences must be inspected directly."
+    }
+  },
+  "p06_full_precision_storage_policy": {
+    "quantities": [
+      "R_km",
+      "M_metric_km",
+      "b1"
+    ],
+    "fields_per_quantity": [
+      "piecewise",
+      "unsplit",
+      "signed_diff",
+      "abs_diff",
+      "rel_diff"
+    ],
+    "scope": "Stored at every convergence ladder level and in the primary decision run in all three environments, to check whether stable agreement arises rather than a one-off cancellation."
+  },
+  "reference_star_shift_policy": {
+    "m5d_reference_R_km": 11.706074277470979,
+    "m5d_reference_M_metric_km": 2.0672673224134996,
+    "m5d_reference_b1": 2.554943475110334,
+    "rule": "Tightening the piecewise background tolerance may shift (R, M, b1) relative to the M5-d reference star. All shifts (signed, absolute, relative) are reported transparently and the M5-d reference is never silently replaced."
+  },
+  "p07_and_p08_rules": {
+    "p07_caveat": "P07's historical pass=true flag checks only finiteness of heuristic stability/refinement diagnostics; it is NOT a proven global error bound.",
+    "p08_prerequisite_rule": "Per spec v1.1, P08 is evaluable if and only if P02, P03, P04, P05, and P06 all pass. If prerequisites are met, all four targeted negative controls (P08-a..d) are executed; being evaluable is NOT a PASS (PASS requires all four controls to trigger their exact expected GuardRejection). If any prerequisite fails, P08 remains NOT_EVALUABLE (never counted as passed) and the exact failing prerequisites are listed."
+  },
+  "pre_registered_interpretation": {
+    "pass_meaning": "A PASS at base_bg_rtol=3e-13 only supports the background-inaccuracy hypothesis. A single PASS does not prove the cause or convergence.",
+    "fail_meaning": "A FAIL does NOT imply that the residual definition is the only culprit. Background, interpolation, matching/junction, normalisation and other numerical problems all remain possible.",
+    "author_statement_hu": "A következő vizsgálat a háttérpontatlanság hipotézisét teszteli, változatlan elfogadási küszöbökkel. Az eredménytől függően a hibaforrásra és a G03 lezárhatóságára külön következtetünk. Sem egyetlen PASS, sem egy újabb FAIL nem dönti el önmagában az okot. A következő referenciacsillag-/σ_A^(3)-számítás csak a szükséges G03-feltételek igazolt kielégítése után indul.",
+    "author_statement_en": "The following test evaluates the background-inaccuracy hypothesis with unchanged acceptance thresholds. Depending on the outcome, we draw separate conclusions regarding the error source and the closability of G03. Neither a single PASS nor another FAIL decides the cause on its own. The next reference-star / σ_A^(3) computation starts only after verified satisfaction of the required G03 conditions.",
+    "non_decision_clause": "Regardless of PASS or FAIL, this run does NOT decide the G03 closure criterion or the residual definition; those remain David Szabolcsi's authorial decisions."
+  },
+  "credibility_disclosures": [
+    "Same-author internal numerical check, NOT independent validation.",
+    "All three environments run the same runner script sharing the equation core, background ODE, EOS, and boundary construction.",
+    "P07 is a finite heuristic diagnostic with a stability argument and provides no proven global error bound; its v1.0 background refinement series was non-monotonic.",
+    "The v1.1 background-tolerance test was chosen with prior knowledge of the v1.0 FAIL and the 21:47 CET P07 observation."
+  ]
+}
