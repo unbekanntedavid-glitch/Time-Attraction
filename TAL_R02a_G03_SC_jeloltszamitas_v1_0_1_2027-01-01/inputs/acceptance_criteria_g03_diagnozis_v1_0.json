@@ -1,0 +1,34 @@
+{
+  "schema": "TAL_R02a_G03_diagnozis_criteria_v1_0",
+  "version": "1.0",
+  "date": "2027-01-01",
+  "author": "David Szabolcsi (ORCID: 0009-0005-6300-074X)",
+  "license": "CC BY-NC 4.0 International",
+  "role": "Neutral diagnostic criteria fixed prior to package computation runs; does not close G03 or choose physical/definitional options.",
+  "immutable_originals": {
+    "tal_sgr_bvp_core_sha256": "e05e8cf7e71900b84fbdc98594c93e12e8fccf45ab1665e5cc92da555289c207",
+    "m5d_reference_star_v1_1_sha256": "25cfb5c25ebe4cfe190ae0d5ac984d7aa5501bf70dc40e30f175ca22fa170240",
+    "inherited_g03_threshold": 1e-8,
+    "inherited_g03_expected_pass": false,
+    "inherited_g03_expected_value": 0.0006336400706937403
+  },
+  "diagnostic_checks": {
+    "step1_reproduction_abs_tol": 1e-15,
+    "dense_deriv_self_check_max": 1e-9,
+    "peak_distance_to_knot2_max_m": 5,
+    "smooth_fd4_order_min": 3.8,
+    "smooth_fd4_order_max": 4.2,
+    "straddling_invariance_rel_tol": 0.0001,
+    "pw_both_exact_dense_max_defect": 1e-9,
+    "pw_both_onesided_fd4_ht1e5_max_defect": 1e-9,
+    "kink_c0_continuity_max_jump": 1e-12,
+    "kink_leading_theory_rel_tol": 0.1,
+    "bg_pw_vs_unsplit_dR_max_km": 1e-8,
+    "bg_pw_vs_unsplit_dM_max_km": 1e-10
+  },
+  "exit_code_policy": {
+    "0": "All diagnostic checks, manifest verification, and negative controls pass; inherited G03 FAIL status is reported separately.",
+    "1": "Structural, manifest, or compute error.",
+    "3": "Diagnostic comparison or criterion check failure."
+  }
+}

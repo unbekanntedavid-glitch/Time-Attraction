@@ -119,5 +119,11 @@ identifiers:
     value: 10.5281/zenodo.25874430
     description: "Zenodo: TAL R02a — G03 Decision Protocol and G03-SC Specification v1.1 (TAL_R02a_G03_SC_specifikacio_v1_1_2027-01-01). Specification only, with no computation run. The operative supplement dated 2027-01-01 18:58 CET = 17:58 UTC records new methodological decisions made with knowledge of earlier results. G03-SC is a proposed, not accepted, replacement gate; M1-M6 have not been run; original G03 remains FAIL. License CC BY-NC 4.0. Author David Szabolcsi, ORCID 0009-0005-6300-074X. Concept DOI 10.5281/zenodo.22983681."
   - type: doi
+    value: 10.5281/zenodo.25875846
+    description: "Zenodo: TAL R02a, DE7: Surface Variation and Junction Conditions to the Retained Order O(v^6, s^2, eps2^2) (v1.3.1) (TAL_l2_R02a_DE7_felulet_variacio_v1_3_1_2027-01-01). Documentation and claim-strength correction of v1.3; no new computation. The l=2 part is a generic linear illustrative model, not a GR sub-limit, with the condition c_P(h_xi - 1) + g_xi != 0. G2 has at least one gauge null direction; its null space is exactly one-dimensional only if det W != 0. Local ranks are not global BVP closure. UNC-SHAPE-TAL remains open; G03 remains FAIL. License CC BY-NC 4.0. Author David Szabolcsi, ORCID 0009-0005-6300-074X. Concept DOI 10.5281/zenodo.22983681."
+  - type: doi
+    value: 10.5281/zenodo.25875487
+    description: "Zenodo: TAL R02a — G03-SC Candidate Computation v1.0.1 (TAL_R02a_G03_SC_jeloltszamitas_v1_0_1_2027-01-01). Documentation-only correction of v1.0; no re-run. The candidate run is FAIL on P06 (|dM|/M 5.7310e-10 > 1e-10). P07 is only a finite heuristic sensitivity diagnostic; fulfilment of the global error-estimation requirement is not established. P08 is not evaluable; original G03 remains FAIL; the candidate gate is not accepted. License CC BY-NC 4.0. Author David Szabolcsi, ORCID 0009-0005-6300-074X. Concept DOI 10.5281/zenodo.22983681."
+  - type: doi
     value: 10.5281/zenodo.23680546
     description: "Concept DOI 10.5281/zenodo.23680546 for the TAL 2026-12 series records, including 10.5281/zenodo.25464691, 10.5281/zenodo.25465201, and 10.5281/zenodo.25499278."

@@ -1,0 +1,58 @@
+{
+  "environments": {
+    "py31216_np1264": {
+      "env_label": "py31216_np1264",
+      "exit_code": 2,
+      "expected_exit_code": 2,
+      "log_type": "fresh v1.2 symbolic and exact-arithmetic checks; not any numerical validation",
+      "package_version": "1.2",
+      "passed_with_expected_inherited_g03_fail": true,
+      "prelog_archive_sha256": "e333c76d910377b2579a38b57805618400dd6dfc062d98ddd0fa70685f337336",
+      "versions": {
+        "machine": "x86_64",
+        "numpy": "1.26.4",
+        "python": "3.12.16",
+        "scipy": "1.17.1",
+        "sympy": "1.14.0",
+        "system": "Linux"
+      }
+    },
+    "py3123_np1264": {
+      "env_label": "py3123_np1264",
+      "exit_code": 2,
+      "expected_exit_code": 2,
+      "log_type": "fresh v1.2 symbolic and exact-arithmetic checks; not any numerical validation",
+      "package_version": "1.2",
+      "passed_with_expected_inherited_g03_fail": true,
+      "prelog_archive_sha256": "e333c76d910377b2579a38b57805618400dd6dfc062d98ddd0fa70685f337336",
+      "versions": {
+        "machine": "x86_64",
+        "numpy": "1.26.4",
+        "python": "3.12.3",
+        "scipy": "1.17.1",
+        "sympy": "1.14.0",
+        "system": "Linux"
+      }
+    },
+    "py313_np254": {
+      "env_label": "py313_np254",
+      "exit_code": 2,
+      "expected_exit_code": 2,
+      "log_type": "fresh v1.2 symbolic and exact-arithmetic checks; not any numerical validation",
+      "package_version": "1.2",
+      "passed_with_expected_inherited_g03_fail": true,
+      "prelog_archive_sha256": "e333c76d910377b2579a38b57805618400dd6dfc062d98ddd0fa70685f337336",
+      "versions": {
+        "machine": "x86_64",
+        "numpy": "2.5.4",
+        "python": "3.13.5",
+        "scipy": "1.18.1",
+        "sympy": "1.14.0",
+        "system": "Linux"
+      }
+    }
+  },
+  "package_version": "1.2",
+  "prelog_zip_sha256": "e333c76d910377b2579a38b57805618400dd6dfc062d98ddd0fa70685f337336",
+  "scope": "Symbolic and exact-arithmetic checks and negative controls only; not any numerical validation. / Kizárólag szimbolikus és egzakt aritmetikai ellenőrzések és negatív kontrollok; nem numerikus validáció."
+}
