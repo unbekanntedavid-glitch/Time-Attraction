@@ -1,0 +1,273 @@
+{
+  "version": "1.1.1",
+  "source_v1_1_zip": "TAL_R02a_G03_SC_jeloltszamitas_v1_1_2027-01-01.zip",
+  "source_v1_1_zip_sha256": "594fb7e13cad9e655d404a6f3953742fc9521e569d48b780d61953b846707839",
+  "files": [
+    {
+      "file": "LICENSE_CC_BY_NC_4_0.txt",
+      "sha256": "8d7a9957fffa1145740288bb2c6492a08c050bb42517edf2bb42d27adf724283",
+      "bytes": 432,
+      "byte_identical_to_v1_1": true
+    },
+    {
+      "file": "SHA256SUMS_G03_SC_jeloltszamitas_v1_1",
+      "sha256": "978ecbbba284a712ac40ab16eb96b22854c464ba1d7c4661c8b93f986cb9a000",
+      "bytes": 2643,
+      "byte_identical_to_v1_1": true
+    },
+    {
+      "file": "inputs/acceptance_criteria_g03_diagnozis_v1_0.json",
+      "sha256": "c713bc9655399c7c291c3296b85fd1e02a0b31d80bd4515e4ef5a392e7de0f86",
+      "bytes": 1514,
+      "byte_identical_to_v1_1": true
+    },
+    {
+      "file": "inputs/g03_diagnozis_results.json",
+      "sha256": "bc092e8d575f9a3cea3e5f0bf4efce9e70656c289c218343c025bc7d2f882630",
+      "bytes": 160873,
+      "byte_identical_to_v1_1": true
+    },
+    {
+      "file": "inputs/m5d_reference_star_v1_1.json",
+      "sha256": "25cfb5c25ebe4cfe190ae0d5ac984d7aa5501bf70dc40e30f175ca22fa170240",
+      "bytes": 21819,
+      "byte_identical_to_v1_1": true
+    },
+    {
+      "file": "inputs/tal_sgr_bvp_core.py",
+      "sha256": "e05e8cf7e71900b84fbdc98594c93e12e8fccf45ab1665e5cc92da555289c207",
+      "bytes": 158172,
+      "byte_identical_to_v1_1": true
+    },
+    {
+      "file": "logs/run_primary_py3135.log",
+      "sha256": "48d42094924a2f64ca24b88fe697354e5efe79786a166f48c9183ae4cc322620",
+      "bytes": 1467,
+      "byte_identical_to_v1_1": true
+    },
+    {
+      "file": "logs/run_sec1_py31216_np1264.log",
+      "sha256": "5b4c52aaa348cafe61deb6d674c58ddeb3003492fb0183a10eb6830db7b6a956",
+      "bytes": 1515,
+      "byte_identical_to_v1_1": true
+    },
+    {
+      "file": "logs/run_sec2_py3123_np1264.log",
+      "sha256": "532445488efc0104dd7b06921b7c8250a930fbb28460299b3a38a83407fa4f4a",
+      "bytes": 1511,
+      "byte_identical_to_v1_1": true
+    },
+    {
+      "file": "requirements.txt",
+      "sha256": "dea3561fc2c65309369646673ef4ac7d04dbd23238b5fbea6fcb30ba37a039a7",
+      "bytes": 26,
+      "byte_identical_to_v1_1": true
+    },
+    {
+      "file": "results/closure_proposal_evaluation_v1_1.json",
+      "sha256": "03a5c19214e599729d2d6f3a3c0ff24e8a9d54c7eb0eb2e68f36f2b59896911a",
+      "bytes": 9929,
+      "byte_identical_to_v1_1": true
+    },
+    {
+      "file": "results/g03_sc_v1_1_results_primary_py3135.json",
+      "sha256": "dae3da243ccb39b9d4edb52572d42d386d74ae49a4a24d5411499bce29b89987",
+      "bytes": 44266,
+      "byte_identical_to_v1_1": true
+    },
+    {
+      "file": "results/g03_sc_v1_1_results_sec1_py31216_np1264.json",
+      "sha256": "cd99c0fc55edad7e7615dca95d0ea72cf3457309dd861d5c27aec3a576d697a1",
+      "bytes": 46554,
+      "byte_identical_to_v1_1": true
+    },
+    {
+      "file": "results/g03_sc_v1_1_results_sec2_py3123_np1264.json",
+      "sha256": "0e4a6647347545cd4178c899c634ddbde8d16469634b07aadf6bc91221ac7e2e",
+      "bytes": 46551,
+      "byte_identical_to_v1_1": true
+    },
+    {
+      "file": "results/runner_freeze_record_v1_0.json",
+      "sha256": "345f009cb2bf01e6e25e79c0ed9ff27b3c4150ef31595c0e793d1375c6968e07",
+      "bytes": 4826,
+      "byte_identical_to_v1_1": true
+    },
+    {
+      "file": "results/runner_freeze_record_v1_1.json",
+      "sha256": "fda85eaec80af47c6569ca061822fbf3d2db8ba7be7934586be658d4829e8536",
+      "bytes": 2369,
+      "byte_identical_to_v1_1": true
+    },
+    {
+      "file": "scripts/run_g03_sc_candidate.py",
+      "sha256": "2e8f7e9e789dbb39f4ee6acfa66e72dc6a348a63d3dadc1b2ab44c8ea2f32674",
+      "bytes": 82528,
+      "byte_identical_to_v1_1": true
+    },
+    {
+      "file": "scripts/run_g03_sc_candidate_v1_0_to_v1_1.diff",
+      "sha256": "3d3b616ae91eb1edfd584bc8c8ab19a132619f78f8e150e21c580ce99b032848",
+      "bytes": 30819,
+      "byte_identical_to_v1_1": true
+    },
+    {
+      "file": "scripts/run_g03_sc_candidate_v1_1.py",
+      "sha256": "8c6b61ad9ca9a7665a043cc6fb3456edcee6ea48246c90d78f18da7c3ae4e055",
+      "bytes": 91291,
+      "byte_identical_to_v1_1": true
+    },
+    {
+      "file": "spec/g03_sc_spec_and_criteria_v1_0.json",
+      "sha256": "7cdc45484005342b1d46de84850d80fed174a8abaed5f433aaa143b7d8d6e488",
+      "bytes": 32006,
+      "byte_identical_to_v1_1": true
+    },
+    {
+      "file": "spec/g03_sc_spec_and_criteria_v1_1.json",
+      "sha256": "2031fbf52f866273619e5ec418eed7bbd4acaf8e4cd09c0fb93d43458f2b77e9",
+      "bytes": 15676,
+      "byte_identical_to_v1_1": true
+    },
+    {
+      "file": "spec/g03_sc_spec_and_criteria_v1_2.json",
+      "sha256": "7cb6f0b0f754a64286c8cd67a2ea99b29a432f2d1eaa01656c5221b29e556bc7",
+      "bytes": 8973,
+      "byte_identical_to_v1_1": true
+    }
+  ],
+  "arithmetic_from_stored_results": {
+    "primary_py3135": {
+      "dR": {
+        "values": [
+          9.16640444075446e-12,
+          9.166252694165697e-12,
+          9.1415180001975e-12,
+          9.161245056736553e-12
+        ],
+        "range_max_minus_min": 2.4886440556959723e-14,
+        "threshold": 1e-09,
+        "margin_from_maximum_to_threshold": 9.908335955592456e-10,
+        "margin_to_range_ratio": 39814.19493444393
+      },
+      "dM": {
+        "values": [
+          5.260262160958389e-11,
+          5.5331258144567636e-11,
+          5.513405389806196e-11,
+          5.474544552994784e-11
+        ],
+        "range_max_minus_min": 2.7286365349837473e-12,
+        "threshold": 1e-10,
+        "margin_from_maximum_to_threshold": 4.466874185543237e-11,
+        "margin_to_range_ratio": 16.370352475581154
+      },
+      "db1": {
+        "values": [
+          4.715271473586023e-12,
+          5.924159452751121e-12,
+          1.0647947894127092e-12,
+          4.085015857129855e-12
+        ],
+        "range_max_minus_min": 4.859364663338412e-12,
+        "threshold": 1e-08,
+        "margin_from_maximum_to_threshold": 9.99407584054725e-09,
+        "margin_to_range_ratio": 2056.663068723322
+      },
+      "fine_successive_max_abs_state_diff": 8.884004643050503e-12,
+      "unsplit_reference": {
+        "R_km": 11.706074277470979,
+        "M_metric_km": 2.0672673224134996,
+        "b1": 2.554943475110334
+      }
+    },
+    "sec1_py31216_np1264": {
+      "dR": {
+        "values": [
+          2.4683100128306243e-12,
+          2.465882067410405e-12,
+          2.492589467032819e-12,
+          2.472862410493536e-12
+        ],
+        "range_max_minus_min": 2.670739962241397e-14,
+        "threshold": 1e-09,
+        "margin_from_maximum_to_threshold": 9.975074105329672e-10,
+        "margin_to_range_ratio": 37349.477097568764
+      },
+      "dM": {
+        "values": [
+          5.391194610020216e-11,
+          5.663628624636959e-11,
+          5.644058573594864e-11,
+          5.607324449245816e-11
+        ],
+        "range_max_minus_min": 2.724340146167431e-12,
+        "threshold": 1e-10,
+        "margin_from_maximum_to_threshold": 4.336371375363041e-11,
+        "margin_to_range_ratio": 15.9171437585112
+      },
+      "db1": {
+        "values": [
+          5.5287288054306416e-12,
+          1.358386836246259e-11,
+          1.600181813649257e-11,
+          1.701081809611043e-11
+        ],
+        "range_max_minus_min": 1.1482089290679789e-11,
+        "threshold": 1e-08,
+        "margin_from_maximum_to_threshold": 9.98298918190389e-09,
+        "margin_to_range_ratio": 869.440127939717
+      },
+      "fine_successive_max_abs_state_diff": 8.893330516457354e-12,
+      "unsplit_reference": {
+        "R_km": 11.706074277334789,
+        "M_metric_km": 2.0672673224161944,
+        "b1": 2.554943475077998
+      }
+    },
+    "sec2_py3123_np1264": {
+      "dR": {
+        "values": [
+          2.4683100128306243e-12,
+          2.465882067410405e-12,
+          2.492589467032819e-12,
+          2.472862410493536e-12
+        ],
+        "range_max_minus_min": 2.670739962241397e-14,
+        "threshold": 1e-09,
+        "margin_from_maximum_to_threshold": 9.975074105329672e-10,
+        "margin_to_range_ratio": 37349.477097568764
+      },
+      "dM": {
+        "values": [
+          5.391194610020216e-11,
+          5.663628624636959e-11,
+          5.644058573594864e-11,
+          5.607324449245816e-11
+        ],
+        "range_max_minus_min": 2.724340146167431e-12,
+        "threshold": 1e-10,
+        "margin_from_maximum_to_threshold": 4.336371375363041e-11,
+        "margin_to_range_ratio": 15.9171437585112
+      },
+      "db1": {
+        "values": [
+          5.5287288054306416e-12,
+          1.358386836246259e-11,
+          1.600181813649257e-11,
+          1.701081809611043e-11
+        ],
+        "range_max_minus_min": 1.1482089290679789e-11,
+        "threshold": 1e-08,
+        "margin_from_maximum_to_threshold": 9.98298918190389e-09,
+        "margin_to_range_ratio": 869.440127939717
+      },
+      "fine_successive_max_abs_state_diff": 8.893330516457354e-12,
+      "unsplit_reference": {
+        "R_km": 11.706074277334789,
+        "M_metric_km": 2.0672673224161944,
+        "b1": 2.554943475077998
+      }
+    }
+  }
+}

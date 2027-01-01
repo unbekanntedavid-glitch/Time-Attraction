@@ -1,0 +1,205 @@
+{
+  "schema": "TAL_R02a_G03_SC_closure_proposal_evaluation_v1_1_1",
+  "version": "1.1.1",
+  "date": "2027-01-01",
+  "author": "David Szabolcsi (ORCID: 0009-0005-6300-074X)",
+  "license": "CC BY-NC 4.0 International — Commercial use only with the author's permission.",
+  "title_en": "Evaluation against the author's closure proposal (received 2027-01-01 21:57 CET, after plan freeze; proposal, not a frozen criterion)",
+  "title_hu": "Értékelés a szerző lezárási javaslatához viszonyítva (beérkezett: 2027-01-01 21:57 CET, a terv befagyasztása után; javaslat, nem befagyasztott kritérium)",
+  "plan_freeze_timestamp_local": "2027-01-01T21:56:52+01:00 (spec v1.2) / 2027-01-01T22:00:02+01:00 (runner v1.1)",
+  "proposal_received_timestamp_local": "2027-01-01T21:57:00+01:00 (Europe/Zurich, UTC+1)",
+  "retroactive_plan_change": false,
+  "summary_verdict_en": "P06 resolved; closure of the whole G03 is not yet established.",
+  "summary_verdict_hu": "P06 rendezve; az egész G03 lezárása még nem igazolt.",
+  "permission_to_proceed_to_sigma_A3": false,
+  "closure_declared": false,
+  "closure_authority": "David Szabolcsi (sole author)",
+  "part_1_g03_sc_candidate_acceptance": {
+    "all_conditions_met_together": false,
+    "items": {
+      "1a_mandatory_criteria_unchanged_thresholds": {
+        "status": "MET",
+        "detail_en": "All pre-frozen spec v1.1/v1.2 thresholds (P01-P08, including P06 dM_rel <= 1e-10, dR_rel <= 1e-9, db1_rel <= 1e-8) are met at base_bg_rtol=3e-13 in all three environments: primary dM_rel=5.260262160958389e-11, sec1/sec2 dM_rel=5.391194610020216e-11.",
+        "detail_hu": "Az előre befagyasztott v1.1/v1.2 küszöbök (P01–P08, köztük P06 dM_rel <= 1e-10, dR_rel <= 1e-9, db1_rel <= 1e-8) mindhárom környezetben fennállnak base_bg_rtol=3e-13 mellett: elsődleges dM_rel=5.260262160958389e-11, sec1/sec2 dM_rel=5.391194610020216e-11."
+      },
+      "1b_stable_under_refinement": {
+        "status": "MET_WITH_CAVEAT",
+        "detail_en": "All fine levels from 1e-12 down to 1e-14 (clamped at 2.220446049250313e-14) meet the P06 observable thresholds, with consistent state vectors and consistent R, M, b1. The maximum successive max_abs_state_diff between these fine levels is 8.884004643050503e-12 in primary and 8.893330516457354e-12 in sec1/sec2, hence <= 8.894e-12 in all three environments. The 8-level sequence is non-monotonic: the mass difference is larger at 3e-12, and the later levels fluctuate. The rtol floor itself is established in the configuration and the stored tolerance mapping. The fluctuation is consistent with floating-point/brentq floor effects, but this cause is not separately established; the ladder does not identify the cause of the fluctuation.",
+        "detail_hu": "Az 1e-12 és 1e-14 közötti finom szintek (1e-14-nél 2.220446049250313e-14-re korlátozva) mind megfelelnek a P06 megfigyelhető mennyiségekre vonatkozó küszöbeinek, összhangban álló állapotvektorokkal és R, M, b1 értékekkel. A finom szintek közötti legnagyobb egymást követő max_abs_state_diff értéke 8.884004643050503e-12 az elsődleges és 8.893330516457354e-12 a sec1/sec2 környezetekben, így mindhárom környezetben <= 8.894e-12. A 8 szintű sor nem monoton: a 3e-12 szinten nagyobb a tömegeltérés, a későbbi szinteken pedig ingadozás látható. Maga az rtol-alsókorlát a konfigurációban és a tárolt toleranciaadatokban igazolt. Az ingadozás összeegyeztethető a lebegőpontos/brentq alsókorlát hatásaival, de ez az ok külön nem igazolt; a létra nem azonosítja az ingadozás okát.",
+        "fine_successive_max_abs_state_diff_by_environment": {
+          "primary_py3135": 8.884004643050503e-12,
+          "sec1_py31216_np1264": 8.893330516457354e-12,
+          "sec2_py3123_np1264": 8.893330516457354e-12
+        },
+        "common_rounded_upper_bound": 8.894e-12
+      },
+      "1c_uncertainty_does_not_straddle_threshold": {
+        "status": "OBSERVED_REFINEMENT_RANGE_BELOW_THRESHOLD_TOTAL_UNCERTAINTY_NOT_ESTABLISHED",
+        "quantification": {
+          "primary_py3135": {
+            "levels_rtol": [
+              3e-13,
+              1e-13,
+              3e-14,
+              1e-14
+            ],
+            "applied_rtols": [
+              3e-13,
+              1e-13,
+              3e-14,
+              2.220446049250313e-14
+            ],
+            "dM_rel_values": [
+              5.260262160958389e-11,
+              5.5331258144567636e-11,
+              5.513405389806196e-11,
+              5.474544552994784e-11
+            ],
+            "dM_rel_spread": 2.7286365349837473e-12,
+            "dM_rel_margin_to_1e10": 4.466874185543237e-11,
+            "dM_rel_margin_to_spread_ratio": 16.370352475581154,
+            "dR_rel_spread": 2.4886440556959723e-14,
+            "dR_rel_margin_to_1e9": 9.908335955592456e-10,
+            "db1_rel_spread": 4.859364663338412e-12,
+            "db1_rel_margin_to_1e8": 9.99407584054725e-09,
+            "dR_rel_margin_to_range_ratio": 39814.19493444393,
+            "db1_rel_margin_to_range_ratio": 2056.663068723322
+          },
+          "sec1_py31216_np1264": {
+            "levels_rtol": [
+              3e-13,
+              1e-13,
+              3e-14,
+              1e-14
+            ],
+            "applied_rtols": [
+              3e-13,
+              1e-13,
+              3e-14,
+              2.220446049250313e-14
+            ],
+            "dM_rel_values": [
+              5.391194610020216e-11,
+              5.663628624636959e-11,
+              5.644058573594864e-11,
+              5.607324449245816e-11
+            ],
+            "dM_rel_spread": 2.724340146167431e-12,
+            "dM_rel_margin_to_1e10": 4.336371375363041e-11,
+            "dM_rel_margin_to_spread_ratio": 15.9171437585112,
+            "dR_rel_spread": 2.670739962241397e-14,
+            "dR_rel_margin_to_1e9": 9.975074105329672e-10,
+            "db1_rel_spread": 1.1482089290679789e-11,
+            "db1_rel_margin_to_1e8": 9.98298918190389e-09,
+            "dR_rel_margin_to_range_ratio": 37349.477097568764,
+            "db1_rel_margin_to_range_ratio": 869.440127939717
+          },
+          "sec2_py3123_np1264": {
+            "levels_rtol": [
+              3e-13,
+              1e-13,
+              3e-14,
+              1e-14
+            ],
+            "applied_rtols": [
+              3e-13,
+              1e-13,
+              3e-14,
+              2.220446049250313e-14
+            ],
+            "dM_rel_values": [
+              5.391194610020216e-11,
+              5.663628624636959e-11,
+              5.644058573594864e-11,
+              5.607324449245816e-11
+            ],
+            "dM_rel_spread": 2.724340146167431e-12,
+            "dM_rel_margin_to_1e10": 4.336371375363041e-11,
+            "dM_rel_margin_to_spread_ratio": 15.9171437585112,
+            "dR_rel_spread": 2.670739962241397e-14,
+            "dR_rel_margin_to_1e9": 9.975074105329672e-10,
+            "db1_rel_spread": 1.1482089290679789e-11,
+            "db1_rel_margin_to_1e8": 9.98298918190389e-09,
+            "dR_rel_margin_to_range_ratio": 37349.477097568764,
+            "db1_rel_margin_to_range_ratio": 869.440127939717
+          }
+        },
+        "detail_en": "Across the last 4 ladder levels (3e-13, 1e-13, 3e-14, 1e-14[clamped]), the dM_rel range (max−min) is 2.729e-12 versus a margin of 4.467e-11 to 1e-10 (16.37×) in primary, and 2.724e-12 versus a margin of 4.336e-11 (15.92×) in sec1/sec2. For R, the margin/range ratio is 39814.19× in primary and 37349.48× in sec1/sec2; for b1 it is 2056.66× in primary and 869.44× in sec1/sec2. The observed range of the examined fine levels is substantially smaller than the margin to the threshold, and all examined fine levels pass. This is refinement-stability evidence; the position of the overall error uncertainty relative to the threshold is not established.",
+        "detail_hu": "Az utolsó 4 létraszinten (3e-13, 1e-13, 3e-14, 1e-14[korlátozott]) a dM_rel terjedelme (max–min) 2,729e-12, az 1e-10-es küszöbig maradó tartalék 4,467e-11 (16,37×) az elsődleges környezetben; sec1/sec2-ben a terjedelem (max–min) 2,724e-12, a tartalék 4,336e-11 (15,92×). R esetén a tartalék és a terjedelem (max–min) aránya 39814,19× az elsődleges és 37349,48× a sec1/sec2 környezetekben; b1 esetén 2056,66× az elsődleges és 869,44× a sec1/sec2 környezetekben. A vizsgált finom szintek megfigyelt terjedelme lényegesen kisebb a küszöbig maradó tartaléknál, és valamennyi vizsgált finom szint megfelel. Ez finomítási stabilitási evidencia; az összesített hibabizonytalanság küszöbhöz viszonyított elhelyezkedése nem igazolt.",
+        "previous_historical_status": "MET",
+        "overall_error_uncertainty_position_relative_to_threshold_established": false,
+        "range_definition": "Fields named spread denote max(values) - min(values): an observed refinement range, not an overall error uncertainty or a statistical standard deviation."
+      },
+      "1d_p08_evaluable_and_controls_reject": {
+        "status": "MET",
+        "detail_en": "P08 prerequisites (P02-P06) were met, so P08 was evaluated and all 4 targeted negative controls (P08-a, P08-b, P08-c, P08-d) actually executed and triggered their exact expected GuardRejection in all 3 environments (noting spec caveat: 3 structural/suitability + 1 numerical control are not 4 independent numerical failure proofs).",
+        "detail_hu": "A P08 előfeltételei (P02–P06) fennálltak, így a P08 értékelhető volt, és mind a 4 célzott negatív kontroll (P08-a..d) ténylegesen lefutott és kiváltotta a várt GuardRejection hibát mindhárom környezetben (a specifikáció fenntartásával: 3 szerkezeti + 1 numerikus kontroll nem 4 független numerikus bizonyíték)."
+      },
+      "1e_global_error_estimate_substantively_supported": {
+        "status": "NOT_MET",
+        "detail_en": "P07's pass=true flag checks only finiteness of heuristic diagnostics (K_stab * D_overall = 9.715e-6) and is NOT a proven global error bound. Because condition 1(e) is not met, at most 'P06 resolved' can be accepted, NOT the whole candidate gate.",
+        "detail_hu": "A P07 pass=true jelzője csak heurisztikus diagnosztikák végességét ellenőrzi (K_stab * D_overall = 9.715e-6), és NEM igazolt globális hibakorlát. Mivel az 1(e) feltétel nem áll fenn, legfeljebb a 'P06 rendezve' fogadható el, az egész jelöltkapu nem."
+      },
+      "1f_reproducible_from_artifacts": {
+        "status": "MET_WITH_SHARED_CODE_CAVEAT",
+        "detail_en": "Decision is reproducible from logs, configs, sources, and results across 3 environments (exit 0, comparison vs reference PASS). All 3 environments run the same script with shared core/background/EOS/boundary code; this is same-author internal checking, NOT independent methodological validation.",
+        "detail_hu": "Az eredmény naplókból, konfigurációkból, forrásokból és eredményekből 3 környezetben reprodukálható (kilépési kód 0, összehasonlítás PASS). Mindhárom környezet ugyanazt a szkriptet futtatja közös kóddal; ez azonos szerzőjű belső ellenőrzés, NEM független módszertani validáció."
+      }
+    }
+  },
+  "part_2_original_g03_closure": {
+    "either_condition_met": false,
+    "items": {
+      "2i_original_valid_residual_meets_1e8": {
+        "status": "NOT_MET",
+        "detail_en": "Original unsplit G03 metric (shooting_pointwise_ode_defect, same definition and domain) is reproduced unchanged at 0.0006336400706937403 > 1e-8 (primary) and 0.000633639993895093 > 1e-8 (sec1/sec2). Historical FAIL remains unchanged and is never rewritten to PASS.",
+        "detail_hu": "Az eredeti, bontás nélküli G03 metrika (shooting_pointwise_ode_defect, változatlan definícióval és tartományon) változatlanul 0.0006336400706937403 > 1e-8 (elsődleges) és 0.000633639993895093 > 1e-8 (sec1/sec2). A történeti FAIL változatlan marad, soha nem íródik át PASS-ra."
+      },
+      "2ii_separate_versioned_spec_showing_original_diagnostic_invalid": {
+        "status": "NOT_EVALUATED_NOT_PART_OF_THIS_RUN",
+        "detail_en": "Demonstrating from the equations that the original diagnostic did not properly measure the required equation error requires a separate versioned specification derived from the equations, which is not part of G03-SC v1.1.",
+        "detail_hu": "Annak egyenletekből történő igazolása, hogy az eredeti diagnosztika nem megfelelően mérte a megkövetelt egyenlethibát, külön verziózott, egyenletekből levezetett specifikációt igényel; ez nem része a G03-SC v1.1 futásnak."
+      }
+    }
+  },
+  "correction_provenance": {
+    "historical_evaluation": "results/closure_proposal_evaluation_v1_1.json",
+    "historical_evaluation_sha256": "03a5c19214e599729d2d6f3a3c0ff24e8a9d54c7eb0eb2e68f36f2b59896911a",
+    "source_v1_1_zip_sha256": "594fb7e13cad9e655d404a6f3953742fc9521e569d48b780d61953b846707839",
+    "corrections": [
+      "SC11-C01",
+      "SC11-C02"
+    ],
+    "documentation_only": true,
+    "new_solver_computation": false,
+    "method": "Plain arithmetic on stored v1.1 result JSONs."
+  },
+  "scope_clarifications_v1_1_1": {
+    "en": [
+      "The v1.0 → v1.1 change was not solely one internal rtol. The external background integration rule also tightened: ext_rtol=min(3e-13, self.rtol), ext_atol=min(1e-15, self.rtol*1e-3), so the base external atol is 3e-16 instead of 1e-15. The P03/P05 workflows also received the new background tolerance. The result is therefore not provably attributable to one isolated numerical parameter.",
+      "The recorded freeze times precede the run starts. This is internal chronological consistency, not an independently certified timestamped pre-registration.",
+      "The unsplit reference numbers differ slightly per environment and must not be treated as one fixed primary set. Each environment is compared with its own unsplit reference. primary_py3135: R = 11.706074277470979 km, M = 2.0672673224134996 km, b1 = 2.554943475110334; sec1_py31216_np1264 and sec2_py3123_np1264: R = 11.706074277334789 km, M = 2.0672673224161944 km, b1 = 2.554943475077998.",
+      "The fine-level mass differences (piecewise minus unsplit) are all negative in sign. The small range does not exclude a common reference/method error.",
+      "Only summary maxima of the state differences are stored, not the raw state grids. The state differences themselves therefore cannot be reconstructed from raw grids in this package.",
+      "P08: three of the four controls (P08-a, P08-b, P08-c) are structural/applicability controls and one (P08-d) is a numerical residual-threshold control. They are not four independent numerical-failure proofs.",
+      "verify-stored checks only 8 targeted groups, and the cross-environment comparator compares 9 numbers and 8 gate flags. These do not re-verify the whole stored result or the raw states."
+    ],
+    "hu": [
+      "A v1.0 → v1.1 változás nem kizárólag egyetlen belső rtol módosítása volt. A háttér külső integrálásának szabálya is szigorodott: ext_rtol=min(3e-13, self.rtol), ext_atol=min(1e-15, self.rtol*1e-3), így az alapfutás külső atol értéke 1e-15 helyett 3e-16. A P03/P05 munkafolyamatok is megkapták az új háttértoleranciát. Az eredmény ezért nem tulajdonítható bizonyítottan egyetlen izolált numerikus paraméternek.",
+      "A rögzített befagyasztási idők megelőzik a futások kezdetét. Ez belső időrendi konzisztencia, nem függetlenül hitelesített időbélyeges előzetes regisztráció.",
+      "A bontatlan referencia számai környezetenként kis mértékben eltérnek; nem kezelhetők az elsődleges környezet egyetlen rögzített számsoraként. Minden környezet a saját bontatlan referenciájával van összevetve. primary_py3135: R = 11.706074277470979 km, M = 2.0672673224134996 km, b1 = 2.554943475110334; sec1_py31216_np1264 és sec2_py3123_np1264: R = 11.706074277334789 km, M = 2.0672673224161944 km, b1 = 2.554943475077998.",
+      "A finom szinteken a tömegkülönbségek (szakaszokra bontott mínusz bontatlan) előjele mindenütt negatív. A kis terjedelem nem zárja ki a közös referencia- vagy módszerhibát.",
+      "Az állapotkülönbségeknek csak összegző maximumai vannak tárolva, a nyers állapotrácsok nem. Maguk az állapotkülönbségek ezért ebben a csomagban nyers rácsokból nem állíthatók vissza.",
+      "P08: a négy kontrollból három (P08-a, P08-b, P08-c) szerkezeti/alkalmazhatósági kontroll, egy (P08-d) pedig numerikus reziduumküszöb-kontroll. Nem négy független bizonyíték numerikus hibára.",
+      "A verify-stored csak 8 célzott ellenőrzési csoportot vizsgál, a környezetközi összehasonlító pedig 9 számot és 8 kapuzászlót hasonlít össze. Ezek nem ellenőrzik újra az egész tárolt eredményt vagy a nyers állapotokat."
+    ]
+  },
+  "original_g03_historical_fail": {
+    "value": 0.0006336400706937403,
+    "threshold": 1e-08,
+    "status": "FAIL"
+  },
+  "reference_star_blocked": true,
+  "sigma_A3_blocked": true,
+  "reopens_DE7_v1_3_2": false
+}
