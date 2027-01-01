@@ -1,0 +1,5 @@
+TAL R02a DE7 surface variation v1.1 — pre-fixed acceptance criteria log
+recorded_before_compute: 2027-01-01T17:15:00Z
+file: inputs/acceptance_criteria_v1_1.json
+sha256: b1416eae3fa327f54889c8008ef992005d6fef70fc93ccf0dc5d142566f55b5a
+policy: criteria locked before executing compute.py; no post-hoc threshold relaxation.
