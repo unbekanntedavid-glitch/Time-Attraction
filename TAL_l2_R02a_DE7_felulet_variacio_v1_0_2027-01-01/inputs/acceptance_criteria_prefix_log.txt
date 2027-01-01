@@ -1,0 +1,4 @@
+pre-fixed acceptance criteria log
+timestamp_cet: 2027-01-01T15:51:18+01:00
+file: inputs/acceptance_criteria_v1_0.json
+sha256: 97efc01212d8cd519e26d58cc8a9a3acd776ab6bc7f95175acf10451d54eee2a

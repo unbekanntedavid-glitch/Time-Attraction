@@ -1,0 +1,95 @@
+{
+  "version": "1.0",
+  "date": "2027-01-01",
+  "author": "Szabolcsi Dávid (ORCID: 0009-0005-6300-074X)",
+  "license": "CC BY-NC 4.0",
+  "phase": "DE7: surface variation and junction conditions to the retained order O(v^6, s^2, eps2^2)",
+  "role": "pre-fixed acceptance criteria logged before compute execution",
+  "author_decision_policy": {
+    "no_branch_selection": true,
+    "no_ranking_or_recommendation": true,
+    "no_invented_D_number": true,
+    "three_way_tags": [
+      "a_follows_from_action",
+      "b_requires_author_choice",
+      "c_still_unclarified"
+    ],
+    "every_decision_and_junction_ingredient_tagged_uniquely": true
+  },
+  "gates": {
+    "step1_decision_inventory": {
+      "required_ids_present": [
+        "D1",
+        "D2",
+        "D3",
+        "D4",
+        "D5",
+        "D6",
+        "D7",
+        "D8",
+        "KA-1",
+        "KA-2",
+        "P15",
+        "SI-conv",
+        "G03",
+        "K1",
+        "K2",
+        "K3",
+        "K4",
+        "K5",
+        "K6",
+        "K7",
+        "K8",
+        "K9",
+        "K10",
+        "K11",
+        "K12"
+      ],
+      "require_unique_three_way_tag": true,
+      "require_source_sha256_or_explicit_missing_flag": true,
+      "forbid_D9_or_new_D_number": true
+    },
+    "step2a_covariant_variation": {
+      "exact_symbolic_zero_required": true,
+      "gauss_codazzi_4d_to_3d_identity": "R4 - (R3 + K^2 - K_ab K^ab) + 2*div(n*K - a_n) == 0 on generic 4D radial-ADM metric",
+      "eh_plus_ghy_normal_deriv_cancellation": "coeff(d_r(delta_gamma_ab)) == 0, coeff(d_r(delta_N_r)) == 0, coeff(d_r(delta_beta_a)) == 0",
+      "eh_plus_ghy_brown_york_momentum": "coeff(delta_gamma_ab) == (1/(16*pi*G_s))*sqrt(|gamma|)*(K^{ab} - K*gamma^{ab})",
+      "aether_bulk_to_boundary_identity": "delta(sqrt(-g)*K_ae) - EL_ae*delta_fields == div(sqrt(-g)*(-2*J^lambda_mu*delta_u^mu + B_ae^{lambda rho sigma}*delta_g_{rho sigma})) for symbolic c1,c2,c3,c4",
+      "aether_unit_norm_projection": "B_ae_eff^{n rho sigma} == B_ae^{n rho sigma} - (J^n_mu u^mu)*u^rho*u^sigma with u_mu*delta_u_perp^mu == 0",
+      "scalar_boundary_term": "two-sided coeff(delta_phi) == (1/(4*pi*G_s))*sqrt(|gamma|)*[d_n phi]",
+      "brown_disformal_no_ibp_term": "algebraic disformal map g_tilde = g + (1 - exp(-2*a*phi))*u*u produces zero bulk-to-boundary IBP term for delta_g, delta_u, delta_phi",
+      "surface_position_variation": "GR limit reduces to [P]=0 (shell-free) and K_bar^{ab}*S_ab == [T_nn] (thin shell)",
+      "gr_limit_reduction": "c1=c2=c3=c4=0, phi=const reduces metric junction to [K_ab - K*gamma_ab] == -8*pi*G_s*S_ab",
+      "static_spherical_limit": "v=0, eps2=0, s=0 reproduces exact spherical Israel jump AND Einstein-aether c_14 = c_1 + c_4 static effective coupling shift (1 - c_14/2)"
+    },
+    "step2b_ansatz_two_way_control": {
+      "exact_rational_zero_required": true,
+      "method1_covariant_vs_method2_direct_component_diff": "== 0 for every retained monomial through O(v^6, s^2, eps2^2) on both KA-2 levels (level 1 orig/tilde, level 2 eps_r/eps_rt/Delta_tt/all) and both xi2=0 and xi2=1/4",
+      "gauss_codazzi_exact_on_de7_ansatz": "== 0 on all tested DE7 level-1 and level-2 configurations",
+      "israel_v1_2_readonly_crosscheck": "exact rational match for [gamma_ab], [K_ab], [K], 8*pi*S_ab (continuous induced metric), and [J^{(1..4)}_{n,a}] against inputs/israel_v1_2_reference_summary.json"
+    },
+    "step3_closure_analysis": {
+      "require_order_and_sector_counts": true,
+      "require_explicit_missing_list_with_three_way_tags": true,
+      "bvp_closed_without_open_decisions": false
+    },
+    "negative_controls": {
+      "all_mutations_must_be_detected": true,
+      "missing_manifest_must_exit_1": true,
+      "comparison_mismatch_must_exit_3_before_g03": true
+    },
+    "inherited_g03_gate": {
+      "source": "inputs/m5d_reference_star_v1_1.json",
+      "expected_status": "FAIL",
+      "defect_value": 0.0006336400706937403,
+      "threshold": 1e-8,
+      "not_closed_by_this_derivation": true
+    }
+  },
+  "exit_codes": {
+    "0": "all checks pass, stored result matches, negative controls caught, and inherited G03 PASS (not expected)",
+    "1": "runtime, structural, manifest, criteria-hash, or negative-control error",
+    "2": "all checks pass, stored result matches, negative controls caught, and inherited G03 FAIL (expected)",
+    "3": "recomputed result disagrees with stored results/de7_felulet_variacio.json (checked before G03)"
+  }
+}

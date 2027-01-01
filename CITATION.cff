@@ -110,5 +110,8 @@ identifiers:
     value: 10.5281/zenodo.25869146
     description: "Zenodo: TAL R02a, DE7: O(v^6, s^2, eps2^2) Mixed-Term Bulk and Prescribed-Surface Boundary Bookkeeping (v1.0.1) (TAL_l2_R02a_DE7_s2e22_v1_0_1_2027-01-01). Separate corrected copy of the unpublished DE7 O(v^6, s^2, eps2^2) package v1.0, with a bilingual erratum and a mandatory manifest check. Extends 10.5281/zenodo.25842593. Internal control on prescribed off-shell test fields; DE6 and DE7 remain not closed; G03 remains FAIL. License CC BY-NC 4.0. Author David Szabolcsi, ORCID 0009-0005-6300-074X. Concept DOI 10.5281/zenodo.22983681."
   - type: doi
+    value: 10.5281/zenodo.25871771
+    description: "Zenodo: TAL R02a, DE7: Surface Variation and Junction Conditions to the Retained Order O(v^6, s^2, eps2^2) (v1.0) (TAL_l2_R02a_DE7_felulet_variacio_v1_0_2027-01-01). Analytical and symbolic CAS derivation of the 4D surface variation and junction conditions through O(v^6, s^2, eps2^2). Same-author internal control; the interior-exterior BVP is not yet closed; G03 remains FAIL. License CC BY-NC 4.0. Author David Szabolcsi, ORCID 0009-0005-6300-074X. Concept DOI 10.5281/zenodo.22983681."
+  - type: doi
     value: 10.5281/zenodo.23680546
     description: "Concept DOI 10.5281/zenodo.23680546 for the TAL 2026-12 series records, including 10.5281/zenodo.25464691, 10.5281/zenodo.25465201, and 10.5281/zenodo.25499278."
