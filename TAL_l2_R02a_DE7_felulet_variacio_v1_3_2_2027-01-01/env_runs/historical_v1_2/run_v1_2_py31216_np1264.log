@@ -1,0 +1,20 @@
+# FRESH v1.2 RUN / ÚJ v1.2 FUTÁS
+# Symbolic and exact-arithmetic checks and negative controls only; not any numerical validation.
+# Kizárólag szimbolikus és egzakt aritmetikai ellenőrzések és negatív kontrollok; nem numerikus validáció.
+# Package: TAL_l2_R02a_DE7_felulet_variacio_v1_2_2027-01-01
+# Environment: py31216_np1264
+# Python: 3.12.16, SymPy: 1.14.0, NumPy: 1.26.4, SciPy: 1.17.1
+# Started UTC: 2027-01-01T18:06:33.839518+00:00
+# Command: python3 scripts/run_all.py (clean extraction)
+# Archive SHA-256: e333c76d910377b2579a38b57805618400dd6dfc062d98ddd0fa70685f337336
+# Exit code: 2
+--- STDOUT ---
+[verify] manifest OK (33/33 files)
+[verify] criteria hash OK (ac2e886b63f8a4d3...)
+[verify] tolerance-aware JSON comparison OK (140/140 checks)
+[verify] negative control neg_09_missing_manifest_exits_1: DETECTED
+[verify] negative control neg_10_corrupted_manifest_exits_1: DETECTED
+[verify] negative control neg_11_build_skip_manifest_enforced_when_manifest_exists: DETECTED
+[verify] negative control neg_12_corrupted_criteria_hash_hits_prefix_branch_exits_1: DETECTED
+[verify] negative control neg_13_comparison_mismatch_exits_3_not_masked_by_g03: DETECTED
+[verify] inherited G03 status: FAIL (defect=0.0006336400706937403 > 1e-08)

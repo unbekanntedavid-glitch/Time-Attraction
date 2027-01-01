@@ -1,0 +1,15 @@
+{
+  "env_label": "py313_np254",
+  "exit_code": 2,
+  "expected_exit_code": 2,
+  "passed_with_expected_inherited_g03_fail": true,
+  "prelog_archive_sha256": "88cb79579be1ad545af5411cab970dcfc39e483aa9d1a678a1804e2bc0e1a773",
+  "versions": {
+    "machine": "x86_64",
+    "numpy": "2.5.4",
+    "python": "3.13.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "system": "Linux"
+  }
+}
