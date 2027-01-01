@@ -1,0 +1,315 @@
+{
+  "schema": "TAL_R02a_G03_SC_decision_protocol_and_spec_v1_0",
+  "version": "1.0",
+  "date": "2027-01-01",
+  "author": "David Szabolcsi (ORCID: 0009-0005-6300-074X)",
+  "license": "CC BY-NC 4.0 International",
+  "document_role": "Specification-only decision protocol and pre-registered candidate gate definition (G03-SC). No ODE or BVP solver run is executed in this package.",
+  "authorial_governance": {
+    "original_g03_status": "FAIL",
+    "g03_sc_adopted": false,
+    "candidate_computation_executed": false,
+    "candidate_computation_requires_separate_author_approval": true,
+    "note": "Adopting G03-SC, modifying the residual, point set, or threshold, or authorizing any candidate computation remains solely an authorial decision. Original G03 remains FAIL and is never overwritten."
+  },
+  "known_results_at_freeze_time": {
+    "epistemological_caveat": "Hashing this specification and its acceptance criteria fixes their text and provides tamper-evidence from the freeze timestamp onward, but it DOES NOT make criteria formulated with prior knowledge of the results below independent of them after the fact. These criteria are frozen prior to any newly approved G03-SC computation, not blind or data-independent pre-registration.",
+    "g03_diagnosis_v1_0_1_accepted_results": {
+      "source_file": "inputs/g03_diagnozis_results.json",
+      "source_sha256": "bc092e8d575f9a3cea3e5f0bf4efce9e70656c289c218343c025bc7d2f882630",
+      "original_g03_fd4_fail": 0.0006336400706937403,
+      "smooth_region_fd4_ht1e3_truncation": 1.6776598152357103e-08,
+      "knot_split_exact_dense_defect": 3.105776746892275e-11,
+      "knot_split_onesided_fd4_ht1e5_int": 2.7695179483089305e-11,
+      "dR_km_vs_unsplit": 1.226183599101205e-10,
+      "dM_km_vs_unsplit": 4.720668300706166e-13,
+      "three_env_exit_codes": {
+        "py3135_np254_sp1181": 0,
+        "py31216_np1264_sp1171_recompute": 3,
+        "py3123_np1264_sp1171_recompute": 3,
+        "secondary_stored_data_verify": 0,
+        "secondary_repro_abs_diff": 5.542600059471603e-11,
+        "secondary_straddling_rel_diff_tol1e8": 0.002566
+      }
+    },
+    "pre_scope_change_aborted_trial": {
+      "window_cet": "2027-01-01 18:00-18:06 CET (UTC+1)",
+      "summary": "Before the 18:05 CET scope-change instruction, a draft candidate compute script was invoked 6 times: 4 immediate syntax/API failures, 1 run terminated after 64s with ValueError because the outermost SLy4 crust segment width (0.001397 in t) is smaller than 4*1e-3 = 0.004 for a 5-point one-sided FD4 stencil at h_t=1e-3, and 1 run aborted upon the scope change. Zero candidate results JSON files were written. All scratch artifacts were moved unchanged to a separate archive outside this package with their own SHA-256 and timestamp record.",
+      "candidate_results_json_written": false,
+      "included_in_this_deliverable": false
+    },
+    "aborted_trial_crust_segment_width": {
+      "known_before_freeze": "2027-01-01T18:11:29+01:00",
+      "known_after_superseded_freeze": "2027-01-01T18:00:11+01:00",
+      "source": "ValueError raised by aborted unapproved trial, 2027-01-01 18:05 CET (UTC+1)",
+      "segment": "outermost SLy4 crust segment (interior segment 6)",
+      "segment_width_t": 0.0013969106504787554,
+      "fd4_ht": 0.001,
+      "required_4ht": 0.004,
+      "five_point_onesided_fd4_fits": false,
+      "informed_specification": true,
+      "affected_specification_parts": [
+        "section3_2_regularity_statement.at_interior_eos_knots.outermost_crust_width_note",
+        "section4 P03: h_t=1e-5 cross-check fits all 6 segments",
+        "section4: no undocumented dropping of points or narrow segments"
+      ],
+      "description_en": "A further result known before the 18:11:29 CET freeze came from the aborted trial: at 18:05 CET the trial stopped with ValueError (segment width 0.0013969106504787554 < 4*ht = 0.004). The outermost SLy4 crust segment, of width 0.001397 in t, cannot hold the 5-point one-sided FD4 stencil at h_t = 1e-3. This finding informed the specification: the regularity statement records this width constraint, P03 requires the h_t = 1e-5 cross-check to fit inside all 6 segments (width >= 4*h_t = 4e-5), and the specification forbids undocumented dropping of points or narrow segments. A 5-point one-sided FD4 check at h_t = 1e-3 covering all six segments proved impossible.",
+      "description_hu": "A 18:11:29 CET befagyasztás előtt a megszakadt próbafuttatásból egy további eredmény is ismertté vált: 18:05 CET-kor a próba ValueError hibával leállt (szegmensszélesség 0.0013969106504787554 < 4*ht = 0.004). A legkülső, t-ben 0,001397 széles SLy4 kéregszegmensbe nem fér bele a h_t = 1e-3 lépésközű, 5 pontos egyoldali FD4 sablon. Ez a felismerés befolyásolta a specifikációt: a regularitási állítás rögzíti ezt a szélességi korlátot, a P03 megköveteli, hogy a h_t = 1e-5 keresztellenőrzés mind a 6 szegmensbe beleférjen (szélesség >= 4*h_t = 4e-5), és a specifikáció tiltja a pontok vagy keskeny szegmensek dokumentálatlan elhagyását. Kiderült, hogy a h_t = 1e-3 lépésközű, 5 pontos egyoldali FD4 ellenőrzés nem végezhető el mind a hat szegmensen."
+    }
+  },
+  "section2_three_object_separation": {
+    "object_1_original_g03": {
+      "name": "Original G03",
+      "what_it_measures": "Difference between the fixed 4th-order central finite-difference operator (FD4, h_t=1e-3) applied to the unsplit shooting dense output and the ODE RHS on the original point set.",
+      "what_it_does_not_establish": "Not a pure integrator-error measure when the 5-point stencil straddles a C^1 EOS knot; also includes 1.678e-8 O(h_t^4) stencil truncation in smooth regions.",
+      "status": "FAIL (0.0006336400706937403 > 1e-8), preserved unchanged."
+    },
+    "object_2_interpolant_segment_defect": {
+      "name": "Interpolant-/segment-defect (G03-SC local defect)",
+      "what_it_measures": "Difference between the exact analytical derivative of each smooth segment's dense polynomial interpolant and the ODE RHS, with explicit one-sided limits at knot boundaries.",
+      "what_it_does_not_establish": "Does NOT by itself prove a global solution-error bound ||Y - Y_exact|| for the unknown exact BVP solution."
+    },
+    "object_3_physical_bvp_evidence": {
+      "name": "Physical BVP evidence",
+      "what_it_measures": "Joint certification of ODE residual, origin/asymptotic/surface matching conditions, state continuity at knots, normalisation, and global stability/sensitivity.",
+      "what_it_does_not_establish": "Cannot be replaced by a single small local residual number."
+    }
+  },
+  "section3_1_frozen_original_gate": {
+    "reference_hashes": {
+      "inputs/tal_sgr_bvp_core.py": "e05e8cf7e71900b84fbdc98594c93e12e8fccf45ab1665e5cc92da555289c207",
+      "inputs/m5d_reference_star_v1_1.json": "25cfb5c25ebe4cfe190ae0d5ac984d7aa5501bf70dc40e30f175ca22fa170240",
+      "inputs/acceptance_criteria_g03_diagnozis_v1_0.json": "c713bc9655399c7c291c3296b85fd1e02a0b31d80bd4515e4ef5a392e7de0f86",
+      "inputs/g03_diagnozis_results.json": "bc092e8d575f9a3cea3e5f0bf4efce9e70656c289c218343c025bc7d2f882630",
+      "owner_investigation_plan_HU_md": "6be5d732bf29ed78285f08cb0b5c153b6e47c5e210f825eb2a73b68d876aaf4e"
+    },
+    "source_lines": "inputs/tal_sgr_bvp_core.py:62,1847-1900",
+    "state_components": [
+      "w_t",
+      "p_t (= r * d(w_t)/dr)",
+      "b",
+      "q_t (= r * db/dr)"
+    ],
+    "differentiation_variable": "t = ln(r / km)",
+    "units": "Geometric units G = c = 1 with length in km; w_t, p_t, b, q_t, dY/dt, and residual R(t) are dimensionless.",
+    "point_set": {
+      "n_quad": 1000,
+      "interior_grid": "ti = np.linspace(ln(r0), ln(R), n_quad + 1) [1001 pts], evaluated on ti[4:-4] (993 pts)",
+      "exterior_grid": "te = np.linspace(ln(R), ln(rm), n_quad + 1) [1001 pts], evaluated on te[4:-4] (993 pts)",
+      "r0_km": 0.001,
+      "R_km_reference": 11.706074277470979,
+      "rm_mult": 2400
+    },
+    "fd4_operator": {
+      "formula": "(-Y(t + 2*h_t) + 8*Y(t + h_t) - 8*Y(t - h_t) + Y(t - 2*h_t)) / (12 * h_t)",
+      "weights": [
+        -0.08333333333333333,
+        0.6666666666666666,
+        0,
+        -0.6666666666666666,
+        0.08333333333333333
+      ],
+      "step_ht": 0.001
+    },
+    "norm": "Unnormalised absolute maximum (L_inf) across all 4 components and all interior+exterior points: max(max|dYi - F(ti_mid, Yi)|, max|dYe - F(te_mid, Ye)|).",
+    "threshold": 1e-08,
+    "recorded_value": 0.0006336400706937403,
+    "recorded_status": "FAIL"
+  },
+  "section3_2_regularity_statement": {
+    "derivation_source": "Analytic derivation from PiecewisePolytropeEOS, static_coeff, stable_log_coeffs, and fun(t, Y) in inputs/tal_sgr_bvp_core.py (no ODE/BVP solve).",
+    "open_segment_interior": {
+      "regularity": "C^inf (real-analytic) on every open SLy4 segment I_s = (t_{s-1}, t_s), s=1..6, and on the vacuum exterior (ln R, ln rm).",
+      "fd4_error_formula_valid": true,
+      "fd4_error_formula": "D_FD4[Y](t; h_t) - Y'(t) = -(h_t^4 / 30) * Y^(5)(xi), valid ONLY when the entire 5-point stencil [t - 2*h_t, t + 2*h_t] lies strictly inside a single open segment I_s."
+    },
+    "at_interior_eos_knots": {
+      "n_knots": 5,
+      "thermodynamic_identities": {
+        "pressure_h_regularity": "p(h) is C^1 \\ C^2 because dp/dh = eps + p is continuous across h = h_b, while d^2p/dh^2 = (eps + p)*(1 + 1/c_s^2) has a finite jump discontinuity.",
+        "energy_density_h_regularity": "eps(h) is C^0 \\ C^1 because d(eps)/dh = (eps + p)/c_s^2 has a finite jump discontinuity whenever Gamma_i != Gamma_{i-1} (c_s^2 = Gamma*p/(eps+p) jumps)."
+      },
+      "background_regularity": {
+        "rho_r": "C^0 \\ C^1 (rho'(r) jumps)",
+        "P_r": "C^1 \\ C^2 (P''(r) jumps)",
+        "npp_lp_psip": "C^0 \\ C^1 (first radial derivatives jump via static_coeff)",
+        "nu_n_phi_h_psi": "nu in C^3\\C^4, n in C^2\\C^3, phi in C^2\\C^3, h in C^2\\C^3, psi in C^1\\C^2"
+      },
+      "boost_ode_regularity": {
+        "coefficient_matrix_M_t": "C^0 \\ C^1 (continuous across t_k, finite jump in M'(t_k))",
+        "p_t_and_q_t": "C^1 \\ C^2 (finite jump in p_t'' and q_t'' at every knot t_k)",
+        "w_t_and_b": "C^2 \\ C^3 (finite jump in w_t''' and b''' at every knot t_k)",
+        "one_sided_derivatives": "All one-sided derivatives Y^(m)(t_k^-) and Y^(m)(t_k^+) exist and are finite for every m >= 0."
+      },
+      "knot_straddling_fd4_consequence": "The standard O(h_t^4) central error formula DOES NOT APPLY to any stencil straddling a knot t_k. Because p_t, q_t are only C^1 \\ C^2, a knot-straddling FD4 stencil incurs a leading O(h_t) error proportional to h_t * |[q_t'']_{t_k}|. Smooth-segment 4th-order convergence MUST NOT be extended to knot-straddling stencils.",
+      "outermost_crust_width_note": "From accepted diagnosis v1.0.1 knot radii, segment 6 width is ln(R / r_5) = ln(11.7060742775 / 11.6897333537) = 0.0013969 < 4*1e-3 = 0.004, so a 5-point one-sided FD4 stencil at h_t=1e-3 cannot fit inside segment 6. This constraint was revealed by the ValueError of the aborted trial before the 18:11:29 CET freeze and informed P03 and the rule against undocumented point dropping."
+    }
+  },
+  "section3_3_limits_of_diagnostic_evidence": {
+    "stencil_effect_evidence": [
+      "Original FD4 h_t=1e-3 peak at knot 2: 6.3364e-4 (vs 1.6777e-8 smooth-only at h_t=1e-3).",
+      "Observed ~4th-order scaling on smooth-only points for h_t = 2e-3 -> 1e-3 -> 5e-4 (orders 4.008, 3.993)."
+    ],
+    "interpolant_defect_evidence": [
+      "Unsplit exact dense defect on n_quad=1000: 1.847e-11 (int), 3.612e-11 (ext), rising to 2.021e-9 at n_quad=16000 near knots.",
+      "Piecewise knot-split exact dense defect in diagnosis v1.0.1: 3.106e-11 overall (2.849e-11 int, 3.106e-11 ext)."
+    ],
+    "explicit_non_claims": [
+      "The two nearby FD4 maxima (6.34e-4 straddling vs 1.68e-8 smooth-only) are NOT an additive or percentage error decomposition.",
+      "Diagnosis v1.0.1 provides NO global exact-solution error bound ||Y - Y_exact||.",
+      "No BVP-level stability or error-propagation proof has been established yet.",
+      "The root cause of the 0/3/3 secondary-environment difference (5.54e-11 reproduction diff and 2.57e-3 straddling diff in NumPy 1.26.4 / SciPy 1.17.1) is NOT isolated to a specific library."
+    ]
+  },
+  "section3_4_separate_specification_consequence": {
+    "statement": "Original G03 and any segment-consistent certification (G03-SC) are distinct specifications. Changing the discrete derivative operator or evaluation point set is a separate change requiring explicit authorial approval and can never erase, replace, or retroactively mark original G03 as PASS."
+  },
+  "section4_g03_sc_candidate_spec_and_criteria": {
+    "gate_variant_name": "G03-SC",
+    "status": "PROPOSED_SPECIFICATION_ONLY_NOT_RUN",
+    "invariants_from_original": {
+      "differentiation_variable": "t = ln(r / km)",
+      "state_components": [
+        "w_t",
+        "p_t",
+        "b",
+        "q_t"
+      ],
+      "continuous_residual": "R(t) = dY/dt - F(t, Y(t))",
+      "norm_and_units": "Unnormalised L_inf absolute maximum, dimensionless (no silent change of norm or units).",
+      "threshold": 1e-08,
+      "eos": "Unmodified piecewise-polytropic SLy4 (5 interior knots, no smoothing).",
+      "side_by_side_reporting": "Original G03 (FD4 h_t=1e-3, FAIL) must always be reported alongside G03-SC."
+    },
+    "segment_and_knot_handling": {
+      "n_interior_segments": 6,
+      "n_interior_knots": 5,
+      "smooth_segments_evaluated_separately": true,
+      "two_sided_knot_limits_evaluated_explicitly": "Both t_k^- (segment k) and t_k^+ (segment k+1) for k=1..5 are evaluated explicitly and reported separately from smooth interior grid points.",
+      "matching_conditions_evaluated_separately": [
+        "State continuity across every knot: max_k ||Y^(k)(t_k^-) - Y^(k+1)(t_k^+)||_inf.",
+        "Surface matching residual: ||M*c - v0||_inf.",
+        "Origin and asymptotic boundary residuals reported separately."
+      ],
+      "no_undocumented_point_dropping": "One-sided operators must never silently omit points or narrow segments; every evaluation point count and segment width vs stencil width must be explicitly audited."
+    },
+    "separate_error_channels": [
+      "Channel A — Local interpolant ODE defect (analytic dense derivative vs RHS, separately on smooth segments, two-sided knot limits, exterior).",
+      "Channel B — Integration resolution and tolerance effect (tol and max_step refinement sweeps).",
+      "Channel C — BVP boundary and matching error (origin, knot continuity, surface matching, exterior asymptotic).",
+      "Channel D — Global error / stability propagation (requires explicit stability/sensitivity argument; local defect alone is never claimed as global error)."
+    ],
+    "pre_registered_criteria": {
+      "P01_original_g03_side_by_side_fail": "Original G03 from unmodified inputs remains FAIL (> 1e-8) and is reported side by side.",
+      "P02_local_interpolant_defect": "G03-SC analytic dense-interpolant defect <= 1e-8 separately on smooth interior segments, explicit two-sided knot limits (10 points), and exterior grid.",
+      "P03_independent_operator_crosscheck": "Segment-internal 5-point FD4 at h_t=1e-5 (strictly inside each segment; all 6 segments satisfy width >= 4*h_t = 4e-5) yields <= 1e-8 and agrees with analytic defect within 5e-10 without dropping any point.",
+      "P04_bvp_matching_and_continuity": "Knot state continuity <= 1e-14 and surface matching residual <= 1e-11, reported separately from ODE defect.",
+      "P05_resolution_and_tolerance_convergence": "Monotonic reduction across tol in [1e-8, 1e-9, 1e-10, 1e-11, 1e-12] (at least 100x from 1e-8 to 1e-11) and stability across max_step in [0.08, 0.04, 0.02, 0.01, 0.005] (<= 1e-9).",
+      "P06_observable_and_knot_stability": "|dR|/R <= 1e-9, |dM|/M <= 1e-10, |db1|/|b1| <= 1e-8 vs unsplit reference; knot perturbation +/-1e-12 in t keeps defect <= 1e-8 (shift <= 1e-9).",
+      "P07_global_error_stability_argument": "Global error estimate (Richardson-type refinement + linear BVP conditioning/stability factor) reported explicitly as an estimate with stability argument, never as an exact proof.",
+      "P08_positive_base_before_controls": "Targeted negative controls (removed knot split, FD4 h_t=1e-3, mislocated knot +1e-3, corrupted residual +5e-8) count as discrimination evidence ONLY if the positive base run passes P02-P06 first.",
+      "P09_environment_role_separation": "Primary environment (Python 3.13.5 / NumPy 2.5.4 / SciPy 1.18.1) full recomputation and secondary environments (NumPy 1.26.4 / SciPy 1.17.1) stored-data verification roles kept strictly separate; any secondary numerical difference reported without unverified library attribution."
+    },
+    "exit_codes_for_future_approved_runner": {
+      "0": "PASS — all checks satisfied.",
+      "1": "RUNTIME_OR_IO_ERROR — execution or manifest integrity error.",
+      "2": "COMPARISON_MISMATCH — strictly reserved for structural or tolerance comparison discrepancy (never masked).",
+      "3": "GATE_OR_CONTROL_FAIL — acceptance criterion or control failure."
+    }
+  },
+  "section5_settlement_criteria": {
+    "conditions_for_settling_g03": [
+      "1. Unambiguous definition of the certified mathematical object (distinguishing original G03, interpolant/segment defect, and physical BVP evidence).",
+      "2. Explicit regularity conditions for every smooth segment and knot, with no illicit extrapolation of smooth-segment order across knots.",
+      "3. Explicit handling of knot boundaries, two-sided limits, matching conditions, and acceptance rules without undocumented point dropping.",
+      "4. Relevant positive evidence (from an approved run that passes the base gate) and targeted negative controls genuinely supporting discrimination.",
+      "5. Every definition change explicitly approved by the author and traceable via SHA-256 hashes, with original G03 = FAIL preserved."
+    ],
+    "current_status": "G03 remains FAIL and unsettled."
+  },
+  "planned_minimal_computation_list": {
+    "execution_status": "NOT_RUN_REQUIRES_SEPARATE_AUTHOR_APPROVAL",
+    "benchmark_scope": "EXISTING M5-d SLy4 1.40 M_sun benchmark ONLY (no new calibrated reference star).",
+    "items": [
+      "M1 [NOT RUN]: Side-by-side original G03 (unsplit, FD4 h_t=1e-3) and G03-SC (6-segment knot-split, analytic dense derivative) on existing M5-d benchmark, reporting smooth segments, 10 two-sided knot limits, exterior, knot continuity, and surface matching separately.",
+      "M2 [NOT RUN]: Independent segment-internal 5-point FD4 cross-check at h_t=1e-5 on all 6 segments (verifying width >= 4*h_t on every segment, zero points dropped).",
+      "M3 [NOT RUN]: Separate tolerance-refinement sweep (tol in [1e-8..1e-12]) and max_step sweep ([0.08..0.005]), plus knot-location perturbation (+/-1e-12 in t).",
+      "M4 [NOT RUN]: Global-error estimate combining background+shooting tolerance refinement with BVP matching-matrix conditioning/stability factor (reported as estimate, not proof).",
+      "M5 [NOT RUN]: Targeted negative controls (no knot split, FD4 h_t=1e-3, mislocated knot +1e-3, corrupted residual +5e-8), evaluated as discrimination evidence ONLY after M1-M3 positive base passes.",
+      "M6 [NOT RUN]: Multi-environment run separating primary recomputation (Python 3.13.5 / NumPy 2.5.4 / SciPy 1.18.1) and secondary stored-data verification (NumPy 1.26.4 / SciPy 1.17.1), with optional isolating check only if separately approved."
+    ]
+  },
+  "superseded_earlier_freeze": {
+    "freeze_timestamp_cet": "2027-01-01T18:00:11+01:00",
+    "freeze_timestamp_utc": "2027-01-01T17:00:11+00:00",
+    "superseded_by": "2027-01-01T18:11:29+01:00",
+    "reason": "Author scope change to a specification-only package.",
+    "preserved_unchanged_outside_package": true,
+    "included_in_this_package": false,
+    "files_sha256": {
+      "inputs/acceptance_criteria_g03_szegmens_jelolt_v1_0.json": "3692c1e2df3a5c15f3f6d3d66fdb5061d3c6f3d63da9e453995addc71fb7cc6e",
+      "spec/G03_SC_specification_EN.md": "e870a428317c60c64b440c3315f3bc81b61944a89c7f95758d10a38c990e1804",
+      "spec/G03_SC_specifikacio_HU.md": "3b839a8de97971ca4b6f09e9543e35f0bf554a1f8abb53c7d1ba23da988b29fd"
+    },
+    "external_freeze_record_sha256": "d74286adb7271bc3acbc57ce2ccdabf340d75f7709b7fcde91e3ef0ee70b5222",
+    "description_en": "An earlier set of criteria and specifications was frozen on 2027-01-01 at 18:00:11 CET (UTC+1), i.e. 17:00:11 UTC, before the unapproved trial runs. It was superseded by the freeze at 18:11:29 CET (17:11:29 UTC) on 2027-01-01, after the author's scope change to a specification-only package. The earlier files are superseded and are preserved unchanged in a separate archive outside this package, with their own SHA-256 list and timestamps. This earlier freeze was omitted from the disclosure of the 18:11:29 records and is added before delivery. The 18:00:11 freeze already knew the accepted G03 diagnosis v1.0.1 results; the crash finding on the outermost crust segment became known after 18:00:11 and before 18:11:29.",
+    "description_hu": "Egy korábbi feltételrendszer és specifikáció 2027-01-01-jén 18:00:11 CET (UTC+1), azaz 17:00:11 UTC időpontban lett befagyasztva, a nem jóváhagyott próbafuttatások előtt. Ezt a szerző hatókör-módosítása (csak specifikációs csomag) után a 2027-01-01 18:11:29 CET (17:11:29 UTC) időpontú befagyasztás váltotta fel. A korábbi fájlok már nem alkalmazandók; változatlanul megmaradtak a csomagon kívüli, külön archívumban, saját SHA-256 listával és időbélyegekkel. Ez a korábbi befagyasztás hiányzott a 18:11:29-es dokumentumok ismertetéséből, ezért az átadás előtt pótolva lett. A 18:00:11-es befagyasztáskor az elfogadott G03-diagnózis v1.0.1 eredményei már ismertek voltak; a legkülső kéregszegmensre vonatkozó, hibából adódó felismerés 18:00:11 után és 18:11:29 előtt vált ismertté.",
+    "substantive_differences": [
+      {
+        "topic_en": "Scope",
+        "topic_hu": "Hatókör",
+        "en": "SC01–SC14 assumed that the candidate would be computed in the same package. The current P01–P09 belong to a specification-only package; every candidate computation requires separate author approval. The three objects, the regularity statement and the settlement criteria were added.",
+        "hu": "Az SC01–SC14 feltételezte, hogy a jelölt számítása ugyanebben a csomagban megtörténik. A mostani P01–P09 csak specifikációs csomaghoz tartozik; minden jelöltszámítás külön szerzői jóváhagyást igényel. Hozzáadva: a három objektum szétválasztása, a regularitási állítás és a rendezhetőségi feltételek."
+      },
+      {
+        "topic_en": "Original G03 reproduction",
+        "topic_hu": "Az eredeti G03 reprodukciója",
+        "en": "Both keep original G03 = FAIL at 1e-8. SC01 required the unsplit reproduction to match the original within an absolute difference of 1e-9, relaxing the diagnostic 1e-15 limit for cross-environment reproduction. P01 requires only side-by-side reporting of original G03 as FAIL and sets no numerical reproduction limit; the diagnostic 0/3/3 result remains unchanged.",
+        "hu": "Mindkettő megtartja az eredeti G03 = FAIL eredményt 1e-8 mellett. Az SC01 a bontatlan reprodukciótól legfeljebb 1e-9 abszolút eltérést követelt, ami a környezetek közötti reprodukcióra lazította a diagnózis 1e-15 határát. A P01 csak az eredeti G03 FAIL állapotú, egymás melletti közlését írja elő, számszerű reprodukciós határt nem; a diagnózis 0/3/3 eredménye változatlan."
+      },
+      {
+        "topic_en": "Defect, knots and matching",
+        "topic_hu": "Defektus, csomópontok és illesztés",
+        "en": "The 1e-8 defect threshold is unchanged. SC02 combined the interior grid, knot limits and exterior into one overall maximum. P02 reports the smooth segments, the 10 two-sided knot limits and the exterior separately. P04 adds separate matching criteria absent from the earlier set: knot state continuity <= 1e-14 and surface matching residual <= 1e-11, plus separate origin and asymptotic boundary reporting.",
+        "hu": "Az 1e-8 defektusküszöb változatlan. Az SC02 a belső rácsot, a csomóponti határértékeket és a külső tartományt egyetlen összesített maximumba vonta össze. A P02 külön közli a sima szegmenseket, a 10 kétoldali csomóponti határértéket és a külső tartományt. A P04 a korábbi készletben nem szereplő, külön illesztési feltételeket ad hozzá: csomóponti állapotfolytonosság <= 1e-14 és felszíni illesztési residual <= 1e-11, valamint az origó- és aszimptotikus peremhibák külön közlése."
+      },
+      {
+        "topic_en": "Evaluation grid",
+        "topic_hu": "Kiértékelési rács",
+        "en": "The earlier specification defined a candidate grid of n_quad = 1000 points (992 interior and 992 exterior points) plus 10 knot limits. The current document freezes the original core grid as n_quad + 1 = 1001 points (993 interior and 993 exterior points) and states that any change of the point set needs author approval; it does not fix a separate numerical candidate grid.",
+        "hu": "A korábbi specifikáció a jelölt rácsát n_quad = 1000 pontra írta elő (992 belső és 992 külső pont), további 10 csomóponti határértékkel. A mostani dokumentum az eredeti mag rácsát n_quad + 1 = 1001 pontként rögzíti (993 belső és 993 külső pont), és kimondja, hogy a pontkészlet bármely változtatása szerzői jóváhagyást igényel; külön számszerű jelöltrácsot nem rögzít."
+      },
+      {
+        "topic_en": "FD4 cross-check and negative controls",
+        "topic_hu": "FD4 keresztellenőrzés és negatív kontrollok",
+        "en": "SC03 and P03 use the same h_t = 1e-5 segment-internal FD4, with defect <= 1e-8 and agreement within 5e-10. SC03 explicitly required pointwise and overall agreement; P03 omits that distinction and adds the requirement that all 6 segments fit the stencil and no point is dropped. SC09–SC12 listed exact negative-control conditions: 6 segments and knot mismatch <= 1e-10 (SC09); FD4 at h_t = 1e-3 failing in all three modes, including one-sided FD4 within segments (SC10); knot 2 shifted by +1e-3 (SC11); residual corruption of 5e-8 (SC12). P08 keeps the four control types but not every detailed subcondition. Following the crust-width finding, a one-sided h_t = 1e-3 FD4 control cannot cover all six segments. New in P08: negative controls count as discrimination evidence only after the positive base run passes P02–P06.",
+        "hu": "Az SC03 és a P03 ugyanazt a h_t = 1e-5 szegmensen belüli FD4-et használja, <= 1e-8 defektussal és 5e-10 egyezéssel. Az SC03 kifejezetten pontonkénti és összesített egyezést követelt; a P03 ezt a megkülönböztetést elhagyja, és hozzáadja, hogy a sablon mind a 6 szegmensbe férjen bele, és egyetlen pont se maradjon el. Az SC09–SC12 pontos negatívkontroll-feltételeket adott: 6 szegmens és <= 1e-10 csomópont-eltérés (SC09); a h_t = 1e-3 FD4 mindhárom módban bukik, a szegmensen belüli egyoldali FD4-et is beleértve (SC10); a 2. csomópont +1e-3 eltolása (SC11); 5e-8 residual-sérülés (SC12). A P08 megtartja a négy kontrolltípust, de nem minden részletes részfeltételt. A kéregszélességi felismerés alapján az egyoldali h_t = 1e-3 FD4 kontroll nem fedheti le mind a hat szegmenst. Új a P08-ban: a negatív kontrollok csak akkor számítanak diszkriminációs evidenciának, ha a pozitív alapfutás előbb megfelel a P02–P06 feltételeknek."
+      },
+      {
+        "topic_en": "Refinement and stability",
+        "topic_hu": "Finomítás és stabilitás",
+        "en": "SC04–SC05 and P05 use the same tolerances [1e-8, 1e-9, 1e-10, 1e-11, 1e-12], the same 100x reduction from 1e-8 to 1e-11, and the same max_step values with a 1e-9 limit. SC04 additionally required G03-SC <= 1e-8 for every tol <= 1e-9 and uniqueness of the five values; P05 does not repeat these explicitly. SC06–SC07 and P06 keep the same R, M, b1 and knot-perturbation limits.",
+        "hu": "Az SC04–SC05 és a P05 ugyanazokat a toleranciákat [1e-8, 1e-9, 1e-10, 1e-11, 1e-12], ugyanazt a 100-szoros csökkenést 1e-8 és 1e-11 között, és ugyanazokat a max_step értékeket használja 1e-9 határral. Az SC04 ezen felül G03-SC <= 1e-8 értéket követelt minden tol <= 1e-9 esetén, és az öt érték egyediségét; a P05 ezeket kifejezetten nem ismétli meg. Az SC06–SC07 és a P06 megtartja ugyanazokat az R-, M-, b1- és csomópont-perturbációs határokat."
+      },
+      {
+        "topic_en": "Global error",
+        "topic_hu": "Globális hiba",
+        "en": "SC08 prescribed background tolerances [3e-9, 3e-10, 3e-11, 3e-12, 3e-13] and estimated relative errors < 1e-9 for R and M. P07 instead requires a stability or error-propagation argument (Richardson-type refinement plus linear BVP conditioning) and carries over neither that background-tolerance list nor those numerical estimate limits.",
+        "hu": "Az SC08 előírta a [3e-9, 3e-10, 3e-11, 3e-12, 3e-13] háttértoleranciákat és az R-re, M-re vonatkozó < 1e-9 becsült relatív hibát. A P07 ehelyett stabilitási vagy hibaterjedési indoklást követel (Richardson-típusú finomítás és lineáris BVP-kondicionáltság), és sem ezt a háttértolerancia-listát, sem ezeket a számszerű becslési határokat nem veszi át."
+      },
+      {
+        "topic_en": "Environments and verification",
+        "topic_hu": "Környezetek és ellenőrzés",
+        "en": "The earlier set defined cross-environment comparison tolerances (defect relative 0.25 and absolute 1e-10; observable relative 1e-9 and absolute 1e-12; original reproduction absolute 1e-9) and directed recomputation in all environments. The current P09 separates primary recomputation from secondary stored-data verification and sets no numerical cross-environment comparison tolerances. SC13 (at least 16 in-memory verifier controls) and SC14 (manifest integrity as a candidate criterion) are not restated among P01–P09; the read-only specification verifier still checks the manifest. Exit code 2 remains reserved for comparison mismatch.",
+        "hu": "A korábbi készlet környezetek közötti összevetési toleranciákat adott meg (defektus: relatív 0,25, abszolút 1e-10; megfigyelhetők: relatív 1e-9, abszolút 1e-12; eredeti reprodukció: abszolút 1e-9), és minden környezetben újraszámolást irányzott elő. A mostani P09 szétválasztja az elsődleges újraszámolást és a másodlagos tároltadat-ellenőrzést, és nem ad meg számszerű környezetek közötti összevetési toleranciát. Az SC13 (legalább 16 memóriabeli ellenőrző kontroll) és az SC14 (manifest-sértetlenség mint jelöltfeltétel) nem szerepel újra a P01–P09 között; a csak olvasó specifikációellenőrző továbbra is ellenőrzi a manifestet. A 2-es kilépési kód továbbra is összevetési eltérésre van fenntartva."
+      }
+    ]
+  },
+  "pre_delivery_disclosure_revision": {
+    "timestamp": "2027-01-01T18:20:37+01:00",
+    "previous_json_sha256": "058c4187a76f0ad786be226f7ca829b1912a28c3dd641eeeb95f87808f528bde",
+    "acceptance_criteria_P01_P09_changed": false,
+    "description_en": "Disclosure revision before delivery (2027-01-01T18:20:37+01:00): this disclosure and the explicit crust-width entry were added to the JSON frozen at 18:11:29 CET. The P01–P09 acceptance criteria themselves were not changed.",
+    "description_hu": "Ismertetési kiegészítés az átadás előtt (2027-01-01T18:20:37+01:00): ez az ismertetés és a kéregszélességre vonatkozó kifejezett bejegyzés bekerült a 18:11:29 CET-kor befagyasztott JSON-ba. Maguk a P01–P09 elfogadási feltételek nem változtak."
+  }
+}
