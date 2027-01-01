@@ -1,0 +1,98 @@
+{
+  "document": "Pre-fixed acceptance criteria for TAL_l2_R02a_DE7_s2e22_v1_0_2026-12-31",
+  "fixed_at_utc_plus_1": "2026-12-31T19:56:56+01:00",
+  "fixed_before_first_computation": true,
+  "scope": "O(v^6, s^2, eps2^2) mixed-term local bookkeeping (EH + aether I1-I4 + bare GHY + intrinsic 3D boundary diagnostics, bulk and boundary tracked separately, both KA-2 levels in parallel, both prescribed surface options xi2=0 and xi2=1/4 in parallel). Internal control only; does not solve stellar perturbations, does not close DE6, DE7, or sigma_A^(3), and selects no physical branch.",
+  "taylor_convention": "Every v^n s^i eps2^j coefficient is tracked separately under key vN_eM_sK. Quadratic s^2 and eps2^2 entries are Taylor coefficients c (corresponding second partial derivatives are 2c; mixed s^2 eps2^2 fourth partial derivative is 4c).",
+  "exact_algebraic_criteria": {
+    "metric_inverse_defect": "0 (exact through O(v^6, s^2, eps2^2))",
+    "combined_aether_unit_norm_defect": "0 (exact, g_{mu nu} u^mu u^nu + 1 == 0 through O(v^6, s^2, eps2^2))",
+    "surface_normal_unit_norm_defect": "0 (exact, g_{mu nu} n^mu n^nu - 1 == 0 on both xi2=0 and xi2=1/4)",
+    "surface_tangent_orthogonality_defect": "0 (exact, n_mu e^mu_a == 0 on both xi2=0 and xi2=1/4)",
+    "extrinsic_curvature_symmetry_defect": "0 (exact, K_ab - K_ba == 0 on both xi2=0 and xi2=1/4)",
+    "extrinsic_trace_vs_div_n_defect": "0 (exact, gamma^{ab} K_ab - nabla_mu n^mu == 0 on both xi2=0 and xi2=1/4)",
+    "gauss_codazzi_bulk_boundary_no_double_counting": "0 (exact, bare GHY K*sqrt(|gamma|) == d_mu(sqrt(-g) n^mu)/||nabla F|| on both xi2=0 and xi2=1/4; bulk and boundary stored separately)",
+    "level1_orig_eq_tilde_bulk_and_boundary": "0 (exact through O(v^6, eps2^2) on both xi2=0 and xi2=1/4)",
+    "level2_orig_eq_tilde_bulk_and_boundary": "0 (exact through O(v^6, s^2, eps2^2) on both xi2=0 and xi2=1/4)",
+    "level2_linear_s1_superposition": "0 (exact across Delta_thth + eps_r + eps_rth == all at eps2^0, eps2^1, eps2^2)",
+    "level2_s2_cross_coupling_nonzero": "all(s^2) != sum_comp(s^2) at eps2^0, eps2^1, eps2^2 (genuine mixed quadratic coupling)",
+    "reduction_s0_to_level1": "0 (exact; necessary boundary check, does not verify mixed terms)",
+    "reduction_eps2_0_to_l2_bulk_v1_1": "0 (exact; necessary boundary check, does not verify mixed terms)",
+    "reduction_eps2_le_1_to_kombinalt_v1_0": "0 (exact at xi2=0; necessary boundary check, does not verify eps2^2 s^i mixed terms)",
+    "limiting_flat_and_schwarzschild": "0 (exact)"
+  },
+  "numeric_crosscheck_tolerances": {
+    "level1_2d_fft_float64_max_scaled_difference": 1e-7,
+    "level2_float64_A_baseline_max_scaled_difference": 1e-7,
+    "level2_float64_B_higher_samples_max_scaled_difference": 1e-8,
+    "level2_float64_C_shifted_radii_max_scaled_difference": 1e-7,
+    "level2_mpmath_wp30_max_scaled_difference": 1e-12,
+    "level2_mpmath_wp40_max_scaled_difference": 1e-13,
+    "level2_mpmath_wp60_max_scaled_difference": 1e-13,
+    "finiteness_before_max": "mandatory on every numeric path"
+  },
+  "stability_between_settings": {
+    "float64_A_vs_B_sample_sweep_max_scaled_difference": 1e-7,
+    "float64_A_vs_C_radius_sweep_max_scaled_difference": 1e-7,
+    "float64_A_vs_mpmath40_max_scaled_difference": 1e-7,
+    "isolated_precision_wp30_vs_wp40_max_scaled_difference": 1e-15,
+    "isolated_precision_wp40_vs_wp60_max_scaled_difference": 1e-20
+  },
+  "settings_spec": {
+    "level1_2d_fft": {
+      "nv": 16,
+      "ne": 8,
+      "rv": 0.25,
+      "re": 0.15
+    },
+    "level2_A_baseline": {
+      "nv": 16,
+      "ne": 8,
+      "ns": 8,
+      "rv": 0.25,
+      "re": 0.15,
+      "rs": 0.15
+    },
+    "level2_B_higher_samples": {
+      "nv": 24,
+      "ne": 12,
+      "ns": 12,
+      "rv": 0.25,
+      "re": 0.15,
+      "rs": 0.15
+    },
+    "level2_C_shifted_radii": {
+      "nv": 16,
+      "ne": 8,
+      "ns": 8,
+      "rv": 0.2,
+      "re": 0.12,
+      "rs": 0.12
+    },
+    "level2_D_mpmath": {
+      "nv": 16,
+      "ne": 8,
+      "ns": 8,
+      "rv": 0.04,
+      "re": 0.015,
+      "rs": 0.015,
+      "dps_list": [
+        30,
+        40,
+        60
+      ]
+    }
+  },
+  "negative_controls": {
+    "stored_data_mutations_required": 10,
+    "running_numeric_injections_required": 10,
+    "all_must_be_detected": true,
+    "unmodified_numeric_paths_must_pass_after_restore": true
+  },
+  "inherited_gate": {
+    "G03_tracked_separately": true,
+    "G03_shooting_ode_defect_threshold": 1e-8,
+    "G03_expected_status": "FAIL",
+    "run_all_expected_exit_code": 2
+  }
+}
